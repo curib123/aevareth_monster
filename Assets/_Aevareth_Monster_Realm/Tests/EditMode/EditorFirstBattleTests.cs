@@ -27,7 +27,7 @@ namespace Aevareth.Tests.EditMode
                 var card=result.transform.Find("Battle Result Card");
                 Assert.That(card,Is.Not.Null,"Proposal 1 needs its authored parchment card.");
                 Assert.That(card.gameObject.activeSelf,Is.False,"The card opens only for a result, not a progression preview.");
-                foreach(string field in new[]{"_resultTitleArtwork","_victoryTitleSprite","_defeatTitleSprite","_resultMonsterArt","_resultMonsterName","_resultPoints"})
+                foreach(string field in new[]{"_resultTitleArtwork","_victoryTitleSprite","_defeatTitleSprite","_resultMonsterArt","_resultEvolutionArt","_resultMonsterName","_resultCurrentLevel","_resultNextLevel","_resultExperienceFill","_resultProgressionGroup","_resultCelebration","_resultPoints"})
                 {
                     var property=data.FindProperty(field);
                     Assert.That(property,Is.Not.Null,field); Assert.That(property.objectReferenceValue,Is.Not.Null,field);
@@ -60,6 +60,9 @@ namespace Aevareth.Tests.EditMode
                 var artTint=new Color(.7f,.8f,.9f,.9f);var nameTint=new Color(.2f,.3f,.4f,1f);
                 art.color=artTint;name.color=nameTint;
                 screen.PreviewResultModal(monster,2,true);
+                Assert.That(name.text,Is.EqualTo(monster.DisplayName));
+                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text,Is.EqualTo("2"));
+                Assert.That(((Text)data.FindProperty("_resultNextLevel").objectReferenceValue).text,Is.EqualTo("3"));
                 Assert.That(art.sprite,Is.SameAs(monster.GetFrontForLevel(2)));
                 Assert.That(title.sprite,Is.SameAs(data.FindProperty("_victoryTitleSprite").objectReferenceValue));
                 Assert.That(((Text)data.FindProperty("_resultPoints").objectReferenceValue).text,Is.EqualTo("1"));
@@ -68,6 +71,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(title.sprite,Is.SameAs(data.FindProperty("_defeatTitleSprite").objectReferenceValue));
                 Assert.That(art.color,Is.EqualTo(artTint));Assert.That(name.color,Is.EqualTo(nameTint));
                 Assert.That(((Button)data.FindProperty("_returnButton").objectReferenceValue).GetComponentInChildren<Text>(true).text,Is.EqualTo("BACK TO HOME"));
+                screen.PreviewResultModal(monster,MonsterGrowth.MaxLevel,true);
+                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text,Is.EqualTo("100"));
+                Assert.That(((Text)data.FindProperty("_resultNextLevel").objectReferenceValue).text,Is.EqualTo("MAX"));
+                Assert.That(((RectTransform)data.FindProperty("_resultExperienceFill").objectReferenceValue).anchorMax.x,Is.EqualTo(1f));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

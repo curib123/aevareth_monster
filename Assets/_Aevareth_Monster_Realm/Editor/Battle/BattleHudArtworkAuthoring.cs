@@ -122,6 +122,129 @@ namespace Aevareth.Editor
             for (int i = 0; i < values.Length; i++)
             { valueData.GetArrayElementAtIndex(i).objectReferenceValue = values[i]; buttonData.GetArrayElementAtIndex(i).objectReferenceValue = buttons[i]; }
             data.ApplyModifiedPropertiesWithoutUndo();
+            ConfigureResultExperience(screen);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Author Battle Result Experience")]
+        public static void AuthorResultExperience()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                ConfigureResultExperience(screen);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void ConfigureResultExperience(BattleScreen screen)
+        {
+            var data = new SerializedObject(screen);
+            var card = (data.FindProperty("_resultCard").objectReferenceValue as GameObject)?.transform;
+            var viewport = data.FindProperty("_resultArtViewport").objectReferenceValue as RectTransform;
+            var name = data.FindProperty("_resultMonsterName").objectReferenceValue as Text;
+            var description = data.FindProperty("_resultDescription").objectReferenceValue as Text;
+            var progression = data.FindProperty("_progressionController").objectReferenceValue as ProgressionSequenceController;
+            var theme = CommerceUiTheme.Load();
+            string bars = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/";
+            var trackSprite = AssetDatabase.LoadAssetAtPath<Sprite>(bars + "progress_track.png");
+            var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(bars + "progress_fill.png");
+            var stats = card != null ? card.Find("Result Stat Panel") as RectTransform : null;
+            if (card == null || viewport == null || name == null || description == null || progression == null ||
+                theme == null || trackSprite == null || fillSprite == null || stats == null)
+                throw new InvalidOperationException("The existing result card or experience artwork is incomplete.");
+            if (card.Find("Result Experience") != null || viewport.Find("Result Evolution Art") != null)
+                throw new InvalidOperationException("Result experience already exists; edit its authored controls in the Inspector.");
+
+            CommerceUi.Region(viewport, .07f, .64f, .93f, .86f);
+            CommerceUi.Region(name.rectTransform, .07f, .59f, .93f, .64f);
+            CommerceUi.Region(stats, .05f, .15f, .95f, .52f);
+            CommerceUi.Region(description.rectTransform, .07f, .515f, .93f, .54f);
+            var evolutionArt = CommerceUi.Art("Result Evolution Art", viewport, null, 0f, 0f, 1f, 1f);
+            evolutionArt.preserveAspect = true; evolutionArt.enabled = false; evolutionArt.raycastTarget = false;
+            var cue = CommerceUi.Text("Result Progression Cue", viewport, string.Empty, theme, .02f, .78f, .98f, .98f, 42, true);
+            cue.color = new Color(.97f, .83f, .43f); cue.raycastTarget = false;
+            var experience = CommerceUi.Rect("Result Experience", card, .10f, .535f, .90f, .59f);
+            var current = CommerceUi.Text("Result Current Level", experience, "1", theme, 0f, 0f, .14f, 1f, 38, true);
+            var next = CommerceUi.Text("Result Next Level", experience, "2", theme, .86f, 0f, 1f, 1f, 38, true);
+            var track = CommerceUi.Art("Result Experience Track", experience, trackSprite, .15f, .23f, .85f, .77f);
+            track.preserveAspect = false; track.raycastTarget = false;
+            var fill = CommerceUi.Art("Result Experience Fill", track.transform, fillSprite, .025f, .15f, .975f, .85f);
+            fill.preserveAspect = false; fill.raycastTarget = false;
+            fill.color = new Color(.27f, .74f, .72f);
+            // The fill's normalized anchor is the progress value; its parent supplies the inset.
+            CommerceUi.Region(fill.rectTransform, 0f, 0f, 1f, 1f);
+            var group = progression.GetComponent<CanvasGroup>();
+            if (group == null) group = progression.gameObject.AddComponent<CanvasGroup>();
+            var progressionData = new SerializedObject(progression);
+            progressionData.FindProperty("_evolutionTransitionSeconds").floatValue = 4f;
+            progressionData.ApplyModifiedPropertiesWithoutUndo();
+            data.FindProperty("_resultEvolutionArt").objectReferenceValue = evolutionArt;
+            data.FindProperty("_resultProgressionCue").objectReferenceValue = cue;
+            data.FindProperty("_resultCurrentLevel").objectReferenceValue = current;
+            data.FindProperty("_resultNextLevel").objectReferenceValue = next;
+            data.FindProperty("_resultExperienceFill").objectReferenceValue = fill.rectTransform;
+            data.FindProperty("_resultProgressionGroup").objectReferenceValue = group;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            ConfigureResultCelebration(screen);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Tune Battle Result Experience Artwork")]
+        public static void TuneResultExperienceArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var rect = data.FindProperty("_resultExperienceFill").objectReferenceValue as RectTransform;
+                var image = rect != null ? rect.GetComponent<Image>() : null;
+                if (image == null) throw new InvalidOperationException("The authored result experience fill is missing.");
+                image.color = new Color(.27f, .74f, .72f);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Author Battle Result Celebration")]
+        public static void AuthorResultCelebration()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                ConfigureResultCelebration(screen);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void ConfigureResultCelebration(BattleScreen screen)
+        {
+            var data = new SerializedObject(screen);
+            var viewport = data.FindProperty("_resultArtViewport").objectReferenceValue as RectTransform;
+            if (viewport == null || viewport.Find("Result Progression Effect") != null)
+                throw new InvalidOperationException("The result portrait viewport is missing or already has its celebration.");
+            var effect = CommerceUi.Rect("Result Progression Effect", viewport, 0f, 0f, 1f, 1f).gameObject.AddComponent<ProgressionCelebrationGraphic>();
+            effect.raycastTarget = false;
+            effect.gameObject.SetActive(false);
+            var cue = viewport.Find("Result Progression Cue");
+            if (cue != null) cue.SetAsLastSibling();
+            data.FindProperty("_resultCelebration").objectReferenceValue = effect;
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         [MenuItem("Tools/Aevareth/Project/Author Battle Result Transition")]

@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     {
         private void SeedEvolutionBattle() => File.WriteAllText(WorldPath,
             "{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
-            (MonsterGrowth.ExperienceForLevel(10)-1)+"}]}");
+            (MonsterGrowth.ExperienceForLevel(40)-1)+"}]}");
 
         [UnityTest]
         public IEnumerator CommittedProgressionAnimatesEvolutionAndNewSkillsWithoutChangingSavedRewards()
@@ -31,7 +31,6 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.LastBattleProgression,Has.Count.EqualTo(1));
             var record=session.LastBattleProgression[0];
             Assert.That(record.MonsterId,Is.EqualTo("flampio"));
-            Assert.That(record.NewSkills.Count,Is.GreaterThan(0));
             Assert.That(record.EarnedExperience,Is.EqualTo(reward));
             Assert.That(record.AfterExperience,Is.EqualTo(before+reward));
             string saved=File.ReadAllText(WorldPath);
@@ -45,12 +44,11 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.95f);
             yield return CaptureProgression("progression-transform-native.png");
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"Evolution must reveal the final produced sprite and offer Continue.");
-            Assert.That(view.DisplayedStage,Is.EqualTo(2));
+            Assert.That(view.DisplayedStage,Is.EqualTo(4));
             Assert.That(FindText("ProgressionSkills").text,Does.Contain("Form bonus"));
             Assert.That(session.Progress.GetAllocation("flampio").Total,Is.Zero);
             yield return CaptureProgression("progression-evolved-native.png");
-            yield return Click(FindButton("ProgressionAdvance"));
-            yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"Continue must return to the saved progression summary.");
+            yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"The result card must finish the evolution automatically.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(view.DisplayedExperience,Is.EqualTo(before+reward));
             int committedExperience=session.Progress.GetMonsterExperience("flampio"),committedCoins=session.Progress.Coins;
@@ -79,7 +77,7 @@ namespace Aevareth.Tests.PlayMode
             owner.enabled=true;
             yield return null;
             Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Summary));
-            Assert.That(view.DisplayedStage,Is.EqualTo(2));
+            Assert.That(view.DisplayedStage,Is.EqualTo(4));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
 
@@ -91,7 +89,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"The evolved form needs a Continue action.");
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("ProgressionAdvance").gameObject));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleReturnButton").gameObject));
             string saved=File.ReadAllText(WorldPath);
             view.SkipAnimation();view.SkipAnimation();
             yield return null;

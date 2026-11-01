@@ -18,6 +18,51 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const int Width = 540, Height = 960;
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void NativeResultPreviewRendersExperienceAndOutcome(bool victory)
+        {
+            ValidationSession.RequireSafeStorage();
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                Assert.That(SceneManager.GetSceneAt(i).isDirty, Is.False);
+            SceneSetup[] previousScenes = EditorSceneManager.GetSceneManagerSetup();
+            string directory = Environment.GetEnvironmentVariable("AEVARETH_RESULT_PREVIEW_DIR");
+            bool retain = !string.IsNullOrEmpty(directory);
+            if (!retain) directory = Path.GetTempPath();
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, retain ? (victory ? "victory-xp.png" : "defeat-xp.png") : "result-preview-" + Guid.NewGuid().ToString("N") + ".png");
+            Texture2D readback = null;
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(Root + "Scenes/Battle/Battle.unity", OpenSceneMode.Single);
+                var screen = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var canvas = screen.GetComponent<Canvas>();
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/flampio.asset");
+                screen.PreviewBattle(map, map.EncounterPool[0], monster, true);
+                screen.PreviewResultModal(monster, 2, victory);
+                int halfway = (MonsterGrowth.ExperienceForLevel(2) + MonsterGrowth.ExperienceForLevel(3)) / 2;
+                typeof(BattleScreen).GetMethod("SetResultExperience", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(screen, new object[] { halfway, 2 });
+                var render = Type.GetType("Aevareth.Editor.StartupSceneBuilder, Aevareth.Editor").GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic);
+                render.Invoke(null, new object[] { canvas, canvas.worldCamera, Width, Height, path, null });
+                readback = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                Assert.That(readback.LoadImage(File.ReadAllBytes(path)), Is.True);
+                Assert.That(readback.width, Is.EqualTo(Width));
+                Assert.That(readback.height, Is.EqualTo(Height));
+                Assert.That(screen.GetComponentsInChildren<UnityEngine.UI.Text>(true).Single(t => t.name == "Result Current Level").text, Is.EqualTo("2"));
+                Assert.That(screen.GetComponentsInChildren<UnityEngine.UI.Text>(true).Single(t => t.name == "Result Next Level").text, Is.EqualTo("3"));
+            }
+            finally
+            {
+                if (readback != null) UnityEngine.Object.DestroyImmediate(readback);
+                if (!retain && File.Exists(path)) File.Delete(path);
+                if (previousScenes.Any(setup => setup.isLoaded && !string.IsNullOrEmpty(setup.path)))
+                    EditorSceneManager.RestoreSceneManagerSetup(previousScenes);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void NativeBattlePreviewPaintsUnobscuredTerrainWithAndWithoutTheItemDrawer(bool itemsOpen)

@@ -15,7 +15,15 @@ namespace Aevareth.UI
         [SerializeField] private Sprite _victoryTitleSprite, _defeatTitleSprite;
         [SerializeField] private Text _resultFallbackTitle;
         [SerializeField] private RectTransform _resultArtViewport;
-        [SerializeField] private Image _resultMonsterArt;
+        [SerializeField] private Image _resultMonsterArt, _resultEvolutionArt;
+        [SerializeField] private Text _resultCurrentLevel, _resultNextLevel, _resultProgressionCue;
+        [SerializeField] private RectTransform _resultExperienceFill;
+        [SerializeField] private CanvasGroup _resultProgressionGroup;
+        [SerializeField] private ProgressionCelebrationGraphic _resultCelebration;
+        [SerializeField, Min(.1f)] private float _resultLevelPulseSeconds = .8f;
+        private Color _resultPortraitColor, _resultEvolutionColor;
+        private Vector3 _resultPortraitScale, _resultEvolutionScale, _resultLevelScale;
+        private bool _resultMotionCaptured;
         [SerializeField] private CommerceUiTheme _resultArtTheme;
         [SerializeField, Range(.1f, 1f)] private float _resultMonsterFit = .9f;
         [SerializeField] private Text _resultMonsterName, _resultPoints;
@@ -71,7 +79,8 @@ namespace Aevareth.UI
             if (_playerMonster != null && _world != null)
             {
                 int level = _world.Progress.GetMonsterLevel(_playerMonster.Id);
-                SetText(_resultMonsterName, _playerMonster.DisplayName + "  LV. " + level);
+                SetText(_resultMonsterName, _playerMonster.DisplayName);
+                SetResultExperience(_world.Progress.GetMonsterExperience(_playerMonster.Id), level);
                 if (_resultMonsterArt != null)
                 {
                     _resultMonsterArt.sprite = defeat ? _playerMonster.GetBackForLevel(level) : _playerMonster.GetFrontForLevel(level);
@@ -83,6 +92,8 @@ namespace Aevareth.UI
             else
             {
                 SetText(_resultMonsterName, string.Empty);
+                SetText(_resultCurrentLevel, string.Empty);
+                SetText(_resultNextLevel, string.Empty);
                 SetText(_resultPoints, "0");
                 if (_resultMonsterArt != null) _resultMonsterArt.enabled = false;
                 foreach (var button in _resultStatButtons) if (button != null) button.interactable = false;
@@ -116,10 +127,83 @@ namespace Aevareth.UI
             }
         }
 
-        private void FitResultMonsterArt()
+        private void SetResultExperience(int experience, int level)
         {
-            if (_resultMonsterArt == null || _resultMonsterArt.sprite == null || _resultArtViewport == null) return;
-            Sprite sprite = _resultMonsterArt.sprite;
+            bool cap = level >= MonsterGrowth.MaxLevel;
+            int start = MonsterGrowth.ExperienceForLevel(level);
+            int span = cap ? 0 : MonsterGrowth.ExperienceForLevel(level + 1) - start;
+            SetText(_resultCurrentLevel, level.ToString());
+            SetText(_resultNextLevel, cap ? "MAX" : (level + 1).ToString());
+            if (_resultExperienceFill != null)
+                _resultExperienceFill.anchorMax = new Vector2(cap ? 1f : Mathf.Clamp01((float)(experience - start) / Math.Max(1, span)), 1f);
+        }
+
+        private void CaptureResultMotion()
+        {
+            if (_resultMonsterArt != null) { _resultPortraitColor = _resultMonsterArt.color; _resultPortraitScale = _resultMonsterArt.rectTransform.localScale; }
+            if (_resultEvolutionArt != null) { _resultEvolutionColor = _resultEvolutionArt.color; _resultEvolutionScale = _resultEvolutionArt.rectTransform.localScale; }
+            if (_resultCurrentLevel != null) _resultLevelScale = _resultCurrentLevel.rectTransform.localScale;
+            _resultMotionCaptured = true;
+        }
+
+        private void ResetResultMotion()
+        {
+            if (!_resultMotionCaptured) return;
+            if (_resultMonsterArt != null) { _resultMonsterArt.color = _resultPortraitColor; _resultMonsterArt.rectTransform.localScale = _resultPortraitScale; }
+            if (_resultEvolutionArt != null) { _resultEvolutionArt.color = _resultEvolutionColor; _resultEvolutionArt.rectTransform.localScale = _resultEvolutionScale; _resultEvolutionArt.enabled = false; }
+            if (_resultCurrentLevel != null) _resultCurrentLevel.rectTransform.localScale = _resultLevelScale;
+            SetText(_resultProgressionCue, string.Empty);
+            if (_resultCelebration != null) _resultCelebration.gameObject.SetActive(false);
+            _resultMotionCaptured = false;
+        }
+
+        private void UpdateResultProgression(float levelElapsed)
+        {
+            if (_progressionController == null) return;
+            SetResultExperience(_progressionController.DisplayedExperience, _progressionController.DisplayedLevel);
+            var phase = _progressionController.Phase;
+            SetText(_resultProgressionCue, phase == ProgressionPhase.LevelUp ? "LEVEL UP!" :
+                phase == ProgressionPhase.Evolution ? "EVOLVING" :
+                phase == ProgressionPhase.EvolutionComplete ? "EVOLUTION COMPLETE!" :
+                phase == ProgressionPhase.SkillUnlocked ? "NEW SKILL: " + _progressionController.DisplayedSkills : string.Empty);
+            if (_resultCelebration != null)
+            {
+                bool celebrating = phase == ProgressionPhase.LevelUp || phase == ProgressionPhase.Evolution;
+                _resultCelebration.gameObject.SetActive(celebrating);
+                if (celebrating) _resultCelebration.SetFrame(_progressionController.DisplayedElement,
+                    _progressionController.CelebrationProgress, phase == ProgressionPhase.Evolution, _progressionController.ReducedMotion);
+            }
+            if (_resultCurrentLevel != null)
+            {
+                float pulse = phase == ProgressionPhase.LevelUp && !AevarethUiPreferences.ReducedMotion
+                    ? Mathf.Sin(Mathf.Clamp01(levelElapsed / Mathf.Max(.1f, _resultLevelPulseSeconds)) * Mathf.PI) : 0f;
+                _resultCurrentLevel.rectTransform.localScale = _resultLevelScale * (1f + pulse * .22f);
+            }
+            if (_resultMonsterArt != null && _progressionController.DisplayedPortrait != null)
+            {
+                if (_resultMonsterArt.sprite != _progressionController.DisplayedPortrait)
+                { _resultMonsterArt.sprite = _progressionController.DisplayedPortrait; FitResultMonsterArt(_resultMonsterArt); }
+                _resultMonsterArt.enabled = true;
+                _resultMonsterArt.color = new Color(_resultPortraitColor.r, _resultPortraitColor.g, _resultPortraitColor.b, _resultPortraitColor.a * _progressionController.PortraitOpacity);
+                _resultMonsterArt.rectTransform.localScale = _resultPortraitScale * _progressionController.PortraitScale;
+            }
+            if (_resultEvolutionArt != null)
+            {
+                Sprite next = _progressionController.TransitionPortrait;
+                if (next != null && _resultEvolutionArt.sprite != next)
+                { _resultEvolutionArt.sprite = next; FitResultMonsterArt(_resultEvolutionArt); }
+                _resultEvolutionArt.enabled = next != null;
+                _resultEvolutionArt.color = new Color(_resultEvolutionColor.r, _resultEvolutionColor.g, _resultEvolutionColor.b, _resultEvolutionColor.a * _progressionController.TransitionOpacity);
+                _resultEvolutionArt.rectTransform.localScale = _resultEvolutionScale * _progressionController.TransitionScale;
+            }
+        }
+
+        private void FitResultMonsterArt() { FitResultMonsterArt(_resultMonsterArt); FitResultMonsterArt(_resultEvolutionArt); }
+
+        private void FitResultMonsterArt(Image art)
+        {
+            if (art == null || art.sprite == null || _resultArtViewport == null) return;
+            Sprite sprite = art.sprite;
             Rect visible = _resultArtTheme != null ? _resultArtTheme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1);
             if (visible.width <= 0f || visible.height <= 0f) visible = new Rect(0, 0, 1, 1);
             Vector2 area = _resultArtViewport.rect.size;
@@ -127,7 +211,7 @@ namespace Aevareth.UI
             Vector2 pixels = sprite.rect.size;
             float scale = Mathf.Min(area.x * _resultMonsterFit / (pixels.x * visible.width),
                 area.y * _resultMonsterFit / (pixels.y * visible.height));
-            RectTransform rect = _resultMonsterArt.rectTransform;
+            RectTransform rect = art.rectTransform;
             rect.anchorMin = rect.anchorMax = Vector2.zero;
             rect.pivot = new Vector2(visible.center.x, visible.yMin);
             rect.anchoredPosition = new Vector2(area.x * .5f, area.y * .04f);
@@ -149,7 +233,8 @@ namespace Aevareth.UI
             if (_progressionController != null) _progressionController.Hide();
             if (_resultTitleArtwork != null) { _resultTitleArtwork.sprite = victory ? _victoryTitleSprite : _defeatTitleSprite; _resultTitleArtwork.enabled = true; }
             if (_resultFallbackTitle != null) _resultFallbackTitle.gameObject.SetActive(false);
-            SetText(_resultMonsterName, monster.DisplayName + "  LV. " + level);
+            SetText(_resultMonsterName, monster.DisplayName);
+            SetResultExperience(MonsterGrowth.ExperienceForLevel(level), level);
             if (_resultMonsterArt != null) { _resultMonsterArt.sprite = victory ? monster.GetFrontForLevel(level) : monster.GetBackForLevel(level); _resultMonsterArt.enabled = true; }
             var stats = MonsterStats.For(monster, level);
             string[] values = { stats.Offence.ToString(), stats.Defence.ToString(), stats.MaxHp.ToString(), (stats.CriticalChance * 100f).ToString("0.#") + "%" };

@@ -37,6 +37,16 @@ namespace Aevareth.UI
         public int DisplayedStage { get; private set; }
         public int CurrentIndex { get; private set; }
         public int ParticipantCount => _records.Count;
+        public float CelebrationProgress { get; private set; }
+        public MapElement DisplayedElement => Current != null ? Current.Element : default;
+        public string DisplayedSkills => _skills != null ? _skills.text : string.Empty;
+        // Other authored views can mirror the existing transition without running a second sequence.
+        public Sprite DisplayedPortrait => _portrait != null ? _portrait.sprite : null;
+        public Sprite TransitionPortrait => _afterPortrait != null && _afterPortrait.gameObject.activeSelf ? _afterPortrait.sprite : null;
+        public float PortraitOpacity => _portrait != null ? _portrait.color.a : 1f;
+        public float TransitionOpacity => TransitionPortrait != null ? _afterPortrait.color.a : 0f;
+        public float PortraitScale => _portrait != null ? _portrait.rectTransform.localScale.x : 1f;
+        public float TransitionScale => TransitionPortrait != null ? _afterPortrait.rectTransform.localScale.x : 1f;
         public Selectable CompletionFocus { private get; set; }
         public bool IsPlaying => Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.Summary;
         public bool ReducedMotion => AevarethUiPreferences.ReducedMotion;
@@ -160,7 +170,7 @@ namespace Aevareth.UI
                     SetPhase(ProgressionPhase.EvolutionComplete, "Evolution Complete!");
                     Set(_skills, record.DisplayName + " · " + StageName(evolution.Stage) + "\nForm bonus: 5 points · " + record.FreeStatPoints + " total available");
                     _advanceRequested = false;
-                    if (_advance != null && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_advance.gameObject);
+                    if (_advance != null && _advance.IsInteractable() && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_advance.gameObject);
                     while (!_advanceRequested) yield return null;
                 }
                 Set(_skills, record.NewSkills.Count > 0 ? "Learned: " + SkillNames(record.NewSkills) : "Your learned skills and equipment are preserved.");
@@ -264,6 +274,7 @@ namespace Aevareth.UI
         }
         private void Celebrate(MapElement element, float t, bool evolution)
         {
+            CelebrationProgress = t;
             if (_effects != null) { _effects.gameObject.SetActive(true); _effects.SetFrame(element, t, evolution, ReducedMotion); }
             float wave = ReducedMotion ? 0 : Mathf.Sin(Mathf.SmoothStep(0f, 1f, t) * Mathf.PI);
             if (_portrait != null) _portrait.rectTransform.localScale = Vector3.one * (1f + wave * (evolution ? .045f : .075f));

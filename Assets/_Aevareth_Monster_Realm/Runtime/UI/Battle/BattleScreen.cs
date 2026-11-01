@@ -154,6 +154,8 @@ namespace Aevareth.UI
             }
             StopAllCoroutines();
             _resultSequence = null;
+            ResetResultMotion();
+            if (_resultProgressionGroup != null) { _resultProgressionGroup.alpha = 1f; _resultProgressionGroup.interactable = true; _resultProgressionGroup.blocksRaycasts = true; }
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             ResetResultEntrance();
             if (!_initialized) return;
@@ -700,29 +702,46 @@ namespace Aevareth.UI
                 if (label != null) label.text = _battle != null && !_battle.Victory && NeedsFarmRecovery() ? "BACK TO HOME" : "CONTINUE";
             }
             if (_resultSequence != null) { StopCoroutine(_resultSequence); _resultSequence = null; }
+            ResetResultMotion();
+            PresentResultModal();
             if (_progressionController != null && _resolved && _battle != null && _battle.Victory &&
                 _world.LastBattleProgression.Count > 0)
             {
                 _progressionController.CompletionFocus = _returnButton;
+                if (_resultProgressionGroup != null)
+                { _resultProgressionGroup.alpha = 0f; _resultProgressionGroup.interactable = false; _resultProgressionGroup.blocksRaycasts = false; }
                 _progressionController.Present(_world.LastBattleProgression, !_growthPresented && Application.isPlaying);
                 _growthPresented = true;
                 if (_progressionController.IsPlaying && Application.isPlaying && isActiveAndEnabled)
                 {
-                    if (_resultCard != null) _resultCard.SetActive(false);
-                    if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(true);
-                    _resultSequence = StartCoroutine(ShowResultAfterProgression());
+                    CaptureResultMotion();
+                    UpdateResultProgression(0f);
+                    _resultSequence = StartCoroutine(ShowResultProgression());
                     return;
                 }
                 _progressionController.gameObject.SetActive(false);
             }
             else if (_progressionController != null) _progressionController.Hide();
-            PresentResultModal();
         }
 
-        private IEnumerator ShowResultAfterProgression()
+        private IEnumerator ShowResultProgression()
         {
-            while (_progressionController != null && _progressionController.IsPlaying) yield return null;
+            float levelElapsed = 0f, evolutionCompleteElapsed = 0f;
+            while (_progressionController != null && _progressionController.IsPlaying)
+            {
+                if (_progressionController.Phase == ProgressionPhase.LevelUp) levelElapsed += Time.unscaledDeltaTime;
+                else levelElapsed = 0f;
+                if (_progressionController.Phase == ProgressionPhase.EvolutionComplete)
+                {
+                    evolutionCompleteElapsed += Time.unscaledDeltaTime;
+                    if (evolutionCompleteElapsed >= .4f) _progressionController.Continue();
+                }
+                else evolutionCompleteElapsed = 0f;
+                UpdateResultProgression(levelElapsed);
+                yield return null;
+            }
             _resultSequence = null;
+            ResetResultMotion();
             if (_progressionController != null) _progressionController.gameObject.SetActive(false);
             PresentResultModal();
         }

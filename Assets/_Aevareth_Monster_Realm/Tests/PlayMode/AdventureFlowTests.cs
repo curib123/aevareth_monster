@@ -1044,6 +1044,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
             Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_defeat"));
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetBackForLevel(2)));
+            Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("2"));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("3"));
             Assert.That(FindText("Result Available Points").text, Is.EqualTo("1"));
             yield return Click(FindButton("Result Add Defence"));
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation("flampio").Defence, Is.EqualTo(1));
@@ -1404,19 +1407,51 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator VictoryShowsCommittedProgressionBeforeTheNewResultModal()
+        public IEnumerator VictoryAnimatesExperienceAndLevelInsideResultModal()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(41) - 1;
             File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return WinCurrentBattle();
             var progression = SceneComponent<ProgressionSequenceController>();
-            Assert.That(progression.IsPlaying, Is.True, "The existing committed progression sequence should play first.");
-            Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.False);
-            progression.SkipAnimation();
-            yield return WaitFor(() => FindObject("Battle Result Card").activeInHierarchy,
-                "The result modal should open when progression completes.");
-            Assert.That(FindText("Result Monster Name").text, Does.Contain("LV. 41"));
+            Assert.That(progression.IsPlaying, Is.True);
+            Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True, "Progression plays within the result card.");
+            Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("40"));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("41"));
+            yield return WaitFor(() => FindText("Result Current Level").text == "41", "The current level updates after the XP bar fills.");
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("42"));
+            yield return FinishResultProgression();
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("41"));
+            Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator EvolutionTransitionsTheResultPortraitOverFourSeconds()
+        {
+            int initialExperience = MonsterGrowth.ExperienceForLevel(40) - 1;
+            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            yield return OpenWildBattle(MapElement.Grass);
+            var monster = ActiveDefinition();
+            var before = monster.GetFrontForLevel(39);
+            var after = monster.GetFrontForLevel(40);
+            Assert.That(after, Is.Not.SameAs(before));
+            yield return WinCurrentBattle();
+            var progression = SceneComponent<ProgressionSequenceController>();
+            yield return WaitFor(() => progression.Phase == ProgressionPhase.Evolution, "The committed evolution should animate in the result card.");
+            float began = Time.realtimeSinceStartup;
+            Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True);
+            Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(before));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("40"));
+            yield return new WaitForSecondsRealtime(2f);
+            var incoming = FindImage("Result Evolution Art");
+            Assert.That(incoming.sprite, Is.SameAs(after));
+            Assert.That(incoming.color.a, Is.GreaterThan(0f).And.LessThan(1f), "Both stages blend in the same portrait socket.");
+            yield return WaitFor(() => progression.Phase == ProgressionPhase.EvolutionComplete, "The evolved form should finish automatically.");
+            Assert.That(Time.realtimeSinceStartup - began, Is.InRange(3f, 5f));
+            yield return WaitFor(() => !progression.IsPlaying, "Evolution should finish without a second Continue action.");
+            Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(after));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("41"));
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
         }
 
@@ -1429,6 +1464,9 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.GreaterThan(initialExperience));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("40"), "XP below the next threshold must not change the current level.");
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("41"));
+            Assert.That(FindImage("Result Experience Fill").rectTransform.anchorMax.x, Is.GreaterThan(0f).And.LessThan(1f));
             Assert.That(FindObject("Battle Result Content").GetComponent<Image>(), Is.Not.Null);
             Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
             var progress = AppRoot.Instance.World.Progress;
