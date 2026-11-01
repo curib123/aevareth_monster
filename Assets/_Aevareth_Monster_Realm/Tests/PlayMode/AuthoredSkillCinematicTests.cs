@@ -203,6 +203,59 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest] public IEnumerator WorldSfxVolumeChangesImmediatelyScaleActiveSkillVoicesWithoutUnmuting()
+        {
+            string key = AevarethUiPreferences.WorldSfxVolumeKey;
+            bool existed = PlayerPrefs.HasKey(key); float previous = PlayerPrefs.GetFloat(key);
+            string muteKey = AevarethUiPreferences.MutedKey;
+            bool muteExisted = PlayerPrefs.HasKey(muteKey); int previousMute = PlayerPrefs.GetInt(muteKey);
+            var audio = Rect("Skill volume test", _root.transform).gameObject.AddComponent<AudioSource>();
+            audio.playOnAwake = false; audio.volume = .5f;
+            var voices = new[] { audio, Rect("Release voice", audio.transform).gameObject.AddComponent<AudioSource>(),
+                Rect("Impact voice", audio.transform).gameObject.AddComponent<AudioSource>() };
+            typeof(BattleCinematicPlayer).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, voices);
+            typeof(BattleCinematicPlayer).GetField("_audio", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, audio);
+            var charge = AudioClip.Create("Volume charge", 22050, 1, 22050, false);
+            var prototype = _catalog.Find(_skill.Id);
+            prototype.Configure(_skill, prototype.Graphic, null, null, charge, null, null, 1f);
+            IEnumerator cast = null;
+            try
+            {
+                AevarethUiPreferences.WorldSfxVolume = 1f;
+                _player.Muted = false;
+                cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+                Assert.That(cast.MoveNext(), Is.True);
+                float fullVolume = .5f * BattleSoundMix.Sample(_skill, 0, false).y;
+                Assert.That(audio.volume, Is.EqualTo(fullVolume).Within(.00001f));
+                AevarethUiPreferences.WorldSfxVolume = .25f;
+                Assert.That(audio.volume, Is.EqualTo(fullVolume * .25f).Within(.00001f), "Changing settings affects a cue already playing.");
+                AevarethUiPreferences.WorldSfxVolume = 0f;
+                Assert.That(audio.volume, Is.Zero.Within(.00001f));
+                AevarethUiPreferences.WorldSfxVolume = .6f;
+                Assert.That(audio.volume, Is.EqualTo(fullVolume * .6f).Within(.00001f));
+                _player.Muted = true;
+                AevarethUiPreferences.WorldSfxVolume = 1f;
+                foreach (var voice in voices) Assert.That(voice.mute, Is.True, "Adjusting volume must not unmute the voices.");
+                _player.Configure(_catalog, _arena, _arena, true);
+                AevarethUiPreferences.Muted = false;
+                foreach (var voice in voices) Assert.That(voice.mute, Is.False, "The shared sound setting reaches the skill voices.");
+                AevarethUiPreferences.Muted = true;
+                foreach (var voice in voices) Assert.That(voice.mute, Is.True);
+                yield return null;
+            }
+            finally
+            {
+                (cast as System.IDisposable)?.Dispose();
+                _player.ResetPresentation();
+                Object.DestroyImmediate(charge);
+                AevarethUiPreferences.WorldSfxVolume = existed ? previous : .8f;
+                if (!existed) PlayerPrefs.DeleteKey(key);
+                AevarethUiPreferences.Muted = muteExisted && previousMute != 0;
+                if (!muteExisted) PlayerPrefs.DeleteKey(muteKey);
+                PlayerPrefs.Save();
+            }
+        }
+
         private static RectTransform Rect(string name, Transform parent)
         {
             var child = new GameObject(name, typeof(RectTransform)); var rect = (RectTransform)child.transform;

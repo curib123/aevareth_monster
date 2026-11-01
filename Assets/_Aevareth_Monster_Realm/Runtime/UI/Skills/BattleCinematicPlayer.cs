@@ -47,6 +47,7 @@ namespace Aevareth.UI
         private Button _boundMotion;
         [SerializeField] private AudioSource[] _voices;
         private float _baseVoiceVolume;
+        private float _worldSfxVolume = 1f;
         private float[] _voiceLevels;
         private int[] _voicePhases;
         public BattleSkillPresentationCatalog Catalog => _catalog;
@@ -412,7 +413,7 @@ namespace Aevareth.UI
             int index = phase == 0 || phase == 4 ? 0 : phase == 1 ? 1 : 2;
             _voiceLevels[index] = _baseVoiceVolume * mix.y;
             _voicePhases[index] = phase;
-            voice.volume = _voiceLevels[index];
+            voice.volume = _voiceLevels[index] * _worldSfxVolume;
             voice.Play();
         }
 
@@ -455,8 +456,20 @@ namespace Aevareth.UI
                 // independent voice through recovery, even when the recovery cue overlaps it.
                 float gain = _voicePhases[i] == 0 ? 1f - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.27f, .53f, canonicalTime)) :
                     _voicePhases[i] == 1 ? Mathf.Lerp(1f, .2f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.53f, .72f, canonicalTime))) : 1f;
-                _voices[i].volume = _voiceLevels[i] * gain;
+                _voices[i].volume = _voiceLevels[i] * gain * _worldSfxVolume;
             }
+        }
+
+        private void RefreshAudioPreferences()
+        {
+            _worldSfxVolume = AevarethUiPreferences.WorldSfxVolume;
+            if (_persistPreferences && _muted != AevarethUiPreferences.Muted)
+            {
+                _muted = AevarethUiPreferences.Muted;
+                SetVoiceMute(_muted);
+                RefreshLabels();
+            }
+            if (IsPlaying && _active != null) ApplyVoiceEnvelopes(_active.CanonicalTime(NormalizedTime));
         }
 
         private void SetVoiceMute(bool value)
@@ -502,6 +515,8 @@ namespace Aevareth.UI
                 _muted = PlayerPrefs.GetInt(MutedPreference, 0) != 0;
                 _reducedMotion = PlayerPrefs.GetInt(MotionPreference, 0) != 0;
             }
+            AevarethUiPreferences.Changed += RefreshAudioPreferences;
+            _worldSfxVolume = AevarethUiPreferences.WorldSfxVolume;
             SetVoiceMute(_muted);
             BindButtons();
             RefreshLabels();
@@ -509,6 +524,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            AevarethUiPreferences.Changed -= RefreshAudioPreferences;
             UnbindButtons();
             ResetPresentation();
         }
