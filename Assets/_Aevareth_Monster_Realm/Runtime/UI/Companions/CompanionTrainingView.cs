@@ -145,7 +145,7 @@ namespace Aevareth.UI
             { Focus(_close); return; }
             if (_lastFocus == focused) return;
             _lastFocus = focused;
-            Reveal(focused.transform as RectTransform);
+            if (!CommerceUi.PointerIsPressed()) Reveal(focused.transform as RectTransform);
         }
 
         public void ApplyLayout()

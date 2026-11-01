@@ -230,6 +230,7 @@ namespace Aevareth.UI
             }
             if (_lastFocus == focused) return;
             _lastFocus = focused;
+            if (CommerceUi.PointerIsPressed()) return;
             foreach (Row row in _rows)
                 if (row.Button != null && (row.Button.gameObject == focused ||
                     (row.TrainingButton != null && row.TrainingButton.gameObject == focused)))

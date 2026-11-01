@@ -6,6 +6,7 @@ using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 namespace Aevareth.Tests.PlayMode
@@ -22,6 +23,10 @@ namespace Aevareth.Tests.PlayMode
             var scroll=view.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products");
             var products=scroll.content.GetComponentsInChildren<Button>();Assert.That(products.Length,Is.EqualTo(10));
             Assert.That(products.All(p=>p.GetComponentsInChildren<Graphic>().Any(g=>g.GetType().Name=="PrismIconGraphic")),Is.True);
+            Canvas.ForceUpdateCanvases();
+            float top=scroll.content.anchoredPosition.y;
+            scroll.OnScroll(new PointerEventData(EventSystem.current){scrollDelta=Vector2.down});
+            Assert.That(scroll.content.anchoredPosition.y-top,Is.GreaterThan(20f),"One wheel step moves the authored product list by a useful amount.");
             scroll.verticalNormalizedPosition=0;yield return null;
             Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.01f),"Touch scrolling must remain in place until focus changes.");
             yield return Click(ActiveCommerceButton("BattleItem_prism-psychic"));

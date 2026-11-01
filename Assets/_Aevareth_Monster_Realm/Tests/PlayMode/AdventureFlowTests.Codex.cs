@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
@@ -17,6 +18,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
         [UnityTest] public IEnumerator RestoredStagesAppearInHomeAndCodexWithoutChangingProgress()
@@ -207,6 +209,90 @@ namespace Aevareth.Tests.PlayMode
             yield return PressCollectionKey(Key.Escape);Assert.That(CodexValue("IsOpen"),Is.False);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
+        [UnityTest] public IEnumerator CodexPointerPressDoesNotRevealFocusDuringMouseInteraction() => PointerFocusDoesNotInterruptScroll(false);
+        [UnityTest] public IEnumerator CodexPointerPressDoesNotRevealFocusDuringTouchInteraction() => PointerFocusDoesNotInterruptScroll(true);
+
+        [UnityTest] public IEnumerator CodexMouseDragOnAnInteractiveCardScrollsWithoutOpeningIt() => DragCodexCardWithoutOpening(false);
+        [UnityTest] public IEnumerator CodexTouchDragOnAnInteractiveCardScrollsWithoutOpeningIt() => DragCodexCardWithoutOpening(true);
+
+        private IEnumerator DragCodexCardWithoutOpening(bool touch)
+        {
+            File.WriteAllText(WorldPath,"{\"version\":10}");
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            var scroll=FindComponent<ScrollRect>("Codex Monster Scroll");
+            scroll.StopMovement();scroll.verticalNormalizedPosition=.65f;Canvas.ForceUpdateCanvases();yield return null;
+            var canvas=scroll.GetComponentInParent<Canvas>();
+            var viewportCorners=new Vector3[4];scroll.viewport.GetWorldCorners(viewportCorners);
+            Vector2 viewMin=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,viewportCorners[0]);
+            Vector2 viewMax=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,viewportCorners[2]);
+            Vector2 start=default;bool found=false;
+            foreach(var card in CodexView().GetComponentsInChildren<MonsterCodexCard>(false))
+            {
+                var corners=new Vector3[4];((RectTransform)card.transform).GetWorldCorners(corners);
+                Vector2 low=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,corners[0]);
+                Vector2 high=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,corners[2]);
+                float left=Mathf.Max(low.x,viewMin.x),right=Mathf.Min(high.x,viewMax.x);
+                float bottom=Mathf.Max(low.y,viewMin.y),top=Mathf.Min(high.y,viewMax.y);
+                if(right-left<10||top-bottom<10)continue;
+                var point=new Vector2((left+right)*.5f,(bottom+top)*.5f);
+                if(viewMax.y-point.y<30)continue;
+                var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},hits);
+                if(hits.Count==0||ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject)!=card.Button.gameObject)continue;
+                start=point;found=true;break;
+            }
+            Assert.That(found,Is.True,"An interactive card must be reachable through the actual UI raycaster.");
+            Vector2 end=start+Vector2.up*Mathf.Min(120,viewMax.y-start.y-5);
+            if(touch)_scrollTouch=InputSystem.AddDevice<Touchscreen>();
+            else { InputSystem.QueueStateEvent(_mouse,new MouseState{position=start});yield return null; }
+            scroll.StopMovement();float before=scroll.content.anchoredPosition.y;
+            if(touch)InputSystem.QueueStateEvent(_scrollTouch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Began,position=start});
+            else InputSystem.QueueStateEvent(_mouse,new MouseState{position=start}.WithButton(MouseButton.Left));
+            yield return null;
+            for(int i=1;i<=4;i++)
+            {
+                Vector2 position=Vector2.Lerp(start,end,i/4f);
+                if(touch)InputSystem.QueueStateEvent(_scrollTouch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Moved,position=position});
+                else InputSystem.QueueStateEvent(_mouse,new MouseState{position=position}.WithButton(MouseButton.Left));
+                yield return null;
+            }
+            if(touch)InputSystem.QueueStateEvent(_scrollTouch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Ended,position=end});
+            else InputSystem.QueueStateEvent(_mouse,new MouseState{position=end});
+            yield return null;
+            Assert.That(scroll.content.anchoredPosition.y,Is.GreaterThan(before+2),"Dragging an interactive row must scroll the list.");
+            Assert.That(CodexValue("IsDetailOpen"),Is.False,"A swipe must not open the card it started on.");
+        }
+
+        private IEnumerator PointerFocusDoesNotInterruptScroll(bool touch)
+        {
+            File.WriteAllText(WorldPath,"{\"version\":10}");
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            var scroll=FindComponent<ScrollRect>("Codex Monster Scroll");
+            var cards=CodexView().GetComponentsInChildren<MonsterCodexCard>(false);
+            Assert.That(cards.Length,Is.GreaterThan(1));
+            scroll.StopMovement();scroll.verticalNormalizedPosition=.5f;Canvas.ForceUpdateCanvases();yield return null;
+            var point=new Vector2(-20,-20);
+            if(touch)
+            {
+                _scrollTouch=InputSystem.AddDevice<Touchscreen>();
+                InputSystem.QueueStateEvent(_scrollTouch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Began,position=point});
+            }
+            else InputSystem.QueueStateEvent(_mouse,new MouseState{position=point}.WithButton(MouseButton.Left));
+            yield return null;
+            scroll.StopMovement();scroll.verticalNormalizedPosition=.5f;Canvas.ForceUpdateCanvases();
+            float offset=scroll.content.anchoredPosition.y;
+            EventSystem.current.SetSelectedGameObject(cards.Last().Button.gameObject);
+            yield return null;
+            Assert.That(scroll.content.anchoredPosition.y,Is.EqualTo(offset).Within(.5f),"Pointer-driven focus must not jump the list while a swipe is beginning.");
+            if(touch)InputSystem.QueueStateEvent(_scrollTouch,new TouchState{touchId=1,phase=UnityEngine.InputSystem.TouchPhase.Ended,position=point});
+            else InputSystem.QueueStateEvent(_mouse,new MouseState{position=point});
+            yield return null;
+            EventSystem.current.SetSelectedGameObject(cards.First().Button.gameObject);
+            yield return null;
+            Assert.That(scroll.verticalNormalizedPosition,Is.GreaterThan(.95f),"Non-pointer focus must still reveal an off-screen card.");
+        }
+
         private static IEnumerator RevealCodexEntry(string id)
         {EventSystem.current.SetSelectedGameObject(FindButton("CodexEntry_"+id).gameObject);yield return null;yield return null;Canvas.ForceUpdateCanvases();}
         private IEnumerator ClickCodexControl(Selectable control)

@@ -124,7 +124,7 @@ namespace Aevareth.UI
             if(focus!=_lastFocus||_revealedLayout!=_layoutVersion)
             {
                 _lastFocus=focus;_revealedLayout=_layoutVersion;
-                var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null)CommerceUi.Reveal(scroll,focus);
+                var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null&&!CommerceUi.PointerIsPressed())CommerceUi.Reveal(scroll,focus);
             }
         }
         public void OnCancel(BaseEventData data){if(_openedFrame!=Time.frameCount)Back();data.Use();}

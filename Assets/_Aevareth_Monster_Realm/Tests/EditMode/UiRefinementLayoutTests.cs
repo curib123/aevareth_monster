@@ -56,11 +56,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(codex.IsDetailOpen,Is.True);
             var scroll=Read<ScrollRect>(codex,"_detailScroll");var skills=Read<SkillCardPanel[]>(codex,"_skillPanels");
             Assert.That(skills.Length,Is.GreaterThanOrEqualTo(100),"The long canonical archive must be present.");
+            var visibleSkills=skills.Where(skill=>skill!=null&&skill.gameObject.activeSelf).ToArray();
+            Assert.That(visibleSkills.Length,Is.GreaterThan(1),"The selected monster's progression must be visible.");
             Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
             scroll.StopMovement();scroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();
             Rect bounds=RelativeRect(scroll.viewport,scroll.content);
             Assert.That(bounds.yMin,Is.EqualTo(scroll.viewport.rect.yMin).Within(4),"Native scroll must reach its bottom.");
-            Rect last=RelativeRect(scroll.viewport,(RectTransform)skills.Last().transform);
+            Rect last=RelativeRect(scroll.viewport,(RectTransform)visibleSkills.Last().transform);
             Assert.That(last.Overlaps(scroll.viewport.rect),Is.True,"The final skill must be physically reachable through the viewport.");
             scroll.verticalNormalizedPosition=1;Canvas.ForceUpdateCanvases();
             bounds=RelativeRect(scroll.viewport,scroll.content);

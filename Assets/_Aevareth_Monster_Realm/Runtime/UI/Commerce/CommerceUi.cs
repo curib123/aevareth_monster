@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Aevareth.UI
@@ -73,7 +74,7 @@ namespace Aevareth.UI
         public static ScrollRect Scroll(string name,Transform parent,float left,float bottom,float right,float top,out RectTransform content)
         {
             var root=Rect(name,parent,left,bottom,right,top);var hit=root.gameObject.AddComponent<Image>();hit.color=Color.clear;
-            root.gameObject.AddComponent<RectMask2D>();var scroll=root.gameObject.AddComponent<ScrollRect>();scroll.viewport=root;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;
+            root.gameObject.AddComponent<RectMask2D>();var scroll=root.gameObject.AddComponent<ScrollRect>();scroll.viewport=root;scroll.horizontal=false;scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=55f;
             content=Rect("Content",root);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);scroll.content=content;return scroll;
         }
 #endif
@@ -91,6 +92,18 @@ namespace Aevareth.UI
             for(int i=0;i<list.Count;i++)list[i].navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnUp=list[(i+list.Count-1)%list.Count],selectOnLeft=list[i] is Slider?null:list[(i+list.Count-1)%list.Count],selectOnDown=list[(i+1)%list.Count],selectOnRight=list[i] is Slider?null:list[(i+1)%list.Count]};
         }
         public static void Focus(Selectable control) { if(EventSystem.current!=null&&control!=null&&control.IsActive()&&control.IsInteractable())EventSystem.current.SetSelectedGameObject(control.gameObject); }
+        internal static bool PointerIsPressed()
+        {
+            foreach(var device in InputSystem.devices)
+            {
+                if(device is Touchscreen touchscreen)
+                {
+                    foreach(var touch in touchscreen.touches)if(touch.press.isPressed)return true;
+                }
+                else if(device is Pointer pointer&&pointer.press.isPressed)return true;
+            }
+            return false;
+        }
         public static void Reveal(ScrollRect scroll,GameObject focus)
         {
             if(scroll==null||focus==null||!focus.transform.IsChildOf(scroll.content))return;

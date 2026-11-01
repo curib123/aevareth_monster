@@ -616,7 +616,7 @@ namespace Aevareth.UI
             if(focus!=_lastFocus)
             {
                 _lastFocus=focus;
-                if(focus!=null)RevealFocus(IsDetailOpen?_detailScroll:_monsterScroll,focus.transform as RectTransform);
+                if(focus!=null&&!CommerceUi.PointerIsPressed())RevealFocus(IsDetailOpen?_detailScroll:_monsterScroll,focus.transform as RectTransform);
             }
         }
         private void ConfigureNavigation()

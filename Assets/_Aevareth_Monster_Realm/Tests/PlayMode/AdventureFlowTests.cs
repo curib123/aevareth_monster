@@ -59,7 +59,7 @@ namespace Aevareth.Tests.PlayMode
                 _mouse = InputSystem.AddDevice<Mouse>();
                 _ignoreHostState = (eventPtr, device) =>
                 {
-                    if (device != _mouse && device != _keyboard &&
+                    if (device != _mouse && device != _keyboard && device != _scrollTouch &&
                         (eventPtr.IsA<StateEvent>() || eventPtr.IsA<DeltaStateEvent>()))
                         eventPtr.handled = true;
                 };
@@ -2229,6 +2229,8 @@ namespace Aevareth.Tests.PlayMode
             _ignoreHostState = null;
             if (_mouse != null && _mouse.added) InputSystem.RemoveDevice(_mouse);
             _mouse = null;
+            if (_scrollTouch != null && _scrollTouch.added) InputSystem.RemoveDevice(_scrollTouch);
+            _scrollTouch = null;
             if (_keyboard != null && _keyboard.added) InputSystem.RemoveDevice(_keyboard);
             _keyboard = null;
             _inputScope?.Dispose();

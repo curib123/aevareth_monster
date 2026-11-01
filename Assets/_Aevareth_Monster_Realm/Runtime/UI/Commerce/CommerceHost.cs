@@ -188,7 +188,7 @@ namespace Aevareth.UI
             else if(focus!=_revealedFocus)
             {
                 // Reveal keyboard/controller movement once, allowing touch dragging and inertia between focus changes.
-                _revealedFocus=focus;var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null)CommerceUi.Reveal(scroll,focus);
+                _revealedFocus=focus;var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null&&!CommerceUi.PointerIsPressed())CommerceUi.Reveal(scroll,focus);
             }
         }
         private void Cancel(){if(_cancelFrame==Time.frameCount||_openedFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;if(_page=="Settings"&&_settings.Back())return;if(_page=="Inventory"&&_inventory.CancelSelection())return;Close();}

@@ -170,7 +170,7 @@ namespace Aevareth.UI
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Close();return;}
             var focus=EventSystem.current.currentSelectedGameObject;
             if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_drawer))CommerceUi.Focus(_close);
-            else if(focus!=_revealedFocus){_revealedFocus=focus;CommerceUi.Reveal(_scroll,focus);}
+            else if(focus!=_revealedFocus){_revealedFocus=focus;if(!CommerceUi.PointerIsPressed())CommerceUi.Reveal(_scroll,focus);}
         }
         public void OnCancel(BaseEventData data){if(_openedFrame!=Time.frameCount)Close();data.Use();}
     }
