@@ -132,8 +132,8 @@ namespace Aevareth.Editor
             finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
-        [MenuItem("Tools/Aevareth/Project/Frame Battle Skill Cards")]
-        public static void FrameBattleSkillCards()
+        [MenuItem("Tools/Aevareth/Project/Remove Extra Battle Skill Frames")]
+        public static void RemoveBattleSkillFrames()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             var theme=CommerceUiTheme.Load();
@@ -147,30 +147,36 @@ namespace Aevareth.Editor
                 var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
                 if(cards.Length!=4||cards.Any(card=>card.GetComponent<Button>()==null||card.GetComponent<SkillCardPanel>()==null))
                     throw new InvalidOperationException("The four existing Battle skill cards are required.");
-                foreach(var card in cards)
+                var frames=cards.Select(card=>card.transform.Find("Battle Skill Frame")).ToArray();
+                if(frames.All(frame=>frame==null))return;
+                if(frames.Any(frame=>frame==null))
+                    throw new InvalidOperationException("Battle skill frames differ from the expected four; preserve the scene for review.");
+                for(int i=0;i<cards.Length;i++)
                 {
-                    var existing=card.transform.Find("Battle Skill Frame");
-                    if(existing!=null&&existing.GetComponent<Image>()==null)
-                        throw new InvalidOperationException("An existing battle skill frame is incomplete: "+card.name);
+                    var card=cards[i];var frame=frames[i];var image=frame.GetComponent<Image>();
+                    var face=card.GetComponent<Image>();var button=card.GetComponent<Button>();
+                    var panel=new SerializedObject(card.GetComponent<SkillCardPanel>());
+                    if(frame.childCount!=0||image==null||image.sprite!=theme.Border||image.type!=Image.Type.Sliced||
+                        image.fillCenter||image.raycastTarget||face==null||button.targetGraphic!=face||
+                        panel.FindProperty("_referenceFace").objectReferenceValue!=face)
+                        throw new InvalidOperationException("The battle skill frame or elemental face differs from the expected layout: "+card.name);
                 }
-                bool changed=false;
-                foreach(var card in cards)
+                foreach(var component in scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonoBehaviour>(true)))
                 {
-                    if(card.transform.Find("Battle Skill Frame")!=null)continue;
-                    var frame=new GameObject("Battle Skill Frame",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
-                    frame.layer=card.gameObject.layer;frame.transform.SetParent(card.transform,false);frame.transform.SetAsFirstSibling();
-                    var image=frame.GetComponent<Image>();image.sprite=theme.Border;image.type=Image.Type.Sliced;
-                    image.fillCenter=false;image.pixelsPerUnitMultiplier=3f;image.raycastTarget=false;
-                    image.color=new Color(1f,1f,1f,.8f);
-                    var rect=image.rectTransform;rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;
-                    rect.offsetMin=rect.offsetMax=Vector2.zero;
-                    changed=true;
+                    if(component==null||frames.Any(frame=>component.transform.IsChildOf(frame)))continue;
+                    var property=new SerializedObject(component).GetIterator();
+                    while(property.Next(true))
+                    {
+                        if(property.propertyType!=SerializedPropertyType.ObjectReference)continue;
+                        var target=property.objectReferenceValue;
+                        var transform=target is GameObject go?go.transform:(target as Component)?.transform;
+                        if(transform!=null&&frames.Any(frame=>transform.IsChildOf(frame)))
+                            throw new InvalidOperationException(component.name+" still references an extra battle skill frame via "+property.propertyPath);
+                    }
                 }
-                if(changed)
-                {
-                    EditorSceneManager.MarkSceneDirty(scene);
-                    if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
-                }
+                foreach(var frame in frames)Undo.DestroyObjectImmediate(frame.gameObject);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
             }
             finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }

@@ -14,24 +14,30 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
         [Test]
-        public void BattleSkillFramesAreAuthoredAndDoNotInterceptMoveInput()
+        public void BattleSkillsUseOneElementalCardFaceWithoutAnExtraFrame()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
                 var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var theme=CommerceUiTheme.Load();Assert.That(theme,Is.Not.Null);
-                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
-                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true);
                 var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);Assert.That(cards.Length,Is.EqualTo(4));
                 foreach(var card in cards)
                 {
-                    var border=card.transform.Find("Battle Skill Frame");Assert.That(border,Is.Not.Null,card.name);
-                    var image=border.GetComponent<Image>();Assert.That(image,Is.Not.Null);
-                    Assert.That(image.sprite,Is.SameAs(theme.Border));Assert.That(image.type,Is.EqualTo(Image.Type.Sliced));
-                    Assert.That(image.fillCenter,Is.False);Assert.That(image.raycastTarget,Is.False);
-                    Assert.That(border.GetSiblingIndex(),Is.Zero);
-                    var button=card.GetComponent<Button>();Assert.That(button.targetGraphic,Is.SameAs(card.GetComponent<Image>()));
+                    Assert.That(card.transform.Find("Battle Skill Frame"),Is.Null,card.name+" must not stack a second card frame.");
+                    var button=card.GetComponent<Button>();var face=card.GetComponent<Image>();
+                    var panel=card.GetComponent<SkillCardPanel>();var fields=new SerializedObject(panel);
+                    Assert.That(button.targetGraphic,Is.SameAs(face));
+                    Assert.That(fields.FindProperty("_referenceFace").objectReferenceValue,Is.SameAs(face));
+                    var faces=fields.FindProperty("_elementFaces");
+                    foreach(MapElement element in Elements.All)
+                    {
+                        var expected=faces.GetArrayElementAtIndex((int)element).objectReferenceValue as Sprite;
+                        Assert.That(expected,Is.Not.Null,card.name+" / "+element);
+                        var skill=BattleSkills.ForElement(element)[0];
+                        panel.Show(skill,SkillArtworkView.Resolve(skill),skill.MaxUses,"Ready",false,true,true);
+                        Assert.That(face.sprite,Is.SameAs(expected),card.name+" / "+element);
+                    }
+                    Assert.That(panel.Icon,Is.Not.Null,card.name+" retains its skill artwork.");
                 }
             }
             finally {EditorSceneManager.ClosePreviewScene(scene);}
@@ -54,7 +60,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That((role.anchorMin.y+role.anchorMax.y)*.5f,Is.EqualTo(.5f).Within(.001f));
                 }
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
-                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true);
+                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true,MonsterGrowth.ExperienceForLevel(15));
                 foreach(var card in cards)
                 {
                     var labels=card.GetComponentsInChildren<Text>(true);

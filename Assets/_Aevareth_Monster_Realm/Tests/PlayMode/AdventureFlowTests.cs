@@ -1163,6 +1163,30 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator EquippedBattleSkillsUseOneElementalFaceAndRemainClickable()
+        {
+            new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "leafkit", "Aelia", 21, JourneyOnboardingStage.Complete));
+            File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(15) + "}]}");
+            yield return OpenWildBattle(MapElement.Grass);
+            var battle = CurrentBattleScreen().State;
+            Assert.That(battle.Skills.Count, Is.EqualTo(4), "Level 15 unlocks four equipped moves.");
+            for (int index = 0; index < 4; index++)
+            {
+                var button = FindButton("BattleMoveButton" + index);
+                var card = button.GetComponent<SkillCardPanel>();
+                var face = button.GetComponent<Image>();
+                Assert.That(button.transform.Find("Battle Skill Frame"), Is.Null, button.name);
+                Assert.That(button.targetGraphic, Is.SameAs(face));
+                Assert.That(card.Skill, Is.SameAs(battle.Skills[index]));
+                Assert.That(face.sprite.name, Is.EqualTo("ElementalSkillCard_" + battle.Skills[index].Element.ToString().ToLowerInvariant()));
+            }
+            int uses = battle.GetSkillUses(0);
+            yield return Click(FindButton("BattleMoveButton0"));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses - 1), "A pointer tap still resolves exactly one move.");
+        }
+
+        [UnityTest]
         public IEnumerator ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionGrass() => ElementalSkillsShowFourMovesAndAnimateTheSelectedCompanionFor(MapElement.Grass);
 
         [UnityTest]
