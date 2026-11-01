@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using Aevareth.Core;
+using Aevareth.Editor;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEngine;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class AndroidReleaseBuildTests
+    {
+        [Test]
+        public void MissingOutputFailsBeforeChangingProjectSettings()
+        {
+            ValidationSession.RequireSafeStorage();
+            var before = new SettingsSnapshot();
+            using (new EnvironmentScope(new Dictionary<string, string>
+            {
+                ["AEVARETH_ANDROID_OUTPUT"] = null
+            }))
+            {
+                var error = Assert.Throws<InvalidOperationException>(() => AndroidReleaseBuild.Build());
+                Assert.That(error.Message, Does.Contain("AEVARETH_ANDROID_OUTPUT"));
+                before.AssertUnchanged();
+            }
+        }
+
+        [Test]
+        public void OutputInsideAssetsIsRejectedWithoutChangingProjectSettings()
+        {
+            ValidationSession.RequireSafeStorage();
+            var before = new SettingsSnapshot();
+            string token = Guid.NewGuid().ToString("N");
+            string directory = JourneySavePaths.DirectoryPath;
+            Directory.CreateDirectory(directory);
+            string fakeKey = Path.Combine(directory, "fake-android-key-" + token);
+            File.WriteAllText(fakeKey, "not a signing key");
+            try
+            {
+                using (new EnvironmentScope(new Dictionary<string, string>
+                {
+                    ["AEVARETH_ANDROID_OUTPUT"] = Path.Combine(Application.dataPath, "invalid-" + token + ".apk"),
+                    ["AEVARETH_ANDROID_RECEIPT"] = Path.Combine(directory, "receipt-" + token + ".json"),
+                    ["AEVARETH_ANDROID_KEYSTORE"] = fakeKey,
+                    ["AEVARETH_ANDROID_KEY_ALIAS"] = "invalid-test-alias",
+                    ["AEVARETH_ANDROID_KEY_PASSWORD"] = "invalid-test-password",
+                    ["AEVARETH_ANDROID_VERSION"] = "1.0",
+                    ["AEVARETH_ANDROID_VERSION_CODE"] = "1"
+                }))
+                {
+                    var error = Assert.Throws<InvalidOperationException>(() => AndroidReleaseBuild.Build());
+                    Assert.That(error.Message, Does.Contain("outside Assets"));
+                    before.AssertUnchanged();
+                }
+            }
+            finally { if (File.Exists(fakeKey)) File.Delete(fakeKey); }
+        }
+
+        [Test]
+        public void TemporarySettingsAreRestoredWhenTheBuildActionThrows()
+        {
+            ValidationSession.RequireSafeStorage();
+            var transaction = typeof(AndroidReleaseBuild).GetMethod("WithRestoredSettings",
+                BindingFlags.Static | BindingFlags.NonPublic, null, new[] { typeof(Action) }, null);
+            Assert.That(transaction, Is.Not.Null, "The release build must restore its temporary settings after failures.");
+            var before = new SettingsSnapshot();
+            UIOrientation orientation = PlayerSettings.defaultInterfaceOrientation;
+            bool development = EditorUserBuildSettings.development;
+            try
+            {
+                Action failAfterChanges = () =>
+                {
+                    PlayerSettings.defaultInterfaceOrientation = orientation == UIOrientation.Portrait
+                        ? UIOrientation.LandscapeLeft : UIOrientation.Portrait;
+                    EditorUserBuildSettings.development = !development;
+                    throw new InvalidOperationException("Expected test failure");
+                };
+                var error = Assert.Throws<TargetInvocationException>(() =>
+                    transaction.Invoke(null, new object[] { failAfterChanges }));
+                Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
+                Assert.That(error.InnerException.Message, Is.EqualTo("Expected test failure"));
+                before.AssertUnchanged();
+            }
+            finally
+            {
+                PlayerSettings.defaultInterfaceOrientation = orientation;
+                EditorUserBuildSettings.development = development;
+            }
+        }
+
+        private sealed class EnvironmentScope : IDisposable
+        {
+            private readonly Dictionary<string, string> _previous = new Dictionary<string, string>();
+            public EnvironmentScope(Dictionary<string, string> values)
+            {
+                foreach (var pair in values)
+                {
+                    _previous[pair.Key] = Environment.GetEnvironmentVariable(pair.Key);
+                    Environment.SetEnvironmentVariable(pair.Key, pair.Value);
+                }
+            }
+            public void Dispose()
+            {
+                foreach (var pair in _previous) Environment.SetEnvironmentVariable(pair.Key, pair.Value);
+            }
+        }
+
+        private sealed class SettingsSnapshot
+        {
+            private readonly string _company = PlayerSettings.companyName;
+            private readonly string _product = PlayerSettings.productName;
+            private readonly string _applicationId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
+            private readonly string _version = PlayerSettings.bundleVersion;
+            private readonly int _versionCode = PlayerSettings.Android.bundleVersionCode;
+            private readonly AndroidSdkVersions _minSdk = PlayerSettings.Android.minSdkVersion;
+            private readonly AndroidSdkVersions _targetSdk = PlayerSettings.Android.targetSdkVersion;
+            private readonly AndroidArchitecture _architectures = PlayerSettings.Android.targetArchitectures;
+            private readonly ScriptingImplementation _backend = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android);
+            private readonly UIOrientation _orientation = PlayerSettings.defaultInterfaceOrientation;
+            private readonly bool _portrait = PlayerSettings.allowedAutorotateToPortrait;
+            private readonly bool _portraitUpsideDown = PlayerSettings.allowedAutorotateToPortraitUpsideDown;
+            private readonly bool _landscapeLeft = PlayerSettings.allowedAutorotateToLandscapeLeft;
+            private readonly bool _landscapeRight = PlayerSettings.allowedAutorotateToLandscapeRight;
+            private readonly bool _split = PlayerSettings.Android.splitApplicationBinary;
+            private readonly bool _customKeystore = PlayerSettings.Android.useCustomKeystore;
+            private readonly string _keystore = PlayerSettings.Android.keystoreName;
+            private readonly string _alias = PlayerSettings.Android.keyaliasName;
+            private readonly bool _bundle = EditorUserBuildSettings.buildAppBundle;
+            private readonly bool _export = EditorUserBuildSettings.exportAsGoogleAndroidProject;
+            private readonly bool _development = EditorUserBuildSettings.development;
+            private readonly bool _debugging = EditorUserBuildSettings.allowDebugging;
+            private readonly bool _profiler = EditorUserBuildSettings.connectProfiler;
+
+            public void AssertUnchanged()
+            {
+                Assert.That(PlayerSettings.companyName, Is.EqualTo(_company));
+                Assert.That(PlayerSettings.productName, Is.EqualTo(_product));
+                Assert.That(PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), Is.EqualTo(_applicationId));
+                Assert.That(PlayerSettings.bundleVersion, Is.EqualTo(_version));
+                Assert.That(PlayerSettings.Android.bundleVersionCode, Is.EqualTo(_versionCode));
+                Assert.That(PlayerSettings.Android.minSdkVersion, Is.EqualTo(_minSdk));
+                Assert.That(PlayerSettings.Android.targetSdkVersion, Is.EqualTo(_targetSdk));
+                Assert.That(PlayerSettings.Android.targetArchitectures, Is.EqualTo(_architectures));
+                Assert.That(PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android), Is.EqualTo(_backend));
+                Assert.That(PlayerSettings.defaultInterfaceOrientation, Is.EqualTo(_orientation));
+                Assert.That(PlayerSettings.allowedAutorotateToPortrait, Is.EqualTo(_portrait));
+                Assert.That(PlayerSettings.allowedAutorotateToPortraitUpsideDown, Is.EqualTo(_portraitUpsideDown));
+                Assert.That(PlayerSettings.allowedAutorotateToLandscapeLeft, Is.EqualTo(_landscapeLeft));
+                Assert.That(PlayerSettings.allowedAutorotateToLandscapeRight, Is.EqualTo(_landscapeRight));
+                Assert.That(PlayerSettings.Android.splitApplicationBinary, Is.EqualTo(_split));
+                Assert.That(PlayerSettings.Android.useCustomKeystore, Is.EqualTo(_customKeystore));
+                Assert.IsTrue(string.Equals(PlayerSettings.Android.keystoreName, _keystore), "The keystore setting changed.");
+                Assert.IsTrue(string.Equals(PlayerSettings.Android.keyaliasName, _alias), "The key alias setting changed.");
+                Assert.That(EditorUserBuildSettings.buildAppBundle, Is.EqualTo(_bundle));
+                Assert.That(EditorUserBuildSettings.exportAsGoogleAndroidProject, Is.EqualTo(_export));
+                Assert.That(EditorUserBuildSettings.development, Is.EqualTo(_development));
+                Assert.That(EditorUserBuildSettings.allowDebugging, Is.EqualTo(_debugging));
+                Assert.That(EditorUserBuildSettings.connectProfiler, Is.EqualTo(_profiler));
+            }
+        }
+    }
+}
