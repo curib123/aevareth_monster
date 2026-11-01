@@ -224,6 +224,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(veteranLevel));
             Assert.That(CurrentBattleScreen().State.EnemyLevel, Is.EqualTo(guardian.Level));
             yield return WinCurrentBattle();
+            Assert.That(FindImage("Result Title Artwork").enabled, Is.True);
+            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
+            Assert.That(FindText("ResultTitle").enabled, Is.False);
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
             yield return Click(FindButton("BattleReturnButton"));
@@ -444,6 +447,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.IsOver, Is.True);
             Assert.That(state.Victory, Is.True, "The sample trainer must be beatable by the saved starter.");
             Assert.That(state.Captured, Is.False);
+            Assert.That(FindImage("Result Title Artwork").enabled, Is.True);
+            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
+            Assert.That(FindText("ResultTitle").enabled, Is.False);
             WorldProgress saved = new WorldSession(WorldPath).Progress;
             Assert.That(saved.HasCompleted(map.Id, trainer.Id), Is.True);
             Assert.That(saved.CapturedMonsterIds, Is.Empty);
@@ -1009,6 +1015,9 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenWildBattle(MapElement.Grass);
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
+            Assert.That(FindImage("Result Title Artwork").enabled, Is.True);
+            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_defeat"));
+            Assert.That(FindText("ResultTitle").enabled, Is.False);
             Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text, Is.EqualTo("RETURN HOME"));
             int coins = AppRoot.Instance.World.Progress.Coins;
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);

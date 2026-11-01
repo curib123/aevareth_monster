@@ -14,6 +14,32 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         [Test]
+        public void ResultTitleUsesOutcomeArtworkAndRestoresOtherOutcomeText()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                var label=(Text)data.FindProperty("_resultTitle").objectReferenceValue;
+                var image=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
+                var victory=(Sprite)data.FindProperty("_victoryTitleSprite").objectReferenceValue;
+                var defeat=(Sprite)data.FindProperty("_defeatTitleSprite").objectReferenceValue;
+                Assert.NotNull(label);Assert.NotNull(image);Assert.NotNull(victory);Assert.NotNull(defeat);
+                Assert.That(image.transform.parent,Is.SameAs(label.transform));
+                Assert.That(image.raycastTarget,Is.False);
+                var present=typeof(BattleScreen).GetMethod("SetResultTitle",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+                Assert.NotNull(present);
+                present.Invoke(screen,new object[]{"Victory",victory});
+                Assert.That(image.enabled,Is.True);Assert.That(image.sprite,Is.SameAs(victory));Assert.That(label.enabled,Is.False);
+                present.Invoke(screen,new object[]{"Defeat",defeat});
+                Assert.That(image.enabled,Is.True);Assert.That(image.sprite,Is.SameAs(defeat));Assert.That(label.enabled,Is.False);
+                present.Invoke(screen,new object[]{"A new bond",null});
+                Assert.That(image.enabled,Is.False);Assert.That(label.enabled,Is.True);Assert.That(label.text,Is.EqualTo("A new bond"));
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+        [Test]
         public void BattleDrawerReusesAuthoredControlsAndRowsAcrossRepeatedOpenWithoutSaving()
         {
             string path=Path.Combine(Path.GetTempPath(),"hybrid-items-"+Guid.NewGuid().ToString("N")+".json");

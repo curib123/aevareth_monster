@@ -56,6 +56,9 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _resultPanel;
         [SerializeField] private ProgressionSequenceController _progressionController;
         [SerializeField] private Text _resultTitle;
+        [SerializeField] private Image _resultTitleArtwork;
+        [SerializeField] private Sprite _victoryTitleSprite;
+        [SerializeField] private Sprite _defeatTitleSprite;
         [SerializeField] private Text _resultDescription;
         [SerializeField] private Text _growthSummary;
         [SerializeField] private Text _growthProgress;
@@ -205,7 +208,7 @@ namespace Aevareth.UI
             MonsterDefinition player = _world.GetActiveMonster(root.Profile.StarterId, _monsters);
             if (_encounter == null || _encounter.Enemy == null || player == null)
             {
-                SetText(_resultTitle, "The road awaits");
+                SetResultTitle("The road awaits", null);
                 SetText(_resultDescription, "Choose a companion and an encounter on the world map to begin a battle.");
                 SetText(_message, "No encounter is active.");
                 ShowResult();
@@ -214,7 +217,7 @@ namespace Aevareth.UI
 
             if (!_world.TryBindEncounterCompanion(player.Id, root.Profile.StarterId, _monsters))
             {
-                SetText(_resultTitle, "Companion unavailable");
+                SetResultTitle("Companion unavailable", null);
                 SetText(_resultDescription, "This companion could not join the encounter. Return to the map and choose your companion again.");
                 SetText(_message, "Your companion could not join this encounter.");
                 ShowResult();
@@ -229,7 +232,7 @@ namespace Aevareth.UI
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidOperationException)
             {
-                SetText(_resultTitle, "Encounter unavailable");
+                SetResultTitle("Encounter unavailable", null);
                 SetText(_resultDescription, "This encounter needs a healthy companion. Return to the map and choose another location.");
                 ShowResult();
                 return;
@@ -661,7 +664,7 @@ namespace Aevareth.UI
             {
                 ResolveResult();
                 string title = _battle.Captured ? "A new bond" : _battle.Victory ? "Victory" :
-                    _battle.PlayerHp <= 0 ? "Rest and return" : "A safe retreat";
+                    _battle.PlayerHp <= 0 ? "Defeat" : "A safe retreat";
                 string description = _battle.Captured
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
@@ -671,7 +674,8 @@ namespace Aevareth.UI
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)
                     description += "\n+" + (_world.Progress.Coins - _coinsBeforeBattle) + " coins earned.";
-                SetText(_resultTitle, title);
+                SetResultTitle(title, _battle.Captured ? null : _battle.Victory ? _victoryTitleSprite :
+                    _battle.PlayerHp <= 0 ? _defeatTitleSprite : null);
                 SetText(_resultDescription, description);
                 ApplyCommittedResultFeedback();
                 if (_resolved && _battle.Victory && _playerMonster != null && _encounter != null &&
@@ -718,6 +722,16 @@ namespace Aevareth.UI
             if (_battle.Captured) AevarethUiRuntime.PlayCue("ui_capture_success");
             else if (_battle.Victory) AevarethUiRuntime.PlayCue("ui_victory");
             else if (_battle.PlayerHp <= 0) AevarethUiRuntime.PlayCue("ui_defeat");
+        }
+
+        private void SetResultTitle(string title, Sprite artwork)
+        {
+            bool showArtwork = _resultTitleArtwork != null && artwork != null;
+            SetText(_resultTitle, title);
+            if (_resultTitle != null) _resultTitle.enabled = !showArtwork;
+            if (_resultTitleArtwork == null) return;
+            _resultTitleArtwork.sprite = artwork;
+            _resultTitleArtwork.enabled = showArtwork;
         }
 
         private bool NeedsFarmRecovery()
@@ -938,7 +952,7 @@ namespace Aevareth.UI
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
             SetControls(false);
-            SetText(_resultTitle, "Victory");
+            SetResultTitle("Victory", _victoryTitleSprite);
             SetText(_resultDescription, "The path ahead is now open.\n+20 coins earned.");
             ShowGrowth(player, previousExperience, newExperience, awarded);
             ShowEvolution(player, previousExperience, newExperience);
