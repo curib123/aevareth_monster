@@ -29,6 +29,10 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _nearCompanionSize = new Vector2(480f, 455f);
         [SerializeField] private Vector2 _farCompanionSize = new Vector2(350f, 285f);
         [SerializeField] private Vector2 _waterFarCompanionSize = new Vector2(320f, 255f);
+        [Header("Compact health layout (1080 reference)")]
+        [SerializeField] private float _nameOffset=35f, _nameWidth=500f;
+        [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
+        [SerializeField] private float _healthCountOffset=252f, _healthCountWidth=120f;
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
         private Vector2 _lastLayoutSize;
@@ -68,6 +72,7 @@ namespace Aevareth.UI
             Rect displayBounds = DisplayBounds(arena, size);
             if (size == _lastLayoutSize && displayBounds == _lastDisplayBounds) return;
             LayoutControls(content, size);
+            GetComponent<GildedBattleView>()?.ApplyHealthPlates();
             if (!_configured) return;
             MapDefinition map = _map;
             MapElement element = map != null ? map.Element : MapElement.Grass;
@@ -211,7 +216,31 @@ namespace Aevareth.UI
             return local - destinationParent.rect.min;
         }
 
-        private static void LayoutControls(RectTransform root, Vector2 size)
+        /// <summary>Repositions only the existing identity controls; also used by explicit scene authoring.</summary>
+        public void RefreshIdentityLayout()
+        {
+            RectTransform arena = _stageBackground != null ? _stageBackground.transform.parent as RectTransform : null;
+            RectTransform content = arena != null ? arena.parent as RectTransform : null;
+            if (content == null || content.rect.width <= 0f || content.rect.height <= 0f) return;
+            float scale = Mathf.Min(content.rect.width, content.rect.height * 1080f / 1760f) / 1080f;
+            var drawer = content.Find("Battle Items Drawer");
+            float itemLift = drawer != null && drawer.gameObject.activeSelf ? 150f * scale : 0f;
+            LayoutIdentityControls(content, content.rect.size, scale, itemLift);
+            GetComponent<GildedBattleView>()?.ApplyHealthPlates();
+        }
+
+        private void LayoutIdentityControls(RectTransform root, Vector2 size, float scale, float itemLift)
+        {
+            float center = size.x * .5f;
+            Place(root, "EnemyName", center + _nameOffset * scale, size.y - 140f * scale, _nameWidth * scale, 54f * scale);
+            Place(root, "Enemy HP Track", center + _healthBarOffset * scale, size.y - 191f * scale, _healthBarWidth * scale, 44f * scale);
+            Place(root, "EnemyHp", center + _healthCountOffset * scale, size.y - 191f * scale, _healthCountWidth * scale, 40f * scale);
+            Place(root, "PlayerName", center + _nameOffset * scale, 685f * scale + itemLift, _nameWidth * scale, 54f * scale);
+            Place(root, "Player HP Track", center + _healthBarOffset * scale, 632f * scale + itemLift, _healthBarWidth * scale, 44f * scale);
+            Place(root, "PlayerHp", center + _healthCountOffset * scale, 632f * scale + itemLift, _healthCountWidth * scale, 40f * scale);
+        }
+
+        private void LayoutControls(RectTransform root, Vector2 size)
         {
             float width = size.x, height = size.y, center = width * .5f;
             float hudWidth = Mathf.Min(width, height * 1080f / 1760f);
@@ -219,13 +248,7 @@ namespace Aevareth.UI
             var drawer=root.Find("Battle Items Drawer");
             bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
             foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
-            Place(root, "EnemyName", center, height - 140f * scale, 760f * scale, 54f * scale);
-            Place(root, "Enemy HP Track", center - 90f * scale, height - 191f * scale, 520f * scale, 44f * scale);
-            Place(root, "EnemyHp", center + 270f * scale, height - 191f * scale, 150f * scale, 40f * scale);
-            Place(root, "PlayerName", center, 685f * scale+itemLift, 760f * scale, 54f * scale);
-            // Bar and its adjacent count form one centered group, as in the supplied reference.
-            Place(root, "Player HP Track", center - 90f * scale, 632f * scale+itemLift, 520f * scale, 44f * scale);
-            Place(root, "PlayerHp", center + 270f * scale, 632f * scale+itemLift, 150f * scale, 40f * scale);
+            LayoutIdentityControls(root, size, scale, itemLift);
             bool hasItems=root.Find("BattleItemsButton")!=null;
             PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
             PlaceButton(root,"BattleItemsButton",center,140f*scale+itemLift,316f*scale,132f*scale);

@@ -94,6 +94,62 @@ namespace Aevareth.Tests.EditMode
             finally {Object.DestroyImmediate(host);}
         }
 
+        [TestCase(1080f, 1920f)]
+        [TestCase(1080f, 2400f)]
+        [TestCase(1320f, 1760f)]
+        public void CompactHealthPanelsContainElementIconsAndSeparateHealthDetails(float width, float height)
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var stage=screen.GetComponent<BattleStageLayout>();
+                PreparePreviewCanvas(stage,width,height);
+                var content=(RectTransform)screen.transform.Find("Portrait Content");
+                content.sizeDelta=new Vector2(width,height);
+                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
+                var enemy=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/leafkit.asset");
+                var player=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
+                screen.PreviewBattle(map,enemy,player,true);
+                stage.RefreshItemDrawerLayout();
+                screen.GetComponent<GildedBattleView>().Apply();
+                Canvas.ForceUpdateCanvases();
+                var serialized=new SerializedObject(screen);
+                foreach(var pair in new[]{(prefix:"Enemy",field:"_enemyElementIcon"),(prefix:"Player",field:"_playerElementIcon")})
+                {
+                    var icon=(Image)serialized.FindProperty(pair.field).objectReferenceValue;
+                    var name=content.Find(pair.prefix+"Name").GetComponent<Text>();
+                    var plate=(RectTransform)content.Find("Gilded "+pair.prefix+" Readability");
+                    var bar=(RectTransform)content.Find(pair.prefix+" HP Track");
+                    var count=(RectTransform)content.Find(pair.prefix+"Hp");
+                    Rect frame=Bounds(content,plate), badge=Bounds(content,icon.rectTransform), label=Bounds(content,name.rectTransform);
+                    Rect hp=Bounds(content,bar), number=Bounds(content,count);
+                    Assert.That(name.alignment,Is.EqualTo(TextAnchor.MiddleLeft),pair.prefix+" name is left aligned.");
+                    Assert.That(icon.sprite,Is.Not.Null,pair.prefix+" element sprite remains bound.");
+                    Assert.That(badge.xMin,Is.GreaterThanOrEqualTo(frame.xMin),pair.prefix+" element stays inside its plate.");
+                    Assert.That(badge.xMax,Is.LessThanOrEqualTo(label.xMin+.1f),pair.prefix+" element sits left of the name.");
+                    Assert.That(badge.yMin,Is.GreaterThanOrEqualTo(frame.yMin-.1f));
+                    Assert.That(badge.yMax,Is.LessThanOrEqualTo(frame.yMax+.1f));
+                    Assert.That(label.xMax,Is.LessThanOrEqualTo(frame.xMax+.1f));
+                    Assert.That(hp.xMin,Is.GreaterThanOrEqualTo(frame.xMin));
+                    Assert.That(number.xMax,Is.LessThanOrEqualTo(frame.xMax));
+                    Assert.That(number.xMin,Is.GreaterThan(hp.xMax));
+                    Assert.That(frame.width,Is.LessThan(Bounds(content,(RectTransform)content.Find("Battle Skill Panel")).width*.8f));
+                }
+                Rect skills=Bounds(content,(RectTransform)content.Find("Battle Skill Panel"));
+                Rect playerPlate=Bounds(content,(RectTransform)content.Find("Gilded Player Readability"));
+                Rect action=Bounds(content,(RectTransform)content.Find("BattleCaptureButton"));
+                Assert.That(playerPlate.yMin,Is.GreaterThan(skills.yMax),"The health plate must clear the skill cards.");
+                Assert.That(skills.yMin,Is.GreaterThan(action.yMax),"The skill cards must clear the action buttons.");
+                var card0=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton0");
+                var card1=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton1");
+                var card2=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton2");
+                Assert.That(Bounds(content,card1).xMin,Is.GreaterThan(Bounds(content,card0).xMax));
+                Assert.That(Bounds(content,card0).yMin,Is.GreaterThan(Bounds(content,card2).yMax));
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
         [TestCase(1080f, 1760f)]
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
@@ -144,7 +200,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(count.anchoredPosition.y, Is.EqualTo(track.anchoredPosition.y).Within(.01f), prefix);
                     Assert.That(Bounds(content, count).xMin, Is.GreaterThan(Bounds(content, track).xMax), prefix);
                 }
-                Assert.That(((RectTransform)content.Find("PlayerName")).anchoredPosition.x, Is.EqualTo(width * .5f).Within(.01f));
+                AssertInside(content, (RectTransform)content.Find("PlayerName"));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

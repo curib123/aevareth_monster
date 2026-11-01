@@ -78,6 +78,34 @@ namespace Aevareth.Editor
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
+        [MenuItem("Tools/Aevareth/Project/Author Compact Battle Health Panels")]
+        public static void AuthorCompactBattleHealthPanels()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene=SceneManager.GetSceneByPath(ScenePath);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Additive);
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data=new SerializedObject(screen);
+                var stage=screen.GetComponent<BattleStageLayout>();
+                var view=screen.GetComponent<GildedBattleView>();
+                var content=screen.transform.Find("Portrait Content") as RectTransform;
+                var names=new[]{"_enemyName","_playerName"}.Select(field=>data.FindProperty(field).objectReferenceValue as Text).ToArray();
+                var icons=new[]{"_enemyElementIcon","_playerElementIcon"}.Select(field=>data.FindProperty(field).objectReferenceValue as Image).ToArray();
+                if(stage==null||view==null||content==null||content.rect.width<=0f||content.rect.height<=0f||
+                    names.Any(name=>name==null)||icons.Any(icon=>icon==null)||
+                    icons.Where((icon,index)=>icon.transform.parent!=names[index].transform).Any())
+                    throw new InvalidOperationException("The existing battle names, badges, and layout bindings are required.");
+                foreach(var name in names)name.alignment=TextAnchor.MiddleLeft;
+                stage.RefreshIdentityLayout();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the compact battle health panels.");
+            }
+            finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Restore Battle Action Labels")]
         public static void RestoreUnrelatedActionLabels()
         {

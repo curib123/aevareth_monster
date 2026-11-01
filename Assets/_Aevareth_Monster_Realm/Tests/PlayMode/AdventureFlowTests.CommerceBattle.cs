@@ -23,6 +23,20 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(enemy.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.EnemyElement).ToLowerInvariant()));
             Assert.That(player.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.PlayerElement).ToLowerInvariant()));
             Assert.That(enemy.raycastTarget||player.raycastTarget,Is.False);
+            Canvas.ForceUpdateCanvases();
+            foreach(var pair in new[]{(prefix:"Enemy",icon:enemy),(prefix:"Player",icon:player)})
+            {
+                var plate=FindImage("Gilded "+pair.prefix+" Readability").rectTransform;
+                var name=FindText(pair.prefix+"Name");
+                Assert.That(name.alignment,Is.EqualTo(TextAnchor.MiddleLeft));
+                var corners=new Vector3[4];pair.icon.rectTransform.GetWorldCorners(corners);
+                foreach(var corner in corners)
+                {
+                    Vector2 point=plate.InverseTransformPoint(corner);
+                    Assert.That(point.x,Is.InRange(plate.rect.xMin-1f,plate.rect.xMax+1f),pair.prefix+" icon must stay inside the plate.");
+                    Assert.That(point.y,Is.InRange(plate.rect.yMin-1f,plate.rect.yMax+1f),pair.prefix+" icon must stay inside the plate.");
+                }
+            }
         }
 
         [UnityTest] public IEnumerator ExpandedFlaskUsesTheExistingBattleDrawerAndSavesItsFiveTurnEffect()
