@@ -203,6 +203,72 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest] public IEnumerator InterruptedPostImpactIteratorCannotResetANewerCast()
+        {
+            var first = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+            IEnumerator next = null;
+            try
+            {
+                while (first.MoveNext() && !_player.HasImpacted) yield return first.Current;
+                Assert.That(_player.HasImpacted, Is.True, "Exercise cancellation after contact and before recovery.");
+                next = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+                Assert.That(next.MoveNext(), Is.True);
+                Assert.That(_player.IsPlaying, Is.True);
+                Assert.That(first.MoveNext(), Is.False, "The suspended old cast must exit without dereferencing the reset presentation.");
+                Assert.That(_player.IsPlaying, Is.True, "The old iterator must not reset the replacement cast.");
+                Assert.That(next.MoveNext(), Is.True);
+            }
+            finally
+            {
+                (first as System.IDisposable)?.Dispose();
+                (next as System.IDisposable)?.Dispose();
+            }
+        }
+
+        [UnityTest] public IEnumerator ALongFrameStillPresentsEachAuthoredCueAtItsOwnPhase()
+        {
+            var audio = Rect("Hitch test voice", _root.transform).gameObject.AddComponent<AudioSource>();
+            audio.playOnAwake = false;
+            var voices = new[] { audio, Rect("Release voice", audio.transform).gameObject.AddComponent<AudioSource>(),
+                Rect("Impact voice", audio.transform).gameObject.AddComponent<AudioSource>() };
+            typeof(BattleCinematicPlayer).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, voices);
+            typeof(BattleCinematicPlayer).GetField("_audio", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, audio);
+            var charge = AudioClip.Create("Hitch charge", 22050, 1, 22050, false);
+            var release = AudioClip.Create("Hitch release", 22050, 1, 22050, false);
+            var impact = AudioClip.Create("Hitch impact", 22050, 1, 22050, false);
+            var recovery = AudioClip.Create("Hitch recovery", 22050, 1, 22050, false);
+            var prototype = _catalog.Find(_skill.Id);
+            prototype.Configure(_skill, prototype.Graphic, null, null, charge, release, impact, 1f, null, recovery);
+            _player.Muted = false;
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+            try
+            {
+                Assert.That(cast.MoveNext(), Is.True);
+                yield return new WaitForSecondsRealtime(1.1f);
+                Assert.That(cast.MoveNext(), Is.True, "A stall longer than the cast must not skip its release.");
+                Assert.That(_player.NormalizedTime, Is.EqualTo(prototype.ReleaseTime).Within(.0001f));
+                Assert.That(_player.HasImpacted, Is.False);
+                Assert.That(voices[1].clip, Is.SameAs(release));
+
+                yield return new WaitForSecondsRealtime(1.1f);
+                Assert.That(cast.MoveNext(), Is.True);
+                Assert.That(_player.NormalizedTime, Is.EqualTo(prototype.ContactTime).Within(.0001f));
+                Assert.That(_player.HasImpacted, Is.True);
+                Assert.That(voices[2].clip, Is.SameAs(impact));
+
+                yield return new WaitForSecondsRealtime(1.1f);
+                Assert.That(cast.MoveNext(), Is.True);
+                Assert.That(_player.NormalizedTime, Is.EqualTo(prototype.RecoveryTime).Within(.0001f));
+                Assert.That(voices[0].clip, Is.SameAs(recovery));
+            }
+            finally
+            {
+                (cast as System.IDisposable)?.Dispose();
+                Object.DestroyImmediate(charge); Object.DestroyImmediate(release);
+                Object.DestroyImmediate(impact); Object.DestroyImmediate(recovery);
+            }
+        }
+
         [UnityTest] public IEnumerator WorldSfxVolumeChangesImmediatelyScaleActiveSkillVoicesWithoutUnmuting()
         {
             string key = AevarethUiPreferences.WorldSfxVolumeKey;

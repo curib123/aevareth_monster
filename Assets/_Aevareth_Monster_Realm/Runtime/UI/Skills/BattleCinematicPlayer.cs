@@ -148,6 +148,7 @@ namespace Aevareth.UI
             float duration = _active.Duration;
             float releaseTime = _active.ReleaseTime;
             float contactTime = _active.ContactTime;
+            float recoveryTime = _active.RecoveryTime;
             bool released = false;
             bool contacted = false;
             bool recovered = false;
@@ -162,12 +163,13 @@ namespace Aevareth.UI
                         !_caster.gameObject.activeInHierarchy || !_target.gameObject.activeInHierarchy)
                         yield break;
                     float time = Mathf.Clamp01(elapsed / duration);
-                    if (!released && time >= releaseTime)
+                    if (!released && time >= releaseTime - .000001f)
                     {
                         released = true;
+                        time = Mathf.Max(time, releaseTime);
                         PlayCue(_active.Cue(1), skill, 1, false);
                     }
-                    if (!contacted && time >= contactTime)
+                    if (!contacted && time >= contactTime - .000001f)
                     {
                         contacted = true;
                         HasImpacted = true;
@@ -178,9 +180,10 @@ namespace Aevareth.UI
                         PlayCue(_active.Cue(blocked ? 3 : 2), skill, blocked ? 3 : 2, critical);
                         ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
                     }
-                    if (!recovered && time >= _active.RecoveryTime)
+                    if (!recovered && time >= recoveryTime - .000001f)
                     {
                         recovered = true;
+                        time = Mathf.Max(time, recoveryTime);
                         PlayCue(_active.RecoveryCue, skill, 4, false);
                     }
                     NormalizedTime = time;
@@ -189,7 +192,7 @@ namespace Aevareth.UI
                     _active.Sample(from, to, time, _reducedMotion, blocked);
                     if (_feedback != null && contacted)
                     {
-                        float recovery = Mathf.Clamp01((time - _active.RecoveryTime) / (1f - _active.RecoveryTime));
+                        float recovery = Mathf.Clamp01((time - recoveryTime) / (1f - recoveryTime));
                         Color tint = _feedback.color;
                         tint.a = 1f - recovery;
                         _feedback.color = tint;
@@ -202,13 +205,26 @@ namespace Aevareth.UI
                     // Start the clock at cast admission, not at the host frame's beginning:
                     // scene activation/import work before this iterator must not prepay its phases.
                     yield return null;
+                    // An external close, cancellation, or later cast may have cleared or
+                    // replaced the active presentation while this iterator was suspended.
+                    if (generation != _generation || !isActiveAndEnabled || _caster == null || _target == null ||
+                        !_caster.gameObject.activeInHierarchy || !_target.gameObject.activeInHierarchy)
+                        yield break;
                     double now = Time.realtimeSinceStartupAsDouble;
                     float delta = (float)System.Math.Max(0d, now - sampledAt);
                     sampledAt = now;
                     if (_reducedMotion) impactHold = 0f;
                     float held = Mathf.Min(impactHold, delta);
                     impactHold -= held;
-                    elapsed += delta - held;
+                    // Never skip an authored phase on a slow frame. A large stall can
+                    // otherwise jump past the entire cast, dropping its release and hit
+                    // sounds and making the impact invisible. Sample each outstanding
+                    // boundary in order instead of collapsing multiple cues into one frame.
+                    float advanced = elapsed + delta - held;
+                    if (!released) advanced = Mathf.Min(advanced, duration * releaseTime);
+                    else if (!contacted) advanced = Mathf.Min(advanced, duration * contactTime);
+                    else if (!recovered) advanced = Mathf.Min(advanced, duration * recoveryTime);
+                    elapsed = advanced;
                 }
             }
             finally
