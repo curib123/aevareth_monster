@@ -34,6 +34,8 @@ namespace Aevareth.Editor
             public string id;
             public string name;
             public string element;
+            // Older manifest entries omit type and remain Common.
+            public string type;
             public int finalStage;
             public bool ready;
         }
@@ -43,22 +45,53 @@ namespace Aevareth.Editor
             string path = Root + "/Art/Monsters/manifest.json";
             ProductionManifest manifest = JsonUtility.FromJson<ProductionManifest>(File.ReadAllText(path));
             ProductionMonster[] monsters = manifest?.monsters;
-            if (monsters == null || monsters.Length != 50 || monsters.Any(item => item == null || !item.ready ||
-                string.IsNullOrWhiteSpace(item.id) || item.finalStage < 1 || item.finalStage > 5) ||
-                monsters.Select(item => item.id).Distinct(StringComparer.Ordinal).Count() != monsters.Length)
-                throw new InvalidOperationException("The canonical production manifest must contain all fifty ready families.");
-            foreach (string element in ManifestElements)
-                if (monsters.Count(item => item.element == element) != 5)
-                    throw new InvalidOperationException("The production manifest must contain five native " + element + " families.");
+            ValidateProductionMonsters(monsters);
             return monsters;
         }
 
-        public static string[][] SpeciesByElement()
+        public static MonsterType ProductionType(ProductionMonster monster)
         {
-            ProductionMonster[] monsters = ReadProductionMonsters();
+            if (monster == null) throw new ArgumentNullException(nameof(monster));
+            string type = (monster.type ?? string.Empty).Trim().Replace("/", string.Empty).Replace("-", string.Empty).Replace("_", string.Empty).Replace(" ", string.Empty);
+            if (type.Length == 0 || string.Equals(type, "common", StringComparison.OrdinalIgnoreCase)) return MonsterType.Common;
+            if (string.Equals(type, "rare", StringComparison.OrdinalIgnoreCase)) return MonsterType.Rare;
+            if (string.Equals(type, "legendary", StringComparison.OrdinalIgnoreCase)) return MonsterType.Legendary;
+            if (string.Equals(type, "ancient", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(type, "guardian", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(type, "ancientguardian", StringComparison.OrdinalIgnoreCase)) return MonsterType.AncientGuardian;
+            throw new InvalidOperationException("Unknown monster classification in production manifest: " + monster.type);
+        }
+
+        public static void ValidateProductionMonsters(ProductionMonster[] monsters)
+        {
+            if (monsters == null || monsters.Any(item => item == null || !item.ready ||
+                string.IsNullOrWhiteSpace(item.id) || item.finalStage < 1 || item.finalStage > 5) ||
+                monsters.Select(item => item.id).Distinct(StringComparer.Ordinal).Count() != monsters.Length)
+                throw new InvalidOperationException("The canonical production manifest must contain unique, ready families with valid stages.");
+            foreach (var monster in monsters)
+            {
+                var type = ProductionType(monster);
+                if (!ManifestElements.Contains(monster.element) || type != MonsterType.Common && monster.finalStage != 5)
+                    throw new InvalidOperationException("Each additional family needs a valid element and five produced stages: " + monster.id);
+            }
+            foreach (string element in ManifestElements)
+            {
+                if (monsters.Count(item => item.element == element && ProductionType(item) == MonsterType.Common) != 5)
+                    throw new InvalidOperationException("The production manifest must contain five Common " + element + " families.");
+                foreach (var type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
+                    if (monsters.Count(item => item.element == element && ProductionType(item) == type) > 1)
+                        throw new InvalidOperationException("Only one " + type + " " + element + " family may be configured.");
+            }
+        }
+
+        public static string[][] SpeciesByElement() => SpeciesByElement(ReadProductionMonsters());
+
+        public static string[][] SpeciesByElement(ProductionMonster[] monsters)
+        {
+            ValidateProductionMonsters(monsters);
             return ManifestElements.Select((element, index) =>
             {
-                string[] ids = monsters.Where(item => item.element == element).Select(item => item.id)
+                string[] ids = monsters.Where(item => item.element == element && ProductionType(item) == MonsterType.Common).Select(item => item.id)
                     .OrderBy(id => id, StringComparer.Ordinal).ToArray();
                 if (index >= PreservedSpeciesOrder.Length) return ids;
                 string[] retained = PreservedSpeciesOrder[index];
@@ -193,8 +226,8 @@ namespace Aevareth.Editor
         public static void ConfigureSigilRealm(MapDefinition map, Realm realm, MonsterDefinition[] pool)
         {
             if (map == null || realm == null) throw new ArgumentNullException(map == null ? nameof(map) : nameof(realm));
-            if (pool == null || pool.Length != 5 || pool.Any(monster => monster == null || (int)monster.Element != realm.ElementIndex))
-                throw new ArgumentException("A sigil realm needs all five native companions.", nameof(pool));
+            if (pool == null || pool.Length != 5 || pool.Any(monster => monster == null || monster.Type != MonsterType.Common || (int)monster.Element != realm.ElementIndex))
+                throw new ArgumentException("A sigil realm needs all five native Common companions.", nameof(pool));
             map.Id = realm.Id; map.DisplayName = realm.Name; map.Subtitle = realm.Subtitle;
             map.Description = realm.Description; map.Element = (MapElement)realm.ElementIndex; map.Accent = realm.Accent;
             map.RequiredWorldId = WorldIds[realm.ElementIndex - 1]; map.RequiredWorldNodeId = "guardian";

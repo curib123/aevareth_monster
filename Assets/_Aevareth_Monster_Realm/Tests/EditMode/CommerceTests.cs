@@ -139,6 +139,48 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"monster"),Is.True);Assert.That(_session.Progress.Coins,Is.EqualTo(750));
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"another"),Is.False);Assert.That(_session.Progress.ActiveMonsterId,Is.EqualTo("hero"));
         }
+        [Test] public void ConfiguredRarePurchaseUsesItsOwnPriceWithoutRequiringWildDiscoveryAndIsIdempotent()
+        {
+            _enemy.Type=MonsterType.Rare;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_enemy.ShopPriceOverride=475;
+            File.WriteAllText(_path,"{\"version\":14,\"coins\":1000,\"activeMonsterId\":\"hero\"}");_session=new WorldSession(_path);
+            Assert.That(_session.Progress.HasSeenMonster(_enemy.Id),Is.False);
+            Assert.That(_catalog.MonsterPriceFor(_enemy),Is.EqualTo(475));
+            Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",Array.Empty<MapDefinition>(),"rare-receipt",Monsters),Is.True,_session.LastError);
+            Assert.That(_session.Progress.Coins,Is.EqualTo(525));Assert.That(_session.Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(1));
+            _session=new WorldSession(_path);
+            Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",Array.Empty<MapDefinition>(),"rare-receipt",Monsters),Is.True,_session.LastError);
+            Assert.That(_session.Progress.Coins,Is.EqualTo(525));Assert.That(_session.Progress.CapturedMonsterIds,Contains.Item(_enemy.Id));
+        }
+        [Test] public void RareShopAvailabilityAndPriceAreIndependentlyConfigurable()
+        {
+            _enemy.Type=MonsterType.Rare;_enemy.ShopPriceOverride=0;
+            Assert.That(_catalog.MonsterPriceFor(_enemy),Is.EqualTo(_catalog.MonsterPrice));
+            string before=File.ReadAllText(_path);
+            Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"disabled-rare",Monsters),Is.False);
+            Assert.That(_session.LastError,Does.Contain("not available"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+            _enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_enemy.ShopPriceOverride=1001;
+            Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"expensive-rare",Monsters),Is.False);
+            Assert.That(_session.LastError,Does.Contain("Not enough"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
+        [Test] public void ConfiguredRareAcquiredLevelAndSkillsPersistWithItsPrice()
+        {
+            _enemy.Type=MonsterType.Rare;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+            _enemy.ShopPriceOverride=475;_enemy.AcquiredLevelOverride=7;
+            Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",Array.Empty<MapDefinition>(),"rare-level",Monsters),Is.True,_session.LastError);
+            var reopened=new WorldSession(_path);
+            Assert.That(reopened.Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(7));
+            Assert.That(reopened.Progress.GetMonsterExperience(_enemy.Id),Is.EqualTo(MonsterGrowth.ExperienceForLevel(7)));
+            Assert.That(reopened.Progress.GetEquippedSkills(_enemy)[0].Id,Is.EqualTo(_enemy.SkillProgression[0]));
+            Assert.That(reopened.Progress.Coins,Is.EqualTo(525));
+            Assert.That(reopened.Progress.GetMonsterHp(_enemy),Is.EqualTo(reopened.Progress.GetMonsterStats(_enemy).MaxHp));
+        }
+        [TestCase(MonsterType.Legendary)] [TestCase(MonsterType.AncientGuardian)]
+        public void LegendaryAndAncientCannotBeBoughtEvenWithShopFlag(MonsterType type)
+        {
+            _enemy.Type=type;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;string before=File.ReadAllText(_path);
+            Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"forbidden",Monsters),Is.False);
+            Assert.That(_session.LastError,Does.Contain("cannot be purchased"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
         [Test] public void MissingLockedHabitatAndStarterBlockPurchase()
         {
             _map.RequiredWorldId="previous";_map.RequiredWorldNodeId="guardian";

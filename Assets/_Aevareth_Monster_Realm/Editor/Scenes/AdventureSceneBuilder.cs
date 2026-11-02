@@ -177,7 +177,7 @@ namespace Aevareth.Editor
         private static MapDefinition[] CreateRegions(MonsterDefinition[] monsters)
         {
             RequireRealmPaintings();
-            MonsterDefinition[] Pool(MapElement element) => monsters.Where(monster => monster.Element == element).ToArray();
+            MonsterDefinition[] Pool(MapElement element) => monsters.Where(monster => monster != null && monster.Type == MonsterType.Common && monster.Element == element).ToArray();
             var maps = new System.Collections.Generic.List<MapDefinition>
             {
                 Region("verdant-reach", "Verdant Reach", "WORLD I  /  THE AWAKENING GROVE", MapElement.Grass,

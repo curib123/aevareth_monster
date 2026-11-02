@@ -14,6 +14,7 @@ namespace Aevareth.UI
         [SerializeField] private string _locationId;
         [SerializeField] private string _alternativeLocationId;
         [SerializeField] private PlatformerTreasureChest _chest;
+        [SerializeField] private bool _onlyWhenAvailable;
         private bool _handled;
 
         public void BindOwner(WorldMapScreen owner)
@@ -66,6 +67,7 @@ namespace Aevareth.UI
                 !string.Equals(_owner.CurrentMap.Id, _worldId, System.StringComparison.Ordinal) ||
                 _player == null || other.attachedRigidbody != _player ||
                 string.IsNullOrWhiteSpace(_locationId)) return;
+            if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return;
             _handled = true;
             bool interaction = _chest != null && !_owner.IsPlatformerTreasureCollected(_worldId, _locationId);
             bool entered = _chest != null ? _chest.TryOpen() : _owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId, out interaction);

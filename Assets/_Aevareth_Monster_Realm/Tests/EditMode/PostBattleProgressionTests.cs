@@ -24,6 +24,16 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown() { Object.DestroyImmediate(_monster); if (File.Exists(_path)) File.Delete(_path); }
 
+        [Test] public void ExistingMonsterDefinitionsDefaultToCommonLegacyAcquisition()
+        {
+            Assert.That(_monster.Type, Is.EqualTo(MonsterType.Common));
+            Assert.That(_monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
+            Assert.That(_monster.LockedEvolutionStage, Is.Zero);
+            Assert.That(_monster.ShopPriceOverride, Is.Zero);
+            Assert.That(_monster.EncounterLevelOverride, Is.Zero);
+            Assert.That(_monster.AcquiredLevelOverride, Is.Zero);
+        }
+
         [Test] public void AnOrdinaryGainKeepsItsExactStartingAndEndingExp()
         {
             object record = Create(10, 25);
@@ -58,6 +68,41 @@ namespace Aevareth.Tests.EditMode
             Assert.That(List(record, "Levels").Count, Is.Zero);
             Assert.That(List(record, "Evolutions").Count, Is.Zero);
             Assert.That(Value(record, "PointsEarned"), Is.Zero);
+        }
+        [Test] public void GuardianKeepsItsFifthFormWithoutReceivingBossLevelStatsOrFakeEvolutions()
+        {
+            var texture = new Texture2D(2, 1);
+            var front = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.one * .5f);
+            var back = Sprite.Create(texture, new Rect(1, 0, 1, 1), Vector2.one * .5f);
+            try
+            {
+                Assert.That(_monster.Type, Is.EqualTo(MonsterType.Common));
+                var commonStats = MonsterStats.For(_monster, 1);
+                _monster.Type = MonsterType.AncientGuardian;
+                _monster.EvolutionFront[4] = front;
+                _monster.EvolutionBack = new Sprite[5]; _monster.EvolutionBack[4] = back;
+                Assert.That(_monster.GetEvolutionStage(1), Is.EqualTo(5));
+                Assert.That(_monster.GetEvolutionStage(100), Is.EqualTo(5));
+                Assert.That(_monster.GetFrontForLevel(1), Is.SameAs(front));
+                Assert.That(_monster.GetBackForLevel(1), Is.SameAs(back));
+                var stats = MonsterStats.For(_monster, 1);
+                Assert.That(stats.MaxHp, Is.EqualTo(commonStats.MaxHp));
+                Assert.That(stats.Offence, Is.EqualTo(commonStats.Offence));
+                Assert.That(stats.Defence, Is.EqualTo(commonStats.Defence));
+                Assert.That(MonsterGrowth.PointBudget(1, 5), Is.Zero);
+                var receipt = MonsterProgressionRecord.Preview(_monster, 0, MonsterGrowth.ExperienceForLevel(10));
+                Assert.That(receipt.InitialStage, Is.EqualTo(5));
+                Assert.That(receipt.FinalStage, Is.EqualTo(5));
+                Assert.That(receipt.Evolutions, Is.Empty);
+                Assert.That(receipt.PointsEarned, Is.EqualTo(MonsterGrowth.PointBudget(10, 5)));
+                var entry = new MonsterCodexIndex(new[] { _monster }, null, new WorldProgress(), _monster.Id).Entries[0];
+                Assert.That(entry.Forms.Count, Is.EqualTo(1));
+                Assert.That(entry.Forms[0].Stage, Is.EqualTo(5));
+                Assert.That(entry.Forms[0].Unlocked, Is.True);
+                Assert.That(entry.Forms[0].Front, Is.SameAs(front));
+                Assert.That(entry.Forms[0].Back, Is.SameAs(back));
+            }
+            finally { Object.DestroyImmediate(front); Object.DestroyImmediate(back); Object.DestroyImmediate(texture); }
         }
         [Test] public void SkillNoticesUseTheKnownSkillDifferenceFromSavedSnapshots()
         {

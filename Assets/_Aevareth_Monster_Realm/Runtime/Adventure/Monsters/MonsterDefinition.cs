@@ -1,8 +1,17 @@
+using System;
 using UnityEngine;
 
 namespace Aevareth.Adventure
 {
     public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9 }
+    public enum MonsterType { Common = 0, Rare = 1, Legendary = 2, AncientGuardian = 3 }
+
+    [Flags]
+    public enum MonsterAcquisitionMethods
+    {
+        Legacy = 0, WildEncounter = 1, Shop = 2, SecretEncounter = 4, GuardianVictory = 8,
+        RewardedAdvertisement = 16, DailyReward = 32, WeeklyReward = 64
+    }
 
     [CreateAssetMenu(menuName = "Aevareth/Monster", fileName = "Monster")]
     public sealed class MonsterDefinition : ScriptableObject
@@ -23,7 +32,26 @@ namespace Aevareth.Adventure
         public int CritPercent = 5;
         public PassiveKind Passive;
         [Range(0,2)] public int Rarity;
-        public int GetEvolutionStage(int level) => MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0));
+        [Header("Classification and acquisition")]
+        [Tooltip("Common preserves the existing monster catalogue behaviour; capture rarity is configured separately.")]
+        public MonsterType Type;
+        [Tooltip("Legacy retains existing acquisition behaviour. Future reward methods remain inactive until implemented.")]
+        public MonsterAcquisitionMethods AcquisitionMethods;
+        [Tooltip("Zero uses the existing shop price; positive values can be used by configured acquisitions.")]
+        [Min(0)] public int ShopPriceOverride;
+        [Tooltip("Zero uses the encounter's configured level.")]
+        [Range(0, 100)] public int EncounterLevelOverride;
+        [Tooltip("Zero uses the existing level-one acquisition default.")]
+        [Range(0, 100)] public int AcquiredLevelOverride;
+        [Tooltip("Zero follows level-based forms. Guardians always use stage five.")]
+        [Range(0, 5)] public int LockedEvolutionStage;
+
+        public int GetEvolutionStage(int level)
+        {
+            if (Type == MonsterType.AncientGuardian) return 5;
+            if (LockedEvolutionStage > 0) return Mathf.Clamp(LockedEvolutionStage, 1, 5);
+            return MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0));
+        }
         public Sprite GetFrontForLevel(int level)
         {
             int index = GetEvolutionStage(level) - 1;

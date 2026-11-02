@@ -231,6 +231,7 @@ namespace Aevareth.UI
                 _results=owned;
             }
             else _results=queried;
+            EnsureCardCapacity(_results.Count);
             var party=EquippedIds();
             for(int i=0;i<_cards.Length;i++)
             {
@@ -252,6 +253,20 @@ namespace Aevareth.UI
             if(_frame!=null)LayoutLibrary(_frame.rect.size);
             if(_monsterScroll!=null){_monsterScroll.StopMovement();_monsterScroll.verticalNormalizedPosition=1;}
             ConfigureNavigation();
+        }
+        private void EnsureCardCapacity(int count)
+        {
+            if (_cards == null || _cards.Length == 0 || _cards.Length >= count || _cards[0] == null) return;
+            var template = _cards[0];
+            int previous = _cards.Length;
+            Array.Resize(ref _cards, count);
+            for (int i = previous; i < count; i++)
+            {
+                var card = Instantiate(template, template.transform.parent, false);
+                card.Unbind(i);
+                card.gameObject.SetActive(false);
+                _cards[i] = card;
+            }
         }
         private void OpenEntry(MonsterCodexEntry entry)
         {
@@ -469,8 +484,8 @@ namespace Aevareth.UI
             PortraitResponsiveLayout.Place(_detailElement.rectTransform,width*.5f,identityTop-titleHeight-identityGap-metadataHeight*.5f,width*.58f,metadataHeight);
             if(_monsterElementIcon!=null)
             {
-                float iconSize=Mathf.Min(100f,identityHeight*.65f);
-                PortraitResponsiveLayout.Place(_monsterElementIcon.rectTransform,width*.15f,identityTop-identityHeight*.5f,iconSize,iconSize);
+                float iconSize=Mathf.Min(width*.075f,Mathf.Min(100f,identityHeight*.65f));
+                PortraitResponsiveLayout.Place(_monsterElementIcon.rectTransform,width*.09f,identityTop-identityHeight*.5f,iconSize,iconSize);
             }
             PortraitResponsiveLayout.Place((RectTransform)_detailBack.transform,width-94f,height-92f,132f,132f);
             if(_backArt!=null)PortraitResponsiveLayout.Place((RectTransform)_backArt.transform,width-78f,heroBottom+82f,104f,104f);

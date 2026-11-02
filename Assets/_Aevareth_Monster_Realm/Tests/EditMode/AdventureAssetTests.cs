@@ -142,19 +142,20 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RuntimeCatalogReferencesAllFiftyProductionFamiliesAndEveryProducedEvolutionView()
+        public void RuntimeCatalogReferencesAllProductionFamiliesAndEveryProducedEvolutionView()
         {
             MonsterDefinition[] definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             ElementalWorldContent.ProductionMonster[] production = ElementalWorldContent.ReadProductionMonsters();
             Assert.That(definitions.Select(monster => monster.Id), Is.EquivalentTo(production.Select(monster => monster.id)));
-            Assert.That(production.Length, Is.EqualTo(50));
-            Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(50),
+            Assert.That(production.Count(family => ElementalWorldContent.ProductionType(family) == MonsterType.Common), Is.EqualTo(50));
+            Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(production.Length),
                 "Each monster family should have its own story.");
             int forms = 0;
             foreach (ElementalWorldContent.ProductionMonster family in production)
             {
                 MonsterDefinition definition = definitions.Single(monster => monster.Id == family.id);
+                Assert.That(definition.Type, Is.EqualTo(ElementalWorldContent.ProductionType(family)), family.id + " classification");
                 Assert.That(definition.FamilyDescription, Is.Not.Null.And.Not.Empty, family.id + " family story");
                 Assert.That(definition.FamilyDescription.Trim().Length, Is.InRange(40, 240), family.id + " family story length");
                 Assert.That(definition.EvolutionFront.Length, Is.EqualTo(family.finalStage), family.id);
@@ -173,7 +174,82 @@ namespace Aevareth.Tests.EditMode
                 string expectedElement = family.element == "land" ? "Land" : char.ToUpperInvariant(family.element[0]) + family.element.Substring(1);
                 Assert.That(Elements.DisplayName(definition.Element), Is.EqualTo(expectedElement));
             }
-            Assert.That(forms, Is.EqualTo(250));
+            Assert.That(forms, Is.EqualTo(production.Sum(family => family.finalStage)));
+        }
+
+        [Test]
+        public void ExpandedManifestKeepsOnlyTheFiveCommonFamiliesInEachWorldPool()
+        {
+            var common = ElementalWorldContent.ReadProductionMonsters()
+                .Where(item => ElementalWorldContent.ProductionType(item) == MonsterType.Common).ToArray();
+            var before = ElementalWorldContent.SpeciesByElement(common);
+            string[] elements = common.Select(item => item.element).Distinct().ToArray();
+            var additions = elements.SelectMany(element => new[] { "Rare", "Legendary", "Ancient/Guardian" }
+                .Select(type => new ElementalWorldContent.ProductionMonster
+                {
+                    id = "test-" + type.Replace("/", "-") + "-" + element,
+                    name = type, element = element, type = type, finalStage = 5, ready = true
+                })).ToArray();
+            var expanded = common.Concat(additions).ToArray();
+            Assert.That(expanded.Length, Is.EqualTo(80));
+            Assert.DoesNotThrow(() => ElementalWorldContent.ValidateProductionMonsters(expanded));
+            var after = ElementalWorldContent.SpeciesByElement(expanded);
+            Assert.That(after.Length, Is.EqualTo(before.Length));
+            for (int i = 0; i < before.Length; i++) Assert.That(after[i], Is.EqualTo(before[i]));
+            Assert.That(additions.Count(item => ElementalWorldContent.ProductionType(item) == MonsterType.AncientGuardian), Is.EqualTo(10));
+            var invalid = expanded.Concat(new[] { new ElementalWorldContent.ProductionMonster
+            { id = "duplicate-rare-land", element = "land", type = "Rare", finalStage = 5, ready = true } }).ToArray();
+            Assert.Throws<System.InvalidOperationException>(() => ElementalWorldContent.ValidateProductionMonsters(invalid));
+        }
+
+        [Test]
+        public void ExpandedManifestWriterRetainsEveryOriginalFamilyAndItsMetadata()
+        {
+            string source=System.IO.File.ReadAllText(Root+"/Art/Monsters/manifest.json");
+            var owner=typeof(ExpandedMonsterContentAuthoring);
+            var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+            var familyType=owner.GetNestedType("Family",System.Reflection.BindingFlags.NonPublic);
+            var families=System.Array.CreateInstance(familyType,30);
+            string[] elements={"land","water","fire","air","electric","ice","light","dark","poison","psychic"};
+            var types=new[]{MonsterType.Rare,MonsterType.Legendary,MonsterType.AncientGuardian};
+            for(int i=0;i<families.Length;i++)
+            {
+                var family=System.Activator.CreateInstance(familyType,true);
+                familyType.GetField("Id").SetValue(family,"test-"+i);
+                familyType.GetField("Name").SetValue(family,"Test "+i);
+                familyType.GetField("ElementName").SetValue(family,elements[i/3]);
+                familyType.GetField("Type").SetValue(family,types[i%3]);
+                families.SetValue(family,i);
+            }
+            var endMethod=owner.GetMethod("FindMatchingArrayEnd",flags);
+            int start=source.IndexOf('[',source.IndexOf("\"monsters\"",System.StringComparison.Ordinal));
+            int end=(int)endMethod.Invoke(null,new object[]{source,start});
+            string originalEntries=source.Substring(start,end-start).TrimEnd();
+            string expanded=(string)owner.GetMethod("AppendManifest",flags).Invoke(null,new object[]{source,families});
+            Assert.That(expanded,Does.Contain(originalEntries),"Original family metadata must remain byte-for-byte intact.");
+            var decoded=JsonUtility.FromJson<ElementalWorldContent.ProductionManifest>(expanded);
+            Assert.That(decoded.monsters.Length,Is.EqualTo(80));
+            Assert.DoesNotThrow(()=>ElementalWorldContent.ValidateProductionMonsters(decoded.monsters));
+            Assert.That(expanded,Does.Contain("\"readyComparisonCount\": 50"));
+            Assert.That(expanded,Does.Contain("\"complete\": false"));
+        }
+
+        [Test]
+        public void ExpandedMonsterPreflightRejectsMissingSpritesWithoutChangingTheManifest()
+        {
+            string manifestPath=Root+"/Art/Monsters/manifest.json";
+            string before=System.IO.File.ReadAllText(manifestPath);
+            var owner=typeof(ExpandedMonsterContentAuthoring);
+            var familyType=owner.GetNestedType("Family",System.Reflection.BindingFlags.NonPublic);
+            var family=System.Activator.CreateInstance(familyType,true);
+            familyType.GetField("Id").SetValue(family,"missing-test-"+System.Guid.NewGuid().ToString("N"));
+            var families=System.Array.CreateInstance(familyType,1);families.SetValue(family,0);
+            var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>
+                owner.GetMethod("ValidatePngs",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)
+                    .Invoke(null,new object[]{families}));
+            Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
+            Assert.That(error.InnerException.Message,Does.Contain("Missing produced sprite"));
+            Assert.That(System.IO.File.ReadAllText(manifestPath),Is.EqualTo(before));
         }
 
         [TestCase("verdant-reach")]
@@ -319,7 +395,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("World Map", "World Map", typeof(WorldMapScreen), "_maps", 10)]
-        [TestCase("Battle", "Battle", typeof(BattleScreen), "_monsters", 50)]
+        [TestCase("Battle", "Battle", typeof(BattleScreen), "_monsters", -1)]
         public void SharedScenesRetainPersistentDefinitionsAndOwnedInput(string directory, string file,
             System.Type screenType, string field, int expected)
         {
@@ -331,7 +407,7 @@ namespace Aevareth.Tests.EditMode
                 Component screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren(screenType, true)).Single();
                 var serialized = new SerializedObject(screen);
                 SerializedProperty definitions = serialized.FindProperty(field);
-                Assert.That(definitions.arraySize, Is.EqualTo(expected));
+                Assert.That(definitions.arraySize, Is.EqualTo(expected < 0 ? ElementalWorldContent.ReadProductionMonsters().Length : expected));
                 for (int i = 0; i < definitions.arraySize; i++)
                     Assert.That(definitions.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null,
                         "Scene definitions must survive saving and reopening, including assets unloaded during authoring.");

@@ -32,6 +32,41 @@ namespace Aevareth.Tests.EditMode
             if(_previous.Any(scene=>scene.isLoaded&&scene.isActive&&!string.IsNullOrEmpty(scene.path)))EditorSceneManager.RestoreSceneManagerSetup(_previous);
             else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         }
+        [Test] public void CodexPoolsAuthoredCardsForEightyFamiliesAndReusesThemAfterFiltering()
+        {
+            var original=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var monsters=Enumerable.Range(0,80).Select(index=>
+            {
+                var monster=UnityEngine.Object.Instantiate(original);
+                monster.Id="family-"+index.ToString("000");monster.DisplayName="Family "+index.ToString("000");
+                return monster;
+            }).ToArray();
+            try
+            {
+                var data=new SerializedObject(_view);var catalog=data.FindProperty("_catalog");catalog.arraySize=monsters.Length;
+                for(int i=0;i<monsters.Length;i++)catalog.GetArrayElementAtIndex(i).objectReferenceValue=monsters[i];
+                data.ApplyModifiedPropertiesWithoutUndo();
+                File.WriteAllText(_path,"{\"version\":14,\"capturedMonsterIds\":[\"family-079\"]}");
+                _view.Open(new WorldSession(_path),"family-000",null);
+                Assert.That(_view.ResultCount,Is.EqualTo(80));
+                var cards=_view.GetComponentsInChildren<MonsterCodexCard>(true);
+                Assert.That(cards.Length,Is.EqualTo(80));
+                var last=cards.Single(card=>card.name=="CodexEntry_family-079");
+                Assert.That(last.gameObject.activeInHierarchy,Is.True);
+                Assert.That(last.Button,Is.Not.Null);
+                var scroll=_view.GetComponentsInChildren<ScrollRect>(true).Single(s=>s.name=="Codex Monster Scroll");
+                var lastRect=(RectTransform)last.transform;
+                Assert.That(scroll.content.rect.height,Is.GreaterThanOrEqualTo(-lastRect.anchoredPosition.y+lastRect.rect.height));
+                last.Button.onClick.Invoke();Assert.That(_view.IsDetailOpen,Is.True);
+                _view.BackToLibrary();_view.SetFilter("Family 079",-1,CodexDiscovery.All);
+                Assert.That(_view.ResultCount,Is.EqualTo(1));
+                Assert.That(_view.GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(80),"Filtering must reuse the pooled cards.");
+                Assert.That(_view.GetComponentsInChildren<MonsterCodexCard>().Single().name,Is.EqualTo("CodexEntry_family-079"));
+                _view.SetFilter(string.Empty,-1,CodexDiscovery.All);
+                Assert.That(_view.GetComponentsInChildren<MonsterCodexCard>().Length,Is.EqualTo(80));
+            }
+            finally { foreach(var monster in monsters)UnityEngine.Object.DestroyImmediate(monster); }
+        }
         [Test] public void OwnedDetailsOrderSavedCrossElementSlotsBeforeTheAuthoredProgressionWithoutWriting()
         {
             var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");

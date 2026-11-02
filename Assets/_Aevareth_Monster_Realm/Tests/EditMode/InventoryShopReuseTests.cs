@@ -125,6 +125,33 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void RareShopOfferDisplaysItsConfiguredPriceAndHidesOtherRestrictedTypes()
+        {
+            var rare=ScriptableObject.CreateInstance<MonsterDefinition>();
+            var disabled=ScriptableObject.CreateInstance<MonsterDefinition>();
+            var legendary=ScriptableObject.CreateInstance<MonsterDefinition>();
+            var ancient=ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                rare.Id="rare";rare.DisplayName="Rare companion";rare.Type=MonsterType.Rare;
+                rare.AcquisitionMethods=MonsterAcquisitionMethods.Shop;rare.ShopPriceOverride=475;rare.AcquiredLevelOverride=7;
+                disabled.Id="disabled";disabled.Type=MonsterType.Rare;
+                legendary.Id="legendary";legendary.Type=MonsterType.Legendary;legendary.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+                ancient.Id="ancient";ancient.Type=MonsterType.AncientGuardian;ancient.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+                _view.Open(_session,"leafkit",new[]{rare,disabled,legendary,ancient},Array.Empty<MapDefinition>(),_catalog,_theme,null);
+                _view.ShowShop(true);_view.ShowMonsters(true);
+                var list=_view.ListScroll.content;var card=list.Find("ShopMonster_rare");
+                Assert.That(card,Is.Not.Null);Assert.That(card.Find("Product Name").GetComponent<Text>().text,Is.EqualTo(rare.DisplayName));
+                Assert.That(card.Find("Product State").GetComponent<Text>().text,Does.StartWith("475 coins"));
+                Assert.That(list.Find("ShopMonster_disabled"),Is.Null);Assert.That(list.Find("ShopMonster_legendary"),Is.Null);Assert.That(list.Find("ShopMonster_ancient"),Is.Null);
+                _view.SelectMonster(rare);
+                Assert.That(Field<RectTransform>("_detail").Find("Commerce Detail/Purchase Total").GetComponent<Text>().text,Does.Contain("475"));
+                Assert.That(Field<RectTransform>("_detail").Find("Commerce Detail/Item Effect Scroll").GetComponent<ScrollRect>().content.GetComponentInChildren<Text>().text,Does.Contain("Lv. 7"));
+            }
+            finally{Object.DestroyImmediate(rare);Object.DestroyImmediate(disabled);Object.DestroyImmediate(legendary);Object.DestroyImmediate(ancient);}
+        }
+
+        [Test]
         public void ReopeningTheHealingPickerReusesItsRowsWithoutUsingAnItem()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

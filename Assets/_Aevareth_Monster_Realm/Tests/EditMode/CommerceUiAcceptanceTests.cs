@@ -112,6 +112,27 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_view.IsShop,Is.False);Assert.That(icon.sprite,Is.SameAs(shop));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(before),"Switching tabs must not write the save.");
         }
+        [Test] public void DisabledUnseenRareDoesNotRevealItsElementOrTypeInShopDetails()
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/UI/CommerceShell.prefab");
+            _viewRoot=Object.Instantiate(prefab);_view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single();
+            for(Transform current=_view.transform;current!=null;current=current.parent)current.gameObject.SetActive(true);
+            var rare=ScriptableObject.CreateInstance<MonsterDefinition>();
+            rare.Id="unseen-rare";rare.DisplayName="Hidden rare";rare.Type=MonsterType.Rare;rare.Element=MapElement.Fire;
+            try
+            {
+                _view.Open(_session,"leafkit",new[]{rare},Array.Empty<MapDefinition>(),_catalog,_theme,null);
+                _view.ShowShop(true);_view.SelectMonster(rare);
+                var sheet=(RectTransform)new SerializedObject(_view).FindProperty("_detailTemplate").objectReferenceValue;
+                var element=sheet.Find("Detail Monster Element").GetComponent<Image>();
+                var type=sheet.Find("Detail Monster Type").GetComponent<Image>();
+                Assert.That(sheet.Find("Detail Name").GetComponent<Text>().text,Is.EqualTo("???"));
+                Assert.That(element.gameObject.activeSelf,Is.False);Assert.That(type.gameObject.activeSelf,Is.False);
+                rare.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_view.SelectMonster(rare);
+                Assert.That(element.gameObject.activeSelf,Is.True);Assert.That(type.gameObject.activeSelf,Is.True);
+            }
+            finally{Object.DestroyImmediate(rare);}
+        }
         [Test] public void EachPrismUsesItsCatalogArtworkInInventoryShopAndSelection()
         {
             Object.DestroyImmediate(_catalog);_catalog=Object.Instantiate(CommerceCatalog.Load());

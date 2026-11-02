@@ -12,6 +12,8 @@ namespace Aevareth.UI
     {
         [SerializeField] private Button _button;
         [SerializeField] private Image _portrait, _elementGlyph, _sigilGlyph;
+        [SerializeField] private Image _typeGlyph, _typeSigilGlyph;
+        [SerializeField] private Sprite[] _typeIcons = Array.Empty<Sprite>();
         [SerializeField] private Text _name, _elementLabel, _condition, _healthLabel;
         [SerializeField] private CelestialPanelGraphic _shell, _sigil;
         [SerializeField] private GameObject _selected, _focus, _healthRoot;
@@ -39,6 +41,10 @@ namespace Aevareth.UI
             Sprite glyph = index >= 0 && index < _elementSprites.Length ? _elementSprites[index] : null;
             _elementGlyph.sprite = _sigilGlyph.sprite = glyph;
             _elementGlyph.enabled = _sigilGlyph.enabled = glyph != null;
+            int type = visible ? (int)monster.Type : -1;
+            Sprite typeIcon = type >= 0 && type < _typeIcons.Length ? _typeIcons[type] : null;
+            if (_typeGlyph != null) { _typeGlyph.sprite = typeIcon; _typeGlyph.enabled = typeIcon != null; }
+            if (_typeSigilGlyph != null) { _typeSigilGlyph.sprite = typeIcon; _typeSigilGlyph.enabled = typeIcon != null; }
             Color accent = MapElementGraphic.ElementColor(_element);
             _elementGlyph.color = accent;
             accent.a = visible ? .48f : .16f; _sigilGlyph.color = accent;

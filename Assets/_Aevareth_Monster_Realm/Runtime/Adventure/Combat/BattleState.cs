@@ -33,7 +33,9 @@ namespace Aevareth.Adventure
         public int EnemyRarity { get; private set; }
         public float CaptureResistance { get; private set; }
         public bool Legendary { get; private set; }
-        public double PrismChance(MapElement prism)=>_isTrainer||IsOver?0:PrismRules.Evaluate(prism,EnemyElement,EnemyHp,EnemyMaxHp,EnemyRarity,CaptureResistance,Legendary,_rules);
+        private bool IsAncientGuardian => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.AncientGuardian;
+        private bool LegendaryNeedsOneHp => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.Legendary && EnemyHp != 1;
+        public double PrismChance(MapElement prism)=>_isTrainer||IsOver||IsAncientGuardian||LegendaryNeedsOneHp?0:PrismRules.Evaluate(prism,EnemyElement,EnemyHp,EnemyMaxHp,EnemyRarity,CaptureResistance,Legendary||(_enemyDefinition!=null&&_enemyDefinition.Type==MonsterType.Legendary),_rules);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => _player.Stats.Offence;
         public int EnemyAttack => _enemy.Stats.Offence;
@@ -57,7 +59,7 @@ namespace Aevareth.Adventure
         public string PlayerStatusSummary => StatusSummary(_player);
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
-        public double CaptureChance => _isTrainer || IsOver ? 0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
+        public double CaptureChance => _isTrainer || IsOver || IsAncientGuardian || LegendaryNeedsOneHp ? 0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
         public bool Captured { get; private set; }
@@ -219,6 +221,16 @@ namespace Aevareth.Adventure
             if (_isTrainer)
             {
                 LastMessage = "A trainer's companion cannot be captured.";
+                return false;
+            }
+            if (IsAncientGuardian)
+            {
+                LastMessage = "Ancient guardians cannot be captured with a Prism.";
+                return false;
+            }
+            if (LegendaryNeedsOneHp)
+            {
+                LastMessage = "Reduce this Legendary monster to exactly 1 HP before capture.";
                 return false;
             }
             double chance = CaptureChance;

@@ -254,6 +254,31 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(instance); }
         }
 
+        [Test]
+        public void SharedHealthPanelDisplaysTheAuthoredClassificationForEveryType()
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            var instance=Object.Instantiate(prefab);
+            var source=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var monster=Object.Instantiate(source);
+            try
+            {
+                var panel=instance.GetComponent<MonsterHealthPanel>();var data=new SerializedObject(panel);
+                var image=(Image)data.FindProperty("_typeIcon").objectReferenceValue;
+                var icons=data.FindProperty("_typeIcons");
+                Assert.That(image,Is.Not.Null);Assert.That(icons.arraySize,Is.EqualTo(4));
+                for(int i=0;i<4;i++)
+                {
+                    monster.Type=(MonsterType)i;panel.SetIdentity(monster,1);
+                    Assert.That(icons.GetArrayElementAtIndex(i).objectReferenceValue,Is.Not.Null);
+                    Assert.That(image.sprite,Is.SameAs(icons.GetArrayElementAtIndex(i).objectReferenceValue));
+                    Assert.That(image.enabled,Is.True);Assert.That(image.raycastTarget,Is.False);
+                }
+                panel.SetIdentity(null,1);Assert.That(image.enabled,Is.False);
+            }
+            finally { Object.DestroyImmediate(monster);Object.DestroyImmediate(instance); }
+        }
+
         [TestCase(520f)]
         [TestCase(720f)]
         [TestCase(920f)]

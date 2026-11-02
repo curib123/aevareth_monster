@@ -14,7 +14,7 @@ namespace Aevareth.UI
         [Serializable] private sealed class Slot
         {
             public Button Button;
-            public Image Portrait, Element, HpFill;
+            public Image Portrait, Element, Type, HpFill;
             public Text Name, Health, Status;
         }
         [SerializeField] private GameObject _sheet;
@@ -22,6 +22,7 @@ namespace Aevareth.UI
         [SerializeField] private Text _title;
         [SerializeField] private Slot[] _slots = Array.Empty<Slot>();
         [SerializeField] private Sprite[] _elementIcons = Array.Empty<Sprite>();
+        [SerializeField] private Sprite[] _typeIcons = Array.Empty<Sprite>();
         private BattleState _battle;
         private Action<int> _selected;
         private Predicate<int> _eligible;
@@ -84,6 +85,12 @@ namespace Aevareth.UI
                 {
                     slot.Element.sprite = element >= 0 && element < _elementIcons.Length ? _elementIcons[element] : null;
                     slot.Element.enabled = slot.Element.sprite != null;
+                }
+                if (slot.Type != null)
+                {
+                    int type = member.Definition != null ? (int)member.Definition.Type : -1;
+                    slot.Type.sprite = type >= 0 && type < _typeIcons.Length ? _typeIcons[type] : null;
+                    slot.Type.enabled = slot.Type.sprite != null;
                 }
                 if (slot.Name != null) slot.Name.text = (member.Definition != null ? member.Definition.DisplayName : "") + "  Lv. " + member.Level;
                 if (slot.Health != null) slot.Health.text = member.Hp + " / " + member.MaxHp;

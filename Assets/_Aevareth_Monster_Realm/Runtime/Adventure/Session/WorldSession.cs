@@ -770,6 +770,18 @@ namespace Aevareth.Adventure
                 LastError = "Only a victorious wild capture can join the collection.";
                 return false;
             }
+            if (captured && Encounter.Enemy.Type == MonsterType.AncientGuardian)
+            {
+                LastError = "Ancient guardians cannot be captured.";
+                return false;
+            }
+            if (captured && Encounter.Enemy.Type == MonsterType.Legendary &&
+                (battle == null || !battle.Captured || !battle.Victory || battle.EnemyHp != 1 ||
+                 battle.EnemyMonster == null || battle.EnemyMonster.Id != Encounter.Enemy.Id))
+            {
+                LastError = "A Legendary capture requires an authoritative battle at exactly 1 HP.";
+                return false;
+            }
             if (captured)
             {
                 string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);

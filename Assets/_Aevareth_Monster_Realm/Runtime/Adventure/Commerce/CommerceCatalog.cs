@@ -11,6 +11,12 @@ namespace Aevareth.Adventure
         [SerializeField] private int _monsterPrice = 250;
         public IReadOnlyList<ItemDefinition> Items => _items;
         public int MonsterPrice => _monsterPrice;
+        public int MonsterPriceFor(MonsterDefinition monster) =>
+            monster != null && monster.Type == MonsterType.Rare && monster.ShopPriceOverride > 0
+                ? monster.ShopPriceOverride : _monsterPrice;
+        public int MonsterPurchaseLevelFor(MonsterDefinition monster) =>
+            monster != null && monster.Type == MonsterType.Rare && monster.AcquiredLevelOverride > 0 &&
+            monster.AcquiredLevelOverride <= MonsterGrowth.MaxLevel ? monster.AcquiredLevelOverride : 1;
         public ItemDefinition PrismFor(MapElement element)=>FindItem(ItemIds.Prism(element));
         public static CommerceCatalog Load() => Resources.Load<CommerceCatalog>(ResourcePath);
         public ItemDefinition FindItem(string id)

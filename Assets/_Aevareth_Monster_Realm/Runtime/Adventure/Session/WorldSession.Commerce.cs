@@ -29,18 +29,30 @@ namespace Aevareth.Adventure
         public string MonsterPurchaseError(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,MonsterDefinition[] monsters=null)
         {
             if(catalog==null || !catalog.IsValid || monster==null || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
+            if(monster.Type==MonsterType.Legendary || monster.Type==MonsterType.AncientGuardian)
+                return "This companion cannot be purchased.";
+            if(monster.Type==MonsterType.Rare &&
+               ((monster.AcquisitionMethods & MonsterAcquisitionMethods.Shop)==0 || monster.ShopPriceOverride<0 ||
+                monster.AcquiredLevelOverride<0 || monster.AcquiredLevelOverride>MonsterGrowth.MaxLevel))
+                return "This companion is not available in the shop.";
+            if(monster.Type!=MonsterType.Common && monster.Type!=MonsterType.Rare)
+                return "This companion is unavailable.";
             if(monster.Id==starterId || WasCaptured(monster.Id)) return "Already owned.";
             string capacity=CollectionCapacityError(monster,starterId,monsters??CollectionCatalogFromMaps(maps,monster));
             if(capacity.Length>0) return capacity;
-            if(!Progress.HasSeenMonster(monster.Id)) return "Discover this companion first.";
-            bool habitat=false;
-            if(maps!=null) foreach(var map in maps)
+            // Rare shop offers are configured independently from wild discovery.
+            if(monster.Type==MonsterType.Common)
             {
-                if(map==null || map.EncounterPool==null || !IsWorldUnlocked(map)) continue;
-                foreach(var native in map.EncounterPool) if(native!=null && native.Id==monster.Id) { habitat=true;break; }
-                if(habitat) break;
+                if(!Progress.HasSeenMonster(monster.Id)) return "Discover this companion first.";
+                bool habitat=false;
+                if(maps!=null) foreach(var map in maps)
+                {
+                    if(map==null || map.EncounterPool==null || !IsWorldUnlocked(map)) continue;
+                    foreach(var native in map.EncounterPool) if(native!=null && native.Id==monster.Id) { habitat=true;break; }
+                    if(habitat) break;
+                }
+                if(!habitat) return "Unlock this companion's habitat first.";
             }
-            if(!habitat) return "Unlock this companion's habitat first.";
             if(Progress.GetMonsterExperience(monster.Id)>0 || Progress.GetAllocation(monster.Id).Total>0)
                 return "Existing companion progress needs recovery before purchase.";
             return string.Empty;
@@ -56,9 +68,9 @@ namespace Aevareth.Adventure
             string error=MonsterPurchaseError(catalog,monster,starterId,maps,monsters);
             if(error.Length>0) return CommerceFail(error);
             var updated=Progress.Copy();
-            if(!updated.SpendCoins(catalog.MonsterPrice)) return CommerceFail("Not enough coins for this companion.");
+            if(!updated.SpendCoins(catalog.MonsterPriceFor(monster))) return CommerceFail("Not enough coins for this companion.");
             if(!updated.Capture(monster.Id)) return CommerceFail("Already owned.");
-            updated.InitializeMonsterExperience(monster.Id,1);
+            updated.InitializeMonsterExperience(monster.Id,catalog.MonsterPurchaseLevelFor(monster));
             if(!updated.HasRandomSkills(monster.Id)) updated.SetSkillSeed(monster.Id,SkillLearning.Seed(updated.SkillSeed,monster.Id));
             updated.MaterializeSkills(monster);
             updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);

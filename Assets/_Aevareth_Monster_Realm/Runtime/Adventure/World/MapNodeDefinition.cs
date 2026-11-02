@@ -94,7 +94,7 @@ namespace Aevareth.Adventure
                     error = "The trainer needs a valid configured monster.";
                     return false;
                 }
-                team = new[] { new TrainerTeamMember { Monster = TrainerMonster, Level = MonsterGrowth.ClampLevel(Level) } };
+                team = new[] { new TrainerTeamMember { Monster = TrainerMonster, Level = TrainerMonster.Type == MonsterType.Legendary ? 1 : MonsterGrowth.ClampLevel(Level) } };
                 return true;
             }
             if (TrainerTeam.Length > 4)
@@ -111,7 +111,7 @@ namespace Aevareth.Adventure
                     error = "Every trainer team member needs a valid monster and a level from 1 to " + MonsterGrowth.MaxLevel + ".";
                     return false;
                 }
-                resolved[i] = new TrainerTeamMember { Monster = member.Monster, Level = member.Level };
+                resolved[i] = new TrainerTeamMember { Monster = member.Monster, Level = member.Monster.Type == MonsterType.Legendary ? 1 : member.Level };
             }
             team = resolved;
             return true;

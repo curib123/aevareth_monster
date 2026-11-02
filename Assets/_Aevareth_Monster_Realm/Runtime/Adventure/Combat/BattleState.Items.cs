@@ -221,7 +221,7 @@ namespace Aevareth.Adventure
             switch(item.Effect)
             {
                 case ItemEffect.Heal:return target.Hp>=target.Stats.MaxHp?"Your companion already has full HP.":string.Empty;
-                case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":string.Empty;
+                case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":IsAncientGuardian?"Ancient guardians cannot be captured with a Prism.":LegendaryNeedsOneHp?"Reduce this Legendary monster to exactly 1 HP before capture.":string.Empty;
                 case ItemEffect.Empower:return target.StatusTurns[(int)StatusKind.Empower]>0?"Empower is already active.":string.Empty;
                 case ItemEffect.Weaken:return _enemy.StatusTurns[(int)StatusKind.Weaken]>0?"Weaken is already active.":string.Empty;
                 default:return "This item is unavailable.";

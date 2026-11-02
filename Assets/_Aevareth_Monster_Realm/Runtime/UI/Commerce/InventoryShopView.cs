@@ -23,6 +23,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _switch, _itemsTab, _monstersTab;
         [SerializeField] private Image _switchIcon;
         [SerializeField] private Sprite _shopIcon, _inventoryIcon;
+        [SerializeField] private Sprite[] _monsterElementIcons=Array.Empty<Sprite>(), _monsterTypeIcons=Array.Empty<Sprite>();
         [SerializeField] private Sprite _selectedTabSprite;
         [SerializeField] private float _selectedTabPixelsPerUnit=5f;
         [SerializeField] private Color _selectedTabTextColor=new Color(.96f,.89f,.68f);
@@ -112,16 +113,22 @@ namespace Aevareth.UI
                 var entries=new MonsterCodexIndex(_monsters,_maps,_session.Progress,_starter).Entries;
                 foreach(var entry in entries)
                 {
-                    var species=entry.Monster;string reason=_session.MonsterPurchaseError(_catalog,species,_starter,_maps,_monsters);
+                    var species=entry.Monster;
+                    if(species.Type==MonsterType.Legendary || species.Type==MonsterType.AncientGuardian ||
+                       species.Type==MonsterType.Rare && (species.AcquisitionMethods & MonsterAcquisitionMethods.Shop)==0)continue;
+                    string reason=_session.MonsterPurchaseError(_catalog,species,_starter,_maps,_monsters);
+                    int price=_catalog.MonsterPriceFor(species);
+                    bool revealed=entry.Discovered||species.Type==MonsterType.Rare;
                     var button=Product("ShopMonster_"+species.Id,index++,width,height,gap,()=>SelectMonster(species));
-                    var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,true);art.sprite=species.GetFrontForLevel(1);art.enabled=art.sprite!=null;art.color=entry.Discovered?Color.white:Color.black;
+                    SetMonsterIcons(button.transform,species,revealed,"Product");
+                    var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,true);art.sprite=species.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(species));art.enabled=art.sprite!=null;art.color=revealed?Color.white:Color.black;
                     button.GetComponentInChildren<PrismIconGraphic>(true).gameObject.SetActive(false);
                     CommerceUi.Region(art.rectTransform,.08f,.43f,.92f,.96f);
                     CommerceUi.Region(button.transform.Find("Product Name").GetComponent<RectTransform>(),.055f,.25f,.945f,.43f);
                     CommerceUi.Region(button.transform.Find("Product State").GetComponent<RectTransform>(),.055f,.035f,.945f,.24f);
-                    button.transform.Find("Product Name").GetComponent<Text>().text=entry.Discovered?species.DisplayName:"???";
-                    string state=entry.Owned?"Owned":!string.IsNullOrEmpty(reason)?"Locked":_session.Progress.Coins<_catalog.MonsterPrice?"Not enough coins":"Lv. 1";
-                    button.transform.Find("Product State").GetComponent<Text>().text=_catalog.MonsterPrice+" coins · "+state;
+                    button.transform.Find("Product Name").GetComponent<Text>().text=revealed?species.DisplayName:"???";
+                    string state=entry.Owned?"Owned":!string.IsNullOrEmpty(reason)?"Locked":_session.Progress.Coins<price?"Not enough coins":"Lv. "+_catalog.MonsterPurchaseLevelFor(species);
+                    button.transform.Find("Product State").GetComponent<Text>().text=price+" coins · "+state;
                 }
             }
             else if(_catalog!=null)
@@ -130,6 +137,7 @@ namespace Aevareth.UI
                 {
                     if(item==null)continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
                     ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
+                    SetMonsterIcons(button.transform,null,false,"Product");
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);
                     var prism=button.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){prism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)prism.Element=item.PrismElement;}
                     button.transform.Find("Product Name").GetComponent<Text>().text=item.DisplayName;
@@ -200,12 +208,16 @@ namespace Aevareth.UI
             bool selected=_item!=null||_monster!=null;_detailTemplate.gameObject.SetActive(selected);
             ApplyLayout();if(!selected){CommerceUi.Navigate(transform);return;}
             var parent=_detailTemplate.transform;
+            SetMonsterIcons(parent,_monster,_monster!=null&&(_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||
+                _shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0),"Detail");
+            if(parent.Find("Detail Monster Element")!=null)
+                CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
             BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);});
-            var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(1);artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
+            var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(_monster));artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
-            bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id);artwork.color=seen?Color.white:Color.black;
+            bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0;artwork.color=seen?Color.white:Color.black;
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
-            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. 1\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:"Habitat unlocked"):"Discover this species in an unlocked habitat.";
+            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster)+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
             CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);FitEffectText();_effectScroll.verticalNormalizedPosition=1;
@@ -220,7 +232,7 @@ namespace Aevareth.UI
             var targetScroll=parent.Find("Owned Item Targets").GetComponent<ScrollRect>();targetScroll.gameObject.SetActive(!_shop&&_targets);
             if(_shop)
             {
-                long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPrice;total.text="Total: "+price+" coins";
+                long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPriceFor(_monster);total.text="Total: "+price+" coins";
                 buy.GetComponentInChildren<Text>().text=_confirmation?"Confirm purchase":"Buy";
                 CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
                 string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
@@ -245,6 +257,14 @@ namespace Aevareth.UI
         {var button=parent.Find(name).GetComponent<Button>();button.onClick.RemoveAllListeners();button.onClick.AddListener(()=>action());return button;}
         private static void SetMonsterMotion(Image image,bool enabled)
         {if(image.TryGetComponent<MonsterIdleMotion>(out var motion))motion.SetMotionEnabled(enabled);}
+        private void SetMonsterIcons(Transform parent,MonsterDefinition monster,bool visible,string prefix)
+        {
+            var element=parent.Find(prefix+" Monster Element")?.GetComponent<Image>();
+            var type=parent.Find(prefix+" Monster Type")?.GetComponent<Image>();
+            int e=visible&&monster!=null?(int)monster.Element:-1,t=visible&&monster!=null?(int)monster.Type:-1;
+            if(element!=null){element.sprite=e>=0&&e<_monsterElementIcons.Length?_monsterElementIcons[e]:null;element.gameObject.SetActive(element.sprite!=null);}
+            if(type!=null){type.sprite=t>=0&&t<_monsterTypeIcons.Length?_monsterTypeIcons[t]:null;type.gameObject.SetActive(type.sprite!=null);}
+        }
         private bool IsOwned(string id){foreach(var m in _session.GetOwnedMonsters(_starter,_monsters))if(m.Id==id)return true;return false;}
         private void BuildTargets(ScrollRect scroll)
         {
