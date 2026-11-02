@@ -6,6 +6,7 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
@@ -45,7 +46,7 @@ namespace Aevareth.Tests.EditMode
             }
             finally { Object.DestroyImmediate(root); }
         }
-        [Test] public void ArenaAnticipationIsBoundedReducedWithMotionPreferenceAndClearedAfterImpactOrDisable()
+        [Test] public void ArenaEffectsAreBoundedReducedWithMotionPreferenceAndClearAfterRecoveryOrDisable()
         {
             var root = new GameObject("Anticipation", typeof(RectTransform), typeof(ArenaAnticipationGraphic));
             try
@@ -58,11 +59,49 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(screen.Opacity, Is.InRange(0f, .035f));
                 screen.Sample(MapElement.Fire, .53f, 1f, false);
                 Assert.That(screen.Opacity, Is.Zero);
+                screen.Sample(MapElement.Fire, .62f, 1f, false);
+                Assert.That(screen.Opacity, Is.GreaterThan(0f), "The arena reacts after contact.");
+                Assert.That(screen.Opacity, Is.LessThanOrEqualTo(.18f), "The environmental response remains subdued.");
+                screen.Sample(MapElement.Fire, .62f, 1f, true);
+                Assert.That(screen.Opacity, Is.Zero, "Reduced motion omits the expanding rings.");
+                screen.Sample(MapElement.Fire, .9f, 1f, false);
+                Assert.That(screen.Opacity, Is.Zero, "The arena settles before the cast ends.");
                 screen.Sample(MapElement.Fire, .26f, 1f, false);
                 root.SetActive(false);
                 Assert.That(screen.Opacity, Is.Zero);
             }
             finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test] public void EveryElementImpactReactionStaysWithinBattleStage()
+        {
+            var root = new GameObject("Arena reaction", typeof(RectTransform), typeof(ArenaAnticipationGraphic));
+            var mesh = new Mesh();
+            try
+            {
+                var rect = (RectTransform)root.transform;
+                rect.sizeDelta = new Vector2(1080, 1920);
+                var effect = root.GetComponent<ArenaAnticipationGraphic>();
+                var populate = typeof(ArenaAnticipationGraphic).GetMethod("OnPopulateMesh", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+                    null, new[] { typeof(VertexHelper) }, null);
+                foreach (MapElement element in Elements.All)
+                {
+                    effect.Sample(element, .7f, .18f, false);
+                    using (var vertices = new VertexHelper())
+                    {
+                        populate.Invoke(effect, new object[] { vertices });
+                        Assert.That(vertices.currentVertCount, Is.InRange(1, 192), element.ToString());
+                        vertices.FillMesh(mesh);
+                    }
+                    foreach (Vector3 vertex in mesh.vertices)
+                    {
+                        Vector2 logical = (Vector2)vertex - rect.rect.min;
+                        Assert.That(logical.x, Is.InRange(30f, 1050f), element.ToString());
+                        Assert.That(logical.y, Is.InRange(830f, 1600f), element.ToString());
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(mesh); Object.DestroyImmediate(root); }
         }
     }
 }
