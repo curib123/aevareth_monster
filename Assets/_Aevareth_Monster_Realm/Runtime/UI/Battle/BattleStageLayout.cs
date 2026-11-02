@@ -29,6 +29,15 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _nearCompanionSize = new Vector2(480f, 455f);
         [SerializeField] private Vector2 _farCompanionSize = new Vector2(350f, 285f);
         [SerializeField] private Vector2 _waterFarCompanionSize = new Vector2(320f, 255f);
+        [Serializable]
+        private struct ElementGroundAnchor
+        {
+            public MapElement Element;
+            public Vector2 Player;
+            public Vector2 Enemy;
+        }
+        [Tooltip("Optional per-element ground contacts in the 1080 x 1920 arena. Missing entries retain the existing painting-specific placements.")]
+        [SerializeField] private ElementGroundAnchor[] _elementGroundAnchors = Array.Empty<ElementGroundAnchor>();
         [Header("Compact health layout (1080 reference)")]
         [SerializeField] private float _nameOffset=35f, _nameWidth=500f;
         [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
@@ -88,6 +97,11 @@ namespace Aevareth.UI
                 : originalArena ? _grassEnemyGround : _elementalEnemyGround;
             Vector2 playerGround = originalArena ? _playerGround : PaintedGround(element,false,map != null ? map.BattleArt : null);
             if(!originalArena) enemyGround=PaintedGround(element,true,map != null ? map.BattleArt : null);
+            if (TryGroundAnchors(element, out Vector2 authoredPlayer, out Vector2 authoredEnemy))
+            {
+                playerGround = authoredPlayer;
+                enemyGround = authoredEnemy;
+            }
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
             Fit(_enemyArt, _enemySprite, enemyGround, enemySize,
                 _enemyShadow, _enemyHalo);
@@ -116,6 +130,24 @@ namespace Aevareth.UI
             _lastLayoutSize = size;
             _lastDisplayBounds = displayBounds;
         }
+
+        private bool TryGroundAnchors(MapElement element, out Vector2 player, out Vector2 enemy)
+        {
+            if (_elementGroundAnchors != null)
+                foreach (var anchor in _elementGroundAnchors)
+                    if (anchor.Element == element && IsArenaPoint(anchor.Player) && IsArenaPoint(anchor.Enemy))
+                    {
+                        player = anchor.Player;
+                        enemy = anchor.Enemy;
+                        return true;
+                    }
+            player = enemy = Vector2.zero;
+            return false;
+        }
+
+        private static bool IsArenaPoint(Vector2 point) =>
+            !float.IsNaN(point.x) && !float.IsInfinity(point.x) && !float.IsNaN(point.y) && !float.IsInfinity(point.y) &&
+            point.x >= 0f && point.x <= 1080f && point.y >= 0f && point.y <= 1920f;
 
         private static Rect DisplayBounds(RectTransform arena, Vector2 size)
         {

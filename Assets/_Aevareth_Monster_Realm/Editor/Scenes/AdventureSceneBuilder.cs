@@ -88,6 +88,11 @@ namespace Aevareth.Editor
         /// <summary>Renders the battle scene without rebuilding adventure assets or scenes.</summary>
         public static void RenderBattlePreviews()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Battle previews require Edit Mode.");
+            for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+                if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Battle previews require clean saved scenes so unsaved work is preserved.");
             string output = PreviewDirectory();
             RequireBattleCatalog();
             RenderBattlesTo(output);
@@ -449,6 +454,9 @@ namespace Aevareth.Editor
                     Canvas canvas = CanvasInScene();
                     ConfigureBattlePreview(canvas, map, map.EncounterPool[0], LoadExistingMonster("flampio"));
                     RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, id + "-battle.png"));
+                    // Check every authored environment in both common and tall portrait
+                    // crops: horizon and contact points differ for each painting.
+                    RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, id + "-battle-tall.png"));
                     if (region == 0)
                     {
                         RenderPreview(canvas, canvas.worldCamera, 1080, 2400, Path.Combine(output, "battle-tall.png"));

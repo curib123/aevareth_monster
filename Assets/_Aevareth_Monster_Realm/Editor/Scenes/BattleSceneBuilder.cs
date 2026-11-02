@@ -552,6 +552,10 @@ namespace Aevareth.Editor
             Stretch(outer.rectTransform);
             BattleRingGraphic inner = Ring(name + " Inner", root, 0, 0, 1, 1, innerColor);
             Stretch(inner.rectTransform);
+            // Retain the authored sockets for compatibility without drawing
+            // artificial standing rings over the natural battlefield.
+            outer.enabled = false;
+            inner.enabled = false;
             inner.rectTransform.anchorMin = new Vector2(0.06f, 0.12f);
             inner.rectTransform.anchorMax = new Vector2(0.94f, 0.88f);
             return root;

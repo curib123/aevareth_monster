@@ -102,6 +102,131 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(parent.gameObject); }
         }
 
+        [Test]
+        public void PerspectiveScaleAuthoringPreservesCustomValuesAndIsIdempotent()
+        {
+            RectTransform root = CreateRect("Battle", null, new Vector2(1080, 1920));
+            var stage = root.gameObject.AddComponent<BattleStageLayout>();
+            var data = new SerializedObject(stage);
+            try
+            {
+                Vector2 near = data.FindProperty("_nearCompanionSize").vector2Value;
+                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(333f, 257f);
+                data.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(Aevareth.Editor.BattleGroundPerspectiveAuthoring.CalibrateDefaultFarSizes(stage), Is.EqualTo(1));
+                data.Update();
+                Assert.That(data.FindProperty("_farCompanionSize").vector2Value, Is.EqualTo(new Vector2(380f, 340f)));
+                Assert.That(data.FindProperty("_waterFarCompanionSize").vector2Value, Is.EqualTo(new Vector2(333f, 257f)));
+                Assert.That(data.FindProperty("_nearCompanionSize").vector2Value, Is.EqualTo(near));
+                Assert.That(Aevareth.Editor.BattleGroundPerspectiveAuthoring.CalibrateDefaultFarSizes(stage), Is.Zero);
+
+                data.Update();
+                data.FindProperty("_farCompanionSize").vector2Value = new Vector2(390f, 345f);
+                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(320f, 255f);
+                data.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(Aevareth.Editor.BattleGroundPerspectiveAuthoring.CalibrateDefaultFarSizes(stage), Is.EqualTo(1));
+                data.Update();
+                Assert.That(data.FindProperty("_farCompanionSize").vector2Value, Is.EqualTo(new Vector2(390f, 345f)));
+                Assert.That(data.FindProperty("_waterFarCompanionSize").vector2Value, Is.EqualTo(new Vector2(365f, 335f)));
+                Assert.That(data.FindProperty("_nearCompanionSize").vector2Value, Is.EqualTo(near));
+                Assert.That(Aevareth.Editor.BattleGroundPerspectiveAuthoring.CalibrateDefaultFarSizes(stage), Is.Zero);
+            }
+            finally { Object.DestroyImmediate(root.gameObject); }
+        }
+
+        [Test]
+        public void NaturalBattleGroundDisablesOnlyDecorativeHaloRings()
+        {
+            RectTransform root = CreateRect("Battle", null, new Vector2(1080, 1920));
+            var stage = root.gameObject.AddComponent<BattleStageLayout>();
+            RectTransform enemyHalo = CreateRect("Enemy Ground Halo", root, Vector2.one);
+            RectTransform playerHalo = CreateRect("Player Ground Halo", root, Vector2.one);
+            var rings = new[]
+            {
+                CreateRect("Enemy Outer", enemyHalo, Vector2.one).gameObject.AddComponent<BattleRingGraphic>(),
+                CreateRect("Enemy Inner", enemyHalo, Vector2.one).gameObject.AddComponent<BattleRingGraphic>(),
+                CreateRect("Player Outer", playerHalo, Vector2.one).gameObject.AddComponent<BattleRingGraphic>(),
+                CreateRect("Player Inner", playerHalo, Vector2.one).gameObject.AddComponent<BattleRingGraphic>()
+            };
+            var shadow = CreateRect("Contact Shadow", root, Vector2.one).gameObject.AddComponent<BattleShadowGraphic>();
+            var otherRing = CreateRect("Capture Ring", root, Vector2.one).gameObject.AddComponent<BattleRingGraphic>();
+            Assign(stage, "_enemyHalo", enemyHalo); Assign(stage, "_playerHalo", playerHalo);
+            try
+            {
+                Assert.That(Aevareth.Editor.BattleGroundPerspectiveAuthoring.DisableGroundHaloRings(stage), Is.EqualTo(4));
+                foreach (var ring in rings) Assert.That(ring.enabled, Is.False);
+                Assert.That(enemyHalo.gameObject.activeSelf && playerHalo.gameObject.activeSelf, Is.True);
+                Assert.That(shadow.enabled, Is.True, "Natural contact shadows remain visible.");
+                Assert.That(otherRing.enabled, Is.True, "Capture and other non-ground rings remain untouched.");
+                Assert.That(Aevareth.Editor.BattleGroundPerspectiveAuthoring.DisableGroundHaloRings(stage), Is.Zero);
+            }
+            finally { Object.DestroyImmediate(root.gameObject); }
+        }
+
+        [Test]
+        public void BattleGroundContactsUsePerElementInspectorValuesAndRetainLegacyFallback()
+        {
+            RectTransform canvas = CreateRect("Canvas", null, new Vector2(1080, 1920));
+            RectTransform content = CreateRect("Portrait Content", canvas, new Vector2(1080, 1920));
+            RectTransform arena = CreateRect("Battle Arena", content, new Vector2(1080, 1920));
+            Image background = CreateRect("Background", arena, new Vector2(1080, 1920)).gameObject.AddComponent<Image>();
+            Image enemy = CreateRect("Enemy", arena, Vector2.one).gameObject.AddComponent<Image>();
+            Image player = CreateRect("Player", arena, Vector2.one).gameObject.AddComponent<Image>();
+            RectTransform enemyShadow = CreateRect("Enemy Shadow", arena, Vector2.one);
+            RectTransform playerShadow = CreateRect("Player Shadow", arena, Vector2.one);
+            var texture = new Texture2D(16, 16);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 16, 16), Vector2.one * .5f);
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>(); monster.Front = monster.Back = sprite;
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var layout = canvas.gameObject.AddComponent<BattleStageLayout>();
+            Assign(layout, "_stageBackground", background); Assign(layout, "_enemyArt", enemy); Assign(layout, "_playerArt", player);
+            Assign(layout, "_enemyShadow", enemyShadow); Assign(layout, "_playerShadow", playerShadow);
+            layout.ConfigureSpriteBounds(new[] { sprite }, new[] { new Rect(.2f, .1f, .6f, .7f) });
+            try
+            {
+                map.Element = MapElement.Fire;
+                layout.Configure(map, monster, monster);
+                Vector2 legacyPlayer = layout.PlayerGround, legacyEnemy = layout.EnemyGround;
+                var settings = new SerializedObject(layout);
+                var anchors = settings.FindProperty("_elementGroundAnchors");
+                anchors.arraySize = Elements.All.Count;
+                for (int i = 0; i < Elements.All.Count; i++)
+                {
+                    var item = anchors.GetArrayElementAtIndex(i);
+                    item.FindPropertyRelative("Element").enumValueIndex = (int)Elements.All[i];
+                    item.FindPropertyRelative("Player").vector2Value = new Vector2(290f + i, 820f + i);
+                    item.FindPropertyRelative("Enemy").vector2Value = new Vector2(790f + i, 1210f + i);
+                }
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                for (int i = 0; i < Elements.All.Count; i++)
+                {
+                    map.Element = Elements.All[i];
+                    layout.Configure(map, monster, monster);
+                    Assert.That(layout.PlayerGround, Is.EqualTo(new Vector2(290f + i, 820f + i)), map.Element.ToString());
+                    Assert.That(layout.EnemyGround, Is.EqualTo(new Vector2(790f + i, 1210f + i)), map.Element.ToString());
+                    Assert.That(player.rectTransform.anchoredPosition, Is.EqualTo(layout.PlayerGround));
+                    Assert.That(enemy.rectTransform.anchoredPosition, Is.EqualTo(layout.EnemyGround));
+                    Assert.That(playerShadow.anchoredPosition, Is.EqualTo(layout.PlayerGround));
+                    Assert.That(enemyShadow.anchoredPosition, Is.EqualTo(layout.EnemyGround));
+                    Assert.That(player.rectTransform.pivot.x, Is.EqualTo(.5f).Within(.001f));
+                    Assert.That(player.rectTransform.pivot.y, Is.EqualTo(.1f).Within(.001f));
+                }
+                settings.Update();
+                var fire = anchors.GetArrayElementAtIndex(2);
+                fire.FindPropertyRelative("Player").vector2Value = new Vector2(-1f, 100f);
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                map.Element = MapElement.Fire;
+                layout.Configure(map, monster, monster);
+                Assert.That(layout.PlayerGround, Is.EqualTo(legacyPlayer), "Invalid entries must keep the old scene placement.");
+                Assert.That(layout.EnemyGround, Is.EqualTo(legacyEnemy));
+            }
+            finally
+            {
+                Object.DestroyImmediate(canvas.gameObject); Object.DestroyImmediate(monster); Object.DestroyImmediate(map);
+                Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture);
+            }
+        }
+
         [TestCase(1080f, 1760f)]
         [TestCase(1320f, 1760f)]
         [TestCase(1080f, 1920f)]

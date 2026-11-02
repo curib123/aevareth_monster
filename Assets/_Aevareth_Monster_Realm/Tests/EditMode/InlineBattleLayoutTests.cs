@@ -100,31 +100,51 @@ namespace Aevareth.Tests.EditMode
             callback.Invoke(system, null);
         }
 
-        [TestCase("emberfall-peaks",304f,828f,764f,456f)]
-        [TestCase("zephyr-heights",223f,873f,806f,464f)]
-        [TestCase("stormforge-reach",440f,822f,610f,479f)]
-        [TestCase("frostveil-expanse",287f,769f,731f,466f)]
-        [TestCase("dawnspire-sanctuary",352f,872f,608f,395f)]
-        [TestCase("umbral-hollow",274f,870f,637f,420f)]
-        [TestCase("venomfen-marsh",323f,865f,650f,384f)]
-        [TestCase("astral-reverie",303f,748f,666f,387f)]
-        public void NewArenasUseTheirOwnPaintedCircleCenters(string world,float px,float py,float ex,float ey)
+        [TestCase("verdant-reach")]
+        [TestCase("tideglass-coast")]
+        [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")]
+        [TestCase("stormforge-reach")]
+        [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")]
+        [TestCase("umbral-hollow")]
+        [TestCase("venomfen-marsh")]
+        [TestCase("astral-reverie")]
+        public void ArenasUseTheirSavedGroundContactsForMonstersAndShadows(string world)
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
             {
                 var stage=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/"+world+".asset");
+                Assert.That(map,Is.Not.Null,world);
+                Assert.That(map.BattleArt,Is.Not.Null,world+" must retain its authored background reference.");
+                Assert.That(map.EncounterPool,Is.Not.Empty,world);
+                var anchors=new SerializedObject(stage).FindProperty("_elementGroundAnchors");
+                Assert.That(anchors,Is.Not.Null,"The saved stage must expose editable ground contacts.");
+                var matches=Enumerable.Range(0,anchors.arraySize)
+                    .Select(anchors.GetArrayElementAtIndex)
+                    .Where(item=>item.FindPropertyRelative("Element").enumValueIndex==(int)map.Element).ToArray();
+                Assert.That(matches.Length,Is.EqualTo(1),world+" needs one saved contact pair for its element.");
+                Vector2 playerGround=matches[0].FindPropertyRelative("Player").vector2Value;
+                Vector2 enemyGround=matches[0].FindPropertyRelative("Enemy").vector2Value;
+                Assert.That(playerGround.x,Is.InRange(0f,1080f)); Assert.That(playerGround.y,Is.InRange(0f,1920f));
+                Assert.That(enemyGround.x,Is.InRange(0f,1080f)); Assert.That(enemyGround.y,Is.InRange(0f,1920f));
+                Assert.That(enemyGround.y,Is.GreaterThan(playerGround.y),world+" must place the enemy farther into the scene.");
                 stage.Configure(map,map.EncounterPool[0],map.EncounterPool[0]);
                 var images=stage.GetComponentsInChildren<Image>(true);
-                Vector2 Convert(float x,float y)
-                {
-                    Vector2 size=map.BattleArt.rect.size;
-                    float scale=Mathf.Max(1080/size.x,1920/size.y);
-                    return (new Vector2(1080,1920)-size*scale)*.5f+new Vector2(x,size.y-y)*scale;
-                }
-                Assert.That(Vector2.Distance(images.Single(i=>i.name=="Player Back Art").rectTransform.anchoredPosition,Convert(px,py)),Is.LessThan(2f));
-                Assert.That(Vector2.Distance(images.Single(i=>i.name=="Enemy Front Art").rectTransform.anchoredPosition,Convert(ex,ey)),Is.LessThan(2f));
+                var player=images.Single(i=>i.name=="Player Back Art");
+                var enemy=images.Single(i=>i.name=="Enemy Front Art");
+                Assert.That(player.sprite,Is.Not.Null,world); Assert.That(enemy.sprite,Is.Not.Null,world);
+                Assert.That(player.rectTransform.anchoredPosition,Is.EqualTo(playerGround),world);
+                Assert.That(enemy.rectTransform.anchoredPosition,Is.EqualTo(enemyGround),world);
+                var rects=stage.GetComponentsInChildren<RectTransform>(true);
+                var playerShadow=rects.Single(r=>r.name=="Player Contact Shadow");
+                var enemyShadow=rects.Single(r=>r.name=="Enemy Contact Shadow");
+                Assert.That(playerShadow.gameObject.activeSelf,Is.True,world);
+                Assert.That(enemyShadow.gameObject.activeSelf,Is.True,world);
+                Assert.That(playerShadow.anchoredPosition,Is.EqualTo(playerGround),world);
+                Assert.That(enemyShadow.anchoredPosition,Is.EqualTo(enemyGround),world);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
