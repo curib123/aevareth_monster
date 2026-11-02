@@ -126,6 +126,8 @@ namespace Aevareth.UI
         }
         private void OnDisable()
         {
+            if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
+            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
             foreach(var pair in _listeners)if(pair.Key!=null)pair.Key.onClick.RemoveListener(pair.Value);_listeners.Clear();
             if(_search!=null)_search.onValueChanged.RemoveListener(SearchChanged);
             if(_search!=null)_search.onEndEdit.RemoveListener(SearchEnded);
@@ -138,6 +140,7 @@ namespace Aevareth.UI
         public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
+            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;SetLibraryPartyNotice(string.Empty);
             _monsterSession=session;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
             _ownedLibrary=false;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
@@ -165,6 +168,7 @@ namespace Aevareth.UI
         {
             if(!IsOpen)return;
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
+            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
             IsOpen=false;Action callback=_closed;_closed=null;
             gameObject.SetActive(false);callback?.Invoke();
         }
@@ -234,6 +238,7 @@ namespace Aevareth.UI
                 if(!visible){_cards[i].Unbind(i);continue;}
                 MonsterCodexEntry entry=_results[i];_cards[i].Bind(entry,OpenEntry);
                 _cards[i].SetPartyState(_ownedLibrary&&entry.Owned,party.Contains(entry.Id));
+                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,party.Contains(entry.Id),RequestLibraryRemoval,ToggleLibraryPartyMember);
                 _cards[i].SetSelected(_entry!=null&&_entry.Id==entry.Id);
             }
             _empty.gameObject.SetActive(_results.Count==0);
@@ -341,10 +346,11 @@ namespace Aevareth.UI
             CodexPlace(root,"CodexEmptyState",width*.5f,(bottom+top)*.5f,inner-40f,220f);
             if(_monsterScroll==null||_monsterScroll.content==null)return;
             float cardWidth=inner-26f,cardHeight=Mathf.Min(400f,cardWidth*.42f),gap=24f;
-            SetContentSize(_monsterScroll.content,Mathf.Max(0,_results.Count*(cardHeight+gap)-gap));
+            float rowHeight=cardHeight+(_ownedLibrary?_collectionActionsHeight:0f);
+            SetContentSize(_monsterScroll.content,Mathf.Max(0,_results.Count*(rowHeight+gap)-gap));
             for(int i=0;i<_cards.Length;i++)if(_cards[i]!=null&&_cards[i].gameObject.activeSelf)
             {
-                PlaceTop((RectTransform)_cards[i].transform,cardWidth*.5f,i*(cardHeight+gap),cardWidth,cardHeight);
+                PlaceTop((RectTransform)_cards[i].transform,cardWidth*.5f,i*(rowHeight+gap),cardWidth,cardHeight);
                 _cards[i].FitPortrait();
             }
         }

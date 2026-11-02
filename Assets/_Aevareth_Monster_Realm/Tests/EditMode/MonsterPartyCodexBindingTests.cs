@@ -22,7 +22,7 @@ namespace Aevareth.Tests.EditMode
                 foreach(string name in new[]{"_partyLibraryTabs","_allMonstersTab","_ownedMonstersTab","_partyToggle","_partyToggleLabel","_partyNotice"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,path+" "+name);
                 foreach(string name in new[]{"_collectionRemoveButton","_removeConfirmButton","_removeCancelButton","_partyToggleIcon",
-                    "_partyEquipIcon","_partyUnequipIcon","_removeConfirmRoot","_removeConfirmText"})
+                    "_partyEquipIcon","_partyUnequipIcon","_removeConfirmRoot","_removeConfirmText","_libraryPartyNotice"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,path+" "+name);
                 var remove=(Button)data.FindProperty("_collectionRemoveButton").objectReferenceValue;
                 var toggle=(Button)data.FindProperty("_partyToggle").objectReferenceValue;
@@ -47,7 +47,20 @@ namespace Aevareth.Tests.EditMode
                 for(int i=0;i<cards.arraySize;i++)
                 {
                     var card=(MonsterCodexCard)cards.GetArrayElementAtIndex(i).objectReferenceValue;
-                    Assert.That(new SerializedObject(card).FindProperty("_partyState").objectReferenceValue,Is.Not.Null,card.name);
+                    var fields=new SerializedObject(card);
+                    Assert.That(fields.FindProperty("_partyState").objectReferenceValue,Is.Not.Null,card.name);
+                    var actions=(RectTransform)fields.FindProperty("_actions").objectReferenceValue;
+                    var removeAction=(Button)fields.FindProperty("_removeButton").objectReferenceValue;
+                    var partyAction=(Button)fields.FindProperty("_partyButton").objectReferenceValue;
+                    var partyLabel=(Text)fields.FindProperty("_partyButtonLabel").objectReferenceValue;
+                    Assert.That(actions,Is.Not.Null,card.name+" has an authored action row");
+                    Assert.That(actions.transform.IsChildOf(card.transform),Is.True,card.name);
+                    Assert.That(actions.gameObject.activeSelf,Is.False,card.name+" hides actions until bound to an owned monster");
+                    Assert.That(removeAction,Is.Not.Null,card.name);Assert.That(partyAction,Is.Not.Null,card.name);
+                    Assert.That(removeAction,Is.Not.SameAs(partyAction),card.name);
+                    Assert.That(removeAction.transform.IsChildOf(actions.transform)&&partyAction.transform.IsChildOf(actions.transform),Is.True,card.name);
+                    Assert.That(partyLabel,Is.Not.Null,card.name);
+                    Assert.That(partyLabel.transform.IsChildOf(partyAction.transform),Is.True,card.name);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

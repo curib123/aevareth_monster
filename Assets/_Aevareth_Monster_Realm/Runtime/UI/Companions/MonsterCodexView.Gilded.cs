@@ -18,9 +18,10 @@ namespace Aevareth.UI
             PortraitResponsiveLayout.Place((RectTransform)_monsterScroll.transform,width*.5f,(top+bottom)*.5f,width*.87f,top-bottom);
             PortraitResponsiveLayout.Place(_empty.rectTransform,width*.5f,(top+bottom)*.5f,width*.82f,220);
             float gap=18f,cardWidth=(width*.87f-gap-22f)*.5f,cardHeight=cardWidth*.96f;
-            SetContentSize(_monsterScroll.content,Mathf.Max(1,Mathf.CeilToInt(_results.Count/2f)*(cardHeight+gap)-gap));
+            float rowHeight=cardHeight+(_ownedLibrary?_collectionActionsHeight:0f);
+            SetContentSize(_monsterScroll.content,Mathf.Max(1,Mathf.CeilToInt(_results.Count/2f)*(rowHeight+gap)-gap));
             for(int i=0;i<_cards.Length;i++)if(_cards[i]!=null&&_cards[i].gameObject.activeSelf)
-            {PlaceTop((RectTransform)_cards[i].transform,cardWidth*.5f+(i%2)*(cardWidth+gap),(i/2)*(cardHeight+gap),cardWidth,cardHeight);_cards[i].FitPortrait();}
+            {PlaceTop((RectTransform)_cards[i].transform,cardWidth*.5f+(i%2)*(cardWidth+gap),(i/2)*(rowHeight+gap),cardWidth,cardHeight);_cards[i].FitPortrait();}
         }
     }
 }

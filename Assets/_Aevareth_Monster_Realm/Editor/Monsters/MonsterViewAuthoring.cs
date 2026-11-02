@@ -15,6 +15,87 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Monster Collection Card Actions")]
+        public static void AuthorMonsterCollectionCardActions()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var theme = CommerceUiTheme.Load();
+            if (theme == null) throw new InvalidOperationException("The collection card action theme is missing.");
+            string[] paths = { Root + "Home/Home.unity", Root + "World Map/World Map.unity" };
+            var scenes = new Scene[paths.Length]; var opened = new bool[paths.Length];
+            var views = new MonsterCodexView[paths.Length]; var cards = new MonsterCodexCard[paths.Length][];
+            try
+            {
+                // Check both authored screens before changing either one.
+                for (int i = 0; i < paths.Length; i++)
+                {
+                    scenes[i] = SceneManager.GetSceneByPath(paths[i]);
+                    opened[i] = !scenes[i].IsValid() || !scenes[i].isLoaded;
+                    if (opened[i]) scenes[i] = EditorSceneManager.OpenScene(paths[i], OpenSceneMode.Additive);
+                    views[i] = scenes[i].GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data = new SerializedObject(views[i]);
+                    var frame = data.FindProperty("_frame")?.objectReferenceValue as RectTransform;
+                    var library = data.FindProperty("_library")?.objectReferenceValue as GameObject;
+                    var detail = data.FindProperty("_detail")?.objectReferenceValue as GameObject;
+                    var overlay = data.FindProperty("_removeConfirmRoot")?.objectReferenceValue as GameObject;
+                    var notice = data.FindProperty("_libraryPartyNotice");
+                    var actionsHeight = data.FindProperty("_collectionActionsHeight");
+                    var pool = data.FindProperty("_cards");
+                    if (frame == null || library == null || detail == null || overlay == null ||
+                        !library.transform.IsChildOf(frame) || !detail.transform.IsChildOf(frame) ||
+                        overlay.transform.parent != detail.transform || notice == null || notice.objectReferenceValue != null || actionsHeight == null ||
+                        pool == null || pool.arraySize == 0 || library.transform.Find("Collection Party Notice") != null)
+                        throw new InvalidOperationException("The monster collection view is incomplete or already authored: " + paths[i]);
+                    cards[i] = Enumerable.Range(0, pool.arraySize)
+                        .Select(index => pool.GetArrayElementAtIndex(index).objectReferenceValue as MonsterCodexCard).ToArray();
+                    if (cards[i].Any(card => card == null || !card.transform.IsChildOf(library.transform)) ||
+                        cards[i].Distinct().Count() != cards[i].Length)
+                        throw new InvalidOperationException("The monster collection card bindings are incomplete: " + paths[i]);
+                    foreach (var card in cards[i])
+                    {
+                        var cardData = new SerializedObject(card);
+                        string[] fields = { "_actions", "_removeButton", "_partyButton", "_partyButtonLabel" };
+                        if (card.transform.Find("Collection Card Actions") != null ||
+                            fields.Any(name => cardData.FindProperty(name) == null || cardData.FindProperty(name).objectReferenceValue != null))
+                            throw new InvalidOperationException("The collection actions are incomplete or already authored: " + card.name);
+                    }
+                }
+                for (int i = 0; i < paths.Length; i++)
+                {
+                    var data = new SerializedObject(views[i]);
+                    var frame = (RectTransform)data.FindProperty("_frame").objectReferenceValue;
+                    var library = (GameObject)data.FindProperty("_library").objectReferenceValue;
+                    var overlay = (RectTransform)((GameObject)data.FindProperty("_removeConfirmRoot").objectReferenceValue).transform;
+                    overlay.SetParent(frame, false); CommerceUi.Region(overlay, 0, 0, 1, 1); overlay.SetAsLastSibling();
+                    foreach (var card in cards[i])
+                    {
+                        var row = CommerceUi.Rect("Collection Card Actions", card.transform);
+                        row.anchorMin = new Vector2(0, 0); row.anchorMax = new Vector2(1, 0);
+                        row.pivot = new Vector2(.5f, 1); row.anchoredPosition = Vector2.zero;
+                        row.sizeDelta = new Vector2(0, 76);
+                        var remove = CommerceUi.Button("Collection Remove", row, "Remove", theme, .02f, .04f, .48f, .96f, null, false, 28);
+                        var party = CommerceUi.Button("Collection Party Toggle", row, "Equip", theme, .52f, .04f, .98f, .96f, null, true, 28);
+                        var label = party.GetComponentInChildren<Text>(true);
+                        var cardData = new SerializedObject(card);
+                        cardData.FindProperty("_actions").objectReferenceValue = row;
+                        cardData.FindProperty("_removeButton").objectReferenceValue = remove;
+                        cardData.FindProperty("_partyButton").objectReferenceValue = party;
+                        cardData.FindProperty("_partyButtonLabel").objectReferenceValue = label;
+                        cardData.ApplyModifiedPropertiesWithoutUndo();
+                        row.gameObject.SetActive(false);
+                    }
+                    var notice = CommerceUi.Text("Collection Party Notice", library.transform, string.Empty, theme, .08f, .105f, .92f, .15f, 26, true);
+                    notice.gameObject.SetActive(false);
+                    data.FindProperty("_libraryPartyNotice").objectReferenceValue = notice;
+                    data.FindProperty("_collectionActionsHeight").floatValue = 76f;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if (!EditorSceneManager.SaveScene(scenes[i])) throw new InvalidOperationException("Could not save " + paths[i]);
+                }
+            }
+            finally { for (int i = scenes.Length - 1; i >= 0; i--) if (opened[i] && scenes[i].IsValid() && scenes[i].isLoaded) EditorSceneManager.CloseScene(scenes[i], true); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Monster Header Actions")]
         public static void AuthorMonsterHeaderActions()
         {
@@ -526,6 +607,50 @@ namespace Aevareth.Editor
             fitter.aspectMode=AspectRatioFitter.AspectMode.EnvelopeParent;
             if(sprite!=null)fitter.aspectRatio=sprite.rect.width/sprite.rect.height;
             image.color=new Color(1,1,1,opacity);image.raycastTarget=false;slot.SetAsFirstSibling();return image;
+        }
+
+        /// <summary>Capture the owned collection and its confirmation with isolated test data.</summary>
+        public static void RenderMonsterCollectionActionsPreview()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string token = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            string output = Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(output) ||
+                (Path.GetFullPath(output).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar)
+                    .StartsWith(Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("A scoped test session and preview output outside Assets are required.");
+            Directory.CreateDirectory(output);
+            string fixture = Path.Combine(output, "collection-preview-profile.json");
+            if (File.Exists(fixture)) throw new InvalidOperationException("Preview fixture already exists; use a new output directory.");
+            File.WriteAllText(fixture, "{\"version\":14,\"activeMonsterId\":\"leafkit\",\"equippedMonsterIds\":[\"leafkit\",\"flampio\"],\"capturedMonsterIds\":[\"aquafin\",\"flampio\"]}");
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(Root + "Home/Home.unity", OpenSceneMode.Single);
+                var canvas = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Canvas>()).Single();
+                var view = canvas.GetComponentInChildren<MonsterCodexView>(true);
+                if (view == null || canvas.worldCamera == null) throw new InvalidOperationException("The saved collection view or camera is missing.");
+                view.Open(new WorldSession(fixture), "leafkit", null);
+                var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var select = typeof(MonsterCodexView).GetMethod("SelectLibraryTab", flags);
+                if (select == null) throw new InvalidOperationException("The collection tab is missing.");
+                select.Invoke(view, new object[] { true });
+                int[] widths = { 540, 540, 660 }; int[] heights = { 960, 1200, 880 };
+                for (int i = 0; i < widths.Length; i++)
+                    StartupSceneBuilder.RenderPreview(canvas, canvas.worldCamera, widths[i], heights[i],
+                        Path.Combine(output, "collection-" + widths[i] + "x" + heights[i] + ".png"), view.ApplyLayout);
+                var reserve = view.GetComponentsInChildren<MonsterCodexCard>(true).Single(card => card.name == "CodexEntry_aquafin");
+                if (reserve.RemoveButton == null || !reserve.RemoveButton.gameObject.activeInHierarchy)
+                    throw new InvalidOperationException("The collection remove action is not available on the preview reserve.");
+                reserve.RemoveButton.onClick.Invoke();
+                var confirm = new SerializedObject(view).FindProperty("_removeConfirmRoot").objectReferenceValue as GameObject;
+                if (confirm == null || !confirm.activeInHierarchy)
+                    throw new InvalidOperationException("The library removal confirmation did not open.");
+                StartupSceneBuilder.RenderPreview(canvas, canvas.worldCamera, 540, 960,
+                    Path.Combine(output, "collection-remove-confirm.png"), view.ApplyLayout);
+                view.Close();
+            }
+            finally { StartupSceneBuilder.RestoreScenes(previous); }
         }
 
         /// <summary>Capture the saved Home and shared monster views with an isolated three-monster fixture.</summary>

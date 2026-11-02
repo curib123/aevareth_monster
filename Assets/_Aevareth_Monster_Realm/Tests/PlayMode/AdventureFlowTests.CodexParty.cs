@@ -15,6 +15,91 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
+        public IEnumerator CollectionCardActionsTogglePartyAndConfirmRemovalWithoutOpeningDetails()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"bramblekin\"],\"equippedMonsterIds\":[\"flampio\",\"leafkit\"]}");
+            yield return LoadScene(HomePath);
+            var root=AppRoot.Instance;
+            var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(m=>m!=null&&!string.IsNullOrEmpty(m.Id)).GroupBy(m=>m.Id).Select(g=>g.First()).ToArray();
+            string starter=root.Profile.StarterId;
+            yield return Click(FindButton("MonsterCodexButton"));
+            var view=(MonsterCodexView)CodexView();
+            var firstCard=FindButton("CodexEntry_leafkit");
+            Assert.That(firstCard.transform.Find("Collection Card Actions").gameObject.activeSelf,Is.False,"The all-monsters library has no collection actions.");
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            var party=CollectionCardAction("leafkit","Collection Party Toggle");
+            Assert.That(party.GetComponentInChildren<Text>(true).text,Is.EqualTo("Unequip"));
+            yield return ClickVisibleCollectionAction(party);
+            Assert.That(view.IsDetailOpen,Is.False,"The card action must not also open monster details.");
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
+            party=CollectionCardAction("leafkit","Collection Party Toggle");
+            Assert.That(party.GetComponentInChildren<Text>(true).text,Is.EqualTo("Equip"));
+            Assert.That(new WorldSession(WorldPath).GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            yield return ClickVisibleCollectionAction(party);
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
+            Assert.That(CollectionCardAction("leafkit","Collection Party Toggle").GetComponentInChildren<Text>(true).text,Is.EqualTo("Unequip"));
+
+            var remove=CollectionCardAction("leafkit","Collection Remove");
+            string before=File.ReadAllText(WorldPath);
+            yield return ClickVisibleCollectionAction(remove);
+            var overlay=FindObject("Monster Remove Confirmation");
+            var cancel=FindButton("Cancel Monster Removal");
+            Assert.That(overlay.activeInHierarchy,Is.True);
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("Leafkit"));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
+            yield return Click(cancel);
+            Assert.That(overlay.activeSelf,Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(remove.gameObject));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Cancel must not remove or unequip the monster.");
+            yield return ClickVisibleCollectionAction(remove);
+            yield return Click(FindButton("Confirm Monster Removal"));
+            Assert.That(view.IsDetailOpen,Is.False);
+            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(new WorldSession(WorldPath).GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(2));
+            yield return Click(FindButton("All Monster Codex"));
+            Assert.That(FindButton("CodexEntry_leafkit").transform.Find("Collection Card Actions").gameObject.activeSelf,Is.False,
+                "Reused cards hide actions after returning to the all-monsters library.");
+        }
+
+        [UnityTest]
+        public IEnumerator CollectionCardActionsRespectStarterAndLastPartyRestrictions()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\"]}");
+            yield return LoadScene(HomePath);
+            var root=AppRoot.Instance;string before=File.ReadAllText(WorldPath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            yield return ClickVisibleCollectionAction(CollectionCardAction("flampio","Collection Party Toggle"));
+            Assert.That(root.World.LastError,Is.Not.Empty);
+            Assert.That(FindText("Collection Party Notice").text,Is.EqualTo(root.World.LastError));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"The last equipped monster cannot be unequipped.");
+            yield return ClickVisibleCollectionAction(CollectionCardAction("flampio","Collection Remove"));
+            yield return Click(FindButton("Confirm Monster Removal"));
+            Assert.That(root.World.LastError,Is.Not.Empty);
+            Assert.That(FindText("Collection Party Notice").text,Is.EqualTo(root.World.LastError));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"The starter cannot be removed from the collection.");
+            Assert.That(((MonsterCodexView)CodexView()).IsDetailOpen,Is.False);
+        }
+
+        private static Button CollectionCardAction(string id,string action)
+        {
+            var card=FindButton("CodexEntry_"+id);
+            var target=card.transform.Find("Collection Card Actions/"+action);
+            Assert.That(target,Is.Not.Null,action+" must be authored on "+id);
+            return target.GetComponent<Button>();
+        }
+
+        private IEnumerator ClickVisibleCollectionAction(Button action)
+        {
+            EventSystem.current.SetSelectedGameObject(action.gameObject);
+            yield return null;yield return null;
+            yield return Click(action);
+        }
+
+        [UnityTest]
         public IEnumerator MonsterHeaderSeparatesPartyToggleFromConfirmedCollectionRemoval()
         {
             File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"leafkit\",\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\",\"leafkit\"]}");

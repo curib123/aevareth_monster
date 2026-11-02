@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,7 +15,12 @@ namespace Aevareth.UI
         [SerializeField] private Sprite _partyEquipIcon, _partyUnequipIcon;
         [SerializeField] private GameObject _removeConfirmRoot;
         [SerializeField] private Text _removeConfirmText;
+        [SerializeField] private Text _libraryPartyNotice;
+        [SerializeField, Min(0f)] private float _collectionActionsHeight=76f;
         private bool _ownedLibrary;
+        private MonsterCodexEntry _pendingRemoval;
+        private Button _removalOrigin;
+        private bool _removalFromLibrary;
 
         private HashSet<string> EquippedIds()
         {
@@ -29,6 +35,7 @@ namespace Aevareth.UI
         {
             if(_ownedLibrary==owned)return;
             _ownedLibrary=owned;
+            SetLibraryPartyNotice(string.Empty);
             _search.SetTextWithoutNotify(string.Empty);
             _element.SetValueWithoutNotify(0);
             _discovery.SetValueWithoutNotify(0);
@@ -57,28 +64,92 @@ namespace Aevareth.UI
 
         private void RequestCollectionRemoval()
         {
-            if(_entry==null||!_entry.Owned||_monsterSession==null||_removeConfirmRoot==null)return;
-            if(_removeConfirmText!=null)_removeConfirmText.text="Remove "+_entry.DisplayName+" from your collection?"+
-                (EquippedIds().Contains(_entry.Id)?"\nIt will also leave your battle party.":string.Empty);
+            ShowRemovalConfirmation(_entry,_collectionRemoveButton,false);
+        }
+
+        private void RequestLibraryRemoval(MonsterCodexEntry entry,Button origin)
+        {
+            if(!IsOpen||IsDetailOpen||!_ownedLibrary)return;
+            SetLibraryPartyNotice(string.Empty);
+            ShowRemovalConfirmation(entry,origin,true);
+        }
+
+        private void ShowRemovalConfirmation(MonsterCodexEntry entry,Button origin,bool fromLibrary)
+        {
+            if(entry==null||!entry.Owned||_monsterSession==null||_removeConfirmRoot==null)return;
+            _pendingRemoval=entry;_removalOrigin=origin;_removalFromLibrary=fromLibrary;
+            if(_removeConfirmText!=null)_removeConfirmText.text="Remove "+entry.DisplayName+" from your collection?"+
+                (EquippedIds().Contains(entry.Id)?"\nIt will also leave your battle party.":string.Empty);
             _removeConfirmRoot.SetActive(true);ConfigureNavigation();Select(_removeCancelButton);
         }
 
         private void CancelCollectionRemoval()
         {
             if(_removeConfirmRoot==null||!_removeConfirmRoot.activeSelf)return;
-            _removeConfirmRoot.SetActive(false);ConfigureNavigation();Select(_collectionRemoveButton);
+            _removeConfirmRoot.SetActive(false);ConfigureNavigation();SelectRemovalOrigin();
+            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
         }
 
         private void ConfirmCollectionRemoval()
         {
-            if(_entry==null||_monsterSession==null||_removeConfirmRoot==null||!_removeConfirmRoot.activeSelf)return;
-            if(!_monsterSession.TryRemoveMonster(_entry.Id,_monsterStarter,_catalog))
+            if(_pendingRemoval==null||_monsterSession==null||_removeConfirmRoot==null||!_removeConfirmRoot.activeSelf)return;
+            var removed=_pendingRemoval;var origin=_removalOrigin;bool fromLibrary=_removalFromLibrary;
+            if(!_monsterSession.TryRemoveMonster(removed.Id,_monsterStarter,_catalog))
             {
                 _removeConfirmRoot.SetActive(false);
-                if(_partyNotice!=null){_partyNotice.text=_monsterSession.LastError;_partyNotice.gameObject.SetActive(true);}
-                ConfigureNavigation();Select(_collectionRemoveButton);return;
+                if(fromLibrary)SetLibraryPartyNotice(_monsterSession.LastError);
+                else if(_partyNotice!=null){_partyNotice.text=_monsterSession.LastError;_partyNotice.gameObject.SetActive(true);}
+                ConfigureNavigation();SelectRemovalOrigin();
+                _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;return;
             }
-            _removeConfirmRoot.SetActive(false);RefreshMonsterSnapshot();BackToLibrary();
+            _removeConfirmRoot.SetActive(false);
+            _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
+            if(fromLibrary)
+            {
+                if(_entry!=null&&_entry.Id==removed.Id)_entry=null;
+                RefreshLibraryAfterPartyChange(origin);
+            }
+            else {RefreshMonsterSnapshot();BackToLibrary();}
+        }
+
+        private void SelectRemovalOrigin()
+        {
+            if(_removalOrigin!=null&&_removalOrigin.isActiveAndEnabled)Select(_removalOrigin);
+            else if(_removalFromLibrary)FocusFirst();
+            else Select(_collectionRemoveButton);
+        }
+
+        private void ToggleLibraryPartyMember(MonsterCodexEntry entry,Button origin)
+        {
+            if(!IsOpen||IsDetailOpen||!_ownedLibrary||entry==null||!entry.Owned||_monsterSession==null)return;
+            bool equipped=EquippedIds().Contains(entry.Id);
+            bool changed=equipped
+                ?_monsterSession.TryUnequipMonster(entry.Id,_monsterStarter,_catalog)
+                :_monsterSession.TryEquipMonster(entry.Id,_monsterStarter,_catalog);
+            SetLibraryPartyNotice(changed?string.Empty:_monsterSession.LastError);
+            if(changed)RefreshLibraryAfterPartyChange(origin);
+            else Select(origin);
+        }
+
+        private void SetLibraryPartyNotice(string message)
+        {
+            if(_libraryPartyNotice==null)return;
+            _libraryPartyNotice.text=message??string.Empty;
+            _libraryPartyNotice.gameObject.SetActive(!string.IsNullOrEmpty(message));
+        }
+
+        private void RefreshLibraryAfterPartyChange(Button origin)
+        {
+            Vector2 offset=_monsterScroll!=null&&_monsterScroll.content!=null?_monsterScroll.content.anchoredPosition:Vector2.zero;
+            _index=new MonsterCodexIndex(_catalog,_maps,_monsterSession.Progress,_monsterStarter);
+            RefreshResults();
+            if(_monsterScroll!=null&&_monsterScroll.content!=null&&_monsterScroll.viewport!=null)
+            {
+                Canvas.ForceUpdateCanvases();_monsterScroll.StopMovement();
+                float maximum=Mathf.Max(0,_monsterScroll.content.rect.height-_monsterScroll.viewport.rect.height);
+                _monsterScroll.content.anchoredPosition=new Vector2(offset.x,Mathf.Clamp(offset.y,0,maximum));
+            }
+            if(origin!=null&&origin.isActiveAndEnabled)Select(origin);else FocusFirst();
         }
 
         private void TogglePartyMember()

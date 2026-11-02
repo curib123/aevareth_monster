@@ -13,10 +13,15 @@ namespace Aevareth.UI
         [SerializeField] private Text _number, _name, _state;
         [SerializeField] private Text _partyState;
         [SerializeField] private MonsterCardPanel _panel;
-        private UnityAction _clicked;
+        [SerializeField] private RectTransform _actions;
+        [SerializeField] private Button _removeButton, _partyButton;
+        [SerializeField] private Text _partyButtonLabel;
+        private UnityAction _clicked, _removeClicked, _partyClicked;
         private bool _owned;
         public Button Button=>_button;
         public Image Art=>_art;
+        public Button RemoveButton=>_removeButton;
+        public Button PartyButton=>_partyButton;
         public void Bind(MonsterCodexEntry entry,Action<MonsterCodexEntry> selected)
         {
             _owned=entry.Owned;
@@ -44,9 +49,26 @@ namespace Aevareth.UI
             _partyState.gameObject.SetActive(visible);
             if(visible)_partyState.text=equipped?"EQUIPPED":"RESERVE";
         }
+        public void SetPartyActions(MonsterCodexEntry entry, bool visible, bool equipped,
+            Action<MonsterCodexEntry,Button> remove, Action<MonsterCodexEntry,Button> toggle)
+        {
+            ClearPartyActions();
+            if(_actions!=null)_actions.gameObject.SetActive(visible);
+            if(!visible)return;
+            if(_partyButtonLabel!=null)_partyButtonLabel.text=equipped?"Unequip":"Equip";
+            if(_removeButton!=null&&remove!=null){_removeClicked=()=>remove(entry,_removeButton);_removeButton.onClick.AddListener(_removeClicked);}
+            if(_partyButton!=null&&toggle!=null){_partyClicked=()=>toggle(entry,_partyButton);_partyButton.onClick.AddListener(_partyClicked);}
+        }
+        private void ClearPartyActions()
+        {
+            if(_removeClicked!=null&&_removeButton!=null)_removeButton.onClick.RemoveListener(_removeClicked);
+            if(_partyClicked!=null&&_partyButton!=null)_partyButton.onClick.RemoveListener(_partyClicked);
+            _removeClicked=null;_partyClicked=null;
+        }
         public void FitPortrait(){if(_panel!=null)_panel.FitPortrait();}
         public void Unbind(int poolSlot)
         {
+            ClearPartyActions();if(_actions!=null)_actions.gameObject.SetActive(false);
             if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);
             _clicked=null;gameObject.name="CodexPoolSlot_"+poolSlot;
             if(_partyState!=null)_partyState.gameObject.SetActive(false);
@@ -59,6 +81,6 @@ namespace Aevareth.UI
                 if(_state!=null)_state.text=string.Empty;
             }
         }
-        private void OnDestroy(){if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);}
+        private void OnDestroy(){ClearPartyActions();if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);}
     }
 }
