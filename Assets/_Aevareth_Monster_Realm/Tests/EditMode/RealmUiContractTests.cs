@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using Aevareth.UI;
@@ -28,7 +28,8 @@ namespace Aevareth.Tests.EditMode
                 var rect=root.GetComponent<RectTransform>();rect.sizeDelta=new Vector2(1080,1920);
                 var panel=new GameObject("Battle Skill Panel",typeof(RectTransform));panel.transform.SetParent(root.transform,false);
                 for(int i=0;i<4;i++)new GameObject("BattleMoveButton"+i,typeof(RectTransform)).transform.SetParent(panel.transform,false);
-                typeof(BattleStageLayout).GetMethod("LayoutControls",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{rect,new Vector2(1080,1920)});
+                var layout=root.AddComponent<BattleStageLayout>();
+                typeof(BattleStageLayout).GetMethod("LayoutControls",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(layout,new object[]{rect,new Vector2(1080,1920)});
                 var cards=Enumerable.Range(0,4).Select(i=>(RectTransform)panel.transform.Find("BattleMoveButton"+i)).ToArray();
                 Assert.That(cards[0].anchoredPosition.y,Is.GreaterThan(cards[2].anchoredPosition.y));
                 Assert.That(cards[0].anchoredPosition.y,Is.EqualTo(cards[1].anchoredPosition.y));

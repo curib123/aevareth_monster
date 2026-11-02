@@ -33,7 +33,7 @@ namespace Aevareth.Tests.EditMode
         {
             var text = Resources.Load<TextAsset>(NonSkillSfxPlayer.CatalogResource);
             var catalog = JsonUtility.FromJson<NonSkillSfxCatalog>(text.text);
-            Assert.That(catalog.cues.Length, Is.EqualTo(33));
+            Assert.That(catalog.cues.Length, Is.EqualTo(37));
             foreach (var cue in catalog.cues)
             {
                 var clip = Resources.Load<AudioClip>(cue.resource);

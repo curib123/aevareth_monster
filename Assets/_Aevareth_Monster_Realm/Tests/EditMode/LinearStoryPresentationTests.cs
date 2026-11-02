@@ -101,7 +101,7 @@ namespace Aevareth.Tests.EditMode
             var tutorial=instance.GetComponentInChildren<FirstWorldTutorialView>(true);
             tutorial.Present(1,"Aelia","Leafkit",null,null);
             string controls=string.Join(" ",tutorial.GetComponentsInChildren<TextMeshProUGUI>().Select(t=>t.text));
-            Assert.That(controls,Does.Contain("left and right").And.Contain("Jump").And.Contain("reach them"));
+            Assert.That(controls,Does.Contain("left or right").And.Contain("swipe").And.Contain("jump").And.Contain("reach them"));
             tutorial.Present(2,"Aelia","Leafkit",null,null);
             string text=string.Join(" ",tutorial.GetComponentsInChildren<TextMeshProUGUI>().Select(t=>t.text));
             Assert.That(text,Does.Contain("Journal").And.Contain("Visit").And.Contain("walk there").And.Contain("Atlas").And.Not.Contain("four equipped moves"));

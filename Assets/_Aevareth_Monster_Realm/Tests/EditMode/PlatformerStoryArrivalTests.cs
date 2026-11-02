@@ -21,7 +21,7 @@ namespace Aevareth.Tests.EditMode
         [SetUp]
         public void SetUp()
         {
-            _scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            _scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
             _screen = _scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
             _map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
             _session = new WorldSession();
@@ -31,7 +31,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TearDown]
-        public void TearDown() => EditorSceneManager.CloseScene(_scene, true);
+        public void TearDown()
+        {
+            if (_scene.IsValid() && _scene.isLoaded) EditorSceneManager.ClosePreviewScene(_scene);
+        }
 
         [Test]
         public void ArrivalAtTheKeeperUsesTheExistingDialogueAndProgressOwner()

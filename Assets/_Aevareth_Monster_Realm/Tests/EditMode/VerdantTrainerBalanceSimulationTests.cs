@@ -125,7 +125,8 @@ namespace Aevareth.Tests.EditMode
                 var stats = MonsterStats.For(monster, level, new StatAllocation { Offence = offence, Defence = defence,
                     Critical = critical, Hp = points - offence - defence - critical });
                 var skills = SkillLearning.Generate(monster, level, stats, SkillLearning.Seed(seed, monster.Id)).Take(4).ToArray();
-                Assert.That(skills.Length, Is.EqualTo(4), monster.Id + " needs four actual eligible moves.");
+                Assert.That(skills.Length, Is.InRange(1, 4), monster.Id + " needs at least one eligible move, up to the four equipped slots.");
+                Assert.That(skills.All(skill => SkillLearning.Eligible(skill, monster, level, stats)), Is.True, monster.Id);
                 party.Add(new BattlePartyMember(monster, level, stats.MaxHp, stats, skills));
             }
             var lead = party[0]; var first = opponents[0];

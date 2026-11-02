@@ -194,8 +194,12 @@ namespace Aevareth.Tests.EditMode
                 foreach(string prefix in new[]{"enemy","player"})
                 {
                     string title=char.ToUpperInvariant(prefix[0])+prefix.Substring(1);
-                    Assert.That(data.FindProperty("_"+prefix+"Hp").objectReferenceValue,Is.SameAs(content.Find(title+"Hp").GetComponent<Text>()));
-                    Assert.That(data.FindProperty("_"+prefix+"HpFill").objectReferenceValue,Is.SameAs(content.Find(title+" HP Track/HP Interior/"+title+" HP Fill").GetComponent<RectTransform>()));
+                    var panel=content.Find(title+" Health Panel").GetComponent<MonsterHealthPanel>();
+                    Assert.That(data.FindProperty("_"+prefix+"HealthPanel").objectReferenceValue,Is.SameAs(panel));
+                    Assert.That(panel.HealthLabel,Is.Not.Null,title);
+                    Assert.That(panel.HealthFill,Is.Not.Null,title);
+                    Assert.That(panel.HealthLabel.transform.IsChildOf(panel.transform),Is.True,title);
+                    Assert.That(panel.HealthFill.transform.IsChildOf(panel.transform),Is.True,title);
                 }
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
@@ -209,19 +213,24 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data=new SerializedObject(screen);
-                var enemyIcon=(Image)data.FindProperty("_enemyElementIcon").objectReferenceValue;
-                var playerIcon=(Image)data.FindProperty("_playerElementIcon").objectReferenceValue;
+                var enemyPanel=(MonsterHealthPanel)data.FindProperty("_enemyHealthPanel").objectReferenceValue;
+                var playerPanel=(MonsterHealthPanel)data.FindProperty("_playerHealthPanel").objectReferenceValue;
+                Assert.That(enemyPanel,Is.Not.Null);Assert.That(playerPanel,Is.Not.Null);
+                var enemyIcon=enemyPanel.ElementIcon;var playerIcon=playerPanel.ElementIcon;
                 Assert.That(enemyIcon,Is.Not.Null);Assert.That(playerIcon,Is.Not.Null);
                 Assert.That(enemyIcon,Is.Not.SameAs(playerIcon));
                 Assert.That(enemyIcon.raycastTarget,Is.False);Assert.That(playerIcon.raycastTarget,Is.False);
-                var sprites=data.FindProperty("_monsterElementIcons");
-                Assert.That(sprites.arraySize,Is.EqualTo(Elements.All.Count));
+                var enemySprites=new SerializedObject(enemyPanel).FindProperty("_elements");
+                var playerSprites=new SerializedObject(playerPanel).FindProperty("_elements");
+                Assert.That(enemySprites.arraySize,Is.EqualTo(Elements.All.Count));
+                Assert.That(playerSprites.arraySize,Is.EqualTo(Elements.All.Count));
                 for(int i=0;i<Elements.All.Count;i++)
                 {
                     string name=Elements.DisplayName(Elements.All[i]).ToLowerInvariant();
                     var expected=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Generated/Elements/element_"+name+".png");
                     Assert.That(expected,Is.Not.Null,name);
-                    Assert.That(sprites.GetArrayElementAtIndex(i).objectReferenceValue,Is.SameAs(expected),name);
+                    Assert.That(enemySprites.GetArrayElementAtIndex(i).objectReferenceValue,Is.SameAs(expected),name);
+                    Assert.That(playerSprites.GetArrayElementAtIndex(i).objectReferenceValue,Is.SameAs(expected),name);
                 }
                 var grass=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/leafkit.asset");
                 var fire=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
@@ -229,11 +238,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(grass.Element,Is.EqualTo(MapElement.Grass));Assert.That(fire.Element,Is.EqualTo(MapElement.Fire));
                 screen.PreviewBattle(map,fire,grass,false);
                 Assert.That(enemyIcon.enabled,Is.True);Assert.That(playerIcon.enabled,Is.True);
-                Assert.That(enemyIcon.sprite,Is.SameAs(sprites.GetArrayElementAtIndex((int)MapElement.Fire).objectReferenceValue));
-                Assert.That(playerIcon.sprite,Is.SameAs(sprites.GetArrayElementAtIndex((int)MapElement.Grass).objectReferenceValue));
+                Assert.That(enemyIcon.sprite,Is.SameAs(enemySprites.GetArrayElementAtIndex((int)MapElement.Fire).objectReferenceValue));
+                Assert.That(playerIcon.sprite,Is.SameAs(playerSprites.GetArrayElementAtIndex((int)MapElement.Grass).objectReferenceValue));
                 screen.PreviewBattle(map,grass,fire,false);
-                Assert.That(enemyIcon.sprite,Is.SameAs(sprites.GetArrayElementAtIndex((int)MapElement.Grass).objectReferenceValue));
-                Assert.That(playerIcon.sprite,Is.SameAs(sprites.GetArrayElementAtIndex((int)MapElement.Fire).objectReferenceValue));
+                Assert.That(enemyIcon.sprite,Is.SameAs(enemySprites.GetArrayElementAtIndex((int)MapElement.Grass).objectReferenceValue));
+                Assert.That(playerIcon.sprite,Is.SameAs(playerSprites.GetArrayElementAtIndex((int)MapElement.Fire).objectReferenceValue));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

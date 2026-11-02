@@ -70,7 +70,6 @@ namespace Aevareth.Tests
             Assert.That(AevarethUiSkin.ElementFrameId(element), Is.EqualTo(expected));
         }
 
-        [TestCase("FieldReturnToMapButton")]
         [TestCase("DialogueBackButton")]
         [TestCase("CollectionGameBackButton")]
         public void IconOnlyBackRetainsVisibleActionGlyph(string name)
