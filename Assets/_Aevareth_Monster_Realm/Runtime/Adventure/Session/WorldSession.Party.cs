@@ -84,6 +84,43 @@ namespace Aevareth.Adventure
             Progress = updated; return true;
         }
 
+        /// <summary>Remove a captured companion while preserving its discovery and progression.</summary>
+        public bool TryRemoveMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
+        {
+            if (IsTravelling || Encounter != null || HasPendingBattle)
+            { LastError = "Finish or cancel the current journey before removing a companion."; return false; }
+            if (!CanEditParty(starterId, catalog)) return false;
+            if (string.IsNullOrEmpty(monsterId))
+            { LastError = "Choose an owned companion from your collection."; return false; }
+            if (monsterId == starterId)
+            { LastError = "Your starter companion cannot be removed."; return false; }
+            bool owned = false;
+            foreach (var monster in GetOwnedMonsters(starterId, catalog))
+                if (monster.Id == monsterId) { owned = true; break; }
+            bool captured = false;
+            foreach (string id in Progress.CapturedMonsterIds)
+                if (id == monsterId) { captured = true; break; }
+            if (!owned || !captured)
+            { LastError = "Choose an owned companion from your collection."; return false; }
+            var ids = new List<string>();
+            foreach (var monster in GetEquippedMonsters(starterId, catalog)) ids.Add(monster.Id);
+            if (ids.Count == 0)
+            { LastError = "A saved party companion is unavailable. Your party has been preserved."; return false; }
+            bool equipped = ids.Contains(monsterId);
+            if (equipped && ids.Count == 1)
+            { LastError = "Keep at least one companion in your party."; return false; }
+            if (equipped) ids.Remove(monsterId);
+            var updated = Progress.Copy();
+            if (!updated.RemoveCapturedMonster(monsterId))
+            { LastError = "Choose an owned companion from your collection."; return false; }
+            if (equipped) updated.SetEquippedMonsters(ids);
+            if (updated.ActiveMonsterId == monsterId) updated.ActiveMonsterId = ids[0];
+            for (int slot = 0; slot < WorldProgress.FarmCapacity; slot++)
+                if (updated.GetFarmMonster(slot) == monsterId) updated.SetFarmMonster(slot, string.Empty);
+            if (!TrySave(updated)) return false;
+            Progress = updated; return true;
+        }
+
         private bool CanEditParty(string starterId, MonsterDefinition[] catalog)
         {
             if (!string.IsNullOrEmpty(_loadError)) { LastError = _loadError; return false; }

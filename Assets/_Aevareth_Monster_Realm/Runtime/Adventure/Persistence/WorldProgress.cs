@@ -201,6 +201,8 @@ namespace Aevareth.Adventure
             return true;
         }
 
+        internal bool RemoveCapturedMonster(string monsterId) => _capturedMonsterIds.Remove(monsterId);
+
         internal void SeeMonster(string monsterId)
         {
             AddUnique(_seenMonsterIds, monsterId);

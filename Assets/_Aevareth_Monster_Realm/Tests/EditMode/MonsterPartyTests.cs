@@ -88,6 +88,80 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void RemovingReservePersistsOwnershipAndClearsItsFarmSlotWithoutErasingDiscoveryOrProgress()
+        {
+            var session = Load(new[] { "m1", "m2" }, extra:",\"monsterExperience\":[{\"monsterId\":\"m1\",\"experience\":100}]");
+            Assert.That(session.TryAssignFarm(0, "m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TryRemoveMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            var loaded = new WorldSession(_path);
+            Assert.That(loaded.GetOwnedMonsters("m0", _catalog).Select(m => m.Id), Is.EquivalentTo(new[] { "m0", "m2" }));
+            Assert.That(loaded.GetEquippedMonsters("m0", _catalog).Select(m => m.Id), Is.EqualTo(new[] { "m0" }));
+            Assert.That(loaded.Progress.GetFarmMonster(0), Is.Empty);
+            Assert.That(loaded.Progress.HasSeenMonster("m1"), Is.True);
+            Assert.That(loaded.Progress.GetMonsterExperience("m1"), Is.EqualTo(100));
+        }
+
+        [Test]
+        public void RemovingEquippedActiveCompanionSelectsRemainingPartyMemberAtomically()
+        {
+            var session = Load(new[] { "m1", "m2" });
+            Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TryEquipMonster("m2", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TrySetActiveMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TryRemoveMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            var loaded = new WorldSession(_path);
+            Assert.That(loaded.GetOwnedMonsters("m0", _catalog).Select(m => m.Id), Is.EquivalentTo(new[] { "m0", "m2" }));
+            Assert.That(loaded.GetEquippedMonsters("m0", _catalog).Select(m => m.Id), Is.EqualTo(new[] { "m0", "m2" }));
+            Assert.That(loaded.Progress.ActiveMonsterId, Is.EqualTo("m0"));
+        }
+
+        [Test]
+        public void RemovingStarterOrLastEquippedCompanionIsRejectedWithoutSaving()
+        {
+            var session = Load(new[] { "m1" }, active: "m1");
+            string before = File.ReadAllText(_path);
+            Assert.That(session.TryRemoveMonster("m0", "m0", _catalog), Is.False);
+            Assert.That(session.TryRemoveMonster("m1", "m0", _catalog), Is.False);
+            Assert.That(session.TryRemoveMonster("m2", "m0", _catalog), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+            Assert.That(session.GetOwnedMonsters("m0", _catalog).Select(m => m.Id), Is.EquivalentTo(new[] { "m0", "m1" }));
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Single().Id, Is.EqualTo("m1"));
+        }
+
+        [Test]
+        public void RemovingCompanionPreservesUnavailableSavedPartyAndDuringEncounter()
+        {
+            var session = Load(new[] { "m1", "future-species" }, version: 14,
+                extra: ",\"equippedMonsterIds\":[\"m0\",\"future-species\"]");
+            string before = File.ReadAllText(_path);
+            Assert.That(session.TryRemoveMonster("m1", "m0", _catalog), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+            Assert.That(session.Progress.EquippedMonsterIds, Contains.Item("future-species"));
+            session = Load(new[] { "m1" });
+            session.SelectMap(_map); session.VisitNode(_map, "wild", 1);
+            before = File.ReadAllText(_path);
+            Assert.That(session.TryRemoveMonster("m1", "m0", _catalog), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+            Assert.That(session.GetOwnedMonsters("m0", _catalog).Any(m => m.Id == "m1"), Is.True);
+        }
+
+        [Test]
+        public void FailedRemovalSaveLeavesOwnershipPartyAndFarmUnchanged()
+        {
+            var session = Load(new[] { "m1" });
+            Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TrySetActiveMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TryAssignFarm(0, "m1", "m0", _catalog), Is.True, session.LastError);
+            File.Delete(_path); Directory.CreateDirectory(_path);
+            Assert.That(session.TryRemoveMonster("m1", "m0", _catalog), Is.False);
+            Assert.That(session.LastError, Is.Not.Empty);
+            Assert.That(session.GetOwnedMonsters("m0", _catalog).Select(m => m.Id), Is.EquivalentTo(new[] { "m0", "m1" }));
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Select(m => m.Id), Is.EqualTo(new[] { "m0", "m1" }));
+            Assert.That(session.Progress.ActiveMonsterId, Is.EqualTo("m1"));
+            Assert.That(session.Progress.GetFarmMonster(0), Is.EqualTo("m1"));
+        }
+
+        [Test]
         public void UnknownSavedPartyMemberIsPreservedRatherThanSilentlyDropped()
         {
             var session = Load(new[] { "m1", "future-species" }, version: 14, extra: ",\"equippedMonsterIds\":[\"m0\",\"future-species\"]");
