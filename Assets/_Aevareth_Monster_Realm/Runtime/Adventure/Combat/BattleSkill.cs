@@ -21,6 +21,8 @@ namespace Aevareth.Adventure
         public SkillKind Kind { get; }
         public StatusKind Status { get; }
         public int DurationTurns { get; }
+        /// <summary>Zero keeps the existing turn clock; positive values expire on qualifying hits.</summary>
+        public int DurationHits { get; }
         public int CooldownTurns { get; }
         public int UnlockLevel { get; }
         public string Description { get; }
@@ -39,8 +41,10 @@ namespace Aevareth.Adventure
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
             int cooldownTurns = 0, int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
-            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1)
+            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0)
         {
+            if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && kind != SkillKind.Buff && kind != SkillKind.Shield && kind != SkillKind.Debuff))
+                throw new ArgumentOutOfRangeException(nameof(durationHits));
             Id = id;
             DisplayName = displayName;
             Element = element;
@@ -49,27 +53,31 @@ namespace Aevareth.Adventure
             Kind = kind;
             Status = status;
             DurationTurns = durationTurns;
+            DurationHits = durationHits;
             CooldownTurns = cooldownTurns;
             UnlockLevel = unlockLevel;
             Behavior = behavior;
             MinimumOffence = minimumOffence;
             MinimumDefence = minimumDefence;
             MinimumEvolutionStage = minimumEvolutionStage;
-            Description = behavior == SkillBehavior.Cleanse ? "Remove poison, weaken and sunder; shield 20% maximum HP for " + durationTurns + " turns." :
-                Describe(kind, status, powerPercent, durationTurns) + (behavior == SkillBehavior.Piercing ? " Ignore half enemy defence." :
+            string duration = durationHits > 0 ? durationHits + (kind == SkillKind.Shield ? " absorbed hits" :
+                status == StatusKind.Empower || status == StatusKind.Focus || status == StatusKind.Weaken ?
+                    " attacks made by the affected monster" : " hits received by the affected monster") : durationTurns + " turns";
+            Description = behavior == SkillBehavior.Cleanse ? "Remove poison, weaken and sunder; shield 20% maximum HP for " + duration + "." :
+                Describe(kind, status, powerPercent, duration) + (behavior == SkillBehavior.Piercing ? " Ignore half enemy defence." :
                 behavior == SkillBehavior.Drain ? " Restore 20% of damage dealt as HP." :
                 behavior == SkillBehavior.Shatter ? " Break the enemy shield before dealing damage." : string.Empty);
         }
 
-        private static string Describe(SkillKind kind, StatusKind status, int power, int duration)
+        private static string Describe(SkillKind kind, StatusKind status, int power, string duration)
         {
-            if (kind == SkillKind.Shield) return "Block damage with a shield equal to 30% maximum HP for " + duration + " turns.";
+            if (kind == SkillKind.Shield) return "Block damage with a shield equal to 30% maximum HP for " + duration + ".";
             string effect = status == StatusKind.Empower ? "Gain 30% offence" : status == StatusKind.Guard ? "Gain 50% defence" :
                 status == StatusKind.Focus ? "Gain 15 percentage points of critical chance" : status == StatusKind.Weaken ?
                 "Lower enemy offence by 25%" : status == StatusKind.Poison ? "Poison the enemy for 5% maximum HP each turn" : status == StatusKind.Sunder ? "Lower enemy defence by 25%" : string.Empty;
-            if (kind == SkillKind.Buff) return effect + " for " + duration + " turns.";
+            if (kind == SkillKind.Buff) return effect + " for " + duration + ".";
             string damage = power + "% offence as " + (kind == SkillKind.Direct ? "a direct strike" : "an elemental attack") + ".";
-            return string.IsNullOrEmpty(effect) ? damage : damage + " " + effect + " for " + duration + " turns.";
+            return string.IsNullOrEmpty(effect) ? damage : damage + " " + effect + " for " + duration + ".";
         }
     }
 

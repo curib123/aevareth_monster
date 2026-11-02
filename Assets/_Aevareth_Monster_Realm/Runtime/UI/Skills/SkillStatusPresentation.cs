@@ -14,12 +14,15 @@ namespace Aevareth.UI
         [SerializeField] private Color _accent = new Color(.62f, .86f, .72f);
         [SerializeField] private Text _counter;
         private int _turns, _shieldHp;
+        private bool _hitBased;
         private Vector2 _badge;
         private float _radius = 115f, _phase;
+        private float _lastHitTime = float.NegativeInfinity;
         private bool _quiet;
 
         public string SourceSkillId => _sourceSkillId;
-        public int RemainingTurns => _turns;
+        public int RemainingTurns => _hitBased ? 0 : _turns;
+        public int RemainingHits => _hitBased ? _turns : 0;
         public int ShieldHp => _shieldHp;
         public string CounterText => _counter != null ? _counter.text : string.Empty;
         public StatusKind Status => _status;
@@ -78,9 +81,10 @@ namespace Aevareth.UI
             raycastTarget = false;
         }
 
-        public void SetStatus(int turns, int shieldHp, int badgeIndex, int badgeCount, float radius)
+        public void SetStatus(int turns, int shieldHp, int badgeIndex, int badgeCount, float radius, bool hitBased = false)
         {
             _turns = Mathf.Max(0, turns); _shieldHp = _shield ? Mathf.Max(0, shieldHp) : 0;
+            _hitBased = hitBased;
             _radius = Mathf.Clamp(radius, 80f, 180f);
             int row = badgeIndex / 4;
             int rowCount = Mathf.Min(4, badgeCount - row * 4);
@@ -88,16 +92,25 @@ namespace Aevareth.UI
             if (_counter != null)
             {
                 _counter.rectTransform.anchoredPosition = _badge;
-                _counter.text = _shield ? _shieldHp + " HP / " + _turns + "t" : Name(_status) + " " + _turns + "t";
+                string remaining = _turns + (_hitBased ? "h" : "t");
+                _counter.text = _shield ? _shieldHp + " HP / " + remaining : Name(_status) + " " + remaining;
             }
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
             SetVerticesDirty();
         }
 
+        /// <summary>Animate an already visible hit-limited marker without reading a future combat snapshot.</summary>
+        public void ReactToHit()
+        {
+            if (_hitBased && _turns > 0 && gameObject.activeSelf) _lastHitTime = Time.unscaledTime;
+        }
+
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
             // Only a slow two-pixel drift; no opacity pulses, strobes, lights, actor tints or global flash.
-            float phase = reducedMotion || reducedFlash ? 0 : Mathf.Sin(time * 1.15f) * 2f;
+            float hitAge = Time.unscaledTime - _lastHitTime;
+            float reaction = hitAge >= 0f && hitAge < .25f ? (1f - hitAge / .25f) * 4f : 0f;
+            float phase = reducedMotion || reducedFlash ? 0 : Mathf.Sin(time * 1.15f) * 2f + reaction;
             bool quiet = reducedFlash;
             if (Mathf.Abs(phase - _phase) < .15f && quiet == _quiet) return;
             _phase = phase; _quiet = quiet; SetVerticesDirty();
@@ -105,7 +118,7 @@ namespace Aevareth.UI
 
         public void ClearStatus()
         {
-            _turns = _shieldHp = 0; _phase = 0;
+            _turns = _shieldHp = 0; _phase = 0; _hitBased = false; _lastHitTime = float.NegativeInfinity;
             if (_counter != null) _counter.text = string.Empty;
             SetVerticesDirty();
         }
@@ -117,7 +130,7 @@ namespace Aevareth.UI
             Color ink = new Color(.025f, .065f, .065f, .86f);
             Quad(mesh, _badge + new Vector2(-48, -15), _badge + new Vector2(48, 15), ink);
             Stroke(mesh, _badge + new Vector2(-45, -14), _badge + new Vector2(45, -14), 1.3f, _accent);
-            float r = _radius;
+            float r = _radius + _phase;
             if (_shield || _status == StatusKind.Guard)
             {
                 // A hollow faceted aegis leaves the monster silhouette readable.

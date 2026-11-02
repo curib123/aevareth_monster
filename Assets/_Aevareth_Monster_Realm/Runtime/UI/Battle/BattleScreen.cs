@@ -382,7 +382,7 @@ namespace Aevareth.UI
             else if (action != BattleAction.Retreat && action != BattleAction.Switch)
             {
                 yield return AnimateStrike(_playerArt, _playerOrigin, new Vector2(65f, 65f),
-                    _enemyArt, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
+                    _enemyArt, _battle.LastPlayerDamage, _battle.LastPlayerCritical, false);
             }
             SetDisplayedHp(_battle.PlayerHpAfterPlayerAction, _battle.EnemyHpAfterPlayerAction);
             if (_battle.LastEnemyActed && !_battle.Captured)
@@ -395,7 +395,7 @@ namespace Aevareth.UI
                 }
                 else
                     yield return AnimateStrike(_enemyArt, _enemyOrigin, new Vector2(-45f, -45f),
-                        _playerArt, _battle.LastEnemyDamage, _battle.LastEnemyCritical);
+                        _playerArt, _battle.LastEnemyDamage, _battle.LastEnemyCritical, true);
             }
             _busy = false;
             ResetArt();
@@ -421,6 +421,7 @@ namespace Aevareth.UI
                         if (!updated && _cinematicPlayer.HasImpacted)
                         {
                             updated = true;
+                            ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
                             SetDisplayedHp(playerHp, enemyHp);
                         }
                         yield return cast.Current;
@@ -444,6 +445,7 @@ namespace Aevareth.UI
                     if (!updated && time >= BattleCinematicPlayer.ContactTime)
                     {
                         updated = true;
+                        ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
                         SetDisplayedHp(playerHp, enemyHp);
                     }
                     elapsed += Time.unscaledDeltaTime;
@@ -451,14 +453,21 @@ namespace Aevareth.UI
                 }
                 if (_skillEffect != null) _skillEffect.ResetEffect();
             }
-            if (!updated) SetDisplayedHp(playerHp, enemyHp);
+            if (!updated) { ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter); SetDisplayedHp(playerHp, enemyHp); }
+        }
+
+        private void ReactToHit(bool enemyCaster, int damage, bool shieldShattered = false)
+        {
+            if (_statusPresentation == null || _battle == null) return;
+            int absorbed = enemyCaster ? _battle.LastEnemyShieldAbsorbed : _battle.LastPlayerShieldAbsorbed;
+            _statusPresentation.ReactToHit(enemyCaster, damage, absorbed, shieldShattered);
         }
 
         private Vector2 VisualCenter(Image art, Vector2 fallback) => _stageLayout != null
             ? _stageLayout.VisualCenter(art) : fallback;
 
         private IEnumerator AnimateStrike(Image attacker, Vector2 origin, Vector2 direction,
-            Image target, int damage, bool special)
+            Image target, int damage, bool special, bool enemyCaster)
         {
             float duration = special ? 0.42f : 0.30f;
             if (_feedback != null)
@@ -476,10 +485,12 @@ namespace Aevareth.UI
                 _feedback.rectTransform.anchoredPosition = new Vector2(targetTop.x, Mathf.Min(feedbackCeiling, targetTop.y + 30f));
             }
             float elapsed = 0f;
+            bool reacted = false;
             while (elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
+                if (!reacted && t >= .5f) { reacted = true; ReactToHit(enemyCaster, damage); }
                 float pulse = ReducedMotion ? 0f : Mathf.Sin(t * Mathf.PI);
                 if (attacker != null)
                 {

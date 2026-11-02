@@ -17,12 +17,22 @@ namespace Aevareth.Adventure
     {
         public int hp,energy,shield,shieldTurns;
         public int[] statuses;
-        internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone()};
+        // Missing fields in older saves represent the original turn-only rules.
+        public int shieldHits;
+        public int[] statusHits;
+        internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone(),shieldHits=shieldHits,statusHits=statusHits==null?null:(int[])statusHits.Clone()};
         internal bool IsValid => Valid(false);
         internal bool Valid(bool allowFainted)
         {
             if(hp<0||(!allowFainted&&hp==0)||energy<0||energy>60||shield<0||shieldTurns<0||shieldTurns>5||statuses==null||statuses.Length!=Enum.GetValues(typeof(StatusKind)).Length) return false;
             foreach(int turns in statuses) if(turns<0||turns>5) return false;
+            if(shieldHits<0||shieldHits>100||(shieldHits>0&&(shield<=0||shieldTurns!=1)))return false;
+            if(statusHits!=null)
+            {
+                if(statusHits.Length!=statuses.Length||statusHits[0]!=0)return false;
+                for(int i=1;i<statusHits.Length;i++)
+                    if(statusHits[i]<0||statusHits[i]>100||(statusHits[i]>0&&statuses[i]!=1))return false;
+            }
             return true;
         }
     }
@@ -137,9 +147,10 @@ namespace Aevareth.Adventure
             a.offence==b.offence&&a.defence==b.defence&&a.critical==b.critical;
         private static bool SameFighter(BattleFighterSnapshot a,BattleFighterSnapshot b)
         {
-            if(a==null||b==null||a.hp!=b.hp||a.energy!=b.energy||a.shield!=b.shield||a.shieldTurns!=b.shieldTurns||
+            if(a==null||b==null||a.hp!=b.hp||a.energy!=b.energy||a.shield!=b.shield||a.shieldTurns!=b.shieldTurns||a.shieldHits!=b.shieldHits||
                 a.statuses==null||b.statuses==null||a.statuses.Length!=b.statuses.Length)return false;
-            for(int i=0;i<a.statuses.Length;i++)if(a.statuses[i]!=b.statuses[i])return false;
+            for(int i=0;i<a.statuses.Length;i++)if(a.statuses[i]!=b.statuses[i]||
+                (a.statusHits==null?0:a.statusHits[i])!=(b.statusHits==null?0:b.statusHits[i]))return false;
             return true;
         }
         private static bool SameMoves(BattleMoveSnapshot[] a,BattleMoveSnapshot[] b)
@@ -212,7 +223,7 @@ namespace Aevareth.Adventure
                 case ItemEffect.Heal:return target.Hp>=target.Stats.MaxHp?"Your companion already has full HP.":string.Empty;
                 case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":string.Empty;
                 case ItemEffect.Empower:return target.StatusTurns[(int)StatusKind.Empower]>0?"Empower is already active.":string.Empty;
-                case ItemEffect.Weaken:return GetStatusTurns(true,StatusKind.Weaken)>0?"Weaken is already active.":string.Empty;
+                case ItemEffect.Weaken:return _enemy.StatusTurns[(int)StatusKind.Weaken]>0?"Weaken is already active.":string.Empty;
                 default:return "This item is unavailable.";
             }
         }
@@ -234,9 +245,10 @@ namespace Aevareth.Adventure
             else if(item.Effect==ItemEffect.Empower)
             {
                 target.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
+                target.StatusHits[(int)StatusKind.Empower]=0;
                 LastMessage+=" "+target.Name+" gained Empower.";
             }
-            else if(item.Effect==ItemEffect.Weaken)_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;
+            else if(item.Effect==ItemEffect.Weaken){_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
             int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:0;
             CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }
@@ -260,7 +272,7 @@ namespace Aevareth.Adventure
             return copy;
         }
         private static Fighter CopyFighter(Fighter source)
-        {return new Fighter(source){Hp=source.Hp,Energy=source.Energy,Shield=source.Shield,ShieldTurns=source.ShieldTurns};}
+        {return new Fighter(source){Hp=source.Hp,Energy=source.Energy,Shield=source.Shield,ShieldTurns=source.ShieldTurns,ShieldHits=source.ShieldHits};}
         internal void PublishTransaction(BattleState source)
         {
             _player=source._player;_enemy=source._enemy;_random=source._random;
@@ -309,7 +321,7 @@ namespace Aevareth.Adventure
             }
             return snapshot;
         }
-        private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone()};
+        private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone(),shieldHits=fighter.ShieldHits,statusHits=(int[])fighter.StatusHits.Clone()};
         private static BattleMoveSnapshot[] SnapshotMoves(IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses,Dictionary<string,int> cooldowns)
         {var moves=new BattleMoveSnapshot[skills.Count];for(int i=0;i<skills.Count;i++)moves[i]=new BattleMoveSnapshot{id=skills[i].Id,uses=uses[skills[i].Id],cooldown=cooldowns[skills[i].Id]};return moves;}
         internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats)
@@ -423,7 +435,10 @@ namespace Aevareth.Adventure
         private static void RestoreFighter(BattleFighterSnapshot snapshot,Fighter fighter)
         {
             if(snapshot.hp>fighter.Stats.MaxHp)throw new ArgumentException("Saved battle health exceeds the companion's maximum.");
-            fighter.Hp=snapshot.hp;fighter.Energy=snapshot.energy;fighter.Shield=snapshot.shield;fighter.ShieldTurns=snapshot.shieldTurns;Array.Copy(snapshot.statuses,fighter.StatusTurns,fighter.StatusTurns.Length);
+            fighter.Hp=snapshot.hp;fighter.Energy=snapshot.energy;fighter.Shield=snapshot.shield;fighter.ShieldTurns=snapshot.shieldTurns;fighter.ShieldHits=snapshot.shieldHits;
+            Array.Copy(snapshot.statuses,fighter.StatusTurns,fighter.StatusTurns.Length);
+            Array.Clear(fighter.StatusHits,0,fighter.StatusHits.Length);
+            if(snapshot.statusHits!=null)Array.Copy(snapshot.statusHits,fighter.StatusHits,fighter.StatusHits.Length);
         }
         private static void RestoreMoves(BattleMoveSnapshot[] saved,IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses,Dictionary<string,int> cooldowns)
         {

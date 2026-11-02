@@ -15,6 +15,7 @@ namespace Aevareth.UI
         private Image _player, _enemy;
         private BattleState _battle;
         private int _observedTurn = -1;
+        private int _observedPlayer = -1, _observedEnemy = -1;
         public int ActiveCount
         {
             get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null && _views[i].gameObject.activeSelf) count++; return count; }
@@ -39,9 +40,14 @@ namespace Aevareth.UI
             if (_battle != battle)
             {
                 Clear(); _battle = battle; _observedTurn = -1;
+                _observedPlayer = _observedEnemy = -1;
                 for (int i = 0; i < _sources.Length; i++) _sources[i] = null;
             }
             if (battle == null || battle.IsOver || !isActiveAndEnabled) { Clear(); return; }
+            if (_observedPlayer != battle.ActivePlayerIndex)
+            { System.Array.Clear(_sources, 0, SlotsPerFighter); _observedPlayer = battle.ActivePlayerIndex; }
+            if (_observedEnemy != battle.ActiveEnemyIndex)
+            { System.Array.Clear(_sources, SlotsPerFighter, SlotsPerFighter); _observedEnemy = battle.ActiveEnemyIndex; }
             if (_observedTurn != battle.TurnNumber)
             {
                 ObserveCast(battle.LastPlayerSkill, false);
@@ -93,15 +99,40 @@ namespace Aevareth.UI
                 rect.pivot = Vector2.one * .5f; rect.localScale = Vector3.one; rect.localRotation = Quaternion.identity;
                 rect.position = art.rectTransform.position;
                 float radius = Mathf.Clamp(art.rectTransform.rect.width * .3f, 90, enemy ? 140 : 180);
-                view.SetStatus(turns, slot == 0 ? (enemy ? battle.EnemyShield : battle.PlayerShield) : 0, badge++, count, radius);
+                view.SetStatus(turns, slot == 0 ? (enemy ? battle.EnemyShield : battle.PlayerShield) : 0, badge++, count, radius,
+                    Hits(battle, enemy, slot) > 0);
             }
         }
 
         private static int Turns(BattleState battle, bool enemy, int slot)
         {
             if ((enemy ? battle.EnemyHp : battle.PlayerHp) <= 0) return 0;
+            int hits=Hits(battle,enemy,slot);
+            if(hits>0)return hits;
             if (slot != 0) return battle.GetStatusTurns(enemy, (StatusKind)slot);
             return (enemy ? battle.EnemyShield : battle.PlayerShield) > 0 ? (enemy ? battle.EnemyShieldTurns : battle.PlayerShieldTurns) : 0;
+        }
+
+        private static int Hits(BattleState battle, bool enemy, int slot) => slot == 0 ?
+            (enemy ? battle.EnemyShieldHits : battle.PlayerShieldHits) : battle.GetStatusHits(enemy, (StatusKind)slot);
+
+        /// <summary>React at contact without revealing the already-resolved next combat snapshot early.</summary>
+        public void ReactToHit(bool enemyCaster, int damage, int absorbed, bool shieldShattered = false)
+        {
+            if (damage <= 0 && absorbed <= 0 && !shieldShattered) return;
+            int caster = enemyCaster ? SlotsPerFighter : 0, target = enemyCaster ? 0 : SlotsPerFighter;
+            if (damage > 0 || absorbed > 0)
+            {
+                React(caster, StatusKind.Empower); React(caster, StatusKind.Focus); React(caster, StatusKind.Weaken);
+                React(target, StatusKind.Guard); React(target, StatusKind.Sunder); React(target, StatusKind.Poison);
+            }
+            if (absorbed > 0 || shieldShattered) React(target, StatusKind.None);
+        }
+
+        private void React(int start, StatusKind status)
+        {
+            var view = _views[start + (int)status];
+            if (view != null) view.ReactToHit();
         }
 
         /// <summary>Follows the art; deliberately does not poll a future atomic BattleState during choreography.</summary>

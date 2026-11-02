@@ -14,12 +14,14 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator SkillStatusAurasFollowCompletedTurnsSurviveViewResumeAndExpire()
         {
+            SeedTurnBasedStatusSkills();
             yield return OpenWildBattle(MapElement.Grass);
             var screen = CurrentBattleScreen(); BattleState state = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
             Assert.That(statuses, Is.Not.Null); Assert.That(statuses.ActiveCount, Is.Zero);
-            int buffIndex = Enumerable.Range(0, state.Skills.Count).Single(i => state.Skills[i].Kind == SkillKind.Buff);
+            int buffIndex = Enumerable.Range(0, state.Skills.Count).Single(i => state.Skills[i].Id == "ice-rime-guard");
             BattleSkill skill = state.Skills[buffIndex];
+            Assert.That(skill.DurationHits, Is.Zero, "This fixture exercises the original turn clock.");
             yield return Click(FindButton("BattleMoveButton" + buffIndex));
             Assert.That(state.GetStatusTurns(false, skill.Status), Is.GreaterThan(0));
             Assert.That(statuses.Find(false, skill.Status), Is.Null,
@@ -47,9 +49,7 @@ namespace Aevareth.Tests.PlayMode
             for (int expected = remaining - 1; expected >= 0; expected--)
             {
                 int next = expected == remaining - 1 ? shieldIndex : Enumerable.Range(0, state.Skills.Count)
-                    // CombatRuleSnapshot validates critical damage at no more than 200%.
-                    .Where(i => state.CanUseSkill(i) && (long)state.PreviewSkillDamage(i) * 2 < state.EnemyHp)
-                    .OrderBy(i => state.PreviewSkillDamage(i)).First();
+                    .Single(i => state.Skills[i].Id == "ice-crystal-focus");
                 yield return Click(FindButton("BattleMoveButton" + next)); yield return WaitForBattleAction();
                 Assert.That(state.IsOver, Is.False, "Expiry must be observed during the live battle, separately from result cleanup.");
                 Assert.That(state.GetStatusTurns(false, skill.Status), Is.EqualTo(expected));
@@ -65,10 +65,11 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator SkillStatusInterruptionRestoresActualSnapshotWithoutDuplicatingAUse()
         {
+            SeedTurnBasedStatusSkills();
             yield return OpenWildBattle(MapElement.Grass);
             var screen = CurrentBattleScreen(); BattleState state = screen.State;
             var statuses = screen.GetComponent<SkillStatusController>();
-            int index = Enumerable.Range(0, state.Skills.Count).Single(i => state.Skills[i].Kind == SkillKind.Buff);
+            int index = Enumerable.Range(0, state.Skills.Count).Single(i => state.Skills[i].Id == "ice-rime-guard");
             var skill = state.Skills[index];
             yield return Click(FindButton("BattleMoveButton" + index));
             Assert.That(statuses.Find(false, skill.Status), Is.Null);
@@ -80,6 +81,16 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.TurnNumber, Is.EqualTo(turn)); Assert.That(state.GetSkillUses(index), Is.EqualTo(uses));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
             Assert.That(statuses.PooledCount, Is.LessThanOrEqualTo(14));
+        }
+
+        private static void SeedTurnBasedStatusSkills()
+        {
+            // The starter now begins with a single level-1 move. Give this fixture an
+            // owned, legitimately levelled companion with the two support types it tests.
+            File.WriteAllText(WorldPath, "{\"version\":14,\"activeMonsterId\":\"snowlet\"," +
+                "\"capturedMonsterIds\":[\"snowlet\"],\"equippedMonsterIds\":[\"snowlet\"]," +
+                "\"monsterExperience\":[{\"monsterId\":\"snowlet\",\"experience\":" + MonsterGrowth.ExperienceForLevel(35) + "}]," +
+                "\"equippedSkills\":[{\"monsterId\":\"snowlet\",\"skillIds\":[\"ice-rime-guard\",\"ice-ice-shield\",\"ice-crystal-focus\",\"ice-glacier-fang\"]}]}");
         }
     }
 }

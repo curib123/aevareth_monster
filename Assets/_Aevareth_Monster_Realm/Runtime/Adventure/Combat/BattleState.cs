@@ -50,8 +50,10 @@ namespace Aevareth.Adventure
         public int EnemyMaxEnergy => MaximumEnergy;
         public int PlayerShield => _player.Shield;
         public int EnemyShield => _enemy.Shield;
-        public int PlayerShieldTurns => _player.ShieldTurns;
-        public int EnemyShieldTurns => _enemy.ShieldTurns;
+        public int PlayerShieldTurns => _player.ShieldHits > 0 ? 0 : _player.ShieldTurns;
+        public int EnemyShieldTurns => _enemy.ShieldHits > 0 ? 0 : _enemy.ShieldTurns;
+        public int PlayerShieldHits => _player.ShieldHits;
+        public int EnemyShieldHits => _enemy.ShieldHits;
         public string PlayerStatusSummary => StatusSummary(_player);
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
@@ -162,8 +164,14 @@ namespace Aevareth.Adventure
         public int GetStatusTurns(bool enemy, StatusKind status)
         {
             Fighter fighter = enemy ? _enemy : _player;
-            return status == StatusKind.None || (int)status < 0 || (int)status >= fighter.StatusTurns.Length ?
+            return status == StatusKind.None || (int)status < 0 || (int)status >= fighter.StatusTurns.Length || fighter.StatusHits[(int)status] > 0 ?
                 0 : fighter.StatusTurns[(int)status];
+        }
+
+        public int GetStatusHits(bool enemy, StatusKind status)
+        {
+            Fighter fighter = enemy ? _enemy : _player;
+            return status == StatusKind.None || (int)status < 0 || (int)status >= fighter.StatusHits.Length ? 0 : fighter.StatusHits[(int)status];
         }
 
         public bool TryUseSkill(int index)
@@ -305,8 +313,11 @@ namespace Aevareth.Adventure
             {
                 float chance = CriticalChance(caster);
                 bool critical = chance > 0f && _random.NextDouble() < chance;
-                if (skill != null && skill.Behavior == SkillBehavior.Shatter) target.Shield = target.ShieldTurns = 0;
+                if (skill != null && skill.Behavior == SkillBehavior.Shatter) target.Shield = target.ShieldTurns = target.ShieldHits = 0;
                 int damage = AbsorbAndHurt(target, Damage(caster, target, skill, critical), out int absorbed);
+                // A hit applies its existing modifiers first. Statuses installed by this
+                // same move are applied below, so they never spend a hit immediately.
+                if (damage > 0 || absorbed > 0) ConsumeHitDurations(caster, target, absorbed);
                 int healing = ApplyHitPassive(caster, damage);
                 if (skill != null && skill.Behavior == SkillBehavior.Drain)
                 {
@@ -348,17 +359,24 @@ namespace Aevareth.Adventure
                     caster.StatusTurns[(int)StatusKind.Poison] = 0;
                     caster.StatusTurns[(int)StatusKind.Weaken] = 0;
                     caster.StatusTurns[(int)StatusKind.Sunder] = 0;
+                    caster.StatusHits[(int)StatusKind.Poison] = 0;
+                    caster.StatusHits[(int)StatusKind.Weaken] = 0;
+                    caster.StatusHits[(int)StatusKind.Sunder] = 0;
                 }
                 caster.Shield = Saturate(Math.Max(1L, (long)caster.Stats.MaxHp * (cleansing ? 20 : 30) / 100));
-                caster.ShieldTurns = duration;
-                LastMessage += " A shield protects " + caster.Name + " for " + duration + " turns.";
+                caster.ShieldHits = skill.DurationHits;
+                caster.ShieldTurns = caster.ShieldHits > 0 ? 1 : duration;
+                LastMessage += " A shield protects " + caster.Name + " for " + (caster.ShieldHits > 0 ? caster.ShieldHits + " absorbed hits." : duration + " turns.");
             }
             else
             {
                 Fighter receiver = skill.Kind == SkillKind.Buff ? caster : target;
                 if (skill.Status != StatusKind.None)
-                    receiver.StatusTurns[(int)skill.Status] = duration;
-                LastMessage += " " + receiver.Name + " gained " + skill.Status + " for " + duration + " turns.";
+                {
+                    receiver.StatusHits[(int)skill.Status] = skill.DurationHits;
+                    receiver.StatusTurns[(int)skill.Status] = skill.DurationHits > 0 ? 1 : duration;
+                }
+                LastMessage += " " + receiver.Name + " gained " + skill.Status + " for " + (skill.DurationHits > 0 ? skill.DurationHits + " qualifying hits." : duration + " turns.");
             }
         }
 
@@ -380,10 +398,28 @@ namespace Aevareth.Adventure
         {
             absorbed = Math.Min(target.Shield, damage);
             target.Shield -= absorbed;
-            if (target.Shield == 0) target.ShieldTurns = 0;
+            if (target.Shield == 0) target.ShieldTurns = target.ShieldHits = 0;
             int dealt = Math.Min(target.Hp, damage - absorbed);
             target.Hp -= dealt;
             return dealt;
+        }
+
+        private static void ConsumeHitDurations(Fighter caster, Fighter target, int absorbed)
+        {
+            ConsumeStatusHit(caster, StatusKind.Empower);
+            ConsumeStatusHit(caster, StatusKind.Focus);
+            ConsumeStatusHit(caster, StatusKind.Weaken);
+            ConsumeStatusHit(target, StatusKind.Guard);
+            ConsumeStatusHit(target, StatusKind.Sunder);
+            ConsumeStatusHit(target, StatusKind.Poison);
+            if (absorbed > 0 && target.ShieldHits > 0 && --target.ShieldHits == 0)
+                target.Shield = target.ShieldTurns = 0;
+        }
+
+        private static void ConsumeStatusHit(Fighter fighter, StatusKind status)
+        {
+            int index = (int)status;
+            if (fighter.StatusHits[index] > 0 && --fighter.StatusHits[index] == 0) fighter.StatusTurns[index] = 0;
         }
 
         private static int ApplyHitPassive(Fighter caster, int damage)
@@ -436,6 +472,8 @@ namespace Aevareth.Adventure
             IsOver = true;
             _player.ClearStatuses();
             _enemy.ClearStatuses();
+            if (_playerParty != null) foreach (var member in _playerParty) member.Fighter.ClearStatuses();
+            if (_enemyTeam != null) foreach (var member in _enemyTeam) member.Fighter.ClearStatuses();
             EnemyIntentSkill = null;
             EnemyIntent = "Encounter complete";
         }
@@ -529,8 +567,8 @@ namespace Aevareth.Adventure
         private static void Decay(Fighter fighter)
         {
             for (int i = 1; i < fighter.StatusTurns.Length; i++)
-                if (fighter.StatusTurns[i] > 0) fighter.StatusTurns[i]--;
-            if (fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = 0;
+                if (fighter.StatusHits[i] == 0 && fighter.StatusTurns[i] > 0) fighter.StatusTurns[i]--;
+            if (fighter.ShieldHits == 0 && fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = 0;
         }
 
         private static void TickCooldowns(Dictionary<string, int> cooldowns, IReadOnlyList<BattleSkill> skills)
@@ -544,12 +582,12 @@ namespace Aevareth.Adventure
 
         private static string StatusSummary(Fighter fighter)
         {
-            string summary = fighter.Shield > 0 ? "SHIELD " + fighter.Shield + " (" + fighter.ShieldTurns + "t)" : string.Empty;
+            string summary = fighter.Shield > 0 ? "SHIELD " + fighter.Shield + " (" + (fighter.ShieldHits > 0 ? fighter.ShieldHits + "h" : fighter.ShieldTurns + "t") + ")" : string.Empty;
             for (int i = 1; i < fighter.StatusTurns.Length; i++)
             {
                 if (fighter.StatusTurns[i] <= 0) continue;
                 summary += (summary.Length > 0 ? "  ·  " : string.Empty) + ((StatusKind)i).ToString().ToUpperInvariant() +
-                    " " + fighter.StatusTurns[i] + "t";
+                    " " + (fighter.StatusHits[i] > 0 ? fighter.StatusHits[i] + "h" : fighter.StatusTurns[i] + "t");
             }
             return summary;
         }
@@ -602,10 +640,12 @@ namespace Aevareth.Adventure
             internal readonly PassiveKind Passive;
             internal readonly CombatRuleSnapshot Rules;
             internal readonly int[] StatusTurns = new int[Enum.GetValues(typeof(StatusKind)).Length];
+            internal readonly int[] StatusHits = new int[Enum.GetValues(typeof(StatusKind)).Length];
             internal int Hp;
             internal int Energy = MaximumEnergy;
             internal int Shield;
             internal int ShieldTurns;
+            internal int ShieldHits;
 
             internal Fighter(MonsterDefinition definition, MonsterStats stats,CombatRuleSnapshot rules)
             {
@@ -621,12 +661,14 @@ namespace Aevareth.Adventure
             {
                 Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
                 Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
+                Array.Copy(source.StatusHits,StatusHits,StatusHits.Length);
             }
 
             internal void ClearStatuses()
             {
                 Array.Clear(StatusTurns, 0, StatusTurns.Length);
-                Shield = ShieldTurns = 0;
+                Array.Clear(StatusHits, 0, StatusHits.Length);
+                Shield = ShieldTurns = ShieldHits = 0;
             }
         }
     }

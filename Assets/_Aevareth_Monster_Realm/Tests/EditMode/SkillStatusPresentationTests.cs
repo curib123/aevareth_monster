@@ -162,6 +162,203 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void HitBasedBuffCountsAttacksAndShowsTheRemainingHits()
+        {
+            var skill=BattleSkills.Find("grass-earthguard");
+            Assert.That(skill.DurationHits,Is.EqualTo(2));Assert.That(skill.Description,Does.Contain("attacks"));
+            BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            var marker=_view.Find(false,skill.Status);
+            Assert.That(marker,Is.Not.Null);Assert.That(marker.CounterText,Does.Contain("2h"));
+            Assert.That(marker.RemainingHits,Is.EqualTo(2));Assert.That(battle.GetStatusTurns(false,skill.Status),Is.Zero);
+            battle.Attack(false);_view.Synchronize(battle);
+            Assert.That(battle.GetStatusHits(false,skill.Status),Is.EqualTo(1));Assert.That(marker.CounterText,Does.Contain("1h"));
+            battle.Attack(false);_view.Synchronize(battle);
+            Assert.That(battle.GetStatusHits(false,skill.Status),Is.Zero);Assert.That(_view.Find(false,skill.Status),Is.Null);
+        }
+
+        [Test]
+        public void HitMarkersReactAtContactWithoutRevealingFutureCounters()
+        {
+            var skill=BattleSkills.Find("grass-earthguard");var battle=Battle(playerSkill:skill);
+            Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            var marker=_view.Find(false,skill.Status);string before=marker.CounterText;
+            marker.Sample(1f,false,false);var original=StatusVertices(marker);
+            _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
+            Assert.That(StatusVertices(marker),Is.EqualTo(original),"An enemy attack does not spend the player's offensive buff.");
+            _view.ReactToHit(false,1,0);marker.Sample(1f,false,false);
+            Assert.That(StatusVertices(marker),Is.Not.EqualTo(original),"The caster's qualifying hit animates its marker at contact.");
+            Assert.That(marker.CounterText,Is.EqualTo(before),"The future atomic snapshot stays hidden until the action boundary.");
+            marker.Sample(1f,true,true);var quiet=StatusVertices(marker);
+            _view.ReactToHit(false,1,0);marker.Sample(1f,true,true);
+            Assert.That(StatusVertices(marker),Is.EqualTo(quiet),"Reduced motion and flash keep the marker still.");
+        }
+
+        [Test]
+        public void ShieldMarkerReactsOnlyToAnAbsorbedHitOrShatter()
+        {
+            var skill=BattleSkills.Find("fire-ash-renewal");var battle=Battle(playerSkill:skill);
+            Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            var marker=_view.Find(false,StatusKind.None);string before=marker.CounterText;
+            marker.Sample(1f,false,false);var original=StatusVertices(marker);
+            _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
+            Assert.That(StatusVertices(marker),Is.EqualTo(original));
+            _view.ReactToHit(true,0,1);marker.Sample(1f,false,false);
+            Assert.That(StatusVertices(marker),Is.Not.EqualTo(original));
+            Assert.That(marker.CounterText,Is.EqualTo(before));
+        }
+
+        [Test]
+        public void HitBasedDebuffStartsAfterTheApplyingHitAndExpiresOnThreeFurtherHits()
+        {
+            var skill=BattleSkills.Find("electric-ion-corrosion");
+            Assert.That(skill.DurationHits,Is.EqualTo(3));Assert.That(skill.Description,Does.Contain("hits received"));
+            BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            Assert.That(battle.GetStatusHits(true,StatusKind.Sunder),Is.EqualTo(3));
+            Assert.That(_view.Find(true,StatusKind.Sunder).CounterText,Does.Contain("3h"));
+            for(int hits=2;hits>=0;hits--)
+            {
+                battle.Attack(false);_view.Synchronize(battle);
+                Assert.That(battle.GetStatusHits(true,StatusKind.Sunder),Is.EqualTo(hits));
+            }
+            Assert.That(_view.Find(true,StatusKind.Sunder),Is.Null);
+        }
+
+        [Test]
+        public void HitBasedShieldCountsOnlyAbsorbedAttacksAndClearsItsMarker()
+        {
+            var skill=BattleSkills.Find("fire-ash-renewal");
+            Assert.That(skill.DurationHits,Is.EqualTo(6));Assert.That(skill.Description,Does.Contain("absorbed hits"));
+            BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            Assert.That(battle.LastEnemyShieldAbsorbed,Is.GreaterThan(0));
+            Assert.That(battle.PlayerShieldHits,Is.EqualTo(5),"The first enemy hit is already resolved in this turn.");
+            Assert.That(_view.Find(false,StatusKind.None).CounterText,Does.Contain("5h"));
+            for(int hits=4;hits>=0;hits--)
+            {
+                battle.Attack(false);_view.Synchronize(battle);
+                Assert.That(battle.PlayerShieldHits,Is.EqualTo(hits));
+            }
+            Assert.That(battle.PlayerShield,Is.Zero);Assert.That(_view.Find(false,StatusKind.None),Is.Null);
+        }
+
+        [Test]
+        public void HitDurationsRoundTripAndLegacyTurnSnapshotsRemainValid()
+        {
+            var skill=BattleSkills.Find("grass-earthguard");BattleState battle=Battle(playerSkill:skill);
+            Assert.That(battle.TryUseSkill(0),Is.True);battle.Attack(false);
+            var capture=typeof(BattleState).GetMethod("CaptureSnapshot",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var snapshot=(BattleSnapshot)capture.Invoke(battle,null);
+            var roundTrip=JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(snapshot));
+            Assert.That(roundTrip.IsValid,Is.True);Assert.That(roundTrip.player.statusHits[(int)skill.Status],Is.EqualTo(1));
+            var definition=typeof(BattleState).GetField("_playerDefinition",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var opponent=typeof(BattleState).GetField("_enemyDefinition",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            var restored=(BattleState)restore.Invoke(null,new object[]{roundTrip,definition.GetValue(battle),opponent.GetValue(battle),new MonsterStats(1000,10,10,0)});
+            Assert.That(restored.GetStatusHits(false,skill.Status),Is.EqualTo(1));
+            var copy=(BattleState)typeof(BattleState).GetMethod("CopyForTransaction",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(restored,null);
+            copy.Attack(false);Assert.That(copy.GetStatusHits(false,skill.Status),Is.Zero);
+            Assert.That(restored.GetStatusHits(false,skill.Status),Is.EqualTo(1),"A speculative transaction cannot spend the live counter.");
+            restored.Attack(false);Assert.That(restored.GetStatusHits(false,skill.Status),Is.Zero);
+            roundTrip.playerMoves[0].cooldown=0;
+            var reapplied=(BattleState)restore.Invoke(null,new object[]{roundTrip,definition.GetValue(battle),opponent.GetValue(battle),new MonsterStats(1000,10,10,0)});
+            Assert.That(reapplied.TryUseSkill(0),Is.True);
+            Assert.That(reapplied.GetStatusHits(false,skill.Status),Is.EqualTo(2),"Reapplying a hit-based effect refreshes its budget.");
+            var legacy=snapshot.Copy();legacy.player.statusHits=null;legacy.enemy.statusHits=null;
+            Assert.That(legacy.IsValid,Is.True,"Missing optional counters in older saves remain valid.");
+            var invalid=snapshot.Copy();invalid.player.statusHits[(int)skill.Status]=101;
+            Assert.That(invalid.IsValid,Is.False,"Corrupt hit counts cannot enter combat.");
+        }
+
+        [Test]
+        public void HitBasedWeakenStillBlocksASecondWeakenItem()
+        {
+            BattleState battle=Battle();
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var snapshot=(BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot",flags).Invoke(battle,null);
+            snapshot.enemy.statuses[(int)StatusKind.Weaken]=1;snapshot.enemy.statusHits[(int)StatusKind.Weaken]=3;
+            var definition=typeof(BattleState).GetField("_playerDefinition",flags).GetValue(battle);
+            var opponent=typeof(BattleState).GetField("_enemyDefinition",flags).GetValue(battle);
+            var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            var restored=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
+            var catalog=CommerceCatalog.CreateDefaults();
+            try
+            {
+                Assert.That(restored.ItemUseError(catalog.FindItem("weakening-flask"),0),Does.Contain("already active"));
+            }
+            finally { Object.DestroyImmediate(catalog); }
+        }
+
+        [Test]
+        public void PoisonTickCanDamageAHitBasedShieldWithoutSpendingAHit()
+        {
+            var skill=BattleSkills.Find("fire-ash-renewal");BattleState battle=Battle(playerSkill:skill);
+            Assert.That(battle.TryUseSkill(0),Is.True);int before=battle.PlayerShieldHits;
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var capture=typeof(BattleState).GetMethod("CaptureSnapshot",flags);
+            var snapshot=(BattleSnapshot)capture.Invoke(battle,null);snapshot.player.statuses[(int)StatusKind.Poison]=2;
+            var definition=typeof(BattleState).GetField("_playerDefinition",flags).GetValue(battle);
+            var opponent=typeof(BattleState).GetField("_enemyDefinition",flags).GetValue(battle);
+            var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            var restored=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
+            int shield=restored.PlayerShield;
+            var fighter=typeof(BattleState).GetField("_player",flags).GetValue(restored);
+            typeof(BattleState).GetMethod("ApplyPoison",flags).Invoke(restored,new[]{fighter});
+            Assert.That(restored.PlayerShield,Is.LessThan(shield));
+            Assert.That(restored.PlayerShieldHits,Is.EqualTo(before),"Damage over time is not an attack hit.");
+            while(restored.PlayerShield>0)typeof(BattleState).GetMethod("ApplyPoison",flags).Invoke(restored,new[]{fighter});
+            Assert.That(restored.PlayerShieldHits,Is.Zero,"Damage-over-time shield break clears the counter.");
+
+            var shattered=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
+            var attacker=typeof(BattleState).GetField("_enemy",flags).GetValue(shattered);
+            var target=typeof(BattleState).GetField("_player",flags).GetValue(shattered);
+            typeof(BattleState).GetMethod("ResolveMove",flags).Invoke(shattered,new object[]{attacker,target,BattleSkills.Find("grass-worldroot-rupture"),false});
+            Assert.That(shattered.PlayerShield,Is.Zero);Assert.That(shattered.PlayerShieldHits,Is.Zero,"Shield shatter clears the hit counter.");
+        }
+
+        [Test]
+        public void ReapplyingHitShieldRefreshesItsBudget()
+        {
+            var skill=BattleSkills.Find("fire-ash-renewal");BattleState battle=Battle(playerSkill:skill);
+            Assert.That(battle.TryUseSkill(0),Is.True);battle.Attack(false);Assert.That(battle.PlayerShieldHits,Is.EqualTo(4));
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var snapshot=(BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot",flags).Invoke(battle,null);
+            snapshot.playerMoves[0].cooldown=0;
+            var definition=typeof(BattleState).GetField("_playerDefinition",flags).GetValue(battle);
+            var opponent=typeof(BattleState).GetField("_enemyDefinition",flags).GetValue(battle);
+            var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            var restored=(BattleState)restore.Invoke(null,new object[]{snapshot,definition,opponent,new MonsterStats(1000,10,10,0)});
+            Assert.That(restored.TryUseSkill(0),Is.True);
+            Assert.That(restored.PlayerShieldHits,Is.EqualTo(5),"Six refreshed hits minus the enemy attack resolved in the same turn.");
+        }
+
+        [Test]
+        public void SwitchingFightersPreservesTheirHitCountersWithoutReusingAnotherFightersSource()
+        {
+            var hitSkill=BattleSkills.Find("grass-earthguard");var turnSkill=BattleSkills.Find("water-tide-focus");
+            var lead=Monster(MapElement.Grass,"lead");var reserve=Monster(MapElement.Water,"reserve");var enemy=Monster(MapElement.Water,"enemy");
+            lead.SkillProgression=new[]{hitSkill.Id};reserve.SkillProgression=new[]{turnSkill.Id};
+            var enemySkill=BattleSkills.Find("water-bubble-shot");enemy.SkillProgression=new[]{enemySkill.Id};
+            var stats=new MonsterStats(1000,10,10,0);
+            var battle=new BattleState(lead,enemy,false,0,100,100,null,stats,new[]{hitSkill},
+                enemyStats:new MonsterStats(10000,1,0,0),enemyEquipment:new[]{enemySkill});
+            battle.ConfigurePlayerParty(new[]{new BattlePartyMember(lead,100,1000,stats,new[]{hitSkill}),
+                new BattlePartyMember(reserve,100,1000,stats,new[]{turnSkill})});
+            Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            Assert.That(_view.Find(false,StatusKind.Focus).SourceSkillId,Is.EqualTo(hitSkill.Id));
+            Assert.That(battle.TrySwitchPlayer(1),Is.True);_view.Synchronize(battle);
+            Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
+            Assert.That(_view.Find(false,StatusKind.Focus).SourceSkillId,Is.EqualTo(turnSkill.Id));
+            Assert.That(battle.TrySwitchPlayer(0),Is.True);_view.Synchronize(battle);
+            var marker=_view.Find(false,StatusKind.Focus);
+            Assert.That(marker.RemainingHits,Is.EqualTo(2),"Benched hit durations are preserved.");
+            Assert.That(marker.SourceSkillId,Is.Empty,"A different fighter's skill artwork is not attributed to this status.");
+            var capture=typeof(BattleState).GetMethod("CaptureSnapshot",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var saved=(BattleSnapshot)capture.Invoke(battle,null);Assert.That(saved.IsValid,Is.True);
+            Assert.That(saved.playerParty[0].fighter.statusHits[(int)StatusKind.Focus],Is.EqualTo(2));
+            battle.Retreat();Assert.That(battle.GetPartyMember(0).Status,Is.Empty);
+            Assert.That(battle.GetPartyMember(1).Status,Is.Empty,"Battle end clears statuses on benched fighters as well.");
+        }
+
+        [Test]
         public void DisabledSynchronizationAndRepeatedRefreshReuseTheBoundedPool()
         {
             BattleState battle = Battle(); battle.TryUseSkill(2); _view.Synchronize(battle);
@@ -224,6 +421,19 @@ namespace Aevareth.Tests.EditMode
             var root = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             root.transform.SetParent(parent, false); root.GetComponent<RectTransform>().sizeDelta = new Vector2(350, 300);
             return root.GetComponent<Image>();
+        }
+
+        private static Vector3[] StatusVertices(SkillStatusPresentation marker)
+        {
+            var populate=typeof(SkillStatusPresentation).GetMethod("OnPopulateMesh",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,
+                null,new[]{typeof(VertexHelper)},null);
+            var mesh=new Mesh();
+            try
+            {
+                using(var helper=new VertexHelper()){populate.Invoke(marker,new object[]{helper});helper.FillMesh(mesh);}
+                return mesh.vertices;
+            }
+            finally { Object.DestroyImmediate(mesh); }
         }
     }
 }
