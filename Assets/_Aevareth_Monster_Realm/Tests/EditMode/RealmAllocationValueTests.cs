@@ -16,19 +16,24 @@ namespace Aevareth.Tests.EditMode
             _rules=ScriptableObject.CreateInstance<GameBalance>();
         }
         [TearDown] public void TearDown(){Object.DestroyImmediate(_monster);Object.DestroyImmediate(_rules);}
-        [TestCase(MonsterStat.Offence)] [TestCase(MonsterStat.Defence)] [TestCase(MonsterStat.Hp)] [TestCase(MonsterStat.Critical)]
-        public void DefaultFirstPointProvidesPositiveValueAtLevelTwo(MonsterStat stat)
+        [TestCase(1, 1)] [TestCase(1, 10)] [TestCase(80, 1)] [TestCase(80, 10)]
+        public void EachAllocatedPointAddsItsFixedStatGain(int level, int points)
         {
-            var allocation=new StatAllocation();switch(stat){case MonsterStat.Offence:allocation.Offence=1;break;case MonsterStat.Defence:allocation.Defence=1;break;case MonsterStat.Hp:allocation.Hp=1;break;case MonsterStat.Critical:allocation.Critical=1;break;}
-            var before=MonsterStats.For(_monster,2);var after=MonsterStats.For(_monster,2,allocation);
-            switch(stat)
-            {
-                case MonsterStat.Offence:Assert.That(after.Offence,Is.GreaterThan(before.Offence));break;
-                case MonsterStat.Defence:Assert.That(after.Defence,Is.GreaterThan(before.Defence));break;
-                case MonsterStat.Hp:Assert.That(after.MaxHp,Is.GreaterThan(before.MaxHp));break;
-                default:Assert.That(after.CriticalChance,Is.GreaterThan(before.CriticalChance));break;
-            }
-            Assert.That(allocation.Total,Is.EqualTo(1));
+            var allocation=new StatAllocation{Offence=points,Defence=points,Hp=points,Critical=points};
+            var before=MonsterStats.For(_monster,level);var after=MonsterStats.For(_monster,level,allocation);
+            Assert.That(after.MaxHp-before.MaxHp,Is.EqualTo(points*5));
+            Assert.That(after.Offence-before.Offence,Is.EqualTo(points));
+            Assert.That(after.Defence-before.Defence,Is.EqualTo(points));
+            Assert.That(after.CriticalChance-before.CriticalChance,Is.EqualTo(points*.005f).Within(.00001f));
+            Assert.That(allocation.Total,Is.EqualTo(points*4));
+        }
+        [Test] public void AllocationGainsRespectExistingCriticalCapAndSaturateLargeValues()
+        {
+            _monster.Defence=0;
+            var stats=MonsterStats.For(_monster,1,new StatAllocation{Hp=int.MaxValue,Offence=int.MaxValue,Defence=int.MaxValue,Critical=int.MaxValue});
+            Assert.That(stats.MaxHp,Is.EqualTo(int.MaxValue));Assert.That(stats.Offence,Is.EqualTo(int.MaxValue));
+            Assert.That(stats.Defence,Is.EqualTo(int.MaxValue));Assert.That(stats.CriticalChance,Is.EqualTo(.5f));
+            Assert.That(MonsterStats.For(_monster,1,new StatAllocation{Defence=1}).Defence,Is.EqualTo(1));
         }
         [Test] public void PositiveFloorNeverExceedsConfiguredMaximumOrRewritesPointRecords()
         {

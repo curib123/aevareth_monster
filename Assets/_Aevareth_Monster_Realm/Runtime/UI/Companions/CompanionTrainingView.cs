@@ -349,8 +349,7 @@ namespace Aevareth.UI
             if (_commercePresentation) ApplyCommerceTraining();
         }
 
-        // Preview the exact next saved allocation through the same curves as the authoritative transaction.
-        // Integer quantization can make a later point add zero now; never promise a fixed stat gain.
+        // Preview the next saved allocation through the authoritative stat calculation.
         private string NextStatPointHint(MonsterStat stat)
         {
             if(_monster==null||_session==null)return string.Empty;
@@ -367,9 +366,9 @@ namespace Aevareth.UI
             if(stat==MonsterStat.Critical)
             {
                 float points=(after.CriticalChance-before.CriticalChance)*100f;
-                if(points==0)return "+0 pp now";
-                if(points>0&&points<.001f)return "<0.001 pp";
-                return (points>0?"+":string.Empty)+points.ToString("0.###")+" pp";
+                if(points==0)return "+0% now";
+                if(points>0&&points<.001f)return "<0.001%";
+                return (points>0?"+":string.Empty)+points.ToString("0.###")+"%";
             }
             int delta=stat==MonsterStat.Offence?after.Offence-before.Offence:stat==MonsterStat.Defence?after.Defence-before.Defence:after.MaxHp-before.MaxHp;
             return delta==0?"+0 now":(delta>0?"+":string.Empty)+delta;

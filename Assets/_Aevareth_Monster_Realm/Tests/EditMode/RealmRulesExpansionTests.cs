@@ -81,10 +81,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Invoke(_world,"TryResupplyPrisms",_catalog,"prism-water","supply"),Is.EqualTo(true));
             Assert.That(_world.Progress.Inventory.Where(p=>p.Key.StartsWith("prism-",StringComparison.Ordinal)).Sum(p=>p.Value),Is.EqualTo(before));
         }
-        [Test] public void ExtremeAllocationHasBoundedEffectiveStatsWithoutChangingPointRecords()
+        [Test] public void LargeAllocationsApplyTheirFixedGainsWithoutChangingPointRecords()
         {
-            var baseStats=MonsterStats.For(_hero,100);var offence=MonsterStats.For(_hero,100,new StatAllocation{Offence=119});var defence=MonsterStats.For(_hero,100,new StatAllocation{Defence=119});
-            Assert.That(offence.Offence,Is.LessThanOrEqualTo(baseStats.Offence*2));Assert.That(defence.Defence,Is.LessThanOrEqualTo(baseStats.Defence*2));
+            var baseStats=MonsterStats.For(_hero,100);var allocation=new StatAllocation{Offence=119,Defence=119};
+            var trained=MonsterStats.For(_hero,100,allocation);
+            Assert.That(trained.Offence,Is.EqualTo(baseStats.Offence+119));Assert.That(trained.Defence,Is.EqualTo(baseStats.Defence+119));
+            Assert.That(allocation.Offence,Is.EqualTo(119));Assert.That(allocation.Defence,Is.EqualTo(119));
         }
         [Test] public void SaveFailureLeavesNonItemTurnAndUsesUntouched()
         {
@@ -142,6 +144,18 @@ namespace Aevareth.Tests.EditMode
         }
         [Serializable] private sealed class LegacyExperience {public string monsterId;public int experience;}
         [Serializable] private sealed class LegacyAllocation {public string monsterId;public int offence,defence,hp,critical;}
+        [Test] public void SavedBattleKeepsItsSnapshottedStatsWhenDefinitionsChange()
+        {
+            var battle=Battle();
+            int hp=battle.PlayerMaxHp,offence=battle.PlayerAttack,defence=battle.PlayerDefence;
+            float critical=battle.PlayerCriticalChance;
+            _hero.MaxHp+=100;_hero.Attack+=100;_hero.Defence+=100;_hero.CritPercent+=10;
+            var reopened=new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,reopened.LastError);
+            var restored=reopened.CreateBattle("hero",Monsters,99);
+            Assert.That(restored.PlayerMaxHp,Is.EqualTo(hp));Assert.That(restored.PlayerAttack,Is.EqualTo(offence));
+            Assert.That(restored.PlayerDefence,Is.EqualTo(defence));Assert.That(restored.PlayerCriticalChance,Is.EqualTo(critical).Within(.00001f));
+        }
         [Test] public void LegacyVersionOnePendingBattleRetainsLinearTrainingStatsUntilResolved()
         {
             var battle=Battle();var legacy=JsonUtility.FromJson<LegacyEnvelope>(File.ReadAllText(_path));

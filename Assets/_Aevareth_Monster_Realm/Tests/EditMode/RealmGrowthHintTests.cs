@@ -29,7 +29,7 @@ namespace Aevareth.Tests.EditMode
                     var next=allocation;switch((MonsterStat)i){case MonsterStat.Offence:next.Offence++;break;case MonsterStat.Defence:next.Defence++;break;case MonsterStat.Hp:next.Hp++;break;case MonsterStat.Critical:next.Critical++;break;}
                     var after=MonsterStats.For(monster,level,next);string text=view.GetComponentsInChildren<Text>(true).Single(t=>t.name=="TrainingStatHint"+i).text;
                     if(i<3){int delta=i==0?after.Offence-current.Offence:i==1?after.Defence-current.Defence:after.MaxHp-current.MaxHp;Assert.That(text,Is.EqualTo(delta==0?"+0 now":"+"+delta));}
-                    else {float delta=(after.CriticalChance-current.CriticalChance)*100;Assert.That(text,Is.EqualTo(delta<=0?"+0 pp now":delta<.001f?"<0.001 pp":"+"+delta.ToString("0.###")+" pp"));}
+                    else {float delta=(after.CriticalChance-current.CriticalChance)*100;Assert.That(text,Is.EqualTo(delta<=0?"+0% now":delta<.001f?"<0.001%":"+"+delta.ToString("0.###")+"%"));}
                 }
                 Assert.That(File.ReadAllText(path),Is.EqualTo(saved));
             }

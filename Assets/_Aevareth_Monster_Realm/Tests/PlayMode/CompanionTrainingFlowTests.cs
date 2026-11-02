@@ -45,7 +45,8 @@ namespace Aevareth.Tests.PlayMode
                 _profileFiles = new JourneyProfileFileScope(ProfilePath);
                 _worldFiles = new JourneyProfileFileScope(WorldPath);
                 new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", StarterId, "Train Aelia", 21, JourneyOnboardingStage.Complete));
-                File.WriteAllText(WorldPath, "{\"version\":8,\"activeMonsterId\":\"" + StarterId + "\"," +
+                File.WriteAllText(WorldPath, "{\"version\":14,\"activeMonsterId\":\"" + StarterId + "\"," +
+                    "\"equippedMonsterIds\":[\"" + StarterId + "\",\"" + TraineeId + "\"]," +
                     "\"capturedMonsterIds\":[\"" + TraineeId + "\"],\"monsterExperience\":[{\"monsterId\":\"" + TraineeId +
                     "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(10) + "}]," +
                     "\"monsterHealth\":[{\"monsterId\":\"" + TraineeId + "\",\"hp\":7}]}" );
@@ -113,6 +114,30 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.TryRecoverCompanions(StarterId,Resources.FindObjectsOfTypeAll<MonsterDefinition>()),Is.True,session.LastError);
             Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(trainee),Is.EqualTo(maximum));Assert.That(session.Progress.Coins,Is.EqualTo(coins));
             Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(Time.timeScale,Is.EqualTo(timeScale));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+        }
+        [UnityTest]
+        public IEnumerator HomeGrowthAllocatesFixedStatGainsAndPersistsThem()
+        {
+            yield return LoadScene(HomePath);
+            var home=SceneComponent<HomeScreen>();var trainee=Definition(TraineeId);var session=AppRoot.Instance.World;
+            var before=session.Progress.GetMonsterStats(trainee);int hp=session.Progress.GetMonsterHp(trainee);
+            int points=session.Progress.GetFreeStatPoints(trainee);
+            yield return OpenTrainingWithPointer(home.CollectionView);
+            yield return FocusAndClick(Find<Button>("Monster Allocate Hp"));
+            Assert.That(session.Progress.GetMonsterStats(trainee).MaxHp,Is.EqualTo(before.MaxHp+5));
+            Assert.That(session.Progress.GetMonsterHp(trainee),Is.EqualTo(hp+5));
+            yield return FocusAndClick(Find<Button>("Monster Allocate Offence"));
+            Assert.That(session.Progress.GetMonsterStats(trainee).Offence,Is.EqualTo(before.Offence+1));
+            yield return FocusAndClick(Find<Button>("Monster Allocate Defence"));
+            Assert.That(session.Progress.GetMonsterStats(trainee).Defence,Is.EqualTo(before.Defence+1));
+            yield return FocusAndClick(Find<Button>("Monster Allocate Critical"));
+            Assert.That(session.Progress.GetMonsterStats(trainee).CriticalChance,Is.EqualTo(before.CriticalChance+.005f).Within(.00001f));
+            Assert.That(session.Progress.GetFreeStatPoints(trainee),Is.EqualTo(points-4));
+            var reopened=new WorldSession(WorldPath);var stats=reopened.Progress.GetMonsterStats(trainee);
+            Assert.That(stats.MaxHp,Is.EqualTo(before.MaxHp+5));Assert.That(stats.Offence,Is.EqualTo(before.Offence+1));
+            Assert.That(stats.Defence,Is.EqualTo(before.Defence+1));Assert.That(stats.CriticalChance,Is.EqualTo(before.CriticalChance+.005f).Within(.00001f));
+            Assert.That(reopened.Progress.GetMonsterHp(trainee),Is.EqualTo(hp+5));
+            Assert.That(reopened.Progress.GetAllocation(TraineeId).Total,Is.EqualTo(4));
         }
         [UnityTest]
         public IEnumerator FieldReturnsHomeForSkillsAndTheLastLockedMoveRemainsReadOnlyWithSavedLocation()

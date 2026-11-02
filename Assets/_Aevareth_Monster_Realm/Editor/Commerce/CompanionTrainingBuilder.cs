@@ -118,7 +118,7 @@ namespace Aevareth.Editor
                 "Spend one point at a time. Every level after the first grants one point; each new form grants five. HP investment adds only its increase to current HP.", 24);
             Height(rules.gameObject, 110f);
             string[] statNames = { "OFFENCE", "DEFENCE", "HP", "CRITICAL CHANCE" };
-            string[] statHints = { "+2 offence per point", "+2 defence per point", "+5 maximum HP per point", "+0.5 percentage point, up to 50%" };
+            string[] statHints = { "+1 offence per point", "+1 defence per point", "+5 maximum HP per point", "+0.5 percentage point, up to 50%" };
             var statButtons = new Button[4]; var statValues = new Text[4]; var growthInfo = new Button[6];
             for (int i = 0; i < statNames.Length; i++)
             {

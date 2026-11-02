@@ -59,11 +59,18 @@ namespace Aevareth.Tests.EditMode
             var after = session.Progress.GetMonsterStats(_monster);
             Assert.That(after.Offence, Is.EqualTo(before.Offence + 1));
             Assert.That(after.Defence, Is.EqualTo(before.Defence + 1));
-            Assert.That(after.MaxHp, Is.EqualTo(before.MaxHp + 3));
-            Assert.That(after.CriticalChance, Is.EqualTo(.05952381f).Within(.00001f));
-            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(10));
+            Assert.That(after.MaxHp, Is.EqualTo(before.MaxHp + 5));
+            Assert.That(after.CriticalChance, Is.EqualTo(before.CriticalChance + .005f).Within(.00001f));
+            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(12));
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(budget - 4));
-            Assert.That(new WorldSession(_path).Progress.GetAllocation(_monster.Id).Total, Is.EqualTo(4));
+            var reloaded = new WorldSession(_path);
+            Assert.That(reloaded.Progress.GetAllocation(_monster.Id).Total, Is.EqualTo(4));
+            Assert.That(reloaded.Progress.GetMonsterHp(_monster), Is.EqualTo(12));
+            var restored = reloaded.Progress.GetMonsterStats(_monster);
+            Assert.That(restored.MaxHp, Is.EqualTo(after.MaxHp));
+            Assert.That(restored.Offence, Is.EqualTo(after.Offence));
+            Assert.That(restored.Defence, Is.EqualTo(after.Defence));
+            Assert.That(restored.CriticalChance, Is.EqualTo(after.CriticalChance).Within(.00001f));
             StatAllocation detached = session.Progress.GetAllocation(_monster.Id); detached.Hp = 999;
             Assert.That(session.Progress.GetAllocation(_monster.Id).Hp, Is.EqualTo(1));
         }
@@ -80,7 +87,7 @@ namespace Aevareth.Tests.EditMode
             Directory.Delete(_path);
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Hp, _monster.Id, new[] { _monster }), Is.True);
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(free - 1));
-            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(10));
+            Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(12));
         }
         [TestCase(1, 0)] [TestCase(9, 8)] [TestCase(10, 14)] [TestCase(20, 24)] [TestCase(40, 44)] [TestCase(80, 84)] [TestCase(100, 104)]
         public void UnproducedStagesNeverAwardEvolutionPoints(int level, int expected)
