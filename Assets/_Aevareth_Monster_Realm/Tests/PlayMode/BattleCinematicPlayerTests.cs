@@ -127,6 +127,157 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DirectStrikeKeepsVisibleMonstersApartForBothDirectionsAndSizes()
+        {
+            var texture = new Texture2D(64, 64);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 64, 64), Vector2.one * .5f);
+            var layout = _root.AddComponent<BattleStageLayout>();
+            _caster.sprite = _target.sprite = sprite;
+            try
+            {
+                foreach (Vector2 sizes in new[] { new Vector2(420, 320), new Vector2(500, 300) })
+                {
+                    _caster.rectTransform.sizeDelta = new Vector2(sizes.x, 400);
+                    _target.rectTransform.sizeDelta = new Vector2(sizes.y, 300);
+                    foreach (bool enemy in new[] { false, true })
+                    {
+                        Image caster = enemy ? _target : _caster;
+                        Image target = enemy ? _caster : _target;
+                        Vector2 home = caster.rectTransform.anchoredPosition;
+                        float startDistance = Mathf.Abs(target.rectTransform.anchoredPosition.x - home.x);
+                        bool impact = false;
+                        var cast = _player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Grass)[1],
+                            caster, target, layout, enemy, 12, false);
+                        try
+                        {
+                            while (cast.MoveNext())
+                            {
+                                if (_player.HasImpacted)
+                                {
+                                    impact = true;
+                                    float gap = Mathf.Abs(target.rectTransform.anchoredPosition.x - caster.rectTransform.anchoredPosition.x) -
+                                        (caster.rectTransform.rect.width * Mathf.Abs(caster.rectTransform.localScale.x) +
+                                         target.rectTransform.rect.width * Mathf.Abs(target.rectTransform.localScale.x)) * .5f;
+                                    Assert.That(gap, Is.GreaterThan(0f), "The visible monsters must not overlap at contact.");
+                                    Assert.That(Mathf.Abs(caster.rectTransform.anchoredPosition.x - home.x), Is.GreaterThan(40f),
+                                        "The caster should still visibly approach when there is room.");
+                                    Assert.That(Mathf.Abs(target.rectTransform.anchoredPosition.x - caster.rectTransform.anchoredPosition.x),
+                                        Is.LessThan(startDistance));
+                                    break;
+                                }
+                                yield return cast.Current;
+                            }
+                            Assert.That(impact, Is.True);
+                        }
+                        finally { (cast as System.IDisposable)?.Dispose(); }
+                        Assert.That(caster.rectTransform.anchoredPosition, Is.EqualTo(home));
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture); }
+        }
+
+        [Test]
+        public void DirectStrikeRespectsAuthoredVisibleBoundsAndDoesNotWorsenExistingOverlap()
+        {
+            var texture = new Texture2D(64, 64);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 64, 64), Vector2.one * .5f);
+            var layout = _root.AddComponent<BattleStageLayout>();
+            _caster.sprite = _target.sprite = sprite;
+            _caster.rectTransform.sizeDelta = _target.rectTransform.sizeDelta = new Vector2(500, 300);
+            try
+            {
+                Assert.That(layout.DirectStrikeDisplacement(_caster, _target), Is.EqualTo(Vector2.zero),
+                    "Already-touching full silhouettes should not be pushed further together.");
+                layout.ConfigureSpriteBounds(new[] { sprite }, new[] { new Rect(.25f, 0f, .5f, 1f) });
+                Vector2 move = layout.DirectStrikeDisplacement(_caster, _target);
+                Assert.That(move.x, Is.GreaterThan(200f), "Transparent sprite padding must not prevent an approach.");
+                float remaining = Mathf.Abs(_target.rectTransform.anchoredPosition.x - _caster.rectTransform.anchoredPosition.x - move.x);
+                Assert.That(remaining, Is.GreaterThanOrEqualTo(265.999f));
+            }
+            finally { Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture); }
+        }
+
+        [UnityTest]
+        public IEnumerator SkillReleaseMovesTheCasterAccordingToItsRoleAndRestoresItsPose()
+        {
+            // Exercise real coroutine playback: ranged recoil, direct leap, and
+            // calm support lift must all happen before the impact event.
+            foreach (int index in new[] { 0, 1, 2, 3, 5 })
+            {
+                BattleSkill skill = BattleSkills.NativeLearnset(MapElement.Grass)[index];
+                Vector2 origin = _caster.rectTransform.anchoredPosition;
+                Vector2 target = _target.rectTransform.anchoredPosition;
+                Vector2 delta = target - origin;
+                Vector2 strike = delta.normalized * Mathf.Min(delta.magnitude * .78f, Mathf.Max(0f, delta.magnitude - 150f));
+                float greatest = 0f;
+                var cast = _player.PlaySkill(skill, _caster, _target, null, false, 12, false);
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        float time = _catalog.Find(skill.Id).CanonicalTime(_player.NormalizedTime);
+                        if (time > BattleCinematicPlayer.ReleaseTime && time < BattleCinematicPlayer.ContactTime)
+                        {
+                            Vector2 movement = _caster.rectTransform.anchoredPosition - origin;
+                            if (skill.Kind == SkillKind.Direct)
+                            {
+                                float progress = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(
+                                    BattleCinematicPlayer.ReleaseTime, BattleCinematicPlayer.ContactTime, time));
+                                greatest = Mathf.Max(greatest, movement.y - strike.y * progress);
+                            }
+                            else if (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
+                                greatest = Mathf.Max(greatest, movement.y);
+                            else greatest = Mathf.Max(greatest, -movement.x);
+                        }
+                        yield return cast.Current;
+                    }
+                    Assert.That(greatest, Is.GreaterThan(6f), skill.Id + " needs a visible release motion.");
+                    Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(origin), skill.Id);
+                    Assert.That(_caster.rectTransform.localRotation, Is.EqualTo(Quaternion.identity), skill.Id);
+                    Assert.That(_caster.rectTransform.localScale, Is.EqualTo(Vector3.one), skill.Id);
+                    Assert.That(_target.rectTransform.anchoredPosition, Is.EqualTo(target), skill.Id);
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator CriticalHitsHaveStrongerDirectionalFighterRecoilThanNormalHits()
+        {
+            foreach (bool enemy in new[] { false, true })
+            {
+                Image caster = enemy ? _target : _caster;
+                Image defender = enemy ? _caster : _target;
+                Vector2 home = defender.rectTransform.anchoredPosition;
+                float normalRecoil = 0f, criticalRecoil = 0f;
+                foreach (bool critical in new[] { false, true })
+                {
+                    var cast = _player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Grass)[0],
+                        caster, defender, null, enemy, 12, critical);
+                    try
+                    {
+                        while (cast.MoveNext())
+                        {
+                            if (_player.HasImpacted)
+                            {
+                                float directed = (defender.rectTransform.anchoredPosition.x - home.x) * (enemy ? -1f : 1f);
+                                if (critical) criticalRecoil = directed; else normalRecoil = directed;
+                                break;
+                            }
+                            yield return cast.Current;
+                        }
+                    }
+                    finally { (cast as System.IDisposable)?.Dispose(); }
+                    Assert.That(defender.rectTransform.anchoredPosition, Is.EqualTo(home));
+                }
+                Assert.That(normalRecoil, Is.GreaterThan(0f));
+                Assert.That(criticalRecoil, Is.GreaterThan(normalRecoil + 5f));
+                Assert.That(criticalRecoil, Is.LessThanOrEqualTo(28f));
+            }
+        }
+
+        [UnityTest]
         public IEnumerator CriticalContactBrieflyHoldsPresentationWithoutChangingGlobalTime()
         {
             float originalScale = Time.timeScale;

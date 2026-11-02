@@ -155,7 +155,8 @@ namespace Aevareth.UI
             Vector2 to = self ? from : Center(target, layout);
             Vector2 separation = to - from;
             float distance = separation.magnitude;
-            _strikeDelta = separation.normalized * Mathf.Min(distance * 0.78f, Mathf.Max(0f, distance - 150f));
+            _strikeDelta = layout != null ? layout.DirectStrikeDisplacement(caster, target) :
+                separation.normalized * Mathf.Min(distance * 0.78f, Mathf.Max(0f, distance - 150f));
             _active.gameObject.SetActive(true);
             _active.BeginCast(_generation,critical);
             _active.BeginCinematicCaster(caster, enemyCaster);
@@ -318,6 +319,7 @@ namespace Aevareth.UI
                 float travel = time < ContactTime ? Mathf.SmoothStep(0f, 1f, release) : recovery;
                 _caster.rectTransform.anchoredPosition += _strikeDelta * travel;
             }
+            ApplyReleaseMovement(skill, time, enemyCaster);
             if (time >= ContactTime && time < 0.68f && attacking)
             {
                 float hit = Mathf.Clamp01((time - ContactTime) / 0.15f);
@@ -325,8 +327,8 @@ namespace Aevareth.UI
                 float direction = enemyCaster ? -1f : 1f;
                 _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 5f) * 5f,
                     Mathf.Sin(hit * Mathf.PI * 3f) * 3f) * kick * (critical ? 1.35f : 1f) * _active.CameraStrength;
-                _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : 28f) * direction,
-                    blocked ? 0f : 10f) * kick;
+                _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : critical ? 28f : 20f) * direction,
+                    blocked ? 0f : 9f) * kick;
                 // One brief local tint; no full-screen flash or time-scale change.
                 _target.color = AevarethUiPreferences.ReducedFlash ? _targetColor :
                     Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * 0.42f);
@@ -367,17 +369,50 @@ namespace Aevareth.UI
                 float travel = time < ContactTime ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(ReleaseTime, ContactTime, time)) : frame.Recovery;
                 _caster.rectTransform.anchoredPosition += _strikeDelta * travel;
             }
+            ApplyReleaseMovement(skill, time, enemyCaster);
             if (attacking && frame.Impact > 0f && _target != null)
             {
                 float hit = Mathf.InverseLerp(ContactTime, ContactTime + profile.ImpactDuration, time);
                 float kick = frame.Impact;
                 _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 4f) * 4f, Mathf.Sin(hit * Mathf.PI * 3f) * 2.4f) * kick * strength;
-                _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5f : 28f), blocked ? 0f : 9f) * kick;
-                _target.rectTransform.localRotation = _targetPose.Rotation * Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * kick);
-                _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale, new Vector3(1f + kick * .03f, 1f - kick * .04f, 1f));
+                float fighterKick = Mathf.Min(1f, kick);
+                _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5f : critical ? 28f : 20f), blocked ? 0f : 9f) * fighterKick;
+                _target.rectTransform.localRotation = _targetPose.Rotation * Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * fighterKick);
+                _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale, new Vector3(1f + fighterKick * .03f, 1f - fighterKick * .04f, 1f));
                 if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, profile.SafePrimary, frame.AccentLight * 2f);
             }
             if (_layout != null) _layout.SyncGrounding();
+        }
+
+        // Add a short, bounded follow-through to the authored windup and direct
+        // lunge. The same canonical clock drives the release particles and sounds.
+        // Motion stays within BattleStageLayout's existing silhouette envelope.
+        private void ApplyReleaseMovement(BattleSkill skill, float time, bool enemyCaster)
+        {
+            if (_caster == null || time < ReleaseTime || time >= ContactTime) return;
+            float progress = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(ReleaseTime, ContactTime, time));
+            float arc = Mathf.Sin(progress * Mathf.PI);
+            float direction = enemyCaster ? -1f : 1f;
+            bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+            if (skill.Kind == SkillKind.Direct)
+            {
+                _caster.rectTransform.anchoredPosition += Vector2.up * (16f * arc);
+                _caster.rectTransform.localRotation *= Quaternion.Euler(0f, 0f, direction * 2f * arc);
+            }
+            else if (self)
+            {
+                _caster.rectTransform.anchoredPosition += Vector2.up * (14f * arc);
+                _caster.rectTransform.localScale = Vector3.Scale(_caster.rectTransform.localScale,
+                    new Vector3(1f - .008f * arc, 1f + .008f * arc, 1f));
+            }
+            else
+            {
+                // Ranged casts recoil away from the target as the projectile leaves;
+                // ultimates add a small lift while the caster releases the energy.
+                _caster.rectTransform.anchoredPosition += new Vector2(-direction * 18f * arc,
+                    skill.Role == SkillRole.Ultimate ? 10f * arc : 0f);
+                _caster.rectTransform.localRotation *= Quaternion.Euler(0f, 0f, direction * 1.5f * arc);
+            }
         }
 
         private void PrepareFeedbackRoot(BattleStageLayout layout)

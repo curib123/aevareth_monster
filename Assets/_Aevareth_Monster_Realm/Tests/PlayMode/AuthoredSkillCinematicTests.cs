@@ -94,6 +94,37 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest] public IEnumerator AuthoredDirectCastLeapsOnReleaseAndInterruptionRestoresThePose()
+        {
+            Vector2 home = _caster.rectTransform.anchoredPosition;
+            Vector2 delta = _target.rectTransform.anchoredPosition - home;
+            Vector2 strike = delta.normalized * Mathf.Min(delta.magnitude * .78f, Mathf.Max(0f, delta.magnitude - 150f));
+            float greatestLift = 0f;
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    float time = _catalog.Find(_skill.Id).CanonicalTime(_player.NormalizedTime);
+                    if (time > BattleCinematicPlayer.ReleaseTime && time < BattleCinematicPlayer.ContactTime)
+                    {
+                        float progress = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(
+                            BattleCinematicPlayer.ReleaseTime, BattleCinematicPlayer.ContactTime, time));
+                        greatestLift = Mathf.Max(greatestLift, _caster.rectTransform.anchoredPosition.y - home.y - strike.y * progress);
+                    }
+                    if (_player.HasImpacted) break;
+                    yield return cast.Current;
+                }
+                Assert.That(greatestLift, Is.GreaterThan(6f));
+                _player.ResetPresentation();
+                Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(home));
+                Assert.That(_caster.rectTransform.localScale, Is.EqualTo(Vector3.one));
+                Assert.That(_caster.rectTransform.localRotation, Is.EqualTo(Quaternion.identity));
+                Assert.That(cast.MoveNext(), Is.False);
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
         [UnityTest] public IEnumerator ReducedMotionAndFlashPreserveQuietIdentityAndExactImpactWithoutPoseOrTintChanges()
         {
             string key = AevarethUiPreferences.ReducedFlashKey;

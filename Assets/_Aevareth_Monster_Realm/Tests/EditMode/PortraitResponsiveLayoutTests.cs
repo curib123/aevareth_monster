@@ -153,10 +153,16 @@ namespace Aevareth.Tests.EditMode
                     AssertBattleFeedbackEnvelope(cinematic, layout, content, feedback, enemy, player);
                 }
                 layout.Configure(null, monster, monster);
+                var enemyName = (RectTransform)content.Find("EnemyName");
+                float oldScale = Mathf.Min(width, height * 1080f / 1760f) / 1080f;
+                float authoredOffset = (enemyName.anchoredPosition.x - width * .5f) / oldScale;
                 content.sizeDelta = new Vector2(width, height + 300f);
                 layout.ApplyResponsiveLayout();
-                Assert.That(((RectTransform)content.Find("EnemyName")).anchoredPosition.x,
-                    Is.EqualTo(width * .5f).Within(.01f));
+                float newScale = Mathf.Min(width, (height + 300f) * 1080f / 1760f) / 1080f;
+                Assert.That(enemyName.anchoredPosition.x,
+                    Is.EqualTo(width * .5f + authoredOffset * newScale).Within(.01f),
+                    "The authored identity offset must survive a responsive resize.");
+                AssertInside(enemyName, content.rect.size);
                 Assert.That(layout.PlayerGround, Is.EqualTo(new Vector2(315f, 835f)));
                 Assert.That(layout.EnemyGround, Is.EqualTo(new Vector2(805f, 1205f)));
                 Assert.That(enemy.rectTransform.anchoredPosition, Is.EqualTo(enemyShadow.anchoredPosition));

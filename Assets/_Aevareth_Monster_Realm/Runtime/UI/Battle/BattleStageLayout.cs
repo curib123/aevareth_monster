@@ -145,7 +145,7 @@ namespace Aevareth.UI
             Vector2 end = ground + strike;
             return Rect.MinMaxRect(Mathf.Min(ground.x, end.x) - horizontal,
                 Mathf.Min(ground.y, end.y) - vertical, Mathf.Max(ground.x, end.x) + horizontal,
-                Mathf.Max(ground.y, end.y) + height + halfWidth * sin + 10f);
+                Mathf.Max(ground.y, end.y) + height + halfWidth * sin + 24f);
         }
 
         private static void FitPresentation(RectTransform arena, RectTransform content, Vector2 size,
@@ -366,6 +366,22 @@ namespace Aevareth.UI
 
         public Vector2 VisualCenter(Image art) => VisualPoint(art, 0.5f);
         public Vector2 VisualTop(Image art) => VisualPoint(art, 1f);
+
+        /// <summary>Approach the opposing silhouette without crossing its visible horizontal bounds.</summary>
+        public Vector2 DirectStrikeDisplacement(Image caster, Image target)
+        {
+            if (caster == null || target == null || caster.sprite == null || target.sprite == null) return Vector2.zero;
+            Vector2 separation = VisualCenter(target) - VisualCenter(caster);
+            float horizontal = Mathf.Abs(separation.x);
+            if (horizontal < .001f) return Vector2.zero;
+            float casterWidth = caster.rectTransform.rect.width * VisibleRect(caster.sprite).width * Mathf.Abs(caster.rectTransform.localScale.x);
+            float targetWidth = target.rectTransform.rect.width * VisibleRect(target.sprite).width * Mathf.Abs(target.rectTransform.localScale.x);
+            // The existing silhouettes are centred horizontally on their fitted pivots.
+            // Stop with a small gap even for transparent sprite padding and large forms.
+            float clearance = (casterWidth + targetWidth) * .5f + 16f;
+            float fraction = Mathf.Min(.78f, Mathf.Max(0f, horizontal - clearance) / horizontal);
+            return separation * fraction;
+        }
 
         private Vector2 VisualPoint(Image art, float height)
         {
