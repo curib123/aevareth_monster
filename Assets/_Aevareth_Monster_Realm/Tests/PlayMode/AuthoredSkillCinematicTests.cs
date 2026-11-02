@@ -322,6 +322,57 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+#if UNITY_EDITOR
+        [UnityTest] public IEnumerator FirstCastPreloadsOnlyItsOwnImportedCuesBeforeTheClockStarts()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/";
+            var selected = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(root + "grass-leaf-dart-release.wav");
+            var unrelated = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(root + "fire-ember-shot-release.wav");
+            Assert.That(selected, Is.Not.Null);
+            Assert.That(unrelated, Is.Not.Null);
+            bool selectedWasLoaded = selected.loadState == AudioDataLoadState.Loaded;
+            bool unrelatedWasLoaded = unrelated.loadState == AudioDataLoadState.Loaded;
+            var audio = Rect("Preload voice", _root.transform).gameObject.AddComponent<AudioSource>();
+            audio.playOnAwake = false;
+            var voices = new[] { audio, Rect("Release voice", audio.transform).gameObject.AddComponent<AudioSource>(),
+                Rect("Impact voice", audio.transform).gameObject.AddComponent<AudioSource>() };
+            typeof(BattleCinematicPlayer).GetField("_voices", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, voices);
+            typeof(BattleCinematicPlayer).GetField("_audio", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(_player, audio);
+            IEnumerator cast = null;
+            try
+            {
+                if (selectedWasLoaded) selected.UnloadAudioData();
+                if (unrelatedWasLoaded) unrelated.UnloadAudioData();
+                Assert.That(selected.loadState, Is.EqualTo(AudioDataLoadState.Unloaded));
+                Assert.That(unrelated.loadState, Is.EqualTo(AudioDataLoadState.Unloaded));
+                var prototype = _catalog.Find(_skill.Id);
+                prototype.Configure(_skill, prototype.Graphic, null, null, null, selected, null, 1f);
+                _player.Muted = true;
+                var mutedCast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+                try
+                {
+                    Assert.That(mutedCast.MoveNext(), Is.True);
+                    Assert.That(selected.loadState, Is.EqualTo(AudioDataLoadState.Unloaded), "Muted casts do not load audio data.");
+                }
+                finally { (mutedCast as System.IDisposable)?.Dispose(); }
+                _player.Muted = false;
+                cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, false);
+                Assert.That(cast.MoveNext(), Is.True);
+                Assert.That(selected.loadState, Is.EqualTo(AudioDataLoadState.Loaded), "The release clip is ready before its phase begins.");
+                Assert.That(unrelated.loadState, Is.EqualTo(AudioDataLoadState.Unloaded), "Other skills are not preloaded.");
+                Assert.That(_player.NormalizedTime, Is.Zero);
+                yield return null;
+            }
+            finally
+            {
+                (cast as System.IDisposable)?.Dispose();
+                _player.ResetPresentation();
+                if (selectedWasLoaded) selected.LoadAudioData(); else selected.UnloadAudioData();
+                if (unrelatedWasLoaded) unrelated.LoadAudioData(); else unrelated.UnloadAudioData();
+            }
+        }
+#endif
+
         private static RectTransform Rect(string name, Transform parent)
         {
             var child = new GameObject(name, typeof(RectTransform)); var rect = (RectTransform)child.transform;

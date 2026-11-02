@@ -98,6 +98,23 @@ namespace Aevareth.UI
                 _arena == null || _effectRoot == null || _catalog == null) yield break;
             BattleSkillPresentation prefab = _catalog.Find(skill.Id);
             if (prefab == null) yield break;
+            // These short clips are normally imported without preloading so the entire
+            // catalog does not decompress at once. Load only this cast's cues before its
+            // clock starts; otherwise Unity may begin a first-use cue after its visual hit.
+            // Background-loaded artist clips get a bounded wait so combat cannot hang.
+            if (!_muted && _audio != null)
+            {
+                int loadingGeneration = _generation;
+                RequestCueAudio(prefab);
+                double deadline = Time.realtimeSinceStartupAsDouble + .15;
+                while (CueAudioIsLoading(prefab) && Time.realtimeSinceStartupAsDouble < deadline)
+                {
+                    yield return null;
+                    if (loadingGeneration != _generation || !isActiveAndEnabled || caster == null || target == null ||
+                        !caster.gameObject.activeInHierarchy || !target.gameObject.activeInHierarchy)
+                        yield break;
+                }
+            }
             if (!_instances.TryGetValue(skill.Id, out _active) || _active == null)
             {
                 if (_instances.Count >= 12)
@@ -418,6 +435,10 @@ namespace Aevareth.UI
         private void PlayCue(AudioClip clip, BattleSkill skill, int phase, bool critical)
         {
             if (_muted || _audio == null || clip == null) return;
+            // If a custom background-loading clip missed the short prewarm window,
+            // do not let Unity play it late against a different visual phase.
+            if (clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+            if (clip.loadState != AudioDataLoadState.Loaded) return;
             Vector2 mix = BattleSoundMix.Sample(skill, phase, critical);
             EnsureVoices();
             if(_voiceLevels==null)return;
@@ -431,6 +452,25 @@ namespace Aevareth.UI
             _voicePhases[index] = phase;
             voice.volume = _voiceLevels[index] * _worldSfxVolume;
             voice.Play();
+        }
+
+        private static void RequestCueAudio(BattleSkillPresentation presentation)
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                AudioClip clip = i == 4 ? presentation.RecoveryCue : presentation.Cue(i);
+                if (clip != null && clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+            }
+        }
+
+        private static bool CueAudioIsLoading(BattleSkillPresentation presentation)
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                AudioClip clip = i == 4 ? presentation.RecoveryCue : presentation.Cue(i);
+                if (clip != null && clip.loadState == AudioDataLoadState.Loading) return true;
+            }
+            return false;
         }
 
         private void EnsureVoices()
