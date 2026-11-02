@@ -128,7 +128,9 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(()=>commerce.IsOpen,"The visible Home settings action must open its authored modal.");
             yield return Click(commerce.GetComponentsInChildren<Button>().Single(b=>b.name=="Title Screen"&&b.isActiveAndEnabled&&b.IsInteractable()));
             yield return WaitScene(JourneyStartup.TitleScene);
-            yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene(JourneyStartup.WorldScene);Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsPlatformerOpen,Is.True);Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);
+            yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null);Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
+            Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);
         }
 
         [UnityTest] public IEnumerator FailedCharacterSaveCannotAdvanceTheCheckpoint()
@@ -199,7 +201,7 @@ namespace Aevareth.Tests.PlayMode
             yield return DestroyRoots();yield return Launch();yield return WaitTutorial();Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>().Page,Is.EqualTo(1));
             for(int page=1;page<4;page++){yield return FinishTutorialPage();Assert.That(AppRoot.Instance.SavedProfile.TutorialPage,Is.EqualTo(page+1));}
             yield return WaitFor(()=>!Object.FindAnyObjectByType<WorldMapScreen>().IsModalOpen,"Tutorial completion restores gameplay.");string saved=File.ReadAllText(ProfilePath);
-            yield return DestroyRoots();yield return Launch();Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsPlatformerOpen,Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(saved));
+            yield return DestroyRoots();yield return Launch();Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(saved));
         }
 
         [UnityTest] public IEnumerator TutorialDuplicateEventsAndViewReenableNeverSkipAPage()

@@ -27,7 +27,16 @@ namespace Aevareth.Tests.PlayMode
             try
             {
                 yield return Launch();
-                yield return WaitFor(()=>Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene.IsValid()&&b.name=="Retry Journey Save"&&b.gameObject.activeInHierarchy),"A returning journey also needs a usable retry when conversion cannot commit.",4);
+                Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null,"Completed journeys start at Home before world recovery.");
+                Assert.That(session.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
+                Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.EqualTo(2));
+                Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
+                yield return WaitFor(()=>UnityEngine.EventSystems.EventSystem.current?.currentInputModule?.isActiveAndEnabled==true&&
+                    FindButton("ExploreButton").isActiveAndEnabled&&FindButton("ExploreButton").interactable&&
+                    Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group=>group.gameObject.scene==UnityEngine.SceneManagement.SceneManager.GetActiveScene()&&
+                        group.isActiveAndEnabled&&group.GetComponent<Canvas>()!=null).All(group=>group.alpha>=.99f),"Home input must be ready.");
+                yield return Click(FindButton("ExploreButton"));
+                yield return WaitFor(()=>Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene.IsValid()&&b.name=="Retry Journey Save"&&b.gameObject.activeInHierarchy),"Continuing must offer retry when conversion cannot commit.",180);
                 Assert.That(root.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
                 Assert.That(session.Progress.GetItemCount(ItemIds.CaptureSigil),Is.EqualTo(2));Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.Zero);
                 Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>().IsPlaying,Is.False);Assert.That(Object.FindAnyObjectByType<FirstWorldTutorialView>(),Is.Null);

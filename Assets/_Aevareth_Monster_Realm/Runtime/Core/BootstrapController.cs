@@ -30,7 +30,6 @@ namespace Aevareth.Core
             bool freshJourney = string.IsNullOrEmpty(app.ProfileLoadError) && !File.Exists(JourneySavePaths.ProfilePath);
             string destination = !string.IsNullOrEmpty(app.ProfileLoadError) || freshJourney
                 ? _onboardingScenePath : JourneyStartup.SceneFor(app.SavedProfile);
-            if(string.IsNullOrEmpty(app.ProfileLoadError))JourneyStartup.PrepareResume(app);
             int sceneIndex = string.IsNullOrWhiteSpace(destination)
                 ? -1
                 : SceneUtility.GetBuildIndexByScenePath(destination);

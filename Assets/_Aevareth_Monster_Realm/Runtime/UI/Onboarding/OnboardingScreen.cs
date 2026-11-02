@@ -53,7 +53,6 @@ namespace Aevareth.UI
 
             AppRoot root=GetOrCreateAppRoot();
             if(!string.IsNullOrEmpty(root.ProfileLoadError)){if(_errorLabel!=null)_errorLabel.text=root.ProfileLoadError;return;}
-            JourneyStartup.PrepareResume(root);
             string destination = JourneyStartup.SceneFor(root.SavedProfile);
             if (string.IsNullOrWhiteSpace(destination) ||
                 !Application.CanStreamedLevelBeLoaded(destination))

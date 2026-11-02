@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using Aevareth.Core;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -70,15 +71,71 @@ namespace Aevareth.Tests.PlayMode
             yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));
             Assert.That(AppRoot.Instance.Profile.CharacterId,Is.EqualTo("wayfarer"));Assert.Throws<InvalidOperationException>(()=>AppRoot.Instance.SelectCharacter("wanderer"));
         }
-        [UnityTest] public IEnumerator LegacyReturningJourneyResumesItsSavedWorldWithoutRepeatingSelections()
+        [UnityTest, Timeout(600000)] public IEnumerator LegacyReturningJourneyStartsAtHomeAndContinuesAtItsSavedCheckpoint()
         {
             File.WriteAllText(ProfilePath,"{\"version\":2,\"characterId\":\"wanderer\",\"starterId\":\"leafkit\",\"characterName\":\"Aelia\",\"characterAge\":21}");
             File.WriteAllText(WorldPath,"{\"version\":11,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"keeper\"}],\"coins\":137}");
-            yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.WorldScene));
-            yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>()?.IsPlatformerOpen==true,"Returning players should resume their saved exploration.");
-            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId,Is.EqualTo("verdant-reach"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
-            Assert.That(AppRoot.Instance.Profile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
+            const string home="Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
+            yield return Launch();
+            Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(home));
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null);
+            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage,Is.EqualTo(JourneyOnboardingStage.Complete));
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId,Is.EqualTo("verdant-reach"));
+            Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
+            Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
+            Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Null);
+            yield return WaitFor(()=>UnityEngine.EventSystems.EventSystem.current?.currentInputModule?.isActiveAndEnabled==true&&
+                FindButton("ExploreButton").isActiveAndEnabled&&FindButton("ExploreButton").interactable&&
+                Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group=>group.gameObject.scene==SceneManager.GetActiveScene()&&
+                    group.isActiveAndEnabled&&group.GetComponent<Canvas>()!=null).All(group=>group.alpha>=.99f),
+                "Home's Continue Adventure button and input must be ready.");
+            yield return Click(FindButton("ExploreButton"));
+            yield return WaitFor(()=>SceneManager.GetActiveScene().path==JourneyStartup.WorldScene&&!GildedLoadingScreen.IsVisible,
+                "Continue Adventure must open the saved world.",300);
+            yield return WaitFor(()=>Object.FindAnyObjectByType<WorldMapScreen>()?.IsPlatformerOpen==true,
+                "Continue Adventure must resume the authored platformer course.",180);
+            var course=Object.FindAnyObjectByType<PlatformerAdventureView>();
+            Assert.That(course,Is.Not.Null);
+            var checkpoint=course.transform.Find("Keeper Checkpoint");
+            Assert.That(checkpoint,Is.Not.Null);
+            var body=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
+            Assert.That(body.position.x,Is.EqualTo(checkpoint.position.x).Within(.1f));
+            Assert.That(body.position.y,Is.EqualTo(checkpoint.position.y).Within(.2f));
+            Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));
+            Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
         }
+#if UNITY_EDITOR
+        [Serializable] private sealed class PendingBattleSaveProbe { public ItemBattleCheckpoint pendingItemBattle; }
+        [UnityTest, Timeout(600000)] public IEnumerator PendingBattleSurvivesRestartAtHomeAndResumesOnContinue()
+        {
+            SaveFixture(JourneyOnboardingStage.Complete);
+            File.WriteAllText(WorldPath,"{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}],\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]}");
+            var map=UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var catalog=UnityEditor.AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"})
+                .Select(UnityEditor.AssetDatabase.GUIDToAssetPath).Select(UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(monster=>monster!=null).ToArray();
+            var session=new WorldSession(WorldPath);session.SelectMap(map);
+            Assert.That(session.VisitNode(map,"wild-meadow",1),Is.EqualTo(NodeVisitResult.Battle),session.LastError);
+            var battle=session.CreateBattle("aquafin",catalog,1);
+            int turn=battle.TurnNumber,playerHp=battle.PlayerHp,enemyHp=battle.EnemyHp;
+            string checkpoint=JsonUtility.ToJson(JsonUtility.FromJson<PendingBattleSaveProbe>(File.ReadAllText(WorldPath)).pendingItemBattle);
+            Assert.That(session.HasPendingBattle,Is.True);
+            yield return Launch();
+            Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null);
+            Assert.That(AppRoot.Instance.World.HasPendingBattle,Is.True);
+            Assert.That(JsonUtility.ToJson(JsonUtility.FromJson<PendingBattleSaveProbe>(File.ReadAllText(WorldPath)).pendingItemBattle),Is.EqualTo(checkpoint));
+            yield return WaitFor(()=>UnityEngine.EventSystems.EventSystem.current?.currentInputModule?.isActiveAndEnabled==true&&
+                FindButton("ExploreButton").isActiveAndEnabled&&FindButton("ExploreButton").interactable&&
+                Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(group=>group.gameObject.scene==SceneManager.GetActiveScene()&&
+                    group.isActiveAndEnabled&&group.GetComponent<Canvas>()!=null).All(group=>group.alpha>=.99f),"Home input must be ready.");
+            yield return Click(FindButton("ExploreButton"));
+            const string battleScene="Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
+            yield return WaitFor(()=>SceneManager.GetActiveScene().path==battleScene&&!GildedLoadingScreen.IsVisible&&
+                Object.FindAnyObjectByType<BattleScreen>()?.State!=null,"Continue must resume the saved battle.",300);
+            var resumed=Object.FindAnyObjectByType<BattleScreen>().State;
+            Assert.That(resumed.TurnNumber,Is.EqualTo(turn));Assert.That(resumed.PlayerHp,Is.EqualTo(playerHp));Assert.That(resumed.EnemyHp,Is.EqualTo(enemyHp));
+            Assert.That(AppRoot.Instance.World.HasPendingBattle,Is.True);
+        }
+#endif
         private static IEnumerator DestroyRoots(){foreach(var root in Resources.FindObjectsOfTypeAll<AppRoot>().Where(r=>r.gameObject.scene.IsValid()))Object.Destroy(root.gameObject);foreach(var loading in Resources.FindObjectsOfTypeAll<GildedLoadingScreen>().Where(r=>r.gameObject.scene.IsValid()))Object.Destroy(loading.gameObject);yield return null;}
         private IEnumerator Launch()
         {

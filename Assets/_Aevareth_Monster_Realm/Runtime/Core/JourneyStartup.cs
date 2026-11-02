@@ -7,15 +7,13 @@ namespace Aevareth.Core
         public const string CharacterScene=Root+"Character Creation/Character Creation.unity";
         public const string StarterScene=Root+"Starter Selection/Starter Selection.unity";
         public const string WorldScene=Root+"World Map/World Map.unity";
+        public const string HomeScene=Root+"Home/Home.unity";
         public const string TitleScene=Root+"Onboarding/Onboarding.unity";
         public static string SceneFor(JourneyProfile profile)
         {
             if(profile==null||profile.OnboardingStage==JourneyOnboardingStage.CharacterSelection)return CharacterScene;
-            return profile.OnboardingStage==JourneyOnboardingStage.StarterSelection?StarterScene:WorldScene;
-        }
-        public static void PrepareResume(AppRoot root)
-        {
-            if(root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete&&!string.IsNullOrEmpty(root.World.Progress.CurrentMapId))root.World.RequestExplorationReturn();
+            if(profile.OnboardingStage==JourneyOnboardingStage.StarterSelection)return StarterScene;
+            return profile.OnboardingStage==JourneyOnboardingStage.Complete?HomeScene:WorldScene;
         }
     }
 }

@@ -529,7 +529,7 @@ namespace Aevareth.UI
             if(root.SavedProfile.OnboardingStage==expected){SetControlsInteractable(true);return false;}
             string destination=JourneyStartup.SceneFor(root.SavedProfile);
             if(!CanLoadScene(destination)){SetControlsInteractable(false);return true;}
-            _isLoading=true;SetControlsInteractable(false);JourneyStartup.PrepareResume(root);LoadScene(destination);return true;
+            _isLoading=true;SetControlsInteractable(false);LoadScene(destination);return true;
         }
     }
 }
