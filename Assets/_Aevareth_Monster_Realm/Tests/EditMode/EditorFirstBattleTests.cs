@@ -189,7 +189,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var content=screen.transform.Find("Portrait Content");var data=new SerializedObject(screen);
-                foreach(var pair in new[]{("_captureButton","BattleCaptureButton"),("_itemButton","BattleItemsButton"),("_retreatButton","BattleRetreatButton")})
+                foreach(var pair in new[]{("_itemButton","BattleItemsButton"),("_retreatButton","BattleRetreatButton"),("_switchButton","BattleSwitchButton")})
                     Assert.That(data.FindProperty(pair.Item1).objectReferenceValue,Is.SameAs(content.Find(pair.Item2).GetComponent<Button>()),pair.Item1);
                 foreach(string prefix in new[]{"enemy","player"})
                 {

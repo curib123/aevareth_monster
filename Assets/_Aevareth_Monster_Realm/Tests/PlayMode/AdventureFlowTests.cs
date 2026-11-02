@@ -429,19 +429,30 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture()
         {
+            // Train a legal veteran so this interaction test exercises two turns and a saved victory.
+            File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(15) + "}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"defence\":14}]}");
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
             MapNodeDefinition trainer = map.Nodes.First(node => node.Trigger == NodeTrigger.Trainer);
             yield return OpenFixtureBattle(map, trainer);
             BattleState state = CurrentBattleScreen().State;
             Assert.That(state, Is.Not.Null);
-            Assert.That(FindButton("BattleCaptureButton", false).interactable, Is.False);
+            Assert.That(state.Skills.Count, Is.GreaterThanOrEqualTo(2), "The fixture must unlock both moves it exercises.");
             var captureItems=CommerceCatalog.Load().Items.Where(item=>item.IsPrism).ToArray();
             var captureStock=captureItems.Select(item=>AppRoot.Instance.World.Progress.GetItemCount(item.Id)).ToArray();
             int captureTurn=state.TurnNumber;
             int initialPlayerHp = state.PlayerHp;
             int initialEnemyHp = state.EnemyHp;
-            yield return Click(FindButton("BattleCaptureButton", false), false);
+            yield return Click(FindButton("BattleItemsButton"));
+            var trainerDrawer=SceneComponent<BattleItemView>();
+            var trainerPrism=ActiveCommerceButton("BattleItem_"+captureItems[0].Id);
+            CommerceUi.Reveal(trainerDrawer.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products"),trainerPrism.gameObject);
+            yield return null;
+            yield return Click(trainerPrism);
+            Assert.That(state.ItemUseError(captureItems[0]),Does.Contain("trainer"));
+            Assert.That(FindButton("Use Battle Item",false).gameObject.activeInHierarchy,Is.False);
+            yield return Click(ActiveCommerceButton("Close Battle Items"));
             Assert.That(state.PlayerHp, Is.EqualTo(initialPlayerHp));
             Assert.That(state.EnemyHp, Is.EqualTo(initialEnemyHp));
             Assert.That(state.Captured, Is.False);
@@ -502,7 +513,9 @@ namespace Aevareth.Tests.PlayMode
             var prism=catalog.Items.First(item=>item.IsPrism&&world.Progress.GetItemCount(item.Id)>0);
             int quantity=world.Progress.GetItemCount(prism.Id),turn=state.TurnNumber,enemyHp=state.EnemyHp;
             Assert.That(CurrentBattleScreen().PrismCaptureChance(prism),Is.GreaterThan(0));
-            yield return Click(FindButton("BattleCaptureButton"));Assert.That(SceneComponent<BattleItemView>().IsPrismSelection,Is.True);
+            yield return Click(FindButton("BattleItemsButton"));
+            var drawer=SceneComponent<BattleItemView>();
+            CommerceUi.Reveal(drawer.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products"),ActiveCommerceButton("BattleItem_"+prism.Id).gameObject);yield return null;
             yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
             Assert.That(SceneComponent<BattleItemView>().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("% capture chance")),Is.True);
             yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();
@@ -535,7 +548,7 @@ namespace Aevareth.Tests.PlayMode
                 var progression=SceneComponent<ProgressionSequenceController>();
                 if(progression.IsPlaying)progression.SkipAnimation();
                 yield return WaitForScene(MapPath);yield return DestroyAppRoots();yield return LoadScene(HomePath);
-                Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(card=>card.Monster!=null&&card.Monster.Id==enemyId),Is.EqualTo(1),"A real accepted capture survives reload without duplicate species cards.");
+                yield return AssertCapturedCompanionInHome(enemyId);
                 Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             }
             else
@@ -895,9 +908,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state, Is.Not.Null);
             int playerHp = state.PlayerHp;
             int enemyHp = state.EnemyHp;
-            Assert.That(FindButton("BattleCaptureButton", false).interactable, Is.False);
-
-            yield return Click(FindButton("BattleCaptureButton", false), false);
+            Assert.That(state.ItemUseError(CommerceCatalog.Load().Items.First(item=>item.IsPrism)),Does.Contain("trainer"));
 
             Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
             Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
@@ -1271,21 +1282,23 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator InlineBattleNavigationReachesAllTwoByTwoCardsAndVisibleActions()
         {
+            File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(15) + "}]}");
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return OpenWildBattle(MapElement.Grass);
+            Assert.That(CurrentBattleScreen().State.Skills.Count,Is.EqualTo(4),"All four navigation targets must be unlocked.");
             EventSystem.current.SetSelectedGameObject(FindButton("BattleMoveButton0").gameObject);
-            yield return PressCollectionKey(Key.UpArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
             yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton1").gameObject));
             yield return PressCollectionKey(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton3").gameObject));
             yield return PressCollectionKey(Key.LeftArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton2").gameObject));
-            yield return PressCollectionKey(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleCaptureButton").gameObject));
-            yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
+            yield return PressCollectionKey(Key.UpArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton0").gameObject));
+            yield return PressCollectionKey(Key.UpArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
             yield return PressCollectionKey(Key.RightArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));
-            yield return PressCollectionKey(Key.UpArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton3").gameObject));
+            yield return PressCollectionKey(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleMoveButton1").gameObject));
             Assert.That(CurrentBattleScreen().State.TurnNumber,Is.Zero);
         }
 
         [UnityTest]
-        public IEnumerator InlineNavigationStillReachesCaptureAfterCompletingAMove()
+        public IEnumerator InlineNavigationStillReachesItemsAfterCompletingAMove()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return OpenWildBattle(MapElement.Grass);
@@ -1293,21 +1306,16 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitForBattleAction();
             Assert.That(state.IsOver, Is.False, "The first wild encounter must survive this opening move.");
-            Assert.That(FindButton("BattleCaptureButton").interactable, Is.True);
+            Assert.That(FindButton("BattleItemsButton").interactable, Is.True);
             var ready=Enumerable.Range(0,4).Select(i=>FindButton("BattleMoveButton"+i,false)).First(button=>button.interactable);EventSystem.current.SetSelectedGameObject(ready.gameObject);
-            yield return NavigateGildedTo(FindButton("BattleCaptureButton"));
+            yield return NavigateGildedTo(FindButton("BattleItemsButton"));
             Assert.That(EventSystem.current.currentSelectedGameObject,
-                Is.SameAs(FindButton("BattleCaptureButton").gameObject));
-            yield return PressCollectionKey(Key.RightArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
+                Is.SameAs(FindButton("BattleItemsButton").gameObject));
             yield return PressCollectionKey(Key.RightArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,
                 Is.SameAs(FindButton("BattleRetreatButton").gameObject));
             yield return PressCollectionKey(Key.LeftArrow);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleItemsButton").gameObject));
-            yield return PressCollectionKey(Key.LeftArrow);
-            Assert.That(EventSystem.current.currentSelectedGameObject,
-                Is.SameAs(FindButton("BattleCaptureButton").gameObject));
             Assert.That(state.TurnNumber, Is.EqualTo(1), "Navigating the actions must not advance combat.");
         }
 
@@ -1347,7 +1355,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return PressCollectionKey(Key.DownArrow);
                 GameObject selected=EventSystem.current.currentSelectedGameObject;
-                Assert.That(selected.transform.IsChildOf(panel.transform) || selected.name=="BattleCaptureButton" || selected.name=="BattleRetreatButton",Is.True);
+                Assert.That(selected.transform.IsChildOf(panel.transform) || selected.name=="BattleItemsButton" || selected.name=="BattleRetreatButton" || selected.name=="BattleSwitchButton",Is.True);
             }
             yield return PressCollectionKey(Key.Escape);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleRetreatButton").gameObject));

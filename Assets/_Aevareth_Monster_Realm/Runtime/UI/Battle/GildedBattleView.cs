@@ -12,6 +12,8 @@ namespace Aevareth.UI
         [Header("Health plate spacing (1080 reference)")]
         [SerializeField, Min(1f)] private float _healthPlateWidth=720f;
         [SerializeField, Min(0f)] private float _healthPlateVerticalPadding=72f;
+        [Tooltip("Match the player health center offset on BattleStageLayout.")]
+        [SerializeField] private float _playerPlateCenterOffset=-95f;
         [SerializeField] private Sprite _paper,_button;
         [SerializeField] private Font _headingFont;
         [SerializeField] private Button _capture,_retreat,_return;
@@ -69,7 +71,8 @@ namespace Aevareth.UI
             }
             if(float.IsInfinity(min))return;
             float scale=Mathf.Min(_content.rect.width,_content.rect.height*1080f/1760f)/1080f;
-            PortraitResponsiveLayout.Place(plate.rectTransform,_content.rect.width*.5f,(min+max)*.5f,_healthPlateWidth*scale,max-min+_healthPlateVerticalPadding*scale);
+            float center = _content.rect.width*.5f + (prefix == "Player" ? _playerPlateCenterOffset*scale : 0f);
+            PortraitResponsiveLayout.Place(plate.rectTransform,center,(min+max)*.5f,_healthPlateWidth*scale,max-min+_healthPlateVerticalPadding*scale);
         }
 #if UNITY_EDITOR
         private void Action(Button button)

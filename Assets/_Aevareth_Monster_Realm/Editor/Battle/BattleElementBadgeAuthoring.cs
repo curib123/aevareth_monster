@@ -16,6 +16,135 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
 
+        [MenuItem("Tools/Aevareth/Battle/Arrange Compact Battle Controls")]
+        public static void ArrangeCompactBattleControls()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string art = "Assets/_Aevareth_Monster_Realm/Art/UI/";
+            var theme = CommerceUiTheme.Load();
+            var sprites = new[] {
+                AssetDatabase.LoadAssetAtPath<Sprite>(art + "Generated/Icons/Navigation/nav_bag.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(art + "Battle/battle_action_retreat_icon.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(art + "Battle/battle_action_switch_icon.png") };
+            if (theme == null || theme.Circle == null || sprites.Any(sprite => sprite == null))
+                throw new InvalidOperationException("The shared circle or battle action artwork is missing.");
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var content = screen.transform.Find("Portrait Content") as RectTransform;
+                var stage = screen.GetComponent<BattleStageLayout>();
+                var view = screen.GetComponent<GildedBattleView>();
+                var panel = screen.GetComponentInChildren<BattleSkillPanel>(true);
+                if (content == null || stage == null || view == null || panel == null)
+                    throw new InvalidOperationException("The existing battle layout owners are required.");
+                var actions = new[] { "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton" }
+                    .Select(name => content.Find(name)?.GetComponent<Button>()).ToArray();
+                if (actions.Any(button => button == null)) throw new InvalidOperationException("The three existing battle actions are required.");
+                var capture = content.Find("BattleCaptureButton");
+                if (capture != null)
+                {
+                    foreach (var owner in new UnityEngine.Object[] { screen, panel, view })
+                    {
+                        var data = new SerializedObject(owner);
+                        var field = data.FindProperty(owner == view ? "_capture" : "_captureButton");
+                        if (field != null && field.objectReferenceValue != null &&
+                            field.objectReferenceValue != capture.GetComponent<Button>())
+                            throw new InvalidOperationException("Unexpected capture reference on " + owner.name);
+                        if (field != null) { field.objectReferenceValue = null; data.ApplyModifiedPropertiesWithoutUndo(); }
+                    }
+                    foreach (var component in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)))
+                    {
+                        if (component == null || component.transform.IsChildOf(capture)) continue;
+                        var serialized = new SerializedObject(component);
+                        var property = serialized.GetIterator();
+                        bool changed = false;
+                        while (property.Next(true))
+                        {
+                            if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
+                            var target = property.objectReferenceValue;
+                            var transform = target is GameObject go ? go.transform : (target as Component)?.transform;
+                            if (transform == null || !transform.IsChildOf(capture)) continue;
+                            if (!(component is Button) || !property.propertyPath.StartsWith("m_Navigation.", StringComparison.Ordinal))
+                                throw new InvalidOperationException(component.name + " still references Capture via " + property.propertyPath);
+                            property.objectReferenceValue = null; changed = true;
+                        }
+                        if (changed) serialized.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                    UnityEngine.Object.DestroyImmediate(capture.gameObject);
+                }
+                for (int i = 0; i < actions.Length; i++) AuthorCircularAction(scene, actions[i], theme.Circle, sprites[i]);
+                var panelData = new SerializedObject(panel);
+                panelData.FindProperty("_itemButton").objectReferenceValue = actions[0];
+                panelData.FindProperty("_closeButton").objectReferenceValue = actions[1];
+                panelData.FindProperty("_switchButton").objectReferenceValue = actions[2];
+                panelData.ApplyModifiedPropertiesWithoutUndo();
+                var stageData = new SerializedObject(stage);
+                stageData.FindProperty("_nameOffset").floatValue = 10f;
+                stageData.FindProperty("_nameWidth").floatValue = 360f;
+                stageData.FindProperty("_healthBarOffset").floatValue = -45f;
+                stageData.FindProperty("_healthBarWidth").floatValue = 250f;
+                stageData.FindProperty("_healthCountOffset").floatValue = 161f;
+                stageData.FindProperty("_healthCountWidth").floatValue = 150f;
+                stageData.FindProperty("_playerHealthCenterOffset").floatValue = -95f;
+                stageData.FindProperty("_playerNameY").floatValue = 530f;
+                stageData.FindProperty("_playerBarY").floatValue = 480f;
+                stageData.FindProperty("_actionY").floatValue = 505f;
+                stageData.FindProperty("_actionDiameter").floatValue = 120f;
+                stageData.FindProperty("_itemOffset").floatValue = -450f;
+                stageData.FindProperty("_retreatOffset").floatValue = 250f;
+                stageData.FindProperty("_switchOffset").floatValue = 390f;
+                stageData.FindProperty("_skillGridY").floatValue = 212f;
+                stageData.FindProperty("_skillCardHeight").floatValue = 190f;
+                stageData.ApplyModifiedPropertiesWithoutUndo();
+                var viewData = new SerializedObject(view);
+                viewData.FindProperty("_healthPlateWidth").floatValue = 550f;
+                viewData.FindProperty("_healthPlateVerticalPadding").floatValue = 50f;
+                viewData.FindProperty("_playerPlateCenterOffset").floatValue = -95f;
+                viewData.ApplyModifiedPropertiesWithoutUndo();
+                stage.RefreshItemDrawerLayout();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle layout.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void AuthorCircularAction(Scene scene, Button button, Sprite circle, Sprite icon)
+        {
+            var oldChildren = button.transform.Cast<Transform>()
+                .Where(child => child.name != "Action Disc" && child.name != "Action Artwork").ToArray();
+            foreach (var component in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)))
+            {
+                if (component == null || oldChildren.Any(child => component.transform.IsChildOf(child))) continue;
+                var property = new SerializedObject(component).GetIterator();
+                while (property.Next(true))
+                {
+                    if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
+                    var target = property.objectReferenceValue;
+                    var transform = target is GameObject go ? go.transform : (target as Component)?.transform;
+                    if (transform != null && oldChildren.Any(child => transform.IsChildOf(child)))
+                        throw new InvalidOperationException(component.name + " still references an old action graphic via " + property.propertyPath);
+                }
+            }
+            foreach (var child in oldChildren) UnityEngine.Object.DestroyImmediate(child.gameObject);
+            var face = button.GetComponent<Image>();
+            face.sprite = circle; face.overrideSprite = null; face.type = Image.Type.Simple;
+            face.color = new Color(.84f, .67f, .36f, 1f); face.raycastTarget = true;
+            button.targetGraphic = face; button.transition = Selectable.Transition.ColorTint; button.spriteState = default;
+            var disk = button.transform.Find("Action Disc")?.GetComponent<Image>();
+            if (disk == null) disk = new GameObject("Action Disc", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+            disk.transform.SetParent(button.transform, false); disk.gameObject.layer = button.gameObject.layer; disk.gameObject.SetActive(true);
+            CommerceUi.Region(disk.rectTransform, .055f, .055f, .945f, .945f);
+            disk.sprite = circle; disk.type = Image.Type.Simple; disk.color = new Color(.045f, .19f, .18f, 1f); disk.raycastTarget = false;
+            var glyph = button.transform.Find("Action Artwork")?.GetComponent<Image>();
+            if (glyph == null) glyph = new GameObject("Action Artwork", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+            glyph.transform.SetParent(button.transform, false); glyph.gameObject.layer = button.gameObject.layer; glyph.gameObject.SetActive(true);
+            CommerceUi.Region(glyph.rectTransform, .12f, .12f, .88f, .88f);
+            glyph.sprite = icon; glyph.preserveAspect = true; glyph.color = Color.white; glyph.raycastTarget = false;
+        }
+
         public static void RenderPreview()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -38,8 +167,10 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The battle preview references are incomplete.");
                 screen.PreviewBattle(map,enemy,player,true);
                 var layout=screen.GetComponent<BattleStageLayout>();
-                StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"battle-elements.png"),
-                    layout!=null?new Action(layout.RefreshItemDrawerLayout):null);
+                foreach (var size in new[] { new Vector2Int(540,960), new Vector2Int(540,1200), new Vector2Int(660,880) })
+                    StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,size.x,size.y,
+                        Path.Combine(output,"battle-"+size.x+"x"+size.y+".png"),
+                        layout!=null?new Action(layout.RefreshItemDrawerLayout):null);
             }
             finally
             {
@@ -116,6 +247,7 @@ namespace Aevareth.Editor
             try
             {
                 var transforms=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Transform>(true));
+                if (!transforms.Any(item => item.name == "BattleCaptureButton")) return;
                 var labels=new[]{"BattleCaptureButton","BattleRetreatButton"}.Select(name=>
                     transforms.Single(item=>item.name==name).Find("Label") as RectTransform).ToArray();
                 if(labels.Any(label=>label==null||label.anchorMin!=Vector2.zero||label.anchorMax!=Vector2.zero||

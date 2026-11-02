@@ -48,7 +48,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");screen.PreviewBattle(map,map.EncounterPool[1],map.EncounterPool[0],true);
-                foreach(string name in new[]{"BattleCaptureButton","BattleItemsButton","BattleRetreatButton"})
+                foreach(string name in new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton"})
                 {
                     var button=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Button>(true)).Single(b=>b.name==name);
                     foreach(var label in button.GetComponentsInChildren<Text>(true))

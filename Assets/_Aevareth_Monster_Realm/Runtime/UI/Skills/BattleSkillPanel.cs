@@ -21,6 +21,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _closeButton;
         [SerializeField] private Button _captureButton;
         [SerializeField] private Button _itemButton;
+        [SerializeField] private Button _switchButton;
         [SerializeField] private Button _soundButton;
         [SerializeField] private Button _motionButton;
         [SerializeField] private bool _inline;
@@ -182,7 +183,7 @@ namespace Aevareth.UI
             GameObject selected = EventSystem.current.currentSelectedGameObject;
             bool belongs = selected != null && (selected.transform.IsChildOf(transform) ||
                 _inline && (selected == ButtonObject(_captureButton) || selected == ButtonObject(_closeButton) ||
-                    selected == ButtonObject(_itemButton) || selected == ButtonObject(_soundButton) || selected == ButtonObject(_motionButton)));
+                    selected == ButtonObject(_itemButton) || selected == ButtonObject(_switchButton) || selected == ButtonObject(_soundButton) || selected == ButtonObject(_motionButton)));
             if (!belongs || selected.TryGetComponent<Selectable>(out var selectable) && !selectable.IsInteractable()) FocusFirst();
         }
 
@@ -218,16 +219,17 @@ namespace Aevareth.UI
                     var current=NavigationButton(i);if(current==null)continue;
                     var horizontal=AvailableButton(i^1,null);
                     var vertical=AvailableButton(i<2?i+2:i-2,null);
+                    var upper= i%2==0 ? Usable(_itemButton,Usable(_closeButton,_switchButton)) : Usable(_closeButton,Usable(_switchButton,_itemButton));
                     current.navigation=new Navigation{mode=Navigation.Mode.Explicit,
                         selectOnLeft=horizontal??current,selectOnRight=horizontal??current,
-                        selectOnUp=i<2?null:vertical??FirstAvailable(0,1,2,3),
-                        selectOnDown=i<2?(vertical??Usable(_captureButton,Usable(_itemButton,_closeButton))):Usable(i==2?_captureButton:_itemButton,Usable(_itemButton,_closeButton))};
+                        selectOnUp=i<2?upper:vertical??upper,
+                        selectOnDown=i<2?vertical:null};
                 }
                 var actions=new System.Collections.Generic.List<Button>();
-                foreach(var action in new[]{_captureButton,_itemButton,_closeButton})if(action!=null&&action.IsActive()&&action.IsInteractable())actions.Add(action);
+                foreach(var action in new[]{_itemButton,_closeButton,_switchButton})if(action!=null&&action.IsActive()&&action.IsInteractable())actions.Add(action);
                 for(int i=0;i<actions.Count;i++)actions[i].navigation=new Navigation{mode=Navigation.Mode.Explicit,
                     selectOnLeft=actions[(i+actions.Count-1)%actions.Count],selectOnRight=actions[(i+1)%actions.Count],
-                    selectOnUp=FirstAvailable(i==0?2:3,i==0?0:1,2,3),selectOnDown=null};
+                    selectOnDown=FirstAvailable(i==0?0:1,i==0?2:3,0,1),selectOnUp=null};
                 return;
             }
             for (int i = 0; i < 5; i++)

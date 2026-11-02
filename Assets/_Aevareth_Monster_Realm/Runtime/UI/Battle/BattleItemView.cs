@@ -8,7 +8,7 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 namespace Aevareth.UI
 {
-    /// <summary>Scrollable prism and regular-item sheets. Only the battle owner accepts and commits turns.</summary>
+    /// <summary>Scrollable battle-item sheet. Only the battle owner accepts and commits turns.</summary>
     public sealed class BattleItemView:MonoBehaviour,ICancelHandler
     {
         [SerializeField] private BattleScreen _owner;
@@ -29,24 +29,22 @@ namespace Aevareth.UI
         [SerializeField,Min(0f)] private float _productGap=16;
         private readonly List<Button> _pool=new List<Button>();
         private ItemDefinition _selected;
-        private bool _prisms;
         private int _openedFrame=-1,_usedFrame=-1;
         private WorldSession _previewSession;
         private BattleState _previewBattle;
         private readonly List<Button> _buttons=new List<Button>();
         private GameObject _returnFocus,_revealedFocus;
         public bool IsOpen=>_drawer!=null&&_drawer.gameObject.activeSelf;
-        public bool IsPrismSelection=>IsOpen&&_prisms;
+        public bool IsPrismSelection=>IsOpen&&_selected!=null&&_selected.IsPrism;
         private void OnEnable(){_launcher?.onClick.AddListener(Open);}
         private void OnDisable(){_launcher?.onClick.RemoveListener(Open);Close();}
-        public void Open()=>OpenPage(false);
-        public void OpenPrisms()=>OpenPage(true);
-        private void OpenPage(bool prisms)
+        public void OpenPrisms()=>Open();
+        public void Open()
         {
             if(_owner==null||(_previewSession==null&&!_owner.CanOpenItems)||IsOpen)return;
             if(_theme==null)_theme=CommerceUiTheme.Load();if(_catalog==null)_catalog=CommerceCatalog.Load();if(_theme==null||_catalog==null)return;
             _returnFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
-            _prisms=prisms;_selected=null;_openedFrame=Time.frameCount;_revealedFocus=null;
+            _selected=null;_openedFrame=Time.frameCount;_revealedFocus=null;
             if(_previewSession==null)_owner.SetItemMenuOpen(true);
             if(_drawer==null || _productTemplate==null)
             {
@@ -56,13 +54,13 @@ namespace Aevareth.UI
                 if(_drawer==null || _productTemplate==null){Debug.LogError("Battle items require their authored drawer.",this);if(_previewSession==null)_owner.SetItemMenuOpen(false);return;}
             }
             _drawer.gameObject.SetActive(true);_drawer.SetAsLastSibling();_buttons.Clear();
-            _title.text=prisms?"Capture Prisms":"Battle Items";
+            _title.text="Battle Items";
             _close.onClick.RemoveListener(Close);_close.onClick.AddListener(Close);
             _use.onClick.RemoveListener(UseSelected);_use.onClick.AddListener(UseSelected);
             foreach(var row in _pool)row.gameObject.SetActive(false);
             int index=0;foreach(var item in _catalog.Items)
             {
-                if(item==null||item.IsPrism!=prisms||item.Id==ItemIds.CaptureSigil)continue;
+                if(item==null||item.Id==ItemIds.CaptureSigil)continue;
                 Button button;
                 if(index<_pool.Count)button=_pool[index];
                 else {button=Instantiate(_productTemplate,_products,false);_pool.Add(button);}
@@ -76,7 +74,7 @@ namespace Aevareth.UI
             }
             _products.sizeDelta=new Vector2(0,Mathf.Max(_productHeight,Mathf.CeilToInt(index/(float)Mathf.Max(1,_productColumns))*(_productHeight+_productGap)-_productGap));
             _selection.SetActive(false);_guidance.gameObject.SetActive(true);
-            _guidance.text=prisms?"Choose any Prism for this wild monster. Each accepted attempt uses one Prism and your turn.":"Choose an item. Accepted use takes one turn.";
+            _guidance.text="Choose an item. Accepted use takes one turn.";
             _scroll.StopMovement();_scroll.verticalNormalizedPosition=1;
             _owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();Navigate();CommerceUi.Focus(_buttons.Count>0?_buttons[0]:_close);AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
             _revealedFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
@@ -115,7 +113,7 @@ namespace Aevareth.UI
         private int Count(ItemDefinition item)=>_previewSession!=null?_previewSession.Progress.GetItemCount(item.Id):AppRoot.Instance!=null?AppRoot.Instance.World.Progress.GetItemCount(item.Id):0;
         public void Select(ItemDefinition item)
         {
-            if(!IsOpen||item==null||item.IsPrism!=_prisms)return;_selected=item;
+            if(!IsOpen||item==null)return;_selected=item;
             _guidance.gameObject.SetActive(false);_selection.SetActive(true);
             _selectedPrism.gameObject.SetActive(item.IsPrism);_selectedPrism.Element=item.PrismElement;
             _selectedIcon.gameObject.SetActive(!item.IsPrism);_selectedIcon.sprite=item.Icon;_selectedIcon.enabled=item.Icon!=null;
@@ -139,7 +137,7 @@ namespace Aevareth.UI
                 (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower))
             { _owner.ChooseItemTarget(item); return; }
             // Failure stays retryable and the owner exposes the authoritative save/availability message.
-            if(!_owner.TryUseItem(item)){OpenPage(item.IsPrism);Select(item);}
+            if(!_owner.TryUseItem(item)){Open();Select(item);}
         }
         public void Preview(WorldSession session,BattleState battle)
         {if(Application.isPlaying)throw new InvalidOperationException("Preview is edit-mode only.");_previewSession=session;_previewBattle=battle;Open();}

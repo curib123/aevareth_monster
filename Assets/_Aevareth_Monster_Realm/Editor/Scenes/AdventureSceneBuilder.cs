@@ -488,7 +488,6 @@ namespace Aevareth.Editor
             FindInCanvas<Text>(canvas, "EnemyName").text = enemy.DisplayName + "  Lv. " + enemyLevel;
             int enemyHp = MonsterGrowth.ScaleMaxHp(enemy.MaxHp,enemyLevel);
             FindInCanvas<Text>(canvas, "EnemyHp").text = enemyHp + " / " + enemyHp;
-            FindInCanvas<Button>(canvas,"BattleCaptureButton").GetComponentInChildren<Text>().text = "CAPTURE 20%";
             FindInCanvas<Text>(canvas, "PlayerName").text = player.DisplayName;
             FindInCanvas<Text>(canvas, "PlayerHp").text = player.MaxHp + " / " + player.MaxHp;
             FindInCanvas<Text>(canvas, "BattleLocation").text = map.DisplayName.ToUpperInvariant();

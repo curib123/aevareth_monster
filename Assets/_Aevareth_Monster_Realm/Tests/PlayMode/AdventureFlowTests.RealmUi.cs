@@ -18,11 +18,12 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":10000}");
             yield return OpenWildBattle(MapElement.Grass);var screen=CurrentBattleScreen();var world=AppRoot.Instance.World;
             int turn=screen.State.TurnNumber;string saved=File.ReadAllText(WorldPath);
-            yield return Click(ActiveCommerceButton("BattleCaptureButton"));
+            yield return Click(ActiveCommerceButton("BattleItemsButton"));
             var view=SceneComponent<BattleItemView>();Assert.That(view.IsOpen,Is.True);
             var scroll=view.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products");
-            var products=scroll.content.GetComponentsInChildren<Button>();Assert.That(products.Length,Is.EqualTo(10));
-            Assert.That(products.All(p=>p.GetComponentsInChildren<Graphic>().Any(g=>g.GetType().Name=="PrismIconGraphic")),Is.True);
+            var products=scroll.content.GetComponentsInChildren<Button>();
+            Assert.That(products.Count(p=>p.name.StartsWith("BattleItem_prism-")),Is.EqualTo(10));
+            Assert.That(products.Any(p=>p.name=="BattleItem_"+ItemIds.WeakeningVial),Is.True,"Regular items and Prisms share the Item drawer.");
             Canvas.ForceUpdateCanvases();
             float top=scroll.content.anchoredPosition.y;
             scroll.OnScroll(new PointerEventData(EventSystem.current){scrollDelta=Vector2.down});

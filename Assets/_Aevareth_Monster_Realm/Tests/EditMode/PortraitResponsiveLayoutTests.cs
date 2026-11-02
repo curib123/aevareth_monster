@@ -253,14 +253,14 @@ namespace Aevareth.Tests.EditMode
             var cinematic = canvas.gameObject.AddComponent<BattleCinematicPlayer>();
             cinematic.Configure(null, arena, arena, false);
             Assign(cinematic, "_feedback", feedback);
-            string[] names = { "EnemyName", "PlayerName", "Enemy HP Track", "Player HP Track", "BattleCaptureButton", "BattleRetreatButton", "Battle Skill Panel" };
+            string[] names = { "EnemyName", "PlayerName", "Enemy HP Track", "Player HP Track", "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton", "Battle Skill Panel" };
             foreach (string name in names) CreateRect(name, content, Vector2.one);
             try
             {
                 layout.Configure(null, monster, monster);
                 foreach (string name in names) AssertInside((RectTransform)content.Find(name), content.rect.size);
-                var capture = (RectTransform)content.Find("BattleCaptureButton");
-                Assert.That(capture.rect.height, Is.GreaterThanOrEqualTo(132f));
+                var items = (RectTransform)content.Find("BattleItemsButton");
+                Assert.That(items.rect.height, Is.GreaterThanOrEqualTo(120f));
                 Assert.That(layout.PlayerGround, Is.EqualTo(new Vector2(315f, 835f)));
                 Assert.That(layout.EnemyGround, Is.EqualTo(new Vector2(805f, 1205f)));
                 Assert.That(enemy.rectTransform.anchoredPosition, Is.EqualTo(layout.EnemyGround));

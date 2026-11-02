@@ -80,8 +80,6 @@ namespace Aevareth.Editor
         private static void UpgradeBattle(Canvas canvas)
         {
             foreach(var card in canvas.GetComponentsInChildren<BattleSkillCardView>(true))SkillCardPanel.Attach(card.GetComponent<Button>());
-            var capture=canvas.GetComponentsInChildren<Button>(true).First(b=>b.name=="BattleCaptureButton");var label=capture.GetComponentInChildren<Text>(true);if(label!=null)label.text="Prisms";
-            // Root's Capture bridge opens the Prism sheet; no free turn command remains on this button.
             canvas.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();
         }
         private static void UpgradeAdventureHost(Canvas canvas,MapDefinition[] maps)

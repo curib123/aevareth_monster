@@ -43,9 +43,9 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();AevarethUiSkin.Apply(screen.transform,AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root+"Resources/Aevareth/UI/AevarethUiTheme.asset"));
-                var capture=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleCaptureButton");
-                Assert.That(capture.image.sprite,Is.SameAs(AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Battle/battle_action_prism.png")),
-                    "The shared skin must preserve the authored prism action artwork.");
+                var items=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleItemsButton");
+                Assert.That(items.transform.Find("Action Artwork").GetComponent<Image>().sprite,Is.SameAs(AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Art/UI/Generated/Icons/Navigation/nav_bag.png")),
+                    "The shared skin must preserve the header bag artwork.");
                 var back=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleReturnButton");Assert.That(back.image.sprite.name,Is.EqualTo("CleanButton"));
                 Assert.That(back.GetComponentInChildren<Text>(true).color.r,Is.GreaterThan(.7f),"A primary result action needs a light label over its dark teal face, including while its overlay is inactive.");
             }

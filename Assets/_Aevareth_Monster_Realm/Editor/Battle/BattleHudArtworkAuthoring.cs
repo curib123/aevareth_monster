@@ -438,9 +438,8 @@ namespace Aevareth.Editor
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            string[] names = { "battle_action_prism", "battle_action_items", "battle_action_retreat", "battle_monster_hp_panel" };
-            var sprites = names.Select(name => AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath + name + ".png")).ToArray();
-            if (sprites.Any(sprite => sprite == null)) throw new InvalidOperationException("The dedicated battle HUD sprites are missing.");
+            var healthPanel = AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath + "battle_monster_hp_panel.png");
+            if (healthPanel == null) throw new InvalidOperationException("The dedicated battle health panel is missing.");
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
             if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
@@ -448,7 +447,7 @@ namespace Aevareth.Editor
             {
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data = new SerializedObject(screen);
-                var buttons = new[] { "_captureButton", "_itemButton", "_retreatButton" }
+                var buttons = new[] { "_itemButton", "_retreatButton", "_switchButton" }
                     .Select(name => data.FindProperty(name).objectReferenceValue as Button).ToArray();
                 var view = screen.GetComponent<GildedBattleView>();
                 if (view == null || buttons.Any(button => button == null || button.GetComponent<Image>() == null))
@@ -458,20 +457,9 @@ namespace Aevareth.Editor
                     .Select(name => style.FindProperty(name).objectReferenceValue as Image).ToArray();
                 if (plates.Any(plate => plate == null)) throw new InvalidOperationException("The authored monster plates are missing.");
 
-                for (int i = 0; i < buttons.Length; i++)
-                {
-                    var face = buttons[i].GetComponent<Image>();
-                    face.sprite = sprites[i]; face.overrideSprite = null; face.type = Image.Type.Simple;
-                    face.color = Color.white; face.enabled = true; face.raycastTarget = true;
-                    buttons[i].targetGraphic = face; buttons[i].transition = Selectable.Transition.ColorTint;
-                    buttons[i].spriteState = default;
-                    foreach (var image in buttons[i].GetComponentsInChildren<Image>(true))
-                        if (image != face) image.enabled = false;
-                    foreach (var text in buttons[i].GetComponentsInChildren<Text>(true)) text.enabled = false;
-                }
                 foreach (var plate in plates)
                 {
-                    plate.sprite = sprites[3]; plate.type = Image.Type.Sliced; plate.color = Color.white;
+                    plate.sprite = healthPanel; plate.type = Image.Type.Sliced; plate.color = Color.white;
                     plate.enabled = true; plate.raycastTarget = false;
                     foreach (var image in plate.GetComponentsInChildren<Image>(true))
                         if (image != plate) image.enabled = false;

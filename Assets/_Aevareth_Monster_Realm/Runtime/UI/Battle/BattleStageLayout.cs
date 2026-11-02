@@ -42,6 +42,11 @@ namespace Aevareth.UI
         [SerializeField] private float _nameOffset=35f, _nameWidth=500f;
         [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
         [SerializeField] private float _healthCountOffset=252f, _healthCountWidth=120f;
+        [Header("Lower battle layout (1080 reference)")]
+        [SerializeField] private float _playerHealthCenterOffset=-95f, _playerNameY=530f, _playerBarY=480f;
+        [SerializeField] private float _actionY=505f, _actionDiameter=120f;
+        [SerializeField] private float _itemOffset=-450f, _retreatOffset=250f, _switchOffset=390f;
+        [SerializeField] private float _skillGridY=212f, _skillCardHeight=190f;
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
         private Vector2 _lastLayoutSize;
@@ -264,12 +269,13 @@ namespace Aevareth.UI
         private void LayoutIdentityControls(RectTransform root, Vector2 size, float scale, float itemLift)
         {
             float center = size.x * .5f;
-            Place(root, "EnemyName", center + _nameOffset * scale, size.y - 140f * scale, _nameWidth * scale, 54f * scale);
+            Place(root, "EnemyName", center + _nameOffset * scale, size.y - 140f * scale, _nameWidth * scale, 60f * scale);
             Place(root, "Enemy HP Track", center + _healthBarOffset * scale, size.y - 191f * scale, _healthBarWidth * scale, 44f * scale);
             Place(root, "EnemyHp", center + _healthCountOffset * scale, size.y - 191f * scale, _healthCountWidth * scale, 40f * scale);
-            Place(root, "PlayerName", center + _nameOffset * scale, 685f * scale + itemLift, _nameWidth * scale, 54f * scale);
-            Place(root, "Player HP Track", center + _healthBarOffset * scale, 632f * scale + itemLift, _healthBarWidth * scale, 44f * scale);
-            Place(root, "PlayerHp", center + _healthCountOffset * scale, 632f * scale + itemLift, _healthCountWidth * scale, 40f * scale);
+            float playerCenter = center + _playerHealthCenterOffset * scale;
+            Place(root, "PlayerName", playerCenter + _nameOffset * scale, _playerNameY * scale + itemLift, _nameWidth * scale, 60f * scale);
+            Place(root, "Player HP Track", playerCenter + _healthBarOffset * scale, _playerBarY * scale + itemLift, _healthBarWidth * scale, 44f * scale);
+            Place(root, "PlayerHp", playerCenter + _healthCountOffset * scale, _playerBarY * scale + itemLift, _healthCountWidth * scale, 40f * scale);
         }
 
         private void LayoutControls(RectTransform root, Vector2 size)
@@ -279,29 +285,17 @@ namespace Aevareth.UI
             float scale = hudWidth / 1080f;
             var drawer=root.Find("Battle Items Drawer");
             bool itemsOpen=drawer!=null&&drawer.gameObject.activeSelf;float itemLift=itemsOpen?150f*scale:0;
-            foreach(string action in new[]{"BattleCaptureButton","BattleItemsButton","BattleSwitchButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
+            foreach(string action in new[]{"BattleItemsButton","BattleSwitchButton","BattleRetreatButton","Battle Skill Panel"}){var control=root.Find(action);if(control!=null)control.gameObject.SetActive(!itemsOpen);}
             LayoutIdentityControls(root, size, scale, itemLift);
-            bool hasItems=root.Find("BattleItemsButton")!=null;
-            bool hasSwitch=root.Find("BattleSwitchButton")!=null;
-            if (hasItems && hasSwitch)
-            {
-                PlaceButton(root,"BattleCaptureButton",center-378f*scale,140f*scale+itemLift,234f*scale,132f*scale);
-                PlaceButton(root,"BattleItemsButton",center-126f*scale,140f*scale+itemLift,234f*scale,132f*scale);
-                PlaceButton(root,"BattleSwitchButton",center+126f*scale,140f*scale+itemLift,234f*scale,132f*scale);
-                PlaceButton(root,"BattleRetreatButton",center+378f*scale,140f*scale+itemLift,234f*scale,132f*scale);
-            }
-            else
-            {
-                PlaceButton(root,"BattleCaptureButton",center-(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
-                PlaceButton(root,"BattleItemsButton",center,140f*scale+itemLift,316f*scale,132f*scale);
-                PlaceButton(root,"BattleRetreatButton",center+(hasItems?334f:252f)*scale,140f*scale+itemLift,(hasItems?316f:474f)*scale,132f*scale);
-            }
+            Place(root,"BattleItemsButton",center+_itemOffset*scale,_actionY*scale+itemLift,_actionDiameter*scale,_actionDiameter*scale);
+            Place(root,"BattleRetreatButton",center+_retreatOffset*scale,_actionY*scale+itemLift,_actionDiameter*scale,_actionDiameter*scale);
+            Place(root,"BattleSwitchButton",center+_switchOffset*scale,_actionY*scale+itemLift,_actionDiameter*scale,_actionDiameter*scale);
             RectTransform skills = root.Find("Battle Skill Panel") as RectTransform;
             if (skills != null)
             {
                 float panelWidth=984f*scale,gap=18f*scale;
-                float cardWidth=(panelWidth-gap)/2f,cardHeight=158f*scale;
-                PortraitResponsiveLayout.Place(skills,center,390f*scale+itemLift,panelWidth,cardHeight*2+gap);
+                float cardWidth=(panelWidth-gap)/2f,cardHeight=_skillCardHeight*scale;
+                PortraitResponsiveLayout.Place(skills,center,_skillGridY*scale+itemLift,panelWidth,cardHeight*2+gap);
                 for(int i=0;i<4;i++)
                 {
                     string name="BattleMoveButton"+i;
@@ -325,15 +319,6 @@ namespace Aevareth.UI
 
         private static void Place(RectTransform parent, string name, float x, float y, float width, float height) =>
             PortraitResponsiveLayout.Place(parent.Find(name) as RectTransform, x, y, width, height);
-
-        private static void PlaceButton(RectTransform parent, string name, float x, float y, float width, float height)
-        {
-            RectTransform button = parent.Find(name) as RectTransform;
-            PortraitResponsiveLayout.Place(button, x, y, width, height);
-            if (button == null) return;
-            Text label = button.GetComponentInChildren<Text>(true);
-            if (label != null) PortraitResponsiveLayout.Place(label.rectTransform, width * .5f, height * .5f, width - 28f, height - 20f);
-        }
 
         private static void PlaceResult(RectTransform parent, string name, Vector2 size, float fit,
             float x, float y, float width, float height)

@@ -32,6 +32,27 @@ namespace Aevareth.Tests.PlayMode
 #endif
         }
 
+        private IEnumerator OpenAndSelectPrism(ItemDefinition prism)
+        {
+            yield return Click(FindButton("BattleItemsButton"));
+            var drawer=SceneComponent<BattleItemView>();
+            var button=ActiveCommerceButton("BattleItem_"+prism.Id);
+            CommerceUi.Reveal(drawer.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products"),button.gameObject);
+            yield return null;
+            yield return Click(button);
+        }
+
+        private IEnumerator AssertCapturedCompanionInHome(string monsterId)
+        {
+            var home=SceneComponent<HomeScreen>();
+            home.OpenCompanions();yield return null;
+            Assert.That(home.CollectionView.IsOpen,Is.True);
+            Assert.That(home.CollectionView.GetComponentsInChildren<Button>()
+                .Count(button=>button.name=="Companion_"+monsterId),Is.EqualTo(1),
+                "The captured species appears exactly once in the owned companion collection.");
+            home.CloseCompanions();
+        }
+
         [UnityTest]
         public IEnumerator InterruptedCaptureRestoresTheAuthoredPresentationAndKeepsTheSavedResult()
         {
@@ -46,8 +67,7 @@ namespace Aevareth.Tests.PlayMode
             AevarethUiPreferences.ReducedMotion=true;
             yield return LoadScene(BattlePath);
             Assert.That(CurrentBattleScreen().ReducedMotion,Is.True);
-            yield return Click(FindButton("BattleCaptureButton"));
-            yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
+            yield return OpenAndSelectPrism(prism);
             yield return Click(ActiveCommerceButton("Use Battle Item"));
             yield return new WaitForSecondsRealtime(2f);
             Assert.That(state.Captured,Is.True);
@@ -100,8 +120,7 @@ namespace Aevareth.Tests.PlayMode
             var prism=CommerceCatalog.Load().PrismFor(MapElement.Water);
             int quantity=world.Progress.GetItemCount(prism.Id);
             yield return LoadScene(BattlePath);
-            yield return Click(FindButton("BattleCaptureButton"));
-            yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
+            yield return OpenAndSelectPrism(prism);
             yield return Click(ActiveCommerceButton("Use Battle Item"));
             Assert.That(state.Captured,Is.False);
             Assert.That(FindImage("Battle Item Effect").sprite,Is.SameAs(prism.Icon),
@@ -148,8 +167,7 @@ namespace Aevareth.Tests.PlayMode
             int quantity=world.Progress.GetItemCount(prism.Id);Assert.That(quantity,Is.GreaterThan(0));
             yield return LoadScene(BattlePath);
             var state=CurrentBattleScreen().State;Assert.That(state,Is.SameAs(prepared),"Battle initialization must retain the production seeded checkpoint, not reseed it.");
-            yield return Click(FindButton("BattleCaptureButton"));
-            yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
+            yield return OpenAndSelectPrism(prism);
             Assert.That(SceneComponent<BattleItemView>().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("% capture chance")),Is.True);
             string originalSave=File.ReadAllText(WorldPath);
             _restoreBlockedWorldPath=() =>
@@ -229,11 +247,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(Time.realtimeSinceStartup-started,Is.GreaterThan(1f),"Automatic return should not be immediate.");
             if(CurrentMapScreen().IsWorldUnlockOpen){yield return Click(FindButton("WorldUnlockSkipButton"));yield return null;}
             yield return ReturnHomeFromJourney();yield return WaitForScene(HomePath);
-            Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(c=>c.Monster!=null&&c.Monster.Id==target.Id),Is.EqualTo(1));
+            yield return AssertCapturedCompanionInHome(target.Id);
             yield return DestroyAppRoots();yield return LoadScene(HomePath);
             Assert.That(AppRoot.Instance.World.HasPendingBattle,Is.False,"Completed capture must not reopen its checkpoint after process-style reload.");
             Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
-            Assert.That(Object.FindObjectsByType<MonsterRestCard>().Count(c=>c.Monster!=null&&c.Monster.Id==target.Id),Is.EqualTo(1),"The captured species has exactly one actual Home collection card after reload.");
+            yield return AssertCapturedCompanionInHome(target.Id);
             yield return UiAuditRecorder.Capture("realm-controlled-prism-success-reloaded-collection");
         }
     }

@@ -35,20 +35,18 @@ namespace Aevareth.Tests.EditMode
                 var panel = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleSkillPanel>(true)).Single();
                 var topLeft = buttons.Single(b => b.name == "BattleMoveButton0");
                 var lowerLeft = buttons.Single(b => b.name == "BattleMoveButton2");
-                var capture = buttons.Single(b => b.name == "BattleCaptureButton");
+                var items = buttons.Single(b => b.name == "BattleItemsButton");
                 var retreat = buttons.Single(b => b.name == "BattleRetreatButton");
                 topLeft.interactable = true;
                 lowerLeft.interactable = false;
-                capture.interactable = true;
+                items.interactable = true;
                 retreat.interactable = true;
                 typeof(BattleSkillPanel).GetMethod("ConfigureNavigation", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(panel, null);
-                Assert.That(topLeft.navigation.selectOnDown, Is.SameAs(capture),
-                    "An exhausted lower card must not make Capture unreachable.");
-                Assert.That(capture.navigation.selectOnUp, Is.SameAs(topLeft));
-                var items=buttons.Single(button=>button.name=="BattleItemsButton");
+                Assert.That(topLeft.navigation.selectOnUp, Is.SameAs(items),
+                    "An exhausted lower card must not make Items unreachable.");
+                Assert.That(items.navigation.selectOnDown, Is.SameAs(topLeft));
                 Assert.That(retreat.navigation.selectOnLeft, Is.SameAs(items));
-                Assert.That(items.navigation.selectOnLeft, Is.SameAs(capture));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

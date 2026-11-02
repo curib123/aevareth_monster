@@ -21,8 +21,8 @@ namespace Aevareth.Tests.EditMode
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");screen.PreviewBattle(null,monster,monster,trainer);
                 var panel=screen.GetComponentInChildren<BattleSkillPanel>(true);var items=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleItemsButton");items.interactable=true;
                 var uses=BattleSkills.ForElement(monster.Element).ToDictionary(skill=>skill.Id,skill=>exhausted?0:skill.MaxUses);var battle=new BattleState(monster,monster,trainer,1,1,1,remainingUses:uses);
-                panel.Configure(battle,null,null);var capture=screen.GetComponentsInChildren<Button>(true).Single(b=>b.name=="BattleCaptureButton");capture.interactable=!trainer;panel.Refresh();
-                foreach(var start in screen.GetComponentsInChildren<Button>().Where(b=>b.interactable&&(b.name.StartsWith("BattleMoveButton")||b.name=="BattleRetreatButton"||b.name=="BattleCaptureButton")))
+                panel.Configure(battle,null,null);panel.Refresh();
+                foreach(var start in screen.GetComponentsInChildren<Button>().Where(b=>b.interactable&&(b.name.StartsWith("BattleMoveButton")||b.name=="BattleRetreatButton"||b.name=="BattleSwitchButton")))
                 {
                     var seen=new System.Collections.Generic.HashSet<Selectable>();var queue=new System.Collections.Generic.Queue<Selectable>();queue.Enqueue(start);
                     while(queue.Count>0){var current=queue.Dequeue();if(!seen.Add(current))continue;var nav=current.navigation;foreach(var next in new[]{nav.selectOnUp,nav.selectOnDown,nav.selectOnLeft,nav.selectOnRight})if(next!=null&&next.IsActive()&&next.IsInteractable())queue.Enqueue(next);}

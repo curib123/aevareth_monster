@@ -150,7 +150,7 @@ namespace Aevareth.UI
         public void LayoutBattle()
         {
             _role.gameObject.SetActive(false);
-            if(_state.text=="Ready")_state.gameObject.SetActive(false);
+            if(_skill==null||_state.text=="Ready")_state.gameObject.SetActive(false);
         }
         /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
         public float LayoutArchive(float width,bool compact=false,bool showRole=false)

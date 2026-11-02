@@ -55,7 +55,8 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("realm-journal-earned-tower-first-floor");
             yield return Click(begin);yield return WaitForScene(BattlePath);
             Assert.That(AppRoot.Instance.World.Encounter.Node.Id,Is.EqualTo(tower.NodeId));
-            Assert.That(CurrentBattleScreen().State,Is.Not.Null);Assert.That(AppRoot.Instance.World.Encounter.Node.Trigger,Is.EqualTo(NodeTrigger.Trainer));Assert.That(FindButton("BattleCaptureButton",false).interactable,Is.False);
+            Assert.That(CurrentBattleScreen().State,Is.Not.Null);Assert.That(AppRoot.Instance.World.Encounter.Node.Trigger,Is.EqualTo(NodeTrigger.Trainer));
+            Assert.That(CurrentBattleScreen().State.ItemUseError(CommerceCatalog.Load().Items.First(item=>item.IsPrism)),Does.Contain("trainer"));
             Assert.That(new WorldSession(WorldPath).PostgameUnlocked,Is.True);
         }
     }
