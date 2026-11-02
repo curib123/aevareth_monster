@@ -107,6 +107,7 @@ namespace Aevareth.UI
             Listen(_close,Close);Listen(_clear,ClearFilters);
             Listen(_allMonstersTab,()=>SelectLibraryTab(false));Listen(_ownedMonstersTab,()=>SelectLibraryTab(true));
             Listen(_partyToggle,TogglePartyMember);
+            Listen(_collectionRemoveButton,RequestCollectionRemoval);Listen(_removeConfirmButton,ConfirmCollectionRemoval);Listen(_removeCancelButton,CancelCollectionRemoval);
             Listen(_filterToggle,()=>SetFiltersOpen(!_filtersOpen));
             Listen(_detailBack,BackToLibrary);Listen(_backArt,()=>{_back=!_back;RefreshDetail();if(_entry!=null&&_entry.Discovered)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");});
             Listen(_overview,()=>SetTab(false));Listen(_skillsTab,Train);
@@ -136,6 +137,7 @@ namespace Aevareth.UI
         }
         public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
+            if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
             _monsterSession=session;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
             _ownedLibrary=false;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
@@ -162,6 +164,7 @@ namespace Aevareth.UI
         public void Close()
         {
             if(!IsOpen)return;
+            if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
             IsOpen=false;Action callback=_closed;_closed=null;
             gameObject.SetActive(false);callback?.Invoke();
         }
@@ -602,6 +605,11 @@ namespace Aevareth.UI
             var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
             GameObject focus=EventSystem.current.currentSelectedGameObject;
+            if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy)
+            {
+                if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_removeConfirmRoot.transform))Select(_removeCancelButton);
+                return;
+            }
             Transform page=IsDetailOpen?_detail.transform:_library.transform;
             if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(page))
             {if(IsDetailOpen)Select(_detailBack);else FocusFirst();focus=EventSystem.current.currentSelectedGameObject;}
@@ -613,7 +621,7 @@ namespace Aevareth.UI
         }
         private void ConfigureNavigation()
         {
-            GameObject page=IsDetailOpen?_detail:_library;if(page==null)return;
+            GameObject page=_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy?_removeConfirmRoot:IsDetailOpen?_detail:_library;if(page==null)return;
             var controls=new List<Selectable>();
             foreach(var control in page.GetComponentsInChildren<Selectable>())if(control.IsInteractable())controls.Add(control);
             for(int i=0;i<controls.Count;i++)
@@ -637,6 +645,7 @@ namespace Aevareth.UI
         private void Cancel()
         {
             if(_cancelFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;
+            if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy){CancelCollectionRemoval();return;}
             if(_search.isFocused){_search.DeactivateInputField();Select(_close);return;}
             if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else Close();
         }

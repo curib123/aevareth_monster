@@ -15,6 +15,78 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Monster Header Actions")]
+        public static void AuthorMonsterHeaderActions()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string art="Assets/_Aevareth_Monster_Realm/Art/UI/Generated/";
+            var round=AssetDatabase.LoadAssetAtPath<Sprite>(art+"Buttons/button_round.png");
+            var danger=AssetDatabase.LoadAssetAtPath<Sprite>(art+"Buttons/button_danger.png");
+            var removeIcon=AssetDatabase.LoadAssetAtPath<Sprite>(art+"Icons/Navigation/nav_close.png");
+            var equipIcon=AssetDatabase.LoadAssetAtPath<Sprite>(art+"Icons/Stats/stat_plus.png");
+            var unequipIcon=AssetDatabase.LoadAssetAtPath<Sprite>(art+"Icons/States/state_check.png");
+            var theme=CommerceUiTheme.Load();
+            if(round==null||danger==null||removeIcon==null||equipIcon==null||unequipIcon==null||theme==null)
+                throw new InvalidOperationException("The monster header action artwork or theme is missing.");
+            string[] paths={Root+"Home/Home.unity",Root+"World Map/World Map.unity"};
+            var scenes=new Scene[paths.Length];var opened=new bool[paths.Length];var views=new MonsterCodexView[paths.Length];
+            string[] fields={"_collectionRemoveButton","_removeConfirmButton","_removeCancelButton","_partyToggleIcon",
+                "_partyEquipIcon","_partyUnequipIcon","_removeConfirmRoot","_removeConfirmText"};
+            try
+            {
+                for(int i=0;i<paths.Length;i++)
+                {
+                    scenes[i]=SceneManager.GetSceneByPath(paths[i]);opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(paths[i],OpenSceneMode.Additive);
+                    views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data=new SerializedObject(views[i]);var detail=data.FindProperty("_detail").objectReferenceValue as GameObject;
+                    var toggle=data.FindProperty("_partyToggle").objectReferenceValue as Button;
+                    var label=data.FindProperty("_partyToggleLabel").objectReferenceValue as Text;
+                    if(detail==null||toggle==null||toggle.image==null||label==null||!toggle.transform.IsChildOf(detail.transform)||
+                       !label.transform.IsChildOf(toggle.transform)||detail.transform.Find("Monster Remove Confirmation")!=null||
+                       toggle.transform.Find("Monster Party Icon")!=null||toggle.transform.parent.Find("Monster Collection Remove")!=null||
+                       fields.Any(name=>data.FindProperty(name)==null||data.FindProperty(name).objectReferenceValue!=null))
+                        throw new InvalidOperationException("The monster header controls are incomplete or already authored: "+paths[i]);
+                }
+                for(int i=0;i<paths.Length;i++)
+                {
+                    var data=new SerializedObject(views[i]);var detail=(GameObject)data.FindProperty("_detail").objectReferenceValue;
+                    var toggle=(Button)data.FindProperty("_partyToggle").objectReferenceValue;
+                    var label=(Text)data.FindProperty("_partyToggleLabel").objectReferenceValue;
+                    Undo.RecordObjects(new UnityEngine.Object[]{views[i],toggle,toggle.image,label.gameObject},"Author Monster Header Actions");
+                    toggle.image.sprite=round;toggle.image.type=Image.Type.Simple;toggle.image.preserveAspect=true;toggle.image.color=Color.white;
+                    toggle.targetGraphic=toggle.image;label.gameObject.SetActive(false);
+                    var partyIcon=CommerceUi.Art("Monster Party Icon",toggle.transform,equipIcon,.22f,.22f,.78f,.78f);
+                    Undo.RegisterCreatedObjectUndo(partyIcon.gameObject,"Author Monster Party Icon");
+                    var remove=CommerceUi.Rect("Monster Collection Remove",toggle.transform.parent).gameObject.AddComponent<Image>();
+                    remove.sprite=round;remove.type=Image.Type.Simple;remove.preserveAspect=true;remove.color=Color.white;
+                    var removeButton=remove.gameObject.AddComponent<Button>();removeButton.targetGraphic=remove;
+                    CommerceUi.Art("Monster Remove Icon",remove.transform,removeIcon,.25f,.25f,.75f,.75f);
+                    remove.gameObject.SetActive(false);Undo.RegisterCreatedObjectUndo(remove.gameObject,"Author Monster Remove Button");
+                    var overlay=CommerceUi.Rect("Monster Remove Confirmation",detail.transform);
+                    var shade=overlay.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.06f,.07f,.82f);shade.raycastTarget=true;
+                    var card=CommerceUi.Surface("Confirmation Card",overlay,theme,.08f,.36f,.92f,.64f);
+                    var prompt=CommerceUi.Text("Confirmation Prompt",card.transform,"Remove this monster from your collection?",theme,.08f,.52f,.92f,.9f,40,true);
+                    var cancel=CommerceUi.Button("Cancel Monster Removal",card.transform,"Cancel",theme,.08f,.1f,.46f,.4f,null,false,32);
+                    var confirm=CommerceUi.Button("Confirm Monster Removal",card.transform,"Remove",theme,.54f,.1f,.92f,.4f,null,true,32);
+                    confirm.image.sprite=danger;confirm.image.type=Image.Type.Simple;confirm.image.color=Color.white;
+                    overlay.gameObject.SetActive(false);Undo.RegisterCreatedObjectUndo(overlay.gameObject,"Author Monster Remove Confirmation");
+                    data.FindProperty("_collectionRemoveButton").objectReferenceValue=removeButton;
+                    data.FindProperty("_removeConfirmButton").objectReferenceValue=confirm;
+                    data.FindProperty("_removeCancelButton").objectReferenceValue=cancel;
+                    data.FindProperty("_partyToggleIcon").objectReferenceValue=partyIcon;
+                    data.FindProperty("_partyEquipIcon").objectReferenceValue=equipIcon;
+                    data.FindProperty("_partyUnequipIcon").objectReferenceValue=unequipIcon;
+                    data.FindProperty("_removeConfirmRoot").objectReferenceValue=overlay.gameObject;
+                    data.FindProperty("_removeConfirmText").objectReferenceValue=prompt;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+paths[i]);
+                }
+            }
+            finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Show Full Monster Skill Artwork")]
         public static void ShowFullMonsterSkillArtwork()
         {
@@ -501,6 +573,13 @@ namespace Aevareth.Editor
                 {
                     showTab.Invoke(view,new object[]{i});
                     StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,Path.Combine(output,"monster-"+names[i]+".png"),view.ApplyLayout);
+                    if(i==0)
+                    {
+                        var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+                        typeof(MonsterCodexView).GetMethod("RequestCollectionRemoval",flags).Invoke(view,null);
+                        StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,Path.Combine(output,"monster-remove-confirm.png"),view.ApplyLayout);
+                        typeof(MonsterCodexView).GetMethod("CancelCollectionRemoval",flags).Invoke(view,null);
+                    }
                     if(i==1)
                     {
                         var data=new SerializedObject(view);var panels=data.FindProperty("_skillPanels");

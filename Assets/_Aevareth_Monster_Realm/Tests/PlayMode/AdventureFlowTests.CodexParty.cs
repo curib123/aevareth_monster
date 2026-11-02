@@ -6,6 +6,7 @@ using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -13,6 +14,61 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest]
+        public IEnumerator MonsterHeaderSeparatesPartyToggleFromConfirmedCollectionRemoval()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"leafkit\",\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\",\"leafkit\"]}");
+            yield return LoadScene(HomePath);
+            var root=AppRoot.Instance;
+            var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(m=>m!=null&&!string.IsNullOrEmpty(m.Id)).GroupBy(m=>m.Id).Select(g=>g.First()).ToArray();
+            string starter=root.Profile.StarterId;
+            string before=File.ReadAllText(WorldPath);
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            yield return Click(FindButton("CodexEntry_leafkit"));
+            var view=(MonsterCodexView)CodexView();
+            var party=FindButton("Codex Party Toggle");
+            var remove=FindButton("Monster Collection Remove");
+            var icon=party.transform.Find("Monster Party Icon").GetComponent<Image>();
+            var equippedIcon=icon.sprite;
+            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Opening the view must not change progress.");
+
+            yield return Click(party);
+            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(icon.sprite,Is.Not.SameAs(equippedIcon));
+            yield return Click(party);
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.True);
+            Assert.That(icon.sprite,Is.SameAs(equippedIcon));
+            Assert.That(root.World.TrySetActiveMonster("leafkit",starter,catalog),Is.True,root.World.LastError);
+            before=File.ReadAllText(WorldPath);
+
+            yield return Click(remove);
+            var overlay=FindObject("Monster Remove Confirmation");
+            var cancel=FindButton("Cancel Monster Removal");
+            Assert.That(overlay.activeInHierarchy,Is.True);
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("Leafkit"));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Opening confirmation must not mutate the save.");
+            yield return Click(cancel);
+            Assert.That(overlay.activeSelf,Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(remove.gameObject));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Cancel must leave ownership and party untouched.");
+
+            yield return Click(remove);
+            yield return Click(FindButton("Confirm Monster Removal"));
+            Assert.That(overlay.activeSelf,Is.False);
+            Assert.That(view.IsDetailOpen,Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.Not.Null);
+            Assert.That(root.World.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Select(m=>m.Id),Is.EqualTo(new[]{"flampio"}));
+            Assert.That(root.World.Progress.ActiveMonsterId,Is.EqualTo("flampio"));
+            var loaded=new WorldSession(WorldPath);
+            Assert.That(loaded.GetOwnedMonsters(starter,catalog).Any(m=>m.Id=="leafkit"),Is.False);
+            Assert.That(loaded.GetEquippedMonsters(starter,catalog).Select(m=>m.Id),Is.EqualTo(new[]{"flampio"}));
+        }
+
         [UnityTest]
         public IEnumerator CodexPartyTabManagesOwnedCompanionsAndHomeShowsOnlyEquipped()
         {

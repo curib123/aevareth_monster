@@ -21,6 +21,24 @@ namespace Aevareth.Tests.EditMode
                 var data=new SerializedObject(view);
                 foreach(string name in new[]{"_partyLibraryTabs","_allMonstersTab","_ownedMonstersTab","_partyToggle","_partyToggleLabel","_partyNotice"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,path+" "+name);
+                foreach(string name in new[]{"_collectionRemoveButton","_removeConfirmButton","_removeCancelButton","_partyToggleIcon",
+                    "_partyEquipIcon","_partyUnequipIcon","_removeConfirmRoot","_removeConfirmText"})
+                    Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,path+" "+name);
+                var remove=(Button)data.FindProperty("_collectionRemoveButton").objectReferenceValue;
+                var toggle=(Button)data.FindProperty("_partyToggle").objectReferenceValue;
+                var icon=(Image)data.FindProperty("_partyToggleIcon").objectReferenceValue;
+                var overlay=(GameObject)data.FindProperty("_removeConfirmRoot").objectReferenceValue;
+                var confirm=(Button)data.FindProperty("_removeConfirmButton").objectReferenceValue;
+                var cancel=(Button)data.FindProperty("_removeCancelButton").objectReferenceValue;
+                Assert.That(remove,Is.Not.SameAs(toggle));
+                Assert.That(remove.image.sprite,Is.Not.Null);
+                Assert.That(remove.image.sprite,Is.SameAs(toggle.image.sprite),"Header actions share the authored round button artwork.");
+                Assert.That(remove.image.preserveAspect && toggle.image.preserveAspect,Is.True);
+                Assert.That(icon.transform.IsChildOf(toggle.transform),Is.True);
+                Assert.That(data.FindProperty("_partyEquipIcon").objectReferenceValue,Is.Not.SameAs(data.FindProperty("_partyUnequipIcon").objectReferenceValue));
+                Assert.That(remove.GetComponentsInChildren<Image>(true).Any(image=>image!=remove.image&&image.sprite!=null),Is.True);
+                Assert.That(overlay.activeSelf,Is.False);
+                Assert.That(confirm.transform.IsChildOf(overlay.transform) && cancel.transform.IsChildOf(overlay.transform),Is.True);
                 var all=(Button)data.FindProperty("_allMonstersTab").objectReferenceValue;
                 var owned=(Button)data.FindProperty("_ownedMonstersTab").objectReferenceValue;
                 Assert.That(all.GetComponentInChildren<Text>(true).text,Is.EqualTo("All Monster Codex"));
