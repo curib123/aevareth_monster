@@ -12,6 +12,7 @@ namespace Aevareth.UI
         public Rect VisibleBounds(Sprite sprite)
         { for(int i=0;i<Mathf.Min(MonsterSprites.Length,MonsterVisibleRects.Length);i++)if(MonsterSprites[i]==sprite)return MonsterVisibleRects[i];return new Rect(0,0,1,1); }
         public Sprite[] Elements = new Sprite[10];
+        public Sprite[] SkillRoles = new Sprite[0];
         public Sprite[] Dock = new Sprite[3];
         public Sprite Wanderer, Wayfarer;
         public static CommerceUiTheme Load() => Resources.Load<CommerceUiTheme>("Aevareth/UI/CommerceUiTheme");

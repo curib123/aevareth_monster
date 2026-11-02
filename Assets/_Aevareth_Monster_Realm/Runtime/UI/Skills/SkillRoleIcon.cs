@@ -9,13 +9,28 @@ namespace Aevareth.UI
     public sealed class SkillRoleIcon : MaskableGraphic
     {
         [SerializeField] private SkillRole _role;
+        [SerializeField] private Color _artworkTint = Color.white;
         public SkillRole Role => _role;
+
+        private Sprite Artwork
+        {
+            get
+            {
+                var theme = CommerceUiTheme.Load();
+                int index = (int)_role;
+                return theme != null && theme.SkillRoles != null && index >= 0 && index < theme.SkillRoles.Length
+                    ? theme.SkillRoles[index] : null;
+            }
+        }
+
+        public override Texture mainTexture => Artwork != null ? Artwork.texture : base.mainTexture;
 
         public void SetRole(SkillRole role)
         {
             if (_role == role) return;
             _role = role;
             SetVerticesDirty();
+            SetMaterialDirty();
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)
@@ -25,6 +40,20 @@ namespace Aevareth.UI
             float size = Mathf.Min(rect.width, rect.height);
             if (size <= 0) return;
             Vector2 center = rect.center;
+            var artwork = Artwork;
+            if (artwork != null)
+            {
+                var uv = UnityEngine.Sprites.DataUtility.GetOuterUV(artwork);
+                var tint = _artworkTint;
+                tint.a *= color.a;
+                float half = size * .5f;
+                mesh.AddVert(center + new Vector2(-half, -half), tint, new Vector2(uv.x, uv.y));
+                mesh.AddVert(center + new Vector2(-half, half), tint, new Vector2(uv.x, uv.w));
+                mesh.AddVert(center + new Vector2(half, half), tint, new Vector2(uv.z, uv.w));
+                mesh.AddVert(center + new Vector2(half, -half), tint, new Vector2(uv.z, uv.y));
+                mesh.AddTriangle(0, 1, 2); mesh.AddTriangle(0, 2, 3);
+                return;
+            }
             void Line(float ax,float ay,float bx,float by,float width=0.09f)
             {
                 Vector2 a=center+new Vector2(ax,ay)*size, b=center+new Vector2(bx,by)*size;

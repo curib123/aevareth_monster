@@ -70,6 +70,41 @@ namespace Aevareth.Tests.EditMode
             }
             finally{Object.DestroyImmediate(go);}
         }
+        [Test] public void SkillRoleIconUsesTheAuthoredArtworkForEveryRole()
+        {
+            var go=new GameObject("Role icon",typeof(RectTransform),typeof(CanvasRenderer),typeof(SkillRoleIcon));
+            try
+            {
+                var icon=go.GetComponent<SkillRoleIcon>();
+                foreach(SkillRole role in System.Enum.GetValues(typeof(SkillRole)))
+                {
+                    var sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Skills/role_"+role.ToString().ToLowerInvariant()+".png");
+                    Assert.That(sprite,Is.Not.Null,role.ToString());
+                    icon.SetRole(role);
+                    Assert.That(icon.mainTexture,Is.SameAs(sprite.texture),role.ToString());
+                    icon.color=new Color(.1f,.2f,.3f,.5f);
+                    using(var mesh=new VertexHelper())
+                    {
+                        typeof(SkillRoleIcon).GetMethod("OnPopulateMesh",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,
+                            null,new[]{typeof(VertexHelper)},null)
+                            .Invoke(icon,new object[]{mesh});
+                        Assert.That(mesh.currentVertCount,Is.EqualTo(4),role.ToString());
+                        var vertex=new UIVertex();mesh.PopulateUIVertex(ref vertex,0);
+                        var uv=UnityEngine.Sprites.DataUtility.GetOuterUV(sprite);
+                        Assert.That(vertex.uv0.x,Is.EqualTo(uv.x).Within(.0001f),role.ToString());
+                        Assert.That(vertex.uv0.y,Is.EqualTo(uv.y).Within(.0001f),role.ToString());
+                        Assert.That(vertex.color.r,Is.EqualTo(255),role.ToString());
+                        Assert.That(vertex.color.g,Is.EqualTo(255),role.ToString());
+                        Assert.That(vertex.color.b,Is.EqualTo(255),role.ToString());
+                        Assert.That(vertex.color.a,Is.InRange(127,128),role.ToString());
+                        mesh.PopulateUIVertex(ref vertex,2);
+                        Assert.That(vertex.uv0.x,Is.EqualTo(uv.z).Within(.0001f),role.ToString());
+                        Assert.That(vertex.uv0.y,Is.EqualTo(uv.w).Within(.0001f),role.ToString());
+                    }
+                }
+            }
+            finally{Object.DestroyImmediate(go);}
+        }
         [Test] public void CircularCardShowsActualFiniteUsesAndReadableDepletionWithoutMutatingRules()
         {
             var go=new GameObject("Skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
