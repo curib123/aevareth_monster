@@ -10,6 +10,8 @@ Automated results: 536/536 selected EditMode tests, 22/22 selected PlayMode test
 
 All 120 source textures are reachable from the battle catalog. Mipmaps and Read/Write are disabled; Android format overrides are not set. Base-level source-size estimates if all are resident: 720 MiB RGBA32, 180 MiB ETC2 RGBA8, or 45 MiB ASTC 8x8. These are format scenarios rather than measured resident memory. No Android device was attached.
 
+Representative Air, Light, and Water impact captures show that pale effects can lose contrast against bright arena backgrounds; those skills need further visual refinement and review.
+
 Original skill-specific SFX remain outstanding. Both selected ElevenLabs accounts reported generation busy; no generated files were delivered. Per-skill listening, real-device memory/frame profiling, full battle scenarios, interrupted/multi-hit variants, and full cinematic quality review remain required.
 
 | Element | Skill ID | Kind | State check | Frame check | Still phases | Peak particles | Sample ?s |
