@@ -49,6 +49,27 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test] public void AuthoredImpactAddsABoundedStageZoomOnlyAtContactAndThenRecovers()
+        {
+            foreach (var skill in BattleSkills.All)
+            {
+                var profile = SkillCinematicProfiles.For(skill);
+                float impact = profile.Impact;
+                var before = profile.Sample(.529f, false, false, false, false);
+                var contact = profile.Sample(.53f, false, false, false, false);
+                var recovered = profile.Sample(.8f, false, false, false, false);
+                profile.Impact = 0f;
+                Assert.That(profile.Sample(.529f, false, false, false, false).Zoom,
+                    Is.EqualTo(before.Zoom).Within(.000001f), skill.Id);
+                if (impact > 0f && profile.Zoom > 0f)
+                    Assert.That(contact.Zoom, Is.GreaterThan(profile.Sample(.53f, false, false, false, false).Zoom), skill.Id);
+                Assert.That(profile.Sample(.8f, false, false, false, false).Zoom,
+                    Is.EqualTo(recovered.Zoom).Within(.000001f), skill.Id);
+                Assert.That(contact.Zoom, Is.LessThanOrEqualTo(1.06501f), skill.Id);
+                Assert.That(profile.Sample(.53f, false, true, true, false).Zoom, Is.EqualTo(1f), skill.Id);
+            }
+        }
+
         [Test] public void InvalidSerializedTuningCannotPoisonTransformsAndReauthoringPreservesArtistEdits()
         {
             var root = new GameObject("Editable cinematic", typeof(RectTransform), typeof(BattleSkillPresentation));

@@ -46,9 +46,13 @@ namespace Aevareth.UI
             authoredPan.x *= 1f - .72f * flight;
             float hit = time < .53f ? 0f : 1f - Smooth(Mathf.InverseLerp(.53f, .53f + ImpactDuration, time));
             float cutIn = Smooth(Mathf.InverseLerp(.04f, .14f, time)) * (1f - Smooth(Mathf.InverseLerp(.27f, .46f, time)));
+            // The authored arena framing gets a brief contact accent, scaled by this
+            // skill's existing zoom and impact tuning and bounded by the same stage budget.
+            float zoom = Finite(Zoom, .035f, 0f, .065f);
+            float punch = hit * Finite(Impact, .6f, 0f, 1f) * zoom * .28f * (critical ? 1.15f : 1f);
             return new SkillCinematicFrame
             {
-                Zoom = reducedMotion ? 1f : 1f + envelope * Finite(Zoom, .035f, 0f, .065f),
+                Zoom = reducedMotion ? 1f : 1f + Mathf.Min(.065f, envelope * zoom + punch),
                 Pan = reducedMotion ? Vector2.zero : authoredPan * envelope,
                 Tilt = reducedMotion ? 0f : Finite(Tilt, 0f, -1f, 1f) * direction * envelope,
                 Windup = reducedMotion || time >= .53f ? 0f : time < .27f ? anticipation : 1f - Smooth(Mathf.InverseLerp(.27f, .53f, time)),
