@@ -1099,6 +1099,17 @@ namespace Aevareth.Tests.PlayMode
 
             yield return LoadScene(HomePath);
             AssertRetiredUiUnavailable("CompanionsButton");
+            // Capturing adds ownership; the Home collection shows equipped companions.
+            // Equip through the same Codex control a player uses before selecting the card.
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            var capturedEntry=FindButton("CodexEntry_"+captured.Id);
+            Assert.That(capturedEntry.transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo("RESERVE"));
+            yield return Click(capturedEntry);
+            yield return Click(FindButton("Codex Party Toggle"));
+            yield return Click(FindButton("CodexDetailBack"));
+            Assert.That(FindButton("CodexEntry_"+captured.Id).transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo("EQUIPPED"));
+            ((MonsterCodexView)CodexView()).Close();yield return null;
             yield return RevealCurrentHomeCard(captured.Id);yield return SelectCurrentHomeCardWithPointer(captured.Id);
             Assert.That(FindText("StarterName").text, Is.EqualTo(captured.DisplayName));
             Assert.That(FindImage("Starter Portrait").sprite, Is.SameAs(captured.Front));
@@ -1120,7 +1131,9 @@ namespace Aevareth.Tests.PlayMode
             int capturedLevel = AppRoot.Instance.World.Progress.GetMonsterLevel(captured.Id);
             Assert.That(CurrentBattleScreen().State, Is.Not.Null,
                 "The selected companion must enter a live battle. Result: " + FindText("ResultDescription").text);
-            Assert.That(FindText("PlayerName").text, Is.EqualTo(captured.DisplayName.ToUpperInvariant() + "  LV. " + capturedLevel));
+            var playerPanel=FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>();
+            Assert.That(playerPanel.NameLabel.text, Is.EqualTo(captured.DisplayName));
+            Assert.That(playerPanel.LevelLabel.text, Does.Contain(capturedLevel.ToString()));
             Assert.That(FindImage("Player Back Art").sprite,
                 Is.SameAs(captured.GetBackForLevel(capturedLevel)));
             Assert.That(CurrentBattleScreen().State.PlayerLevel, Is.EqualTo(capturedLevel));
@@ -1132,6 +1145,12 @@ namespace Aevareth.Tests.PlayMode
             BattleState turn = CurrentBattleScreen().State;
             Assert.That(turn.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(turn.EnemyHp, Is.EqualTo(Math.Max(0, enemyHp - turn.LastPlayerDamage - turn.LastPlayerPoisonDamage) + turn.LastEnemyHealing));
+            var enemyPanel=FindObject("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
+            yield return WaitFor(()=>Mathf.Abs(enemyPanel.HealthFill.fillAmount-turn.EnemyHp/(float)turn.EnemyMaxHp)<.001f&&
+                Mathf.Abs(playerPanel.HealthFill.fillAmount-turn.PlayerHp/(float)turn.PlayerMaxHp)<.001f,
+                "Both shared panels must show the resolved battle HP.");
+            Assert.That(enemyPanel.HealthLabel.text,Does.Contain(turn.EnemyHp.ToString()));
+            Assert.That(playerPanel.HealthLabel.text,Does.Contain(turn.PlayerHp.ToString()));
             yield return Click(FindButton("BattleRetreatButton"));
             yield return WaitForBattleAction();
             Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo(captured.Id),

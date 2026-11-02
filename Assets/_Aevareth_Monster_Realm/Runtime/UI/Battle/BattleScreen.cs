@@ -26,6 +26,7 @@ namespace Aevareth.UI
         [SerializeField] private Text _playerName;
         [SerializeField] private Text _enemyHp;
         [SerializeField] private Text _playerHp;
+        [SerializeField] private MonsterHealthPanel _enemyHealthPanel, _playerHealthPanel;
         [SerializeField] private RectTransform _enemyHpFill;
         [SerializeField] private RectTransform _playerHpFill;
         [SerializeField] private Text _energyText;
@@ -266,8 +267,8 @@ namespace Aevareth.UI
             PreparePresentation(_encounter.Map);
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
-            SetMonsterElementIcon(_enemyElementIcon, enemy);
-            SetMonsterElementIcon(_playerElementIcon, player);
+            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
+            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
             if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             // Configure fits each visible silhouette and moves its pivot to the feet.
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
@@ -275,8 +276,6 @@ namespace Aevareth.UI
             bool isBoss = _encounter.Node.Trigger == NodeTrigger.Boss;
             SetText(_encounterType, isBoss ? "GUARDIAN CHALLENGE" : _encounter.IsTrainer ? "TRAINER CHALLENGE" : "WILD ENCOUNTER");
             SetText(_locationLabel, _encounter.Map != null ? _encounter.Map.DisplayName : "AEVARETH");
-            SetText(_enemyName, $"{enemy.DisplayName.ToUpperInvariant()}  LV. {_battle.EnemyLevel}");
-            SetText(_playerName, $"{player.DisplayName.ToUpperInvariant()}  LV. {_battle.PlayerLevel}");
             SetText(_message, battleGuidance);
             if (_resultPanel != null) _resultPanel.SetActive(false);
             if (_captureOrb != null) _captureOrb.gameObject.SetActive(false);
@@ -926,10 +925,10 @@ namespace Aevareth.UI
         private void SetDisplayedHp(int playerHp, int enemyHp)
         {
             if (_battle == null) return;
-            SetText(_enemyHp, $"{enemyHp} / {_battle.EnemyMaxHp}");
-            SetText(_playerHp, $"{playerHp} / {_battle.PlayerMaxHp}");
-            SetFill(_enemyHpFill, enemyHp, _battle.EnemyMaxHp);
-            SetFill(_playerHpFill, playerHp, _battle.PlayerMaxHp);
+            if (_enemyHealthPanel != null) _enemyHealthPanel.SetHealth(enemyHp, _battle.EnemyMaxHp);
+            else { SetText(_enemyHp, $"{enemyHp} / {_battle.EnemyMaxHp}"); SetFill(_enemyHpFill, enemyHp, _battle.EnemyMaxHp); }
+            if (_playerHealthPanel != null) _playerHealthPanel.SetHealth(playerHp, _battle.PlayerMaxHp);
+            else { SetText(_playerHp, $"{playerHp} / {_battle.PlayerMaxHp}"); SetFill(_playerHpFill, playerHp, _battle.PlayerMaxHp); }
         }
 
         private void SetControls(bool enabled)
@@ -1037,15 +1036,13 @@ namespace Aevareth.UI
             PreparePresentation(map);
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
-            SetMonsterElementIcon(_enemyElementIcon, enemy);
-            SetMonsterElementIcon(_playerElementIcon, player);
+            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
+            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
             if (_stageLayout != null) _stageLayout.Configure(map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
             SetText(_encounterType, "WILD ENCOUNTER");
             SetText(_locationLabel, map != null ? map.DisplayName : "AEVARETH");
-            SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
-            SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
             SetText(_message, string.Empty);
             if (_resultPanel != null) _resultPanel.SetActive(false);
             SetGrowthVisible(false);
@@ -1160,6 +1157,12 @@ namespace Aevareth.UI
 
         private void SetText(Text target, string value)
         {if(target==null)return;target.text=value;if(target==_message)GetComponent<GildedBattleView>()?.Apply();}
+        private void SetFighterIdentity(MonsterHealthPanel panel, Text name, Image element, MonsterDefinition monster, int level)
+        {
+            if (panel != null) { panel.SetIdentity(monster, level); return; }
+            SetMonsterElementIcon(element, monster);
+            SetText(name, monster.DisplayName.ToUpperInvariant() + "  LV. " + level);
+        }
         private void SetMonsterElementIcon(Image target, MonsterDefinition monster)
         {
             if (target == null) return;

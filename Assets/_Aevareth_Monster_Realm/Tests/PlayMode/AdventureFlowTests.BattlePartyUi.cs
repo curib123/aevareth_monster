@@ -113,8 +113,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.EnemyMonster.Id,Is.EqualTo("barkskip"));
             Assert.That(battle.EnemyHp,Is.EqualTo(reserve.MaxHp));
             Assert.That(FindImage("Enemy Front Art").sprite,Is.SameAs(reserve.Definition.GetFrontForLevel(reserve.Level)));
-            Assert.That(FindText("EnemyName").text,Does.Contain(reserve.Definition.DisplayName.ToUpperInvariant()).And.Contain(reserve.Level.ToString()));
-            Assert.That(FindText("EnemyHp").text,Does.Contain(reserve.Hp.ToString()));
+            var enemyPanel=FindObject("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
+            Assert.That(enemyPanel.NameLabel.text,Is.EqualTo(reserve.Definition.DisplayName));
+            Assert.That(enemyPanel.LevelLabel.text,Does.Contain(reserve.Level.ToString()));
+            Assert.That(enemyPanel.HealthLabel.text,Does.Contain(reserve.Hp.ToString()));
+            Assert.That(enemyPanel.HealthFill.fillAmount,Is.EqualTo(reserve.Hp/(float)reserve.MaxHp).Within(.001f));
+            Assert.That(enemyPanel.ElementIcon.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(reserve.Definition.Element).ToLowerInvariant()));
             Assert.That(FindObject("Battle Result Content").activeInHierarchy,Is.False);
             yield return CapturePartyUiPortrait(screen,"trainer-second-companion");
             yield return WinPartyUiTrainerBattle();
@@ -165,6 +169,7 @@ namespace Aevareth.Tests.PlayMode
             SeedPartyUiFixture();
             yield return OpenWildBattle(MapElement.Grass);
             var screen=CurrentBattleScreen();var battle=screen.State;var view=SceneComponent<BattlePartyView>();
+            var originalElement=FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>().ElementIcon.sprite;
             Assert.That(battle.PlayerPartyCount,Is.EqualTo(4));
             int before=battle.TurnNumber;
             yield return Click(FindButton("BattleSwitchButton"));
@@ -187,6 +192,40 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.PlayerMonster.Id,Is.EqualTo("leafkit"));
             Assert.That(battle.TurnNumber,Is.EqualTo(before+1));
             Assert.That(AppRoot.Instance.World.HasPendingBattle,Is.True);
+            var playerPanel=FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>();
+            Assert.That(playerPanel.NameLabel.text,Is.EqualTo(battle.PlayerMonster.DisplayName));
+            Assert.That(playerPanel.LevelLabel.text,Does.Contain(battle.PlayerLevel.ToString()));
+            Assert.That(playerPanel.HealthLabel.text,Does.Contain(battle.PlayerHp.ToString()));
+            Assert.That(playerPanel.HealthFill.fillAmount,Is.EqualTo(battle.PlayerHp/(float)battle.PlayerMaxHp).Within(.001f));
+            Assert.That(playerPanel.ElementIcon.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.PlayerElement).ToLowerInvariant()));
+            Assert.That(playerPanel.ElementIcon.sprite,Is.Not.SameAs(originalElement),"Switching from fire to grass must update the elemental icon.");
+        }
+
+        [UnityTest]
+        public IEnumerator ActiveMonsterHealingUpdatesTheSharedHealthPanel()
+        {
+            SeedPartyUiFixture(leadHp:20);
+            var seed=new WorldSession(WorldPath);
+            Assert.That(seed.TryPurchaseItem(CommerceCatalog.Load(),ItemIds.GreaterVitalDraught,1,"active-panel-heal"),Is.True,seed.LastError);
+            yield return OpenWildBattle(MapElement.Grass);
+            var battle=CurrentBattleScreen().State;
+            var panel=FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>();
+            int before=battle.PlayerHp;
+            yield return Click(FindButton("BattleItemsButton"));
+            var item=FindButton("BattleItem_"+ItemIds.GreaterVitalDraught);
+            var products=SceneComponent<BattleItemView>().GetComponentsInChildren<ScrollRect>().Single(scroll=>scroll.name=="Battle Item Products");
+            CommerceUi.Reveal(products,item.gameObject);yield return null;
+            yield return Click(item);
+            yield return Click(FindButton("Use Battle Item"));
+            yield return Click(FindButton("Party Slot 1"));
+            yield return WaitForBattleAction();
+            Assert.That(battle.LastPlayerHealing,Is.GreaterThan(0));
+            Assert.That(battle.PlayerHpAfterPlayerAction,Is.GreaterThan(before),"The active companion must actually recover HP before the enemy response.");
+            yield return WaitFor(()=>Mathf.Abs(panel.HealthFill.fillAmount-battle.PlayerHp/(float)battle.PlayerMaxHp)<.001f &&
+                panel.HealthLabel.text==battle.PlayerHp+"/"+battle.PlayerMaxHp+" HP",
+                "The active health panel must reflect the completed heal and enemy response.");
+            Assert.That(panel.HealthLabel.text,Is.EqualTo(battle.PlayerHp+"/"+battle.PlayerMaxHp+" HP"));
+            Assert.That(panel.HealthFill.fillAmount,Is.EqualTo(battle.PlayerHp/(float)battle.PlayerMaxHp).Within(.001f));
         }
 
         [UnityTest]

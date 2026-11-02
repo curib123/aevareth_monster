@@ -83,16 +83,14 @@ namespace Aevareth.UI
             _presentedEnemyIndex = _battle.ActiveEnemyIndex; _presentedEnemyLevel = _battle.EnemyLevel;
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
-            SetMonsterElementIcon(_playerElementIcon, player);
-            SetMonsterElementIcon(_enemyElementIcon, enemy);
+            SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
+            SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
             if (_stageLayout != null)
             {
                 _stageLayout.Configure(_encounter?.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
                 if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
                 if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             }
-            SetText(_playerName, player.DisplayName.ToUpperInvariant() + "  LV. " + _battle.PlayerLevel);
-            SetText(_enemyName, enemy.DisplayName.ToUpperInvariant() + "  LV. " + _battle.EnemyLevel);
             if (_skillPanel != null) _skillPanel.Configure(_battle, ChooseSkill, Refresh);
         }
         private MonsterDefinition _presentedEnemy;

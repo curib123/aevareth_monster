@@ -434,12 +434,12 @@ namespace Aevareth.Editor
             data.FindProperty("_resultCanvasGroup").objectReferenceValue = group;
         }
 
-        [MenuItem("Tools/Aevareth/Project/Author Battle HUD Artwork")]
+        [MenuItem("Tools/Aevareth/Project/Verify Shared Battle Health Panels")]
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var healthPanel = AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath + "battle_monster_hp_panel.png");
-            if (healthPanel == null) throw new InvalidOperationException("The dedicated battle health panel is missing.");
+            var prefab = AssetDatabase.LoadAssetAtPath<MonsterHealthPanel>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/Shared/MonsterHealthPanel.prefab");
+            if (prefab == null) throw new InvalidOperationException("The shared monster health panel prefab is missing.");
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
             if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
@@ -447,29 +447,11 @@ namespace Aevareth.Editor
             {
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data = new SerializedObject(screen);
-                var buttons = new[] { "_itemButton", "_retreatButton", "_switchButton" }
-                    .Select(name => data.FindProperty(name).objectReferenceValue as Button).ToArray();
-                var view = screen.GetComponent<GildedBattleView>();
-                if (view == null || buttons.Any(button => button == null || button.GetComponent<Image>() == null))
-                    throw new InvalidOperationException("The authored battle controls are incomplete.");
-                var style = new SerializedObject(view);
-                var plates = new[] { "_enemyPlate", "_playerPlate" }
-                    .Select(name => style.FindProperty(name).objectReferenceValue as Image).ToArray();
-                if (plates.Any(plate => plate == null)) throw new InvalidOperationException("The authored monster plates are missing.");
-
-                foreach (var plate in plates)
-                {
-                    plate.sprite = healthPanel; plate.type = Image.Type.Sliced; plate.color = Color.white;
-                    plate.enabled = true; plate.raycastTarget = false;
-                    foreach (var image in plate.GetComponentsInChildren<Image>(true))
-                        if (image != plate) image.enabled = false;
-                }
-                var content = screen.transform.Find("Portrait Content");
-                var countFont = style.FindProperty("_headingFont").objectReferenceValue as Font;
-                foreach (string prefix in new[] { "Enemy", "Player" })
-                    GildedBattleView.AuthorHealthCount(content.Find(prefix + "Hp")?.GetComponent<Text>(), countFont);
-                EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+                var panels = new[] { "_enemyHealthPanel", "_playerHealthPanel" }
+                    .Select(name => data.FindProperty(name).objectReferenceValue as MonsterHealthPanel).ToArray();
+                if (panels.Any(panel => panel == null || PrefabUtility.GetCorrespondingObjectFromSource(panel) != prefab))
+                    throw new InvalidOperationException("Both battle health panels must use the shared monster health prefab.");
+                Debug.Log("Both battle health panels use the shared monster health prefab.");
             }
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }

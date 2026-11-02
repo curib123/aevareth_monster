@@ -39,10 +39,13 @@ namespace Aevareth.UI
         [Tooltip("Optional per-element ground contacts in the 1080 x 1920 arena. Missing entries retain the existing painting-specific placements.")]
         [SerializeField] private ElementGroundAnchor[] _elementGroundAnchors = Array.Empty<ElementGroundAnchor>();
         [Header("Compact health layout (1080 reference)")]
+        [SerializeField] private MonsterHealthPanel _enemyHealthPanel, _playerHealthPanel;
+        [SerializeField, Min(1f)] private float _healthPanelWidth = 720f, _healthPanelReferenceWidth = 777f, _healthPanelAspect = 777f / 156f;
         [SerializeField] private float _nameOffset=35f, _nameWidth=500f;
         [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
         [SerializeField] private float _healthCountOffset=252f, _healthCountWidth=120f;
         [Header("Lower battle layout (1080 reference)")]
+        [SerializeField] private float _playerHealthY = 650f;
         [SerializeField] private float _playerHealthCenterOffset=-95f, _playerNameY=530f, _playerBarY=480f;
         [SerializeField] private float _actionY=505f, _actionDiameter=120f;
         [SerializeField] private float _itemOffset=-450f, _retreatOffset=250f, _switchOffset=390f;
@@ -185,22 +188,29 @@ namespace Aevareth.UI
                 Mathf.Max(ground.y, end.y) + height + halfWidth * sin + 24f);
         }
 
-        private static void FitPresentation(RectTransform arena, RectTransform content, Vector2 size,
+        private void FitPresentation(RectTransform arena, RectTransform content, Vector2 size,
             Rect displayBounds, Rect fighters)
         {
             float scale = Mathf.Min(size.x / 1080f, size.y / 1760f);
             float padding = 24f;
             var names = new[] { "EnemyName", "Enemy HP Track", "EnemyHp" };
             float headerBottom = size.y, headerTop = 0f;
-            foreach (string name in names)
+            if (_enemyHealthPanel != null)
+            {
+                var rect = (RectTransform)_enemyHealthPanel.transform;
+                float halfHeight = rect.rect.height * Mathf.Abs(rect.localScale.y) * .5f;
+                headerBottom = Mathf.Min(headerBottom, rect.anchoredPosition.y - halfHeight);
+                headerTop = Mathf.Max(headerTop, rect.anchoredPosition.y + halfHeight);
+            }
+            else foreach (string name in names)
             {
                 RectTransform rect = content.Find(name) as RectTransform;
                 if (rect == null) continue;
                 headerBottom = Mathf.Min(headerBottom, rect.anchoredPosition.y - rect.rect.height * .5f);
                 headerTop = Mathf.Max(headerTop, rect.anchoredPosition.y + rect.rect.height * .5f);
             }
-            RectTransform playerName = content.Find("PlayerName") as RectTransform;
-            float bottom = playerName != null ? playerName.anchoredPosition.y + playerName.rect.height * .5f + padding : 661f * scale;
+            RectTransform playerName = _playerHealthPanel != null ? (RectTransform)_playerHealthPanel.transform : content.Find("PlayerName") as RectTransform;
+            float bottom = playerName != null ? playerName.anchoredPosition.y + playerName.rect.height * Mathf.Abs(playerName.localScale.y) * .5f + padding : 661f * scale;
             float lift = Mathf.Max(0f, size.y - 48f * scale - headerTop);
             // The cinematic zooms around the painting's centered pivot, then adds camera shake.
             float angle = .85f * Mathf.Deg2Rad;
@@ -237,7 +247,8 @@ namespace Aevareth.UI
             arena.localScale = Vector3.one * fit;
             arena.anchoredPosition = center;
             float shift = Mathf.Clamp(center.y + envelope.yMax * fit + padding * 2f - headerBottom, 0f, lift);
-            foreach (string name in names)
+            if (_enemyHealthPanel != null) ((RectTransform)_enemyHealthPanel.transform).anchoredPosition += Vector2.up * shift;
+            else foreach (string name in names)
             {
                 RectTransform rect = content.Find(name) as RectTransform;
                 if (rect != null) rect.anchoredPosition += Vector2.up * shift;
@@ -269,6 +280,20 @@ namespace Aevareth.UI
         private void LayoutIdentityControls(RectTransform root, Vector2 size, float scale, float itemLift)
         {
             float center = size.x * .5f;
+            if (_enemyHealthPanel != null && _playerHealthPanel != null)
+            {
+                float referenceWidth = Mathf.Max(1f, _healthPanelReferenceWidth);
+                float referenceHeight = referenceWidth / Mathf.Max(1f, _healthPanelAspect);
+                float panelScale = _healthPanelWidth * scale / referenceWidth;
+                var enemy = (RectTransform)_enemyHealthPanel.transform;
+                var player = (RectTransform)_playerHealthPanel.transform;
+                PortraitResponsiveLayout.Place(enemy, center, size.y - 165f * scale, referenceWidth, referenceHeight);
+                PortraitResponsiveLayout.Place(player, center + _playerHealthCenterOffset * scale,
+                    _playerHealthY * scale + itemLift, referenceWidth, referenceHeight);
+                enemy.localScale = player.localScale = Vector3.one * panelScale;
+                _enemyHealthPanel.ApplyLayout();_playerHealthPanel.ApplyLayout();
+                return;
+            }
             Place(root, "EnemyName", center + _nameOffset * scale, size.y - 140f * scale, _nameWidth * scale, 60f * scale);
             Place(root, "Enemy HP Track", center + _healthBarOffset * scale, size.y - 191f * scale, _healthBarWidth * scale, 44f * scale);
             Place(root, "EnemyHp", center + _healthCountOffset * scale, size.y - 191f * scale, _healthCountWidth * scale, 40f * scale);

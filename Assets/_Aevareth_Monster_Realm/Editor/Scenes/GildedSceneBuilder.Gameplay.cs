@@ -53,14 +53,22 @@ namespace Aevareth.Editor
         {
             var screen=canvas.GetComponent<BattleScreen>();var root=(RectTransform)canvas.transform.Find("Portrait Content");
             var style=canvas.GetComponent<GildedBattleView>();if(style==null)style=canvas.gameObject.AddComponent<GildedBattleView>();
+            var enemyHealth=Read<MonsterHealthPanel>(screen,"_enemyHealthPanel");var playerHealth=Read<MonsterHealthPanel>(screen,"_playerHealthPanel");
+            if((enemyHealth==null)!=(playerHealth==null))throw new InvalidOperationException("Both shared battle health panels are required.");
+            bool sharedHealth=enemyHealth!=null;
             var message=Read<Text>(screen,"_message");message.transform.SetParent(root,false);
-            RemoveOwned(root,"Gilded Enemy Readability","Gilded Player Readability","Gilded Battle Feedback");
-            var enemy=GildedArtBuilder.Surface("Gilded Enemy Readability",root);var player=GildedArtBuilder.Surface("Gilded Player Readability",root);
-            enemy.raycastTarget=player.raycastTarget=false;enemy.transform.SetSiblingIndex(1);player.transform.SetSiblingIndex(2);
+            RemoveOwned(root,"Gilded Battle Feedback");
+            Image enemy=null,player=null;
+            if(!sharedHealth)
+            {
+                RemoveOwned(root,"Gilded Enemy Readability","Gilded Player Readability");
+                enemy=GildedArtBuilder.Surface("Gilded Enemy Readability",root);player=GildedArtBuilder.Surface("Gilded Player Readability",root);
+                enemy.raycastTarget=player.raycastTarget=false;enemy.transform.SetSiblingIndex(1);player.transform.SetSiblingIndex(2);
+            }
             var feedback=GildedArtBuilder.Surface("Gilded Battle Feedback",root);feedback.raycastTarget=false;message.transform.SetParent(feedback.transform,false);
             feedback.transform.SetSiblingIndex(root.Find("Battle Result Content").GetSiblingIndex());
             SanctuaryUi.Region(message.rectTransform,.025f,.04f,.975f,.96f);GildedArtBuilder.Format(message,24);
-            Set(style,"_content",root);Set(style,"_enemyPlate",enemy);Set(style,"_playerPlate",player);Set(style,"_feedbackPlate",feedback);
+            Set(style,"_content",root);if(!sharedHealth){Set(style,"_enemyPlate",enemy);Set(style,"_playerPlate",player);}Set(style,"_feedbackPlate",feedback);
             Set(style,"_paper",GildedArtBuilder.Sprite("Paper"));Set(style,"_button",GildedArtBuilder.Sprite("CleanButton"));Set(style,"_headingFont",GildedArtBuilder.Heading);
             Set(style,"_capture",Read<Button>(screen,"_captureButton"));Set(style,"_retreat",Read<Button>(screen,"_retreatButton"));Set(style,"_message",message);
             var result=Read<GameObject>(screen,"_resultPanel");

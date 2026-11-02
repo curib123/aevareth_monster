@@ -206,8 +206,11 @@ namespace Aevareth.Tests.EditMode
                     "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset"));
                 var content = screen.transform.Find("Portrait Content");
                 Assert.That(Managed(screen, "_background"), Is.SameAs(InScene<Image>(scene).Single(image => image.name == "Battle Environment")));
-                Assert.That(Managed(screen, "_enemyName"), Is.SameAs(content.Find("EnemyName").GetComponent<Text>()));
-                Assert.That(Managed(screen, "_playerName"), Is.SameAs(content.Find("PlayerName").GetComponent<Text>()));
+                var enemy=content.Find("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
+                var player=content.Find("Player Health Panel").GetComponent<MonsterHealthPanel>();
+                Assert.That(Managed(screen, "_enemyHealthPanel"), Is.SameAs(enemy));
+                Assert.That(Managed(screen, "_playerHealthPanel"), Is.SameAs(player));
+                Assert.That(enemy.NameLabel,Is.Not.Null);Assert.That(player.NameLabel,Is.Not.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

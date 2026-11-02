@@ -17,19 +17,21 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return OpenWildBattle(MapElement.Grass);
             var battle=CurrentBattleScreen();
-            var enemy=FindComponent<Image>("Enemy Element Badge");
-            var player=FindComponent<Image>("Player Element Badge");
+            var enemyPanel=FindObject("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
+            var playerPanel=FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>();
+            Assert.That(enemyPanel,Is.Not.Null);Assert.That(playerPanel,Is.Not.Null);
+            var enemy=enemyPanel.ElementIcon;
+            var player=playerPanel.ElementIcon;
             Assert.That(enemy.enabled&&player.enabled,Is.True);
             Assert.That(enemy.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.EnemyElement).ToLowerInvariant()));
             Assert.That(player.sprite.name,Is.EqualTo("element_"+Elements.DisplayName(battle.State.PlayerElement).ToLowerInvariant()));
             Assert.That(enemy.raycastTarget||player.raycastTarget,Is.False);
             Canvas.ForceUpdateCanvases();
-            foreach(var pair in new[]{(prefix:"Enemy",icon:enemy),(prefix:"Player",icon:player)})
+            foreach(var pair in new[]{(prefix:"Enemy",panel:enemyPanel),(prefix:"Player",panel:playerPanel)})
             {
-                var plate=FindImage("Gilded "+pair.prefix+" Readability").rectTransform;
-                var name=FindText(pair.prefix+"Name");
-                Assert.That(name.alignment,Is.EqualTo(TextAnchor.MiddleLeft));
-                var corners=new Vector3[4];pair.icon.rectTransform.GetWorldCorners(corners);
+                var plate=(RectTransform)pair.panel.transform;
+                Assert.That(pair.panel.ElementIcon.transform.IsChildOf(pair.panel.NameLabel.transform),Is.True,pair.prefix);
+                var corners=new Vector3[4];pair.panel.ElementIcon.rectTransform.GetWorldCorners(corners);
                 foreach(var corner in corners)
                 {
                     Vector2 point=plate.InverseTransformPoint(corner);

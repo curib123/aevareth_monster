@@ -16,6 +16,199 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Home/home-hp-plaque.png";
+        private const string BattleScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
+        private const string SharedFolder = "Assets/_Aevareth_Monster_Realm/Prefabs/UI/Shared";
+        private const string SharedPrefab = SharedFolder + "/MonsterHealthPanel.prefab";
+
+        /// <summary>Converts the saved Home plaque into one shared, authored health presentation.</summary>
+        [MenuItem("Tools/Aevareth/Project/Share Monster Health Panel")]
+        public static void ShareMonsterHealthPanel()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (AssetDatabase.LoadMainAssetAtPath(SharedPrefab) != null)
+                throw new InvalidOperationException("The shared health panel already exists; edit the prefab directly.");
+            string[] paths = { ScenePath, BattleScenePath };
+            var scenes = new Scene[paths.Length]; var opened = new bool[paths.Length];
+            GameObject temporary = null;
+            try
+            {
+                for (int i = 0; i < paths.Length; i++)
+                {
+                    scenes[i] = SceneManager.GetSceneByPath(paths[i]);
+                    opened[i] = !scenes[i].IsValid() || !scenes[i].isLoaded;
+                    if (opened[i]) scenes[i] = EditorSceneManager.OpenScene(paths[i], OpenSceneMode.Additive);
+                }
+                var hub = scenes[0].GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).Single();
+                var home = hub.GetComponent<HomeScreen>(); var homeLayout = hub.GetComponent<HomeLayout>();
+                var hubData = new SerializedObject(hub); var homeData = new SerializedObject(home);
+                var plate = hubData.FindProperty("_nameplate").objectReferenceValue as RectTransform;
+                var oldName = homeData.FindProperty("_starterName").objectReferenceValue as Text;
+                var oldLevel = hubData.FindProperty("_gildedLevel").objectReferenceValue as Text;
+                var oldHealth = hubData.FindProperty("_gildedHealth").objectReferenceValue as Text;
+                var oldElement = hubData.FindProperty("_gildedElement").objectReferenceValue as Image;
+                var oldFill = hubData.FindProperty("_hpFill").objectReferenceValue as Image;
+                var oldArt = plate != null ? plate.Find("Home HP Plaque")?.GetComponent<Image>() : null;
+                var oldTrack = plate != null ? plate.Find("Home HP Track") as RectTransform : null;
+                if (plate == null || plate.GetComponent<Button>() == null || homeLayout == null || oldName == null ||
+                    oldLevel == null || oldHealth == null || oldElement == null || oldFill == null || oldArt == null || oldTrack == null ||
+                    !oldName.transform.IsChildOf(plate) || !oldLevel.transform.IsChildOf(plate) ||
+                    !oldHealth.transform.IsChildOf(plate) || !oldElement.transform.IsChildOf(plate) || !oldFill.transform.IsChildOf(oldTrack) ||
+                    new SerializedObject(homeLayout).FindProperty("_starterName").objectReferenceValue != oldName.rectTransform ||
+                    hubData.FindProperty("_monsterHealthPanel").objectReferenceValue != null)
+                    throw new InvalidOperationException("Home's original health panel bindings are incomplete.");
+                var elements = hubData.FindProperty("_gildedElements");
+                if (elements == null || elements.arraySize != Elements.All.Count ||
+                    Enumerable.Range(0, elements.arraySize).Any(index => elements.GetArrayElementAtIndex(index).objectReferenceValue == null))
+                    throw new InvalidOperationException("Home's elemental icon bindings are incomplete.");
+
+                var screen = scenes[1].GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var stage = screen.GetComponent<BattleStageLayout>(); var gilded = screen.GetComponent<GildedBattleView>();
+                var content = screen.transform.Find("Portrait Content") as RectTransform;
+                if (stage == null || gilded == null || content == null || content.Find("Enemy Health Panel") != null || content.Find("Player Health Panel") != null)
+                    throw new InvalidOperationException("The existing Battle health presentation is incomplete or already migrated.");
+                string[] oldNames = { "EnemyName", "PlayerName", "EnemyHp", "PlayerHp", "Enemy HP Track", "Player HP Track", "Gilded Enemy Readability", "Gilded Player Readability" };
+                var oldBattle = oldNames.Select(name => content.Find(name)).ToArray();
+                if (oldBattle.Any(item => item == null)) throw new InvalidOperationException("The original Battle health objects are incomplete.");
+                var screenData = new SerializedObject(screen); var stageData = new SerializedObject(stage); var gildedData = new SerializedObject(gilded);
+                string[] screenOldFields = { "_enemyName", "_playerName", "_enemyHp", "_playerHp", "_enemyHpFill", "_playerHpFill", "_enemyElementIcon", "_playerElementIcon" };
+                foreach (string field in screenOldFields)
+                    if (screenData.FindProperty(field) == null || screenData.FindProperty(field).objectReferenceValue == null)
+                        throw new InvalidOperationException("The original Battle binding is missing: " + field);
+                foreach (string field in new[] { "_enemyHealthPanel", "_playerHealthPanel" })
+                    if (screenData.FindProperty(field) == null || stageData.FindProperty(field) == null ||
+                        screenData.FindProperty(field).objectReferenceValue != null || stageData.FindProperty(field).objectReferenceValue != null)
+                        throw new InvalidOperationException("The shared Battle bindings are incomplete or already set: " + field);
+                foreach (string field in new[] { "_enemyPlate", "_playerPlate" })
+                    if (gildedData.FindProperty(field) == null || gildedData.FindProperty(field).objectReferenceValue == null)
+                        throw new InvalidOperationException("The original Battle plate binding is missing: " + field);
+                VerifyBattleReferences(scenes[1], oldBattle, screen, gilded, screenOldFields);
+
+                if (!AssetDatabase.IsValidFolder(SharedFolder))
+                    AssetDatabase.CreateFolder("Assets/_Aevareth_Monster_Realm/Prefabs/UI", "Shared");
+                temporary = new GameObject("Monster Health Panel", typeof(RectTransform), typeof(MonsterHealthPanel));
+                SceneManager.MoveGameObjectToScene(temporary, scenes[0]); temporary.layer = plate.gameObject.layer;
+                var tempRect = (RectTransform)temporary.transform; tempRect.sizeDelta = new Vector2(777f, 156f);
+                var art = CloneVisual(oldArt.gameObject, tempRect).GetComponent<Image>();
+                var name = CloneVisual(oldName.gameObject, tempRect).GetComponent<Text>();
+                var level = CloneVisual(oldLevel.gameObject, tempRect).GetComponent<Text>();
+                var health = CloneVisual(oldHealth.gameObject, tempRect).GetComponent<Text>();
+                var element = CloneVisual(oldElement.gameObject, name.transform).GetComponent<Image>();
+                var iconRect = element.rectTransform; iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(.5f, .5f);
+                iconRect.anchoredPosition = new Vector2(-80f, 0f); iconRect.sizeDelta = new Vector2(40f, 40f);
+                var track = CloneVisual(oldTrack.gameObject, tempRect).transform;
+                var fill = track.Find("Home HP Fill")?.GetComponent<Image>();
+                if (fill == null) throw new InvalidOperationException("The cloned Home HP fill is missing.");
+                var prefabData = new SerializedObject(temporary.GetComponent<MonsterHealthPanel>());
+                prefabData.FindProperty("_name").objectReferenceValue = name;
+                prefabData.FindProperty("_level").objectReferenceValue = level;
+                prefabData.FindProperty("_health").objectReferenceValue = health;
+                prefabData.FindProperty("_fill").objectReferenceValue = fill;
+                prefabData.FindProperty("_elementIcon").objectReferenceValue = element;
+                var prefabElements = prefabData.FindProperty("_elements"); prefabElements.arraySize = elements.arraySize;
+                for (int i = 0; i < elements.arraySize; i++) prefabElements.GetArrayElementAtIndex(i).objectReferenceValue = elements.GetArrayElementAtIndex(i).objectReferenceValue;
+                prefabData.ApplyModifiedPropertiesWithoutUndo();
+                var prefab = PrefabUtility.SaveAsPrefabAsset(temporary, SharedPrefab, out bool saved);
+                if (!saved || prefab == null) throw new InvalidOperationException("Could not create the shared monster health prefab.");
+                UnityEngine.Object.DestroyImmediate(temporary); temporary = null;
+
+                var homePanel = InstantiateHealth(prefab, plate, "Monster Health Panel");
+                var homePanelData = new SerializedObject(homePanel);
+                var newName = (Text)homePanelData.FindProperty("_name").objectReferenceValue;
+                homeData.FindProperty("_starterName").objectReferenceValue = newName;
+                hubData.FindProperty("_monsterHealthPanel").objectReferenceValue = homePanel;
+                hubData.FindProperty("_gildedLevel").objectReferenceValue = homePanelData.FindProperty("_level").objectReferenceValue;
+                hubData.FindProperty("_gildedHealth").objectReferenceValue = homePanelData.FindProperty("_health").objectReferenceValue;
+                hubData.FindProperty("_gildedElement").objectReferenceValue = homePanelData.FindProperty("_elementIcon").objectReferenceValue;
+                hubData.FindProperty("_hpFill").objectReferenceValue = homePanelData.FindProperty("_fill").objectReferenceValue;
+                var layoutData = new SerializedObject(homeLayout); layoutData.FindProperty("_starterName").objectReferenceValue = newName.rectTransform;
+                homeData.ApplyModifiedPropertiesWithoutUndo(); hubData.ApplyModifiedPropertiesWithoutUndo(); layoutData.ApplyModifiedPropertiesWithoutUndo();
+                plate.GetComponent<Button>().targetGraphic = homePanel.transform.Find("Home HP Plaque").GetComponent<Image>();
+                foreach (var item in new UnityEngine.Object[] { oldName.gameObject, oldLevel.gameObject, oldHealth.gameObject, oldElement.gameObject, oldArt.gameObject, oldTrack.gameObject })
+                    Undo.DestroyObjectImmediate(item);
+
+                var enemy = InstantiateHealth(prefab, content, "Enemy Health Panel");
+                var player = InstantiateHealth(prefab, content, "Player Health Panel");
+                screenData.FindProperty("_enemyHealthPanel").objectReferenceValue = enemy;
+                screenData.FindProperty("_playerHealthPanel").objectReferenceValue = player;
+                stageData.FindProperty("_enemyHealthPanel").objectReferenceValue = enemy;
+                stageData.FindProperty("_playerHealthPanel").objectReferenceValue = player;
+                stageData.FindProperty("_healthPanelWidth").floatValue = 720f;
+                stageData.FindProperty("_playerHealthY").floatValue = 650f;
+                foreach (string field in screenOldFields) screenData.FindProperty(field).objectReferenceValue = null;
+                gildedData.FindProperty("_enemyPlate").objectReferenceValue = null;
+                gildedData.FindProperty("_playerPlate").objectReferenceValue = null;
+                screenData.ApplyModifiedPropertiesWithoutUndo(); stageData.ApplyModifiedPropertiesWithoutUndo(); gildedData.ApplyModifiedPropertiesWithoutUndo();
+                foreach (var item in oldBattle) Undo.DestroyObjectImmediate(item.gameObject);
+                EditorSceneManager.MarkSceneDirty(scenes[0]); EditorSceneManager.MarkSceneDirty(scenes[1]);
+                if (!EditorSceneManager.SaveScene(scenes[0]) || !EditorSceneManager.SaveScene(scenes[1]))
+                    throw new InvalidOperationException("Could not save the shared health presentation scenes.");
+                AssetDatabase.SaveAssets();
+            }
+            finally
+            {
+                if (temporary != null) UnityEngine.Object.DestroyImmediate(temporary);
+                for (int i = scenes.Length - 1; i >= 0; i--)
+                    if (opened[i] && scenes[i].IsValid() && scenes[i].isLoaded) EditorSceneManager.CloseScene(scenes[i], true);
+            }
+        }
+
+        private static GameObject CloneVisual(GameObject source, Transform parent)
+        {
+            var clone = UnityEngine.Object.Instantiate(source, parent, false); clone.name = source.name; return clone;
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Fit Shared Battle Health Panels")]
+        public static void FitSharedBattleHealthPanels()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(BattleScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(BattleScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var data = new SerializedObject(stage);
+                if (data.FindProperty("_enemyHealthPanel").objectReferenceValue == null ||
+                    data.FindProperty("_playerHealthPanel").objectReferenceValue == null)
+                    throw new InvalidOperationException("Both shared Battle health panels are required.");
+                var width = data.FindProperty("_healthPanelWidth");
+                var playerY = data.FindProperty("_playerHealthY");
+                if (width == null || playerY == null) throw new InvalidOperationException("The shared Battle health layout settings are missing.");
+                if (Mathf.Approximately(width.floatValue, 720f) && Mathf.Approximately(playerY.floatValue, 650f)) return;
+                Undo.RecordObject(stage, "Fit Shared Battle Health Panels");
+                width.floatValue = 720f; playerY.floatValue = 650f; data.ApplyModifiedProperties();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Battle health layout.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static MonsterHealthPanel InstantiateHealth(GameObject prefab, Transform parent, string name)
+        {
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent); instance.name = name;
+            var rect = (RectTransform)instance.transform; rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero; rect.localScale = Vector3.one;
+            return instance.GetComponent<MonsterHealthPanel>();
+        }
+
+        private static void VerifyBattleReferences(Scene scene, Transform[] old, BattleScreen screen, GildedBattleView gilded, string[] screenFields)
+        {
+            foreach (var component in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)))
+            {
+                if (component == null || old.Any(item => component.transform.IsChildOf(item))) continue;
+                var data = new SerializedObject(component); var property = data.GetIterator();
+                while (property.Next(true))
+                {
+                    if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
+                    var target = property.objectReferenceValue;
+                    var transform = target is GameObject go ? go.transform : (target as Component)?.transform;
+                    if (transform == null || !old.Any(item => transform.IsChildOf(item))) continue;
+                    if (component == screen && screenFields.Contains(property.propertyPath)) continue;
+                    if (component == gilded && (property.propertyPath == "_enemyPlate" || property.propertyPath == "_playerPlate")) continue;
+                    throw new InvalidOperationException(component.name + " still references an old battle health object via " + property.propertyPath);
+                }
+            }
+        }
 
         [MenuItem("Tools/Aevareth/Project/Author Home Sleeping Sprite Bounds")]
         public static void AuthorSleepBounds()
@@ -128,6 +321,8 @@ namespace Aevareth.Editor
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (AssetDatabase.LoadMainAssetAtPath(SharedPrefab) != null)
+                throw new InvalidOperationException("The Home health presentation is shared; edit the shared prefab instead.");
             var importer = AssetImporter.GetAtPath(ArtPath) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The dedicated Home health plaque is missing.");
             if (importer.textureType != TextureImporterType.Sprite || !importer.alphaIsTransparency || importer.mipmapEnabled)

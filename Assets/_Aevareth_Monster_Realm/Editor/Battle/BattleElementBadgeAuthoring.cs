@@ -16,6 +16,13 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
 
+        private static void RequireLegacyHealth(SerializedObject data)
+        {
+            if (data.FindProperty("_enemyHealthPanel").objectReferenceValue != null ||
+                data.FindProperty("_playerHealthPanel").objectReferenceValue != null)
+                throw new InvalidOperationException("Battle uses the shared MonsterHealthPanel prefab. Edit that prefab instead of the legacy battle health controls.");
+        }
+
         [MenuItem("Tools/Aevareth/Battle/Arrange Compact Battle Controls")]
         public static void ArrangeCompactBattleControls()
         {
@@ -192,6 +199,7 @@ namespace Aevareth.Editor
             {
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data = new SerializedObject(screen);
+                RequireLegacyHealth(data);
                 var enemyName = (Text)data.FindProperty("_enemyName").objectReferenceValue;
                 var playerName = (Text)data.FindProperty("_playerName").objectReferenceValue;
                 if (enemyName == null || playerName == null) throw new InvalidOperationException("The authored battle name labels are missing.");
@@ -220,6 +228,7 @@ namespace Aevareth.Editor
             {
                 var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data=new SerializedObject(screen);
+                RequireLegacyHealth(data);
                 var stage=screen.GetComponent<BattleStageLayout>();
                 var view=screen.GetComponent<GildedBattleView>();
                 var content=screen.transform.Find("Portrait Content") as RectTransform;
@@ -250,6 +259,7 @@ namespace Aevareth.Editor
             {
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data = new SerializedObject(screen);
+                RequireLegacyHealth(data);
                 var icons = new[] { "_enemyElementIcon", "_playerElementIcon" }
                     .Select(field => data.FindProperty(field).objectReferenceValue as Image).ToArray();
                 var names = new[] { "Enemy Element Socket", "Player Element Socket" };

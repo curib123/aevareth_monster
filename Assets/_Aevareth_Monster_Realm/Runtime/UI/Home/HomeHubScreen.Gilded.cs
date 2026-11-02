@@ -9,6 +9,7 @@ namespace Aevareth.UI
         [SerializeField] private GildedLayout _gildedLayout;
         [SerializeField] private Text _gildedLevel, _gildedHealth, _gildedCondition;
         [SerializeField] private Image _gildedElement;
+        [SerializeField] private MonsterHealthPanel _monsterHealthPanel;
         [SerializeField] private Text _gildedQuestTitle,_gildedQuestGoal;
         [SerializeField] private Image _gildedConditionBackground;
         [SerializeField] private Sprite[] _gildedElements;
@@ -20,7 +21,9 @@ namespace Aevareth.UI
             _gildedLayout.SetReferencePlacement(_quest, new Rect(32, 1258, 877, 112));
             _gildedLayout.SetReferencePlacement(_continueButton != null ? (RectTransform)_continueButton.transform : null,
                 new Rect(32, 1386, 877, 106));
-            _gildedLayout.ApplyLayout(); ApplyHeroLayout();
+            _gildedLayout.ApplyLayout();
+            if(_monsterHealthPanel!=null)_monsterHealthPanel.ApplyLayout();
+            ApplyHeroLayout();
             if(_collection!=null)
             {
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_collection);
@@ -47,8 +50,12 @@ namespace Aevareth.UI
         {
             if (_gildedLayout == null || monster == null) return;
             int current = world.Progress.GetMonsterHp(monster), maximum = world.Progress.GetMonsterStats(monster).MaxHp;
-            if (_gildedLevel != null) _gildedLevel.text = "Lv. " + world.Progress.GetMonsterLevel(monster.Id);
-            if (_gildedHealth != null) _gildedHealth.text = current + "/" + maximum + " HP";
+            if (_monsterHealthPanel != null) _monsterHealthPanel.Bind(monster, world.Progress.GetMonsterLevel(monster.Id), current, maximum);
+            else
+            {
+                if (_gildedLevel != null) _gildedLevel.text = "Lv. " + world.Progress.GetMonsterLevel(monster.Id);
+                if (_gildedHealth != null) _gildedHealth.text = current + "/" + maximum + " HP";
+            }
             if (_gildedCondition != null) _gildedCondition.text = world.IsMonsterInBattle(monster.Id) ? "In battle" : _heroSleeping ? "Sleeping" : "Ready";
             if(_gildedConditionBackground!=null)_gildedConditionBackground.color=_heroSleeping?new Color(.64f,.75f,.77f):new Color(.67f,.78f,.52f);
             string objective=world.GetQuestObjective();int divider=objective.IndexOf(" — ",System.StringComparison.Ordinal);
@@ -63,7 +70,7 @@ namespace Aevareth.UI
                 _gildedQuestGoal.resizeTextMinSize=32;
             }
             int element = (int)monster.Element;
-            if (_gildedElement != null && _gildedElements != null && element < _gildedElements.Length)
+            if (_monsterHealthPanel == null && _gildedElement != null && _gildedElements != null && element >= 0 && element < _gildedElements.Length)
             { _gildedElement.sprite = _gildedElements[element]; _gildedElement.color = MapElementGraphic.ElementColor(monster.Element); }
         }
     }

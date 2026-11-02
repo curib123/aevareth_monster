@@ -253,12 +253,20 @@ namespace Aevareth.Tests.EditMode
             var cinematic = canvas.gameObject.AddComponent<BattleCinematicPlayer>();
             cinematic.Configure(null, arena, arena, false);
             Assign(cinematic, "_feedback", feedback);
-            string[] names = { "EnemyName", "PlayerName", "Enemy HP Track", "Player HP Track", "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton", "Battle Skill Panel" };
+            string[] names = { "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton", "Battle Skill Panel" };
             foreach (string name in names) CreateRect(name, content, Vector2.one);
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/Shared/MonsterHealthPanel.prefab");
+            Assert.That(prefab,Is.Not.Null,"The battle layout uses the authored shared health panel.");
+            var enemyPanel=Object.Instantiate(prefab,content,false);enemyPanel.name="Enemy Health Panel";
+            var playerPanel=Object.Instantiate(prefab,content,false);playerPanel.name="Player Health Panel";
+            Assign(layout,"_enemyHealthPanel",enemyPanel.GetComponent("MonsterHealthPanel"));
+            Assign(layout,"_playerHealthPanel",playerPanel.GetComponent("MonsterHealthPanel"));
             try
             {
                 layout.Configure(null, monster, monster);
                 foreach (string name in names) AssertInside((RectTransform)content.Find(name), content.rect.size);
+                AssertInside((RectTransform)enemyPanel.transform,content.rect.size);
+                AssertInside((RectTransform)playerPanel.transform,content.rect.size);
                 var items = (RectTransform)content.Find("BattleItemsButton");
                 Assert.That(items.rect.height, Is.GreaterThanOrEqualTo(120f));
                 Assert.That(layout.PlayerGround, Is.EqualTo(new Vector2(315f, 835f)));
@@ -278,7 +286,7 @@ namespace Aevareth.Tests.EditMode
                     AssertBattleFeedbackEnvelope(cinematic, layout, content, feedback, enemy, player);
                 }
                 layout.Configure(null, monster, monster);
-                var enemyName = (RectTransform)content.Find("EnemyName");
+                var enemyName = (RectTransform)enemyPanel.transform;
                 float oldScale = Mathf.Min(width, height * 1080f / 1760f) / 1080f;
                 float authoredOffset = (enemyName.anchoredPosition.x - width * .5f) / oldScale;
                 content.sizeDelta = new Vector2(width, height + 300f);

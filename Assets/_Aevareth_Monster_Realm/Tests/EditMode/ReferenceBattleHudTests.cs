@@ -122,52 +122,43 @@ namespace Aevareth.Tests.EditMode
                 stage.RefreshItemDrawerLayout();
                 screen.GetComponent<GildedBattleView>().Apply();
                 Canvas.ForceUpdateCanvases();
-                var serialized=new SerializedObject(screen);
-                foreach(var pair in new[]{(prefix:"Enemy",field:"_enemyElementIcon"),(prefix:"Player",field:"_playerElementIcon")})
+                foreach(var prefix in new[]{"Enemy","Player"})
                 {
-                    var icon=(Image)serialized.FindProperty(pair.field).objectReferenceValue;
-                    var name=content.Find(pair.prefix+"Name").GetComponent<Text>();
-                    var socket=name.transform.Find(pair.prefix+" Element Socket")?.GetComponent<Image>();
-                    var plate=(RectTransform)content.Find("Gilded "+pair.prefix+" Readability");
-                    var bar=(RectTransform)content.Find(pair.prefix+" HP Track");
-                    var count=(RectTransform)content.Find(pair.prefix+"Hp");
+                    var panel=HealthPanel(content,prefix);
+                    var icon=PanelField<Image>(panel,"_elementIcon");
+                    var name=PanelField<Text>(panel,"_name");
+                    var plate=(RectTransform)panel.transform;
+                    var bar=(RectTransform)PanelField<Image>(panel,"_fill").transform.parent;
+                    var count=PanelField<Text>(panel,"_health").rectTransform;
                     Rect frame=Bounds(content,plate), badge=Bounds(content,icon.rectTransform), label=Bounds(content,name.rectTransform);
                     Rect hp=Bounds(content,bar), number=Bounds(content,count);
-                    Assert.That(name.alignment,Is.EqualTo(TextAnchor.MiddleLeft),pair.prefix+" name is left aligned.");
-                    Assert.That(icon.sprite,Is.Not.Null,pair.prefix+" element sprite remains bound.");
-                    Assert.That(socket,Is.Not.Null,pair.prefix+" has an authored circular element socket.");
-                    Assert.That(socket.sprite,Is.SameAs(CommerceUiTheme.Load().Circle));
-                    Assert.That(socket.raycastTarget,Is.False);
-                    Assert.That(socket.transform.GetSiblingIndex(),Is.LessThan(icon.transform.GetSiblingIndex()));
-                    Rect socketBounds=Bounds(content,socket.rectTransform);
-                    Assert.That(socketBounds.width,Is.EqualTo(socketBounds.height).Within(.1f));
-                    Assert.That(socketBounds.center.x,Is.EqualTo(badge.center.x).Within(.1f));
-                    Assert.That(socketBounds.center.y,Is.EqualTo(badge.center.y).Within(.1f));
-                    Assert.That(badge.xMin,Is.GreaterThanOrEqualTo(frame.xMin),pair.prefix+" element stays inside its plate.");
-                    Assert.That(badge.xMax,Is.LessThanOrEqualTo(label.xMin+.1f),pair.prefix+" element sits left of the name.");
+                    Assert.That(icon.sprite,Is.Not.Null,prefix+" element sprite remains bound.");
+                    Assert.That(icon.raycastTarget,Is.False,prefix);
+                    Assert.That(icon.transform.IsChildOf(name.transform),Is.True,prefix+" element stays beside its name.");
+                    SharedMonsterHealthPanelTests.AssertIconBesideName(panel);
+                    Assert.That(badge.width,Is.EqualTo(badge.height).Within(.1f),prefix+" element is circular.");
+                    Assert.That(badge.xMin,Is.GreaterThanOrEqualTo(frame.xMin),prefix+" element stays inside its plate.");
+                    Assert.That(badge.xMax,Is.LessThanOrEqualTo(frame.xMax+.1f));
                     Assert.That(badge.yMin,Is.GreaterThanOrEqualTo(frame.yMin-.1f));
                     Assert.That(badge.yMax,Is.LessThanOrEqualTo(frame.yMax+.1f));
                     Assert.That(label.xMax,Is.LessThanOrEqualTo(frame.xMax+.1f));
                     Assert.That(hp.xMin,Is.GreaterThanOrEqualTo(frame.xMin));
                     Assert.That(number.xMax,Is.LessThanOrEqualTo(frame.xMax));
                     Assert.That(number.xMin,Is.GreaterThan(hp.xMax));
-                    Assert.That(frame.xMax-number.xMax,Is.GreaterThanOrEqualTo(frame.width*35f/550f-.1f),
-                        pair.prefix+" HP count must clear the plate's angled right edge.");
                     var countText=count.GetComponent<Text>();
-                    Assert.That(countText.resizeTextForBestFit,Is.True);
                     foreach(string value in new[]{"72 / 72","9999 / 9999"})
                     {
                         var settings=countText.GetGenerationSettings(new Vector2(0f,count.rect.height));
-                        settings.fontSize=countText.resizeTextMinSize;
+                        settings.fontSize=countText.resizeTextForBestFit?countText.resizeTextMinSize:countText.fontSize;
                         settings.resizeTextForBestFit=false;
                         settings.horizontalOverflow=HorizontalWrapMode.Overflow;
                         float required=new TextGenerator().GetPreferredWidth(value,settings)/countText.pixelsPerUnit;
-                        Assert.That(required,Is.LessThanOrEqualTo(count.rect.width),pair.prefix+" HP count must fit at its minimum readable font size: "+value);
+                        Assert.That(required,Is.LessThanOrEqualTo(count.rect.width),prefix+" HP count must fit at its minimum readable font size: "+value);
                     }
                     Assert.That(frame.width,Is.LessThan(Bounds(content,(RectTransform)content.Find("Battle Skill Panel")).width*.8f));
                 }
                 Rect skills=Bounds(content,(RectTransform)content.Find("Battle Skill Panel"));
-                Rect playerPlate=Bounds(content,(RectTransform)content.Find("Gilded Player Readability"));
+                Rect playerPlate=Bounds(content,(RectTransform)HealthPanel(content,"Player").transform);
                 var actions=new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton"}
                     .Select(name=>Bounds(content,(RectTransform)content.Find(name))).ToArray();
                 Assert.That(content.Find("BattleCaptureButton"),Is.Null);
@@ -178,8 +169,6 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(action.Overlaps(skills),Is.False,"Actions must clear the skill cards.");
                     Assert.That(action.width,Is.EqualTo(action.height).Within(.1f));
                 }
-                Assert.That(actions[0].xMax,Is.LessThan(playerPlate.xMin));
-                Assert.That(actions[1].xMin,Is.GreaterThan(playerPlate.xMax));
                 Assert.That(actions[2].xMin,Is.GreaterThan(actions[1].xMax));
                 Assert.That(skills.yMin,Is.LessThan(skills.height*.1f),"The grid uses the reclaimed bottom space.");
                 var card0=(RectTransform)content.Find("Battle Skill Panel/BattleMoveButton0");
@@ -236,12 +225,13 @@ namespace Aevareth.Tests.EditMode
                     AssertInside(content, (RectTransform)content.Find(action));
                 foreach (string prefix in new[] { "Enemy", "Player" })
                 {
-                    var track = (RectTransform)content.Find(prefix + " HP Track");
-                    var count = (RectTransform)content.Find(prefix + "Hp");
-                    Assert.That(count.anchoredPosition.y, Is.EqualTo(track.anchoredPosition.y).Within(.01f), prefix);
+                    var panel=HealthPanel(content,prefix);
+                    var track=(RectTransform)PanelField<Image>(panel,"_fill").transform.parent;
+                    var count=PanelField<Text>(panel,"_health").rectTransform;
+                    Assert.That(Bounds(content,count).center.y, Is.EqualTo(Bounds(content,track).center.y).Within(2f), prefix);
                     Assert.That(Bounds(content, count).xMin, Is.GreaterThan(Bounds(content, track).xMax), prefix);
                 }
-                AssertInside(content, (RectTransform)content.Find("PlayerName"));
+                AssertInside(content, (RectTransform)HealthPanel(content,"Player").transform);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -264,7 +254,7 @@ namespace Aevareth.Tests.EditMode
                 stage.GetComponent<GildedBattleView>().ApplyHealthPlates();
                 Canvas.ForceUpdateCanvases();
                 foreach(string name in new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton",
-                    "Battle Skill Panel","Gilded Player Readability","Gilded Enemy Readability"})
+                    "Battle Skill Panel","Player Health Panel","Enemy Health Panel"})
                 {
                     Rect bounds=Bounds(canvas,(RectTransform)content.Find(name));
                     Assert.That(bounds.xMin,Is.GreaterThanOrEqualTo(safe.xMin-.1f),name);
@@ -272,7 +262,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(bounds.yMin,Is.GreaterThanOrEqualTo(safe.yMin-.1f),name);
                     Assert.That(bounds.yMax,Is.LessThanOrEqualTo(safe.yMax+.1f),name);
                 }
-                var plate=Bounds(content,(RectTransform)content.Find("Gilded Player Readability"));
+                var plate=Bounds(content,(RectTransform)HealthPanel(content,"Player").transform);
                 var skills=Bounds(content,(RectTransform)content.Find("Battle Skill Panel"));
                 foreach(string action in new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton"})
                 {
@@ -296,8 +286,15 @@ namespace Aevareth.Tests.EditMode
                 var actions = new[] { "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton" };
                 var paths = new[] { "Art/UI/Generated/Icons/Navigation/nav_bag.png", "Art/UI/Battle/battle_action_retreat_icon.png", "Art/UI/Battle/battle_action_switch_icon.png" };
                 var expected = paths.Select(path => AssetDatabase.LoadAssetAtPath<Sprite>(Root + path)).ToArray();
-                var hpPanel = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Battle/battle_monster_hp_panel.png");
-                Assert.That(hpPanel, Is.Not.Null);
+                var hpPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/Shared/MonsterHealthPanel.prefab");
+                Assert.That(hpPrefab, Is.Not.Null);
+                var source = hpPrefab.GetComponent("MonsterHealthPanel");
+                Assert.That(source, Is.Not.Null);
+                var sourcePlaque=hpPrefab.transform.Find("Home HP Plaque")?.GetComponent<Image>();
+                Assert.That(sourcePlaque,Is.Not.Null,"The shared Home plaque artwork is authored.");
+                var hpSprite = sourcePlaque.sprite;
+                var sourceFill = PanelField<Image>(source,"_fill");
+                var sourceHealth = PanelField<Text>(source,"_health");
                 Assert.That(expected, Has.All.Not.Null);
                 AevarethUiSkin.Apply(screen.transform, theme);
                 AevarethUiSkin.Apply(screen.transform, theme);
@@ -305,9 +302,6 @@ namespace Aevareth.Tests.EditMode
                     "BattleSoundButton", "BattleMotionButton", "Battle Message Panel" })
                     Assert.That(content.Find(name).gameObject.activeSelf, Is.False, name);
                 Assert.That(content.Find("Battle Skill Panel").GetComponent<Image>().enabled, Is.False);
-                foreach (string prefix in new[] { "Enemy", "Player" })
-                    Assert.That(content.Find(prefix + " HP Track").GetComponentsInChildren<RectTransform>(true)
-                        .Count(rect => rect.name == "HP Interior"), Is.EqualTo(1));
                 for (int i = 0; i < actions.Length; i++)
                 {
                     var button = content.Find(actions[i]).GetComponent<Button>();
@@ -315,16 +309,22 @@ namespace Aevareth.Tests.EditMode
                     foreach (var label in button.GetComponentsInChildren<Text>(true))
                         Assert.That(label.enabled && label.gameObject.activeSelf, Is.False, actions[i]);
                 }
-                foreach (string name in new[] { "Gilded Enemy Readability", "Gilded Player Readability" })
-                    Assert.That(content.Find(name).GetComponent<Image>().sprite, Is.SameAs(hpPanel), name);
                 foreach (string prefix in new[] { "Enemy", "Player" })
                 {
-                    var count = content.Find(prefix + "Hp").GetComponent<Text>();
-                    Assert.That(count.color.r, Is.LessThan(.2f), prefix);
-                    Assert.That(count.color.g, Is.LessThan(.25f), prefix);
-                    Assert.That(count.color.b, Is.LessThan(.25f), prefix);
-                    Assert.That(count.fontSize, Is.GreaterThanOrEqualTo(30), prefix);
-                    Assert.That(count.fontStyle, Is.EqualTo(FontStyle.Bold), prefix);
+                    var panel=HealthPanel((RectTransform)content,prefix);
+                    var count=PanelField<Text>(panel,"_health");
+                    var fill=PanelField<Image>(panel,"_fill");
+                    var plaque=panel.transform.Find("Home HP Plaque")?.GetComponent<Image>();
+                    Assert.That(plaque,Is.Not.Null,prefix);
+                    Assert.That(plaque.sprite, Is.SameAs(hpSprite), prefix);
+                    Assert.That(plaque.color,Is.EqualTo(sourcePlaque.color),prefix);
+                    Assert.That(fill.sprite,Is.SameAs(sourceFill.sprite),prefix);
+                    Assert.That(fill.color,Is.EqualTo(sourceFill.color),prefix);
+                    Assert.That(fill.type,Is.EqualTo(sourceFill.type),prefix);
+                    Assert.That(count.color,Is.EqualTo(sourceHealth.color),prefix);
+                    Assert.That(count.font,Is.SameAs(sourceHealth.font),prefix);
+                    Assert.That(count.fontSize,Is.EqualTo(sourceHealth.fontSize),prefix);
+                    Assert.That(count.fontStyle,Is.EqualTo(sourceHealth.fontStyle),prefix);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -381,9 +381,8 @@ namespace Aevareth.Tests.EditMode
                 foreach (int level in new[] { 1, 100 })
                 {
                     stage.Configure(map, monster, monster, level, level);
-                    float lower = Bounds(content, (RectTransform)content.Find("PlayerName")).yMax;
-                    float upper = new[] { "EnemyName", "Enemy HP Track", "EnemyHp" }
-                        .Min(name => Bounds(content, (RectTransform)content.Find(name)).yMin);
+                    float lower = Bounds(content,(RectTransform)HealthPanel(content,"Player").transform).yMax;
+                    float upper = Bounds(content,(RectTransform)HealthPanel(content,"Enemy").transform).yMin;
                     foreach (string name in new[] { "Enemy Front Art", "Player Back Art" })
                     {
                         var art = content.GetComponentsInChildren<Image>(true).Single(image => image.name == name);
@@ -490,6 +489,24 @@ namespace Aevareth.Tests.EditMode
                 "The stage painting must resolve to the portrait content that owns the controls.");
             Assert.That(content.rect.width, Is.GreaterThan(0f));
             Assert.That(content.rect.height, Is.GreaterThan(0f));
+        }
+
+        private static Component HealthPanel(RectTransform content,string prefix)
+        {
+            var root=content.Find(prefix+" Health Panel");
+            Assert.That(root,Is.Not.Null,prefix+" shared health panel");
+            var panel=root.GetComponent("MonsterHealthPanel");
+            Assert.That(panel,Is.Not.Null,prefix+" shared health panel binding");
+            return panel;
+        }
+
+        private static T PanelField<T>(Component panel,string field) where T:UnityEngine.Object
+        {
+            var property=new SerializedObject(panel).FindProperty(field);
+            Assert.That(property,Is.Not.Null,field);
+            var value=property.objectReferenceValue as T;
+            Assert.That(value,Is.Not.Null,field);
+            return value;
         }
 
         private static Rect Bounds(RectTransform content, RectTransform rect)

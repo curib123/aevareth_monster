@@ -163,4 +163,159 @@ namespace Aevareth.Tests.EditMode
             finally { camera.targetTexture = null; Object.DestroyImmediate(target); }
         }
     }
+
+    public sealed class SharedMonsterHealthPanelTests
+    {
+        private const string PrefabPath = "Assets/_Aevareth_Monster_Realm/Prefabs/UI/Shared/MonsterHealthPanel.prefab";
+        private const string SceneRoot = "Assets/_Aevareth_Monster_Realm/Scenes/";
+
+        [TestCase("Home/Home.unity", true)]
+        [TestCase("Battle/Battle.unity", false)]
+        public void SavedScreensReferenceTheSameAuthoredHealthPanelPrefab(string path, bool home)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.That(prefab, Is.Not.Null, "The shared monster health panel prefab must exist.");
+            var scene = EditorSceneManager.OpenPreviewScene(SceneRoot + path);
+            try
+            {
+                var objects = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true));
+                var owners = objects.Select(item => home ? (Component)item.GetComponent<HomeHubScreen>() : item.GetComponent<BattleScreen>())
+                    .Where(item => item != null).ToArray();
+                Assert.That(owners, Has.Length.EqualTo(1), path);
+                var data = new SerializedObject(owners[0]);
+                var names = home ? new[] { "_monsterHealthPanel" } : new[] { "_playerHealthPanel", "_enemyHealthPanel" };
+                var instances = names.Select(name =>
+                {
+                    var field = data.FindProperty(name);
+                    Assert.That(field, Is.Not.Null, path + " / " + name);
+                    var panel = field.objectReferenceValue as Component;
+                    Assert.That(panel, Is.Not.Null, path + " / " + name);
+                    Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(panel.gameObject), Is.SameAs(prefab), path + " / " + name);
+                    Assert.That(PrefabUtility.IsPartOfPrefabInstance(panel.gameObject), Is.True, path + " / " + name);
+                    return panel;
+                }).ToArray();
+                Assert.That(instances.Distinct().Count(), Is.EqualTo(names.Length), "Each fighter has its own instance.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void SharedPrefabBindsIdentityAndUpdatesHealthAndElement()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.That(prefab, Is.Not.Null, "The shared monster health panel prefab must exist.");
+            var instance = Object.Instantiate(prefab);
+            try
+            {
+                var panel = instance.GetComponent("MonsterHealthPanel");
+                Assert.That(panel, Is.Not.Null, "The authored prefab owns its presentation bindings.");
+                var data = new SerializedObject(panel);
+                var name = data.FindProperty("_name").objectReferenceValue as Text;
+                var level = data.FindProperty("_level").objectReferenceValue as Text;
+                var health = data.FindProperty("_health").objectReferenceValue as Text;
+                var fill = data.FindProperty("_fill").objectReferenceValue as Image;
+                var element = data.FindProperty("_elementIcon").objectReferenceValue as Image;
+                var elements = data.FindProperty("_elements");
+                Assert.That(name, Is.Not.Null); Assert.That(level, Is.Not.Null); Assert.That(health, Is.Not.Null);
+                Assert.That(fill, Is.Not.Null); Assert.That(element, Is.Not.Null); Assert.That(elements, Is.Not.Null);
+                Assert.That(fill.type, Is.EqualTo(Image.Type.Filled));
+                var leafkit = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                var flampio = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset");
+                Assert.That(leafkit, Is.Not.Null); Assert.That(flampio, Is.Not.Null);
+                var bind = panel.GetType().GetMethod("Bind", new[] { typeof(MonsterDefinition), typeof(int), typeof(int), typeof(int) });
+                var setIdentity = panel.GetType().GetMethod("SetIdentity", new[] { typeof(MonsterDefinition), typeof(int) });
+                var setHealth = panel.GetType().GetMethod("SetHealth", new[] { typeof(int), typeof(int) });
+                Assert.That(bind, Is.Not.Null); Assert.That(setIdentity, Is.Not.Null); Assert.That(setHealth, Is.Not.Null);
+                bind.Invoke(panel, new object[] { leafkit, 7, 18, 72 });
+                Assert.That(name.text, Does.Contain(leafkit.DisplayName).IgnoreCase);
+                Assert.That(level.text, Does.Contain("7"));
+                Assert.That(health.text, Does.Contain("18").And.Contain("72"));
+                Assert.That(fill.fillAmount, Is.EqualTo(.25f).Within(.001f));
+                Assert.That(element.sprite, Is.Not.Null, "The monster's elemental icon must be visible.");
+                Assert.That(element.sprite, Is.SameAs(elements.GetArrayElementAtIndex((int)leafkit.Element).objectReferenceValue));
+                setHealth.Invoke(panel, new object[] { 72, 72 });
+                Assert.That(health.text, Does.Contain("72")); Assert.That(fill.fillAmount, Is.EqualTo(1f).Within(.001f));
+                setHealth.Invoke(panel, new object[] { 0, 72 });
+                Assert.That(health.text, Does.Contain("0")); Assert.That(fill.fillAmount, Is.Zero.Within(.001f));
+                setIdentity.Invoke(panel, new object[] { flampio, 12 });
+                Assert.That(name.text, Does.Contain(flampio.DisplayName).IgnoreCase);
+                Assert.That(level.text, Does.Contain("12"));
+                Assert.That(element.sprite, Is.Not.Null, "Changing monsters must update the elemental icon.");
+                Assert.That(element.sprite, Is.SameAs(elements.GetArrayElementAtIndex((int)flampio.Element).objectReferenceValue));
+                var unnamed = Object.Instantiate(leafkit);
+                try
+                {
+                    unnamed.DisplayName = " ";
+                    setIdentity.Invoke(panel, new object[] { unnamed, 7 });
+                    Assert.That(name.text, Is.EqualTo(unnamed.Id), "Unnamed monsters retain their stable ID as their label.");
+                }
+                finally { Object.DestroyImmediate(unnamed); }
+            }
+            finally { Object.DestroyImmediate(instance); }
+        }
+
+        [TestCase(520f)]
+        [TestCase(720f)]
+        [TestCase(920f)]
+        public void ElementIconFitsImmediatelyBesideShortAndLongNames(float width)
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.That(prefab,Is.Not.Null);
+            var definitions=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"})
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>)
+                .Where(monster=>monster!=null&&!string.IsNullOrEmpty(monster.DisplayName)).OrderBy(monster=>monster.DisplayName.Length).ToArray();
+            Assert.That(definitions.Length,Is.GreaterThan(1));
+            var canvas=new GameObject("Health panel test canvas",typeof(RectTransform),typeof(Canvas)).GetComponent<Canvas>();
+            var canvasRect=(RectTransform)canvas.transform;canvasRect.sizeDelta=new Vector2(1080,1920);canvas.renderMode=RenderMode.WorldSpace;
+            var instance=Object.Instantiate(prefab,canvas.transform,false);
+            try
+            {
+                var rect=(RectTransform)instance.transform;
+                rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,.5f);
+                rect.sizeDelta=new Vector2(width,width*154f/920f);
+                var panel=instance.GetComponent("MonsterHealthPanel");Assert.That(panel,Is.Not.Null);
+                var bind=panel.GetType().GetMethod("Bind",new[]{typeof(MonsterDefinition),typeof(int),typeof(int),typeof(int)});
+                Assert.That(bind,Is.Not.Null);
+                foreach(var monster in new[]{definitions.First(),definitions.Last()})
+                {
+                    bind.Invoke(panel,new object[]{monster,100,72,72});Canvas.ForceUpdateCanvases();
+                    AssertIconBesideName(panel);
+                }
+            }
+            finally { Object.DestroyImmediate(canvas.gameObject); }
+        }
+
+        internal static void AssertIconBesideName(Component panel)
+        {
+            var data=new SerializedObject(panel);
+            var label=(Text)data.FindProperty("_name").objectReferenceValue;
+            var icon=(Image)data.FindProperty("_elementIcon").objectReferenceValue;
+            Assert.That(label,Is.Not.Null);Assert.That(icon,Is.Not.Null);
+            Assert.That(icon.transform.IsChildOf(label.transform),Is.True);
+            var rect=label.rectTransform;var settings=label.GetGenerationSettings(rect.rect.size);
+            label.cachedTextGenerator.Populate(label.text,settings);
+            float units=Mathf.Max(.001f,label.pixelsPerUnit);
+            int fontSize=label.resizeTextForBestFit?label.cachedTextGenerator.fontSizeUsedForBestFit:label.fontSize;
+            if(fontSize<=0)fontSize=Mathf.Max(1,Mathf.RoundToInt(label.fontSize*units));
+            settings.resizeTextForBestFit=false;
+            settings.fontSize=label.resizeTextForBestFit?Mathf.Max(1,Mathf.RoundToInt(fontSize/units)):label.fontSize;
+            float labelSize=label.resizeTextForBestFit?fontSize/units:label.fontSize;
+            float textWidth=Mathf.Min(rect.rect.width,label.cachedTextGeneratorForLayout.GetPreferredWidth(label.text,settings)/units);
+            var corners=new Vector3[4];icon.rectTransform.GetWorldCorners(corners);
+            float iconRight=rect.InverseTransformPoint(corners[2]).x;
+            float textLeft=rect.rect.center.x-textWidth*.5f;
+            float gap=textLeft-iconRight;
+            Assert.That(gap,Is.GreaterThanOrEqualTo(-1f),label.text+" icon must not cover the name.");
+            Assert.That(gap,Is.LessThanOrEqualTo(labelSize*.65f),label.text+" icon must sit immediately beside the name.");
+            float iconHeight=icon.rectTransform.rect.height;
+            Assert.That(iconHeight,Is.InRange(labelSize*.7f,labelSize*1.1f),label.text+" icon should match the name's text height.");
+            var frame=(RectTransform)panel.transform;icon.rectTransform.GetWorldCorners(corners);
+            foreach(var corner in corners)
+            {
+                var point=frame.InverseTransformPoint(corner);
+                Assert.That(point.x,Is.InRange(frame.rect.xMin-.1f,frame.rect.xMax+.1f),label.text+" icon stays inside the panel.");
+                Assert.That(point.y,Is.InRange(frame.rect.yMin-.1f,frame.rect.yMax+.1f),label.text+" icon stays inside the panel.");
+            }
+        }
+    }
 }
