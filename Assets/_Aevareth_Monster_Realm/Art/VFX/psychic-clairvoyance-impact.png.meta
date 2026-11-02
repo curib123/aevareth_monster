@@ -1,0 +1,602 @@
+fileFormatVersion: 2
+guid: 098c866eeae58dd48bb598b84a237d17
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9217589294151118357
+    second: psychic-clairvoyance-impact_0
+  - first:
+      213: 6096305577668478812
+    second: psychic-clairvoyance-impact_1
+  - first:
+      213: -7473814130632964374
+    second: psychic-clairvoyance-impact_2
+  - first:
+      213: 5049820524219410593
+    second: psychic-clairvoyance-impact_3
+  - first:
+      213: -4335302579667560900
+    second: psychic-clairvoyance-impact_4
+  - first:
+      213: 378657695183671371
+    second: psychic-clairvoyance-impact_5
+  - first:
+      213: -8211521867036773655
+    second: psychic-clairvoyance-impact_6
+  - first:
+      213: -3923058934158960335
+    second: psychic-clairvoyance-impact_7
+  - first:
+      213: 2424479957559127031
+    second: psychic-clairvoyance-impact_8
+  - first:
+      213: -1786164537486519357
+    second: psychic-clairvoyance-impact_9
+  - first:
+      213: 1465219002159948246
+    second: psychic-clairvoyance-impact_10
+  - first:
+      213: -8965709797843214829
+    second: psychic-clairvoyance-impact_11
+  - first:
+      213: -3162060457235407551
+    second: psychic-clairvoyance-impact_12
+  - first:
+      213: -7331868204811743290
+    second: psychic-clairvoyance-impact_13
+  - first:
+      213: -3589156893897915684
+    second: psychic-clairvoyance-impact_14
+  - first:
+      213: 2250172568475195363
+    second: psychic-clairvoyance-impact_15
+  - first:
+      213: 2615992736252580822
+    second: psychic-clairvoyance-impact_16
+  - first:
+      213: 2393849460321649626
+    second: psychic-clairvoyance-impact_17
+  - first:
+      213: 2987175004164921638
+    second: psychic-clairvoyance-impact_18
+  - first:
+      213: -876372156208967867
+    second: psychic-clairvoyance-impact_19
+  - first:
+      213: 8523465534807603363
+    second: psychic-clairvoyance-impact_20
+  - first:
+      213: -5562928741030947168
+    second: psychic-clairvoyance-impact_21
+  - first:
+      213: -2690542274980475268
+    second: psychic-clairvoyance-impact_22
+  - first:
+      213: -359819640540304904
+    second: psychic-clairvoyance-impact_23
+  - first:
+      213: -5148691002124981910
+    second: psychic-clairvoyance-impact_24
+  - first:
+      213: -3016885049458116454
+    second: psychic-clairvoyance-impact_25
+  - first:
+      213: -7800008143825795353
+    second: psychic-clairvoyance-impact_26
+  - first:
+      213: 8884038052134164300
+    second: psychic-clairvoyance-impact_27
+  - first:
+      213: 6426934992571836503
+    second: psychic-clairvoyance-impact_28
+  - first:
+      213: -625021322147394884
+    second: psychic-clairvoyance-impact_29
+  - first:
+      213: 790053340057635578
+    second: psychic-clairvoyance-impact_30
+  - first:
+      213: 4650076854996954261
+    second: psychic-clairvoyance-impact_31
+  - first:
+      213: -8229316732648802617
+    second: psychic-clairvoyance-impact_32
+  - first:
+      213: 1751693630637205332
+    second: psychic-clairvoyance-impact_33
+  - first:
+      213: 1830727031263205627
+    second: psychic-clairvoyance-impact_34
+  - first:
+      213: 8257289791058774688
+    second: psychic-clairvoyance-impact_35
+  - first:
+      213: -4190404851522871177
+    second: psychic-clairvoyance-impact_36
+  - first:
+      213: -6809031276674925044
+    second: psychic-clairvoyance-impact_37
+  - first:
+      213: -8529924228975197018
+    second: psychic-clairvoyance-impact_38
+  - first:
+      213: 5539516450553660808
+    second: psychic-clairvoyance-impact_39
+  - first:
+      213: 8594141977287747199
+    second: psychic-clairvoyance-impact_40
+  - first:
+      213: -210896689083237274
+    second: psychic-clairvoyance-impact_41
+  - first:
+      213: 2577915722335891734
+    second: psychic-clairvoyance-impact_42
+  - first:
+      213: -5950679434106006501
+    second: psychic-clairvoyance-impact_43
+  - first:
+      213: -3619409867913331560
+    second: psychic-clairvoyance-impact_44
+  - first:
+      213: -7104984479065188461
+    second: psychic-clairvoyance-impact_45
+  - first:
+      213: -5669918242839424179
+    second: psychic-clairvoyance-impact_46
+  - first:
+      213: -9217660092945625583
+    second: psychic-clairvoyance-impact_47
+  - first:
+      213: 4987126243284464515
+    second: psychic-clairvoyance-impact_48
+  - first:
+      213: -1526116386513285033
+    second: psychic-clairvoyance-impact_49
+  - first:
+      213: 2153603808317769228
+    second: psychic-clairvoyance-impact_50
+  - first:
+      213: -3409248492906589284
+    second: psychic-clairvoyance-impact_51
+  - first:
+      213: -8138895072012255089
+    second: psychic-clairvoyance-impact_52
+  - first:
+      213: 626943978276556879
+    second: psychic-clairvoyance-impact_53
+  - first:
+      213: 8825954505798069637
+    second: psychic-clairvoyance-impact_54
+  - first:
+      213: 6396709817883231154
+    second: psychic-clairvoyance-impact_55
+  - first:
+      213: 3483583440193935423
+    second: psychic-clairvoyance-impact_56
+  - first:
+      213: -7406549420116131134
+    second: psychic-clairvoyance-impact_57
+  - first:
+      213: 1666427711509356890
+    second: psychic-clairvoyance-impact_58
+  - first:
+      213: -6691309932605276442
+    second: psychic-clairvoyance-impact_59
+  - first:
+      213: 1014902176123605319
+    second: psychic-clairvoyance-impact_60
+  - first:
+      213: 4128084794160015191
+    second: psychic-clairvoyance-impact_61
+  - first:
+      213: -5570921183438564514
+    second: psychic-clairvoyance-impact_62
+  - first:
+      213: -2320848912007607804
+    second: psychic-clairvoyance-impact_63
+  - first:
+      213: -1649542491931808240
+    second: psychic-clairvoyance-impact_64
+  - first:
+      213: -4000303817249234392
+    second: psychic-clairvoyance-impact_65
+  - first:
+      213: -1806824184360616501
+    second: psychic-clairvoyance-impact_66
+  - first:
+      213: 5839986665053531175
+    second: psychic-clairvoyance-impact_67
+  - first:
+      213: 1723756625482961792
+    second: psychic-clairvoyance-impact_68
+  - first:
+      213: -7143434883222689962
+    second: psychic-clairvoyance-impact_69
+  - first:
+      213: 163365926351166737
+    second: psychic-clairvoyance-impact_70
+  - first:
+      213: -8397504146893759201
+    second: psychic-clairvoyance-impact_71
+  - first:
+      213: -5105364288558469388
+    second: psychic-clairvoyance-impact_72
+  - first:
+      213: -4404968570201682106
+    second: psychic-clairvoyance-impact_73
+  - first:
+      213: 1692436853981009344
+    second: psychic-clairvoyance-impact_74
+  - first:
+      213: -3181647488068940801
+    second: psychic-clairvoyance-impact_75
+  - first:
+      213: -6015992217467352522
+    second: psychic-clairvoyance-impact_76
+  - first:
+      213: -4046288595587245235
+    second: psychic-clairvoyance-impact_77
+  - first:
+      213: 4671968829468152806
+    second: psychic-clairvoyance-impact_78
+  - first:
+      213: 7400004675156102857
+    second: psychic-clairvoyance-impact_79
+  - first:
+      213: 6238022295498479171
+    second: psychic-clairvoyance-impact_80
+  - first:
+      213: -8159331541935044780
+    second: psychic-clairvoyance-impact_81
+  - first:
+      213: -898473004212541736
+    second: psychic-clairvoyance-impact_82
+  - first:
+      213: 258668524209768710
+    second: psychic-clairvoyance-impact_83
+  - first:
+      213: -8422369638031545278
+    second: psychic-clairvoyance-impact_84
+  - first:
+      213: -1618533724776152275
+    second: psychic-clairvoyance-impact_85
+  - first:
+      213: -4715612701727805186
+    second: psychic-clairvoyance-impact_86
+  - first:
+      213: 7298231542543988892
+    second: psychic-clairvoyance-impact_87
+  - first:
+      213: 4721305018063923565
+    second: psychic-clairvoyance-impact_88
+  - first:
+      213: 59032664431786938
+    second: psychic-clairvoyance-impact_89
+  - first:
+      213: -8629278891096118642
+    second: psychic-clairvoyance-impact_90
+  - first:
+      213: 7584536495879946022
+    second: psychic-clairvoyance-impact_91
+  - first:
+      213: 6234131136624715392
+    second: psychic-clairvoyance-impact_92
+  - first:
+      213: 7672298602498193610
+    second: psychic-clairvoyance-impact_93
+  - first:
+      213: -4871987806630153059
+    second: psychic-clairvoyance-impact_94
+  - first:
+      213: -3821328949096503240
+    second: psychic-clairvoyance-impact_95
+  - first:
+      213: 5680009879858937155
+    second: psychic-clairvoyance-impact_96
+  - first:
+      213: 1687194910643240736
+    second: psychic-clairvoyance-impact_97
+  - first:
+      213: 6442766630143141456
+    second: psychic-clairvoyance-impact_98
+  - first:
+      213: -7381781461341011562
+    second: psychic-clairvoyance-impact_99
+  - first:
+      213: 2050545749434773810
+    second: psychic-clairvoyance-impact_100
+  - first:
+      213: 3379993677861058153
+    second: psychic-clairvoyance-impact_101
+  - first:
+      213: -81043029100960141
+    second: psychic-clairvoyance-impact_102
+  - first:
+      213: -2921115073659675872
+    second: psychic-clairvoyance-impact_103
+  - first:
+      213: 8272044501528825731
+    second: psychic-clairvoyance-impact_104
+  - first:
+      213: -7785110938036671212
+    second: psychic-clairvoyance-impact_105
+  - first:
+      213: -8220963265152353427
+    second: psychic-clairvoyance-impact_106
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: psychic-clairvoyance-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dc12f223be2fde42875b0b3532cd497
+      internalID: 696279772
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic-clairvoyance-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1512cd0145048574fbe4a271fcda7cc0
+      internalID: 172513101
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic-clairvoyance-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf36838382f93a48af765cef17268f2
+      internalID: 1493543769
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic-clairvoyance-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419ecf2dc01ebeb46b75561ac4de74dc
+      internalID: 240908042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic-clairvoyance-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75fb1f814118d7a43b3a6aa073a5e6fc
+      internalID: -771312649
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psychic-clairvoyance-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcbdda13ee6a8b64cb563b82590d55d4
+      internalID: 2139517998
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 3b39eaaf8b2184a41805c2904f11d590
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      psychic-clairvoyance-impact-00: 696279772
+      psychic-clairvoyance-impact-01: 172513101
+      psychic-clairvoyance-impact-02: 1493543769
+      psychic-clairvoyance-impact-03: 240908042
+      psychic-clairvoyance-impact-04: -771312649
+      psychic-clairvoyance-impact-05: 2139517998
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

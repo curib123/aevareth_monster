@@ -27,8 +27,6 @@ namespace Aevareth.UI
         [SerializeField] private Sprite[] _impactFrames = Array.Empty<Sprite>();
         [SerializeField] private Vector2 _impactFrameSize = new Vector2(420f, 420f);
         [SerializeField] private Color _impactFrameTint = Color.white;
-        private bool _impactAnimatorReady;
-        private static readonly int ImpactState = Animator.StringToHash("Impact");
         private bool _cinematicCritical;
         public SkillCinematicCutIn CinematicCutIn => _cinematicCutIn;
         public SkillCinematicProfile CinematicProfile => _cinematicCutIn != null ? _cinematicCutIn.Profile : null;
@@ -36,7 +34,6 @@ namespace Aevareth.UI
         public void ConfigureImpactFrames(Image image, Animator animator, Sprite[] frames)
         {
             _impactFrameImage = image; _impactFrameAnimator = animator; _impactFrames = frames ?? Array.Empty<Sprite>();
-            _impactAnimatorReady = false;
             if (_impactFrameImage != null) { _impactFrameImage.raycastTarget = false; _impactFrameImage.color = Color.clear; }
         }
         public void BeginCinematicCaster(Image caster, bool enemy) { if (_cinematicCutIn != null) _cinematicCutIn.BeginCast(caster, enemy); }
@@ -161,28 +158,41 @@ namespace Aevareth.UI
         private void SampleImpactFrames(Vector2 from, Vector2 to, float time, bool reducedMotion, bool reducedFlash)
         {
             if (_impactFrameImage == null || _impactFrames == null || _impactFrames.Length == 0) return;
-            if (time < .53f || time >= .91f) { _impactFrameImage.color = Color.clear; return; }
-            float progress = Mathf.InverseLerp(.53f, .91f, time);
-            float frame = reducedMotion ? 2f / 6f : Mathf.Min(progress, .999f);
-            if (Application.isPlaying && _impactFrameAnimator != null && _impactFrameAnimator.runtimeAnimatorController != null)
-            {
-                if (!_impactAnimatorReady) { _impactFrameAnimator.Rebind(); _impactFrameAnimator.speed = 0; _impactAnimatorReady = true; }
-                _impactFrameAnimator.Play(ImpactState, 0, frame); _impactFrameAnimator.Update(0);
-            }
-            else _impactFrameImage.sprite = _impactFrames[Mathf.Clamp(Mathf.FloorToInt(frame * _impactFrames.Length), 0, _impactFrames.Length - 1)];
+            const float start = .29f, contact = .53f, end = .91f;
+            if (time < start || time >= end || (reducedMotion && time < contact))
+            { _impactFrameImage.color = Color.clear; return; }
+            // Frames 0 and 1 build during release; frame 2 is the authored impact.
+            // A tiny offset keeps the impact key stable at the contact boundary.
+            const float impactFrame = 2.001f / 6f;
+            float approach = Mathf.InverseLerp(start, contact, time);
+            float recovery = Mathf.InverseLerp(contact, end, time);
+            float frame = reducedMotion ? impactFrame : time < contact
+                ? Mathf.Min(Mathf.Lerp(0f, 2f / 6f, approach), 2f / 6f - .00001f)
+                : Mathf.Lerp(impactFrame, .999f, recovery);
+            int frameIndex = Mathf.Clamp(Mathf.FloorToInt(frame * _impactFrames.Length), 0, _impactFrames.Length - 1);
+            // The serialized frame array is the runtime clock's source of truth.
+            // Stop automatic Animator evaluation so it cannot overwrite this frame
+            // after the coroutine yields; the authored controller remains available
+            // for Editor preview and each sprite remains editable in the Inspector.
+            if (Application.isPlaying && _impactFrameAnimator != null && _impactFrameAnimator.enabled)
+                _impactFrameAnimator.enabled = false;
+            _impactFrameImage.sprite = _impactFrames[frameIndex];
             var root = (RectTransform)transform; var rect = _impactFrameImage.rectTransform;
-            rect.anchoredPosition = root.rect.min + Vector2.Scale(to / new Vector2(1080f, 1920f), root.rect.size);
+            bool self = _kind == SkillKind.Buff || _kind == SkillKind.Shield;
+            Vector2 point = self ? from : time < contact ? Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, approach)) : to;
+            rect.anchoredPosition = root.rect.min + Vector2.Scale(point / new Vector2(1080f, 1920f), root.rect.size);
             Vector2 size = new Vector2(Mathf.Max(1f, _impactFrameSize.x), Mathf.Max(1f, _impactFrameSize.y));
             rect.sizeDelta = Vector2.Scale(size, root.rect.size / new Vector2(1080f, 1920f));
             rect.localScale = new Vector3(from.x > to.x ? -1f : 1f, 1f, 1f);
-            float opacity = Mathf.Clamp01((1f - progress) * 3f) * (reducedFlash ? .22f : .86f);
+            float fadeIn = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(start, .32f, time));
+            float fadeOut = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.80f, end, time));
+            float opacity = fadeIn * fadeOut * (reducedFlash ? .22f : .86f);
             Color tint = _impactFrameTint; tint.a *= opacity; _impactFrameImage.color = tint;
         }
 
         public void ResetEffect()
         {
             _cinematicCritical = false;
-            _impactAnimatorReady = false;
             if (_impactFrameImage != null) { _impactFrameImage.color = Color.clear; _impactFrameImage.rectTransform.localScale = Vector3.one; }
             if (_cinematicCutIn != null) _cinematicCutIn.ResetEffect();
             if(_nativeVfx!=null)_nativeVfx.ResetEffect();

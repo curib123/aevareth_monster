@@ -15412,6 +15412,104 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7306762285636196853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6184777656269740542}
+  - component: {fileID: 4837635665284385569}
+  - component: {fileID: 5069315731097998864}
+  - component: {fileID: 6372929277513246981}
+  m_Layer: 5
+  m_Name: Authored Impact Frames
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6184777656269740542
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306762285636196853}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7548429630962685857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 420, y: 420}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4837635665284385569
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306762285636196853}
+  m_CullTransparentMesh: 1
+--- !u!114 &5069315731097998864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306762285636196853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1177690792, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!95 &6372929277513246981
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7306762285636196853}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7e5c049a9e7742543aa2a6191cc6f991, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7955456259158378469
 GameObject:
   m_ObjectHideFlags: 0
@@ -15582,6 +15680,7 @@ RectTransform:
   - {fileID: 695483572816158452}
   - {fileID: 4191215514251639303}
   - {fileID: 7142385827045786393}
+  - {fileID: 6184777656269740542}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -15617,6 +15716,17 @@ MonoBehaviour:
   _recoveryCue: {fileID: 8300000, guid: 5bc97c9e922d86c47a1f1d6c0d807c21, type: 3}
   _nativeVfx: {fileID: 2941901433525635535}
   _cinematicCutIn: {fileID: 691834702516435038}
+  _impactFrameImage: {fileID: 5069315731097998864}
+  _impactFrameAnimator: {fileID: 6372929277513246981}
+  _impactFrames:
+  - {fileID: -1177690792, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  - {fileID: 1853505666, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  - {fileID: -68178892, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  - {fileID: -1916610285, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  - {fileID: 1605549107, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  - {fileID: 1800054435, guid: 0545ffe6d6ddb96479c4d431554167be, type: 3}
+  _impactFrameSize: {x: 420, y: 420}
+  _impactFrameTint: {r: 1, g: 1, b: 1, a: 1}
   _behavior: 2
   _anticipation: {fileID: 3894330867520695542}
   _preparationTime: 0.08

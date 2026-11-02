@@ -1,0 +1,389 @@
+fileFormatVersion: 2
+guid: 444db822895724345a9fd0f7a9ae9e96
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4814331563351004085
+    second: light-beacon-focus-impact_0
+  - first:
+      213: 1469331978779011842
+    second: light-beacon-focus-impact_1
+  - first:
+      213: 7895265104468667748
+    second: light-beacon-focus-impact_2
+  - first:
+      213: -740886779539965498
+    second: light-beacon-focus-impact_3
+  - first:
+      213: 9092664353570603847
+    second: light-beacon-focus-impact_4
+  - first:
+      213: -5314819686017362588
+    second: light-beacon-focus-impact_5
+  - first:
+      213: 6801664599618120345
+    second: light-beacon-focus-impact_6
+  - first:
+      213: -949045014239378149
+    second: light-beacon-focus-impact_7
+  - first:
+      213: -4082824923016123839
+    second: light-beacon-focus-impact_8
+  - first:
+      213: -6940604399017640352
+    second: light-beacon-focus-impact_9
+  - first:
+      213: -5228687041838557860
+    second: light-beacon-focus-impact_10
+  - first:
+      213: 265134826330874042
+    second: light-beacon-focus-impact_11
+  - first:
+      213: -3756461962886794742
+    second: light-beacon-focus-impact_12
+  - first:
+      213: 2011147623114987643
+    second: light-beacon-focus-impact_13
+  - first:
+      213: -5128102007529822941
+    second: light-beacon-focus-impact_14
+  - first:
+      213: -7723414225793860295
+    second: light-beacon-focus-impact_15
+  - first:
+      213: 5096027026529006804
+    second: light-beacon-focus-impact_16
+  - first:
+      213: 1807371948460186718
+    second: light-beacon-focus-impact_17
+  - first:
+      213: -5800361656093307806
+    second: light-beacon-focus-impact_18
+  - first:
+      213: 7468550858077542096
+    second: light-beacon-focus-impact_19
+  - first:
+      213: -4475777759994959748
+    second: light-beacon-focus-impact_20
+  - first:
+      213: -9191785606854695562
+    second: light-beacon-focus-impact_21
+  - first:
+      213: -3142744077486859822
+    second: light-beacon-focus-impact_22
+  - first:
+      213: -8594558719732133831
+    second: light-beacon-focus-impact_23
+  - first:
+      213: 2331533191156745943
+    second: light-beacon-focus-impact_24
+  - first:
+      213: 9020485132632159237
+    second: light-beacon-focus-impact_25
+  - first:
+      213: -8376786257928391113
+    second: light-beacon-focus-impact_26
+  - first:
+      213: 2828231991387860052
+    second: light-beacon-focus-impact_27
+  - first:
+      213: 8711349412128501494
+    second: light-beacon-focus-impact_28
+  - first:
+      213: -3619458511087622641
+    second: light-beacon-focus-impact_29
+  - first:
+      213: -3759886131274958936
+    second: light-beacon-focus-impact_30
+  - first:
+      213: -6349852478182667207
+    second: light-beacon-focus-impact_31
+  - first:
+      213: 650695475938261983
+    second: light-beacon-focus-impact_32
+  - first:
+      213: 6995270699086675549
+    second: light-beacon-focus-impact_33
+  - first:
+      213: 2762360042637483614
+    second: light-beacon-focus-impact_34
+  - first:
+      213: -911120588507184842
+    second: light-beacon-focus-impact_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: light-beacon-focus-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4866fe45f24a8e54fbfd12a74c565320
+      internalID: -263760476
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: light-beacon-focus-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10cb76162a634824a99663c83eaca064
+      internalID: -1226253498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: light-beacon-focus-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e91d6976355e5b43a79bce187a29824
+      internalID: -666404231
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: light-beacon-focus-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca78ae661007b8b4486b20780329c4bb
+      internalID: -594386615
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: light-beacon-focus-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf82b0e1b9b3f054088c37ff6d18ec56
+      internalID: 1142172946
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: light-beacon-focus-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f948727468288754891c927f525250f3
+      internalID: -910080048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: d276c38ccc158ea49b73c5f203f3c4cf
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      light-beacon-focus-impact-00: -263760476
+      light-beacon-focus-impact-01: -1226253498
+      light-beacon-focus-impact-02: -666404231
+      light-beacon-focus-impact-03: -594386615
+      light-beacon-focus-impact-04: 1142172946
+      light-beacon-focus-impact-05: -910080048
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

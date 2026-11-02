@@ -1,0 +1,614 @@
+fileFormatVersion: 2
+guid: ec71bf6addee1984aaa982e95cec3991
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4729358117600604206
+    second: ice-frost-destruction-impact_0
+  - first:
+      213: 5219709852659182608
+    second: ice-frost-destruction-impact_1
+  - first:
+      213: -8603771774016212776
+    second: ice-frost-destruction-impact_2
+  - first:
+      213: 4768985054168112431
+    second: ice-frost-destruction-impact_3
+  - first:
+      213: 8418163089300098127
+    second: ice-frost-destruction-impact_4
+  - first:
+      213: 609925123224742127
+    second: ice-frost-destruction-impact_5
+  - first:
+      213: 5802676015010601066
+    second: ice-frost-destruction-impact_6
+  - first:
+      213: -6786839998715630123
+    second: ice-frost-destruction-impact_7
+  - first:
+      213: -966197335390761054
+    second: ice-frost-destruction-impact_8
+  - first:
+      213: -4762398799531804723
+    second: ice-frost-destruction-impact_9
+  - first:
+      213: -7741345448325912870
+    second: ice-frost-destruction-impact_10
+  - first:
+      213: -9113985452772547469
+    second: ice-frost-destruction-impact_11
+  - first:
+      213: 6865264451796466580
+    second: ice-frost-destruction-impact_12
+  - first:
+      213: 5731720064863688452
+    second: ice-frost-destruction-impact_13
+  - first:
+      213: 9176966286779962704
+    second: ice-frost-destruction-impact_14
+  - first:
+      213: -4471973102405194777
+    second: ice-frost-destruction-impact_15
+  - first:
+      213: 7237220569670332063
+    second: ice-frost-destruction-impact_16
+  - first:
+      213: 2238681000160489326
+    second: ice-frost-destruction-impact_17
+  - first:
+      213: 9025410544823284317
+    second: ice-frost-destruction-impact_18
+  - first:
+      213: 7196633942938329064
+    second: ice-frost-destruction-impact_19
+  - first:
+      213: -1040727700373330647
+    second: ice-frost-destruction-impact_20
+  - first:
+      213: 6148268951129843316
+    second: ice-frost-destruction-impact_21
+  - first:
+      213: 7724563407633380977
+    second: ice-frost-destruction-impact_22
+  - first:
+      213: -4436397861809300238
+    second: ice-frost-destruction-impact_23
+  - first:
+      213: -6255133709725321392
+    second: ice-frost-destruction-impact_24
+  - first:
+      213: 3641298078943565901
+    second: ice-frost-destruction-impact_25
+  - first:
+      213: 183519231971140210
+    second: ice-frost-destruction-impact_26
+  - first:
+      213: 7282989546668855002
+    second: ice-frost-destruction-impact_27
+  - first:
+      213: 1341372982688450471
+    second: ice-frost-destruction-impact_28
+  - first:
+      213: 6945612361208566949
+    second: ice-frost-destruction-impact_29
+  - first:
+      213: 7000282159528228046
+    second: ice-frost-destruction-impact_30
+  - first:
+      213: -1998991754134691125
+    second: ice-frost-destruction-impact_31
+  - first:
+      213: 8389279091522666697
+    second: ice-frost-destruction-impact_32
+  - first:
+      213: -1208180942432106618
+    second: ice-frost-destruction-impact_33
+  - first:
+      213: -8107208270226364832
+    second: ice-frost-destruction-impact_34
+  - first:
+      213: 2536992571231788017
+    second: ice-frost-destruction-impact_35
+  - first:
+      213: -3624962290474944387
+    second: ice-frost-destruction-impact_36
+  - first:
+      213: -2514909338165426368
+    second: ice-frost-destruction-impact_37
+  - first:
+      213: -5227546641413194376
+    second: ice-frost-destruction-impact_38
+  - first:
+      213: -58975467518188226
+    second: ice-frost-destruction-impact_39
+  - first:
+      213: -2388123193713960204
+    second: ice-frost-destruction-impact_40
+  - first:
+      213: -1692419256537989778
+    second: ice-frost-destruction-impact_41
+  - first:
+      213: 8864804343014350040
+    second: ice-frost-destruction-impact_42
+  - first:
+      213: -5573735173257336171
+    second: ice-frost-destruction-impact_43
+  - first:
+      213: -7079202139402583863
+    second: ice-frost-destruction-impact_44
+  - first:
+      213: 2321581175785607654
+    second: ice-frost-destruction-impact_45
+  - first:
+      213: -4212679794366706380
+    second: ice-frost-destruction-impact_46
+  - first:
+      213: -4277083999495108052
+    second: ice-frost-destruction-impact_47
+  - first:
+      213: 3011256574171806466
+    second: ice-frost-destruction-impact_48
+  - first:
+      213: -542582430783060308
+    second: ice-frost-destruction-impact_49
+  - first:
+      213: -5973270059575505051
+    second: ice-frost-destruction-impact_50
+  - first:
+      213: 1071572088434344332
+    second: ice-frost-destruction-impact_51
+  - first:
+      213: -1464946708335005225
+    second: ice-frost-destruction-impact_52
+  - first:
+      213: 2931646518075087389
+    second: ice-frost-destruction-impact_53
+  - first:
+      213: 1455096022115456206
+    second: ice-frost-destruction-impact_54
+  - first:
+      213: -7466363612905385443
+    second: ice-frost-destruction-impact_55
+  - first:
+      213: 2199903740110234159
+    second: ice-frost-destruction-impact_56
+  - first:
+      213: -5219815192655621156
+    second: ice-frost-destruction-impact_57
+  - first:
+      213: 2972741279233502266
+    second: ice-frost-destruction-impact_58
+  - first:
+      213: -7772870496021587995
+    second: ice-frost-destruction-impact_59
+  - first:
+      213: -7900446872841542877
+    second: ice-frost-destruction-impact_60
+  - first:
+      213: 5742235877417291870
+    second: ice-frost-destruction-impact_61
+  - first:
+      213: -2045608145218985902
+    second: ice-frost-destruction-impact_62
+  - first:
+      213: 636858658752601684
+    second: ice-frost-destruction-impact_63
+  - first:
+      213: -3287074970568687074
+    second: ice-frost-destruction-impact_64
+  - first:
+      213: 1707747848205839619
+    second: ice-frost-destruction-impact_65
+  - first:
+      213: 2359977135389197268
+    second: ice-frost-destruction-impact_66
+  - first:
+      213: -2122019082751263135
+    second: ice-frost-destruction-impact_67
+  - first:
+      213: 1023575451769175327
+    second: ice-frost-destruction-impact_68
+  - first:
+      213: -4855497742414827037
+    second: ice-frost-destruction-impact_69
+  - first:
+      213: -4234799012804425571
+    second: ice-frost-destruction-impact_70
+  - first:
+      213: 289156336264201862
+    second: ice-frost-destruction-impact_71
+  - first:
+      213: -220790805400709817
+    second: ice-frost-destruction-impact_72
+  - first:
+      213: 8038321104321517830
+    second: ice-frost-destruction-impact_73
+  - first:
+      213: 579599854039670915
+    second: ice-frost-destruction-impact_74
+  - first:
+      213: 7004724452185601893
+    second: ice-frost-destruction-impact_75
+  - first:
+      213: -1891149633574480800
+    second: ice-frost-destruction-impact_76
+  - first:
+      213: -9055236083459055192
+    second: ice-frost-destruction-impact_77
+  - first:
+      213: 3468670884960774164
+    second: ice-frost-destruction-impact_78
+  - first:
+      213: -7332532728847701983
+    second: ice-frost-destruction-impact_79
+  - first:
+      213: -6121240662828732345
+    second: ice-frost-destruction-impact_80
+  - first:
+      213: -5695716027967159734
+    second: ice-frost-destruction-impact_81
+  - first:
+      213: 7938084080106053982
+    second: ice-frost-destruction-impact_82
+  - first:
+      213: -6309892760305477128
+    second: ice-frost-destruction-impact_83
+  - first:
+      213: 1253016108909393659
+    second: ice-frost-destruction-impact_84
+  - first:
+      213: 4882674687790566253
+    second: ice-frost-destruction-impact_85
+  - first:
+      213: 1039974984158489505
+    second: ice-frost-destruction-impact_86
+  - first:
+      213: -4569970700152820829
+    second: ice-frost-destruction-impact_87
+  - first:
+      213: -7297794573605733606
+    second: ice-frost-destruction-impact_88
+  - first:
+      213: 6475343077573906930
+    second: ice-frost-destruction-impact_89
+  - first:
+      213: 8284530013897160473
+    second: ice-frost-destruction-impact_90
+  - first:
+      213: -226598676771855030
+    second: ice-frost-destruction-impact_91
+  - first:
+      213: 4355521654460508345
+    second: ice-frost-destruction-impact_92
+  - first:
+      213: 3965679259884198879
+    second: ice-frost-destruction-impact_93
+  - first:
+      213: -8202034976740515735
+    second: ice-frost-destruction-impact_94
+  - first:
+      213: -7793375859125659814
+    second: ice-frost-destruction-impact_95
+  - first:
+      213: -7411782785186977303
+    second: ice-frost-destruction-impact_96
+  - first:
+      213: -7030622769942806073
+    second: ice-frost-destruction-impact_97
+  - first:
+      213: -5431664520898549979
+    second: ice-frost-destruction-impact_98
+  - first:
+      213: 6418665891376131981
+    second: ice-frost-destruction-impact_99
+  - first:
+      213: -5932465840084497568
+    second: ice-frost-destruction-impact_100
+  - first:
+      213: -2412410145604611347
+    second: ice-frost-destruction-impact_101
+  - first:
+      213: -8821983749363161002
+    second: ice-frost-destruction-impact_102
+  - first:
+      213: -7674561543743964028
+    second: ice-frost-destruction-impact_103
+  - first:
+      213: 8658509428089396370
+    second: ice-frost-destruction-impact_104
+  - first:
+      213: 6145255877484237501
+    second: ice-frost-destruction-impact_105
+  - first:
+      213: 968260622933587189
+    second: ice-frost-destruction-impact_106
+  - first:
+      213: 6865514744169359176
+    second: ice-frost-destruction-impact_107
+  - first:
+      213: -731543062686180505
+    second: ice-frost-destruction-impact_108
+  - first:
+      213: -7648024754301894919
+    second: ice-frost-destruction-impact_109
+  - first:
+      213: 2641622637945708926
+    second: ice-frost-destruction-impact_110
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ice-frost-destruction-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e33d875d5d6135342856f266f7ba6c24
+      internalID: -421836626
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice-frost-destruction-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33d3b64fe6d82fb46a2d0cd6e8959a1e
+      internalID: 805659433
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice-frost-destruction-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846954cfbfdafa14a88e94d9aa36b696
+      internalID: 470508851
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice-frost-destruction-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3ff28de8c7179a43a47c6d424ab88d5
+      internalID: 39229097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice-frost-destruction-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9eeccfb5af4f4f4dbbc3b7fad276954
+      internalID: 353743741
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice-frost-destruction-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e10788a1f4f4240918510368556f9e
+      internalID: -2064952805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: cc6514c3c884ac24db91fb11630ea224
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ice-frost-destruction-impact-00: -421836626
+      ice-frost-destruction-impact-01: 805659433
+      ice-frost-destruction-impact-02: 470508851
+      ice-frost-destruction-impact-03: 39229097
+      ice-frost-destruction-impact-04: 353743741
+      ice-frost-destruction-impact-05: -2064952805
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

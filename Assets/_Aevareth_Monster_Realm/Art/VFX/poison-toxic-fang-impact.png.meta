@@ -1,0 +1,512 @@
+fileFormatVersion: 2
+guid: d09def57b4027fc49920be63385e1c1d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5306561163700985449
+    second: poison-toxic-fang-impact_0
+  - first:
+      213: -8682050451171009536
+    second: poison-toxic-fang-impact_1
+  - first:
+      213: 7823573261752096913
+    second: poison-toxic-fang-impact_2
+  - first:
+      213: 1305473019815648507
+    second: poison-toxic-fang-impact_3
+  - first:
+      213: -3748410758115191446
+    second: poison-toxic-fang-impact_4
+  - first:
+      213: 5573705288726254981
+    second: poison-toxic-fang-impact_5
+  - first:
+      213: -726201694838978770
+    second: poison-toxic-fang-impact_6
+  - first:
+      213: 751772087181753480
+    second: poison-toxic-fang-impact_7
+  - first:
+      213: 1717454626051259690
+    second: poison-toxic-fang-impact_8
+  - first:
+      213: 2669796973606213959
+    second: poison-toxic-fang-impact_9
+  - first:
+      213: 8033408069610924977
+    second: poison-toxic-fang-impact_10
+  - first:
+      213: 5642307256709805409
+    second: poison-toxic-fang-impact_11
+  - first:
+      213: -3625845678147855492
+    second: poison-toxic-fang-impact_12
+  - first:
+      213: -88402045353950289
+    second: poison-toxic-fang-impact_13
+  - first:
+      213: -7219822973249979198
+    second: poison-toxic-fang-impact_14
+  - first:
+      213: -2497710186308472237
+    second: poison-toxic-fang-impact_15
+  - first:
+      213: -5838423112004453855
+    second: poison-toxic-fang-impact_16
+  - first:
+      213: 4111316121351802952
+    second: poison-toxic-fang-impact_17
+  - first:
+      213: -6474399519176021880
+    second: poison-toxic-fang-impact_18
+  - first:
+      213: -5750266548941822258
+    second: poison-toxic-fang-impact_19
+  - first:
+      213: -6655770572306338942
+    second: poison-toxic-fang-impact_20
+  - first:
+      213: 4066750684882835997
+    second: poison-toxic-fang-impact_21
+  - first:
+      213: 2508085050395731826
+    second: poison-toxic-fang-impact_22
+  - first:
+      213: -7652619286937518342
+    second: poison-toxic-fang-impact_23
+  - first:
+      213: -4975146845958210301
+    second: poison-toxic-fang-impact_24
+  - first:
+      213: -8093293780751615865
+    second: poison-toxic-fang-impact_25
+  - first:
+      213: 393010029880028154
+    second: poison-toxic-fang-impact_26
+  - first:
+      213: 3089863839307593827
+    second: poison-toxic-fang-impact_27
+  - first:
+      213: -6738448244937635004
+    second: poison-toxic-fang-impact_28
+  - first:
+      213: -4074305079818657332
+    second: poison-toxic-fang-impact_29
+  - first:
+      213: 5671316745283707792
+    second: poison-toxic-fang-impact_30
+  - first:
+      213: 1009006882338869598
+    second: poison-toxic-fang-impact_31
+  - first:
+      213: -4602803309347287278
+    second: poison-toxic-fang-impact_32
+  - first:
+      213: 3050568695172204851
+    second: poison-toxic-fang-impact_33
+  - first:
+      213: 7141508367530978071
+    second: poison-toxic-fang-impact_34
+  - first:
+      213: 3922517317209406792
+    second: poison-toxic-fang-impact_35
+  - first:
+      213: -1448658363503354143
+    second: poison-toxic-fang-impact_36
+  - first:
+      213: 6097747630888040863
+    second: poison-toxic-fang-impact_37
+  - first:
+      213: -455534303657608279
+    second: poison-toxic-fang-impact_38
+  - first:
+      213: 4205261032624885784
+    second: poison-toxic-fang-impact_39
+  - first:
+      213: 9113376111263242574
+    second: poison-toxic-fang-impact_40
+  - first:
+      213: 888745665339783115
+    second: poison-toxic-fang-impact_41
+  - first:
+      213: -1114126057702445253
+    second: poison-toxic-fang-impact_42
+  - first:
+      213: -1798518209118666952
+    second: poison-toxic-fang-impact_43
+  - first:
+      213: -3474060438373166164
+    second: poison-toxic-fang-impact_44
+  - first:
+      213: 133594266808974877
+    second: poison-toxic-fang-impact_45
+  - first:
+      213: -4149368386929780515
+    second: poison-toxic-fang-impact_46
+  - first:
+      213: -7353647880048364552
+    second: poison-toxic-fang-impact_47
+  - first:
+      213: 3639582780427222690
+    second: poison-toxic-fang-impact_48
+  - first:
+      213: 2110545520292184111
+    second: poison-toxic-fang-impact_49
+  - first:
+      213: -7772335316456198951
+    second: poison-toxic-fang-impact_50
+  - first:
+      213: 736736834764706358
+    second: poison-toxic-fang-impact_51
+  - first:
+      213: -4383528324821161357
+    second: poison-toxic-fang-impact_52
+  - first:
+      213: 7771019315280960461
+    second: poison-toxic-fang-impact_53
+  - first:
+      213: 2960362400022130992
+    second: poison-toxic-fang-impact_54
+  - first:
+      213: 4853380729139611005
+    second: poison-toxic-fang-impact_55
+  - first:
+      213: 8106836954764799404
+    second: poison-toxic-fang-impact_56
+  - first:
+      213: -1093331572128097694
+    second: poison-toxic-fang-impact_57
+  - first:
+      213: 1802131479446085136
+    second: poison-toxic-fang-impact_58
+  - first:
+      213: 1528549619262888036
+    second: poison-toxic-fang-impact_59
+  - first:
+      213: -5925231531214281335
+    second: poison-toxic-fang-impact_60
+  - first:
+      213: -624229468503526322
+    second: poison-toxic-fang-impact_61
+  - first:
+      213: -4041967528656927231
+    second: poison-toxic-fang-impact_62
+  - first:
+      213: 4633719915711156636
+    second: poison-toxic-fang-impact_63
+  - first:
+      213: -3254819890768950978
+    second: poison-toxic-fang-impact_64
+  - first:
+      213: -4661817544289196793
+    second: poison-toxic-fang-impact_65
+  - first:
+      213: -6747011889339384266
+    second: poison-toxic-fang-impact_66
+  - first:
+      213: 3543372072547582163
+    second: poison-toxic-fang-impact_67
+  - first:
+      213: -6159883472370347344
+    second: poison-toxic-fang-impact_68
+  - first:
+      213: 5571268358177117966
+    second: poison-toxic-fang-impact_69
+  - first:
+      213: 5312700845658986945
+    second: poison-toxic-fang-impact_70
+  - first:
+      213: -5164973752765591213
+    second: poison-toxic-fang-impact_71
+  - first:
+      213: 7573916984467814833
+    second: poison-toxic-fang-impact_72
+  - first:
+      213: 5019941064517757031
+    second: poison-toxic-fang-impact_73
+  - first:
+      213: -5706673395324275419
+    second: poison-toxic-fang-impact_74
+  - first:
+      213: -3226365602036615719
+    second: poison-toxic-fang-impact_75
+  - first:
+      213: -2226447290874814714
+    second: poison-toxic-fang-impact_76
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: poison-toxic-fang-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac24053117cafe946a0463312eb74ba8
+      internalID: 655824799
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-toxic-fang-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a50f4e45e33552e499f8036b3c00b5a0
+      internalID: 776368802
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-toxic-fang-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec814997c91f504996367362dcca6d3
+      internalID: 1409587927
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-toxic-fang-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8d75845fff34804d9f6a5ed2deddd9c
+      internalID: 1263805478
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-toxic-fang-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad9eccad41800e4409c2932c7a7103cb
+      internalID: -1536651295
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-toxic-fang-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6895ac68a01f54478746ca989d53a68
+      internalID: 1515718169
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a695fc74ae3d9654fbc7b0d00a228526
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      poison-toxic-fang-impact-00: 655824799
+      poison-toxic-fang-impact-01: 776368802
+      poison-toxic-fang-impact-02: 1409587927
+      poison-toxic-fang-impact-03: 1263805478
+      poison-toxic-fang-impact-04: -1536651295
+      poison-toxic-fang-impact-05: 1515718169
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

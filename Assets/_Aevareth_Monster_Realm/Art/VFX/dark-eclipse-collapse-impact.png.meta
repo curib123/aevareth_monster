@@ -1,0 +1,578 @@
+fileFormatVersion: 2
+guid: 9d05c00a4fa930945a29f556745d4037
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8432760171917633684
+    second: dark-eclipse-collapse-impact_0
+  - first:
+      213: 2641693923343232001
+    second: dark-eclipse-collapse-impact_1
+  - first:
+      213: 4021590022152559284
+    second: dark-eclipse-collapse-impact_2
+  - first:
+      213: 4743801062857585799
+    second: dark-eclipse-collapse-impact_3
+  - first:
+      213: -7432676701368917939
+    second: dark-eclipse-collapse-impact_4
+  - first:
+      213: 7160410787521176126
+    second: dark-eclipse-collapse-impact_5
+  - first:
+      213: 6883149490658677398
+    second: dark-eclipse-collapse-impact_6
+  - first:
+      213: 6845852478024712684
+    second: dark-eclipse-collapse-impact_7
+  - first:
+      213: 5874711323849963531
+    second: dark-eclipse-collapse-impact_8
+  - first:
+      213: 7375149260058187806
+    second: dark-eclipse-collapse-impact_9
+  - first:
+      213: 6180828890136748115
+    second: dark-eclipse-collapse-impact_10
+  - first:
+      213: 452175170096779186
+    second: dark-eclipse-collapse-impact_11
+  - first:
+      213: 4874339219966583542
+    second: dark-eclipse-collapse-impact_12
+  - first:
+      213: 642921286683820526
+    second: dark-eclipse-collapse-impact_13
+  - first:
+      213: 5131484084955512512
+    second: dark-eclipse-collapse-impact_14
+  - first:
+      213: 5898875092540301631
+    second: dark-eclipse-collapse-impact_15
+  - first:
+      213: 7876395793302801935
+    second: dark-eclipse-collapse-impact_16
+  - first:
+      213: 7549286054386288835
+    second: dark-eclipse-collapse-impact_17
+  - first:
+      213: 7401789248601055963
+    second: dark-eclipse-collapse-impact_18
+  - first:
+      213: -5342010015462212119
+    second: dark-eclipse-collapse-impact_19
+  - first:
+      213: -6890077254244660250
+    second: dark-eclipse-collapse-impact_20
+  - first:
+      213: 7641915875612857534
+    second: dark-eclipse-collapse-impact_21
+  - first:
+      213: 5219217858679090483
+    second: dark-eclipse-collapse-impact_22
+  - first:
+      213: -8901268199620207221
+    second: dark-eclipse-collapse-impact_23
+  - first:
+      213: -7963475867427420365
+    second: dark-eclipse-collapse-impact_24
+  - first:
+      213: -8209222599527674323
+    second: dark-eclipse-collapse-impact_25
+  - first:
+      213: 8000324001800457784
+    second: dark-eclipse-collapse-impact_26
+  - first:
+      213: -8138257587091987644
+    second: dark-eclipse-collapse-impact_27
+  - first:
+      213: -6976316023783422129
+    second: dark-eclipse-collapse-impact_28
+  - first:
+      213: 3392017000116402802
+    second: dark-eclipse-collapse-impact_29
+  - first:
+      213: -2790493662642832940
+    second: dark-eclipse-collapse-impact_30
+  - first:
+      213: -3940887787286404313
+    second: dark-eclipse-collapse-impact_31
+  - first:
+      213: -7653854734511527212
+    second: dark-eclipse-collapse-impact_32
+  - first:
+      213: -7788003287419199734
+    second: dark-eclipse-collapse-impact_33
+  - first:
+      213: -3865601954234030751
+    second: dark-eclipse-collapse-impact_34
+  - first:
+      213: 2568959484843212467
+    second: dark-eclipse-collapse-impact_35
+  - first:
+      213: 427508955069415592
+    second: dark-eclipse-collapse-impact_36
+  - first:
+      213: -62130902353955186
+    second: dark-eclipse-collapse-impact_37
+  - first:
+      213: -6840235008256462039
+    second: dark-eclipse-collapse-impact_38
+  - first:
+      213: 4952161994043319464
+    second: dark-eclipse-collapse-impact_39
+  - first:
+      213: 7235093720522713288
+    second: dark-eclipse-collapse-impact_40
+  - first:
+      213: -4141165146803067567
+    second: dark-eclipse-collapse-impact_41
+  - first:
+      213: -3094950212911192579
+    second: dark-eclipse-collapse-impact_42
+  - first:
+      213: -3795812160835817087
+    second: dark-eclipse-collapse-impact_43
+  - first:
+      213: 5093519315644389729
+    second: dark-eclipse-collapse-impact_44
+  - first:
+      213: -7292111915289858527
+    second: dark-eclipse-collapse-impact_45
+  - first:
+      213: -8375720800523500436
+    second: dark-eclipse-collapse-impact_46
+  - first:
+      213: 872362646910508763
+    second: dark-eclipse-collapse-impact_47
+  - first:
+      213: -4149680771212948540
+    second: dark-eclipse-collapse-impact_48
+  - first:
+      213: 4874537776752074379
+    second: dark-eclipse-collapse-impact_49
+  - first:
+      213: -5615678255230343307
+    second: dark-eclipse-collapse-impact_50
+  - first:
+      213: 4360303955532096226
+    second: dark-eclipse-collapse-impact_51
+  - first:
+      213: -6591545266732005320
+    second: dark-eclipse-collapse-impact_52
+  - first:
+      213: 7082529385335169470
+    second: dark-eclipse-collapse-impact_53
+  - first:
+      213: -8575660332175272253
+    second: dark-eclipse-collapse-impact_54
+  - first:
+      213: -8612923295648994191
+    second: dark-eclipse-collapse-impact_55
+  - first:
+      213: 1081628201246987677
+    second: dark-eclipse-collapse-impact_56
+  - first:
+      213: 350249136636682752
+    second: dark-eclipse-collapse-impact_57
+  - first:
+      213: 1266687106851949817
+    second: dark-eclipse-collapse-impact_58
+  - first:
+      213: 5009192799968731044
+    second: dark-eclipse-collapse-impact_59
+  - first:
+      213: 3992973555874627693
+    second: dark-eclipse-collapse-impact_60
+  - first:
+      213: -2282118945219490779
+    second: dark-eclipse-collapse-impact_61
+  - first:
+      213: -5386088671194188200
+    second: dark-eclipse-collapse-impact_62
+  - first:
+      213: -7359343294614929776
+    second: dark-eclipse-collapse-impact_63
+  - first:
+      213: -785996996459168309
+    second: dark-eclipse-collapse-impact_64
+  - first:
+      213: 1374533852850316704
+    second: dark-eclipse-collapse-impact_65
+  - first:
+      213: -5665119740272561717
+    second: dark-eclipse-collapse-impact_66
+  - first:
+      213: 7944968004232804897
+    second: dark-eclipse-collapse-impact_67
+  - first:
+      213: -8211004316280072690
+    second: dark-eclipse-collapse-impact_68
+  - first:
+      213: 6697696969439345780
+    second: dark-eclipse-collapse-impact_69
+  - first:
+      213: 7925673021478555624
+    second: dark-eclipse-collapse-impact_70
+  - first:
+      213: -4548672935517481417
+    second: dark-eclipse-collapse-impact_71
+  - first:
+      213: -7977112628720579808
+    second: dark-eclipse-collapse-impact_72
+  - first:
+      213: -6156911824940423548
+    second: dark-eclipse-collapse-impact_73
+  - first:
+      213: -3161298585377289474
+    second: dark-eclipse-collapse-impact_74
+  - first:
+      213: 8390674779801538384
+    second: dark-eclipse-collapse-impact_75
+  - first:
+      213: -4969310456177236935
+    second: dark-eclipse-collapse-impact_76
+  - first:
+      213: -8503944249582499819
+    second: dark-eclipse-collapse-impact_77
+  - first:
+      213: 5006634607134567346
+    second: dark-eclipse-collapse-impact_78
+  - first:
+      213: 3437290614644010117
+    second: dark-eclipse-collapse-impact_79
+  - first:
+      213: -4188584308142157892
+    second: dark-eclipse-collapse-impact_80
+  - first:
+      213: 8929241341795619300
+    second: dark-eclipse-collapse-impact_81
+  - first:
+      213: 8669750496306642519
+    second: dark-eclipse-collapse-impact_82
+  - first:
+      213: 515648544414357452
+    second: dark-eclipse-collapse-impact_83
+  - first:
+      213: -4811416794095438689
+    second: dark-eclipse-collapse-impact_84
+  - first:
+      213: 3654612963344807134
+    second: dark-eclipse-collapse-impact_85
+  - first:
+      213: -2583266689663532050
+    second: dark-eclipse-collapse-impact_86
+  - first:
+      213: 8138580803823027998
+    second: dark-eclipse-collapse-impact_87
+  - first:
+      213: 4562029829557101869
+    second: dark-eclipse-collapse-impact_88
+  - first:
+      213: 2682434016339849942
+    second: dark-eclipse-collapse-impact_89
+  - first:
+      213: -3519783143791017521
+    second: dark-eclipse-collapse-impact_90
+  - first:
+      213: -3364136629771209157
+    second: dark-eclipse-collapse-impact_91
+  - first:
+      213: -8929966557327272992
+    second: dark-eclipse-collapse-impact_92
+  - first:
+      213: -7133397285737172629
+    second: dark-eclipse-collapse-impact_93
+  - first:
+      213: -7461089832542356153
+    second: dark-eclipse-collapse-impact_94
+  - first:
+      213: -3488853142999317477
+    second: dark-eclipse-collapse-impact_95
+  - first:
+      213: -7855497123924081061
+    second: dark-eclipse-collapse-impact_96
+  - first:
+      213: 1573240031481035847
+    second: dark-eclipse-collapse-impact_97
+  - first:
+      213: -7259813204242553737
+    second: dark-eclipse-collapse-impact_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dark-eclipse-collapse-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32764af2a3342f6448c1c69e8192bc3d
+      internalID: -1862413791
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-eclipse-collapse-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b3c678a73d62b74193114b783e13231
+      internalID: 104054341
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-eclipse-collapse-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eb6b407ce04db9478b6152899070cdf
+      internalID: 942549084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-eclipse-collapse-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471927af2cd63034ca2e4a11a0e8b888
+      internalID: 1784163664
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-eclipse-collapse-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3f1b991702f65d488279194a14ca902
+      internalID: -347773110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-eclipse-collapse-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5ef6a4f5931224cbb925ee5e70e853
+      internalID: 1486175077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 71d29b1d44f6ecb4895151f5d458076b
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dark-eclipse-collapse-impact-00: -1862413791
+      dark-eclipse-collapse-impact-01: 104054341
+      dark-eclipse-collapse-impact-02: 942549084
+      dark-eclipse-collapse-impact-03: 1784163664
+      dark-eclipse-collapse-impact-04: -347773110
+      dark-eclipse-collapse-impact-05: 1486175077
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

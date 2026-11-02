@@ -1,0 +1,569 @@
+fileFormatVersion: 2
+guid: 8b5e30697adc4f548860c23da3b54bd7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -31426142917979630
+    second: air-sky-talon-impact_0
+  - first:
+      213: -8095166768438023801
+    second: air-sky-talon-impact_1
+  - first:
+      213: 5126683565891954958
+    second: air-sky-talon-impact_2
+  - first:
+      213: 5693672314246514265
+    second: air-sky-talon-impact_3
+  - first:
+      213: 3741203918960977905
+    second: air-sky-talon-impact_4
+  - first:
+      213: -4396357844528725800
+    second: air-sky-talon-impact_5
+  - first:
+      213: -136599028036093187
+    second: air-sky-talon-impact_6
+  - first:
+      213: -8408675870599413243
+    second: air-sky-talon-impact_7
+  - first:
+      213: -7610868556430921248
+    second: air-sky-talon-impact_8
+  - first:
+      213: 1378163553688728593
+    second: air-sky-talon-impact_9
+  - first:
+      213: 2892151018259530214
+    second: air-sky-talon-impact_10
+  - first:
+      213: -308156461249239150
+    second: air-sky-talon-impact_11
+  - first:
+      213: -8283529080236217116
+    second: air-sky-talon-impact_12
+  - first:
+      213: 7303009227255356444
+    second: air-sky-talon-impact_13
+  - first:
+      213: 6665131248551191028
+    second: air-sky-talon-impact_14
+  - first:
+      213: 208479717872559802
+    second: air-sky-talon-impact_15
+  - first:
+      213: 5202563994356887326
+    second: air-sky-talon-impact_16
+  - first:
+      213: 8852534817519391983
+    second: air-sky-talon-impact_17
+  - first:
+      213: -7015154847856463785
+    second: air-sky-talon-impact_18
+  - first:
+      213: -7371082046218918041
+    second: air-sky-talon-impact_19
+  - first:
+      213: -5691113984482214761
+    second: air-sky-talon-impact_20
+  - first:
+      213: -2183352664978162999
+    second: air-sky-talon-impact_21
+  - first:
+      213: -196086674068319810
+    second: air-sky-talon-impact_22
+  - first:
+      213: 3191397992463644801
+    second: air-sky-talon-impact_23
+  - first:
+      213: -465427136750790377
+    second: air-sky-talon-impact_24
+  - first:
+      213: -4332917186126094688
+    second: air-sky-talon-impact_25
+  - first:
+      213: 2182896069616567491
+    second: air-sky-talon-impact_26
+  - first:
+      213: 4277207829900876943
+    second: air-sky-talon-impact_27
+  - first:
+      213: -2051467012793610794
+    second: air-sky-talon-impact_28
+  - first:
+      213: 7824218831599290999
+    second: air-sky-talon-impact_29
+  - first:
+      213: 7753501003630793953
+    second: air-sky-talon-impact_30
+  - first:
+      213: 3785854971833384999
+    second: air-sky-talon-impact_31
+  - first:
+      213: 5729358706801179446
+    second: air-sky-talon-impact_32
+  - first:
+      213: -6369350280183188716
+    second: air-sky-talon-impact_33
+  - first:
+      213: 8524946729797349273
+    second: air-sky-talon-impact_34
+  - first:
+      213: -2330337787112895890
+    second: air-sky-talon-impact_35
+  - first:
+      213: -8786142090724559587
+    second: air-sky-talon-impact_36
+  - first:
+      213: -4271351548682006070
+    second: air-sky-talon-impact_37
+  - first:
+      213: 5929625354857629803
+    second: air-sky-talon-impact_38
+  - first:
+      213: -9209892170117093912
+    second: air-sky-talon-impact_39
+  - first:
+      213: -9040387976439487012
+    second: air-sky-talon-impact_40
+  - first:
+      213: -1173333972760975740
+    second: air-sky-talon-impact_41
+  - first:
+      213: -5989746663733837253
+    second: air-sky-talon-impact_42
+  - first:
+      213: -9015766228194728067
+    second: air-sky-talon-impact_43
+  - first:
+      213: 7950485559007434278
+    second: air-sky-talon-impact_44
+  - first:
+      213: -7039348314047850879
+    second: air-sky-talon-impact_45
+  - first:
+      213: -2123408746174439027
+    second: air-sky-talon-impact_46
+  - first:
+      213: -6231020482631019413
+    second: air-sky-talon-impact_47
+  - first:
+      213: -1066246880952835633
+    second: air-sky-talon-impact_48
+  - first:
+      213: 845376652245685634
+    second: air-sky-talon-impact_49
+  - first:
+      213: -8222308678373377928
+    second: air-sky-talon-impact_50
+  - first:
+      213: -777002901599573987
+    second: air-sky-talon-impact_51
+  - first:
+      213: -4786396733098847848
+    second: air-sky-talon-impact_52
+  - first:
+      213: -2378379508868378874
+    second: air-sky-talon-impact_53
+  - first:
+      213: -6862621464641757264
+    second: air-sky-talon-impact_54
+  - first:
+      213: 7877366142548266185
+    second: air-sky-talon-impact_55
+  - first:
+      213: -8573679507414550378
+    second: air-sky-talon-impact_56
+  - first:
+      213: 5297925602463068176
+    second: air-sky-talon-impact_57
+  - first:
+      213: -2378037382088176178
+    second: air-sky-talon-impact_58
+  - first:
+      213: 7934620551703349502
+    second: air-sky-talon-impact_59
+  - first:
+      213: 4476784198546943331
+    second: air-sky-talon-impact_60
+  - first:
+      213: -3247432976272997983
+    second: air-sky-talon-impact_61
+  - first:
+      213: 7084089933428322420
+    second: air-sky-talon-impact_62
+  - first:
+      213: 7102863950432289220
+    second: air-sky-talon-impact_63
+  - first:
+      213: 2172749203733000266
+    second: air-sky-talon-impact_64
+  - first:
+      213: -3977504465932570911
+    second: air-sky-talon-impact_65
+  - first:
+      213: 8729464348630356691
+    second: air-sky-talon-impact_66
+  - first:
+      213: -5209530344266119980
+    second: air-sky-talon-impact_67
+  - first:
+      213: 267156726690288560
+    second: air-sky-talon-impact_68
+  - first:
+      213: -2492972807625472136
+    second: air-sky-talon-impact_69
+  - first:
+      213: -4532266451927355829
+    second: air-sky-talon-impact_70
+  - first:
+      213: -8809552682614341501
+    second: air-sky-talon-impact_71
+  - first:
+      213: -3365667101697535604
+    second: air-sky-talon-impact_72
+  - first:
+      213: -2649446295987973643
+    second: air-sky-talon-impact_73
+  - first:
+      213: -2618327523474389863
+    second: air-sky-talon-impact_74
+  - first:
+      213: 7119323279911111500
+    second: air-sky-talon-impact_75
+  - first:
+      213: -8827356562144577010
+    second: air-sky-talon-impact_76
+  - first:
+      213: -3695010267019596357
+    second: air-sky-talon-impact_77
+  - first:
+      213: 5270505654695888959
+    second: air-sky-talon-impact_78
+  - first:
+      213: 6964569468770278004
+    second: air-sky-talon-impact_79
+  - first:
+      213: 3537709611293897150
+    second: air-sky-talon-impact_80
+  - first:
+      213: 2263179226896015862
+    second: air-sky-talon-impact_81
+  - first:
+      213: -6025029636827394945
+    second: air-sky-talon-impact_82
+  - first:
+      213: 2039977808590275994
+    second: air-sky-talon-impact_83
+  - first:
+      213: -1229492007243512752
+    second: air-sky-talon-impact_84
+  - first:
+      213: -236400433993493689
+    second: air-sky-talon-impact_85
+  - first:
+      213: -3567519198993485098
+    second: air-sky-talon-impact_86
+  - first:
+      213: 8089490053530752108
+    second: air-sky-talon-impact_87
+  - first:
+      213: -8601346407780535218
+    second: air-sky-talon-impact_88
+  - first:
+      213: 8936241040658351046
+    second: air-sky-talon-impact_89
+  - first:
+      213: -5846790029095779297
+    second: air-sky-talon-impact_90
+  - first:
+      213: 4033886104809871808
+    second: air-sky-talon-impact_91
+  - first:
+      213: -6967096499350461088
+    second: air-sky-talon-impact_92
+  - first:
+      213: -2477608707349412247
+    second: air-sky-talon-impact_93
+  - first:
+      213: 5314767435491310508
+    second: air-sky-talon-impact_94
+  - first:
+      213: -469571908425938214
+    second: air-sky-talon-impact_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: air-sky-talon-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1633b23378018ec48a72fde7cee50348
+      internalID: -1217554386
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-sky-talon-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2638afabfa7da024583638ba262d35a5
+      internalID: 1358353190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-sky-talon-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3bb8387925179c4d98fa6fd1fe5237f
+      internalID: 178510775
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-sky-talon-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28870480a506fea45a5dd7673916071b
+      internalID: 78365234
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-sky-talon-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 973c65ca6f3e3fa479ebd8d8477cb5c3
+      internalID: -448442412
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-sky-talon-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b814555b94f61f4c8bd213220f8d74b
+      internalID: -239376373
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 52beab0aa687e6249b95a5d604d821ae
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      air-sky-talon-impact-00: -1217554386
+      air-sky-talon-impact-01: 1358353190
+      air-sky-talon-impact-02: 178510775
+      air-sky-talon-impact-03: 78365234
+      air-sky-talon-impact-04: -448442412
+      air-sky-talon-impact-05: -239376373
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

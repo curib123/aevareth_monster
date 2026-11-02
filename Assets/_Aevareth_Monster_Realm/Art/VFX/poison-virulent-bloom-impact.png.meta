@@ -1,0 +1,443 @@
+fileFormatVersion: 2
+guid: 908dd4650dabed94f99a850c4f97d9da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6149724604751834311
+    second: poison-virulent-bloom-impact_0
+  - first:
+      213: 2075173532577327566
+    second: poison-virulent-bloom-impact_1
+  - first:
+      213: -3733396640771494136
+    second: poison-virulent-bloom-impact_2
+  - first:
+      213: -3628749257266953572
+    second: poison-virulent-bloom-impact_3
+  - first:
+      213: -6949368837608085635
+    second: poison-virulent-bloom-impact_4
+  - first:
+      213: 6002108172401118068
+    second: poison-virulent-bloom-impact_5
+  - first:
+      213: -943125408509165713
+    second: poison-virulent-bloom-impact_6
+  - first:
+      213: 2291515434636704450
+    second: poison-virulent-bloom-impact_7
+  - first:
+      213: 6515064558023642245
+    second: poison-virulent-bloom-impact_8
+  - first:
+      213: -5858920200459544748
+    second: poison-virulent-bloom-impact_9
+  - first:
+      213: -2623581067013307449
+    second: poison-virulent-bloom-impact_10
+  - first:
+      213: -3327998908622032081
+    second: poison-virulent-bloom-impact_11
+  - first:
+      213: -3902122707824204165
+    second: poison-virulent-bloom-impact_12
+  - first:
+      213: -2360717143756200684
+    second: poison-virulent-bloom-impact_13
+  - first:
+      213: -2778408396847344982
+    second: poison-virulent-bloom-impact_14
+  - first:
+      213: -7611452735550865706
+    second: poison-virulent-bloom-impact_15
+  - first:
+      213: -2422842722631101247
+    second: poison-virulent-bloom-impact_16
+  - first:
+      213: -5018918958956917210
+    second: poison-virulent-bloom-impact_17
+  - first:
+      213: 9145504829008999980
+    second: poison-virulent-bloom-impact_18
+  - first:
+      213: 1692005842780815149
+    second: poison-virulent-bloom-impact_19
+  - first:
+      213: -3490025397133316576
+    second: poison-virulent-bloom-impact_20
+  - first:
+      213: -920917275383907108
+    second: poison-virulent-bloom-impact_21
+  - first:
+      213: 1353402591968873210
+    second: poison-virulent-bloom-impact_22
+  - first:
+      213: -5862427652997439098
+    second: poison-virulent-bloom-impact_23
+  - first:
+      213: 3878966350787938579
+    second: poison-virulent-bloom-impact_24
+  - first:
+      213: 5947341091287742179
+    second: poison-virulent-bloom-impact_25
+  - first:
+      213: -3872054067748380232
+    second: poison-virulent-bloom-impact_26
+  - first:
+      213: 646889055199213320
+    second: poison-virulent-bloom-impact_27
+  - first:
+      213: -7345371251314893154
+    second: poison-virulent-bloom-impact_28
+  - first:
+      213: 330222374503426403
+    second: poison-virulent-bloom-impact_29
+  - first:
+      213: 1511426394686770772
+    second: poison-virulent-bloom-impact_30
+  - first:
+      213: 9196885855790637523
+    second: poison-virulent-bloom-impact_31
+  - first:
+      213: 7609661441016437301
+    second: poison-virulent-bloom-impact_32
+  - first:
+      213: -2869106547563525327
+    second: poison-virulent-bloom-impact_33
+  - first:
+      213: 7569270565369130382
+    second: poison-virulent-bloom-impact_34
+  - first:
+      213: -1326449245990518311
+    second: poison-virulent-bloom-impact_35
+  - first:
+      213: 7262235552699675384
+    second: poison-virulent-bloom-impact_36
+  - first:
+      213: -1520992057303928950
+    second: poison-virulent-bloom-impact_37
+  - first:
+      213: 3549731642090952745
+    second: poison-virulent-bloom-impact_38
+  - first:
+      213: 5571030395214511364
+    second: poison-virulent-bloom-impact_39
+  - first:
+      213: -4674924736105224806
+    second: poison-virulent-bloom-impact_40
+  - first:
+      213: 7516647879125439378
+    second: poison-virulent-bloom-impact_41
+  - first:
+      213: 2496085053959459075
+    second: poison-virulent-bloom-impact_42
+  - first:
+      213: 8466399976591498868
+    second: poison-virulent-bloom-impact_43
+  - first:
+      213: -5539632531473707412
+    second: poison-virulent-bloom-impact_44
+  - first:
+      213: 769086834050451728
+    second: poison-virulent-bloom-impact_45
+  - first:
+      213: 7257857738469375869
+    second: poison-virulent-bloom-impact_46
+  - first:
+      213: -4759510583861881440
+    second: poison-virulent-bloom-impact_47
+  - first:
+      213: 5056214442049199559
+    second: poison-virulent-bloom-impact_48
+  - first:
+      213: 5676570332092527045
+    second: poison-virulent-bloom-impact_49
+  - first:
+      213: -5379361637168156712
+    second: poison-virulent-bloom-impact_50
+  - first:
+      213: 6279046926127930848
+    second: poison-virulent-bloom-impact_51
+  - first:
+      213: 1940927432077357178
+    second: poison-virulent-bloom-impact_52
+  - first:
+      213: -3053343577907389959
+    second: poison-virulent-bloom-impact_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: poison-virulent-bloom-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3af357479a96344399731fe43ae13cc
+      internalID: 1542760382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-virulent-bloom-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb08a8a2d3784884b94d2fb8e3674e06
+      internalID: 501323920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-virulent-bloom-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31096078f6303a245b084c045410fb83
+      internalID: -611362580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-virulent-bloom-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 841476cd2dd6f7249a5ca384bc292854
+      internalID: 1071911316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-virulent-bloom-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c39d1c0f05fef8945b097bb9576d4cd7
+      internalID: -1045071952
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: poison-virulent-bloom-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aa5f9609a087904281d4d357e2dd36c
+      internalID: -959333226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 82ecba83a55422442bc363f80966f789
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      poison-virulent-bloom-impact-00: 1542760382
+      poison-virulent-bloom-impact-01: 501323920
+      poison-virulent-bloom-impact-02: -611362580
+      poison-virulent-bloom-impact-03: 1071911316
+      poison-virulent-bloom-impact-04: -1045071952
+      poison-virulent-bloom-impact-05: -959333226
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

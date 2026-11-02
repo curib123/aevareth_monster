@@ -1,0 +1,401 @@
+fileFormatVersion: 2
+guid: 6b68d6c58fc44ed4bb050162d7e8729d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6589259170097977323
+    second: dark-umbral-focus-impact_0
+  - first:
+      213: 5286712409908465823
+    second: dark-umbral-focus-impact_1
+  - first:
+      213: -2856464339030922963
+    second: dark-umbral-focus-impact_2
+  - first:
+      213: -6002967466376404826
+    second: dark-umbral-focus-impact_3
+  - first:
+      213: 3418827744096113091
+    second: dark-umbral-focus-impact_4
+  - first:
+      213: 4805956073026457337
+    second: dark-umbral-focus-impact_5
+  - first:
+      213: 237661857796763817
+    second: dark-umbral-focus-impact_6
+  - first:
+      213: -1722405063700044190
+    second: dark-umbral-focus-impact_7
+  - first:
+      213: -5862605920959751153
+    second: dark-umbral-focus-impact_8
+  - first:
+      213: -8516445176133573146
+    second: dark-umbral-focus-impact_9
+  - first:
+      213: 420550459872314732
+    second: dark-umbral-focus-impact_10
+  - first:
+      213: -7029457263888397008
+    second: dark-umbral-focus-impact_11
+  - first:
+      213: -1090185219351201186
+    second: dark-umbral-focus-impact_12
+  - first:
+      213: 948663827278794445
+    second: dark-umbral-focus-impact_13
+  - first:
+      213: -4562315016039797724
+    second: dark-umbral-focus-impact_14
+  - first:
+      213: -5178390662956551124
+    second: dark-umbral-focus-impact_15
+  - first:
+      213: 4448513517457282306
+    second: dark-umbral-focus-impact_16
+  - first:
+      213: 5947273879763226887
+    second: dark-umbral-focus-impact_17
+  - first:
+      213: 1848329941358292810
+    second: dark-umbral-focus-impact_18
+  - first:
+      213: 2459146117382281423
+    second: dark-umbral-focus-impact_19
+  - first:
+      213: -5860261465871749304
+    second: dark-umbral-focus-impact_20
+  - first:
+      213: 8516221841971635322
+    second: dark-umbral-focus-impact_21
+  - first:
+      213: -3135118921657958279
+    second: dark-umbral-focus-impact_22
+  - first:
+      213: 5280221193733528803
+    second: dark-umbral-focus-impact_23
+  - first:
+      213: -5808050285901656267
+    second: dark-umbral-focus-impact_24
+  - first:
+      213: 6771947826394397266
+    second: dark-umbral-focus-impact_25
+  - first:
+      213: -5841325230119137217
+    second: dark-umbral-focus-impact_26
+  - first:
+      213: 7903256149696947402
+    second: dark-umbral-focus-impact_27
+  - first:
+      213: 1829660973942822474
+    second: dark-umbral-focus-impact_28
+  - first:
+      213: 2129310338315894952
+    second: dark-umbral-focus-impact_29
+  - first:
+      213: -6038203526063152777
+    second: dark-umbral-focus-impact_30
+  - first:
+      213: 6127707526846127247
+    second: dark-umbral-focus-impact_31
+  - first:
+      213: 587900167788750129
+    second: dark-umbral-focus-impact_32
+  - first:
+      213: -41352538580680806
+    second: dark-umbral-focus-impact_33
+  - first:
+      213: 272851792296456470
+    second: dark-umbral-focus-impact_34
+  - first:
+      213: -2960308770802492758
+    second: dark-umbral-focus-impact_35
+  - first:
+      213: 6300755186884432003
+    second: dark-umbral-focus-impact_36
+  - first:
+      213: 8874563628990452499
+    second: dark-umbral-focus-impact_37
+  - first:
+      213: 7275502727408821670
+    second: dark-umbral-focus-impact_38
+  - first:
+      213: 936662328681923649
+    second: dark-umbral-focus-impact_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dark-umbral-focus-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c944b740a05f1fe4c99af600dd6a12ab
+      internalID: -640032681
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-umbral-focus-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a757e984ceeea8c4da382c8d94a5098d
+      internalID: -2144300762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-umbral-focus-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa326743d141d274d85efb943a2fc4bc
+      internalID: -529598772
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-umbral-focus-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7099251f88d0034384c29f3de0d8569
+      internalID: -530331853
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-umbral-focus-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e9fcd829adb2874cae398125a338d8e
+      internalID: -948868460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark-umbral-focus-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 673129cce7f62eb4ca07f3d24400463b
+      internalID: -425831304
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 9433cf920ca110c4ea6b50839b9de917
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dark-umbral-focus-impact-00: -640032681
+      dark-umbral-focus-impact-01: -2144300762
+      dark-umbral-focus-impact-02: -529598772
+      dark-umbral-focus-impact-03: -530331853
+      dark-umbral-focus-impact-04: -948868460
+      dark-umbral-focus-impact-05: -425831304
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -1,5 +1,8 @@
 #if UNITY_EDITOR
 using System.Collections;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -22,7 +25,11 @@ namespace Aevareth.Tests.PlayMode
             PlayerPrefs.SetInt(preference, 0);
             try
             {
-                foreach (string id in new[] { "fire-ember-shot", "grass-leaf-dart", "water-bubble-shot", "electric-spark-bolt", "air-gale-dart", "ice-frost-shard", "light-radiant-ray", "dark-dark-sphere", "poison-venom-dart", "psychic-mind-bolt" })
+                var skillIds = BattleSkills.All.Where(skill => File.Exists(
+                    "Assets/_Aevareth_Monster_Realm/Art/VFX/" + skill.Id + "-impact.png"))
+                    .Select(skill => skill.Id).ToArray();
+                Assert.That(skillIds.Length, Is.GreaterThanOrEqualTo(10), "The authored elemental impacts are available.");
+                foreach (string id in skillIds)
                 {
                     var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                         "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");
@@ -33,16 +40,38 @@ namespace Aevareth.Tests.PlayMode
                     Assert.That(animator.runtimeAnimatorController, Is.Not.Null, id);
                     yield return null; // Allow the actual Animator to initialize.
                     var from = new Vector2(300, 1050); var to = new Vector2(800, 1350);
+                    var root = (RectTransform)instance.transform;
+                    Vector2 Project(Vector2 point) => root.rect.min + Vector2.Scale(point / new Vector2(1080, 1920), root.rect.size);
+                    var skill = BattleSkills.Find(id);
                     instance.BeginCast(1, false);
-                    instance.Sample(from, to, instance.LocalTime(.529f), false, false);
-                    Assert.That(image.color.a, Is.Zero, id + " must stay hidden before contact.");
-                    instance.Sample(from, to, instance.LocalTime(.53f), false, false);
+                    instance.Sample(from, to, instance.LocalTime(.28f), false, false);
+                    Assert.That(image.color.a, Is.Zero, id + " must stay hidden before release.");
+                    instance.Sample(from, to, instance.LocalTime(.31f), false, false);
                     Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-00"));
                     Assert.That(image.color.a, Is.GreaterThan(0));
-                    instance.Sample(from, to, instance.LocalTime(.65f), false, false);
-                    Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-01"), id + " must advance its real Animator.");
+                    instance.Sample(from, to, instance.LocalTime(.42f), false, false);
+                    Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-01"), id + " must advance during release.");
+                    bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+                    if (self)
+                        Assert.That(Vector2.Distance(image.rectTransform.anchoredPosition, Project(from)), Is.LessThan(.1f), id + " support stays at the caster.");
+                    else
+                    {
+                        var point = image.rectTransform.anchoredPosition;
+                        Assert.That(point.x, Is.GreaterThan(Project(from).x + 1f), id + " leaves the caster.");
+                        Assert.That(point.x, Is.LessThan(Project(to).x - 1f), id + " approaches the target.");
+                    }
+                    instance.Sample(from, to, instance.LocalTime(.529f), false, false);
+                    Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-01"), id + " must not show the impact before contact.");
+                    Assert.That(animator.enabled, Is.False, id + " automatic Animator playback cannot overwrite sampled frames.");
+                    yield return null;
+                    Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-01"), id + " retains its frame after the next render update.");
+                    instance.Sample(from, to, instance.LocalTime(.53f), false, false);
+                    Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-02"), id + " impacts on the contact cue.");
+                    Assert.That(Vector2.Distance(image.rectTransform.anchoredPosition, Project(self ? from : to)), Is.LessThan(.1f), id + " finishes at its intended target.");
                     instance.Sample(from, to, instance.LocalTime(.85f), false, false);
                     Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-05"));
+                    instance.Sample(from, to, instance.LocalTime(.42f), true, false);
+                    Assert.That(image.color.a, Is.Zero, id + " reduced motion skips the traveling effect.");
                     instance.Sample(from, to, instance.LocalTime(.55f), true, false);
                     Assert.That(image.sprite.name, Is.EqualTo(id + "-impact-02"), id + " reduced motion holds a frame.");
                     instance.Sample(from, to, instance.LocalTime(.83f), true, false);

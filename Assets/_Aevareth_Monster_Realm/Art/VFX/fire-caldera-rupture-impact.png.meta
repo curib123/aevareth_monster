@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: e0f9ea12c474b6142af483b23c0536b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4179094894849576800
+    second: fire-caldera-rupture-impact_0
+  - first:
+      213: 6506722943995160289
+    second: fire-caldera-rupture-impact_1
+  - first:
+      213: 2513262584227250704
+    second: fire-caldera-rupture-impact_2
+  - first:
+      213: -8538938859774241317
+    second: fire-caldera-rupture-impact_3
+  - first:
+      213: 7123780721474841392
+    second: fire-caldera-rupture-impact_4
+  - first:
+      213: 6052788675125707903
+    second: fire-caldera-rupture-impact_5
+  - first:
+      213: -8936743378090631051
+    second: fire-caldera-rupture-impact_6
+  - first:
+      213: -735967732241792300
+    second: fire-caldera-rupture-impact_7
+  - first:
+      213: -628955534854767475
+    second: fire-caldera-rupture-impact_8
+  - first:
+      213: 3240134730746222625
+    second: fire-caldera-rupture-impact_9
+  - first:
+      213: -1667929775211718777
+    second: fire-caldera-rupture-impact_10
+  - first:
+      213: 4157200535374594986
+    second: fire-caldera-rupture-impact_11
+  - first:
+      213: -6735999285688471205
+    second: fire-caldera-rupture-impact_12
+  - first:
+      213: -2389010142462291159
+    second: fire-caldera-rupture-impact_13
+  - first:
+      213: -7593987502716718709
+    second: fire-caldera-rupture-impact_14
+  - first:
+      213: 3840498981718511742
+    second: fire-caldera-rupture-impact_15
+  - first:
+      213: -3774605542198708952
+    second: fire-caldera-rupture-impact_16
+  - first:
+      213: -6407494564797857471
+    second: fire-caldera-rupture-impact_17
+  - first:
+      213: 1809753924625249917
+    second: fire-caldera-rupture-impact_18
+  - first:
+      213: 1447904678365072315
+    second: fire-caldera-rupture-impact_19
+  - first:
+      213: -8835971031892301085
+    second: fire-caldera-rupture-impact_20
+  - first:
+      213: -2778010786733700906
+    second: fire-caldera-rupture-impact_21
+  - first:
+      213: 844828736533973652
+    second: fire-caldera-rupture-impact_22
+  - first:
+      213: 737070359590629640
+    second: fire-caldera-rupture-impact_23
+  - first:
+      213: -1016812717445513481
+    second: fire-caldera-rupture-impact_24
+  - first:
+      213: 3736831647736957659
+    second: fire-caldera-rupture-impact_25
+  - first:
+      213: -994385107696198983
+    second: fire-caldera-rupture-impact_26
+  - first:
+      213: -248601917870415842
+    second: fire-caldera-rupture-impact_27
+  - first:
+      213: 1539180624633816398
+    second: fire-caldera-rupture-impact_28
+  - first:
+      213: -4915979271819599046
+    second: fire-caldera-rupture-impact_29
+  - first:
+      213: 9108510117950261229
+    second: fire-caldera-rupture-impact_30
+  - first:
+      213: -8667881468107325508
+    second: fire-caldera-rupture-impact_31
+  - first:
+      213: -5738770382674168322
+    second: fire-caldera-rupture-impact_32
+  - first:
+      213: 8479453868865412386
+    second: fire-caldera-rupture-impact_33
+  - first:
+      213: 5728137499947495001
+    second: fire-caldera-rupture-impact_34
+  - first:
+      213: -7659555551482292570
+    second: fire-caldera-rupture-impact_35
+  - first:
+      213: 674418130655704035
+    second: fire-caldera-rupture-impact_36
+  - first:
+      213: 4158908334237613249
+    second: fire-caldera-rupture-impact_37
+  - first:
+      213: 364723202703784360
+    second: fire-caldera-rupture-impact_38
+  - first:
+      213: 3601328261919541887
+    second: fire-caldera-rupture-impact_39
+  - first:
+      213: -2416745750172092779
+    second: fire-caldera-rupture-impact_40
+  - first:
+      213: -7769020283605830598
+    second: fire-caldera-rupture-impact_41
+  - first:
+      213: 3982177296112626351
+    second: fire-caldera-rupture-impact_42
+  - first:
+      213: 1106814416176877642
+    second: fire-caldera-rupture-impact_43
+  - first:
+      213: 2272264419515158739
+    second: fire-caldera-rupture-impact_44
+  - first:
+      213: 7858976584603873202
+    second: fire-caldera-rupture-impact_45
+  - first:
+      213: -7255638090272416746
+    second: fire-caldera-rupture-impact_46
+  - first:
+      213: -694875339311165709
+    second: fire-caldera-rupture-impact_47
+  - first:
+      213: 1597100257257096026
+    second: fire-caldera-rupture-impact_48
+  - first:
+      213: 2710471608033443198
+    second: fire-caldera-rupture-impact_49
+  - first:
+      213: -8753294569249384681
+    second: fire-caldera-rupture-impact_50
+  - first:
+      213: 902222579935749823
+    second: fire-caldera-rupture-impact_51
+  - first:
+      213: -4755203096128959203
+    second: fire-caldera-rupture-impact_52
+  - first:
+      213: -2800449961866366616
+    second: fire-caldera-rupture-impact_53
+  - first:
+      213: -7619162609822108054
+    second: fire-caldera-rupture-impact_54
+  - first:
+      213: -3622362876711875808
+    second: fire-caldera-rupture-impact_55
+  - first:
+      213: 8042168452548424018
+    second: fire-caldera-rupture-impact_56
+  - first:
+      213: -1396523868321958466
+    second: fire-caldera-rupture-impact_57
+  - first:
+      213: 3875140813659088391
+    second: fire-caldera-rupture-impact_58
+  - first:
+      213: 4990356967916846322
+    second: fire-caldera-rupture-impact_59
+  - first:
+      213: 2445628085490253340
+    second: fire-caldera-rupture-impact_60
+  - first:
+      213: 6649250731149950222
+    second: fire-caldera-rupture-impact_61
+  - first:
+      213: 7155129746595341585
+    second: fire-caldera-rupture-impact_62
+  - first:
+      213: 6586352126519126658
+    second: fire-caldera-rupture-impact_63
+  - first:
+      213: -5332492286977055151
+    second: fire-caldera-rupture-impact_64
+  - first:
+      213: -7473231991636011304
+    second: fire-caldera-rupture-impact_65
+  - first:
+      213: 1456322793260042018
+    second: fire-caldera-rupture-impact_66
+  - first:
+      213: 9114537798528662313
+    second: fire-caldera-rupture-impact_67
+  - first:
+      213: 149858161898882003
+    second: fire-caldera-rupture-impact_68
+  - first:
+      213: 6431655637206348115
+    second: fire-caldera-rupture-impact_69
+  - first:
+      213: -7635934168958158239
+    second: fire-caldera-rupture-impact_70
+  - first:
+      213: 1826922771256680037
+    second: fire-caldera-rupture-impact_71
+  - first:
+      213: -3157874592486987866
+    second: fire-caldera-rupture-impact_72
+  - first:
+      213: 4044656526047718219
+    second: fire-caldera-rupture-impact_73
+  - first:
+      213: 5432297361799578723
+    second: fire-caldera-rupture-impact_74
+  - first:
+      213: -8292508552400864735
+    second: fire-caldera-rupture-impact_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fire-caldera-rupture-impact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1423b04c8cd79d4eb56ccb951fbf308
+      internalID: 185353869
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-caldera-rupture-impact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e7acdeebfb576e4299a64ba96990ab8
+      internalID: 2014488349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-caldera-rupture-impact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6169f814351e15b4ab86fef4c323ca6f
+      internalID: 974360843
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-caldera-rupture-impact-03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f68eed234a2bcb41b09038f6758b2f1
+      internalID: -1036864539
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-caldera-rupture-impact-04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9a51d8c9c01584480814980fdd0cf5
+      internalID: -976642662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire-caldera-rupture-impact-05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 151e6339b27dd9744872e6255d5f1995
+      internalID: -832319065
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 1acfcefdd4995fa408ac4bf7e986b9cb
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fire-caldera-rupture-impact-00: 185353869
+      fire-caldera-rupture-impact-01: 2014488349
+      fire-caldera-rupture-impact-02: 974360843
+      fire-caldera-rupture-impact-03: -1036864539
+      fire-caldera-rupture-impact-04: -976642662
+      fire-caldera-rupture-impact-05: -832319065
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

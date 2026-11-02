@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -14,15 +15,29 @@ namespace Aevareth.Editor
     public static class SkillImpactFramesAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] SelectedSkills = { "fire-ember-shot", "grass-leaf-dart", "water-bubble-shot", "electric-spark-bolt", "air-gale-dart", "ice-frost-shard", "light-radiant-ray", "dark-dark-sphere", "poison-venom-dart", "psychic-mind-bolt" };
         private const string ChildName = "Authored Impact Frames";
 
         [MenuItem("Tools/Aevareth/Skills/Author Selected Impact Frames")]
-        public static void AuthorSelected()
+        public static void AuthorSelected() => AuthorAvailable(false);
+
+        [MenuItem("Tools/Aevareth/Skills/Author New Impact Frames for Android ASTC")]
+        public static void AuthorSelectedAndroidAstc() => AuthorAvailable(true);
+
+        private static void AuthorAvailable(bool androidAstc)
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            // ASTC is an opt-in for projects targeting devices that support it;
+            // other Android devices may decompress it into a large RGBA texture.
+            if (androidAstc && !TextureImporter.IsPlatformTextureFormatValid(
+                TextureImporterType.Sprite, BuildTarget.Android, TextureImporterFormat.ASTC_8x8))
+                throw new InvalidOperationException("ASTC 8x8 is unavailable for Android sprites in this Editor.");
+            // Only skills with explicitly supplied, individually named source artwork
+            // are eligible. The tool never invents or assigns shared images to skills.
+            var selectedSkills = BattleSkills.All.Where(skill => File.Exists(SheetPath(skill.Id)))
+                .Select(skill => skill.Id).ToArray();
+            if (selectedSkills.Length == 0) throw new InvalidOperationException("No individually authored impact sheets were found.");
             // Validate the whole selection before changing any importer or prefab.
-            foreach (string id in SelectedSkills)
+            foreach (string id in selectedSkills)
             {
                 string sheet = SheetPath(id);
                 if (!File.Exists(sheet)) throw new InvalidOperationException("Missing impact sprite sheet: " + sheet);
@@ -36,13 +51,30 @@ namespace Aevareth.Editor
                 var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
                 if (owner == null || owner.SkillId != id) throw new InvalidOperationException("Missing or mismatched skill prefab: " + id);
             }
-            foreach (string id in SelectedSkills) Author(id);
+            foreach (string id in selectedSkills) Author(id, androidAstc);
             AssetDatabase.SaveAssets();
         }
 
-        private static void Author(string id)
+        private static void Author(string id, bool androidAstc)
         {
-            var frames = ImportFrames(id);
+            // Existing prefabs remain designer-owned. In particular, do not rerun a
+            // texture importer merely because an already-bound skill is in the batch.
+            var asset = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
+            var assetFields = new SerializedObject(asset);
+            var currentImage = assetFields.FindProperty("_impactFrameImage").objectReferenceValue as Image;
+            var currentAnimator = assetFields.FindProperty("_impactFrameAnimator").objectReferenceValue as Animator;
+            var currentFrames = assetFields.FindProperty("_impactFrames");
+            var currentChild = asset.transform.Find(ChildName);
+            if (currentImage != null || currentAnimator != null || currentChild != null)
+            {
+                if (currentImage == null || currentAnimator == null || currentChild == null ||
+                    currentImage.transform != currentChild || currentAnimator.transform != currentChild ||
+                    currentAnimator.runtimeAnimatorController == null || currentFrames.arraySize != 6 ||
+                    Enumerable.Range(0, 6).Any(i => currentFrames.GetArrayElementAtIndex(i).objectReferenceValue == null))
+                    throw new InvalidOperationException("Conflicting authored impact in " + id);
+                return;
+            }
+            var frames = ImportFrames(id, androidAstc);
             var clip = ImpactClip(id, frames);
             var controller = ImpactController(id, clip);
             var root = PrefabUtility.LoadPrefabContents(PrefabPath(id));
@@ -65,20 +97,30 @@ namespace Aevareth.Editor
                 child.layer = root.layer; child.transform.SetParent(root.transform, false);
                 var rect = (RectTransform)child.transform;
                 rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
-                rect.sizeDelta = new Vector2(420, 420);
+                var skill = BattleSkills.Find(id);
+                bool ultimate = skill != null && skill.Role == SkillRole.Ultimate;
+                rect.sizeDelta = ultimate ? new Vector2(560, 560) : new Vector2(420, 420);
                 var image = child.GetComponent<Image>(); image.sprite = frames[0]; image.preserveAspect = true;
                 image.raycastTarget = false; image.color = Color.clear;
                 var animator = child.GetComponent<Animator>(); animator.runtimeAnimatorController = controller;
                 animator.updateMode = AnimatorUpdateMode.UnscaledTime; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 animator.speed = 0;
                 owner.ConfigureImpactFrames(image, animator, frames);
+                // Finisher artwork gets a stronger but still portrait-safe footprint.
+                // Persist it on the individual prefab so designers can retune it.
+                if (ultimate)
+                {
+                    var tuning = new SerializedObject(owner);
+                    tuning.FindProperty("_impactFrameSize").vector2Value = new Vector2(560, 560);
+                    tuning.ApplyModifiedPropertiesWithoutUndo();
+                }
                 if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(id)) == null)
                     throw new InvalidOperationException("Could not save authored impact for " + id);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
-        private static Sprite[] ImportFrames(string id)
+        private static Sprite[] ImportFrames(string id, bool androidAstc)
         {
             string path = SheetPath(id);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
@@ -102,6 +144,10 @@ namespace Aevareth.Editor
                 AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimationPath(id) + ".anim") == null &&
                 AssetDatabase.LoadAssetAtPath<AnimatorController>(AnimationPath(id) + ".controller") == null;
             bool generated = previous.Length > 0 && unbound && previous.All(item => IsAutomaticSlice(item.name, id));
+            bool fresh = unbound && (previous.Length == 0 || generated);
+            var android = importer.GetPlatformTextureSettings("Android");
+            if (ConfigureOptionalAndroidAstc(android, fresh, androidAstc))
+                importer.SetPlatformTextureSettings(android);
             var retained = generated ? new System.Collections.Generic.List<SpriteRect>() : previous.ToList();
             if (generated) nameIds.RemoveAll(pair => IsAutomaticSlice(pair.name, id));
             var names = Enumerable.Range(0, 6).Select(index => id + "-impact-" + index.ToString("00")).ToArray();
@@ -171,6 +217,19 @@ namespace Aevareth.Editor
         private static string SheetPath(string id) => Root + "Art/VFX/" + id + "-impact.png";
         private static string PrefabPath(string id) => ElementalSkillAssetBuilder.PrefabRoot + "/" + id + ".prefab";
         private static string AnimationPath(string id) => Root + "Animations/Skills/" + id + "-impact";
+        private static bool ConfigureOptionalAndroidAstc(TextureImporterPlatformSettings android, bool unbound, bool enabled)
+        {
+            // Never replace an existing platform-specific artist choice, even on a
+            // new/unbound sheet. Keep the source dimensions and six 512px slices.
+            if (!enabled || !unbound || android == null || android.overridden) return false;
+            android.name = "Android";
+            android.overridden = true;
+            android.format = TextureImporterFormat.ASTC_8x8; // RGBA, 8x8 texel blocks.
+            android.maxTextureSize = 2048;
+            android.textureCompression = TextureImporterCompression.Compressed;
+            android.crunchedCompression = false;
+            return true;
+        }
         private static bool IsAutomaticSlice(string name, string id)
         {
             string prefix = id + "-impact_";
