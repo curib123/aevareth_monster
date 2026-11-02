@@ -492,6 +492,18 @@ namespace Aevareth.Editor
                 {
                     showTab.Invoke(view,new object[]{i});
                     StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,Path.Combine(output,"monster-"+names[i]+".png"),view.ApplyLayout);
+                    if(i==1)
+                    {
+                        var data=new SerializedObject(view);var panels=data.FindProperty("_skillPanels");
+                        var locked=Enumerable.Range(0,panels.arraySize)
+                            .Select(index=>panels.GetArrayElementAtIndex(index).objectReferenceValue as SkillCardPanel)
+                            .Where(panel=>panel!=null&&panel.gameObject.activeSelf&&
+                                ((Image)new SerializedObject(panel).FindProperty("_libraryLockIcon").objectReferenceValue).gameObject.activeSelf)
+                            .Skip(2).First();
+                        var skillScroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;
+                        StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,Path.Combine(output,"monster-skills-locked.png"),
+                            ()=>{view.ApplyLayout();Canvas.ForceUpdateCanvases();CommerceUi.Reveal(skillScroll,locked.gameObject);});
+                    }
                 }
                 view.Close();
             }

@@ -86,6 +86,44 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void MonsterSkillLibraryLocksAreLargerAndDoNotOverlapText()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            foreach (string path in new[] { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity" })
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(root + path);
+                try
+                {
+                    var view = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var cards = new SerializedObject(view).FindProperty("_skillPanels");
+                    Assert.That(cards.arraySize, Is.EqualTo(BattleSkills.All.Count), path);
+                    for (int i = 0; i < cards.arraySize; i++)
+                    {
+                        var card = (SkillCardPanel)cards.GetArrayElementAtIndex(i).objectReferenceValue;
+                        var icon = (Image)new SerializedObject(card).FindProperty("_libraryLockIcon").objectReferenceValue;
+                        Assert.That(icon.rectTransform.sizeDelta, Is.EqualTo(new Vector2(72, 72)), path + " / " + card.name);
+                    }
+                    var sample = (SkillCardPanel)cards.GetArrayElementAtIndex(0).objectReferenceValue;
+                    sample.SetLibraryLockVisible(true);
+                    sample.Show(BattleSkills.All[0], null, -1, "Locked", true, true);
+                    sample.LayoutArchive(960, true, true);
+                    var lockIcon = (Image)new SerializedObject(sample).FindProperty("_libraryLockIcon").objectReferenceValue;
+                    Assert.That(lockIcon.gameObject.activeSelf, Is.True, path);
+                    float lockLeft = 960 * lockIcon.rectTransform.anchorMin.x + lockIcon.rectTransform.anchoredPosition.x -
+                        lockIcon.rectTransform.pivot.x * lockIcon.rectTransform.rect.width;
+                    foreach (string field in new[] { "_title", "_role", "_uses", "_state" })
+                    {
+                        var text = (Text)new SerializedObject(sample).FindProperty(field).objectReferenceValue;
+                        if (text.gameObject.activeSelf)
+                            Assert.That(text.rectTransform.anchoredPosition.x + text.rectTransform.sizeDelta.x,
+                                Is.LessThanOrEqualTo(lockLeft - 8 + .01f), path + " / " + field);
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+        }
+
+        [Test]
         public void BattleSkillIconsFillTheirSocketsWithoutCircularBackingsAfterRefresh()
         {
             const string path = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";

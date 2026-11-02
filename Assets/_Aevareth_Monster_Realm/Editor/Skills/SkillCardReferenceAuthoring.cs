@@ -133,6 +133,49 @@ namespace Aevareth.Editor
             }
         }
 
+        [MenuItem("Tools/Aevareth/Project/Enlarge Monster Skill Locks")]
+        public static void EnlargeMonsterSkillLocks()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scenes = new Scene[2];
+            var opened = new bool[2];
+            try
+            {
+                var icons = new Image[2][];
+                for (int i = 0; i < scenes.Length; i++)
+                {
+                    scenes[i] = SceneManager.GetSceneByPath(Paths[i]);
+                    opened[i] = !scenes[i].IsValid() || !scenes[i].isLoaded;
+                    if (opened[i]) scenes[i] = EditorSceneManager.OpenScene(Paths[i], OpenSceneMode.Additive);
+                    var cards = CodexCards(scenes[i], "_skillPanels", BattleSkills.All.Count);
+                    icons[i] = cards.Select(card => new SerializedObject(card).FindProperty("_libraryLockIcon").objectReferenceValue as Image).ToArray();
+                    for (int j = 0; j < cards.Length; j++)
+                    {
+                        var icon = icons[i][j];
+                        if (icon == null || icon.transform.parent != cards[j].transform ||
+                            icon.rectTransform.anchorMin != new Vector2(1f, .5f) || icon.rectTransform.anchorMax != new Vector2(1f, .5f) ||
+                            icon.rectTransform.pivot != new Vector2(1f, .5f))
+                            throw new InvalidOperationException("The library lock hierarchy is invalid on " + cards[j].name);
+                    }
+                }
+                for (int i = 0; i < scenes.Length; i++)
+                {
+                    foreach (var icon in icons[i])
+                    {
+                        Undo.RecordObject(icon.rectTransform, "Enlarge Monster Skill Lock");
+                        icon.rectTransform.sizeDelta = new Vector2(72f, 72f);
+                    }
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if (!EditorSceneManager.SaveScene(scenes[i])) throw new InvalidOperationException("Could not save " + scenes[i].path);
+                }
+            }
+            finally
+            {
+                for (int i = scenes.Length - 1; i >= 0; i--)
+                    if (opened[i] && scenes[i].IsValid() && scenes[i].isLoaded) EditorSceneManager.CloseScene(scenes[i], true);
+            }
+        }
+
         private static SkillCardPanel[] EquippedCards(Scene scene)
             => CodexCards(scene, "_equippedPanels", 4);
 
@@ -203,7 +246,7 @@ namespace Aevareth.Editor
                 icon.gameObject.layer = card.gameObject.layer; icon.transform.SetParent(card.transform, false);
                 var rect = icon.rectTransform;
                 rect.anchorMin = rect.anchorMax = new Vector2(1f, .5f); rect.pivot = new Vector2(1f, .5f);
-                rect.anchoredPosition = new Vector2(-16f, 0f); rect.sizeDelta = new Vector2(44f, 44f);
+                rect.anchoredPosition = new Vector2(-16f, 0f); rect.sizeDelta = new Vector2(72f, 72f);
                 icon.sprite = sprite; icon.preserveAspect = true; icon.raycastTarget = false;
                 icon.gameObject.SetActive(false);
             }

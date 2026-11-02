@@ -159,7 +159,12 @@ namespace Aevareth.UI
             bool equipped=_showCornerRole&&compact&&!libraryRow;
             bool lockVisible=_libraryLockIcon!=null&&_libraryLockIcon.gameObject.activeSelf;
             float top=34,textLeft=width*(equipped?.33f:libraryRow?.20f:.27f),textWidth=width*(equipped?.64f:libraryRow?.77f:.70f);
-            if(lockVisible)textWidth=Mathf.Max(1f,Mathf.Min(textWidth,width-60f-textLeft));
+            if(lockVisible)
+            {
+                var lockRect=_libraryLockIcon.rectTransform;
+                float lockLeft=width*lockRect.anchorMin.x+lockRect.anchoredPosition.x-lockRect.pivot.x*lockRect.rect.width;
+                textWidth=Mathf.Max(1f,Mathf.Min(textWidth,lockLeft-8f-textLeft));
+            }
             _role.gameObject.SetActive(_skill!=null);_effect.gameObject.SetActive(!compact&&_skill!=null);
             if(_skill!=null)
             {
