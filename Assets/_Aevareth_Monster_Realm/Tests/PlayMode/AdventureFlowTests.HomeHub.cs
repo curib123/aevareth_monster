@@ -152,22 +152,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Flampio").IgnoreCase);
             yield return Click(FindButton("Monster Skills Tab"));
             Assert.That(view.IsDetailOpen,Is.True);
-            var search=FindComponent<InputField>("Monster Skill Search");
-            var scroll=FindComponent<ScrollRect>("Codex Skill Library");
-            CommerceUi.Reveal(scroll,search.gameObject);yield return null;
-            yield return Click(search);Assert.That(search.isFocused,Is.True);
-            foreach(char character in "bubble")
-            {
-                search.ProcessEvent(new Event{type=EventType.KeyDown,character=character});
-                yield return null;
-            }
-            Assert.That(view.GetComponentsInChildren<SkillCardPanel>().Count(panel=>panel.name.StartsWith("CodexSkill_")),Is.EqualTo(1));
-            Assert.That(search.isFocused,Is.True,"Filtering keeps keyboard focus in the visible search field.");
-            Assert.That(search.navigation.selectOnDown,Is.SameAs(FindButton("Monster Skill Clear")),
-                "Keyboard navigation reaches the filter controls before the skill cards.");
-            yield return Click(FindButton("Monster Skill Clear"));
-            Assert.That(search.text,Is.Empty);
-            Assert.That(view.GetComponentsInChildren<SkillCardPanel>().Count(panel=>panel.name.StartsWith("CodexSkill_")),Is.EqualTo(BattleSkills.All.Count));
+            var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item=>item.Id=="flampio");
+            var visible=view.GetComponentsInChildren<SkillCardPanel>().Where(panel=>panel.name.StartsWith("CodexSkill_")).ToArray();
+            Assert.That(visible.Select(panel=>panel.Skill.Id),Is.EqualTo(SkillLearning.Progression(monster).Select(skill=>skill.Id)));
+            Assert.That(view.GetComponentsInChildren<Transform>(true).Any(item=>item.name=="Monster Skill Filters"),Is.False);
             yield return Click(FindButton("Monster Growth Tab"));
             Assert.That(view.IsDetailOpen,Is.True);
             yield return Click(FindButton("CodexDetailBack"));

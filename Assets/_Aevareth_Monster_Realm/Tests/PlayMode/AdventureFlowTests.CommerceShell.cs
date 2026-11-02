@@ -13,9 +13,9 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest, NUnit.Framework.Timeout(600000)]
-        public IEnumerator SharedMonsterTabsTrainAndEquipTheSelectedCompanion()
+        public IEnumerator SharedMonsterTabsAllocateAndEquipTheSelectedCompanion()
         {
-            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
             yield return LoadScene(HomePath);
             yield return Click(FindButton("Companion Nameplate"));
             var view=SceneComponent<MonsterCodexView>();var session=AppRoot.Instance.World;
@@ -27,8 +27,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(monster.Id).Offence,Is.EqualTo(1));
             yield return Click(FindButton("Monster Skills Tab"));
             var known=session.Progress.GetKnownSkillIds(monster);
-            var skill=BattleSkills.All.First(s=>!known.Contains(s.Id)&&SkillLearning.Eligible(s,monster,session.Progress.GetMonsterLevel(monster.Id),session.Progress.GetMonsterStats(monster)));
-            var move=FindButton("CodexSkill_"+skill.Id);
+            var equipped=session.Progress.GetEquippedSkills(monster);
+            var skill=SkillLearning.Progression(monster).First(s=>known.Contains(s.Id)&&!equipped.Any(item=>item!=null&&item.Id==s.Id));
+            var move=view.GetComponentsInChildren<SkillCardPanel>().Single(panel=>panel.name.StartsWith("CodexSkill_")&&panel.Skill==skill).GetComponent<Button>();
             var roleIcon=move.GetComponentInChildren<SkillRoleIcon>(true);
             Assert.That(roleIcon,Is.Not.Null);Assert.That(roleIcon.isActiveAndEnabled,Is.True);
             Assert.That(roleIcon.Role,Is.EqualTo(skill.Role));

@@ -146,8 +146,8 @@ namespace Aevareth.UI
             if(_skillLibraryLabel==null)_skillLibraryLabel=(_detail.transform.Find("CodexSkillLibraryLabel")??_detailScroll?.content.Find("CodexSkillLibraryLabel"))?.GetComponent<Text>();
             if(_skillLibraryLabel!=null){_skillLibraryLabel.gameObject.SetActive(_entry.Discovered);_skillLibraryLabel.text="Skill library \u00b7 "+SkillLearning.Progression(_entry.Monster).Count;}
             if(_skillLibraryLabel!=null)_skillLibraryLabel.gameObject.SetActive(_entry.Discovered&&skills);
-            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Discovered&&skills);
-            if(_skillFilterRoot!=null)_skillFilterRoot.gameObject.SetActive(_entry.Discovered&&skills);
+            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(_entry.Discovered&&skills&&panel.Skill!=null);
+            if(_skillFilterRoot!=null)_skillFilterRoot.gameObject.SetActive(false);
             if(_skillFilterEmpty!=null)_skillFilterEmpty.gameObject.SetActive(false);
             if(_monsterSkillNotice!=null)_monsterSkillNotice.gameObject.SetActive(_entry.Discovered&&skills&&!string.IsNullOrEmpty(_monsterSkillNotice.text));
             if(_statsGrid!=null)_statsGrid.gameObject.SetActive(_entry.Discovered&&overview);
@@ -193,7 +193,7 @@ namespace Aevareth.UI
             // Entries are immutable read-only snapshots, including learned skills,
             // equipped slots and finite uses. Form/back previews change none of them.
             if(!ReferenceEquals(_populatedSkillsEntry,_entry))PopulateDetailSkills();
-            if(skills)ApplySkillFilters(false);
+            foreach(var panel in _skillPanels)if(panel!=null)panel.gameObject.SetActive(skills&&panel.Skill!=null);
             LayoutDetails(_frame.rect.size);ConfigureNavigation();
         }
         private static void UpdateOverviewArt(Image image,Sprite sprite)

@@ -53,27 +53,17 @@ namespace Aevareth.Editor
 
         private static void CaptureTrainingStates(Canvas canvas, string output)
         {
-            var catalog = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             var session = new WorldSession();
-            BattleSkill move = BattleSkills.ForElement(MapElement.Water)[0];
-            session.TryLearnSkill("leafkit", move.Id, "leafkit", catalog);
             var view = canvas.GetComponentInChildren<MonsterCodexView>(true);
             try
             {
                 if (view == null || !view.OpenDetail(session, "leafkit", "leafkit", null))
                     throw new InvalidOperationException("Monster detail preview unavailable.");
                 view.SetTab(true);
-                InputField input = view.GetComponentsInChildren<InputField>(true).Single(field => field.name == "Monster Skill Search");
+                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "09-training-library-portrait.png"), view.ApplyLayout);
                 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-                input.text = "Bubble";
-                typeof(MonsterCodexView).GetMethod("SkillSearchChanged", flags).Invoke(view, new object[] { input.text });
-                int index = Enumerable.Range(0, BattleSkills.All.Count).First(i => BattleSkills.All[i] == move);
-                typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill", flags).Invoke(view, new object[] { index });
+                typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill", flags).Invoke(view, new object[] { 1 });
                 RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "08-training-selected-portrait.png"), view.ApplyLayout);
-                input.text = "No matching skill";
-                typeof(MonsterCodexView).GetMethod("SkillSearchChanged", flags).Invoke(view, new object[] { input.text });
-                RenderPreview(canvas, canvas.worldCamera, 1080, 1920, Path.Combine(output, "09-training-empty-portrait.png"), view.ApplyLayout);
             }
             finally { view?.Close(); }
         }

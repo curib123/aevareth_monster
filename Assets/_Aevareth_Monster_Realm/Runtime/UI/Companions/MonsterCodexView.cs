@@ -104,7 +104,6 @@ namespace Aevareth.UI
 
         private void OnEnable()
         {
-            BindSkillFilters();
             Listen(_close,Close);Listen(_clear,ClearFilters);
             Listen(_allMonstersTab,()=>SelectLibraryTab(false));Listen(_ownedMonstersTab,()=>SelectLibraryTab(true));
             Listen(_partyToggle,TogglePartyMember);
@@ -126,7 +125,6 @@ namespace Aevareth.UI
         }
         private void OnDisable()
         {
-            UnbindSkillFilters();
             foreach(var pair in _listeners)if(pair.Key!=null)pair.Key.onClick.RemoveListener(pair.Value);_listeners.Clear();
             if(_search!=null)_search.onValueChanged.RemoveListener(SearchChanged);
             if(_search!=null)_search.onEndEdit.RemoveListener(SearchEnded);
@@ -138,7 +136,6 @@ namespace Aevareth.UI
         }
         public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
-            ResetSkillFilters(false);
             _monsterSession=session;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
             _ownedLibrary=false;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
@@ -251,7 +248,6 @@ namespace Aevareth.UI
         private void OpenEntry(MonsterCodexEntry entry)
         {
             bool changed=!IsDetailOpen||_entry==null||_entry.Id!=entry.Id;
-            if(changed)ResetSkillFilters(false);
             if(_partyNotice!=null)_partyNotice.text=string.Empty;
             _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;_pendingMonsterSkill=null;
             if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Level<=entry.CompanionLevel)_form=i;
@@ -436,9 +432,7 @@ namespace Aevareth.UI
                     top+=equippedHeight+16;
                 }
                 if(_skillLibraryLabel==null)_skillLibraryLabel=content.Find("CodexSkillLibraryLabel")?.GetComponent<Text>();
-                PlaceSkillFilters(rowWidth,ref top);
                 DetailText(_skillLibraryLabel,content,rowWidth,ref top,36,TextAnchor.MiddleLeft);
-                DetailAuthoredText(_skillFilterEmpty,rowWidth,ref top);
                 foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
                 {
                     float cardHeight=panel.LayoutArchive(rowWidth);
@@ -525,9 +519,7 @@ namespace Aevareth.UI
                     float total=Mathf.Max(0,rowTop-12);PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,total);top+=total+16;
                 }
                 DetailAuthoredText(_monsterSkillNotice,rowWidth,ref top);
-                PlaceSkillFilters(rowWidth,ref top);
                 DetailAuthoredText(_skillLibraryLabel,rowWidth,ref top);
-                DetailAuthoredText(_skillFilterEmpty,rowWidth,ref top);
                 foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
                 {float cardHeight=panel.LayoutArchive(rowWidth,true,true);PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;}
             }
@@ -645,7 +637,6 @@ namespace Aevareth.UI
         private void Cancel()
         {
             if(_cancelFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;
-            if(_skillFilterSearch!=null&&_skillFilterSearch.isFocused){_skillFilterSearch.DeactivateInputField();Select(_skillFilterSearch);return;}
             if(_search.isFocused){_search.DeactivateInputField();Select(_close);return;}
             if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else Close();
         }
