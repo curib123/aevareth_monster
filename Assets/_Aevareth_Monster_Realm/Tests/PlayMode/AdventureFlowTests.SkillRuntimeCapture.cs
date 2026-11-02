@@ -1,0 +1,90 @@
+using System;
+using System.Collections;
+using System.IO;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest]
+        public IEnumerator RepresentativeLiveSkillCastsRenderAndRestoreTheirBattlePoses()
+        {
+            string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
+            if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Assert.Ignore("Set AEVARETH_SKILL_RUNTIME_CAPTURE_DIR and run with graphics to capture live casts.");
+            directory = Path.GetFullPath(directory);
+            string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if ((directory.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Runtime capture evidence must be outside Assets.");
+            Directory.CreateDirectory(directory);
+            yield return OpenWildBattle(MapElement.Grass);
+            var player = SceneComponent<BattleCinematicPlayer>();
+            var catalog = NativeField<BattleSkillPresentationCatalog>(player, "_catalog");
+            var canvas = player.GetComponentInParent<Canvas>().rootCanvas;
+            var camera = canvas.worldCamera;
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            var stage = canvas.GetComponent<BattleStageLayout>();
+            var portrait = canvas.GetComponent<PortraitFrame>();
+            Assert.That(camera, Is.Not.Null); Assert.That(scaler, Is.Not.Null); Assert.That(stage, Is.Not.Null);
+            var originalTarget = camera.targetTexture; var originalActive = RenderTexture.active;
+            float originalAspect = camera.aspect, originalScale = canvas.scaleFactor;
+            bool originalScaler = scaler.enabled, originalMute = player.Muted, originalMotion = player.ReducedMotion;
+            var target = new RenderTexture(360, 640, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var image = new Texture2D(360, 640, TextureFormat.RGBA32, false);
+            try
+            {
+                Assert.That(target.Create(), Is.True);
+                camera.targetTexture = target; camera.aspect = 360f / 640f; scaler.enabled = false;
+                canvas.scaleFactor = Mathf.Sqrt(360f / scaler.referenceResolution.x * 640f / scaler.referenceResolution.y);
+                player.Muted = true; player.ReducedMotion = false;
+                yield return null;
+                Canvas.ForceUpdateCanvases(); portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
+                var caster = FindImage("Player Back Art"); var receiver = FindImage("Enemy Front Art");
+                foreach (string id in new[] { "grass-vine-lash", "fire-ember-shot", "ice-rime-guard", "water-aqua-wall", "psychic-reality-break" })
+                {
+                    var skill = BattleSkills.Find(id); var prefab = catalog.Find(id);
+                    Assert.That(skill, Is.Not.Null); Assert.That(prefab, Is.Not.Null);
+                    Vector3 casterHome = caster.rectTransform.localPosition, receiverHome = receiver.rectTransform.localPosition;
+                    var cast = player.PlaySkill(skill, caster, receiver, stage, false, 20, true);
+                    bool[] captured = new bool[4];
+                    string[] phases = { "anticipation", "release", "impact", "recovery" };
+                    try
+                    {
+                        while (cast.MoveNext())
+                        {
+                            float time = player.NormalizedTime;
+                            bool[] ready = { time >= .12f, time >= prefab.ReleaseTime, player.HasImpacted, time >= .84f };
+                            for (int i = 0; i < ready.Length; i++)
+                            {
+                                if (captured[i] || !ready[i]) continue;
+                                CaptureBattleParticles(camera, target, image);
+                                File.WriteAllBytes(Path.Combine(directory, id + "-" + phases[i] + ".png"), image.EncodeToPNG());
+                                captured[i] = true;
+                            }
+                            yield return cast.Current;
+                        }
+                        Assert.That(Array.TrueForAll(captured, value => value), Is.True, id + " must render every live cast phase.");
+                        Assert.That(caster.rectTransform.localPosition, Is.EqualTo(casterHome), id + " caster recovery");
+                        Assert.That(receiver.rectTransform.localPosition, Is.EqualTo(receiverHome), id + " target recovery");
+                        TestContext.WriteLine("LIVE_SKILL_CAPTURE " + id + " four runtime phases");
+                    }
+                    finally { (cast as IDisposable)?.Dispose(); player.ResetPresentation(); }
+                }
+            }
+            finally
+            {
+                RenderTexture.active = originalActive; camera.targetTexture = originalTarget; camera.aspect = originalAspect;
+                canvas.scaleFactor = originalScale; scaler.enabled = originalScaler;
+                player.Muted = originalMute; player.ReducedMotion = originalMotion;
+                portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
+                UnityEngine.Object.Destroy(image); target.Release(); UnityEngine.Object.Destroy(target);
+            }
+        }
+    }
+}
