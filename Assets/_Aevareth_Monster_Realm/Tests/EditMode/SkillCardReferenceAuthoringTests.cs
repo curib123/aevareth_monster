@@ -85,6 +85,27 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void BattleSkillIconsFillTheirSocketsWithoutCircularBackingsAfterRefresh()
+        {
+            const string path = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
+            var scene = EditorSceneManager.OpenPreviewScene(path);
+            try
+            {
+                var cards = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<SkillCardPanel>(true)).ToArray();
+                Assert.That(cards.Length, Is.EqualTo(4));
+                foreach (var card in cards)
+                {
+                    AssertDirectIcon(card, path);
+                    card.Show(BattleSkills.All[0], null, 1, "Ready", false, true, true);
+                    AssertDirectIcon(card, path);
+                    card.Show(null, null, 0, null, false, true, true);
+                    AssertDirectIcon(card, path);
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         private static void AssertDirectIcon(SkillCardPanel card, string location)
         {
             var art = new SerializedObject(card).FindProperty("_artwork").objectReferenceValue as SkillArtworkView;

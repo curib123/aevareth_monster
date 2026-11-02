@@ -364,6 +364,51 @@ namespace Aevareth.Editor
             finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
+        [MenuItem("Tools/Aevareth/Battle/Show Full Skill Artwork")]
+        public static void ShowFullBattleSkillArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene=SceneManager.GetSceneByPath(ScenePath);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Additive);
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var panel=screen.GetComponentInChildren<BattleSkillPanel>(true);
+                if(panel==null)throw new InvalidOperationException("The battle skill panel is missing.");
+                var moves=new SerializedObject(panel).FindProperty("_moveCards");
+                if(moves==null||moves.arraySize!=4)throw new InvalidOperationException("The four battle skill card bindings are required.");
+                var cards=Enumerable.Range(0,moves.arraySize).Select(i=>moves.GetArrayElementAtIndex(i).objectReferenceValue as BattleSkillCardView).ToArray();
+                if(cards.Any(card=>card==null||!card.transform.IsChildOf(screen.transform))||cards.Distinct().Count()!=4)
+                    throw new InvalidOperationException("The battle skill card bindings are invalid.");
+                var artwork=cards.Select(card=>
+                {
+                    var cardPanel=card.GetComponent<SkillCardPanel>();
+                    if(cardPanel==null)throw new InvalidOperationException("The battle skill card panel is missing: "+card.name);
+                    var item=new SerializedObject(cardPanel).FindProperty("_artwork").objectReferenceValue as SkillArtworkView;
+                    if(item==null||!item.transform.IsChildOf(card.transform))
+                        throw new InvalidOperationException("The skill artwork binding is invalid: "+card.name);
+                    var fields=new SerializedObject(item);
+                    var icon=fields.FindProperty("_icon").objectReferenceValue as Image;
+                    var ring=fields.FindProperty("_ring").objectReferenceValue as Image;
+                    var disc=fields.FindProperty("_disc").objectReferenceValue as Image;
+                    if(icon==null||ring==null||disc==null||!icon.transform.IsChildOf(item.transform)||
+                       !ring.transform.IsChildOf(item.transform)||!disc.transform.IsChildOf(item.transform))
+                        throw new InvalidOperationException("The skill artwork hierarchy is incomplete: "+card.name);
+                    return (icon,ring,disc);
+                }).ToArray();
+                foreach(var item in artwork)
+                {
+                    Undo.RecordObjects(new UnityEngine.Object[]{item.icon,item.icon.rectTransform,item.ring.gameObject,item.disc.gameObject},"Show Full Battle Skill Artwork");
+                    item.ring.gameObject.SetActive(false);item.disc.gameObject.SetActive(false);
+                    CommerceUi.Region(item.icon.rectTransform,0,0,1,1);item.icon.preserveAspect=true;
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Arrange Battle Skill Cards")]
         public static void ArrangeBattleSkillCards()
         {
