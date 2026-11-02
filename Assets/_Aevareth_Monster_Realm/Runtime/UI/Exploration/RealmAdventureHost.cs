@@ -94,7 +94,7 @@ namespace Aevareth.UI
                 var item=catalog.PrismFor(element);if(item==null)continue;
                 var button=CommerceUi.Button("Resupply_"+item.Id,items,"",theme,0,0,1,1,null,false);
                 CommerceUi.GridCell((RectTransform)button.transform,buttons.Count,2,480,172,16);
-                PrismIconGraphic.Create(button.transform,item,.02f,.10f,.33f,.95f);
+                CommerceUi.Art("Resupply Prism Artwork",button.transform,item.Icon,.02f,.10f,.33f,.95f);
                 CommerceUi.Text("Resupply Prism Name",button.transform,item.DisplayName,theme,.34f,.46f,.98f,.96f,28,true);
                 CommerceUi.Text("Resupply Current Stock",button.transform,"Owned: 0",theme,.34f,.05f,.98f,.46f,27);
                 buttons.Add(button);definitions.Add(item);

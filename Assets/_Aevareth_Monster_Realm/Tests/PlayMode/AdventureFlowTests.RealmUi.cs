@@ -23,6 +23,14 @@ namespace Aevareth.Tests.PlayMode
             var scroll=view.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products");
             var products=scroll.content.GetComponentsInChildren<Button>();
             Assert.That(products.Count(p=>p.name.StartsWith("BattleItem_prism-")),Is.EqualTo(10));
+            var catalog=CommerceCatalog.Load();
+            foreach(var element in Elements.All)
+            {
+                var prism=catalog.PrismFor(element);var product=products.Single(p=>p.name=="BattleItem_"+prism.Id);
+                var artwork=product.transform.Find("Item Icon").GetComponent<Image>();
+                Assert.That(artwork.gameObject.activeSelf&&artwork.enabled,Is.True,prism.Id);
+                Assert.That(artwork.sprite,Is.SameAs(prism.Icon),prism.Id+" uses its canonical Battle artwork");
+            }
             Assert.That(products.Any(p=>p.name=="BattleItem_"+ItemIds.WeakeningVial),Is.True,"Regular items and Prisms share the Item drawer.");
             Canvas.ForceUpdateCanvases();
             float top=scroll.content.anchoredPosition.y;
@@ -32,6 +40,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.01f),"Touch scrolling must remain in place until focus changes.");
             yield return Click(ActiveCommerceButton("BattleItem_prism-psychic"));
             Assert.That(view.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("chance")),Is.True);
+            var selected=view.GetComponentsInChildren<Image>(true).Single(image=>image.name=="Selected Item Artwork");
+            Assert.That(selected.gameObject.activeSelf&&selected.enabled,Is.True);
+            Assert.That(selected.sprite,Is.SameAs(catalog.PrismFor(MapElement.Psychic).Icon));
             yield return UiAuditRecorder.Capture("realm-ten-prisms-psychic-selection");
             yield return Click(ActiveCommerceButton("Close Battle Items"));
             Assert.That(view.IsOpen,Is.False);Assert.That(screen.State.TurnNumber,Is.EqualTo(turn));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));

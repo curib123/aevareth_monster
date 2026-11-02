@@ -88,6 +88,62 @@ namespace Aevareth.Tests.EditMode
         {
             string before=File.ReadAllText(_path);View();Assert.That(_viewRoot.GetComponentsInChildren<Button>().Any(button=>button.name.StartsWith("CommerceItem_")),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
+        [Test] public void AuthoredCommerceSwitchShowsTheDestinationIconAndRetainsItsAction()
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/UI/CommerceShell.prefab");
+            Assert.That(prefab,Is.Not.Null);
+            _viewRoot=Object.Instantiate(prefab);
+            _view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single();
+            for(Transform current=_view.transform;current!=null;current=current.parent)current.gameObject.SetActive(true);
+            var bindings=new SerializedObject(_view);
+            var icon=(Image)bindings.FindProperty("_switchIcon").objectReferenceValue;
+            var shop=(Sprite)bindings.FindProperty("_shopIcon").objectReferenceValue;
+            var inventory=(Sprite)bindings.FindProperty("_inventoryIcon").objectReferenceValue;
+            var button=(Button)bindings.FindProperty("_switch").objectReferenceValue;
+            Assert.That(icon,Is.Not.Null);Assert.That(shop,Is.Not.Null);Assert.That(inventory,Is.Not.Null);
+            Assert.That(shop,Is.Not.SameAs(inventory));Assert.That(icon.transform.IsChildOf(button.transform),Is.True);
+            Assert.That(icon.raycastTarget,Is.False,"The existing button must receive the touch.");
+            string before=File.ReadAllText(_path);
+            _view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);
+            Assert.That(_view.IsShop,Is.False);Assert.That(icon.sprite,Is.SameAs(shop));
+            _view.ShowShop(true);
+            Assert.That(_view.IsShop,Is.True);Assert.That(icon.sprite,Is.SameAs(inventory));
+            button.onClick.Invoke();
+            Assert.That(_view.IsShop,Is.False);Assert.That(icon.sprite,Is.SameAs(shop));
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(before),"Switching tabs must not write the save.");
+        }
+        [Test] public void EachPrismUsesItsCatalogArtworkInInventoryShopAndSelection()
+        {
+            Object.DestroyImmediate(_catalog);_catalog=Object.Instantiate(CommerceCatalog.Load());
+            Assert.That(_catalog,Is.Not.Null);var prisms=_catalog.Items.Where(item=>item.IsPrism).ToArray();
+            Assert.That(prisms.Length,Is.EqualTo(10));
+            File.WriteAllText(_path,"{\"version\":14,\"coins\":10000}");_session=new WorldSession(_path);
+            foreach(var item in prisms)
+            {
+                Assert.That(item.Icon,Is.Not.Null,item.Id);
+                Assert.That(_session.TryPurchaseItem(_catalog,item.Id,1,"prism-art-"+item.Id),Is.True,_session.LastError);
+            }
+            var view=View();int coins=_session.Progress.Coins;string saved=File.ReadAllText(_path);
+            foreach(bool shop in new[]{false,true})
+            {
+                view.ShowShop(shop);
+                foreach(var item in prisms)
+                {
+                    var card=_viewRoot.GetComponentsInChildren<Button>().Single(button=>button.name=="CommerceItem_"+item.Id);
+                    var art=card.transform.Find("Product Artwork").GetComponent<Image>();
+                    Assert.That(art.isActiveAndEnabled,Is.True,item.Id);Assert.That(art.sprite,Is.SameAs(item.Icon),item.Id);
+                    var legacy=card.GetComponentInChildren<PrismIconGraphic>(true);
+                    Assert.That(legacy==null||!legacy.gameObject.activeSelf,Is.True,item.Id);
+                    view.SelectItem(item);
+                    var detail=_viewRoot.GetComponentsInChildren<Image>().Single(image=>image.name=="Detail Artwork");
+                    Assert.That(detail.isActiveAndEnabled,Is.True,item.Id);Assert.That(detail.sprite,Is.SameAs(item.Icon),item.Id);
+                    Assert.That(_viewRoot.GetComponentsInChildren<Text>().Single(text=>text.name=="Detail Effect").text,Is.EqualTo(item.Description),item.Id);
+                    if(shop){view.ChangeQuantity(1);Assert.That(view.Quantity,Is.EqualTo(2));}
+                }
+            }
+            Assert.That(_session.Progress.Coins,Is.EqualTo(coins));Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
+            foreach(var item in prisms)Assert.That(_session.Progress.GetItemCount(item.Id),Is.EqualTo(1));
+        }
         [Test] public void InspectQuantityAndCancelNeverChargesOrGrants()
         {
             var view=View();string before=File.ReadAllText(_path);view.ShowShop(true);view.SelectItem(_catalog.Items[0]);view.ChangeQuantity(2);view.ConfirmPurchase();Assert.That(view.CancelSelection(),Is.True);

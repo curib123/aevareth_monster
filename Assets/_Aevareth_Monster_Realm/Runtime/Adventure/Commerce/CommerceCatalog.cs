@@ -33,16 +33,16 @@ namespace Aevareth.Adventure
             var catalog = CreateInstance<CommerceCatalog>();
             catalog._items = new[]
             {
-                new ItemDefinition { Id=ItemIds.VitalDraught, DisplayName="Vital Draught", Description="Restore 25% max HP. Cannot revive a fainted monster.", Price=20, Effect=ItemEffect.Heal, Percent=25 },
+                new ItemDefinition { Id=ItemIds.VitalDraught, DisplayName="Vital Draught", Description="Restore 25% maximum HP to a living monster.", Price=20, Effect=ItemEffect.Heal, Percent=25 },
 
-                new ItemDefinition { Id=ItemIds.EmpowerTonic, DisplayName="Empower Tonic", Description="Gain 30% offence for 3 turns.", Price=30, Effect=ItemEffect.Empower, Percent=30, DurationTurns=3 },
-                new ItemDefinition { Id=ItemIds.WeakeningVial, DisplayName="Weakening Vial", Description="Lower enemy offence by 25% for 3 turns.", Price=30, Effect=ItemEffect.Weaken, Percent=25, DurationTurns=3 },
-                new ItemDefinition { Id=ItemIds.GreaterVitalDraught, DisplayName="Greater Vital Draught", Description="Restore 50% max HP. Cannot revive a fainted monster.", Price=45, Effect=ItemEffect.Heal, Percent=50 },
-                new ItemDefinition { Id=ItemIds.EmpowerElixir, DisplayName="Empower Elixir", Description="Gain 30% offence for 5 turns.", Price=55, Effect=ItemEffect.Empower, Percent=30, DurationTurns=5 },
-                new ItemDefinition { Id=ItemIds.WeakeningFlask, DisplayName="Weakening Flask", Description="Lower enemy offence by 25% for 5 turns.", Price=55, Effect=ItemEffect.Weaken, Percent=25, DurationTurns=5 }
+                new ItemDefinition { Id=ItemIds.EmpowerTonic, DisplayName="Empower Tonic", Description="Increase a companion's offence by 30% for 3 turns in battle.", Price=30, Effect=ItemEffect.Empower, Percent=30, DurationTurns=3 },
+                new ItemDefinition { Id=ItemIds.WeakeningVial, DisplayName="Weakening Vial", Description="Reduce an enemy's offence by 25% for 3 turns in battle.", Price=30, Effect=ItemEffect.Weaken, Percent=25, DurationTurns=3 },
+                new ItemDefinition { Id=ItemIds.GreaterVitalDraught, DisplayName="Greater Vital Draught", Description="Restore 50% maximum HP to a living monster.", Price=45, Effect=ItemEffect.Heal, Percent=50 },
+                new ItemDefinition { Id=ItemIds.EmpowerElixir, DisplayName="Empower Elixir", Description="Increase a companion's offence by 30% for 5 turns in battle.", Price=55, Effect=ItemEffect.Empower, Percent=30, DurationTurns=5 },
+                new ItemDefinition { Id=ItemIds.WeakeningFlask, DisplayName="Weakening Flask", Description="Reduce an enemy's offence by 25% for 5 turns in battle.", Price=55, Effect=ItemEffect.Weaken, Percent=25, DurationTurns=5 }
             };
             var products=new List<ItemDefinition>(catalog._items);
-            foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.Prism(element),DisplayName=Elements.DisplayName(element)+" Prism",Description="Capture any wild companion. A matching element improves the chance; weakening the target helps.",Price=GameBalance.Current.PrismPrice,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
+            foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.Prism(element),DisplayName=Elements.DisplayName(element)+" Prism",Description="Attempt to capture a wild monster, with a higher chance against "+Elements.DisplayName(element)+" monsters.",Price=GameBalance.Current.PrismPrice,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
             catalog._items=products.ToArray();
             return catalog;
         }

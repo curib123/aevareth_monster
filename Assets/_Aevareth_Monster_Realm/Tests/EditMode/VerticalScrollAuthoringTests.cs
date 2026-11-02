@@ -1,4 +1,6 @@
 using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -33,6 +35,35 @@ namespace Aevareth.Tests.EditMode
                     .Single(scroll => scroll.name == "Battle Item Products"));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void CampPrismRowsUseTheCatalogSpritesInPrefabAndWorldMap()
+        {
+            var catalog=CommerceCatalog.Load();
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/UI/AdventureCampSheet.prefab");
+            Assert.That(catalog,Is.Not.Null);Assert.That(prefab,Is.Not.Null);
+            CheckCampPrisms(prefab.GetComponentsInChildren<Button>(true),catalog);
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/World Map/World Map.unity");
+            try
+            {
+                var host=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<RealmAdventureHost>(true)).Single();
+                CheckCampPrisms(host.GetComponentsInChildren<Button>(true),catalog);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static void CheckCampPrisms(Button[] buttons,CommerceCatalog catalog)
+        {
+            foreach(var element in Elements.All)
+            {
+                var item=catalog.PrismFor(element);
+                var button=buttons.Single(candidate=>candidate.name=="Resupply_"+item.Id);
+                var art=button.transform.Find("Resupply Prism Artwork")?.GetComponent<Image>();
+                Assert.That(art,Is.Not.Null,item.Id);Assert.That(art.sprite,Is.SameAs(item.Icon),item.Id);
+                Assert.That(art.preserveAspect&&art.gameObject.activeSelf,Is.True,item.Id);
+                Assert.That(button.GetComponentInChildren<PrismIconGraphic>(true).gameObject.activeSelf,Is.False,item.Id);
+            }
         }
 
         private static void Check(ScrollRect scroll)

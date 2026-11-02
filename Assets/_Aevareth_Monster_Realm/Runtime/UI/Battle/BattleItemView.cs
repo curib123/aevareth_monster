@@ -67,8 +67,9 @@ namespace Aevareth.UI
                 button.name="BattleItem_"+item.Id;button.gameObject.SetActive(true);button.onClick.RemoveAllListeners();
                 var selected=item;button.onClick.AddListener(()=>Select(selected));
                 CommerceUi.GridCell((RectTransform)button.transform,index++,Mathf.Max(1,_productColumns),_productWidth,_productHeight,_productGap);
-                var prism=button.GetComponentInChildren<PrismIconGraphic>(true);prism.gameObject.SetActive(item.IsPrism);prism.Element=item.PrismElement;
-                var icon=button.transform.Find("Item Icon").GetComponent<Image>();icon.gameObject.SetActive(!item.IsPrism);icon.sprite=item.Icon;icon.enabled=item.Icon!=null;
+                var prism=button.GetComponentInChildren<PrismIconGraphic>(true);
+                if(prism!=null){prism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)prism.Element=item.PrismElement;}
+                var icon=button.transform.Find("Item Icon").GetComponent<Image>();icon.gameObject.SetActive(item.Icon!=null);icon.sprite=item.Icon;icon.enabled=item.Icon!=null;
                 button.transform.Find("Item Name").GetComponent<Text>().text=item.DisplayName;
                 button.transform.Find("Item Quantity").GetComponent<Text>().text="Owned: "+Count(item);_buttons.Add(button);
             }
@@ -115,8 +116,8 @@ namespace Aevareth.UI
         {
             if(!IsOpen||item==null)return;_selected=item;
             _guidance.gameObject.SetActive(false);_selection.SetActive(true);
-            _selectedPrism.gameObject.SetActive(item.IsPrism);_selectedPrism.Element=item.PrismElement;
-            _selectedIcon.gameObject.SetActive(!item.IsPrism);_selectedIcon.sprite=item.Icon;_selectedIcon.enabled=item.Icon!=null;
+            if(_selectedPrism!=null){_selectedPrism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)_selectedPrism.Element=item.PrismElement;}
+            _selectedIcon.gameObject.SetActive(item.Icon!=null);_selectedIcon.sprite=item.Icon;_selectedIcon.enabled=item.Icon!=null;
             _selectedName.text=item.DisplayName+" \u00b7 "+Count(item)+" remaining";
             string target=item.Effect==ItemEffect.Capture||item.Effect==ItemEffect.Weaken?"enemy":"active companion";
             _selectedEffect.text=item.IsPrism?Mathf.RoundToInt((float)(_previewSession!=null?_previewBattle.PrismChance(item.PrismElement):_owner.PrismCaptureChance(item))*100f)+"% capture chance \u00b7 Works on every legal wild":item.Description;

@@ -1,4 +1,5 @@
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -8,6 +9,44 @@ namespace Aevareth.Editor
     /// <summary>Adds bound commerce templates without rebuilding existing screens.</summary>
     public static class EditorFirstCommerceAuthoring
     {
+        [MenuItem("Tools/Aevareth/Project/Update Commerce Item Descriptions")]
+        public static void UpdateItemDescriptions()
+        {
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            const string path="Assets/_Aevareth_Monster_Realm/Resources/Aevareth/Commerce/CommerceCatalog.asset";
+            var catalog=AssetDatabase.LoadAssetAtPath<CommerceCatalog>(path);
+            if(catalog==null||!catalog.IsValid)
+                throw new System.InvalidOperationException("The authored commerce catalog is missing or invalid.");
+            // Compute and validate every description before changing the asset.
+            var descriptions=catalog.Items.Select(DescribeItem).ToArray();
+            var data=new SerializedObject(catalog);var items=data.FindProperty("_items");
+            if(items==null||items.arraySize!=descriptions.Length)
+                throw new System.InvalidOperationException("The commerce item bindings do not match the catalog.");
+            for(int i=0;i<descriptions.Length;i++)
+            {
+                var description=items.GetArrayElementAtIndex(i).FindPropertyRelative("Description");
+                if(description==null)throw new System.InvalidOperationException("The item description field is missing.");
+                description.stringValue=descriptions[i];
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssetIfDirty(catalog);
+        }
+
+        private static string DescribeItem(ItemDefinition item)
+        {
+            if(item==null||!item.IsValid)throw new System.InvalidOperationException("Invalid commerce item.");
+            switch(item.Effect)
+            {
+                case ItemEffect.Heal: return "Restore "+item.Percent+"% maximum HP to a living monster.";
+                case ItemEffect.Empower: return "Increase a companion's offence by "+item.Percent+"% for "+item.DurationTurns+(item.DurationTurns==1?" turn":" turns")+" in battle.";
+                case ItemEffect.Weaken: return "Reduce an enemy's offence by "+item.Percent+"% for "+item.DurationTurns+(item.DurationTurns==1?" turn":" turns")+" in battle.";
+                case ItemEffect.Capture:
+                    if(item.IsPrism)return "Attempt to capture a wild monster, with a higher chance against "+Elements.DisplayName(item.PrismElement)+" monsters.";
+                    break;
+            }
+            throw new System.InvalidOperationException("Unsupported commerce item effect: "+item.Id);
+        }
+
         [MenuItem("Tools/Aevareth/Author Editor First Commerce (Validation Only)")]
         public static void AuthorExisting()
         {

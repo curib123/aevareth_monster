@@ -21,6 +21,8 @@ namespace Aevareth.UI
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] private Text _title, _status;
         [SerializeField] private Button _switch, _itemsTab, _monstersTab;
+        [SerializeField] private Image _switchIcon;
+        [SerializeField] private Sprite _shopIcon, _inventoryIcon;
         [SerializeField] private Sprite _selectedTabSprite;
         [SerializeField] private float _selectedTabPixelsPerUnit=5f;
         [SerializeField] private Color _selectedTabTextColor=new Color(.96f,.89f,.68f);
@@ -71,7 +73,7 @@ namespace Aevareth.UI
             _itemsTab=CommerceUi.Button("Shop Items Tab",_page,"Items",theme,.055f,.735f,.49f,.805f,null,false,34);
             _monstersTab=CommerceUi.Button("Shop Monsters Tab",_page,"Monsters",theme,.51f,.735f,.945f,.805f,null,false,34);
             _scroll=CommerceUi.Scroll("Commerce Products",_page,.045f,.15f,.955f,.72f,out _list);
-            _detail=CommerceUi.Rect("Selection Sheet",_page,.025f,.15f,.975f,.50f);
+            _detail=CommerceUi.Rect("Selection Sheet",_page,.025f,.15f,.975f,.45f);
             _status=CommerceUi.Text("Commerce Status",_page,"",theme,.06f,.105f,.94f,.14f,36);
             AuthorTemplates(theme);
         }
@@ -101,6 +103,7 @@ namespace Aevareth.UI
         private void RefreshProducts()
         {
             _title.text=_shop?"Shop":"Inventory";_switch.GetComponentInChildren<Text>().text=_shop?"Inventory":"Shop";
+            if(_switchIcon!=null)_switchIcon.sprite=_shop?_inventoryIcon:_shopIcon;
             _itemsTab.gameObject.SetActive(_shop);_monstersTab.gameObject.SetActive(_shop);StyleShopTab(_itemsTab,!_monsterTab);StyleShopTab(_monstersTab,_monsterTab);
             foreach(var product in _productPool.Values)if(product!=null)product.gameObject.SetActive(false);
             int index=0;const float width=418,height=ProductHeight,gap=ProductGap;
@@ -127,8 +130,8 @@ namespace Aevareth.UI
                 {
                     if(item==null)continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
                     ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
-                    var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(!item.IsPrism);
-                    var prism=button.GetComponentInChildren<PrismIconGraphic>(true);prism.gameObject.SetActive(item.IsPrism);prism.Element=item.PrismElement;
+                    var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);
+                    var prism=button.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){prism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)prism.Element=item.PrismElement;}
                     button.transform.Find("Product Name").GetComponent<Text>().text=item.DisplayName;
                     bool affordable=_session.Progress.Coins>=item.Price;
                     var state=button.transform.Find("Product State").GetComponent<Text>();state.text=_shop?item.Price+" coins"+(affordable?"":"\nNot enough coins"):"×"+count;
@@ -170,7 +173,7 @@ namespace Aevareth.UI
         {
             if(_scroll==null)return;
             bool selected=_item!=null||_monster!=null;
-            CommerceUi.Region((RectTransform)_scroll.transform,.045f,selected?.515f:.15f,.955f,_shop?.72f:.805f);
+            CommerceUi.Region((RectTransform)_scroll.transform,.045f,selected?_detail.anchorMax.y+.015f:.15f,.955f,_shop?.72f:.805f);
             _detail.gameObject.SetActive(selected);
             foreach(var button in _list.GetComponentsInChildren<Button>())
             {
@@ -198,8 +201,8 @@ namespace Aevareth.UI
             ApplyLayout();if(!selected){CommerceUi.Navigate(transform);return;}
             var parent=_detailTemplate.transform;
             BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);});
-            var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(1);artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(_item==null||!_item.IsPrism);
-            var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);prism.gameObject.SetActive(_item!=null&&_item.IsPrism);if(_item!=null)prism.Element=_item.PrismElement;
+            var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(1);artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
+            var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id);artwork.color=seen?Color.white:Color.black;
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
             string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. 1\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:"Habitat unlocked"):"Discover this species in an unlocked habitat.";

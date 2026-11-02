@@ -18,6 +18,44 @@ namespace Aevareth.Editor
         private static readonly string[] Scenes={"Home/Home","World Map/World Map","Battle/Battle","Starter Selection/Starter Selection"};
         private static readonly (int w,int h,string name)[] Sizes={(360,640,"phone"),(1080,1920,"portrait"),(1080,2400,"tall"),(1536,2048,"tablet"),(1920,1080,"wide")};
         private static string _output;
+        [MenuItem("Tools/Aevareth/Project/Use Catalog Prism Art in Camp")]
+        public static void UseCatalogPrismArtInCamp()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if(PrefabStageUtility.GetCurrentPrefabStage()!=null)
+                throw new InvalidOperationException("Close the open Prefab Mode stage before updating the camp prefab.");
+            const string path=Root+"/Prefabs/UI/AdventureCampSheet.prefab";
+            var catalog=CommerceCatalog.Load();
+            if(catalog==null||!catalog.IsValid||AssetDatabase.LoadAssetAtPath<GameObject>(path)==null)
+                throw new InvalidOperationException("The existing commerce catalog and camp prefab are required.");
+            var prisms=catalog.Items.Where(item=>item!=null&&item.IsPrism).ToArray();
+            if(prisms.Length!=10||prisms.Any(item=>item.Icon==null))
+                throw new InvalidOperationException("Each of the ten canonical Prism items needs its existing sprite.");
+            var root=PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var buttons=root.GetComponentsInChildren<Button>(true);
+                var rows=prisms.Select(item=>new { item, button=buttons.SingleOrDefault(button=>button.name=="Resupply_"+item.Id) }).ToArray();
+                if(rows.Any(row=>row.button==null||row.button.GetComponentsInChildren<PrismIconGraphic>(true).Length!=1))
+                    throw new InvalidOperationException("The authored camp Prism rows are incomplete.");
+                int present=rows.Count(row=>row.button.transform.Find("Resupply Prism Artwork")!=null);
+                if(present!=0&&present!=rows.Length)throw new InvalidOperationException("The camp Prism artwork is only partially authored.");
+                if(present==rows.Length)
+                {
+                    if(rows.Any(row=>row.button.transform.Find("Resupply Prism Artwork").GetComponent<Image>()?.sprite!=row.item.Icon ||
+                                     row.button.GetComponentInChildren<PrismIconGraphic>(true).gameObject.activeSelf))
+                        throw new InvalidOperationException("The existing camp Prism artwork has inconsistent bindings.");
+                    return;
+                }
+                foreach(var row in rows)
+                {
+                    row.button.GetComponentInChildren<PrismIconGraphic>(true).gameObject.SetActive(false);
+                    CommerceUi.Art("Resupply Prism Artwork",row.button.transform,row.item.Icon,.02f,.10f,.33f,.95f);
+                }
+                if(PrefabUtility.SaveAsPrefabAsset(root,path)==null)throw new InvalidOperationException("Could not save the camp prefab.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
         [MenuItem("Tools/Aevareth/Remove Home Manual Rest (Validation Only)")]
         public static void RemoveHomeManualRest()
         {

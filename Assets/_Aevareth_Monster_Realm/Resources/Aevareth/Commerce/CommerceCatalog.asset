@@ -15,7 +15,7 @@ MonoBehaviour:
   _items:
   - Id: vital-draught
     DisplayName: Vital Draught
-    Description: Restore 25% max HP. Cannot revive a fainted monster.
+    Description: Restore 25% maximum HP to a living monster.
     Price: 20
     Effect: 0
     Percent: 25
@@ -25,7 +25,7 @@ MonoBehaviour:
     PrismElement: 0
   - Id: empower-tonic
     DisplayName: Empower Tonic
-    Description: Gain 30% offence for 3 turns.
+    Description: Increase a companion's offence by 30% for 3 turns in battle.
     Price: 30
     Effect: 2
     Percent: 30
@@ -35,7 +35,7 @@ MonoBehaviour:
     PrismElement: 0
   - Id: weakening-vial
     DisplayName: Weakening Vial
-    Description: Lower enemy offence by 25% for 3 turns.
+    Description: Reduce an enemy's offence by 25% for 3 turns in battle.
     Price: 30
     Effect: 3
     Percent: 25
@@ -45,8 +45,8 @@ MonoBehaviour:
     PrismElement: 0
   - Id: prism-land
     DisplayName: Land Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Land monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -56,8 +56,8 @@ MonoBehaviour:
     PrismElement: 0
   - Id: prism-water
     DisplayName: Water Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Water monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -67,8 +67,8 @@ MonoBehaviour:
     PrismElement: 1
   - Id: prism-fire
     DisplayName: Fire Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Fire monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -78,8 +78,8 @@ MonoBehaviour:
     PrismElement: 2
   - Id: prism-air
     DisplayName: Air Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Air monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -89,8 +89,8 @@ MonoBehaviour:
     PrismElement: 3
   - Id: prism-electric
     DisplayName: Electric Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Electric monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -100,8 +100,8 @@ MonoBehaviour:
     PrismElement: 4
   - Id: prism-ice
     DisplayName: Ice Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Ice monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -111,8 +111,8 @@ MonoBehaviour:
     PrismElement: 5
   - Id: prism-light
     DisplayName: Light Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Light monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -122,8 +122,8 @@ MonoBehaviour:
     PrismElement: 6
   - Id: prism-dark
     DisplayName: Dark Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Dark monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -133,8 +133,8 @@ MonoBehaviour:
     PrismElement: 7
   - Id: prism-poison
     DisplayName: Poison Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Poison monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -144,8 +144,8 @@ MonoBehaviour:
     PrismElement: 8
   - Id: prism-psychic
     DisplayName: Psychic Prism
-    Description: Capture any wild companion. A matching element improves the chance;
-      weakening the target helps.
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Psychic monsters.
     Price: 30
     Effect: 1
     Percent: 1
@@ -155,7 +155,7 @@ MonoBehaviour:
     PrismElement: 9
   - Id: greater-vital-draught
     DisplayName: Greater Vital Draught
-    Description: Restore 50% max HP. Cannot revive a fainted monster.
+    Description: Restore 50% maximum HP to a living monster.
     Price: 45
     Effect: 0
     Percent: 50
@@ -165,7 +165,7 @@ MonoBehaviour:
     PrismElement: 0
   - Id: empower-elixir
     DisplayName: Empower Elixir
-    Description: Gain 30% offence for 5 turns.
+    Description: Increase a companion's offence by 30% for 5 turns in battle.
     Price: 55
     Effect: 2
     Percent: 30
@@ -175,7 +175,7 @@ MonoBehaviour:
     PrismElement: 0
   - Id: weakening-flask
     DisplayName: Weakening Flask
-    Description: Lower enemy offence by 25% for 5 turns.
+    Description: Reduce an enemy's offence by 25% for 5 turns in battle.
     Price: 55
     Effect: 3
     Percent: 25

@@ -9,8 +9,46 @@ namespace Aevareth.Tests.EditMode
         { Assert.That(typeof(WorldSession).Assembly.GetType("Aevareth.Adventure.CommerceCatalog"),Is.Not.Null); }
         [Test] public void PurchasesAndItemUseAreOwnedByTheExistingSession()
         {
-            foreach(string method in new[]{"TryPurchaseItem","TryPurchaseMonster","TryUseInventoryItem","TryUseBattleItem","TryResumeItemBattle"})
-                Assert.That(typeof(WorldSession).GetMethod(method),Is.Not.Null,method);
+            var session=typeof(WorldSession);
+            Assert.That(session.GetMethod("TryPurchaseItem",new[]{typeof(CommerceCatalog),typeof(string),typeof(int),typeof(string)}),Is.Not.Null);
+            Assert.That(session.GetMethod("TryPurchaseMonster",new[]{typeof(CommerceCatalog),typeof(MonsterDefinition),typeof(string),typeof(MapDefinition[]),typeof(string),typeof(MonsterDefinition[])}),Is.Not.Null);
+            Assert.That(session.GetMethod("TryUseInventoryItem",new[]{typeof(CommerceCatalog),typeof(string),typeof(string),typeof(string),typeof(MonsterDefinition[]),typeof(string)}),Is.Not.Null);
+            Assert.That(session.GetMethod("TryUseBattleItem",new[]{typeof(BattleState),typeof(ItemDefinition),typeof(string)}),Is.Not.Null);
+            Assert.That(session.GetMethod("TryUseBattleItem",new[]{typeof(BattleState),typeof(ItemDefinition),typeof(int),typeof(string),typeof(int)}),Is.Not.Null);
+            Assert.That(session.GetMethod("TryResumeItemBattle",new[]{typeof(MapDefinition[]),typeof(MonsterDefinition[]),typeof(string)}),Is.Not.Null);
+        }
+        [Test] public void AuthoredAndDefaultItemDescriptionsExplainTheirActualEffects()
+        {
+            var authored=CommerceCatalog.Load();var defaults=CommerceCatalog.CreateDefaults();
+            try
+            {
+                Assert.That(authored,Is.Not.Null);
+                foreach(var catalog in new[]{authored,defaults})
+                foreach(var item in catalog.Items)
+                {
+                    Assert.That(item.Description,Is.Not.Null.And.Not.Empty,item.Id);
+                    Assert.That(item.Description.Length,Is.LessThanOrEqualTo(110),item.Id);
+                    Assert.That(item.Description.EndsWith("."),Is.True,item.Id);
+                    switch(item.Effect)
+                    {
+                        case ItemEffect.Heal:
+                            Assert.That(item.Description,Does.Contain(item.Percent+"% maximum HP"),item.Id);
+                            Assert.That(item.Description,Does.Contain("living monster"),item.Id);break;
+                        case ItemEffect.Empower:
+                        case ItemEffect.Weaken:
+                            Assert.That(item.Description,Does.Contain(item.Percent+"%"),item.Id);
+                            Assert.That(item.Description,Does.Contain(item.DurationTurns+(item.DurationTurns==1?" turn":" turns")),item.Id);
+                            Assert.That(item.Description,Does.Contain("offence"),item.Id);
+                            Assert.That(item.Description,Does.Contain("battle"),item.Id);break;
+                        case ItemEffect.Capture:
+                            Assert.That(item.Description,Does.Contain("Attempt to capture a wild monster"),item.Id);
+                            Assert.That(item.Description,Does.Contain(Elements.DisplayName(item.PrismElement)),item.Id);
+                            Assert.That(item.Description,Does.Contain("higher chance"),item.Id);break;
+                        default: Assert.Fail("Unexpected effect for "+item.Id);break;
+                    }
+                }
+            }
+            finally {UnityEngine.Object.DestroyImmediate(defaults);}
         }
     }
 }

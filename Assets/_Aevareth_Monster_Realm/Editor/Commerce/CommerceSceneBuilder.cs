@@ -43,6 +43,59 @@ namespace Aevareth.Editor
         }
         public static void CaptureApprovedScreens()
         {Guard();var previous=EditorSceneManager.GetSceneManagerSetup();try{RenderApprovedScreens(CommerceUiTheme.Load(),CommerceCatalog.Load());}finally{RestoreScenes(previous);}}
+        /// <summary>Capture the current authored commerce UI without modifying scenes or production saves.</summary>
+        public static void CaptureCurrentCommerceScreens()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string token=Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            string output=Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if(string.IsNullOrWhiteSpace(token)||!token.All(c=>(c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_')||string.IsNullOrWhiteSpace(output))
+                throw new InvalidOperationException("Set a safe AEVARETH_TEST_SESSION and a preview output directory.");
+            output=Path.GetFullPath(output);
+            string assets=Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
+            if((output.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar).StartsWith(assets,StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Preview output must be outside Assets.");
+            if(Directory.Exists(output)&&Directory.EnumerateFileSystemEntries(output).Any())
+                throw new InvalidOperationException("Use an empty preview output directory.");
+            Directory.CreateDirectory(output);
+            string fixture=Path.Combine(output,"commerce-preview-world.json");
+            File.WriteAllText(fixture,"{\"version\":14,\"coins\":100000,\"currentMapId\":\"verdant-reach\",\"activeMonsterId\":\"leafkit\",\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
+            var previous=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");
+                var canvas=Canvas();var host=canvas.GetComponent<CommerceHost>();var home=canvas.GetComponent<HomeScreen>();
+                var monsters=ReadArray<MonsterDefinition>(home,"_monsterCatalog");var catalog=CommerceCatalog.Load();
+                if(host==null||catalog==null||canvas.worldCamera==null)throw new InvalidOperationException("The authored commerce host, catalog, or camera is missing.");
+                var session=new WorldSession(fixture);
+                foreach(var item in catalog.Items)
+                    if(item!=null&&!session.TryPurchaseItem(catalog,item.Id,2,"preview-"+item.Id))
+                        throw new InvalidOperationException("Could not seed preview item "+item.Id+": "+session.LastError);
+                var profile=new JourneyProfile("wanderer","leafkit","Aelia",21,JourneyOnboardingStage.Complete);
+                var heal=catalog.Items.First(item=>item!=null&&item.Effect==ItemEffect.Heal);
+                var prism=catalog.PrismFor(MapElement.Grass);
+                var monster=monsters.First(item=>item!=null&&item.Id=="aquafin");
+                if(prism==null)throw new InvalidOperationException("Grass prism is missing from the catalog.");
+                Action<string> capture=name=>
+                {
+                    foreach(var size in new[]{(w:540,h:960),(w:540,h:1200),(w:660,h:880)})
+                        RenderPreview(canvas,canvas.worldCamera,size.w,size.h,Path.Combine(output,name+"-"+size.w+"x"+size.h+".png"),host.ApplyLayout);
+                };
+                host.Preview(session,profile,0);capture("inventory-list");
+                host.InventoryView.SelectItem(heal);capture("inventory-heal");
+                var chooseTarget=host.InventoryView.GetComponentsInChildren<Button>(true).Single(button=>button.name=="Choose Item Target");
+                if(!chooseTarget.gameObject.activeInHierarchy||!chooseTarget.interactable)
+                    throw new InvalidOperationException("The healing target picker is unavailable in the preview.");
+                chooseTarget.onClick.Invoke();capture("inventory-heal-targets");
+                host.InventoryView.SelectItem(prism);capture("inventory-prism");host.Close();
+                host.Preview(session,profile,1);capture("shop-items");
+                host.InventoryView.SelectItem(prism);capture("shop-prism");
+                host.InventoryView.ChangeQuantity(1);host.InventoryView.ConfirmPurchase();capture("shop-confirm");host.Close();
+                host.Preview(session,profile,2);capture("shop-monsters");
+                host.InventoryView.SelectMonster(monster);capture("shop-monster-detail");host.Close();
+            }
+            finally{RestoreScenes(previous);}
+        }
         private static void Guard()
         {
             string project=Path.GetFullPath(Path.Combine(Application.dataPath,"..")).TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);

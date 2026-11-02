@@ -17,6 +17,116 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm";
         public const string PrefabPath = Root + "/Prefabs/UI/CommerceShell.prefab";
 
+        [MenuItem("Tools/Aevareth/Project/Polish Inventory and Shop Header")]
+        public static void PolishInventoryShopHeader()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var theme=CommerceUiTheme.Load();
+            var shopIcon=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Art/UI/Generated/Icons/Navigation/nav_shop.png");
+            var inventoryIcon=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Art/UI/Generated/Icons/Navigation/nav_bag.png");
+            if(theme==null||theme.Paper==null||shopIcon==null||inventoryIcon==null||AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)==null)
+                throw new InvalidOperationException("The shared commerce prefab, theme, or existing navigation icons are missing.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view=root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                var data=new SerializedObject(view);
+                var page=data.FindProperty("_page")?.objectReferenceValue as RectTransform;
+                var title=data.FindProperty("_title")?.objectReferenceValue as Text;
+                var button=data.FindProperty("_switch")?.objectReferenceValue as Button;
+                var iconField=data.FindProperty("_switchIcon");
+                var shopField=data.FindProperty("_shopIcon");
+                var inventoryField=data.FindProperty("_inventoryIcon");
+                if(page==null||title==null||button==null||title.transform.parent!=page||button.transform.parent!=page||
+                   iconField==null||shopField==null||inventoryField==null)
+                    throw new InvalidOperationException("The commerce header or its serialized icon references are incomplete.");
+                var label=button.GetComponentInChildren<Text>(true);
+                if(label==null)throw new InvalidOperationException("The commerce switch label is missing.");
+                var existing=page.Find("Commerce Title Backing");
+                if(existing!=null||button.transform.Find("Commerce Switch Icon")!=null||iconField.objectReferenceValue!=null||
+                   shopField.objectReferenceValue!=null||inventoryField.objectReferenceValue!=null)
+                    throw new InvalidOperationException("The commerce header has already been authored; preserve its existing styling.");
+                var backdrop=CommerceUi.Surface("Commerce Title Backing",page,theme,.045f,.82f,.52f,.90f);
+                backdrop.raycastTarget=false;backdrop.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
+                var icon=CommerceUi.Art("Commerce Switch Icon",button.transform,shopIcon,.045f,.20f,.31f,.80f);
+                FitInventoryShopHeader(title,button,backdrop.rectTransform,icon,label);
+                iconField.objectReferenceValue=icon;shopField.objectReferenceValue=shopIcon;inventoryField.objectReferenceValue=inventoryIcon;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("The shared commerce prefab could not be saved.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Fit Inventory and Shop Header")]
+        public static void FitInventoryShopHeader()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)==null)
+                throw new InvalidOperationException("The shared commerce prefab is missing.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view=root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                var data=new SerializedObject(view);
+                var page=data.FindProperty("_page")?.objectReferenceValue as RectTransform;
+                var title=data.FindProperty("_title")?.objectReferenceValue as Text;
+                var button=data.FindProperty("_switch")?.objectReferenceValue as Button;
+                var icon=data.FindProperty("_switchIcon")?.objectReferenceValue as Image;
+                var backdrop=page!=null?page.Find("Commerce Title Backing") as RectTransform:null;
+                var label=button!=null?button.GetComponentInChildren<Text>(true):null;
+                if(page==null||title==null||button==null||icon==null||backdrop==null||label==null||
+                   title.transform.parent!=page||button.transform.parent!=page||icon.transform.parent!=button.transform||
+                   data.FindProperty("_shopIcon")?.objectReferenceValue==null||data.FindProperty("_inventoryIcon")?.objectReferenceValue==null)
+                    throw new InvalidOperationException("Author the shared commerce header before fitting it.");
+                if(HeaderRegionMatches(title.rectTransform,.055f,.82f,.52f,.90f)&&
+                   HeaderRegionMatches((RectTransform)button.transform,.54f,.82f,.82f,.90f)&&
+                   HeaderRegionMatches(backdrop,.045f,.82f,.52f,.90f)&&
+                   HeaderRegionMatches(icon.rectTransform,.045f,.20f,.31f,.80f)&&
+                   HeaderRegionMatches(label.rectTransform,.33f,.08f,.98f,.92f))return;
+                FitInventoryShopHeader(title,button,backdrop,icon,label);
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("The shared commerce prefab could not be saved.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static bool HeaderRegionMatches(RectTransform rect,float left,float bottom,float right,float top) =>
+            rect.anchorMin==new Vector2(left,bottom)&&rect.anchorMax==new Vector2(right,top)&&
+            rect.offsetMin==Vector2.zero&&rect.offsetMax==Vector2.zero;
+
+        private static void FitInventoryShopHeader(Text title,Button button,RectTransform backdrop,Image icon,Text label)
+        {
+            CommerceUi.Region(title.rectTransform,.055f,.82f,.52f,.90f);
+            CommerceUi.Region((RectTransform)button.transform,.54f,.82f,.82f,.90f);
+            CommerceUi.Region(backdrop,.045f,.82f,.52f,.90f);
+            CommerceUi.Region(icon.rectTransform,.045f,.20f,.31f,.80f);
+            CommerceUi.Region(label.rectTransform,.33f,.08f,.98f,.92f);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Fit Inventory and Shop Detail")]
+        public static void FitInventoryShopDetail()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)==null)
+                throw new InvalidOperationException("The shared commerce prefab is missing.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view=root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                var data=new SerializedObject(view);
+                var page=data.FindProperty("_page")?.objectReferenceValue as RectTransform;
+                var detail=data.FindProperty("_detail")?.objectReferenceValue as RectTransform;
+                var template=data.FindProperty("_detailTemplate")?.objectReferenceValue as RectTransform;
+                if(page==null||detail==null||template==null||detail.parent!=page||template.parent!=detail)
+                    throw new InvalidOperationException("The shared commerce detail sheet bindings are incomplete.");
+                if(Mathf.Approximately(detail.anchorMax.y,.45f))return;
+                if(!Mathf.Approximately(detail.anchorMax.y,.50f))
+                    throw new InvalidOperationException("The commerce detail has a custom height; preserve and inspect it before fitting.");
+                var maximum=detail.anchorMax;maximum.y=.45f;detail.anchorMax=maximum;
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("The shared commerce prefab could not be saved.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
         [MenuItem("Tools/Aevareth/Author Commerce Shells (Validation Only)")]
         public static void AuthorScenes()
         {

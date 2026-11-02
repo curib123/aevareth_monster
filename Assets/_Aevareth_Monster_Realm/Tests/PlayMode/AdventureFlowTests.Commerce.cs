@@ -28,6 +28,39 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("commerce-home-confirmed-purchase");host.Close();yield return null;Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);Assert.That(ActiveCommerceButton("ExploreButton").interactable,Is.True);
             yield return Click(bag);Assert.That(ActiveCommerceButton("CommerceItem_"+item.Id),Is.Not.Null);host.Close();yield return null;Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
+        [UnityTest] public IEnumerator PrismArtworkAndDescriptionsMatchTheCatalogInInventoryAndShop()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":2000}");
+            var catalog=CommerceCatalog.Load();var prisms=catalog.Items.Where(item=>item.IsPrism).ToArray();
+            Assert.That(prisms.Length,Is.EqualTo(10));var seed=new WorldSession(WorldPath);
+            foreach(var item in prisms)
+            {
+                Assert.That(item.Icon,Is.Not.Null,item.Id);
+                Assert.That(seed.TryPurchaseItem(catalog,item.Id,1,"prism-ui-"+item.Id),Is.True,seed.LastError);
+            }
+            yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();host.OpenInventory();yield return null;
+            var view=host.InventoryView;var world=AppRoot.Instance.World;int coins=world.Progress.Coins;
+            foreach(bool shop in new[]{false,true})
+            {
+                view.ShowShop(shop);yield return null;
+                foreach(var item in prisms)
+                {
+                    var card=view.GetComponentsInChildren<Button>().Single(button=>button.name=="CommerceItem_"+item.Id);
+                    var art=card.transform.Find("Product Artwork").GetComponent<Image>();
+                    Assert.That(art.isActiveAndEnabled,Is.True,item.Id);Assert.That(art.sprite,Is.SameAs(item.Icon),item.Id);
+                    var legacy=card.GetComponentInChildren<PrismIconGraphic>(true);
+                    Assert.That(legacy==null||!legacy.gameObject.activeSelf,Is.True,item.Id);
+                    view.SelectItem(item);yield return null;
+                    var detail=view.GetComponentsInChildren<Image>().Single(image=>image.name=="Detail Artwork");
+                    Assert.That(detail.isActiveAndEnabled,Is.True,item.Id);Assert.That(detail.sprite,Is.SameAs(item.Icon),item.Id);
+                    Assert.That(view.GetComponentsInChildren<Text>().Single(text=>text.name=="Detail Effect").text,Is.EqualTo(item.Description),item.Id);
+                    Assert.That(world.Progress.GetItemCount(item.Id),Is.EqualTo(1));
+                }
+            }
+            yield return Click(ActiveCommerceButton("Increase Quantity"));
+            Assert.That(view.Quantity,Is.EqualTo(2));Assert.That(world.Progress.Coins,Is.EqualTo(coins));
+            Assert.That(new WorldSession(WorldPath).Progress.Coins,Is.EqualTo(coins));host.Close();
+        }
         [UnityTest] public IEnumerator CommerceIdentityAndSharedSettingsRestoreHomeFocusAndNeverRewriteProfile()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);
