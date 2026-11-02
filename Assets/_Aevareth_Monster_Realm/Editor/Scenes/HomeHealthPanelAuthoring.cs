@@ -183,6 +183,38 @@ namespace Aevareth.Editor
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
         }
 
+        [MenuItem("Tools/Aevareth/Project/Style Shared Monster Health Font")]
+        public static void StyleSharedMonsterHealthFont()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string fontPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Selection/Enhanced/Fonts/MedievalSharp.ttf";
+            var font = AssetDatabase.LoadAssetAtPath<Font>(fontPath);
+            if (font == null) throw new InvalidOperationException("The shared monster health font is missing: " + fontPath);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(SharedPrefab) == null)
+                throw new InvalidOperationException("The shared monster health panel prefab is missing.");
+
+            var root = PrefabUtility.LoadPrefabContents(SharedPrefab);
+            try
+            {
+                var panel = root.GetComponent<MonsterHealthPanel>();
+                if (panel == null) throw new InvalidOperationException("The shared monster health panel binding is missing.");
+                var data = new SerializedObject(panel);
+                var labels = new[] { "_name", "_level", "_health" }.Select(field =>
+                {
+                    var property = data.FindProperty(field);
+                    var label = property != null ? property.objectReferenceValue as Text : null;
+                    if (label == null || !label.transform.IsChildOf(root.transform))
+                        throw new InvalidOperationException("The shared monster health label is missing: " + field);
+                    return label;
+                }).ToArray();
+                if (labels.All(label => label.font == font)) return;
+                foreach (var label in labels) label.font = font;
+                if (PrefabUtility.SaveAsPrefabAsset(root, SharedPrefab) == null)
+                    throw new InvalidOperationException("Could not save the shared monster health panel prefab.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         private static MonsterHealthPanel InstantiateHealth(GameObject prefab, Transform parent, string name)
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent); instance.name = name;
