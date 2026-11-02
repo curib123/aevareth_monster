@@ -76,6 +76,41 @@ namespace Aevareth.Tests.EditMode
             }
             finally{Object.DestroyImmediate(parent);}
         }
+
+        [TestCase("water-bubble-shot", false)]
+        [TestCase("electric-spark-bolt", true)]
+        [TestCase("fire-ember-shot", false)]
+        [TestCase("fire-blazing-claw", true)]
+        public void AuthoredFramesStayWithTheLeadingDeliveryParticles(string id, bool mirrored)
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ElementalSkillAssetBuilder.PrefabRoot+"/"+id+".prefab");
+            Assert.That(prefab,Is.Not.Null);
+            var parent=new GameObject("Layered delivery",typeof(RectTransform),typeof(Canvas));
+            try
+            {
+                ((RectTransform)parent.transform).sizeDelta=new Vector2(1080,1920);
+                var instance=Object.Instantiate(prefab,parent.transform,false);
+                var image=instance.transform.Find("Authored Impact Frames");
+                var flight=instance.GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Flight");
+                var particles=new ParticleSystem.Particle[88];
+                Vector2 from=mirrored?new Vector2(800,1320):new Vector2(310,1010);
+                Vector2 to=mirrored?new Vector2(310,1010):new Vector2(800,1320);
+                instance.BeginCast(1,false);
+                foreach(float time in new[]{.40f,.48f,.529f})
+                {
+                    instance.Sample(from,to,instance.LocalTime(time),false,false);
+                    Assert.That(flight.GetParticles(particles),Is.GreaterThan(0),id);
+                    Vector3 lead=flight.transform.TransformPoint(particles[0].position);
+                    Assert.That(Vector3.Distance(image.position,lead),Is.LessThan(100f),
+                        id+" frame artwork must travel with the leading elemental particles.");
+                }
+                instance.Sample(from,to,instance.LocalTime(.53f),false,false);
+                Vector2 expected=((RectTransform)instance.transform).rect.min+
+                    Vector2.Scale(to/new Vector2(1080,1920),((RectTransform)instance.transform).rect.size);
+                Assert.That(Vector2.Distance(((RectTransform)image).anchoredPosition,expected),Is.LessThan(.1f));
+            }
+            finally{Object.DestroyImmediate(parent);}
+        }
         [Test] public void DirectTargetSlashesBeginAtContactInBothDirectionsForEveryDirectSkill()
         {
             var parent=new GameObject("Direct contact timing",typeof(RectTransform),typeof(Canvas));

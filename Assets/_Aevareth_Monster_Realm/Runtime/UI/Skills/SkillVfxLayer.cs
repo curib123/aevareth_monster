@@ -70,6 +70,15 @@ namespace Aevareth.UI
             if(_recipe.Element==MapElement.Psychic)curve+=Mathf.Sin(progress*Tau)*35;
             return Vector2.Lerp(from,to,progress)+normal*curve;
         }
+        /// <summary>The leading delivery point in logical portrait coordinates.</summary>
+        public Vector2 DeliveryPoint(Vector2 from,Vector2 to,float time)
+        {
+            if(_recipe.Self)return from;
+            float progress=Mathf.InverseLerp(.27f,.53f,time);
+            return _recipe.Role==SkillRole.Direct
+                ? Vector2.Lerp(from,to,Mathf.SmoothStep(0,1,progress))
+                : Path(from,to,progress);
+        }
         private float Envelope(AnimationCurve curve,float age,float fallback)
         {return curve==null?fallback:Mathf.Clamp01(curve.Evaluate(age));}
         private float Spread=>_recipe.DesignVersion>=2?_recipe.Spread:1;
@@ -173,7 +182,9 @@ namespace Aevareth.UI
         {
             bool support=_recipe.Self;
             if(time<.27f||time>(support?.74f:.55f)||reduced){Commit(1,0);return;}
-            float age=Mathf.InverseLerp(.27f,support?.74f:.55f,time);
+            // The leading particle must reach the target at the contact cue; the
+            // short interval after contact is reserved for its fading trail.
+            float age=Mathf.InverseLerp(.27f,support?.74f:.53f,time);
             int count=support?24:28;
             for(int i=0;i<count;i++)
             {
@@ -188,8 +199,7 @@ namespace Aevareth.UI
                 }
                 else if(_recipe.Role==SkillRole.Direct)
                 {
-                    float reach=Mathf.SmoothStep(0,1,age);
-                    point=Vector2.Lerp(from,to,reach)+ElementShape(Polar(angle,12+spread*26,.5f),i,age,22,false);
+                    point=DeliveryPoint(from,to,time)+ElementShape(Polar(angle,12+spread*26,.5f),i,age,22,false);
                     size=18+spread*30;
                 }
                 else

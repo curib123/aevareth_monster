@@ -179,7 +179,10 @@ namespace Aevareth.UI
             _impactFrameImage.sprite = _impactFrames[frameIndex];
             var root = (RectTransform)transform; var rect = _impactFrameImage.rectTransform;
             bool self = _kind == SkillKind.Buff || _kind == SkillKind.Shield;
-            Vector2 point = self ? from : time < contact ? Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, approach)) : to;
+            Vector2 point = self ? from : time < contact
+                ? _nativeVfx != null ? _nativeVfx.DeliveryPoint(from, to, time)
+                    : Vector2.Lerp(from, to, Mathf.SmoothStep(0f, 1f, approach))
+                : to;
             rect.anchoredPosition = root.rect.min + Vector2.Scale(point / new Vector2(1080f, 1920f), root.rect.size);
             Vector2 size = new Vector2(Mathf.Max(1f, _impactFrameSize.x), Mathf.Max(1f, _impactFrameSize.y));
             rect.sizeDelta = Vector2.Scale(size, root.rect.size / new Vector2(1080f, 1920f));
