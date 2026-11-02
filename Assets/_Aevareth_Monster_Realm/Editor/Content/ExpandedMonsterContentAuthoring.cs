@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -89,13 +89,11 @@ namespace Aevareth.Editor
             var importers = paths.Select(path => AssetImporter.GetAtPath(path) as TextureImporter).ToArray();
             if (importers.Any(item => item == null))
                 throw new InvalidOperationException("All 300 PNG files must already be present in Assets and recognized by Unity before sprite authoring.");
-            if (importers.Any(item => item.textureType == TextureImporterType.Sprite && item.spriteImportMode != SpriteImportMode.Single))
-                throw new InvalidOperationException("A new sprite already has multiple slices; preserve its existing local IDs and review the asset manually.");
             var guids = paths.Select(AssetDatabase.AssetPathToGUID).ToArray();
             if (guids.Any(string.IsNullOrEmpty) || guids.Distinct(StringComparer.Ordinal).Count() != paths.Length ||
                 guids.Where((guid, i) => AssetDatabase.GUIDToAssetPath(guid) != paths[i]).Any())
                 throw new InvalidOperationException("Every PNG must have its own existing Unity GUID.");
-            ValidateImportDependencies(paths.Where((path, i) => importers[i].textureType != TextureImporterType.Sprite).ToArray());
+            ValidateImportDependencies(paths.Where((path, i) => RequiresIdentityChange(importers[i].textureType, importers[i].spriteImportMode)).ToArray());
             var metadata = paths.Select(path => File.ReadAllBytes(path + ".meta")).ToArray();
             string backup = BackupDirectory("sprite-import");
             for (int i = 0; i < paths.Length; i++) File.WriteAllBytes(Path.Combine(backup, i.ToString("D3") + ".meta"), metadata[i]);
@@ -164,6 +162,9 @@ namespace Aevareth.Editor
                     family.Back[stage - 1] = RequireImportedSprite(family.SpritePath(stage, false), guids);
                 }
             }
+            var usedProgressions = CommonProgressions(originals.Values);
+            var progressions = families.ToDictionary(family => family.Id,
+                family => CreateUniqueProgression(family.Reference.SkillProgression, usedProgressions), StringComparer.Ordinal);
             string manifest = File.ReadAllText(ManifestPath, Encoding.UTF8);
             string updatedManifest = AppendManifest(manifest, families);
             var shop = CommerceCatalog.Load();
@@ -211,7 +212,7 @@ namespace Aevareth.Editor
                     monster.EvolutionFront = family.Front; monster.EvolutionBack = family.Back;
                     monster.MaxHp = family.Reference.MaxHp; monster.Attack = family.Reference.Attack;
                     monster.Defence = family.Reference.Defence; monster.CritPercent = family.Reference.CritPercent;
-                    monster.Passive = family.Reference.Passive; monster.SkillProgression = (string[])family.Reference.SkillProgression.Clone();
+                    monster.Passive = family.Reference.Passive; monster.SkillProgression = progressions[family.Id];
                     monster.Rarity = family.Type == MonsterType.Rare ? 1 : 2;
                     monster.AcquisitionMethods = family.Type == MonsterType.Rare
                         ? (family.Element == MapElement.Grass ? MonsterAcquisitionMethods.Shop : MonsterAcquisitionMethods.Legacy)
@@ -260,6 +261,104 @@ namespace Aevareth.Editor
                     if (state.opened && state.scene.IsValid() && state.scene.isLoaded) EditorSceneManager.CloseScene(state.scene, true);
             }
             Debug.Log("Registered 30 new monster families in the existing catalog owners. Recovery snapshot: " + backup);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Assign Expanded Monster Progressions")]
+        public static void AssignExpandedMonsterProgressions()
+        {
+            Guard();
+            var families = LoadFamilies();
+            var production = ElementalWorldContent.ReadProductionMonsters();
+            var common = production.Where(item => ElementalWorldContent.ProductionType(item) == MonsterType.Common).ToArray();
+            if (production.Length != 80 || common.Length != 50 || families.Any(family =>
+                production.Count(item => item.id == family.Id && ElementalWorldContent.ProductionType(item) == family.Type) != 1))
+                throw new InvalidOperationException("The expected expanded manifest is required before assigning progressions.");
+            var originals = common.ToDictionary(item => item.id,
+                item => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "/Data/Adventure/Monsters/" + item.id + ".asset"), StringComparer.Ordinal);
+            if (originals.Any(pair => pair.Value == null || pair.Value.Id != pair.Key || pair.Value.Type != MonsterType.Common))
+                throw new InvalidOperationException("The Common monster definitions are missing or inconsistent.");
+            var used = CommonProgressions(originals.Values);
+            var species = ElementalWorldContent.SpeciesByElement(common);
+            var changes = new List<(MonsterDefinition monster, string path, string guid, string[] progression)>();
+            foreach (var family in families)
+            {
+                var reference = originals[species[(int)family.Element][0]];
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.DefinitionPath);
+                if (monster == null || monster.Id != family.Id || monster.Element != family.Element || monster.Type != family.Type ||
+                    monster.Passive != reference.Passive || monster.SkillProgression == null ||
+                    !monster.SkillProgression.OrderBy(id => id, StringComparer.Ordinal).SequenceEqual(reference.SkillProgression.OrderBy(id => id, StringComparer.Ordinal)) ||
+                    monster.SkillProgression[0] != reference.SkillProgression[0] ||
+                    Enumerable.Range(0, reference.SkillProgression.Length).Any(i => BattleSkills.Find(reference.SkillProgression[i]).Role == SkillRole.Ultimate &&
+                        monster.SkillProgression[i] != reference.SkillProgression[i]))
+                    throw new InvalidOperationException("The expanded definition no longer matches its inherited skills and passive: " + family.Id);
+                RequireCleanProgressionTarget(monster);
+                string guid = AssetDatabase.AssetPathToGUID(family.DefinitionPath);
+                if (string.IsNullOrEmpty(guid) || AssetDatabase.GUIDToAssetPath(guid) != family.DefinitionPath)
+                    throw new InvalidOperationException("The expanded definition has an invalid GUID: " + family.Id);
+                changes.Add((monster, family.DefinitionPath, guid, CreateUniqueProgression(reference.SkillProgression, used)));
+            }
+            string backup = BackupDirectory("expanded-progressions");
+            for (int i = 0; i < changes.Count; i++) File.Copy(changes[i].path, Path.Combine(backup, i.ToString("D3") + ".asset"));
+            File.WriteAllLines(Path.Combine(backup, "paths.txt"), changes.Select(change => change.path + "|" + change.guid));
+            try
+            {
+                foreach (var change in changes)
+                {
+                    change.monster.SkillProgression = change.progression;
+                    EditorUtility.SetDirty(change.monster);
+                }
+                foreach (var change in changes) AssetDatabase.SaveAssetIfDirty(change.monster);
+                foreach (var change in changes)
+                    if (AssetDatabase.AssetPathToGUID(change.path) != change.guid ||
+                        !change.monster.SkillProgression.SequenceEqual(change.progression))
+                        throw new InvalidOperationException("Could not preserve the expanded definition: " + change.path);
+            }
+            catch
+            {
+                for (int i = 0; i < changes.Count; i++) File.Copy(Path.Combine(backup, i.ToString("D3") + ".asset"), changes[i].path, true);
+                foreach (var change in changes) EditorUtility.ClearDirty(change.monster);
+                foreach (var change in changes) AssetDatabase.ImportAsset(change.path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                throw;
+            }
+            Debug.Log("Assigned distinct expanded monster progressions. Recovery snapshot: " + backup);
+        }
+
+        private static void RequireCleanProgressionTarget(MonsterDefinition monster)
+        {
+            if (EditorUtility.IsDirty(monster))
+                throw new InvalidOperationException("Save or discard changes to the expanded definition before assigning progressions: " + monster.Id);
+        }
+
+        private static HashSet<string> CommonProgressions(IEnumerable<MonsterDefinition> monsters)
+        {
+            var used = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var monster in monsters)
+            {
+                if (EditorUtility.IsDirty(monster) || monster.SkillProgression == null || monster.SkillProgression.Length != 21 ||
+                    monster.SkillProgression.Any(id => BattleSkills.Find(id) == null) ||
+                    !used.Add(string.Join(",", monster.SkillProgression)))
+                    throw new InvalidOperationException("The Common monster is dirty or its progression is incomplete or duplicated: " + monster.Id);
+            }
+            return used;
+        }
+
+        private static string[] CreateUniqueProgression(string[] inherited, HashSet<string> used)
+        {
+            if (inherited == null || inherited.Length != 21 || inherited.Any(id => BattleSkills.Find(id) == null))
+                throw new InvalidOperationException("Cannot derive a progression from incomplete skills.");
+            // Later non-ultimate swaps retain the opening and every ultimate's exact learning milestone.
+            for (int first = 8; first < inherited.Length; first++)
+            {
+                if (BattleSkills.Find(inherited[first]).Role == SkillRole.Ultimate) continue;
+                for (int second = first + 1; second < inherited.Length; second++)
+                {
+                    if (BattleSkills.Find(inherited[second]).Role == SkillRole.Ultimate || inherited[first] == inherited[second]) continue;
+                    var result = (string[])inherited.Clone();
+                    result[first] = inherited[second]; result[second] = inherited[first];
+                    if (used.Add(string.Join(",", result))) return result;
+                }
+            }
+            throw new InvalidOperationException("Could not create a distinct progression without changing the opening or ultimate timing.");
         }
 
         private static void Guard()
@@ -355,17 +454,23 @@ namespace Aevareth.Editor
             }
         }
 
+        private static bool RequiresIdentityChange(TextureImporterType type, SpriteImportMode mode)
+        {
+            return type != TextureImporterType.Sprite || mode != SpriteImportMode.Single;
+        }
+
         private static void ValidateImportDependencies(string[] changingTypes)
         {
             if (changingTypes.Length == 0) return;
             var changing = new HashSet<string>(changingTypes, StringComparer.Ordinal);
             foreach (string asset in AssetDatabase.GetAllAssetPaths())
             {
-                if (!asset.StartsWith("Assets/", StringComparison.Ordinal)) continue;
-                string extension = Path.GetExtension(asset);
-                if (extension != ".unity" && extension != ".prefab" && extension != ".asset" && extension != ".mat") continue;
-                if (AssetDatabase.GetDependencies(asset, false).Any(changing.Contains))
-                    throw new InvalidOperationException("A staged texture already has serialized dependencies; do not change its import type: " + asset);
+                if ((!asset.StartsWith("Assets/", StringComparison.Ordinal) && !asset.StartsWith("Packages/", StringComparison.Ordinal)) ||
+                    AssetDatabase.IsValidFolder(asset)) continue;
+                string referenced = AssetDatabase.GetDependencies(asset, false)
+                    .FirstOrDefault(dependency => dependency != asset && changing.Contains(dependency));
+                if (referenced != null)
+                    throw new InvalidOperationException("A staged texture already has serialized dependencies; do not change its import type or sprite mode: " + referenced + " referenced by " + asset);
             }
         }
 

@@ -41,10 +41,18 @@ namespace Aevareth.Adventure
         [Min(0)] public int ShopPriceOverride;
         [Tooltip("Zero uses the encounter's configured level.")]
         [Range(0, 100)] public int EncounterLevelOverride;
-        [Tooltip("Zero uses the existing level-one acquisition default.")]
+        [Tooltip("Zero uses the default for the acquisition method.")]
         [Range(0, 100)] public int AcquiredLevelOverride;
         [Tooltip("Zero follows level-based forms. Guardians always use stage five.")]
         [Range(0, 5)] public int LockedEvolutionStage;
+
+        public int ResolveEncounterLevel(int authoredLevel)
+        {
+            if (Type == MonsterType.Legendary) return 1;
+            if (Type != MonsterType.AncientGuardian && EncounterLevelOverride > 0 && EncounterLevelOverride <= MonsterGrowth.MaxLevel)
+                return EncounterLevelOverride;
+            return MonsterGrowth.ClampLevel(authoredLevel);
+        }
 
         public int GetEvolutionStage(int level)
         {

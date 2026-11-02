@@ -10,18 +10,18 @@
     "back": "right, facing away from viewer"
   },
   "production": {
-    "familyCount": 50,
-    "targetStageCount": 250,
-    "targetSpriteCount": 500,
-    "readySpriteCount": 500,
+    "familyCount": 80,
+    "targetStageCount": 400,
+    "targetSpriteCount": 800,
+    "readySpriteCount": 800,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 50,
+    "readyFamilyCount": 80,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "1254x1254": 500
+      "1254x1254": 800
     },
     "issues": [],
-    "complete": true
+    "complete": false
   },
   "monsters": [
     {
@@ -19073,6 +19073,2136 @@
           }
         }
       ]
+    },
+    {
+        "id": "mosswhisp",
+        "name": "Mosswhisp",
+        "element": "land",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Mosswhisp",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Mosswhisp",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Mosswhisp",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Mosswhisp",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Mosswhisp",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "kodorei",
+        "name": "Kodorei",
+        "element": "land",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Kodorei",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Kodorei",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Kodorei",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Kodorei",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Kodorei",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "oakwarden",
+        "name": "Oakwarden",
+        "element": "land",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Oakwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Oakwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Oakwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Oakwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Oakwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "tidepup",
+        "name": "Tidepup",
+        "element": "water",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Tidepup",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Tidepup",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Tidepup",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Tidepup",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Tidepup",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "selendra",
+        "name": "Selendra",
+        "element": "water",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Selendra",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Selendra",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Selendra",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Selendra",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Selendra",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "abysswarden",
+        "name": "Abysswarden",
+        "element": "water",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Abysswarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Abysswarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Abysswarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Abysswarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Abysswarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "cindrake",
+        "name": "Cindrake",
+        "element": "fire",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Cindrake",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Cindrake",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Cindrake",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Cindrake",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Cindrake",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "fengyra",
+        "name": "Fengyra",
+        "element": "fire",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Fengyra",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Fengyra",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Fengyra",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Fengyra",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Fengyra",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "emberwarden",
+        "name": "Emberwarden",
+        "element": "fire",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Emberwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Emberwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Emberwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Emberwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Emberwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "zephyrlynx",
+        "name": "Zephyrlynx",
+        "element": "air",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Zephyrlynx",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Zephyrlynx",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Zephyrlynx",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Zephyrlynx",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Zephyrlynx",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "garuvia",
+        "name": "Garuvia",
+        "element": "air",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Garuvia",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Garuvia",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Garuvia",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Garuvia",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Garuvia",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "galewarden",
+        "name": "Galewarden",
+        "element": "air",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Galewarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Galewarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Galewarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Galewarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Galewarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "voltusk",
+        "name": "Voltusk",
+        "element": "electric",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Voltusk",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Voltusk",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Voltusk",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Voltusk",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Voltusk",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "raijun",
+        "name": "Raijun",
+        "element": "electric",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Raijun",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Raijun",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Raijun",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Raijun",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Raijun",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "stormwarden",
+        "name": "Stormwarden",
+        "element": "electric",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Stormwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Stormwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Stormwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Stormwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Stormwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "frostling",
+        "name": "Frostling",
+        "element": "ice",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Frostling",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Frostling",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Frostling",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Frostling",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Frostling",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "skadyr",
+        "name": "Skadyr",
+        "element": "ice",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Skadyr",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Skadyr",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Skadyr",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Skadyr",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Skadyr",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "glacierwarden",
+        "name": "Glacierwarden",
+        "element": "ice",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Glacierwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Glacierwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Glacierwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Glacierwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Glacierwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "aurapaca",
+        "name": "Aurapaca",
+        "element": "light",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Aurapaca",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Aurapaca",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Aurapaca",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Aurapaca",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Aurapaca",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "simuriel",
+        "name": "Simuriel",
+        "element": "light",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Simuriel",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Simuriel",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Simuriel",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Simuriel",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Simuriel",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "dawnwarden",
+        "name": "Dawnwarden",
+        "element": "light",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Dawnwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Dawnwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Dawnwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Dawnwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Dawnwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "umbracat",
+        "name": "Umbracat",
+        "element": "dark",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Umbracat",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Umbracat",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Umbracat",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Umbracat",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Umbracat",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "sphyris",
+        "name": "Sphyris",
+        "element": "dark",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Sphyris",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Sphyris",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Sphyris",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Sphyris",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Sphyris",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "duskwarden",
+        "name": "Duskwarden",
+        "element": "dark",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Duskwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Duskwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Duskwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Duskwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Duskwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "venomink",
+        "name": "Venomink",
+        "element": "poison",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Venomink",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Venomink",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Venomink",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Venomink",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Venomink",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "naginara",
+        "name": "Naginara",
+        "element": "poison",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Naginara",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Naginara",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Naginara",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Naginara",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Naginara",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "thornwarden",
+        "name": "Thornwarden",
+        "element": "poison",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Thornwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Thornwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Thornwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Thornwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Thornwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "somnibun",
+        "name": "Somnibun",
+        "element": "psychic",
+        "type": "Rare",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Somnibun",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Somnibun",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Somnibun",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Somnibun",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Somnibun",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "quetzelle",
+        "name": "Quetzelle",
+        "element": "psychic",
+        "type": "Legendary",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Quetzelle",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Quetzelle",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Quetzelle",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Quetzelle",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Quetzelle",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
+    },
+    {
+        "id": "mindwarden",
+        "name": "Mindwarden",
+        "element": "psychic",
+        "type": "Ancient/Guardian",
+        "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden",
+        "finalStage": 5,
+        "ready": true,
+        "stages": [
+            {
+                "stage": 1,
+                "evolvesTo": 2,
+                "name": "Mindwarden",
+                "title": "Stage 1",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_1/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_1/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 2,
+                "evolvesTo": 3,
+                "name": "Mindwarden",
+                "title": "Stage 2",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_2/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_2/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 3,
+                "evolvesTo": 4,
+                "name": "Mindwarden",
+                "title": "Stage 3",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_3/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_3/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 4,
+                "evolvesTo": 5,
+                "name": "Mindwarden",
+                "title": "Stage 4",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_4/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_4/back.png"
+                },
+                "ready": true,
+                "isFinal": false
+            },
+            {
+                "stage": 5,
+                "evolvesTo": 0,
+                "name": "Mindwarden",
+                "title": "Stage 5",
+                "assets": {
+                    "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_5/front.png",
+                    "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_5/back.png"
+                },
+                "ready": true,
+                "isFinal": true
+            }
+        ]
     }
   ],
   "elementExpansion": {

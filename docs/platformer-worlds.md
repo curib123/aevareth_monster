@@ -24,6 +24,25 @@ contains no story triggers or completion path. The remaining eight worlds have
 authored story data, but no platformer course yet; they remain unavailable for
 entry. Unsupported saved checkpoints are retained and shown on the Atlas.
 
+Verdant's guardian encounter uses Oakwarden at the node's authored battle
+level and fifth form. An authoritative victory awards it at level one once;
+collection capacity is checked before battle, and the reward and victory share
+the save transaction. A previously completed guardian remains available for an
+unclaimed Oakwarden reward. An older checkpointed Tuskroot guardian battle
+resumes with its saved opponent and leaves Oakwarden available afterward.
+
+The course also has a hidden Kodorei encounter above the ground path, available
+after `wild-ruins` is completed. Kodorei starts at level one; Legendary Prism
+capture requires exactly 1 HP. These encounters use the existing battle and
+save owners, and registering more monsters does not open unfinished courses.
+
+On 2026-11-03, the graphics-enabled Unity 6000.5.6f1 batch EditMode suite
+passed 2,500 tests. Focused PlayMode runs exercised the guardian encounter and
+legacy rematch, a Kodorei jump and retreat, a wild battle return, and seven
+Codex, party and commerce journeys. Saved bindings and sprite framing were
+checked in native EditMode tests. These are Editor test results; a player build,
+camera preview of the guardian visual and physical devices were not verified.
+
 The original `RealmAdventureCatalog` remains the shared lookup used by the
 existing session and UI. Its `World Stories` references point to one editable
 asset per world under `Assets/_Aevareth_Monster_Realm/Data/Adventure/WorldStories`.

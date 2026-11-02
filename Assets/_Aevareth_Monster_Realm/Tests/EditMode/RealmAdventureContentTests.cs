@@ -221,7 +221,7 @@ namespace Aevareth.Tests.EditMode
             var maps=Copies();foreach(var map in maps)RealmContentBuilder.Configure(map,_catalog);
             foreach(var map in maps)
             {
-                foreach(string id in map.Nodes.Where(n=>n.Trigger==NodeTrigger.Wild||n.Trigger==NodeTrigger.Trainer||n.Trigger==NodeTrigger.Boss).Select(n=>n.Id))
+                foreach(string id in map.Nodes.Where(n=>n.Id!=VerdantSecretEncounterAuthoring.LocationId && (n.Trigger==NodeTrigger.Wild||n.Trigger==NodeTrigger.Trainer||n.Trigger==NodeTrigger.Boss)).Select(n=>n.Id))
                 {
                     var battle=map.Nodes.Single(n=>n.Id==id);
                     Assert.That(battle.NeighborNodeIds.Any(neighbor=>_catalog.FindAt(map.Id,neighbor)?.Kind==AdventureKind.Camp),Is.True,map.Id+"/"+id);

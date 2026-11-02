@@ -80,6 +80,33 @@ namespace Aevareth.Tests.EditMode
             Assert.That(restored.Captured,Is.True);Assert.That(reopened.Progress.GetMonsterLevel("enemy"),Is.EqualTo(1));Assert.That(reopened.Progress.GetMonsterExperience("hero"),Is.EqualTo(20));
         }
 
+        [Test] public void EncounterLevelOverrideAppliesToNewWildBattlesAndPreservesCheckpointLevel()
+        {
+            _enemy.Type=MonsterType.Rare;_enemy.EncounterLevelOverride=12;_map.Nodes[0].Level=3;
+            var world=Load();var battle=Battle(world);
+            Assert.That(world.Encounter.Level,Is.EqualTo(12));Assert.That(battle.EnemyLevel,Is.EqualTo(12));
+            _enemy.EncounterLevelOverride=25;_map.Nodes[0].Level=30;
+            var reopened=new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,reopened.LastError);
+            Assert.That(reopened.Encounter.Level,Is.EqualTo(12));
+            Assert.That(reopened.CreateBattle("hero",Monsters,999).EnemyLevel,Is.EqualTo(12));
+        }
+
+        [Test] public void TrainerEncounterOverridesRespectSpecialMonsterRules()
+        {
+            _enemy.EncounterLevelOverride=15;
+            var node=new MapNodeDefinition{TrainerMonster=_enemy,Level=23};
+            Assert.That(node.TryGetTrainerTeam(out var single,out _),Is.True);Assert.That(single[0].Level,Is.EqualTo(15));
+            node.TrainerTeam=new[]{new TrainerTeamMember{Monster=_enemy,Level=9},new TrainerTeamMember{Monster=_reserve,Level=18}};
+            Assert.That(node.TryGetTrainerTeam(out var team,out _),Is.True);Assert.That(team[0].Level,Is.EqualTo(15));Assert.That(team[1].Level,Is.EqualTo(18));
+            _enemy.Type=MonsterType.Legendary;
+            Assert.That(node.TryGetTrainerTeam(out team,out _),Is.True);Assert.That(team[0].Level,Is.EqualTo(1));
+            _enemy.Type=MonsterType.AncientGuardian;
+            Assert.That(node.TryGetTrainerTeam(out team,out _),Is.True);Assert.That(team[0].Level,Is.EqualTo(9));
+            _enemy.Type=MonsterType.Common;_enemy.EncounterLevelOverride=MonsterGrowth.MaxLevel+1;
+            Assert.That(node.TryGetTrainerTeam(out team,out _),Is.True);Assert.That(team[0].Level,Is.EqualTo(9));
+        }
+
         [Test] public void LegendaryEncounterStartsAtLevelOneAndRejectsPrismsAboveOneHpWithoutSpending()
         {
             _enemy.Type=MonsterType.Legendary;_map.Nodes[0].Level=80;

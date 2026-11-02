@@ -1033,6 +1033,7 @@ MonoBehaviour:
   _locationId: trail-wild-canopy-lorekeeper-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &470977753648579632
 GameObject:
   m_ObjectHideFlags: 0
@@ -1316,6 +1317,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-mechanism
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &604852406298771451
 GameObject:
   m_ObjectHideFlags: 0
@@ -1530,6 +1532,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-trial-b-camp
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &615942389660132982
 GameObject:
   m_ObjectHideFlags: 0
@@ -1629,6 +1632,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-balance
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &631166408811437716
 GameObject:
   m_ObjectHideFlags: 0
@@ -2080,6 +2084,7 @@ MonoBehaviour:
   _locationId: world-passage
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &1095309471290106718
 GameObject:
   m_ObjectHideFlags: 0
@@ -2210,6 +2215,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-witness
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &1213553454073556562
 GameObject:
   m_ObjectHideFlags: 0
@@ -2608,6 +2614,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-action
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &1467834257784598105
 GameObject:
   m_ObjectHideFlags: 0
@@ -2769,6 +2776,7 @@ MonoBehaviour:
   _locationId: adv-route-a
   _alternativeLocationId: adv-route-b
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &1572177219040605027
 GameObject:
   m_ObjectHideFlags: 0
@@ -3174,6 +3182,7 @@ MonoBehaviour:
   _locationId: wild-ruins
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &1701241518724053321
 GameObject:
   m_ObjectHideFlags: 0
@@ -3458,6 +3467,7 @@ MonoBehaviour:
   _locationId: trail-wild-ruins-lorekeeper-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &1898746518903168981
 GameObject:
   m_ObjectHideFlags: 0
@@ -3910,6 +3920,7 @@ MonoBehaviour:
   _locationId: trail-wild-meadow-path-bridge-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &2197803469919938450
 GameObject:
   m_ObjectHideFlags: 0
@@ -4101,6 +4112,7 @@ MonoBehaviour:
   _locationId: sentinel
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &2259900454270812036
 GameObject:
   m_ObjectHideFlags: 0
@@ -4522,6 +4534,7 @@ MonoBehaviour:
   _locationId: guardian
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &2417210395646733427
 GameObject:
   m_ObjectHideFlags: 0
@@ -5411,6 +5424,7 @@ MonoBehaviour:
   _locationId: keeper
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &3151162100355238793
 GameObject:
   m_ObjectHideFlags: 0
@@ -5510,6 +5524,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-conclusion
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &3156758175136020344
 GameObject:
   m_ObjectHideFlags: 0
@@ -5816,6 +5831,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-trial-b-camp
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &3429960077879114994
 GameObject:
   m_ObjectHideFlags: 0
@@ -5915,6 +5931,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-trial-a
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &3496480035443155586
 GameObject:
   m_ObjectHideFlags: 0
@@ -6640,6 +6657,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-record
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &4075634293619876589
 GameObject:
   m_ObjectHideFlags: 0
@@ -7024,6 +7042,8 @@ Transform:
   - {fileID: 4765017424921451698}
   - {fileID: 8532141099958569875}
   - {fileID: 537311501861308280}
+  - {fileID: 4221891813439957817}
+  - {fileID: 8328796667958036249}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1300026114874676585
@@ -7148,6 +7168,7 @@ MonoBehaviour:
   - {fileID: 4891348808398372302}
   - {fileID: 1953094898366021327}
   - {fileID: 4829558030290563144}
+  - {fileID: 6855078745214436734}
   - {fileID: 5610258758232190122}
   - {fileID: 6404697855699676558}
   - {fileID: 7437553624867577411}
@@ -7360,6 +7381,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-trial-a
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &4190553903227052029
 GameObject:
   m_ObjectHideFlags: 0
@@ -7790,6 +7812,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-conclusion
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &4476389686047919207
 GameObject:
   m_ObjectHideFlags: 0
@@ -8669,6 +8692,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-dispute
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &5434353846857461529
 GameObject:
   m_ObjectHideFlags: 0
@@ -8768,6 +8792,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-balance
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &5451348532475670173
 GameObject:
   m_ObjectHideFlags: 0
@@ -9035,6 +9060,7 @@ MonoBehaviour:
   _locationId: trail-keeper-path-brook-2
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &5554340576945069461
 GameObject:
   m_ObjectHideFlags: 0
@@ -9257,6 +9283,7 @@ MonoBehaviour:
   _locationId: trail-shrine-guardian-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &5758808105723738405
 GameObject:
   m_ObjectHideFlags: 0
@@ -9554,6 +9581,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-mechanism
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &5856756993537330679
 GameObject:
   m_ObjectHideFlags: 0
@@ -10182,6 +10210,7 @@ MonoBehaviour:
   _locationId: trail-wild-meadow-path-brook-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &5984091477178155202
 GameObject:
   m_ObjectHideFlags: 0
@@ -10281,6 +10310,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-mechanism
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6006198953171152563
 GameObject:
   m_ObjectHideFlags: 0
@@ -10380,6 +10410,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-witness
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6040124011112767074
 GameObject:
   m_ObjectHideFlags: 0
@@ -10461,7 +10492,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 91bb1e4cef648f34a8d9c8665bf6dcfb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10650,6 +10681,7 @@ MonoBehaviour:
   _locationId: lorekeeper
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6326028287015611379
 GameObject:
   m_ObjectHideFlags: 0
@@ -11010,6 +11042,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-trial-b
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6540258203162246545
 GameObject:
   m_ObjectHideFlags: 0
@@ -11109,6 +11142,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-dispute
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6559624657659997102
 GameObject:
   m_ObjectHideFlags: 0
@@ -11208,6 +11242,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-record
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6640599316622845382
 GameObject:
   m_ObjectHideFlags: 0
@@ -11422,6 +11457,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-trial-b
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6658751018655099537
 GameObject:
   m_ObjectHideFlags: 0
@@ -11521,6 +11557,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-dispute
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6700838401359534461
 GameObject:
   m_ObjectHideFlags: 0
@@ -11651,6 +11688,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-witness
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6801036817317781374
 GameObject:
   m_ObjectHideFlags: 0
@@ -11812,6 +11850,7 @@ MonoBehaviour:
   _locationId: path-bridge
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6864134708058134254
 GameObject:
   m_ObjectHideFlags: 0
@@ -12016,6 +12055,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-approach
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6948757258779047012
 GameObject:
   m_ObjectHideFlags: 0
@@ -12115,6 +12155,7 @@ MonoBehaviour:
   _locationId: trail-path-bridge-wild-canopy-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &6993708906492386312
 GameObject:
   m_ObjectHideFlags: 0
@@ -12214,6 +12255,7 @@ MonoBehaviour:
   _locationId: trail-keeper-path-brook-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7014050425150505767
 GameObject:
   m_ObjectHideFlags: 0
@@ -12514,6 +12556,7 @@ MonoBehaviour:
   _locationId: path-brook
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7234556795430945584
 GameObject:
   m_ObjectHideFlags: 0
@@ -12613,6 +12656,7 @@ MonoBehaviour:
   _locationId: wild-meadow
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7244033101347855325
 GameObject:
   m_ObjectHideFlags: 0
@@ -12979,6 +13023,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-trial-a-camp
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7308513526610412979
 GameObject:
   m_ObjectHideFlags: 0
@@ -13078,6 +13123,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-trial-a
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7316456270340432644
 GameObject:
   m_ObjectHideFlags: 0
@@ -13301,6 +13347,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-trial-a-camp
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7588537720370526201
 GameObject:
   m_ObjectHideFlags: 0
@@ -13537,6 +13584,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-record
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &7945304448192188099
 GameObject:
   m_ObjectHideFlags: 0
@@ -13851,6 +13899,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-trial-b-camp
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8118776986901188024
 GameObject:
   m_ObjectHideFlags: 0
@@ -13981,6 +14030,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-action
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8167402610915762032
 GameObject:
   m_ObjectHideFlags: 0
@@ -14080,6 +14130,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-action
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8177818472431200091
 GameObject:
   m_ObjectHideFlags: 0
@@ -14609,6 +14660,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-approach
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8467945457898894039
 GameObject:
   m_ObjectHideFlags: 0
@@ -14708,6 +14760,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-ranger-network-balance
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8479580555756988341
 GameObject:
   m_ObjectHideFlags: 0
@@ -14807,6 +14860,7 @@ MonoBehaviour:
   _locationId: trail-sentinel-path-rise-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8495813062754068824
 GameObject:
   m_ObjectHideFlags: 0
@@ -14906,6 +14960,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-conclusion
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8504115409165647830
 GameObject:
   m_ObjectHideFlags: 0
@@ -15005,6 +15060,7 @@ MonoBehaviour:
   _locationId: shrine
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8506556588722784960
 GameObject:
   m_ObjectHideFlags: 0
@@ -15104,6 +15160,7 @@ MonoBehaviour:
   _locationId: arrival
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8524909560713350306
 GameObject:
   m_ObjectHideFlags: 0
@@ -15203,6 +15260,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-approach
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8591659182598387974
 GameObject:
   m_ObjectHideFlags: 0
@@ -15621,6 +15679,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-willow-refuge-trial-a-camp
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &8694218086465164324
 GameObject:
   m_ObjectHideFlags: 0
@@ -15814,6 +15873,7 @@ MonoBehaviour:
   _locationId: treasure-hollow
   _alternativeLocationId: 
   _chest: {fileID: 4229502563455593554}
+  _onlyWhenAvailable: 0
 --- !u!114 &4229502563455593554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16726,6 +16786,7 @@ MonoBehaviour:
   _locationId: path-rise
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &9005658107482632550
 GameObject:
   m_ObjectHideFlags: 0
@@ -16856,6 +16917,7 @@ MonoBehaviour:
   _locationId: wild-canopy
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &9010184821654700066
 GameObject:
   m_ObjectHideFlags: 0
@@ -16955,6 +17017,7 @@ MonoBehaviour:
   _locationId: trail-wild-ruins-path-rise-1
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &9052022276649226305
 GameObject:
   m_ObjectHideFlags: 0
@@ -17208,6 +17271,7 @@ MonoBehaviour:
   _locationId: adv-verdant-reach-act-hollow-witness-trial-b
   _alternativeLocationId: 
   _chest: {fileID: 0}
+  _onlyWhenAvailable: 0
 --- !u!1 &9155380594519523547
 GameObject:
   m_ObjectHideFlags: 0
@@ -26453,3 +26517,134 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 612867841225349799, guid: 90b1febd9fd343a4dbf8572c77ad3eaf, type: 3}
   m_PrefabInstance: {fileID: 9123156040053428598}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2035401665785426061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8328796667958036249}
+  - component: {fileID: 8456116424845904808}
+  - component: {fileID: 6855078745214436734}
+  m_Layer: 0
+  m_Name: Hidden Kodorei Canopy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8328796667958036249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035401665785426061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 237.1, y: 2.8687155, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8052187674323552288}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &8456116424845904808
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035401665785426061}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.8, y: 0.45}
+  m_EdgeRadius: 0
+--- !u!114 &6855078745214436734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035401665785426061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
+  _owner: {fileID: 0}
+  _player: {fileID: 5222423993139115301}
+  _respawn: {fileID: 40108752426131979}
+  _checkpoint: {fileID: 4221891813439957817}
+  _worldId: verdant-reach
+  _locationId: secret-kodorei-canopy
+  _alternativeLocationId:
+  _chest: {fileID: 0}
+  _onlyWhenAvailable: 1
+--- !u!1 &5499320809172796286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4221891813439957817}
+  m_Layer: 0
+  m_Name: Hidden Kodorei Checkpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4221891813439957817
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5499320809172796286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 237.1, y: 0.34871557, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8052187674323552288}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

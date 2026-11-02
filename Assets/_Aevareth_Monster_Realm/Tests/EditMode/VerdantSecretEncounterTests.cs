@@ -45,7 +45,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(Mathf.Abs(checkpoint.position.x - x), Is.GreaterThan(VerdantSecretEncounterAuthoring.TriggerWidth * .5f + half), point.name);
             }
             var authored = points.SingleOrDefault(p => p.name == "Hidden Kodorei Canopy");
-            if (authored != null)
+            Assert.That(authored, Is.Not.Null, "The saved course must contain the hidden encounter.");
             {
                 var collider = authored.GetComponent<BoxCollider2D>();var data = new SerializedObject(authored);
                 Assert.That(authored.transform.localPosition.x, Is.EqualTo(x).Within(.001f));
@@ -56,6 +56,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(data.FindProperty("_checkpoint").objectReferenceValue, Is.Not.Null);
                 Assert.That(course.GetComponent<PlatformerAdventureView>().SupportsLocation("verdant-reach", VerdantSecretEncounterAuthoring.LocationId), Is.True);
             }
+        }
+
+        [Test]
+        public void SavedHiddenEncounterReferencesKodoreiAtLevelOne()
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            var legendary = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/kodorei.asset");
+            Assert.That(legendary, Is.Not.Null);
+            var node = map.Nodes.Single(item => item.Id == VerdantSecretEncounterAuthoring.LocationId);
+            Assert.That(node.Legendary, Is.True);
+            Assert.That(node.Level, Is.EqualTo(1));
+            Assert.That(node.WildPool, Is.EqualTo(new[] { legendary }));
+            Assert.That(node.PrerequisiteNodeIds, Does.Contain("wild-ruins"));
         }
 
         [Test]

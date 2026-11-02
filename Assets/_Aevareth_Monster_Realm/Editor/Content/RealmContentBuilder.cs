@@ -317,7 +317,7 @@ namespace Aevareth.Editor
             foreach(MapDefinition map in maps)
             {
                 if(map.Nodes.Select(n=>n.Id).Distinct(StringComparer.Ordinal).Count()!=map.Nodes.Length)throw new InvalidOperationException("Duplicate node IDs: "+map.Id);
-                foreach(MapNodeDefinition battle in map.Nodes.Where(IsCombat))
+                foreach(MapNodeDefinition battle in map.Nodes.Where(n=>IsCombat(n)&&n.Id!=VerdantSecretEncounterAuthoring.LocationId))
                     if(!battle.NeighborNodeIds.Any(id=>catalog.FindAt(map.Id,id)?.Kind==AdventureKind.Camp))
                         throw new InvalidOperationException("Every campaign/postgame battle requires adjacent free rest: "+map.Id+"/"+battle.Id);
                 var byId=map.Nodes.ToDictionary(n=>n.Id,StringComparer.Ordinal);
@@ -327,7 +327,8 @@ namespace Aevareth.Editor
                             throw new InvalidOperationException("A connected branch is missing its reciprocal terrain route: "+map.Id+"/"+node.Id);
                 var reached=new HashSet<string>(StringComparer.Ordinal);var queue=new Queue<string>();queue.Enqueue("arrival");
                 while(queue.Count>0){string next=queue.Dequeue();if(!reached.Add(next))continue;foreach(string linked in byId[next].NeighborNodeIds)queue.Enqueue(linked);}
-                if(reached.Count!=map.Nodes.Length)throw new InvalidOperationException("A realm has unreachable authored locations: "+map.Id);
+                int platformerOnly=map.Nodes.Count(n=>n.Id==VerdantSecretEncounterAuthoring.LocationId && n.NeighborNodeIds.Length==0);
+                if(reached.Count+platformerOnly!=map.Nodes.Length)throw new InvalidOperationException("A realm has unreachable authored locations: "+map.Id);
             }
         }
 

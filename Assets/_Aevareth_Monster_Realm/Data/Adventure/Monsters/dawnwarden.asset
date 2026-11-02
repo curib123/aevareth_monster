@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: dawnwarden
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: dawnwarden
+  DisplayName: Dawnwarden
+  FamilyDescription: A white lion cub with ivory and golden sun armor and a radiant
+    mane, associated with the light realm.
+  Element: 6
+  SkillProgression:
+  - light-dawn-strike
+  - light-prismatic-needle
+  - light-halo-shield
+  - electric-grounding-ward
+  - electric-battery-bite
+  - light-revealing-ray
+  - light-radiant-ray
+  - light-dazzle
+  - electric-static-barrier
+  - electric-circuit-guard
+  - light-dawn-renewal
+  - electric-arc-needle
+  - electric-thunder-claw
+  - light-beacon-focus
+  - electric-overcharge
+  - light-sunward-guard
+  - light-purifying-halo
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - light-daybreak-judgment
+  - light-solar-chorus
+  Front: {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
+  Back: {fileID: 21300000, guid: 55c6963c15d0b134fb1a5c6257928ff9, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
+  - {fileID: 21300000, guid: f7c31901909e99d4287d26167602e2d8, type: 3}
+  - {fileID: 21300000, guid: d081b5f6454b62341bb2790674c90a32, type: 3}
+  - {fileID: 21300000, guid: a40584d972cb22243988d1e26c8ec9bd, type: 3}
+  - {fileID: 21300000, guid: 2750c1c139e4c94448cef104980dec06, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 55c6963c15d0b134fb1a5c6257928ff9, type: 3}
+  - {fileID: 21300000, guid: e6d6e08a515cfc84cafaa6feab1483ba, type: 3}
+  - {fileID: 21300000, guid: ca4aba1750391b8439f7835912e702b0, type: 3}
+  - {fileID: 21300000, guid: 87fa1508e0e47c34a889d7804c3ff451, type: 3}
+  - {fileID: 21300000, guid: 605108f57d8e65845b1b5223cfe2b7ca, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 1
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

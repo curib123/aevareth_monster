@@ -14,6 +14,23 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [Test] public void AdditiveBoundsMergePreservesOtherFieldsAndRejectsChangedEntries()
+        {
+            const string before = "--- !u!114 &7\nMonoBehaviour:\n  m_Name: Original\n  _sprites:\n  - first\n  _visibleRects:\n  - firstRect\n  m_Enabled: 1\n";
+            const string authored = "--- !u!114 &7\nMonoBehaviour:\n  m_Name: Changed\n  _sprites:\n  - first\n  - second\n  _visibleRects:\n  - firstRect\n  - secondRect\n  m_Enabled: 0\n";
+            var merge = typeof(MonsterPresentationBoundsBuilder).GetMethod("MergeAuthoredBounds", BindingFlags.Static | BindingFlags.NonPublic);
+            var original = System.Text.Encoding.UTF8.GetBytes(before);
+            var result = (byte[])merge.Invoke(null, new object[] { original, System.Text.Encoding.UTF8.GetBytes(authored) });
+            Assert.That(System.Text.Encoding.UTF8.GetString(result), Is.EqualTo(before.Replace("  - first\n", "  - first\n  - second\n")
+                .Replace("  - firstRect\n", "  - firstRect\n  - secondRect\n")));
+            var error = Assert.Throws<TargetInvocationException>(() => merge.Invoke(null, new object[] {
+                original, System.Text.Encoding.UTF8.GetBytes(authored.Replace("  - first\n", "  - altered\n")) }));
+            Assert.That(error.InnerException, Is.TypeOf<System.InvalidOperationException>());
+            var invalid = Assert.Throws<TargetInvocationException>(() => merge.Invoke(null,
+                new object[] { new byte[] { 0xff }, System.Text.Encoding.UTF8.GetBytes(authored) }));
+            Assert.That(invalid.InnerException, Is.TypeOf<System.Text.DecoderFallbackException>());
+        }
+
         [Test] public void FramingAuthoringRejectsProductionAssetsAsEvidenceOutput()
         {
             var setup = EditorSceneManager.GetSceneManagerSetup();
@@ -124,6 +141,48 @@ namespace Aevareth.Tests.EditMode
                 foreach (var owner in AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/Components/" + name + ".prefab").GetComponentsInChildren<MonoBehaviour>(true))
                     owners += Check(owner, sprite, expected, name);
             Assert.That(owners, Is.GreaterThan(4));
+        }
+
+        [TestCase("mosswhisp", 1)]
+        [TestCase("kodorei", 3)]
+        [TestCase("oakwarden", 5)]
+        public void ExpandedFormsHaveSavedBoundsInTheirPresentationOwners(string id, int stage)
+        {
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
+            var front = monster.EvolutionFront[stage - 1];
+            var back = monster.EvolutionBack[stage - 1];
+            var measure = typeof(AdventureSceneBuilder).Assembly.GetType("Aevareth.Editor.FantasyUiStyle")
+                .GetMethod("VisibleRect", BindingFlags.Static | BindingFlags.NonPublic);
+            Rect frontRect = (Rect)measure.Invoke(null, new object[] { front });
+            Rect backRect = (Rect)measure.Invoke(null, new object[] { back });
+            Equal(CommerceUiTheme.Load().VisibleBounds(front), frontRect, id + " commerce front");
+            Equal(CommerceUiTheme.Load().VisibleBounds(back), backRect, id + " commerce back");
+            foreach (string path in new[] { "Home/Home", "World Map/World Map", "Battle/Battle" })
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + path + ".unity");
+                try
+                {
+                    var owners = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MonoBehaviour>(true)).ToArray();
+                    foreach (var owner in owners.Where(o => o is MonsterCodexView || o is HomeHubScreen || o is BattleStageLayout))
+                    {
+                        Assert.That(Check(owner, front, frontRect, path), Is.EqualTo(1));
+                        Assert.That(Check(owner, back, backRect, path), Is.EqualTo(1));
+                    }
+                    foreach (var owner in owners.OfType<MonsterCardPanel>())
+                    {
+                        Assert.That(Check(owner, front, frontRect, path), Is.EqualTo(1));
+                        if (owner.GetComponent<MonsterRestCard>() != null)
+                            Assert.That(Check(owner, back, backRect, path), Is.EqualTo(1));
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+            foreach (string name in new[] { "AevarethCelestialMonsterCard", "AevarethGildedMonsterCard" })
+            {
+                var panel = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/Components/" + name + ".prefab").GetComponent<MonsterCardPanel>();
+                Assert.That(Check(panel, front, frontRect, name), Is.EqualTo(1));
+                Assert.That(Check(panel, back, backRect, name), Is.EqualTo(1));
+            }
         }
 
         private static int Check(MonoBehaviour owner, Sprite sprite, Rect expected, string context)

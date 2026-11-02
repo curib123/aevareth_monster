@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.IO;
+using System.Text;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEditor;
@@ -16,6 +18,109 @@ namespace Aevareth.Editor
         private const string GuardianPath = Root + "Data/Adventure/Monsters/oakwarden.asset";
         private const string FrontPath = Root + "Art/Monsters/oakwarden/stage_5/front.png";
         private const string BackPath = Root + "Art/Monsters/oakwarden/stage_5/back.png";
+        private const string CoursePath = Root + "Prefabs/VerdantCourse.prefab";
+        private const string OldSpriteGuid = "673be07dcf7860245967cc49aafac7d5";
+        private const long OldSpriteId = 9207541054723020084L;
+
+        [MenuItem("Tools/Aevareth/Project/Author Verdant Guardian Course Visual")]
+        public static void AuthorCourseVisual()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
+            var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(GuardianPath);
+            if (map == null || guardian == null || EditorUtility.IsDirty(map) || EditorUtility.IsDirty(guardian))
+                throw new InvalidOperationException("The saved Verdant map and guardian must be clean.");
+            var node = Validate(map, guardian);
+            if (node.TrainerMonster != guardian || AssetDatabase.GetAssetPath(guardian.EvolutionFront[4]) != FrontPath ||
+                AssetDatabase.GetAssetPath(guardian.EvolutionBack[4]) != BackPath)
+                throw new InvalidOperationException("The saved boss and both Oakwarden stage-five sprites must already be authored.");
+            var desired = guardian.GetFrontForLevel(node.Level);
+            if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(desired, out string desiredGuid, out long desiredId))
+                throw new InvalidOperationException("The guardian sprite identity is unavailable.");
+            var original = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(OldSpriteGuid)).OfType<Sprite>()
+                .SingleOrDefault(sprite => AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string guid, out long id) && guid == OldSpriteGuid && id == OldSpriteId);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
+            if (original == null || prefab == null || EditorUtility.IsDirty(prefab))
+                throw new InvalidOperationException("The original sprite and clean course prefab are required.");
+            var assetRenderer = FindGuardianRenderer(prefab);
+            if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(assetRenderer, out string courseGuid, out long rendererId) ||
+                rendererId != 2535586645031612564L || courseGuid != AssetDatabase.AssetPathToGUID(CoursePath))
+                throw new InvalidOperationException("The existing guardian renderer identity changed.");
+            if (assetRenderer.sprite == desired) return;
+            if (assetRenderer.sprite != original) throw new InvalidOperationException("The existing guardian visual is not the expected original sprite.");
+            byte[] snapshot = File.ReadAllBytes(CoursePath);
+            byte[] expected = ExpectedCourseVisual(snapshot, desiredGuid, desiredId);
+            string backup = Path.Combine("docs/gpt-plans/monster-authoring-backups", DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff") + "-guardian-course.prefab");
+            Directory.CreateDirectory(Path.GetDirectoryName(backup)); File.WriteAllBytes(backup, snapshot);
+            try
+            {
+                var course = PrefabUtility.LoadPrefabContents(CoursePath);
+                try
+                {
+                    var renderer = FindGuardianRenderer(course);
+                    if (!AssignGuardianVisual(renderer, original, desired) || PrefabUtility.SaveAsPrefabAsset(course, CoursePath) == null)
+                        throw new InvalidOperationException("Could not author the existing guardian visual.");
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+                var authored = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
+                if (authored == null || FindGuardianRenderer(authored).sprite != desired || AssetDatabase.AssetPathToGUID(CoursePath) != courseGuid)
+                    throw new InvalidOperationException("Unity did not save the expected guardian sprite or preserved prefab identity.");
+                // Unity may normalize unrelated prefab fields; retain only its verified sprite assignment.
+                File.WriteAllBytes(CoursePath, expected);
+                AssetDatabase.ImportAsset(CoursePath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                var saved = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
+                var sprite = saved != null ? FindGuardianRenderer(saved).sprite : null;
+                if (AssetDatabase.AssetPathToGUID(CoursePath) != courseGuid || !File.ReadAllBytes(CoursePath).SequenceEqual(expected) ||
+                    sprite != desired || !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string savedGuid, out long savedId) ||
+                    savedGuid != desiredGuid || savedId != desiredId)
+                    throw new InvalidOperationException("The preserved course does not retain the expected guardian sprite and identity.");
+            }
+            catch
+            {
+                File.WriteAllBytes(CoursePath, snapshot);
+                AssetDatabase.ImportAsset(CoursePath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                throw;
+            }
+            Debug.Log("Authored Verdant guardian course visual. Recovery snapshot: " + backup);
+        }
+
+        private static SpriteRenderer FindGuardianRenderer(GameObject course)
+        {
+            var visuals = course.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Verdant Guardian Companion").ToArray();
+            if (visuals.Length != 1) throw new InvalidOperationException("The course must contain exactly one guardian visual.");
+            var renderers = visuals[0].GetComponents<SpriteRenderer>();
+            if (renderers.Length != 1) throw new InvalidOperationException("The guardian visual must have exactly one sprite renderer.");
+            return renderers[0];
+        }
+
+        private static bool AssignGuardianVisual(SpriteRenderer renderer, Sprite original, Sprite desired)
+        {
+            if (renderer == null || original == null || desired == null) throw new InvalidOperationException("The guardian sprites and renderer are required.");
+            if (renderer.sprite == desired) return false;
+            if (renderer.sprite != original) throw new InvalidOperationException("The guardian visual does not use the expected original sprite.");
+            renderer.sprite = desired; return true;
+        }
+
+        private static byte[] ExpectedCourseVisual(byte[] snapshot, string desiredGuid, long desiredId)
+        {
+            var utf8 = new UTF8Encoding(false, true); string source = utf8.GetString(snapshot);
+            const string header = "--- !u!212 &2535586645031612564";
+            int start = source.IndexOf(header, StringComparison.Ordinal);
+            if (start < 0 || source.IndexOf(header, start + header.Length, StringComparison.Ordinal) >= 0)
+                throw new InvalidOperationException("The saved guardian renderer document is missing or duplicated.");
+            int end = source.IndexOf("\n--- !u!", start, StringComparison.Ordinal); if (end < 0) end = source.Length;
+            string document = source.Substring(start, end - start);
+            string oldLine = "  m_Sprite: {fileID: " + OldSpriteId + ", guid: " + OldSpriteGuid + ", type: 3}";
+            int line = document.IndexOf(oldLine, StringComparison.Ordinal);
+            if (line < 0 || document.IndexOf(oldLine, line + oldLine.Length, StringComparison.Ordinal) >= 0)
+                throw new InvalidOperationException("The saved guardian sprite line is missing or duplicated.");
+            string replacement = "  m_Sprite: {fileID: " + desiredId + ", guid: " + desiredGuid + ", type: 3}";
+            int offset = start + line;
+            return utf8.GetBytes(source.Remove(offset, oldLine.Length).Insert(offset, replacement));
+        }
 
         [MenuItem("Tools/Aevareth/Project/Assign Verdant Ancient Guardian")]
         public static void Author()

@@ -30,9 +30,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(AssetDatabase.GetAssetPath(renderers.Single(r => r.name == "Lorekeeper Lira").sprite), Does.EndWith("lira-platformer.png"));
             foreach (var tender in renderers.Where(r => r.name.Contains("Shelter Tender")))
                 Assert.That(AssetDatabase.GetAssetPath(tender.sprite), Does.EndWith("verdant-lantern-tender.png"));
-            Assert.That(renderers.Count(r => r.name.Contains("Shelter Tender")), Is.EqualTo(6));
+            Assert.That(renderers.Count(r => r.name.Contains("Shelter Tender")), Is.EqualTo(11));
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            Assert.That(points.Length, Is.EqualTo(61), "NPC artwork must not replace story triggers.");
+            Assert.That(points.Length, Is.EqualTo(62), "NPC artwork must not replace story triggers.");
         }
     }
 }

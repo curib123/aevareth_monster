@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: duskwarden
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: duskwarden
+  DisplayName: Duskwarden
+  FamilyDescription: A noble dark wolf pup with obsidian-silver armor and luminous
+    violet eyes, associated with the dark realm.
+  Element: 7
+  SkillProgression:
+  - dark-night-slash
+  - dark-night-feast
+  - dark-veiled-guard
+  - dark-dark-sphere
+  - dark-shadow-needle
+  - grass-grove-focus
+  - grass-earthguard
+  - dark-night-mantle
+  - dark-dread-mark
+  - grass-thornbind
+  - dark-umbral-focus
+  - grass-worldroot-rupture
+  - grass-seed-lance
+  - dark-void-cleansing
+  - grass-leaf-dart
+  - dark-hollow-armor
+  - dark-eclipse-collapse
+  - grass-root-aegis
+  - grass-vine-lash
+  - grass-cleansing-grove
+  - dark-oblivion-rupture
+  Front: {fileID: 21300000, guid: 73e6ea9ed7cfd4645961f6338f5d2b3f, type: 3}
+  Back: {fileID: 21300000, guid: 3db7e94c3002e8f44ac3688841e522be, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 73e6ea9ed7cfd4645961f6338f5d2b3f, type: 3}
+  - {fileID: 21300000, guid: 476026536d5141a4496afb97b8f672bc, type: 3}
+  - {fileID: 21300000, guid: a5f94dfaaa169954f9d9fd51d0169ccc, type: 3}
+  - {fileID: 21300000, guid: b21673cfc184e78418e5474c2f5c33f4, type: 3}
+  - {fileID: 21300000, guid: 322c5969d48893b4aa301450080c3eeb, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 3db7e94c3002e8f44ac3688841e522be, type: 3}
+  - {fileID: 21300000, guid: 92bed6b01b696814fbe996d25c48ce6e, type: 3}
+  - {fileID: 21300000, guid: 433e4e4910ad0bf4084a6b0d5801f5e6, type: 3}
+  - {fileID: 21300000, guid: 85e8c76ecdeccf04e933b3e21089c879, type: 3}
+  - {fileID: 21300000, guid: b93d24d32ff66034ba75cf2817118361, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 2
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

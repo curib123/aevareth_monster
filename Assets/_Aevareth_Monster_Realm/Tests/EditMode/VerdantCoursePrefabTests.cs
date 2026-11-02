@@ -169,7 +169,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(storyFields.FindProperty("_controls").objectReferenceValue, Is.EqualTo(controls));
             Assert.That(storyFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow));
             var points = storyFields.FindProperty("_storyPoints");
-            Assert.That(points.arraySize, Is.EqualTo(61));
             var ids = new[] { "arrival", "keeper", "trail-keeper-path-brook-1",
                 "adv-verdant-reach-act-ranger-network-witness", "adv-verdant-reach-act-ranger-network-record",
                 "adv-verdant-reach-act-ranger-network-approach", "adv-verdant-reach-act-ranger-network-mechanism",
@@ -191,9 +190,10 @@ namespace Aevareth.Tests.EditMode
                 "adv-verdant-reach-act-hollow-witness-action", "adv-verdant-reach-act-hollow-witness-balance",
                 "adv-verdant-reach-act-hollow-witness-trial-b-camp", "adv-verdant-reach-act-hollow-witness-trial-b",
                 "adv-verdant-reach-act-hollow-witness-conclusion", "path-bridge", "trail-path-bridge-wild-canopy-1",
-                "wild-canopy", "trail-wild-canopy-lorekeeper-1", "lorekeeper", "trail-wild-ruins-lorekeeper-1",
+                "wild-canopy", "trail-wild-canopy-lorekeeper-1", "secret-kodorei-canopy", "lorekeeper", "trail-wild-ruins-lorekeeper-1",
                 "wild-ruins", "trail-wild-ruins-path-rise-1", "path-rise", "trail-sentinel-path-rise-1", "sentinel",
                 "shrine", "trail-shrine-guardian-1", "guardian", "world-passage" };
+            Assert.That(points.arraySize, Is.EqualTo(ids.Length));
             for (int i = 0; i < ids.Length; i++)
             {
                 var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;

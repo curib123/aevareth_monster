@@ -20,10 +20,9 @@ namespace Aevareth.Adventure
             Map = map;
             Node = node;
             Enemy = enemy;
-            // Saved checkpoints retain their encounter level; newly encountered
-            // Legendary monsters always begin at level one.
+            // Saved checkpoints retain their encounter level even if content is retuned.
             Level = savedLevel.HasValue ? MonsterGrowth.ClampLevel(savedLevel.Value) :
-                enemy != null && enemy.Type == MonsterType.Legendary ? 1 : MonsterGrowth.ClampLevel(node.Level);
+                enemy != null ? enemy.ResolveEncounterLevel(node.Level) : MonsterGrowth.ClampLevel(node.Level);
         }
 
         internal void BindCompanion(string monsterId, string starterId)

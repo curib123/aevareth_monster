@@ -67,7 +67,7 @@ namespace Aevareth.Tests.EditMode
         public void ExistingStoryPointsRetainTheirLocationsAndCheckpoints()
         {
             var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            Assert.That(points.Length, Is.EqualTo(61));
+            Assert.That(points.Length, Is.EqualTo(62));
             foreach (var point in points)
             {
                 var fields = new SerializedObject(point);

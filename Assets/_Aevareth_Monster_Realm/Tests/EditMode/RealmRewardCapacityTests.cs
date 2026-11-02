@@ -45,6 +45,109 @@ namespace Aevareth.Tests.EditMode
             var reopened=new WorldSession(_path);Assert.That(reopened.Progress.HasCompleted(_map.Id,"guardian"),Is.True);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
             Assert.That(reopened.CompleteNode(_map,_map.Nodes[0]),Is.True,reopened.LastError);Assert.That(reopened.Progress.Coins,Is.EqualTo(380));
         }
+[Test] public void AncientGuardianVictoryGrantsOnceAtLevelOneAndSurvivesReload()
+{
+    _hero.Attack=1000;_enemy.Type=MonsterType.AncientGuardian;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;
+    _enemy.LockedEvolutionStage=5;_map.Nodes[0].Level=7;_map.Nodes[0].AllowReplay=true;
+    Load("[]");_world.SelectMap(_map);
+    Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    var battle=_world.CreateBattle("hero",new[]{_hero,_enemy},0);
+    Assert.That(battle.EnemyLevel,Is.EqualTo(7));Assert.That(_enemy.GetEvolutionStage(battle.EnemyLevel),Is.EqualTo(5));
+    Assert.That(_world.TryBattleAttack(battle),Is.True,_world.LastError);
+    Assert.That(battle.Victory,Is.True);Assert.That(_world.Progress.CapturedMonsterIds,Does.Contain(_enemy.Id));
+    Assert.That(_world.Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(1));
+    Assert.That(_world.Progress.GetMonsterHp(_enemy),Is.EqualTo(_world.Progress.GetMonsterStats(_enemy).MaxHp));
+    var loaded=new WorldSession(_path);
+    Assert.That(loaded.Progress.CapturedMonsterIds,Does.Contain(_enemy.Id));
+    Assert.That(loaded.Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(1));
+    Assert.That(loaded.TryRemoveMonster(_enemy.Id,"hero",new[]{_hero,_enemy}),Is.True,loaded.LastError);
+    Assert.That(loaded.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    var replay=loaded.CreateBattle("hero",new[]{_hero,_enemy},1);
+    Assert.That(loaded.TryBattleAttack(replay),Is.True,loaded.LastError);
+    Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds,Does.Not.Contain(_enemy.Id));
+}
+
+[Test] public void AncientGuardianRequiresCollectionRoomBeforeStartingBattle()
+{
+    _enemy.Type=MonsterType.AncientGuardian;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;
+    File.WriteAllText(_path,"{\"version\":12,\"activeMonsterId\":\"hero\",\"capturedMonsterIds\":[\"a\",\"b\",\"c\",\"d\"]}");
+    _world=new WorldSession(_path);_world.SelectMap(_map);
+    Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    Assert.That(_world.TryBindEncounterCompanion("hero","hero",new[]{_hero,_enemy}),Is.False);
+    Assert.That(_world.LastError,Does.Contain("five"));Assert.That(_world.HasPendingBattle,Is.False);
+}
+
+[Test] public void OldVerdantGuardianCheckpointResumesAndMakesNewGuardianAvailable()
+{
+    _hero.Attack=1000;_map.Id="verdant-reach";_enemy.Id="tuskroot";_map.Nodes[0].Level=7;
+    Load("[]");_world.SelectMap(_map);
+    Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    _world.CreateBattle("hero",new[]{_hero,_enemy},0);
+    var oak=ScriptableObject.CreateInstance<MonsterDefinition>();
+    try
+    {
+        oak.Id="oakwarden";oak.DisplayName="Oakwarden";oak.MaxHp=1;oak.Attack=1;
+        oak.Type=MonsterType.AncientGuardian;oak.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;
+        oak.SkillProgression=new[]{BattleSkills.ForElement(oak.Element)[0].Id};_map.Nodes[0].TrainerMonster=oak;
+        var loaded=new WorldSession(_path);string before=File.ReadAllText(_path);
+        Assert.That(loaded.TryResumeItemBattle(new[]{_map},new[]{_hero,_enemy,oak},"hero"),Is.True,loaded.LastError);
+        Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        var restored=loaded.CreateBattle("hero",new[]{_hero,_enemy,oak},0);
+        Assert.That(restored.EnemyMonster.Id,Is.EqualTo("tuskroot"));
+        Assert.That(loaded.TryBattleAttack(restored),Is.True,loaded.LastError);
+        Assert.That(loaded.Progress.HasCompleted(_map.Id,"guardian"),Is.True);
+        Assert.That(loaded.Progress.CapturedMonsterIds,Does.Not.Contain(oak.Id));
+        Assert.That(loaded.HasNodeEvent(_map,_map.Nodes[0]),Is.True);
+        Assert.That(loaded.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle),loaded.LastError);
+        var modern=loaded.CreateBattle("hero",new[]{_hero,_enemy,oak},0);
+        Assert.That(loaded.TryBattleAttack(modern),Is.True,loaded.LastError);
+        Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds,Does.Contain(oak.Id));
+    }
+    finally { Object.DestroyImmediate(oak); }
+}
+
+[Test] public void GuardianRewardAndVictoryRollBackTogetherOnSaveFailure()
+{
+    _hero.Attack=1000;_enemy.Type=MonsterType.AncientGuardian;
+    _enemy.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;_map.Nodes[0].Level=7;
+    Load("[]");_world.SelectMap(_map);
+    Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    var battle=_world.CreateBattle("hero",new[]{_hero,_enemy},0);string before=File.ReadAllText(_path);
+    File.Delete(_path);Directory.CreateDirectory(_path);
+    try
+    {
+        Assert.That(_world.TryBattleAttack(battle),Is.False);
+        Assert.That(battle.IsOver,Is.False);Assert.That(_world.Progress.HasCompleted(_map.Id,"guardian"),Is.False);
+        Assert.That(_world.Progress.CapturedMonsterIds,Does.Not.Contain(_enemy.Id));
+    }
+    finally { Directory.Delete(_path);File.WriteAllText(_path,before); }
+    Assert.That(_world.TryBattleAttack(battle),Is.True,_world.LastError);
+    Assert.That(new WorldSession(_path).Progress.CapturedMonsterIds,Does.Contain(_enemy.Id));
+}
+
+[Test] public void RetreatDoesNotGrantGuardianOrCompleteItsNode()
+{
+    _enemy.Type=MonsterType.AncientGuardian;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;
+    Load("[]");_world.SelectMap(_map);
+    Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    var battle=_world.CreateBattle("hero",new[]{_hero,_enemy},0);
+    Assert.That(_world.TryBattleRetreat(battle),Is.True,_world.LastError);
+    var reloaded=new WorldSession(_path);
+    Assert.That(reloaded.Progress.CapturedMonsterIds,Does.Not.Contain(_enemy.Id));
+    Assert.That(reloaded.Progress.HasCompleted(_map.Id,"guardian"),Is.False);
+}
+
+[TestCase(0,7)] [TestCase(5,5)]
+public void WildAcquisitionUsesConfiguredOwnedLevelOrLegacyEncounterLevel(int configured,int expected)
+{
+    _enemy.AcquiredLevelOverride=configured;_map.Nodes[0].Trigger=NodeTrigger.Wild;
+    _map.Nodes[0].WildPool=new[]{_enemy};_map.Nodes[0].Level=7;
+    Load("[]");_world.SelectMap(_map);
+    Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
+    Assert.That(_world.ResolveEncounter(true,true),Is.True,_world.LastError);
+    Assert.That(new WorldSession(_path).Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(expected));
+}
+
         [Test] public void GuardianAndLanternBundleCountsCanBeTunedWithoutChangingClaims()
         {
             var balance = GameBalance.Current;

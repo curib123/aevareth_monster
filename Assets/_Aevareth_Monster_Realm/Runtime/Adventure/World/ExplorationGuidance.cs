@@ -107,6 +107,7 @@ namespace Aevareth.Adventure
                 return false;
             }
             return session.HasNodeEvent(map, node) && (!session.Progress.HasCompleted(map.Id, node.Id) ||
+                session.HasUnclaimedGuardianReward(node) ||
                 session.GetActiveStoryPhase(map, node) != null ||
                 (node.Trigger == NodeTrigger.Treasure || node.Trigger == NodeTrigger.Portal) &&
                 !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) && !session.Progress.HasStoryFlag(node.GrantedStoryFlag));

@@ -247,11 +247,29 @@ namespace Aevareth.Tests.EditMode
             {
                 case NodeVisitResult.Dialogue:Assert.That(_world.CompleteNode(map,node),Is.True,_world.LastError);break;
                 case NodeVisitResult.Battle:
+                    if(_world.HasUnclaimedGuardianReward(node)) { WinGuardianReward(map,node); break; }
                     if(previouslyCompleted){_world.CancelEncounter();break;}
                     Assert.That(_world.TryBindEncounterCompanion(Starter,Starter,_monsters),Is.True,_world.LastError);
                     Assert.That(_world.ResolveEncounter(true,false),Is.True,"Supplied victory milestone: "+map.Id+"/"+node.Id+": "+_world.LastError);break;
                 case NodeVisitResult.Locked:Assert.Fail(map.Id+"/"+node.Id+": "+_world.LastError);break;
             }
+        }
+        private void WinGuardianReward(MapDefinition map,MapNodeDefinition node)
+        {
+            // The fixture supplies battle outcomes, but this reward requires an authoritative committed victory.
+            var starter=UnityEngine.Object.Instantiate(_monsters.Single(monster=>monster.Id==Starter));
+            starter.Attack=10000;
+            var catalog=_monsters.Select(monster=>monster.Id==Starter?starter:monster).ToArray();
+            try
+            {
+                Assert.That(_world.TryBindEncounterCompanion(Starter,Starter,catalog),Is.True,_world.LastError);
+                var battle=_world.CreateBattle(Starter,catalog,19);
+                for(int turn=0;turn<10&&!battle.IsOver;turn++)
+                    Assert.That(_world.TryBattleAttack(battle),Is.True,_world.LastError);
+                Assert.That(battle.Victory,Is.True,"The boosted fixture must commit the guardian victory: "+map.Id+"/"+node.Id);
+                Assert.That(_world.HasUnclaimedGuardianReward(node),Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(starter); }
         }
         private static MapNodeDefinition Node(MapDefinition map,string id)=>map.Nodes.Single(n=>n.Id==id);
         private const string Root="Assets/_Aevareth_Monster_Realm";

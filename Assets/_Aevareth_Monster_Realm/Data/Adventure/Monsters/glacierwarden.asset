@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: glacierwarden
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: glacierwarden
+  DisplayName: Glacierwarden
+  FamilyDescription: A polar bear cub in sapphire ice crystal armor with a snowflake
+    crown, associated with the ice realm.
+  Element: 5
+  SkillProgression:
+  - ice-glacier-fang
+  - grass-seed-lance
+  - ice-rime-guard
+  - ice-crystal-focus
+  - grass-bramble-feast
+  - ice-rime-leech
+  - ice-brittle-armor
+  - grass-eroding-roots
+  - ice-thawing-ward
+  - grass-leaf-dart
+  - grass-cleansing-grove
+  - ice-glacial-rupture
+  - ice-frost-shard
+  - ice-cold-snap
+  - grass-root-aegis
+  - grass-vine-lash
+  - ice-permafrost-lance
+  - grass-grove-focus
+  - grass-worldroot-rupture
+  - ice-ice-shield
+  - ice-frost-destruction
+  Front: {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
+  Back: {fileID: 21300000, guid: a5341206de82fbf49a04b4493d47f5b1, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
+  - {fileID: 21300000, guid: ad678e37f21a8aa409c98646754bf4ca, type: 3}
+  - {fileID: 21300000, guid: a610c287deba7a147b8c0ae24857d9d1, type: 3}
+  - {fileID: 21300000, guid: 5ede98d7d4472124e82e23db0b22922d, type: 3}
+  - {fileID: 21300000, guid: 607579f2f17b11249be9fbc3ddc92d0c, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: a5341206de82fbf49a04b4493d47f5b1, type: 3}
+  - {fileID: 21300000, guid: 43a48cb71a1211a4f8da97e55dcb43d9, type: 3}
+  - {fileID: 21300000, guid: 3b8aa9314eb94104b8723688a0ffce36, type: 3}
+  - {fileID: 21300000, guid: e925d91f3ce619946a46c1a88cb831c8, type: 3}
+  - {fileID: 21300000, guid: 3a05cd42f997cbc4c85927246523f04f, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 6
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

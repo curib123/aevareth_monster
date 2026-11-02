@@ -239,7 +239,8 @@ namespace Aevareth.UI
 
             if (!_world.TryBindEncounterCompanion(player.Id, root.Profile.StarterId, _monsters))
             {
-                SetText(_resultDescription, "This companion could not join the encounter. Return to the map and choose your companion again.");
+                SetText(_resultDescription, string.IsNullOrEmpty(_world.LastError) ?
+                    "This companion could not join the encounter. Return to the map and choose your companion again." : _world.LastError);
                 SetText(_message, "Your companion could not join this encounter.");
                 ShowResult();
                 return;

@@ -284,6 +284,14 @@ namespace Aevareth.Adventure
                 return false;
             }
             _battleCollectionCatalog = catalog;
+            if (IsGuardianReward(Encounter.Node, Encounter.Enemy) &&
+                !Progress.HasCommerceClaim(GuardianClaim(Encounter.Enemy)) && !WasCaptured(Encounter.Enemy.Id))
+            {
+                string capacity = CollectionCapacityError(Encounter.Enemy, starterId, catalog);
+                if (capacity.Length > 0) { LastError = capacity + " Free a slot before challenging this guardian."; return false; }
+                if (Progress.GetMonsterExperience(Encounter.Enemy.Id) > 0 || Progress.GetAllocation(Encounter.Enemy.Id).Total > 0)
+                { LastError = "Existing guardian progress needs recovery before this challenge."; return false; }
+            }
             if (!string.IsNullOrEmpty(Encounter.CompanionId))
             {
                 if (Encounter.CompanionId == monsterId)
@@ -431,6 +439,8 @@ namespace Aevareth.Adventure
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            // A previously completed guardian can be challenged once for its newly authored reward.
+            if (HasUnclaimedGuardianReward(node)) return true;
             // An expansion investigation can reuse a landing credited by an older save.
             if (GetAdventureActivity(map, node) != null) return true;
             // Repair only this already-earned treasure's own missing milestone.
@@ -820,13 +830,34 @@ namespace Aevareth.Adventure
                     }
                 }
             }
+            if (victory && battle != null && battle.Victory && IsGuardianReward(Encounter.Node, Encounter.Enemy))
+            {
+                string claim = GuardianClaim(Encounter.Enemy);
+                if (!updated.HasCommerceClaim(claim))
+                {
+                    if (!WasCaptured(Encounter.Enemy.Id) && Encounter.Enemy.Id != Encounter.StarterId)
+                    {
+                        string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);
+                        if (capacity.Length > 0) { LastError = capacity; return false; }
+                        updated.Capture(Encounter.Enemy.Id);
+                        updated.InitializeMonsterExperience(Encounter.Enemy.Id, 1);
+                        if (!updated.HasRandomSkills(Encounter.Enemy.Id))
+                            updated.SetSkillSeed(Encounter.Enemy.Id, SkillLearning.Seed(updated.SkillSeed, Encounter.Enemy.Id));
+                        updated.MaterializeSkills(Encounter.Enemy);
+                        updated.SetMonsterHp(Encounter.Enemy.Id, updated.GetMonsterStats(Encounter.Enemy).MaxHp);
+                    }
+                    updated.ClaimCommerce(claim);
+                }
+            }
             if (captured)
             {
                 // A starter or previously trained species retains its own progression when captured.
                 bool newlyCaptured = updated.Capture(Encounter.Enemy.Id);
                 if (newlyCaptured &&
                     Encounter.Enemy.Id != Encounter.CompanionId && Encounter.Enemy.Id != Encounter.StarterId)
-                    updated.InitializeMonsterExperience(Encounter.Enemy.Id, Encounter.Level);
+                    updated.InitializeMonsterExperience(Encounter.Enemy.Id,
+                        Encounter.Enemy.Type == MonsterType.Legendary ? 1 :
+                        Encounter.Enemy.AcquiredLevelOverride > 0 ? MonsterGrowth.ClampLevel(Encounter.Enemy.AcquiredLevelOverride) : Encounter.Level);
             }
             if (captured && Encounter.Enemy.Id != Encounter.StarterId && !WasCaptured(Encounter.Enemy.Id))
             {
@@ -912,6 +943,18 @@ namespace Aevareth.Adventure
             Progress = updated;
             return true;
         }
+
+        public bool HasUnclaimedGuardianReward(MapNodeDefinition node) =>
+            node != null && IsGuardianReward(node, node.TrainerMonster) &&
+            !Progress.HasCommerceClaim(GuardianClaim(node.TrainerMonster));
+
+        private static bool IsGuardianReward(MapNodeDefinition node, MonsterDefinition monster) =>
+            node != null && node.Trigger == NodeTrigger.Boss && monster != null &&
+            monster.Type == MonsterType.AncientGuardian && ValidMonsterId(monster.Id) &&
+            (monster.AcquisitionMethods & MonsterAcquisitionMethods.GuardianVictory) != 0 &&
+            ValidCommerceToken(GuardianClaim(monster));
+
+        private static string GuardianClaim(MonsterDefinition monster) => "guardian-monster:" + monster.Id;
 
         private bool IsValidPendingEncounter()
         {

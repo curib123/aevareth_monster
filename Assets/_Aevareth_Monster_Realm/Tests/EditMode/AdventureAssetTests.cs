@@ -52,6 +52,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(maps.Select(map => map.Element), Is.EquivalentTo(Elements.All));
             foreach (MapDefinition map in maps)
             {
+                var fieldNodes = map.Nodes.Where(node => node.Id != VerdantSecretEncounterAuthoring.LocationId).ToArray();
                 Assert.That(map.MapArt, Is.Not.Null, map.Id);
                 Assert.That(map.BattleArt, Is.Not.Null, map.Id);
                 Assert.That(map.EncounterPool, Has.Length.EqualTo(5), map.Id);
@@ -64,7 +65,7 @@ namespace Aevareth.Tests.EditMode
                     "Every realm must retain its own arena painting.");
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(6));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && !node.Legendary), Is.EqualTo(3), "Retain the three ordinary native habitats.");
-                var legendary = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && node.Legendary).ToArray();
+                var legendary = fieldNodes.Where(node => node.Trigger == NodeTrigger.Wild && node.Legendary).ToArray();
                 Assert.That(legendary, Has.Length.EqualTo(1), "Each realm adds one separate postgame capture investigation.");
                 Assert.That(legendary[0].WildPool, Has.Length.EqualTo(1));
                 Assert.That(map.EncounterPool, Does.Contain(legendary[0].WildPool[0]));
@@ -76,8 +77,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Trainer && !node.IsStory), Is.GreaterThanOrEqualTo(lanternRealm ? 2 : 1));
                 Assert.That(map.FieldSize.x, Is.GreaterThanOrEqualTo(3200f));
                 Assert.That(map.FieldSize.y, Is.GreaterThan(map.FieldSize.x));
-                Assert.That(map.FieldRoutes.Length, Is.GreaterThanOrEqualTo(map.Nodes.Length), "Loops must reconnect the branched field.");
-                Assert.That(map.Nodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(map.Nodes.Length),
+                Assert.That(map.FieldRoutes.Length, Is.GreaterThanOrEqualTo(fieldNodes.Length), "Loops must reconnect the branched field.");
+                Assert.That(fieldNodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(fieldNodes.Length),
                     "Each exploration stop owns a permanent terrain position.");
                 string requiredWorld = (int)map.Element > 0 ? WorldIds[(int)map.Element - 1] : string.Empty;
                 Assert.That(map.RequiredWorldId, Is.EqualTo(requiredWorld));
@@ -104,7 +105,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(node.FieldPosition.y, Is.InRange(0f, 1f), node.Id);
                     Assert.That(node.EventId, Is.EqualTo(map.Id + "/" + node.Id));
                     Assert.That(node.RewardCoins, Is.GreaterThanOrEqualTo(0));
-                    Assert.That(node.NeighborNodeIds, Is.Not.Empty, node.Id);
+                    if (node.Id != VerdantSecretEncounterAuthoring.LocationId)
+                        Assert.That(node.NeighborNodeIds, Is.Not.Empty, node.Id);
                     foreach (string neighbor in node.NeighborNodeIds)
                     {
                         MapNodeDefinition linked = map.Nodes.SingleOrDefault(candidate => candidate.Id == neighbor);
@@ -205,7 +207,13 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void ExpandedManifestWriterRetainsEveryOriginalFamilyAndItsMetadata()
         {
-            string source=System.IO.File.ReadAllText(Root+"/Art/Monsters/manifest.json");
+            var baseline=new ElementalWorldContent.ProductionManifest { monsters=ElementalWorldContent.ReadProductionMonsters()
+                .Where(item=>ElementalWorldContent.ProductionType(item)==MonsterType.Common).ToArray() };
+            string entries=JsonUtility.ToJson(baseline);
+            entries=entries.Substring(entries.IndexOf('['),entries.LastIndexOf(']')-entries.IndexOf('[')+1);
+            entries=entries.Replace("{\"id\":", "{\"inspection\":{\"note\":\"preserve metadata\"},\"id\":");
+            string source="{\"production\":{\"familyCount\":50,\"targetStageCount\":250,\"targetSpriteCount\":500,"+
+                "\"readySpriteCount\":500,\"readyFamilyCount\":50,\"readyComparisonCount\": 50,\"1254x1254\":500,\"complete\": true},\"monsters\":"+entries+"}";
             var owner=typeof(ExpandedMonsterContentAuthoring);
             var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
             var familyType=owner.GetNestedType("Family",System.Reflection.BindingFlags.NonPublic);
@@ -250,6 +258,79 @@ namespace Aevareth.Tests.EditMode
             Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
             Assert.That(error.InnerException.Message,Does.Contain("Missing produced sprite"));
             Assert.That(System.IO.File.ReadAllText(manifestPath),Is.EqualTo(before));
+        }
+
+        [Test]
+        public void ExpandedProgressionAssignmentRejectsDirtyTargets()
+        {
+            var monster=ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Id="dirty-target";EditorUtility.SetDirty(monster);
+                var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("RequireCleanProgressionTarget",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+                var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>method.Invoke(null,new object[]{monster}));
+                Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
+                Assert.That(monster.Id,Is.EqualTo("dirty-target"));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(monster); }
+        }
+
+        [Test]
+        public void ExpandedProgressionsPreserveSkillSetsOpeningAndUltimateTimingWithoutDuplicates()
+        {
+            var reference=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/leafkit.asset");
+            var baseline=reference.SkillProgression;
+            var used=new System.Collections.Generic.HashSet<string> { string.Join(",",baseline) };
+            var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("CreateUniqueProgression",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            Assert.That(method,Is.Not.Null);
+            for(int family=0;family<3;family++)
+            {
+                var result=(string[])method.Invoke(null,new object[]{baseline,used});
+                Assert.That(result,Is.EquivalentTo(baseline));
+                Assert.That(result[0],Is.EqualTo(baseline[0]));
+                for(int i=0;i<baseline.Length;i++)
+                    if(BattleSkills.Find(baseline[i]).Role==SkillRole.Ultimate)Assert.That(result[i],Is.EqualTo(baseline[i]));
+                Assert.That(used.Contains(string.Join(",",result)),Is.True);
+            }
+            Assert.That(used.Count,Is.EqualTo(4));
+        }
+
+        [TestCase(TextureImporterType.Sprite, SpriteImportMode.Single, false)]
+        [TestCase(TextureImporterType.Sprite, SpriteImportMode.Multiple, true)]
+        [TestCase(TextureImporterType.Default, SpriteImportMode.Single, true)]
+        public void ExpandedSpritePreflightDetectsImportIdentityChanges(TextureImporterType type, SpriteImportMode mode, bool expected)
+        {
+            var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("RequiresIdentityChange",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            Assert.That((bool)method.Invoke(null,new object[]{type,mode}),Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ExpandedSpritePreflightRejectsAnySerializedConsumerBeforeChangingIdentity()
+        {
+            string folderName="ExpandedSpritePreflight-"+System.Guid.NewGuid().ToString("N");
+            string folder="Assets/"+folderName;
+            var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("ValidateImportDependencies",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            try
+            {
+                AssetDatabase.CreateFolder("Assets",folderName);
+                string texturePath=folder+"/texture.asset";
+                var texture=new Texture2D(2,2);
+                AssetDatabase.CreateAsset(texture,texturePath);
+                AssetDatabase.SaveAssets();
+                Assert.DoesNotThrow(()=>method.Invoke(null,new object[]{new[]{texturePath}}));
+
+                var shader=Shader.Find("Sprites/Default");
+                Assert.That(shader,Is.Not.Null);
+                var material=new Material(shader) { mainTexture=texture };
+                string materialPath=folder+"/consumer.mat";
+                AssetDatabase.CreateAsset(material,materialPath);
+                AssetDatabase.SaveAssets();
+                var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>method.Invoke(null,new object[]{new[]{texturePath}}));
+                Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
+                Assert.That(error.InnerException.Message,Does.Contain(texturePath).And.Contain(materialPath));
+                Assert.That(AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath),Is.Not.Null);
+            }
+            finally { AssetDatabase.DeleteAsset(folder); }
         }
 
         [TestCase("verdant-reach")]

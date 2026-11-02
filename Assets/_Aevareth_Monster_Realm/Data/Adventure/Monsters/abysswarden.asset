@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: abysswarden
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: abysswarden
+  DisplayName: Abysswarden
+  FamilyDescription: A noble armored sea turtle with a sapphire shell and coral crown,
+    associated with the water realm.
+  Element: 1
+  SkillProgression:
+  - water-bubble-shot
+  - water-pressure-needle
+  - ice-crystal-focus
+  - ice-rime-leech
+  - ice-glacier-fang
+  - water-purifying-tide
+  - water-leeching-current
+  - ice-rime-guard
+  - ice-permafrost-lance
+  - water-aqua-wall
+  - ice-cold-snap
+  - water-tidal-wave
+  - water-undertow
+  - ice-frost-shard
+  - water-tide-focus
+  - ice-glacial-rupture
+  - water-aqua-slash
+  - ice-brittle-armor
+  - water-eroding-rain
+  - water-deepwater-guard
+  - water-abyssal-rupture
+  Front: {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
+  Back: {fileID: 21300000, guid: 0b267038ec3a17c46afe1599aff7e6dd, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
+  - {fileID: 21300000, guid: 2efa658e8c09702488bf577051fa2ac3, type: 3}
+  - {fileID: 21300000, guid: 808629ed7f296e54d936078170cfd5fa, type: 3}
+  - {fileID: 21300000, guid: ba974ed76b58d154da8b36759cbd274e, type: 3}
+  - {fileID: 21300000, guid: 1d5ce81b305bdea4a9a943742a5625a8, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 0b267038ec3a17c46afe1599aff7e6dd, type: 3}
+  - {fileID: 21300000, guid: 94fe7afbfb2f96346a1ca890c25163f9, type: 3}
+  - {fileID: 21300000, guid: 3a395eb97a29d714bb7f6a6cdfb7bdc6, type: 3}
+  - {fileID: 21300000, guid: 80af7142aca5ad54b8a460174bff199c, type: 3}
+  - {fileID: 21300000, guid: b98efb5f9e114d14b8da631e4daa05fb, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

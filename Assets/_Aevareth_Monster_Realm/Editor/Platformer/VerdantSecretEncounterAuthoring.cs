@@ -1,5 +1,6 @@
 using System;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -20,6 +21,9 @@ namespace Aevareth.Editor
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
             if (PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("Close Prefab Mode before authoring the hidden encounter.");
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");

@@ -32,7 +32,7 @@ namespace Aevareth.Tests.EditMode
         {
             string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
             var guids = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { folder });
-            Assert.That(guids.Length, Is.EqualTo(50));
+            Assert.That(guids.Length, Is.EqualTo(80));
             var sequences = new HashSet<string>();
             var starters = new Dictionary<MapElement, HashSet<string>>();
             var openingPairs = new Dictionary<MapElement, HashSet<string>>();

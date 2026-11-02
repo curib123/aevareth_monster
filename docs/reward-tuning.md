@@ -10,6 +10,12 @@ The Verdant Foxfire Cache gives 75 coins, one Vital Draught, and one Greater Vit
 
 ## Other rewards
 
+An Ancient Guardian configured for `GuardianVictory` is awarded in the same
+atomic transaction as its boss victory. Its claim is recorded once, including
+after the guardian is removed from the collection. Collection capacity is
+checked before an unclaimed reward battle. Guardian Prism rewards retain their
+separate existing claims.
+
 In `Resources/Aevareth/Adventure/GameBalance.asset`, `Repeat Wild Coins`, `Repeat Trainer Coins`, and `Repeat Boss Coins` control repeat battle payouts. They are now 10, 18, and 30 respectively (previously 8, 15, and 25). At the current 30-coin prism price, three repeat wild victories buy one prism. First victory coin amounts remain on each map node; battle and quest experience scaling is also in GameBalance. Adventure activity rewards are authored on their corresponding world story assets and use the existing activity transaction. Shop prices and item definitions are in CommerceCatalog.
 
 This is a starting economy tuning based on existing shop prices, not a measured full-campaign or device playtest. The authored platformer currently covers Verdant Reach; unfinished worlds remain unavailable. The same GameBalance asset exposes `Guardian Prism Reward`, `Lantern Tonic Reward`, `Lantern Vial Reward`, `Codex Reward Coins`, and `Codex Reward Prisms`. The Codex arrays correspond to the existing 10, 25, and 50 companion milestones; keep exactly three entries in each array. Those thresholds and their saved claim identities stay fixed. Invalid GameBalance settings prevent the balance asset from loading. Prism rewards are distributed across the existing element order. Amounts must be nonnegative; guardian, lantern, and Codex prism counts are capped at 1,000. The reward panel supports at most two distinct item types per chest unless its authored UI is extended.

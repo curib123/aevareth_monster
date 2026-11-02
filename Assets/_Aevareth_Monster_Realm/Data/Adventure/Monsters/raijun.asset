@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: raijun
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: raijun
+  DisplayName: Raijun
+  FamilyDescription: A young thunder-beast inspired by Japanese raiju folklore, a
+    little wolf with sapphire lightning tufts, associated with the electric realm.
+  Element: 4
+  SkillProgression:
+  - electric-battery-bite
+  - electric-spark-bolt
+  - electric-grounding-ward
+  - water-bubble-shot
+  - water-pressure-needle
+  - electric-thunder-claw
+  - water-tide-focus
+  - water-leeching-current
+  - electric-overcharge
+  - electric-circuit-guard
+  - water-undertow
+  - water-aqua-wall
+  - water-purifying-tide
+  - water-eroding-rain
+  - electric-static-barrier
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - electric-arc-needle
+  - electric-storm-lance
+  - electric-voltage-drain
+  - water-tidal-wave
+  Front: {fileID: 21300000, guid: 55d5daa2bf7aac044a0a8bb711f00b6b, type: 3}
+  Back: {fileID: 21300000, guid: ee3f99b937e84bb49a3597e8e57cccf0, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 55d5daa2bf7aac044a0a8bb711f00b6b, type: 3}
+  - {fileID: 21300000, guid: 2808be854fa38974ab26f845795ab16d, type: 3}
+  - {fileID: 21300000, guid: cdb0e6bcb34ce764aa2ea0327420d6e7, type: 3}
+  - {fileID: 21300000, guid: 53c57ceeb03d3c54697bae942caf7115, type: 3}
+  - {fileID: 21300000, guid: 521965aadac648449bfdddd8e8248147, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: ee3f99b937e84bb49a3597e8e57cccf0, type: 3}
+  - {fileID: 21300000, guid: 7ba7f4856c2b84440a895b89f8a13c02, type: 3}
+  - {fileID: 21300000, guid: 67f14421a16b6ce4a94eeeed56b8e12f, type: 3}
+  - {fileID: 21300000, guid: 00c5378714f3e7e4ea9137a8afbe355e, type: 3}
+  - {fileID: 21300000, guid: 9c1504c9af043064aaa422026ae9c4b0, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 5
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

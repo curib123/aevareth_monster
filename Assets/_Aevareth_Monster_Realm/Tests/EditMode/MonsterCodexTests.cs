@@ -59,15 +59,15 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void BrowsingNeverWritesProgressOrMarksUnknownCreaturesSeen()
         { string before=File.ReadAllText(_path);Query("",-1,"Undiscovered");Query("Leafkit");Assert.That(File.ReadAllText(_path),Is.EqualTo(before));Assert.That(new WorldSession(_path).Progress.HasSeenMonster("flampio"),Is.False);Assert.Throws<NotSupportedException>(()=>Entries().Clear()); }
-        [Test] public void CanonicalEncyclopediaIncludesAllFiftyFamiliesAnd250ProducedForms()
+        [Test] public void CanonicalEncyclopediaIncludesEveryFamilyAndAvailableForm()
         {
             var catalog=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":["+string.Join(",",catalog.Select(m=>"\""+m.Id+"\""))+"]}");
             var index=new MonsterCodexIndex(catalog,new MapDefinition[0],new WorldSession(_path).Progress,string.Empty);
-            Assert.That(index.Entries.Count,Is.EqualTo(50));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(250));
+            Assert.That(index.Entries.Count,Is.EqualTo(80));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(360));
             foreach(var entry in index.Entries)
             {
-                Assert.That(entry.Forms,Has.Count.EqualTo(5),entry.Id);
+                Assert.That(entry.Forms,Has.Count.EqualTo(entry.Monster.Type==MonsterType.AncientGuardian?1:5),entry.Id);
                 Assert.That(entry.Monster.GetEvolutionStage(MonsterGrowth.MaxLevel),Is.EqualTo(5),entry.Id);
                 Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)),
                     Does.EndWith("/"+entry.Id+"/stage_5/front.png"));

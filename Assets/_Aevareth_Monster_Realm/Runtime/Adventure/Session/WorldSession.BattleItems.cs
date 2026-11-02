@@ -113,7 +113,7 @@ namespace Aevareth.Adventure
             if(map==null||node==null||enemy==null||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
             int encounterLevel=saved.state.enemyLevel;
-            if(saved.state.version==3&&saved.state.trainer&&!ValidateSavedTrainerTeam(node,saved,out encounterLevel))
+            if(saved.state.version==3&&saved.state.trainer&&!ValidateSavedTrainerTeam(map,node,enemy,saved,out encounterLevel))
                 return CommerceFail("The saved trainer team is unavailable or changed. Your save is preserved.");
             if(saved.state.version==3)
             {
@@ -145,10 +145,16 @@ namespace Aevareth.Adventure
             catch(ArgumentException error){Encounter=previous;return CommerceFail("The saved battle could not resume: "+error.Message);}
         }
 
-        private static bool ValidateSavedTrainerTeam(MapNodeDefinition node,ItemBattleCheckpoint checkpoint,out int firstLevel)
+        private static bool ValidateSavedTrainerTeam(MapDefinition map,MapNodeDefinition node,MonsterDefinition savedEnemy,ItemBattleCheckpoint checkpoint,out int firstLevel)
         {
             firstLevel=checkpoint.state.enemyLevel;
-            if(node==null||!node.TryGetTrainerTeam(out var team,out _)||team.Length==0||team[0].Monster.Id!=checkpoint.enemyId)return false;
+            if(node==null||!node.TryGetTrainerTeam(out var team,out _)||team.Length==0)return false;
+            // Preserve the already-checkpointed Verdant boss from before Oakwarden was authored.
+            if(team[0].Monster.Id!=checkpoint.enemyId && map!=null && map.Id=="verdant-reach" && node.Id=="guardian" &&
+                team.Length==1 && team[0].Monster.Id=="oakwarden" && checkpoint.enemyId=="tuskroot" &&
+                savedEnemy!=null && savedEnemy.Id=="tuskroot" && savedEnemy.Type==MonsterType.Common)
+                team=new[]{new TrainerTeamMember{Monster=savedEnemy,Level=MonsterGrowth.ClampLevel(node.Level)}};
+            if(team[0].Monster.Id!=checkpoint.enemyId)return false;
             firstLevel=team[0].Level;
             var saved=checkpoint.state.enemyTeam;
             if(saved==null||saved.Length==0)return team.Length==1&&checkpoint.state.enemyLevel==firstLevel;

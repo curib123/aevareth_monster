@@ -23,8 +23,9 @@ namespace Aevareth.Editor
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            if (UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage() != null)
-                throw new InvalidOperationException("Close Prefab Mode before authoring type icons.");
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
             var types = TypeNames.Select(name => ImportSprite(Root + "Art/UI/Generated/Icons/MonsterTypes/" + name + ".png")).ToArray();
             var elements = ElementNames.Select(name => AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Generated/Elements/element_" + name + ".png")).ToArray();
             if (types.Any(sprite => sprite == null) || elements.Any(sprite => sprite == null))
