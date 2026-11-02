@@ -15,6 +15,63 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
+        [MenuItem("Tools/Aevareth/Project/Show Full Monster Skill Artwork")]
+        public static void ShowFullMonsterSkillArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string[] paths={Root+"Home/Home.unity",Root+"World Map/World Map.unity"};
+            var scenes=new Scene[paths.Length];var opened=new bool[paths.Length];
+            var artwork=new SkillArtworkView[paths.Length][];
+            try
+            {
+                // Validate both scenes before changing either one.
+                for(int i=0;i<paths.Length;i++)
+                {
+                    scenes[i]=SceneManager.GetSceneByPath(paths[i]);opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
+                    if(opened[i])scenes[i]=EditorSceneManager.OpenScene(paths[i],OpenSceneMode.Additive);
+                    var view=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var data=new SerializedObject(view);
+                    var equipped=data.FindProperty("_equippedPanels");var library=data.FindProperty("_skillPanels");
+                    if(equipped==null||equipped.arraySize!=4||library==null||library.arraySize==0)
+                        throw new InvalidOperationException("The shared monster skill cards are incomplete in "+paths[i]);
+                    var cards=Enumerable.Range(0,equipped.arraySize).Select(index=>equipped.GetArrayElementAtIndex(index).objectReferenceValue as SkillCardPanel)
+                        .Concat(Enumerable.Range(0,library.arraySize).Select(index=>library.GetArrayElementAtIndex(index).objectReferenceValue as SkillCardPanel)).ToArray();
+                    if(cards.Any(card=>card==null||!card.transform.IsChildOf(view.transform))||cards.Distinct().Count()!=cards.Length)
+                        throw new InvalidOperationException("The shared monster skill card bindings are invalid in "+paths[i]);
+                    artwork[i]=cards.Select(card=>new SerializedObject(card).FindProperty("_artwork").objectReferenceValue as SkillArtworkView).ToArray();
+                    for(int j=0;j<artwork[i].Length;j++)
+                    {
+                        var item=artwork[i][j];
+                        if(item==null||!item.transform.IsChildOf(cards[j].transform))
+                            throw new InvalidOperationException("The skill artwork binding is invalid on "+cards[j].name);
+                        var fields=new SerializedObject(item);
+                        var icon=fields.FindProperty("_icon").objectReferenceValue as Image;
+                        var ring=fields.FindProperty("_ring").objectReferenceValue as Image;
+                        var disc=fields.FindProperty("_disc").objectReferenceValue as Image;
+                        if(icon==null||ring==null||disc==null||!icon.transform.IsChildOf(item.transform)||
+                           !ring.transform.IsChildOf(item.transform)||!disc.transform.IsChildOf(item.transform))
+                            throw new InvalidOperationException("The skill artwork hierarchy is incomplete on "+cards[j].name);
+                    }
+                }
+                for(int i=0;i<scenes.Length;i++)
+                {
+                    foreach(var item in artwork[i])
+                    {
+                        var fields=new SerializedObject(item);
+                        var icon=(Image)fields.FindProperty("_icon").objectReferenceValue;
+                        var ring=(Image)fields.FindProperty("_ring").objectReferenceValue;
+                        var disc=(Image)fields.FindProperty("_disc").objectReferenceValue;
+                        Undo.RecordObjects(new UnityEngine.Object[]{icon,icon.rectTransform,ring.gameObject,disc.gameObject},"Show Full Monster Skill Artwork");
+                        ring.gameObject.SetActive(false);disc.gameObject.SetActive(false);
+                        CommerceUi.Region(icon.rectTransform,0,0,1,1);icon.preserveAspect=true;
+                    }
+                    EditorSceneManager.MarkSceneDirty(scenes[i]);
+                    if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+paths[i]);
+                }
+            }
+            finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+        }
+
         [MenuItem("Tools/Aevareth/Project/Enlarge Monster View Tabs")]
         public static void EnlargeMonsterViewTabs()
         {

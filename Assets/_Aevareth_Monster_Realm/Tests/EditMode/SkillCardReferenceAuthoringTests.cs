@@ -55,6 +55,59 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void MonsterViewSkillIconsFillTheirSocketsWithoutCircularBackingsAfterRefresh()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            foreach (string path in new[] { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity" })
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(root + path);
+                try
+                {
+                    var view = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                    var viewData = new SerializedObject(view);
+                    foreach (string field in new[] { "_equippedPanels", "_skillPanels" })
+                    {
+                        var cards = viewData.FindProperty(field);
+                        Assert.That(cards.arraySize, Is.EqualTo(field == "_equippedPanels" ? 4 : BattleSkills.All.Count), path);
+                        for (int i = 0; i < cards.arraySize; i++)
+                        {
+                            var card = cards.GetArrayElementAtIndex(i).objectReferenceValue as SkillCardPanel;
+                            Assert.That(card, Is.Not.Null, path + " / " + field + " / " + i);
+                            AssertDirectIcon(card, path);
+                            card.Show(BattleSkills.All[0], null, 1, "Ready", false, true);
+                            AssertDirectIcon(card, path);
+                            card.Show(null, null, 0, null, false, true);
+                            AssertDirectIcon(card, path);
+                        }
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+        }
+
+        private static void AssertDirectIcon(SkillCardPanel card, string location)
+        {
+            var art = new SerializedObject(card).FindProperty("_artwork").objectReferenceValue as SkillArtworkView;
+            Assert.That(art, Is.Not.Null, location + " / " + card.name);
+            var socket = art.transform.Find("Circular Socket");
+            Assert.That(socket, Is.Not.Null, location + " / " + card.name);
+            var ring = socket.Find("Brass Rune Ring");
+            var disc = socket.Find("Ink Rune Disc");
+            Assert.That(ring, Is.Not.Null, location + " / " + card.name);
+            Assert.That(disc, Is.Not.Null, location + " / " + card.name);
+            Assert.That(ring.gameObject.activeSelf, Is.False, location + " / " + card.name);
+            Assert.That(disc.gameObject.activeSelf, Is.False, location + " / " + card.name);
+            Assert.That(art.Icon, Is.Not.Null, location + " / " + card.name);
+            Assert.That(art.Icon.transform.parent, Is.SameAs(socket));
+            Assert.That(art.Icon.preserveAspect, Is.True);
+            var rect = art.Icon.rectTransform;
+            Assert.That(rect.anchorMin, Is.EqualTo(Vector2.zero));
+            Assert.That(rect.anchorMax, Is.EqualTo(Vector2.one));
+            Assert.That(rect.offsetMin, Is.EqualTo(Vector2.zero));
+            Assert.That(rect.offsetMax, Is.EqualTo(Vector2.zero));
+        }
+
+        [Test]
         public void ElementArtworkPreservesAuthoredFaceColorAndOpacity()
         {
             var go = new GameObject("Styled skill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
