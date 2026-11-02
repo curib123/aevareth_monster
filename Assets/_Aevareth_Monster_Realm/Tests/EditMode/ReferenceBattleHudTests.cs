@@ -127,6 +127,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     var icon=(Image)serialized.FindProperty(pair.field).objectReferenceValue;
                     var name=content.Find(pair.prefix+"Name").GetComponent<Text>();
+                    var socket=name.transform.Find(pair.prefix+" Element Socket")?.GetComponent<Image>();
                     var plate=(RectTransform)content.Find("Gilded "+pair.prefix+" Readability");
                     var bar=(RectTransform)content.Find(pair.prefix+" HP Track");
                     var count=(RectTransform)content.Find(pair.prefix+"Hp");
@@ -134,6 +135,14 @@ namespace Aevareth.Tests.EditMode
                     Rect hp=Bounds(content,bar), number=Bounds(content,count);
                     Assert.That(name.alignment,Is.EqualTo(TextAnchor.MiddleLeft),pair.prefix+" name is left aligned.");
                     Assert.That(icon.sprite,Is.Not.Null,pair.prefix+" element sprite remains bound.");
+                    Assert.That(socket,Is.Not.Null,pair.prefix+" has an authored circular element socket.");
+                    Assert.That(socket.sprite,Is.SameAs(CommerceUiTheme.Load().Circle));
+                    Assert.That(socket.raycastTarget,Is.False);
+                    Assert.That(socket.transform.GetSiblingIndex(),Is.LessThan(icon.transform.GetSiblingIndex()));
+                    Rect socketBounds=Bounds(content,socket.rectTransform);
+                    Assert.That(socketBounds.width,Is.EqualTo(socketBounds.height).Within(.1f));
+                    Assert.That(socketBounds.center.x,Is.EqualTo(badge.center.x).Within(.1f));
+                    Assert.That(socketBounds.center.y,Is.EqualTo(badge.center.y).Within(.1f));
                     Assert.That(badge.xMin,Is.GreaterThanOrEqualTo(frame.xMin),pair.prefix+" element stays inside its plate.");
                     Assert.That(badge.xMax,Is.LessThanOrEqualTo(label.xMin+.1f),pair.prefix+" element sits left of the name.");
                     Assert.That(badge.yMin,Is.GreaterThanOrEqualTo(frame.yMin-.1f));

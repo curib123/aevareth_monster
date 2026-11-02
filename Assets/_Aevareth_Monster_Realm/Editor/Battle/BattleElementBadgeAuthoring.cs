@@ -237,6 +237,57 @@ namespace Aevareth.Editor
             finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
+        [MenuItem("Tools/Aevareth/Battle/Author Health Element Sockets")]
+        public static void AuthorHealthElementSockets()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var theme = CommerceUiTheme.Load();
+            if (theme == null || theme.Circle == null) throw new InvalidOperationException("The shared circular artwork is missing.");
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var icons = new[] { "_enemyElementIcon", "_playerElementIcon" }
+                    .Select(field => data.FindProperty(field).objectReferenceValue as Image).ToArray();
+                var names = new[] { "Enemy Element Socket", "Player Element Socket" };
+                if (icons.Any(icon => icon == null || icon.transform.parent == null || icon.GetComponent<AspectRatioFitter>() == null))
+                    throw new InvalidOperationException("The existing battle element icons are incomplete.");
+                for (int i = 0; i < icons.Length; i++)
+                {
+                    var existing = icons[i].transform.parent.Find(names[i]);
+                    if (existing != null && (existing.GetComponent<Image>() == null || existing.GetComponent<AspectRatioFitter>() == null))
+                        throw new InvalidOperationException("The existing element socket is incomplete: " + names[i]);
+                }
+                for (int i = 0; i < icons.Length; i++)
+                {
+                    var icon = icons[i];
+                    var existing = icon.transform.parent.Find(names[i]);
+                    var socket = existing != null ? existing.GetComponent<Image>() :
+                        new GameObject(names[i], typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(AspectRatioFitter)).GetComponent<Image>();
+                    socket.transform.SetParent(icon.transform.parent, false);
+                    socket.transform.SetAsFirstSibling();
+                    socket.gameObject.layer = icon.gameObject.layer;
+                    socket.gameObject.SetActive(true); socket.enabled = true;
+                    var source = icon.rectTransform;
+                    var rect = socket.rectTransform;
+                    rect.anchorMin = source.anchorMin; rect.anchorMax = source.anchorMax; rect.pivot = source.pivot;
+                    rect.anchoredPosition = source.anchoredPosition; rect.sizeDelta = source.sizeDelta;
+                    rect.localRotation = source.localRotation; rect.localScale = source.localScale;
+                    var sourceAspect = icon.GetComponent<AspectRatioFitter>();
+                    var aspect = socket.GetComponent<AspectRatioFitter>();
+                    aspect.aspectMode = sourceAspect.aspectMode; aspect.aspectRatio = sourceAspect.aspectRatio;
+                    socket.sprite = theme.Circle; socket.type = Image.Type.Simple;
+                    socket.color = new Color(.84f, .67f, .36f, 1f); socket.raycastTarget = false;
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle element sockets.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Restore Battle Action Labels")]
         public static void RestoreUnrelatedActionLabels()
         {
