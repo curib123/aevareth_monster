@@ -206,6 +206,69 @@ namespace Aevareth.Tests.EditMode
             }
             finally {Object.DestroyImmediate(go);}
         }
+        [TestCase(320f, false)]
+        [TestCase(320f, true)]
+        [TestCase(480f, false)]
+        [TestCase(480f, true)]
+        [TestCase(960f, false)]
+        [TestCase(960f, true)]
+        public void MonsterLibraryShowsCompleteEffectWithoutCoveringMetadataOrLock(float width,bool locked)
+        {
+            var go=new GameObject("Library skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                ((RectTransform)go.transform).sizeDelta=new Vector2(width,240);
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());
+                var lockIcon=new GameObject("Library lock",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                lockIcon.transform.SetParent(go.transform,false);
+                var lockRect=lockIcon.rectTransform;lockRect.anchorMin=lockRect.anchorMax=new Vector2(1,.5f);
+                lockRect.pivot=new Vector2(1,.5f);lockRect.anchoredPosition=new Vector2(-16,0);lockRect.sizeDelta=new Vector2(72,72);
+                var binding=new SerializedObject(panel);binding.FindProperty("_libraryLockIcon").objectReferenceValue=lockIcon;binding.ApplyModifiedPropertiesWithoutUndo();
+                var skill=BattleSkills.All.OrderByDescending(item=>item.Description.Length).First();
+                panel.SetLibraryLockVisible(true);panel.Show(skill,null,-1,locked?"Unlocks at level 100":"Available to learn",locked,true);
+                float height=panel.LayoutArchive(width,true,true);
+                var texts=go.GetComponentsInChildren<Text>(true);
+                var effect=texts.Single(text=>text.name=="Skill Effect");
+                Assert.That(effect.gameObject.activeSelf,Is.True,"Library rows display the skill effect.");
+                Assert.That(effect.text,Is.EqualTo(skill.Description));
+                var rect=effect.rectTransform;
+                var settings=effect.GetGenerationSettings(new Vector2(rect.sizeDelta.x,0));
+                float preferred=effect.cachedTextGeneratorForLayout.GetPreferredHeight(effect.text,settings)/effect.pixelsPerUnit;
+                Assert.That(rect.sizeDelta.y,Is.GreaterThanOrEqualTo(preferred-.1f),"The full effect remains readable.");
+                var effectBounds=ArchiveTextBounds(rect);
+                foreach(string name in new[]{"Skill Title","Skill Role","Skill Uses","Skill State"})
+                {
+                    var text=texts.Single(item=>item.name==name);
+                    if(text.gameObject.activeSelf)Assert.That(effectBounds.Overlaps(ArchiveTextBounds(text.rectTransform)),Is.False,name);
+                }
+                Assert.That(effectBounds.xMin,Is.GreaterThanOrEqualTo(0));
+                Assert.That(effectBounds.xMax,Is.LessThanOrEqualTo(width+.01f));
+                Assert.That(effectBounds.yMin,Is.GreaterThanOrEqualTo(-height-.01f));
+                if(locked)Assert.That(effectBounds.xMax,Is.LessThanOrEqualTo(width-96+.01f),"The effect does not cover the lock.");
+                panel.Show(null,null,0,null,false,true);panel.LayoutArchive(width,true,true);
+                Assert.That(effect.gameObject.activeSelf,Is.False,"Empty cards do not show an effect.");
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
+        [Test] public void CompactEquippedAndBattleCardsDoNotShowLibraryEffects()
+        {
+            var go=new GameObject("Compact skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
+            try
+            {
+                var panel=SkillCardPanel.Attach(go.GetComponent<Button>());var skill=BattleSkills.All[0];
+                var effect=go.GetComponentsInChildren<Text>(true).Single(text=>text.name=="Skill Effect");
+                panel.Show(skill,null,1,"Equipped",false,true);panel.LayoutArchive(480,true,false);
+                Assert.That(effect.gameObject.activeSelf,Is.False,"Equipped cards retain their compact layout.");
+                panel.Show(skill,null,1,"Ready",false,true,true);panel.LayoutBattle();
+                Assert.That(effect.gameObject.activeSelf,Is.False,"Battle cards retain their compact layout.");
+            }
+            finally {Object.DestroyImmediate(go);}
+        }
+        private static Rect ArchiveTextBounds(RectTransform rect)
+        {
+            var p=rect.anchoredPosition;var size=rect.sizeDelta;
+            return Rect.MinMaxRect(p.x,p.y-size.y,p.x+size.x,p.y);
+        }
         [Test] public void CompactCardShowsDepletionEvenWhenItsNormalStateIsHidden()
         {
             var go=new GameObject("Compact skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));

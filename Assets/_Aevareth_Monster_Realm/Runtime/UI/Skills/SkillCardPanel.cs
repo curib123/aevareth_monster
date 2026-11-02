@@ -156,6 +156,7 @@ namespace Aevareth.UI
         public float LayoutArchive(float width,bool compact=false,bool showRole=false)
         {
             EnsureVisuals();bool libraryRow=compact&&showRole;
+            bool wideLibrary=libraryRow&&width>=800f;
             bool equipped=_showCornerRole&&compact&&!libraryRow;
             bool lockVisible=_libraryLockIcon!=null&&_libraryLockIcon.gameObject.activeSelf;
             float top=34,textLeft=width*(equipped?.33f:libraryRow?.20f:.27f),textWidth=width*(equipped?.64f:libraryRow?.77f:.70f);
@@ -165,7 +166,7 @@ namespace Aevareth.UI
                 float lockLeft=width*lockRect.anchorMin.x+lockRect.anchoredPosition.x-lockRect.pivot.x*lockRect.rect.width;
                 textWidth=Mathf.Max(1f,Mathf.Min(textWidth,lockLeft-8f-textLeft));
             }
-            _role.gameObject.SetActive(_skill!=null);_effect.gameObject.SetActive(!compact&&_skill!=null);
+            _role.gameObject.SetActive(_skill!=null);_effect.gameObject.SetActive((!compact||libraryRow)&&_skill!=null);
             if(_skill!=null)
             {
                 _role.text=Elements.DisplayName(_skill.Element)+
@@ -181,6 +182,7 @@ namespace Aevareth.UI
                     _archiveSizes[i]!=label.fontSize||_archiveSpacing[i]!=label.lineSpacing||_archiveStyles[i]!=label.fontStyle){unchanged=false;break;}
             }
             if(unchanged)return _archiveHeight;
+            if(wideLibrary)textWidth=Mathf.Min(textWidth,width*.36f);
             bool roleLine=_skill!=null;
             float titleWidth=_showCornerRole&&_cornerRoleIcon!=null?Mathf.Max(1f,Mathf.Min(textWidth,width-60f-textLeft)):textWidth;
             ArchiveLine(_title,textLeft,titleWidth,ref top,libraryRow?32:compact?38:42);
@@ -195,6 +197,20 @@ namespace Aevareth.UI
             if(!compact)ArchiveLine(_effect,textLeft,textWidth,ref top,40);
             ArchiveLine(_uses,textLeft,textWidth,ref top,libraryRow?26:36);
             ArchiveLine(_state,textLeft,textWidth,ref top,libraryRow?24:compact?32:34);
+            if(libraryRow)
+            {
+                float effectTop=wideLibrary?34f:top;
+                float effectLeft=wideLibrary?width*.60f:textLeft;
+                float effectRight=width*.97f;
+                if(lockVisible)
+                {
+                    var lockRect=_libraryLockIcon.rectTransform;
+                    float lockLeft=width*lockRect.anchorMin.x+lockRect.anchoredPosition.x-lockRect.pivot.x*lockRect.rect.width;
+                    effectRight=Mathf.Min(effectRight,lockLeft-8f);
+                }
+                ArchiveLine(_effect,effectLeft,Mathf.Max(1f,effectRight-effectLeft),ref effectTop,26);
+                top=Mathf.Max(top,effectTop);
+            }
             float iconSize=width*(equipped?.27f:libraryRow?.145f:.22f);
             var iconRect=(RectTransform)_artwork.transform;iconRect.anchorMin=iconRect.anchorMax=new Vector2(0,1);iconRect.pivot=new Vector2(0,1);
             float height=Mathf.Max(compact?168:240,Mathf.Max(top+30,iconSize+60));
