@@ -345,9 +345,7 @@ namespace Aevareth.Editor
                     var state=(Text)data.FindProperty("_state").objectReferenceValue;
                     var icon=(SkillRoleIcon)data.FindProperty("_roleIcon").objectReferenceValue;
                     CommerceUi.Region((RectTransform)artwork.transform,.025f,.12f,.245f,.88f);
-                    CommerceUi.Region(title.rectTransform,.275f,.62f,.86f,.94f);
-                    CommerceUi.Region(uses.rectTransform,.275f,.34f,.86f,.62f);
-                    CommerceUi.Region(state.rectTransform,.275f,.08f,.86f,.34f);
+                    CenterBattleSkillText(title,uses,state);
                     CommerceUi.Region(icon.rectTransform,.88f,.32f,.96f,.68f);
                     foreach(var label in new[]{title,role,effect,uses,state})
                     {
@@ -361,6 +359,44 @@ namespace Aevareth.Editor
                 if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
             }
             finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        [MenuItem("Tools/Aevareth/Battle/Center Skill Card Text")]
+        public static void CenterBattleSkillCardText()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene=SceneManager.GetSceneByPath(ScenePath);
+            bool opened=!scene.IsValid()||!scene.isLoaded;
+            if(opened)scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Additive);
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
+                if(cards.Length!=4)throw new InvalidOperationException("The four existing battle skill cards are required.");
+                var labels=cards.Select(card=>
+                {
+                    var panel=card.GetComponent<SkillCardPanel>();
+                    if(panel==null)throw new InvalidOperationException("A battle skill card is missing its panel: "+card.name);
+                    var data=new SerializedObject(panel);
+                    var title=data.FindProperty("_title").objectReferenceValue as Text;
+                    var uses=data.FindProperty("_uses").objectReferenceValue as Text;
+                    var state=data.FindProperty("_state").objectReferenceValue as Text;
+                    if(title==null||uses==null||state==null)
+                        throw new InvalidOperationException("A battle skill card is missing its text bindings: "+card.name);
+                    return (title,uses,state);
+                }).ToArray();
+                foreach(var label in labels)CenterBattleSkillText(label.title,label.uses,label.state);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally {if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        private static void CenterBattleSkillText(Text title,Text uses,Text state)
+        {
+            CommerceUi.Region(title.rectTransform,.275f,.50f,.86f,.75f);
+            CommerceUi.Region(uses.rectTransform,.275f,.25f,.86f,.50f);
+            CommerceUi.Region(state.rectTransform,.275f,.05f,.86f,.25f);
         }
 
         private static void SetBattleFont(Text text,int size)
