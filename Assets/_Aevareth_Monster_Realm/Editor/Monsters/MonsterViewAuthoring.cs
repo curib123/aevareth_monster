@@ -86,16 +86,25 @@ namespace Aevareth.Editor
                     if(opened[i])scenes[i]=EditorSceneManager.OpenScene(paths[i],OpenSceneMode.Additive);
                     views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                     var data=new SerializedObject(views[i]);var tabs=data.FindProperty("_monsterTabButtons");
-                    if(data.FindProperty("_monsterTabs").objectReferenceValue==null||tabs.arraySize!=3||
-                       Enumerable.Range(0,3).Any(index=>tabs.GetArrayElementAtIndex(index).objectReferenceValue==null))
+                    var labels=data.FindProperty("_monsterTabLabels");
+                    if(data.FindProperty("_monsterTabs").objectReferenceValue==null||tabs.arraySize!=3||labels.arraySize!=3||
+                       Enumerable.Range(0,3).Any(index=>tabs.GetArrayElementAtIndex(index).objectReferenceValue==null||
+                           labels.GetArrayElementAtIndex(index).objectReferenceValue==null))
                         throw new InvalidOperationException("The shared monster tabs are incomplete in "+paths[i]);
                 }
                 for(int i=0;i<views.Length;i++)
                 {
                     Undo.RecordObject(views[i],"Enlarge Monster View Tabs");
                     var data=new SerializedObject(views[i]);
-                    data.FindProperty("_monsterTabHeight").floatValue=124f;
-                    data.FindProperty("_monsterTabWidthFraction").floatValue=.96f;
+                    data.FindProperty("_monsterTabHeight").floatValue=160f;
+                    data.FindProperty("_monsterTabWidthFraction").floatValue=.98f;
+                    var labels=data.FindProperty("_monsterTabLabels");
+                    for(int j=0;j<labels.arraySize;j++)
+                    {
+                        var label=(Text)labels.GetArrayElementAtIndex(j).objectReferenceValue;
+                        Undo.RecordObject(label,"Enlarge Monster View Tab Label");
+                        label.fontSize=36;label.resizeTextMaxSize=36;
+                    }
                     data.ApplyModifiedProperties();
                     EditorSceneManager.MarkSceneDirty(scenes[i]);
                     if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+paths[i]);
@@ -165,8 +174,8 @@ namespace Aevareth.Editor
                         foreach(string old in new[]{"Approved Tab Frame","Gilded Frame","Tab Icon"})
                         {var child=button.transform.Find(old);if(child!=null)child.gameObject.SetActive(false);}
                         var label=(Text)labels.GetArrayElementAtIndex(j).objectReferenceValue;
-                        label.alignment=TextAnchor.MiddleCenter;label.fontSize=30;label.resizeTextForBestFit=true;
-                        label.resizeTextMinSize=22;label.resizeTextMaxSize=30;label.raycastTarget=false;
+                        label.alignment=TextAnchor.MiddleCenter;label.fontSize=36;label.resizeTextForBestFit=true;
+                        label.resizeTextMinSize=22;label.resizeTextMaxSize=36;label.raycastTarget=false;
                         CommerceUi.Region(label.rectTransform,.29f,.16f,.96f,.91f);
                         var marker=((GameObject)markers.GetArrayElementAtIndex(j).objectReferenceValue).GetComponent<Image>();
                         marker.sprite=null;marker.color=new Color(.98f,.79f,.36f,1f);marker.raycastTarget=false;

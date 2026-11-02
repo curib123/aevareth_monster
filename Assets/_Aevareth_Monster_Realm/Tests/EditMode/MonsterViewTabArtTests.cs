@@ -87,17 +87,19 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
-        [TestCase(360, 640)]
-        [TestCase(720, 1280)]
-        [TestCase(1080, 2400)]
-        public void DedicatedButtonsFitThePortraitTabBar(int width, int height)
+        [TestCase("Home/Home", 360, 640)]
+        [TestCase("Home/Home", 720, 1280)]
+        [TestCase("Home/Home", 1080, 2400)]
+        [TestCase("World Map/World Map", 360, 640)]
+        [TestCase("World Map/World Map", 1080, 2400)]
+        public void DedicatedButtonsFitThePortraitTabBar(string path, int width, int height)
         {
             var previous = EditorSceneManager.GetSceneManagerSetup();
             Camera camera = null;
             RenderTexture target = null;
             try
             {
-                var scene = EditorSceneManager.OpenScene(Root + "Scenes/Home/Home.unity", OpenSceneMode.Single);
+                var scene = EditorSceneManager.OpenScene(Root + "Scenes/" + path + ".unity", OpenSceneMode.Single);
                 var canvas = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Canvas>(true)).First(item => item.isRootCanvas);
                 camera = canvas.worldCamera;
                 target = new RenderTexture(width, height, 24);
@@ -115,8 +117,11 @@ namespace Aevareth.Tests.EditMode
                 var data = new SerializedObject(view);
                 var bar = (RectTransform)data.FindProperty("_monsterTabs").objectReferenceValue;
                 var buttons = data.FindProperty("_monsterTabButtons");
-                Assert.That(bar.rect.height, Is.EqualTo(124f).Within(.1f), "The three tabs have a larger touch height.");
-                Assert.That(bar.rect.width, Is.EqualTo(view.Frame.rect.width * .96f).Within(.2f));
+                Assert.That(bar.rect.height, Is.EqualTo(160f).Within(.1f), "The three tabs have a larger touch height.");
+                Assert.That(bar.rect.width, Is.EqualTo(view.Frame.rect.width * .98f).Within(.2f));
+                var labels = data.FindProperty("_monsterTabLabels");
+                for (int i = 0; i < labels.arraySize; i++)
+                    Assert.That(((Text)labels.GetArrayElementAtIndex(i).objectReferenceValue).resizeTextMaxSize, Is.EqualTo(36));
                 var rectangles = Enumerable.Range(0, buttons.arraySize).Select(i =>
                     RelativeRect(bar, (RectTransform)((Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).transform)).ToArray();
                 foreach (var rect in rectangles)
