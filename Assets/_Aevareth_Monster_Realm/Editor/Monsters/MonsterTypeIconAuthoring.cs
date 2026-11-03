@@ -19,6 +19,42 @@ namespace Aevareth.Editor
         private static readonly string[] CardPrefabs = { "Prefabs/UI/Components/AevarethGildedMonsterCard.prefab", "Prefabs/UI/Components/AevarethCelestialMonsterCard.prefab" };
         private static readonly string[] Scenes = { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity" };
 
+        [MenuItem("Tools/Aevareth/Project/Place Home Collection Icons Below Portraits")]
+        public static void AuthorHomeCollectionIconLayout()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            string path = Root + "Scenes/Home/Home.unity";
+            var scene = SceneManager.GetSceneByPath(path);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var cards = view.GetComponentsInChildren<MonsterCodexCard>(true);
+                if (cards.Length == 0) throw new InvalidOperationException("The Home collection cards are missing.");
+                foreach (var card in cards)
+                {
+                    var panel = card.GetComponent<MonsterCardPanel>();
+                    if (panel == null) throw new InvalidOperationException("A Home collection card has no presentation panel.");
+                    var data = new SerializedObject(panel);
+                    var element = data.FindProperty("_elementGlyph").objectReferenceValue as Image;
+                    var type = data.FindProperty("_typeGlyph").objectReferenceValue as Image;
+                    if (!data.FindProperty("_commerceCodexGrid").boolValue || element == null || type == null || type.transform.parent != element.transform)
+                        throw new InvalidOperationException("A Home collection card has unexpected icon bindings: " + card.name);
+                    data.FindProperty("_authoredGridIcons").boolValue = true;
+                    data.FindProperty("_gridPortraitBottom").floatValue = .37f;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    CommerceUi.Region(element.rectTransform, .39f, .25f, .49f, .35f);
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Home scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Monster Type Icons")]
         public static void Author()
         {

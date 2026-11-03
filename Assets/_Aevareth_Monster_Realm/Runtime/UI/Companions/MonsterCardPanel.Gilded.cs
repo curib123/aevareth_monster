@@ -7,6 +7,8 @@ namespace Aevareth.UI
     {
         [SerializeField] private bool _gilded, _compactGilded;
         [SerializeField] private bool _commerceCodexGrid;
+        [SerializeField] private bool _authoredGridIcons;
+        [SerializeField, Range(0f, .9f)] private float _gridPortraitBottom = .24f;
         [SerializeField] private bool _starterCarouselCard;
         [SerializeField] private Text _gildedUnknownSigil;
         private bool _gildedDiscovered = true;
@@ -70,7 +72,7 @@ namespace Aevareth.UI
                 _sigil.gameObject.SetActive(false);_sigilGlyph.gameObject.SetActive(false);
                 _elementGlyph.gameObject.SetActive(_gildedDiscovered && _elementGlyph.sprite != null);
                 _elementGlyph.color=Color.white;
-                Region(_elementGlyph.rectTransform,.05f,.76f,.22f,.94f);
+                if (!_authoredGridIcons) Region(_elementGlyph.rectTransform,.05f,.76f,.22f,.94f);
                 if(_gildedUnknownSigil!=null)_gildedUnknownSigil.gameObject.SetActive(false);
                 _elementLabel.gameObject.SetActive(false);_condition.gameObject.SetActive(false);
                 _name.alignment=TextAnchor.MiddleCenter;Region(_name.rectTransform,.05f,.075f,.95f,.235f);
@@ -79,7 +81,7 @@ namespace Aevareth.UI
                 {
                     Rect visible=new Rect(0,0,1,1);
                     for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
-                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,new Vector2(size.x*.5f,size.y*.24f),new Vector2(size.x*.86f,size.y*.70f),_gildedDiscovered?Color.white:Color.black);
+                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,new Vector2(size.x*.5f,size.y*_gridPortraitBottom),new Vector2(size.x*.86f,size.y*(.94f-_gridPortraitBottom)),_gildedDiscovered?Color.white:Color.black);
                 }
                 return;
             }
