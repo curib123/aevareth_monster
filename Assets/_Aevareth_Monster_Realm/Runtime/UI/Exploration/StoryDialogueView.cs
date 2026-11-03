@@ -239,7 +239,10 @@ namespace Aevareth.UI
                     { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "Dialogue Backdrop Blur" };
                     if (blurred.Create())
                     {
-                        Graphics.Blit(source, blurred);
+                        if (SystemInfo.graphicsUVStartsAtTop)
+                            Graphics.Blit(source, blurred, new Vector2(1, -1), new Vector2(0, 1));
+                        else
+                            Graphics.Blit(source, blurred);
                         if (IsOpen && version == _version)
                         {
                             _backdropTexture = blurred; blurred = null;

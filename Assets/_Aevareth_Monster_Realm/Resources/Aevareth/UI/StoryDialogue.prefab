@@ -203,7 +203,7 @@ MonoBehaviour:
   _charactersPerSecond: 42
   _transitionSeconds: 0.16
   _inputInterval: 0.12
-  _backdropDownsample: 6
+  _backdropDownsample: 3
 --- !u!225 &733132157781017005
 CanvasGroup:
   m_ObjectHideFlags: 0

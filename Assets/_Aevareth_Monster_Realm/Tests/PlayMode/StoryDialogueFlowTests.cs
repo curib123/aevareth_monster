@@ -97,6 +97,104 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
         }
 
+        [UnityTest] public IEnumerator CapturedBackdropKeepsTheRenderedScreenOrientation()
+        {
+            if (Application.isEditor && Application.isBatchMode)
+                Assert.Ignore("Dialogue screen capture is disabled in batch-mode Editor; run this in a graphical player.");
+
+            var background = new GameObject("Dialogue orientation background", typeof(RectTransform), typeof(Canvas));
+            Texture2D before = null, after = null;
+            try
+            {
+                var canvas = background.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 31499;
+                var colors = new[] { Color.red, Color.green, Color.blue, Color.yellow };
+                for (int i = 0; i < colors.Length; i++)
+                {
+                    var tile = new GameObject("Orientation " + i, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                    tile.transform.SetParent(background.transform, false);
+                    var rect = (RectTransform)tile.transform;
+                    float x = i % 2 * .5f, y = i / 2 * .5f;
+                    rect.anchorMin = new Vector2(x, y); rect.anchorMax = new Vector2(x + .5f, y + .5f);
+                    rect.offsetMin = rect.offsetMax = Vector2.zero;
+                    tile.GetComponent<Image>().color = colors[i];
+                }
+                AevarethUiPreferences.ReducedMotion = true;
+                yield return null;
+                yield return new WaitForEndOfFrame();
+                before = ScreenCapture.CaptureScreenshotAsTexture();
+                Assert.That(before, Is.Not.Null);
+
+                _view.Open(new[] { Line("Lira", "The road keeps its orientation.") }, null);
+                var backdrop = _view.transform.Find("Dialogue Backdrop Blur");
+                var capture = backdrop.GetComponent<RawImage>();
+                float deadline = Time.realtimeSinceStartup + 10;
+                while ((!backdrop.gameObject.activeSelf || capture.texture == null) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.That(backdrop.gameObject.activeSelf, Is.True, "The real dialogue capture must become visible.");
+                Assert.That(capture.texture, Is.Not.Null);
+                Assert.That(backdrop.GetComponent<CanvasGroup>().alpha, Is.EqualTo(1).Within(.01f));
+
+                var portrait = (Image)typeof(StoryDialogueView).GetField("_portrait", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(_view);
+                var body = (TextMeshProUGUI)typeof(StoryDialogueView).GetField("_body", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(_view);
+                Assert.That(portrait.enabled, Is.True);
+                Assert.That(portrait.transform.IsChildOf(backdrop), Is.False, "The portrait must remain outside the blurred layer.");
+                Assert.That(body.transform.IsChildOf(backdrop), Is.False, "Dialogue text must remain outside the blurred layer.");
+
+                var firstCapture = capture.texture;
+                _view.SendMessage("OnApplicationPause", true);
+                Assert.That(capture.texture, Is.Null, "Pausing must release the old capture.");
+                _view.SendMessage("OnApplicationPause", false);
+                deadline = Time.realtimeSinceStartup + 10;
+                while ((!backdrop.gameObject.activeSelf || capture.texture == null) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.That(capture.texture, Is.Not.Null, "Resuming must capture the scene again.");
+                Assert.That(capture.texture, Is.Not.SameAs(firstCapture));
+
+                // Leave only the captured backdrop visible so foreground art cannot mask its orientation.
+                _view.transform.Find("Dialogue Safe Area").gameObject.SetActive(false);
+                backdrop.Find("Dialogue Backdrop Shade").gameObject.SetActive(false);
+                background.SetActive(false);
+                yield return null;
+                yield return new WaitForEndOfFrame();
+                after = ScreenCapture.CaptureScreenshotAsTexture();
+                Assert.That(after, Is.Not.Null);
+                Assert.That(after.width, Is.EqualTo(before.width));
+                Assert.That(after.height, Is.EqualTo(before.height));
+                TestContext.WriteLine("Graphics API: " + SystemInfo.graphicsDeviceType + "; UV starts at top: " + SystemInfo.graphicsUVStartsAtTop);
+                var samples = new Color[4];
+                for (int i = 0; i < samples.Length; i++)
+                    samples[i] = before.GetPixel((int)(before.width * (i % 2 == 0 ? .25f : .75f)),
+                        (int)(before.height * (i < 2 ? .25f : .75f)));
+                for (int i = 0; i < samples.Length; i++)
+                {
+                    Color actual = after.GetPixel((int)(after.width * (i % 2 == 0 ? .25f : .75f)),
+                        (int)(after.height * (i < 2 ? .25f : .75f)));
+                    TestContext.WriteLine("quadrant " + i + " actual=" + actual + " expected=" + samples[i]);
+                    float same = ColorDistance(actual, samples[i]);
+                    for (int other = 0; other < samples.Length; other++)
+                        if (other != i)
+                        {
+                            Assert.That(ColorDistance(samples[i], samples[other]), Is.GreaterThan(.25f), "The baseline quadrants must be distinguishable.");
+                            Assert.That(same, Is.LessThan(ColorDistance(actual, samples[other])), "Backdrop quadrant " + i + " must retain its screen position.");
+                        }
+                    Assert.That(same, Is.LessThan(.25f), "Backdrop quadrant " + i + " must match the captured scene.");
+                }
+                _view.Close();
+                Assert.That(capture.texture, Is.Null);
+            }
+            finally
+            {
+                if (before != null) Object.Destroy(before);
+                if (after != null) Object.Destroy(after);
+                Object.Destroy(background);
+            }
+        }
+
+        private static float ColorDistance(Color a, Color b) =>
+            Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
+
         [UnityTest] public IEnumerator OneTapRevealsAndASecondTapChangesSpeakerWithoutDuplicateCompletion()
         {
             int completed = 0;

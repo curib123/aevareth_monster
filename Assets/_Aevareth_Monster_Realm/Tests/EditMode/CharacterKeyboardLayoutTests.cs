@@ -2,6 +2,7 @@ using System;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using Object=UnityEngine.Object;
@@ -60,6 +61,56 @@ namespace Aevareth.Tests.EditMode
             AssertForm(display,safe,1280*.42f);
             _layout.ApplyKeyboardLayout(display,safe,Rect.zero,false,true,true);
             Assert.That(_confirm.anchoredPosition,Is.EqualTo(original));
+        }
+
+        [Test] public void SavedCharacterSceneKeepsIdentityFieldsAboveAndroidKeyboard()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Character Creation/Character Creation.unity");
+            var cameraObject = new GameObject("Keyboard test camera", typeof(Camera));
+            var target = new RenderTexture(1080, 2400, 0);
+            try
+            {
+                var layout = Array.Find(scene.GetRootGameObjects(), root => root.GetComponentInChildren<ChoiceSelectionLayout>(true) != null)
+                    .GetComponentInChildren<ChoiceSelectionLayout>(true);
+                var canvas = layout.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.WorldSpace;
+                canvas.worldCamera = cameraObject.GetComponent<Camera>();
+                canvas.worldCamera.targetTexture = target;
+                var canvasRect = (RectTransform)canvas.transform;
+                canvasRect.sizeDelta = new Vector2(1080, 2400);
+                canvasRect.localScale = Vector3.one;
+                layout.ApplyLayout();
+                Canvas.ForceUpdateCanvases();
+                var fields = new SerializedObject(layout);
+                var names = new[] { "_nameInput", "_ageInput", "_confirmButton" };
+                var controls = Array.ConvertAll(names, name => (RectTransform)fields.FindProperty(name).objectReferenceValue);
+                var positions = Array.ConvertAll(controls, rect => rect.anchoredPosition);
+                var sizes = Array.ConvertAll(controls, rect => rect.sizeDelta);
+                // Android GameActivity reported this top-origin rectangle on a 1080 x 2400 phone.
+                layout.ApplyKeyboardLayout(new Vector2(1080, 2400), new Rect(0, 0, 1080, 2294), new Rect(0, 1517, 1080, 883), true, true, true);
+                for (int i = 0; i < controls.Length; i++)
+                {
+                    var control = controls[i];
+                    var corners = new Vector3[4];
+                    control.GetWorldCorners(corners);
+                    float bottom = (canvasRect.InverseTransformPoint(corners[0]).y - canvasRect.rect.yMin) / canvasRect.rect.height * 2400;
+                    float top = (canvasRect.InverseTransformPoint(corners[1]).y - canvasRect.rect.yMin) / canvasRect.rect.height * 2400;
+                    Assert.That(bottom, Is.GreaterThanOrEqualTo(883), names[i] + " must remain above the observed keyboard.");
+                    Assert.That(top, Is.LessThanOrEqualTo(2294), names[i] + " must remain below the top safe inset.");
+                }
+                layout.ApplyKeyboardLayout(new Vector2(1080, 2400), new Rect(0, 0, 1080, 2294), Rect.zero, false, false, true);
+                for (int i = 0; i < controls.Length; i++)
+                {
+                    Assert.That(controls[i].anchoredPosition, Is.EqualTo(positions[i]), names[i]);
+                    Assert.That(controls[i].sizeDelta, Is.EqualTo(sizes[i]), names[i]);
+                }
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+                Object.DestroyImmediate(cameraObject);
+                Object.DestroyImmediate(target);
+            }
         }
 
         [TestCase(false)] [TestCase(true)]

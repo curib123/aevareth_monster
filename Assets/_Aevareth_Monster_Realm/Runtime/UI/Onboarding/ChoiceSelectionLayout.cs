@@ -296,6 +296,11 @@ namespace Aevareth.UI
                 if(!androidAreaFallback){RestoreKeyboardLayout();return;}
                 keyboardArea=new Rect(0,0,display.x,display.y*.42f);
             }
+            else if(androidAreaFallback)
+            {
+                // GameActivity reports IME bounds from the top; the canvas uses a bottom origin.
+                keyboardArea.y=display.y-keyboardArea.yMax;
+            }
             keyboardArea=Intersection(screen,keyboardArea);
             if(Intersection(safeArea,keyboardArea).height<=0||Intersection(safeArea,keyboardArea).width<=0){RestoreKeyboardLayout();return;}
             bool unchanged=_keyboardApplied!=null&&_keyboardDisplay==display&&_keyboardSafe==safeArea&&_keyboardArea==keyboardArea&&_keyboardRootSize==_safeArea.rect.size&&_keyboardFallback==androidAreaFallback;
