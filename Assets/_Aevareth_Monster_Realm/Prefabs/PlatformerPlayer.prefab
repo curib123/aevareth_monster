@@ -117,10 +117,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerMotor
   _body: {fileID: 3070406412697328781}
-  _moveSpeed: 5
+  _moveSpeed: 4
   _jumpSpeed: 8
   _runMultiplier: 1.4
-  _slideSpeed: 7
+  _slideSpeed: 5.6
   _slideSeconds: 0.3
   _groundDistance: 0.08
   _groundLayers:
