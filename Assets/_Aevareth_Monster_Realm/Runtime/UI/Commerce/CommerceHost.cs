@@ -47,7 +47,7 @@ namespace Aevareth.UI
         public bool IsOpen => _overlay!=null&&_overlay.gameObject.activeSelf;
         public bool CoversInput => IsOpen||_cancelFrame==Time.frameCount;
         public InventoryShopView InventoryView => _inventory;
-        public Transform NavigationRoot => IsOpen?_frame:null;
+        public Transform NavigationRoot => IsOpen?(_inventory!=null&&_inventory.ActiveShopModal!=null?_inventory.ActiveShopModal:_frame):null;
         public bool CanOpen => (!Application.isPlaying && _previewSession != null)||IsOpen||(_worldMap!=null?_worldMap.CanOpenCommerce:_home!=null?_home.CanOpenCommerce:false);
         public void OpenInventory() { if(!Prepare("Inventory"))return;_inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); }
         public void OpenShop() { if (!Prepare("Inventory")) return; _inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); _inventory.ShowShop(true); }
@@ -187,7 +187,7 @@ namespace Aevareth.UI
             if(!IsOpen)return;PortraitResponsiveLayout.GetDisplayBounds(GetComponent<Canvas>(),out var display,out var safe);if(_lastSize!=_overlay.rect.size||_lastSafe!=safe||_lastDisplay!=display)Fit();RefreshBalance();
             if(EventSystem.current==null)return;var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
-            var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_frame))FocusClose();
+            var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(NavigationRoot)){if(_inventory!=null&&_inventory.ActiveShopModal!=null){CommerceUi.Navigate(NavigationRoot);foreach(var control in NavigationRoot.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);break;}}else FocusClose();}
             else if(focus!=_revealedFocus)
             {
                 // Reveal keyboard/controller movement once, allowing touch dragging and inertia between focus changes.

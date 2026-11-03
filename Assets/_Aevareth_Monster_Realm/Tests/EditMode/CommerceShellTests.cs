@@ -29,7 +29,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(shell.GetComponentsInChildren<RectTransform>(true).Count(rect => rect.name == name), Is.EqualTo(1), name);
             Assert.That(shell.GetComponentsInChildren<RectTransform>(true).Count(rect => rect.name == "Commerce Title Backing"), Is.EqualTo(1));
             foreach (string name in new[] { "Product Monster Element", "Product Monster Type", "Detail Monster Element", "Detail Monster Type" })
-                Assert.That(shell.GetComponentsInChildren<Image>(true).Single(image => image.name == name).enabled, Is.True, name);
+            {
+                var sockets = shell.GetComponentsInChildren<Image>(true).Where(image => image.name == name).ToArray();
+                Assert.That(sockets, Has.Length.EqualTo(name.StartsWith("Detail") ? 2 : 1), name);
+                Assert.That(sockets.All(image => image.enabled), Is.True, name);
+            }
             Assert.That(shell.GetComponentsInChildren<Slider>(true), Has.Length.EqualTo(3));
             Assert.That(shell.GetComponentsInChildren<Toggle>(true), Has.Length.EqualTo(3));
         }

@@ -30,6 +30,12 @@ namespace Aevareth.UI
         [SerializeField] private bool _showSelectedTabFrame;
         [SerializeField] private Button _productTemplate, _targetTemplate;
         [SerializeField] private RectTransform _detailTemplate;
+        [SerializeField] private GameObject _shopBackdrop, _shopModalRoot;
+        [SerializeField] private RectTransform _shopModalSheet;
+        [SerializeField] private Text _shopModalStatus;
+        public Transform ActiveShopModal => _shopModalRoot != null && _shopModalRoot.activeInHierarchy ? _shopModalRoot.transform : null;
+        private bool UsesShopModal => _shop && _shopModalRoot != null && _shopModalSheet != null;
+        private Transform ActiveDetail => UsesShopModal ? _shopModalSheet : _detail;
         [SerializeField] private Text _empty;
         private readonly Dictionary<string, Button> _productPool = new Dictionary<string, Button>(StringComparer.Ordinal);
         private readonly Dictionary<string, Button> _targetPool = new Dictionary<string, Button>(StringComparer.Ordinal);
@@ -61,6 +67,7 @@ namespace Aevareth.UI
             _monstersTab.onClick.RemoveListener(ShowMonsterShop);_monstersTab.onClick.AddListener(ShowMonsterShop);
             RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);
         }
+        private void OnDisable(){if(_shopModalRoot!=null)_shopModalRoot.SetActive(false);}
         private void SwitchShop()=>ShowShop(!_shop);
         private void ShowItems()=>ShowMonsters(false);
         private void ShowMonsterShop()=>ShowMonsters(true);
@@ -92,7 +99,7 @@ namespace Aevareth.UI
         private void FocusSelectionAction()
         {
             Button close=null;string action=_shop?"Confirm Purchase":"Choose Item Target";
-            foreach(var control in _detail.GetComponentsInChildren<Button>())
+            foreach(var control in ActiveDetail.GetComponentsInChildren<Button>())
             {
                 if(control.name=="Close Selection")close=control;
                 if(control.name==action&&control.IsInteractable()){CommerceUi.Focus(control);return;}
@@ -103,6 +110,7 @@ namespace Aevareth.UI
         { _quantity=(int)Math.Max(1L,Math.Min(99L,(long)_quantity+delta));_confirmation=false;_transaction=Guid.NewGuid().ToString("N");ShowDetail(); }
         private void RefreshProducts()
         {
+            if(_shopBackdrop!=null)_shopBackdrop.SetActive(_shop);
             _title.text=_shop?"Shop":"Inventory";_switch.GetComponentInChildren<Text>().text=_shop?"Inventory":"Shop";
             if(_switchIcon!=null)_switchIcon.sprite=_shop?_inventoryIcon:_shopIcon;
             _itemsTab.gameObject.SetActive(_shop);_monstersTab.gameObject.SetActive(_shop);StyleShopTab(_itemsTab,!_monsterTab);StyleShopTab(_monstersTab,_monsterTab);
@@ -181,8 +189,9 @@ namespace Aevareth.UI
         {
             if(_scroll==null)return;
             bool selected=_item!=null||_monster!=null;
-            CommerceUi.Region((RectTransform)_scroll.transform,.045f,selected?_detail.anchorMax.y+.015f:.15f,.955f,_shop?.72f:.805f);
-            _detail.gameObject.SetActive(selected);
+            CommerceUi.Region((RectTransform)_scroll.transform,.045f,selected&&!UsesShopModal?_detail.anchorMax.y+.015f:.15f,.955f,_shop?.72f:.805f);
+            _detail.gameObject.SetActive(selected&&!UsesShopModal);
+            if(_shopModalRoot!=null)_shopModalRoot.SetActive(selected&&UsesShopModal);
             foreach(var button in _list.GetComponentsInChildren<Button>())
             {
                 bool active=(_item!=null&&button.name=="CommerceItem_"+_item.Id)||(_monster!=null&&button.name=="ShopMonster_"+_monster.Id);
@@ -205,14 +214,16 @@ namespace Aevareth.UI
             string previousFocus=EventSystem.current!=null&&EventSystem.current.currentSelectedGameObject!=null?EventSystem.current.currentSelectedGameObject.name:string.Empty;
             _effect=null;_effectScroll=null;
             foreach(var target in _targetPool.Values)if(target!=null)target.gameObject.SetActive(false);
-            bool selected=_item!=null||_monster!=null;_detailTemplate.gameObject.SetActive(selected);
+            bool selected=_item!=null||_monster!=null;_detailTemplate.gameObject.SetActive(selected&&!UsesShopModal);
+            if(_shopModalSheet!=null)_shopModalSheet.gameObject.SetActive(selected&&UsesShopModal);
             ApplyLayout();if(!selected){CommerceUi.Navigate(transform);return;}
-            var parent=_detailTemplate.transform;
+            var parent=UsesShopModal?(Transform)_shopModalSheet:_detailTemplate.transform;
             SetMonsterIcons(parent,_monster,_monster!=null&&(_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||
                 _shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0),"Detail");
-            if(parent.Find("Detail Monster Element")!=null)
+            if(!UsesShopModal&&parent.Find("Detail Monster Element")!=null)
                 CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
             BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);});
+            if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>CancelSelection());
             var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(_monster));artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0;artwork.color=seen?Color.white:Color.black;
@@ -220,21 +231,25 @@ namespace Aevareth.UI
             string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster)+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
-            CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);FitEffectText();_effectScroll.verticalNormalizedPosition=1;
+            if(!UsesShopModal)CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);FitEffectText();_effectScroll.verticalNormalizedPosition=1;
             var decrease=BindButton(parent,"Decrease Quantity",()=>ChangeQuantity(-1));decrease.gameObject.SetActive(_shop&&_item!=null);decrease.interactable=_quantity>1;
             var increase=BindButton(parent,"Increase Quantity",()=>ChangeQuantity(1));increase.gameObject.SetActive(_shop&&_item!=null);increase.interactable=_quantity<99;
             var quantity=parent.Find("Purchase Quantity").GetComponent<Text>();quantity.gameObject.SetActive(_shop&&_item!=null);quantity.text=_quantity.ToString();
             var total=parent.Find("Purchase Total").GetComponent<Text>();total.gameObject.SetActive(_shop);
             var buy=BindButton(parent,"Confirm Purchase",ConfirmPurchase);buy.gameObject.SetActive(_shop);
-            var owned=parent.Find("Owned Count").GetComponent<Text>();owned.gameObject.SetActive(!_shop&&!_targets);
-            var choose=BindButton(parent,"Choose Item Target",()=>{_targets=true;ShowDetail();});choose.gameObject.SetActive(!_shop&&!_targets);
-            var guidance=parent.Find("Battle Item Guidance").GetComponent<Text>();guidance.gameObject.SetActive(false);
-            var targetScroll=parent.Find("Owned Item Targets").GetComponent<ScrollRect>();targetScroll.gameObject.SetActive(!_shop&&_targets);
+            Text owned=null,guidance=null; Button choose=null; ScrollRect targetScroll=null;
+            if(!UsesShopModal)
+            {
+                owned=parent.Find("Owned Count").GetComponent<Text>();owned.gameObject.SetActive(!_shop&&!_targets);
+                choose=BindButton(parent,"Choose Item Target",()=>{_targets=true;ShowDetail();});choose.gameObject.SetActive(!_shop&&!_targets);
+                guidance=parent.Find("Battle Item Guidance").GetComponent<Text>();guidance.gameObject.SetActive(false);
+                targetScroll=parent.Find("Owned Item Targets").GetComponent<ScrollRect>();targetScroll.gameObject.SetActive(!_shop&&_targets);
+            }
             if(_shop)
             {
                 long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPriceFor(_monster);total.text="Total: "+price+" coins";
                 buy.GetComponentInChildren<Text>().text=_confirmation?"Confirm purchase":"Buy";
-                CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
+                if(!UsesShopModal)CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
                 string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
                 buy.interactable=_session.Progress.Coins>=price&&string.IsNullOrEmpty(reason);
                 if(!buy.interactable)_status.text=!string.IsNullOrEmpty(reason)?reason:"Not enough coins.";else if(_status.text=="Not enough coins.")_status.text=string.Empty;
@@ -245,11 +260,12 @@ namespace Aevareth.UI
                 owned.text="Owned\n"+_session.Progress.GetItemCount(_item.Id);choose.GetComponentInChildren<Text>().text=_item.Effect==ItemEffect.Heal?"Choose monster":"Battle item";
                 choose.interactable=_item.Effect==ItemEffect.Heal&&_session.Progress.GetItemCount(_item.Id)>0;guidance.gameObject.SetActive(!choose.interactable);
             }
+            if(UsesShopModal&&_shopModalStatus!=null)_shopModalStatus.text=_status.text;
             CommerceUi.Navigate(transform);
-            foreach(var control in _detail.GetComponentsInChildren<Button>())if(control.name==previousFocus&&control.interactable){CommerceUi.Focus(control);return;}
+            foreach(var control in ActiveDetail.GetComponentsInChildren<Button>())if(control.name==previousFocus&&control.interactable){CommerceUi.Focus(control);return;}
             if(_targets)
             {
-                foreach(var control in _detail.GetComponentsInChildren<Button>())if(control.name.StartsWith("HealTarget_",StringComparison.Ordinal)&&control.IsInteractable()){CommerceUi.Focus(control);return;}
+                foreach(var control in ActiveDetail.GetComponentsInChildren<Button>())if(control.name.StartsWith("HealTarget_",StringComparison.Ordinal)&&control.IsInteractable()){CommerceUi.Focus(control);return;}
                 FocusSelectionAction();
             }
         }
@@ -301,6 +317,6 @@ namespace Aevareth.UI
         private void ResetAfterWrite()
         { _item=null;_monster=null;_confirmation=_targets=false;RefreshProducts();ShowDetail();CommerceUi.Focus(_switch); }
         public bool CancelSelection()
-        { if(_item==null&&_monster==null)return false;if(_confirmation||_targets){_confirmation=_targets=false;ShowDetail();}else{ResetSelection();ShowDetail();}CommerceUi.Focus(_switch);return true; }
+        { if(_item==null&&_monster==null)return false;if(_confirmation||_targets){_confirmation=_targets=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else CommerceUi.Focus(_switch);return true; }
     }
 }

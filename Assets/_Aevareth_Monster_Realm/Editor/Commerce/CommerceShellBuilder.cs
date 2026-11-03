@@ -80,6 +80,64 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Aevareth/Project/Author Wayfarer Shop")]
+        public static void AuthorWayfarerShop()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            const string artPath = Root + "/Art/UI/Generated/Panels/wayfarer_shop_panel.png";
+            AssetDatabase.ImportAsset(artPath, ImportAssetOptions.ForceSynchronousImport);
+            var importer = AssetImporter.GetAtPath(artPath) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("Wayfarer shop artwork is missing.");
+            importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single;
+            importer.alphaIsTransparency = true; importer.maxTextureSize = 2048; importer.SaveAndReimport();
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(artPath);
+            var theme = CommerceUiTheme.Load();
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                var fields = new SerializedObject(view);
+                var page = (RectTransform)fields.FindProperty("_page").objectReferenceValue;
+                var template = (RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue;
+                if (sprite == null || theme == null || page == null || template == null || fields.FindProperty("_shopModalRoot").objectReferenceValue != null)
+                    throw new InvalidOperationException("Unexpected shop authoring state.");
+                var backdrop = CommerceUi.Art("Wayfarer Shop Satchel", page, sprite, .015f, .12f, .985f, .91f);
+                backdrop.raycastTarget = false; backdrop.preserveAspect = true; backdrop.transform.SetAsFirstSibling(); backdrop.gameObject.SetActive(false);
+                var overlay = CommerceUi.Rect("Shop Purchase Overlay", view.transform.parent);
+                var dim = overlay.gameObject.AddComponent<Image>(); dim.color = new Color(.025f, .035f, .03f, .74f); dim.raycastTarget = true;
+                overlay.SetAsLastSibling();
+                var sheet = Object.Instantiate(template, overlay, false); sheet.name = "Shop Purchase Card";
+                CommerceUi.Region(sheet, .08f, .16f, .92f, .84f);
+                foreach (string name in new[] { "Owned Count", "Choose Item Target", "Battle Item Guidance", "Owned Item Targets" })
+                { var child = sheet.Find(name); if (child != null) Object.DestroyImmediate(child.gameObject); }
+                void Place(string name, float l, float b, float r, float t) => CommerceUi.Region((RectTransform)sheet.Find(name), l, b, r, t);
+                Place("Close Selection", .83f, .88f, .97f, .98f);
+                Place("Detail Artwork", .25f, .64f, .75f, .91f);
+                Place("Detail Name", .09f, .55f, .91f, .64f);
+                Place("Detail Monster Element", .12f, .65f, .22f, .75f);
+                Place("Detail Monster Type", .78f, .65f, .88f, .75f);
+                Place("Item Effect Scroll", .09f, .43f, .91f, .54f);
+                Place("Decrease Quantity", .16f, .31f, .31f, .40f);
+                Place("Purchase Quantity", .34f, .31f, .66f, .40f);
+                Place("Increase Quantity", .69f, .31f, .84f, .40f);
+                Place("Purchase Total", .08f, .235f, .92f, .30f);
+                Place("Confirm Purchase", .51f, .055f, .93f, .16f);
+                var cancel = CommerceUi.Button("Cancel Purchase", sheet, "Cancel", theme, .07f, .055f, .49f, .16f, null, false, 32);
+                var status = CommerceUi.Text("Shop Modal Status", sheet, "", theme, .08f, .17f, .92f, .23f, 25);
+                status.color = new Color(.54f, .16f, .10f); status.raycastTarget = false;
+                sheet.gameObject.SetActive(false); overlay.gameObject.SetActive(false);
+                fields.FindProperty("_shopBackdrop").objectReferenceValue = backdrop.gameObject;
+                fields.FindProperty("_shopModalRoot").objectReferenceValue = overlay.gameObject;
+                fields.FindProperty("_shopModalSheet").objectReferenceValue = sheet;
+                fields.FindProperty("_shopModalStatus").objectReferenceValue = status;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null) throw new InvalidOperationException("Could not save the shop prefab.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+        }
+
         internal static Sprite ImportHeaderIcon(string name)
         {
             string path = Root + "/Art/UI/Generated/Icons/Navigation/" + name + ".png";
