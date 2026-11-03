@@ -4,6 +4,7 @@ using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -54,6 +55,8 @@ namespace Aevareth.UI
         [SerializeField] private Button _skillButton;
         [SerializeField] private Button _captureButton;
         [SerializeField] private Button _retreatButton;
+        [SerializeField] private GameObject _retreatConfirmation;
+        [SerializeField] private Button _retreatYes, _retreatNo;
         [SerializeField] private GameObject _resultPanel;
         [SerializeField] private CanvasGroup _resultCanvasGroup;
         [SerializeField, Min(.05f)] private float _victoryRevealSeconds = .55f;
@@ -139,6 +142,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            if (_retreatConfirmation != null) _retreatConfirmation.SetActive(false);
             _partyView?.Hide();
             _partyMenuOpen = false;
             GetComponent<BattleItemView>()?.Close();
@@ -202,6 +206,10 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
+            if (_retreatConfirmation != null && _retreatConfirmation.activeSelf && EventSystem.current != null &&
+                EventSystem.current.currentInputModule is InputSystemUIInputModule input &&
+                input.cancel != null && input.cancel.action != null && input.cancel.action.WasPerformedThisFrame())
+                CancelRetreat();
             if (_statusPresentation != null)
                 _statusPresentation.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
         }
@@ -306,10 +314,32 @@ namespace Aevareth.UI
             Refresh();
         }
         public void Capture() { if(CanOpenItems&&_encounter!=null&&!_encounter.IsTrainer)GetComponent<BattleItemView>()?.OpenPrisms(); }
-        public void Retreat() => BeginAction(BattleAction.Retreat);
+        public void Retreat()
+        {
+            if (!CanAct() || _retreatConfirmation == null || (_skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline)) return;
+            _retreatConfirmation.SetActive(true);
+            SetControls(false);
+            CommerceUi.Focus(_retreatNo);
+        }
+
+        private void ConfirmRetreat()
+        {
+            if (_retreatConfirmation == null || !_retreatConfirmation.activeSelf) return;
+            _retreatConfirmation.SetActive(false);
+            BeginAction(BattleAction.Retreat);
+        }
+
+        private void CancelRetreat()
+        {
+            if (_retreatConfirmation == null || !_retreatConfirmation.activeSelf) return;
+            _retreatConfirmation.SetActive(false);
+            SetControls(true);
+            CommerceUi.Focus(_retreatButton);
+        }
 
         private bool CanAct() => isActiveAndEnabled && _initialized && _battle != null &&
-            !_battle.IsOver && !_battle.NeedsPlayerReplacement && !_busy && !_loading && !_itemMenuOpen && !_partyMenuOpen;
+            !_battle.IsOver && !_battle.NeedsPlayerReplacement && !_busy && !_loading && !_itemMenuOpen && !_partyMenuOpen &&
+            (_retreatConfirmation == null || !_retreatConfirmation.activeSelf);
 
         public void ChooseSkill(int index)
         {
@@ -934,7 +964,7 @@ namespace Aevareth.UI
 
         private void SetControls(bool enabled)
         {
-            enabled &= !_itemMenuOpen && !_partyMenuOpen && (_battle == null || !_battle.NeedsPlayerReplacement);
+            enabled &= !_itemMenuOpen && !_partyMenuOpen && (_retreatConfirmation == null || !_retreatConfirmation.activeSelf) && (_battle == null || !_battle.NeedsPlayerReplacement);
             bool panelOpen = _skillPanel != null && _skillPanel.IsOpen && !_skillPanel.Inline;
             if (_switchButton != null)
             {
@@ -1010,11 +1040,15 @@ namespace Aevareth.UI
             if (_boundButtons[1] != null) _boundButtons[1].onClick.AddListener(Skill);
             if (_boundButtons[2] != null) _boundButtons[2].onClick.AddListener(Capture);
             if (_boundButtons[3] != null) _boundButtons[3].onClick.AddListener(Retreat);
+            if (_retreatYes != null) _retreatYes.onClick.AddListener(ConfirmRetreat);
+            if (_retreatNo != null) _retreatNo.onClick.AddListener(CancelRetreat);
             if (_boundButtons[4] != null) _boundButtons[4].onClick.AddListener(ReturnToMap);
         }
 
         private void UnbindButtons()
         {
+            if (_retreatYes != null) _retreatYes.onClick.RemoveListener(ConfirmRetreat);
+            if (_retreatNo != null) _retreatNo.onClick.RemoveListener(CancelRetreat);
             BindPartyControls(false);
             if (_boundButtons == null) return;
             BindResultStats(false);

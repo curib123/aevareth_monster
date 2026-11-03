@@ -45,10 +45,11 @@ namespace Aevareth.UI
         [SerializeField] private float _healthBarOffset=-45f, _healthBarWidth=440f;
         [SerializeField] private float _healthCountOffset=252f, _healthCountWidth=120f;
         [Header("Lower battle layout (1080 reference)")]
-        [SerializeField] private float _playerHealthY = 650f;
-        [SerializeField] private float _playerHealthCenterOffset=-95f, _playerNameY=530f, _playerBarY=480f;
+        [SerializeField] private float _playerHealthY = 505f;
+        [SerializeField] private float _playerHealthCenterOffset=-80f, _playerNameY=530f, _playerBarY=480f;
+        [SerializeField, Min(1f)] private float _playerHealthWidth = 560f;
         [SerializeField] private float _actionY=505f, _actionDiameter=120f;
-        [SerializeField] private float _itemOffset=-450f, _retreatOffset=250f, _switchOffset=390f;
+        [SerializeField] private float _itemOffset=-450f, _retreatOffset=310f, _switchOffset=450f;
         [SerializeField] private float _skillGridY=212f, _skillCardHeight=190f;
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
@@ -290,7 +291,8 @@ namespace Aevareth.UI
                 PortraitResponsiveLayout.Place(enemy, center, size.y - 165f * scale, referenceWidth, referenceHeight);
                 PortraitResponsiveLayout.Place(player, center + _playerHealthCenterOffset * scale,
                     _playerHealthY * scale + itemLift, referenceWidth, referenceHeight);
-                enemy.localScale = player.localScale = Vector3.one * panelScale;
+                enemy.localScale = Vector3.one * panelScale;
+                player.localScale = Vector3.one * (_playerHealthWidth * scale / referenceWidth);
                 _enemyHealthPanel.ApplyLayout();_playerHealthPanel.ApplyLayout();
                 return;
             }

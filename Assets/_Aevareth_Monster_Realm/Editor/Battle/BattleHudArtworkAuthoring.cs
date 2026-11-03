@@ -15,6 +15,53 @@ namespace Aevareth.Editor
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         private const string ArtPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Battle/";
 
+        [MenuItem("Tools/Aevareth/Project/Author Battle Retreat Confirmation")]
+        public static void AuthorRetreatConfirmation()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var canvas = screen.GetComponent<Canvas>();
+                var content = canvas.transform.Find("Portrait Content");
+                var theme = CommerceUiTheme.Load();
+                if (canvas == null || content == null || theme == null || content.Find("Player Health Panel") == null)
+                    throw new InvalidOperationException("Battle canvas, health panel, or theme is missing.");
+                if (canvas.transform.Find("Battle Retreat Confirmation") != null)
+                    throw new InvalidOperationException("Retreat confirmation already exists; edit the saved controls in the Inspector.");
+                var overlay = CommerceUi.Rect("Battle Retreat Confirmation", canvas.transform).gameObject.AddComponent<Image>();
+                overlay.color = new Color(.01f, .025f, .035f, .72f);
+                overlay.raycastTarget = true;
+                var card = CommerceUi.Surface("Retreat Confirmation Card", overlay.transform, theme, .08f, .5f, .92f, .5f);
+                card.rectTransform.sizeDelta = new Vector2(0f, 340f);
+                CommerceUi.Text("Retreat Question", card.transform, "Are you sure you want to retreat?", theme, .08f, .48f, .92f, .9f, 42, true);
+                var yes = CommerceUi.Button("Battle Retreat Yes", card.transform, "Yes", theme, .08f, .10f, .47f, .40f, null);
+                var no = CommerceUi.Button("Battle Retreat No", card.transform, "No", theme, .53f, .10f, .92f, .40f, null);
+                overlay.transform.SetAsLastSibling();
+                overlay.gameObject.SetActive(false);
+                var data = new SerializedObject(screen);
+                data.FindProperty("_retreatConfirmation").objectReferenceValue = overlay.gameObject;
+                data.FindProperty("_retreatYes").objectReferenceValue = yes;
+                data.FindProperty("_retreatNo").objectReferenceValue = no;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                var layout = new SerializedObject(screen.GetComponent<BattleStageLayout>());
+                layout.FindProperty("_playerHealthY").floatValue = 505f;
+                layout.FindProperty("_playerHealthCenterOffset").floatValue = -80f;
+                layout.FindProperty("_playerHealthWidth").floatValue = 560f;
+                layout.FindProperty("_itemOffset").floatValue = -450f;
+                layout.FindProperty("_retreatOffset").floatValue = 310f;
+                layout.FindProperty("_switchOffset").floatValue = 450f;
+                layout.ApplyModifiedPropertiesWithoutUndo();
+                screen.GetComponent<BattleStageLayout>().RefreshItemDrawerLayout();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Author Battle Result Modal")]
         public static void AuthorResultModal()
         {
