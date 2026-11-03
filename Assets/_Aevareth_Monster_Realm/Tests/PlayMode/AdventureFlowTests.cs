@@ -309,7 +309,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForScene(BattlePath);
             Assert.That(new WorldSession(WorldPath).Progress.HasSeenMonster(encountered), Is.True);
             Assert.That(AppRoot.Instance.World.Progress.CapturedMonsterIds, Is.Empty);
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True,
                 "The native retreat must commit before Return becomes available. " + AppRoot.Instance.World.LastError);
@@ -407,7 +407,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindImage("Player Back Art").sprite, Is.Not.Null);
             Assert.That(FindImage("Battle Environment").sprite, Is.SameAs(map.BattleArt));
 
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True);
             Assert.That(CurrentBattleScreen().State.Victory, Is.False);
@@ -540,7 +540,7 @@ namespace Aevareth.Tests.PlayMode
                     world=AppRoot.Instance.World;state=CurrentBattleScreen().State;
                     Assert.That(state.PlayerHp,Is.EqualTo(hp));Assert.That(state.EnemyHp,Is.EqualTo(remainingEnemyHp));Assert.That(state.TurnNumber,Is.EqualTo(savedTurn));
                     Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));Assert.That(world.Encounter.Node.Id,Is.EqualTo(nodeId));
-                    yield return Click(FindButton("BattleRetreatButton"));yield return WaitForBattleAction();
+                    yield return ConfirmBattleRetreat();yield return WaitForBattleAction();
                 }
             }
             if(captured)
@@ -845,7 +845,7 @@ namespace Aevareth.Tests.PlayMode
                 "The pointer must resolve a strike even when an enemy passive restores HP on its response.");
             Assert.That(state.EnemyHpAfterPlayerAction, Is.LessThan(enemyHp));
             Assert.That(state.IsOver, Is.False, "The fixture should allow retreat after the pointer attack.");
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             AssertAtmosphereStopped(motion, layers);
             RenderedGraphicSnapshot finished = CaptureRenderedGraphic(environment);
@@ -913,7 +913,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.PlayerHp, Is.EqualTo(playerHp));
             Assert.That(state.EnemyHp, Is.EqualTo(enemyHp));
             Assert.That(state.Captured, Is.False);
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
@@ -1151,7 +1151,7 @@ namespace Aevareth.Tests.PlayMode
                 "Both shared panels must show the resolved battle HP.");
             Assert.That(enemyPanel.HealthLabel.text,Does.Contain(turn.EnemyHp.ToString()));
             Assert.That(playerPanel.HealthLabel.text,Does.Contain(turn.PlayerHp.ToString()));
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             Assert.That(new WorldSession(WorldPath).Progress.ActiveMonsterId, Is.EqualTo(captured.Id),
                 "Resolving an encounter must preserve the selected companion.");
@@ -1356,7 +1356,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(button.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo("0 / "+state.Skills[i].MaxUses+" uses"));
             }
             yield return Click(FindButton("BattleMoveButton0",false),false); Assert.That(state.TurnNumber,Is.Zero);
-            yield return Click(FindButton("BattleRetreatButton")); yield return WaitForBattleAction();
+            yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
             foreach (var skill in BattleSkills.ForElement(MapElement.Water))
                 Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("aquafin", skill), Is.Zero);

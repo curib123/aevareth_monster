@@ -73,7 +73,7 @@ namespace Aevareth.Tests.PlayMode
             int hp=screen.State.PlayerHp,enemyHp=screen.State.EnemyHp,savedTurn=screen.State.TurnNumber;
             yield return DestroyAppRoots();yield return SceneManager.LoadSceneAsync(MapPath);yield return WaitForScene(BattlePath);
             world=AppRoot.Instance.World;screen=CurrentBattleScreen();Assert.That(screen.State.TurnNumber,Is.EqualTo(savedTurn));Assert.That(screen.State.PlayerHp,Is.EqualTo(hp));Assert.That(screen.State.EnemyHp,Is.EqualTo(enemyHp));Assert.That(world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(1));
-            yield return Click(ActiveCommerceButton("BattleRetreatButton"));yield return WaitForBattleAction();Assert.That(world.HasPendingItemBattle,Is.False);
+            yield return ConfirmBattleRetreat();yield return WaitForBattleAction();Assert.That(world.HasPendingItemBattle,Is.False);
         }
         [UnityTest] public IEnumerator CommerceBattleFailedSaveConsumesNothingAndAllowsRetry()
         {

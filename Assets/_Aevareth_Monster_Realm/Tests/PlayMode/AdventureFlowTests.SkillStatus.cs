@@ -58,7 +58,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.GetStatusTurns(false, skill.Status), Is.Zero);
             Assert.That(statuses.Find(false, skill.Status), Is.Null);
             yield return UiAuditRecorder.Capture("skill-status-after-real-buff-expiry");
-            yield return Click(FindButton("BattleRetreatButton")); yield return WaitForBattleAction();
+            yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
             Assert.That(statuses.ActiveCount, Is.Zero);
         }
 

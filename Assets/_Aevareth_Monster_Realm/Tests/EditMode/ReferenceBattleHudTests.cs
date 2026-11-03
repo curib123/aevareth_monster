@@ -13,6 +13,37 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [TestCase(1080f, 1760f)]
+        [TestCase(1080f, 1920f)]
+        [TestCase(1080f, 2400f)]
+        [TestCase(720f, 1280f)]
+        public void BattleActionsAndPlayerHealthFormOneOrderedRow(float width, float height)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, width, height);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(width, height);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                stage.Configure(map, map.EncounterPool[0], map.EncounterPool[0]);
+                Canvas.ForceUpdateCanvases();
+                var names = new[] { "BattleItemsButton", "Player Health Panel", "BattleRetreatButton", "BattleSwitchButton" };
+                var row = names.Select(name => Bounds(content, (RectTransform)content.Find(name))).ToArray();
+                for (int i = 0; i < row.Length; i++)
+                {
+                    Assert.That(row[i].center.y, Is.EqualTo(row[0].center.y).Within(.1f), names[i] + " must share the row center.");
+                    Assert.That(row[i].xMin, Is.GreaterThanOrEqualTo(0), names[i]);
+                    Assert.That(row[i].xMax, Is.LessThanOrEqualTo(width), names[i]);
+                    if (i > 0) Assert.That(row[i].xMin, Is.GreaterThan(row[i - 1].xMax), names[i] + " must follow without overlap.");
+                }
+                var skills = Bounds(content, (RectTransform)content.Find("Battle Skill Panel"));
+                foreach (var item in row) Assert.That(item.Overlaps(skills), Is.False, "The action row must clear the skill grid.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [Test]
         public void BattleSkillsUseOneElementalCardFaceWithoutAnExtraFrame()
         {

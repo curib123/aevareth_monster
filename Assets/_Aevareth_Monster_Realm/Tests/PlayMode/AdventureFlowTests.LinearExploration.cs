@@ -247,7 +247,7 @@ namespace Aevareth.Tests.PlayMode
 
             yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton"));
             yield return WaitForScene(MapPath);
@@ -287,7 +287,7 @@ namespace Aevareth.Tests.PlayMode
             var enemyElement=AppRoot.Instance.World.Encounter.Enemy.Element;
             yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
-            yield return Click(FindButton("BattleRetreatButton"));
+            yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton"));
             var overlay=UnityEngine.Object.FindAnyObjectByType<GildedLoadingScreen>();
