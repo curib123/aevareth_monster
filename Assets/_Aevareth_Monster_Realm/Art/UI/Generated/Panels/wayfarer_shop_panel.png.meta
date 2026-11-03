@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: d56211113a20c884393de11ab9ec3626
+labels:
+- aevareth-obsolete
 TextureImporter:
   internalIDToNameTable:
   - first:

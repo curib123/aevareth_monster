@@ -17,6 +17,8 @@ namespace Aevareth.Tests.EditMode
         {
             var shell = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab");
             var view = shell.GetComponentInChildren<InventoryShopView>(true);
+            view = view.DedicatedShop;
+            Assert.That(view, Is.Not.Null);
             var fields = new SerializedObject(view);
             var rootField = fields.FindProperty("_shopModalRoot");
             Assert.That(rootField, Is.Not.Null, "The shop must own a saved modal.");
@@ -46,7 +48,9 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var view = instance.GetComponentInChildren<InventoryShopView>(true);
-                var fields = new SerializedObject(view);
+                view = view.DedicatedShop;
+            Assert.That(view, Is.Not.Null);
+            var fields = new SerializedObject(view);
                 var rootField = fields.FindProperty("_shopModalRoot");
                 Assert.That(rootField, Is.Not.Null);
                 var modal = (GameObject)rootField.objectReferenceValue;

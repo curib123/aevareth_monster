@@ -46,11 +46,11 @@ namespace Aevareth.UI
         private JourneyProfile _previewProfile;
         public bool IsOpen => _overlay!=null&&_overlay.gameObject.activeSelf;
         public bool CoversInput => IsOpen||_cancelFrame==Time.frameCount;
-        public InventoryShopView InventoryView => _inventory;
-        public Transform NavigationRoot => IsOpen?(_inventory!=null&&_inventory.ActiveShopModal!=null?_inventory.ActiveShopModal:_frame):null;
+        public InventoryShopView InventoryView => _page=="Shop"&&_inventory!=null&&_inventory.DedicatedShop!=null?_inventory.DedicatedShop:_inventory;
+        public Transform NavigationRoot => IsOpen?(InventoryView!=null&&InventoryView.ActiveModal!=null?InventoryView.ActiveModal:_frame):null;
         public bool CanOpen => (!Application.isPlaying && _previewSession != null)||IsOpen||(_worldMap!=null?_worldMap.CanOpenCommerce:_home!=null?_home.CanOpenCommerce:false);
         public void OpenInventory() { if(!Prepare("Inventory"))return;_inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); }
-        public void OpenShop() { if (!Prepare("Inventory")) return; _inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); _inventory.ShowShop(true); }
+        public void OpenShop() { if (!Prepare("Shop")) return; InventoryView.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); InventoryView.ShowShop(true); }
         public void OpenIdentity()
         {
             if(!Prepare("Identity"))return;var root=AppRoot.Instance;var profile=_previewProfile??(root!=null?root.SavedProfile:null);
@@ -75,6 +75,7 @@ namespace Aevareth.UI
         private bool Prepare(string page)
         {
             if(!CanOpen)return false;
+            if(IsOpen && _page!=page)InventoryView?.ClosePresentation();
             var app=AppRoot.Instance;if(_previewSession!=null&&!Application.isPlaying){_session=_previewSession;_starter=_previewProfile.StarterId;}else{if(app==null)return false;_session=app.World;_starter=app.Profile.StarterId;}
             if(_theme==null)_theme=CommerceUiTheme.Load();if(_catalog==null)_catalog=CommerceCatalog.Load();if(_theme==null||_catalog==null)return false;
             if(!HasAuthoredShell())
@@ -88,10 +89,10 @@ namespace Aevareth.UI
                 _worldMap?.CommerceOpened();
             }
             _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();_page=page;
-            _inventory.gameObject.SetActive(page=="Inventory");_settings.gameObject.SetActive(page=="Settings");_identityPanel.gameObject.SetActive(page=="Identity");
-            _body=(RectTransform)(page=="Inventory"?_inventory.transform:page=="Settings"?_settings.transform:_identityPanel);
-            _close.gameObject.SetActive(page=="Inventory");
-            _header.SetActive(page=="Inventory");_dock.SetActive(page=="Inventory");
+            _inventory.gameObject.SetActive(page=="Inventory" || page=="Shop"&&_inventory.DedicatedShop==null);if(_inventory.DedicatedShop!=null)_inventory.DedicatedShop.gameObject.SetActive(page=="Shop");_settings.gameObject.SetActive(page=="Settings");_identityPanel.gameObject.SetActive(page=="Identity");
+            _body=(RectTransform)((page=="Inventory"||page=="Shop")?InventoryView.transform:page=="Settings"?_settings.transform:_identityPanel);
+            _close.gameObject.SetActive(page=="Inventory"||page=="Shop");
+            _header.SetActive(page=="Inventory"||page=="Shop");_dock.SetActive(page=="Inventory"||page=="Shop");
             _openedFrame=Time.frameCount;_lastCoins=int.MinValue;
             _revealedFocus=null;
             _home?.RefreshPresentationModalState();Fit();RefreshBalance();AevarethUiRuntime.PlayCue("sfx_ui_modal_open");return true;
@@ -140,7 +141,7 @@ namespace Aevareth.UI
         {
             if(Application.isPlaying)throw new InvalidOperationException("Preview is edit-mode only.");
             _previewSession=session;_previewProfile=profile;
-            if(page==3)OpenIdentity();else if(page==4)OpenSettings();else{OpenInventory();if(page>0)_inventory.ShowShop(true);if(page==2)_inventory.ShowMonsters(true);}
+            if(page==3)OpenIdentity();else if(page==4)OpenSettings();else{if(page>0)OpenShop();else OpenInventory();if(page==2)InventoryView.ShowMonsters(true);}
         }
         public void ApplyLayout() => Fit();
         private void Navigate(int destination)
@@ -158,7 +159,7 @@ namespace Aevareth.UI
         { Close();_cancelFrame=-1;_worldMap?.CommerceNavigationReady();DismissOwnedPages();if(_home!=null)_home.ReturnToTitle();else GildedLoadingScreen.LoadSceneAsync(JourneyStartup.TitleScene,LoadSceneMode.Single); }
         public void Close()
         {
-            if(!IsOpen)return;AevarethUiRuntime.PlayCue("sfx_ui_modal_close");_overlay.gameObject.SetActive(false);_cancelFrame=Time.frameCount;
+            if(!IsOpen)return;InventoryView?.ClosePresentation();AevarethUiRuntime.PlayCue("sfx_ui_modal_close");_overlay.gameObject.SetActive(false);_cancelFrame=Time.frameCount;
             _home?.RefreshPresentationModalState();_worldMap?.CommerceClosed();
             if(_returnFocus!=null&&_returnFocus.activeInHierarchy&&EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_returnFocus);
         }
@@ -170,7 +171,7 @@ namespace Aevareth.UI
             if(_overlay==null)return;var canvas=GetComponent<Canvas>();PortraitResponsiveLayout.GetDisplayBounds(canvas,out var display,out var safe);
             var metrics=PortraitResponsiveLayout.Calculate(_overlay.rect.size,display,safe);PortraitResponsiveLayout.ApplyRoot(_frame,metrics);
             _lastSize=_overlay.rect.size;_lastSafe=safe;_lastDisplay=display;
-            _inventory?.ApplyLayout();
+            InventoryView?.ApplyLayout();
             FitIdentity();
             _revealedFocus=null;
         }
@@ -187,14 +188,14 @@ namespace Aevareth.UI
             if(!IsOpen)return;PortraitResponsiveLayout.GetDisplayBounds(GetComponent<Canvas>(),out var display,out var safe);if(_lastSize!=_overlay.rect.size||_lastSafe!=safe||_lastDisplay!=display)Fit();RefreshBalance();
             if(EventSystem.current==null)return;var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
-            var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(NavigationRoot)){if(_inventory!=null&&_inventory.ActiveShopModal!=null){CommerceUi.Navigate(NavigationRoot);foreach(var control in NavigationRoot.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);break;}}else FocusClose();}
+            var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(NavigationRoot)){if(InventoryView!=null&&InventoryView.ActiveModal!=null){CommerceUi.Navigate(NavigationRoot);foreach(var control in NavigationRoot.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);break;}}else FocusClose();}
             else if(focus!=_revealedFocus)
             {
                 // Reveal keyboard/controller movement once, allowing touch dragging and inertia between focus changes.
                 _revealedFocus=focus;var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null&&!CommerceUi.PointerIsPressed())CommerceUi.Reveal(scroll,focus);
             }
         }
-        private void Cancel(){if(_cancelFrame==Time.frameCount||_openedFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;if(_page=="Settings"&&_settings.Back())return;if(_page=="Inventory"&&_inventory.CancelSelection())return;Close();}
+        private void Cancel(){if(_cancelFrame==Time.frameCount||_openedFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;if(_page=="Settings"&&_settings.Back())return;if((_page=="Inventory"||_page=="Shop")&&InventoryView.CancelSelection())return;Close();}
         public void OnCancel(BaseEventData data){Cancel();data.Use();}
         private void OnDisable(){Close();UnbindChrome();}
     }

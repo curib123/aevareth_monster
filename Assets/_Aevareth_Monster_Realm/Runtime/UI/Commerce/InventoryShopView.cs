@@ -31,6 +31,13 @@ namespace Aevareth.UI
         [SerializeField] private Button _productTemplate, _targetTemplate;
         [SerializeField] private RectTransform _detailTemplate;
         [SerializeField] private GameObject _shopBackdrop, _shopModalRoot;
+        [SerializeField] private GameObject _inventoryBackdrop, _inventoryModalRoot;
+        [SerializeField] private InventoryShopView _dedicatedShop;
+        [SerializeField] private float _productHeight=240f, _productGap=18f;
+        [SerializeField] private float _listLeft=.10f, _listRight=.90f, _listBottom=.16f, _inventoryListTop=.80f, _shopListTop=.72f;
+        public InventoryShopView DedicatedShop => _dedicatedShop;
+        public Transform ActiveModal => ActiveShopModal != null ? ActiveShopModal :
+            _inventoryModalRoot != null && _inventoryModalRoot.activeInHierarchy ? _inventoryModalRoot.transform : null;
         [SerializeField] private RectTransform _shopModalSheet;
         [SerializeField] private Text _shopModalStatus;
         public Transform ActiveShopModal => _shopModalRoot != null && _shopModalRoot.activeInHierarchy ? _shopModalRoot.transform : null;
@@ -44,7 +51,7 @@ namespace Aevareth.UI
         private ItemDefinition _item;
         private MonsterDefinition _monster;
         private int _quantity=1, _lastActionFrame=-1;
-        private const float ProductHeight=286, ProductGap=18;
+        
         private bool _shop, _monsterTab, _confirmation, _targets;
         private TabAppearance _itemsIdle, _monstersIdle;
         private bool _tabAppearanceCaptured;
@@ -65,9 +72,21 @@ namespace Aevareth.UI
             _switch.onClick.RemoveListener(SwitchShop);_switch.onClick.AddListener(SwitchShop);
             _itemsTab.onClick.RemoveListener(ShowItems);_itemsTab.onClick.AddListener(ShowItems);
             _monstersTab.onClick.RemoveListener(ShowMonsterShop);_monstersTab.onClick.AddListener(ShowMonsterShop);
-            RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);
+            RefreshProducts();ShowDetail();FocusDefault();
         }
-        private void OnDisable(){if(_shopModalRoot!=null)_shopModalRoot.SetActive(false);}
+        private void FocusDefault()
+        {
+            if(_switch!=null&&_switch.IsActive()){CommerceUi.Focus(_switch);return;}
+            foreach(var button in _list.GetComponentsInChildren<Button>())if(button.IsInteractable()){CommerceUi.Focus(button);return;}
+            if(_shop&&_itemsTab.IsActive())CommerceUi.Focus(_itemsTab);
+        }
+        public void ClosePresentation()
+        {
+            _item=null;_monster=null;_confirmation=_targets=false;
+            if(_shopModalRoot!=null)_shopModalRoot.SetActive(false);
+            if(_inventoryModalRoot!=null)_inventoryModalRoot.SetActive(false);
+        }
+        private void OnDisable()=>ClosePresentation();
         private void SwitchShop()=>ShowShop(!_shop);
         private void ShowItems()=>ShowMonsters(false);
         private void ShowMonsterShop()=>ShowMonsters(true);
@@ -87,7 +106,7 @@ namespace Aevareth.UI
         }
 #endif
         public void ShowShop(bool shop)
-        { bool changed=_shop!=shop||_monsterTab;_shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(_switch);if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
+        { bool changed=_shop!=shop||_monsterTab;_shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();FocusDefault();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         public void ShowMonsters(bool monsters)
         { bool changed=_monsterTab!=monsters;_monsterTab=monsters;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(monsters?_monstersTab:_itemsTab);if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         private void ResetSelection()
@@ -111,11 +130,12 @@ namespace Aevareth.UI
         private void RefreshProducts()
         {
             if(_shopBackdrop!=null)_shopBackdrop.SetActive(_shop);
-            _title.text=_shop?"Shop":"Inventory";_switch.GetComponentInChildren<Text>().text=_shop?"Inventory":"Shop";
+            if(_inventoryBackdrop!=null)_inventoryBackdrop.SetActive(!_shop);
+            _title.text=_shop?"Shop":"Inventory";_switch.GetComponentInChildren<Text>(true).text=_shop?"Inventory":"Shop";
             if(_switchIcon!=null)_switchIcon.sprite=_shop?_inventoryIcon:_shopIcon;
             _itemsTab.gameObject.SetActive(_shop);_monstersTab.gameObject.SetActive(_shop);StyleShopTab(_itemsTab,!_monsterTab);StyleShopTab(_monstersTab,_monsterTab);
             foreach(var product in _productPool.Values)if(product!=null)product.gameObject.SetActive(false);
-            int index=0;const float width=418,height=ProductHeight,gap=ProductGap;
+            int index=0;float width=418,height=_productHeight,gap=_productGap;
             if(_shop&&_monsterTab)
             {
                 var entries=new MonsterCodexIndex(_monsters,_maps,_session.Progress,_starter).Entries;
@@ -189,9 +209,10 @@ namespace Aevareth.UI
         {
             if(_scroll==null)return;
             bool selected=_item!=null||_monster!=null;
-            CommerceUi.Region((RectTransform)_scroll.transform,.045f,selected&&!UsesShopModal?_detail.anchorMax.y+.015f:.15f,.955f,_shop?.72f:.805f);
+            CommerceUi.Region((RectTransform)_scroll.transform,_listLeft,selected&&!UsesShopModal&&_inventoryModalRoot==null?_detail.anchorMax.y+.015f:_listBottom,_listRight,_shop?_shopListTop:_inventoryListTop);
             _detail.gameObject.SetActive(selected&&!UsesShopModal);
             if(_shopModalRoot!=null)_shopModalRoot.SetActive(selected&&UsesShopModal);
+            if(_inventoryModalRoot!=null)_inventoryModalRoot.SetActive(selected&&!_shop);
             foreach(var button in _list.GetComponentsInChildren<Button>())
             {
                 bool active=(_item!=null&&button.name=="CommerceItem_"+_item.Id)||(_monster!=null&&button.name=="ShopMonster_"+_monster.Id);
@@ -222,7 +243,7 @@ namespace Aevareth.UI
                 _shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0),"Detail");
             if(!UsesShopModal&&parent.Find("Detail Monster Element")!=null)
                 CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
-            BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();CommerceUi.Focus(_switch);});
+            BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();FocusDefault();});
             if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>CancelSelection());
             var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(_monster));artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
@@ -315,8 +336,8 @@ namespace Aevareth.UI
             if(success){AevarethUiRuntime.PlayCue("ui_purchase");_changed?.Invoke();ResetAfterWrite();}else{AevarethUiRuntime.PlayCue("sfx_shop_buy_reject");ShowDetail();}
         }
         private void ResetAfterWrite()
-        { _item=null;_monster=null;_confirmation=_targets=false;RefreshProducts();ShowDetail();CommerceUi.Focus(_switch); }
+        { _item=null;_monster=null;_confirmation=_targets=false;RefreshProducts();ShowDetail();FocusDefault(); }
         public bool CancelSelection()
-        { if(_item==null&&_monster==null)return false;if(_confirmation||_targets){_confirmation=_targets=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else CommerceUi.Focus(_switch);return true; }
+        { if(_item==null&&_monster==null)return false;if(_confirmation||_targets){_confirmation=_targets=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
     }
 }

@@ -31,8 +31,9 @@ namespace Aevareth.Tests.EditMode
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab");
             Assert.That(prefab,Is.Not.Null);
-            var button=prefab.GetComponentsInChildren<Button>(true).Single(item=>item.name=="Inventory Shop Switch");
-            Assert.That(((Image)button.targetGraphic).sprite,Is.SameAs(CommerceUiTheme.Load().Paper));
+            var buttons=prefab.GetComponentsInChildren<Button>(true).Where(item=>item.name=="Inventory Shop Switch").ToArray();
+            Assert.That(buttons,Has.Length.EqualTo(2));
+            foreach(var button in buttons)Assert.That(((Image)button.targetGraphic).sprite,Is.SameAs(CommerceUiTheme.Load().Paper));
             Assert.That(prefab.transform.Find("__EditorFirstSkinAuthored"),Is.Null,"Reusable prefabs keep their own authored style.");
         }
 
@@ -45,9 +46,9 @@ namespace Aevareth.Tests.EditMode
             {
                 var scene=EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/"+sceneName+".unity");
                 var host=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CommerceHost>(true)).Single();
-                var button=host.GetComponentsInChildren<Button>(true).Single(item=>item.name=="Inventory Shop Switch");
-                Assert.That(button.GetComponentInParent<CommerceHost>(true),Is.SameAs(host));
-                Assert.That(((Image)button.targetGraphic).sprite,Is.SameAs(CommerceUiTheme.Load().Paper));
+                var buttons=host.GetComponentsInChildren<Button>(true).Where(item=>item.name=="Inventory Shop Switch").ToArray();
+                Assert.That(buttons,Has.Length.EqualTo(2));
+                foreach(var button in buttons){Assert.That(button.GetComponentInParent<CommerceHost>(true),Is.SameAs(host));Assert.That(((Image)button.targetGraphic).sprite,Is.SameAs(CommerceUiTheme.Load().Paper));}
             }
             finally
             {

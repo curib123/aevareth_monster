@@ -125,10 +125,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(host.InventoryView.GetComponentsInChildren<Button>().Count(b=>b.name.StartsWith("ShopMonster_")),Is.GreaterThanOrEqualTo(50));
             Named(host.InventoryView.transform,"Shop Items Tab").onClick.Invoke();
             host.InventoryView.SelectItem(CommerceCatalog.Load().Items.First());Canvas.ForceUpdateCanvases();
-            var increase=Named(host.InventoryView.transform,"Increase Quantity");var decrease=Named(host.InventoryView.transform,"Decrease Quantity");
+            var increase=Named(host.transform,"Increase Quantity");var decrease=Named(host.transform,"Decrease Quantity");
             Assert.That(host.InventoryView.Quantity,Is.EqualTo(1));Assert.That(decrease.interactable,Is.False);
             increase.onClick.Invoke();Assert.That(host.InventoryView.Quantity,Is.EqualTo(2));
-            decrease=Named(host.InventoryView.transform,"Decrease Quantity");Assert.That(decrease.interactable,Is.True);
+            decrease=Named(host.transform,"Decrease Quantity");Assert.That(decrease.interactable,Is.True);
             decrease.onClick.Invoke();Assert.That(host.InventoryView.Quantity,Is.EqualTo(1));
             Assert.That(world.Progress.Coins,Is.EqualTo(coins),"Browsing/quantity controls cannot spend coins.");
             AssertPeersDoNotOverlap(host.InventoryView.transform);

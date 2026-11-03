@@ -22,7 +22,7 @@ namespace Aevareth.Tests.PlayMode
             _keyboard=InputSystem.AddDevice<Keyboard>();File.WriteAllText(WorldPath,"{\"version\":11,\"coins\":200}");yield return LoadScene(HomePath);
             var host=SceneComponent<CommerceHost>();string profile=File.ReadAllText(ProfilePath);var bag=Object.FindObjectsByType<CelestialHeader>().SelectMany(header=>header.GetComponentsInChildren<Button>()).Single(button=>button.name.EndsWith("Celestial Inventory Bag"));
             yield return Click(bag);Assert.That(host.IsOpen,Is.True);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.True);
-            yield return Click(ActiveCommerceButton("Inventory Shop Switch"));var item=CommerceCatalog.Load().Items.First();yield return Click(ActiveCommerceButton("CommerceItem_"+item.Id));yield return Click(ActiveCommerceButton("Increase Quantity"));
+            yield return Click(ActiveCommerceButton("Commerce Shop"));var item=CommerceCatalog.Load().Items.First();yield return Click(ActiveCommerceButton("CommerceItem_"+item.Id));yield return Click(ActiveCommerceButton("Increase Quantity"));
             int before=AppRoot.Instance.World.Progress.Coins;yield return Click(ActiveCommerceButton("Confirm Purchase"));Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(before));yield return Click(ActiveCommerceButton("Confirm Purchase"));
             Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(before-item.Price*2));Assert.That(AppRoot.Instance.World.Progress.GetItemCount(item.Id),Is.EqualTo(2));
             yield return UiAuditRecorder.Capture("commerce-home-confirmed-purchase");host.Close();yield return null;Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);Assert.That(ActiveCommerceButton("ExploreButton").interactable,Is.True);
@@ -42,7 +42,7 @@ namespace Aevareth.Tests.PlayMode
             var view=host.InventoryView;var world=AppRoot.Instance.World;int coins=world.Progress.Coins;
             foreach(bool shop in new[]{false,true})
             {
-                view.ShowShop(shop);yield return null;
+                if(shop)host.OpenShop();else host.OpenInventory();yield return null;view=host.InventoryView;
                 foreach(var item in prisms)
                 {
                     var card=view.GetComponentsInChildren<Button>().Single(button=>button.name=="CommerceItem_"+item.Id);
@@ -51,9 +51,9 @@ namespace Aevareth.Tests.PlayMode
                     var legacy=card.GetComponentInChildren<PrismIconGraphic>(true);
                     Assert.That(legacy==null||!legacy.gameObject.activeSelf,Is.True,item.Id);
                     view.SelectItem(item);yield return null;
-                    var detail=view.GetComponentsInChildren<Image>().Single(image=>image.name=="Detail Artwork");
+                    var detail=host.GetComponentsInChildren<Image>().Single(image=>image.name=="Detail Artwork");
                     Assert.That(detail.isActiveAndEnabled,Is.True,item.Id);Assert.That(detail.sprite,Is.SameAs(item.Icon),item.Id);
-                    Assert.That(view.GetComponentsInChildren<Text>().Single(text=>text.name=="Detail Effect").text,Is.EqualTo(item.Description),item.Id);
+                    Assert.That(host.GetComponentsInChildren<Text>().Single(text=>text.name=="Detail Effect").text,Is.EqualTo(item.Description),item.Id);
                     Assert.That(world.Progress.GetItemCount(item.Id),Is.EqualTo(1));
                 }
             }
@@ -77,7 +77,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(ActiveCommerceButton("CommerceItem_"+ItemIds.VitalDraught));yield return Click(ActiveCommerceButton("Choose Item Target"));yield return Click(ActiveCommerceButton("HealTarget_flampio"));
             var flampio=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(flampio),Is.EqualTo(28));
             Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught),Is.Zero);
-            yield return Click(ActiveCommerceButton("Inventory Shop Switch"));yield return Click(ActiveCommerceButton("Shop Monsters Tab"));
+            yield return Click(ActiveCommerceButton("Commerce Shop"));yield return Click(ActiveCommerceButton("Shop Monsters Tab"));
             host.InventoryView.SelectMonster(Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="aquafin"));yield return null;
             int coins=world.Progress.Coins;string active=world.Progress.ActiveMonsterId;yield return Click(ActiveCommerceButton("Confirm Purchase"));yield return Click(ActiveCommerceButton("Confirm Purchase"));
             Assert.That(world.Progress.Coins,Is.EqualTo(coins-250));Assert.That(world.Progress.GetMonsterLevel("aquafin"),Is.EqualTo(1));Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo(active));Assert.That(world.GetOwnedMonsters("flampio",Resources.FindObjectsOfTypeAll<MonsterDefinition>()).Any(m=>m.Id=="aquafin"),Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));

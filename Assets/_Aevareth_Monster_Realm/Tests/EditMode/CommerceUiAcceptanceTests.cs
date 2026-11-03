@@ -88,34 +88,21 @@ namespace Aevareth.Tests.EditMode
         {
             string before=File.ReadAllText(_path);View();Assert.That(_viewRoot.GetComponentsInChildren<Button>().Any(button=>button.name.StartsWith("CommerceItem_")),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
-        [Test] public void AuthoredCommerceSwitchShowsTheDestinationIconAndRetainsItsAction()
+        [Test] public void SeparateScreensKeepTheirLegacySwitchesHidden()
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/UI/CommerceShell.prefab");
-            Assert.That(prefab,Is.Not.Null);
-            _viewRoot=Object.Instantiate(prefab);
-            _view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single();
-            for(Transform current=_view.transform;current!=null;current=current.parent)current.gameObject.SetActive(true);
-            var bindings=new SerializedObject(_view);
-            var icon=(Image)bindings.FindProperty("_switchIcon").objectReferenceValue;
-            var shop=(Sprite)bindings.FindProperty("_shopIcon").objectReferenceValue;
-            var inventory=(Sprite)bindings.FindProperty("_inventoryIcon").objectReferenceValue;
-            var button=(Button)bindings.FindProperty("_switch").objectReferenceValue;
-            Assert.That(icon,Is.Not.Null);Assert.That(shop,Is.Not.Null);Assert.That(inventory,Is.Not.Null);
-            Assert.That(shop,Is.Not.SameAs(inventory));Assert.That(icon.transform.IsChildOf(button.transform),Is.True);
-            Assert.That(icon.raycastTarget,Is.False,"The existing button must receive the touch.");
-            string before=File.ReadAllText(_path);
-            _view.Open(_session,"leafkit",Array.Empty<MonsterDefinition>(),Array.Empty<MapDefinition>(),_catalog,_theme,null);
-            Assert.That(_view.IsShop,Is.False);Assert.That(icon.sprite,Is.SameAs(shop));
-            _view.ShowShop(true);
-            Assert.That(_view.IsShop,Is.True);Assert.That(icon.sprite,Is.SameAs(inventory));
-            button.onClick.Invoke();
-            Assert.That(_view.IsShop,Is.False);Assert.That(icon.sprite,Is.SameAs(shop));
-            Assert.That(File.ReadAllText(_path),Is.EqualTo(before),"Switching tabs must not write the save.");
+            var inventory=prefab.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null);
+            foreach(var view in new[]{inventory,inventory.DedicatedShop})
+            {
+                var fields=new SerializedObject(view);
+                var button=(Button)fields.FindProperty("_switch").objectReferenceValue;
+                Assert.That(button.gameObject.activeSelf,Is.False);
+            }
         }
         [Test] public void DisabledUnseenRareDoesNotRevealItsElementOrTypeInShopDetails()
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/UI/CommerceShell.prefab");
-            _viewRoot=Object.Instantiate(prefab);_view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single();
+            _viewRoot=Object.Instantiate(prefab);_view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null).DedicatedShop;
             for(Transform current=_view.transform;current!=null;current=current.parent)current.gameObject.SetActive(true);
             var rare=ScriptableObject.CreateInstance<MonsterDefinition>();
             rare.Id="unseen-rare";rare.DisplayName="Hidden rare";rare.Type=MonsterType.Rare;rare.Element=MapElement.Fire;
@@ -123,7 +110,7 @@ namespace Aevareth.Tests.EditMode
             {
                 _view.Open(_session,"leafkit",new[]{rare},Array.Empty<MapDefinition>(),_catalog,_theme,null);
                 _view.ShowShop(true);_view.SelectMonster(rare);
-                var sheet=(RectTransform)new SerializedObject(_view).FindProperty("_detailTemplate").objectReferenceValue;
+                var sheet=(RectTransform)new SerializedObject(_view).FindProperty("_shopModalSheet").objectReferenceValue;
                 var element=sheet.Find("Detail Monster Element").GetComponent<Image>();
                 var type=sheet.Find("Detail Monster Type").GetComponent<Image>();
                 Assert.That(sheet.Find("Detail Name").GetComponent<Text>().text,Is.EqualTo("???"));

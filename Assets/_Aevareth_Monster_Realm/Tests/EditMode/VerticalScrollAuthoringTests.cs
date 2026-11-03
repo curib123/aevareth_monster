@@ -22,7 +22,9 @@ namespace Aevareth.Tests.EditMode
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + path);
             Assert.That(prefab, Is.Not.Null, path);
-            Check(prefab.GetComponentsInChildren<ScrollRect>(true).Single(scroll => scroll.name == name));
+            var scrolls = prefab.GetComponentsInChildren<ScrollRect>(true).Where(scroll => scroll.name == name).ToArray();
+            Assert.That(scrolls, Is.Not.Empty);
+            foreach (var scroll in scrolls) Check(scroll);
         }
 
         [Test]

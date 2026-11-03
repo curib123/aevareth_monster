@@ -83,7 +83,7 @@ namespace Aevareth.Editor
                 };
                 host.Preview(session,profile,0);capture("inventory-list");
                 host.InventoryView.SelectItem(heal);capture("inventory-heal");
-                var chooseTarget=host.InventoryView.GetComponentsInChildren<Button>(true).Single(button=>button.name=="Choose Item Target");
+                var chooseTarget=host.GetComponentsInChildren<Button>(true).Single(button=>button.name=="Choose Item Target"&&button.gameObject.activeInHierarchy);
                 if(!chooseTarget.gameObject.activeInHierarchy||!chooseTarget.interactable)
                     throw new InvalidOperationException("The healing target picker is unavailable in the preview.");
                 chooseTarget.onClick.Invoke();capture("inventory-heal-targets");

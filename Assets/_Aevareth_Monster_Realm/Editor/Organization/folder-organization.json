@@ -27,6 +27,13 @@
       "replacement": "Editor/Monsters/MonsterViewAuthoring.cs",
       "reason": "New screens must use the shared Codex monster view rather than recreate the retired training modal.",
       "retainedFor": "Legacy editor and test compatibility until those references are migrated; do not call from screen builders."
+    },
+    {
+      "asset": "Art/UI/Generated/Panels/wayfarer_shop_panel.png",
+      "guid": "d56211113a20c884393de11ab9ec3626",
+      "replacement": "Art/UI/Generated/Panels/merchant_stall_panel.png",
+      "reason": "The separate merchant stall replaces the former shared Wayfarer shop backdrop.",
+      "retainedFor": "The explicit earlier Shop authoring tool still references this artwork; retain until that compatibility path is retired."
     }
   ]
 }

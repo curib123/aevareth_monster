@@ -138,6 +138,97 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Aevareth/Project/Author Separate Commerce Screens")]
+        public static void AuthorSeparateCommerceScreens()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            Sprite ImportPanel(string name)
+            {
+                string path = Root + "/Art/UI/Generated/Panels/" + name + ".png";
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) throw new InvalidOperationException("Missing panel " + path);
+                importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true; importer.maxTextureSize = 2048; importer.SaveAndReimport();
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+            var inventoryArt = ImportPanel("traveler_inventory_panel");
+            var shopArt = ImportPanel("merchant_stall_panel");
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var inventory = root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                var inv = new SerializedObject(inventory);
+                if (inv.FindProperty("_dedicatedShop").objectReferenceValue != null) throw new InvalidOperationException("Separate pages already exist.");
+                var frame = inventory.transform.parent;
+                var shop = Object.Instantiate(inventory.gameObject, frame, false).GetComponent<InventoryShopView>();
+                shop.name = "Shop Screen"; shop.gameObject.SetActive(false);
+                var shopFields = new SerializedObject(shop);
+                var oldBackdrop = (GameObject)inv.FindProperty("_shopBackdrop").objectReferenceValue;
+                var shopBackdrop = (GameObject)shopFields.FindProperty("_shopBackdrop").objectReferenceValue;
+                if (oldBackdrop == null || shopBackdrop == null) throw new InvalidOperationException("Existing commerce art socket is missing.");
+                inventory.name = "Inventory Screen";
+                oldBackdrop.name = "Traveler Inventory Panel"; oldBackdrop.GetComponent<Image>().sprite = inventoryArt;
+                shopBackdrop.name = "Merchant Stall Panel"; shopBackdrop.GetComponent<Image>().sprite = shopArt;
+                inv.FindProperty("_inventoryBackdrop").objectReferenceValue = oldBackdrop;
+                inv.FindProperty("_shopBackdrop").objectReferenceValue = null;
+                inv.FindProperty("_dedicatedShop").objectReferenceValue = shop;
+                inv.FindProperty("_shopModalRoot").objectReferenceValue = null;
+                inv.FindProperty("_shopModalSheet").objectReferenceValue = null;
+                inv.FindProperty("_shopModalStatus").objectReferenceValue = null;
+                shopFields.FindProperty("_dedicatedShop").objectReferenceValue = null;
+                shopFields.FindProperty("_inventoryBackdrop").objectReferenceValue = null;
+                shopFields.FindProperty("_inventoryModalRoot").objectReferenceValue = null;
+                var overlay = CommerceUi.Rect("Inventory Item Overlay", frame);
+                var dim = overlay.gameObject.AddComponent<Image>(); dim.color = new Color(.025f,.035f,.03f,.74f); dim.raycastTarget = true;
+                var detail = (RectTransform)inv.FindProperty("_detail").objectReferenceValue;
+                detail.SetParent(overlay, false); CommerceUi.Region(detail, .07f,.19f,.93f,.81f);
+                overlay.gameObject.SetActive(false);
+                inv.FindProperty("_inventoryModalRoot").objectReferenceValue = overlay.gameObject;
+                foreach (var fields in new[] { inv, shopFields })
+                {
+                    var toggle = (Button)fields.FindProperty("_switch").objectReferenceValue;
+                    toggle.gameObject.SetActive(false);
+                    var title = (Text)fields.FindProperty("_title").objectReferenceValue;
+                    CommerceUi.Region(title.rectTransform,.11f,.82f,.82f,.90f);
+                    title.alignment = TextAnchor.MiddleCenter;
+                    fields.FindProperty("_productHeight").floatValue = 240f;
+                    fields.FindProperty("_productGap").floatValue = 14f;
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                }
+                ((RectTransform)shopFields.FindProperty("_page").objectReferenceValue).name = "Shop Catalog";
+                var originalTitleBacking = inventory.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Commerce Title Backing");
+                var shopTitleBacking = shop.transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Commerce Title Backing");
+                if (originalTitleBacking != null) CommerceUi.Region((RectTransform)originalTitleBacking,.08f,.82f,.85f,.90f);
+                if (shopTitleBacking != null) CommerceUi.Region((RectTransform)shopTitleBacking,.08f,.82f,.85f,.90f);
+                overlay.SetAsLastSibling();
+                var shopModal = (GameObject)shopFields.FindProperty("_shopModalRoot").objectReferenceValue;
+                if (shopModal != null) shopModal.transform.SetAsLastSibling();
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null) throw new InvalidOperationException("Could not save commerce screens.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Finish Separate Commerce Layout")]
+        public static void FinishSeparateCommerceLayout()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes(); Guard(allowScopedSession: true);
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var inventory = root.GetComponentsInChildren<InventoryShopView>(true).Single(view => view.DedicatedShop != null);
+                var shop = inventory.DedicatedShop;
+                shop.transform.SetSiblingIndex(inventory.transform.GetSiblingIndex() + 1);
+                var fields = new SerializedObject(inventory);
+                var detail = (RectTransform)fields.FindProperty("_detail").objectReferenceValue;
+                CommerceUi.Region(detail, .07f, .235f, .93f, .765f);
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null) throw new InvalidOperationException("Could not save commerce layout.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         internal static Sprite ImportHeaderIcon(string name)
         {
             string path = Root + "/Art/UI/Generated/Icons/Navigation/" + name + ".png";
