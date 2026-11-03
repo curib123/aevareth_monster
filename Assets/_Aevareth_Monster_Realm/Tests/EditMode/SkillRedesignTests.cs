@@ -81,16 +81,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(path), Does.Contain("future-skill"));
             Assert.That(new WorldSession(path).Progress.GetKnownSkillIds(_monster), Does.Not.Contain("future-skill"));
         }
-        [Test] public void EveryAuthoredSkillHasAnArenaAnticipationLayerWhichClearsOnReset()
-        {
-            var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
-            foreach (BattleSkill skill in BattleSkills.All)
-            {
-                var prefab = catalog.Find(skill.Id);
-                Assert.That(prefab, Is.Not.Null, skill.Id);
-                Assert.That(prefab.transform.Find("Arena Anticipation"), Is.Not.Null, skill.Id);
-            }
-        }
         [Test] public void ChangingBaseStatsNeverRerollsAnAlreadyPersistedStartingLoadout()
         {
             _monster.Attack = 1; _monster.Defence = 0;

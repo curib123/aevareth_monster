@@ -107,13 +107,8 @@ namespace Aevareth.UI
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
-            // Only a slow two-pixel drift; no opacity pulses, strobes, lights, actor tints or global flash.
-            float hitAge = Time.unscaledTime - _lastHitTime;
-            float reaction = hitAge >= 0f && hitAge < .25f ? (1f - hitAge / .25f) * 4f : 0f;
-            float phase = reducedMotion || reducedFlash ? 0 : Mathf.Sin(time * 1.15f) * 2f + reaction;
-            bool quiet = reducedFlash;
-            if (Mathf.Abs(phase - _phase) < .15f && quiet == _quiet) return;
-            _phase = phase; _quiet = quiet; SetVerticesDirty();
+            if (_phase == 0f && _quiet == reducedFlash) return;
+            _phase = 0f; _quiet = reducedFlash; SetVerticesDirty();
         }
 
         public void ClearStatus()
@@ -130,63 +125,7 @@ namespace Aevareth.UI
             Color ink = new Color(.025f, .065f, .065f, .86f);
             Quad(mesh, _badge + new Vector2(-48, -15), _badge + new Vector2(48, 15), ink);
             Stroke(mesh, _badge + new Vector2(-45, -14), _badge + new Vector2(45, -14), 1.3f, _accent);
-            float r = _radius + _phase;
-            if (_shield || _status == StatusKind.Guard)
-            {
-                // A hollow faceted aegis leaves the monster silhouette readable.
-                Vector2 previous = new Vector2(-r, 10);
-                for (int i = 1; i <= 6; i++)
-                {
-                    float angle = Mathf.PI - i * Mathf.PI / 6;
-                    Vector2 next = new Vector2(Mathf.Cos(angle) * r, 10 + Mathf.Sin(angle) * 110f);
-                    Stroke(mesh, previous, next, _shield ? 3f : 1.8f, faint); previous = next;
-                }
-                if (_shield) Stroke(mesh, new Vector2(-r, 10), new Vector2(r, 10), 1.3f, faint);
-            }
-            else if (_status == StatusKind.Empower)
-            {
-                for (int side = -1; side <= 1; side += 2)
-                    for (int i = 0; i < 3; i++)
-                    {
-                        var top = new Vector2(side * (r - 12), 28 + i * 23 + _phase);
-                        Stroke(mesh, top + new Vector2(-9, -10), top, 2.8f, faint);
-                        Stroke(mesh, top, top + new Vector2(9, -10), 2.8f, faint);
-                    }
-            }
-            else if (_status == StatusKind.Focus)
-            {
-                for (int side = -1; side <= 1; side += 2)
-                {
-                    var center = new Vector2(side * (r - 7), 70 + _phase);
-                    Diamond(mesh, center, 11, faint);
-                    Stroke(mesh, center + Vector2.down * 19, center + Vector2.up * 19, 1.4f, faint);
-                }
-            }
-            else if (_status == StatusKind.Poison)
-            {
-                for (int side = -1; side <= 1; side += 2)
-                    for (int i = 0; i < 3; i++)
-                        Diamond(mesh, new Vector2(side * (r - i * 6), 21 + i * 20 + _phase), 4 + i, faint);
-            }
-            else
-            {
-                // Downward bindings versus broken armor wedges distinguish offence and defence loss.
-                for (int side = -1; side <= 1; side += 2)
-                    for (int i = 0; i < 3; i++)
-                    {
-                        var center = new Vector2(side * (r - 6), 25 + i * 22 - _phase);
-                        if (_status == StatusKind.Sunder)
-                        {
-                            Stroke(mesh, center + new Vector2(-8, 8), center + new Vector2(2, 1), 3, faint);
-                            Stroke(mesh, center + new Vector2(-2, -2), center + new Vector2(9, -10), 3, faint);
-                        }
-                        else
-                        {
-                            Stroke(mesh, center + new Vector2(-9, 9), center, 2.6f, faint);
-                            Stroke(mesh, center, center + new Vector2(9, 9), 2.6f, faint);
-                        }
-                    }
-            }
+
         }
 
         private static string Name(StatusKind status)

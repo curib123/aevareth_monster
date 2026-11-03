@@ -1,4 +1,6 @@
-# Skill presentation QA evidence
+# Historical skill presentation QA evidence
+
+The cast visuals documented below were removed on 2026-11-03. This record is historical and does not describe the current build; see [Battle skills](battle-skills.md) for the retained gameplay rules.
 
 Captured: 2026-11-02 using Unity 6000.5.6f1 in this checkout.
 

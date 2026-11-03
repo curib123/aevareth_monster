@@ -177,7 +177,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void HitMarkersReactAtContactWithoutRevealingFutureCounters()
+        public void HitMarkersRemainStillWithoutRevealingFutureCounters()
         {
             var skill=BattleSkills.Find("grass-earthguard");var battle=Battle(playerSkill:skill);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
@@ -186,7 +186,7 @@ namespace Aevareth.Tests.EditMode
             _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original),"An enemy attack does not spend the player's offensive buff.");
             _view.ReactToHit(false,1,0);marker.Sample(1f,false,false);
-            Assert.That(StatusVertices(marker),Is.Not.EqualTo(original),"The caster's qualifying hit animates its marker at contact.");
+            Assert.That(StatusVertices(marker),Is.EqualTo(original),"The status marker stays still when the caster hits.");
             Assert.That(marker.CounterText,Is.EqualTo(before),"The future atomic snapshot stays hidden until the action boundary.");
             marker.Sample(1f,true,true);var quiet=StatusVertices(marker);
             _view.ReactToHit(false,1,0);marker.Sample(1f,true,true);
@@ -194,7 +194,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ShieldMarkerReactsOnlyToAnAbsorbedHitOrShatter()
+        public void ShieldMarkerRemainsStillAfterAnAbsorbedHit()
         {
             var skill=BattleSkills.Find("fire-ash-renewal");var battle=Battle(playerSkill:skill);
             Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
@@ -203,7 +203,7 @@ namespace Aevareth.Tests.EditMode
             _view.ReactToHit(true,1,0);marker.Sample(1f,false,false);
             Assert.That(StatusVertices(marker),Is.EqualTo(original));
             _view.ReactToHit(true,0,1);marker.Sample(1f,false,false);
-            Assert.That(StatusVertices(marker),Is.Not.EqualTo(original));
+            Assert.That(StatusVertices(marker),Is.EqualTo(original));
             Assert.That(marker.CounterText,Is.EqualTo(before));
         }
 

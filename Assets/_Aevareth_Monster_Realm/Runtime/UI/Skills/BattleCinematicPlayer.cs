@@ -467,6 +467,14 @@ namespace Aevareth.UI
         private static Vector2 Center(Image image, BattleStageLayout layout) => layout != null ?
             layout.VisualCenter(image) : image.rectTransform.anchoredPosition + Vector2.up * 100f;
 
+        public void PlaySkillCue(BattleSkill skill, int phase, bool critical = false)
+        {
+            if (skill == null || _catalog == null || phase < 0 || phase > 4) return;
+            var presentation = _catalog.Find(skill.Id);
+            if (presentation == null) return;
+            PlayCue(phase == 4 ? presentation.RecoveryCue : presentation.Cue(phase), skill, phase, critical);
+        }
+
         private void PlayCue(AudioClip clip, BattleSkill skill, int phase, bool critical)
         {
             if (_muted || _audio == null || clip == null) return;

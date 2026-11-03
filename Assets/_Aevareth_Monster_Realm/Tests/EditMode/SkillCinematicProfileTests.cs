@@ -185,29 +185,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(JsonUtility.ToJson(UnityEngine.Random.state), Is.EqualTo(JsonUtility.ToJson(random)));
         }
 
-        [Test] public void AuthoredCameraFollowsReleaseAndMirrorsWithoutMovingForReducedMotion()
-        {
-            int following = 0;
-            foreach (var skill in BattleSkills.All)
-            {
-                var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ElementalSkillAssetBuilder.PrefabRoot + "/" + skill.Id + ".prefab");
-                var profile = prefab.CinematicProfile;
-                var early = profile.Sample(.29f, false, false, false, false);
-                var later = profile.Sample(.51f, false, false, false, false);
-                var enemy = profile.Sample(.51f, true, false, false, false);
-                Assert.That(enemy.Pan.x, Is.EqualTo(-later.Pan.x).Within(.0001f), skill.Id);
-                Assert.That(enemy.Pan.y, Is.EqualTo(later.Pan.y).Within(.0001f), skill.Id);
-                if (Mathf.Abs(early.Pan.x) > .1f)
-                {
-                    Assert.That(Mathf.Abs(later.Pan.x), Is.LessThan(Mathf.Abs(early.Pan.x)), skill.Id);
-                    following++;
-                }
-                var quiet = profile.Sample(.29f, false, false, true, true);
-                Assert.That(quiet.Pan, Is.EqualTo(Vector2.zero));
-                Assert.That(quiet.CutInFlow, Is.Zero);
-            }
-            Assert.That(following, Is.GreaterThan(100), "Existing authored profiles should visibly follow the release.");
-        }
 
         [Test] public void CutInSideStreaksMoveAndRemainStillWithReducedMotion()
         {
@@ -237,17 +214,6 @@ namespace Aevareth.Tests.EditMode
             finally { UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(mesh); }
         }
 
-        [Test] public void AuthoredPrefabsCarryProfilesAndKeepTheMonsterReferenceTransient()
-        {
-            foreach (var skill in BattleSkills.All)
-            {
-                var prefab = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(ElementalSkillAssetBuilder.PrefabRoot + "/" + skill.Id + ".prefab");
-                Assert.That(prefab.CinematicProfile, Is.Not.Null, skill.Id);
-                Assert.That(prefab.CinematicProfile.DesignKey, Does.StartWith(skill.Id + "/"));
-                Assert.That(prefab.CinematicCutIn.CasterPortrait.sprite, Is.Null, "A shared skill must not depend on one monster.");
-                Assert.That(prefab.CinematicCutIn.raycastTarget, Is.False);
-            }
-        }
 
         [Test] public void StandaloneCutInKeepsBothDirectionsInsideStageAndReleasesCasterOnDisable()
         {

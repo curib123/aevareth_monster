@@ -439,51 +439,17 @@ namespace Aevareth.UI
         private IEnumerator AnimateResolvedSkill(BattleSkill skill, Image caster, Image target,
             bool enemyCaster, int damage, bool critical, int playerHp, int enemyHp)
         {
-            bool updated = false;
-            if (_cinematicPlayer != null)
-            {
-                IEnumerator cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout,
-                    enemyCaster, damage, critical);
-                try
-                {
-                    while (cast.MoveNext())
-                    {
-                        if (!updated && _cinematicPlayer.HasImpacted)
-                        {
-                            updated = true;
-                            ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
-                            SetDisplayedHp(playerHp, enemyHp);
-                        }
-                        yield return cast.Current;
-                    }
-                }
-                finally { (cast as IDisposable)?.Dispose(); }
-            }
-            else
-            {
-                // Legacy scenes retain a complete presentation until explicitly rebuilt.
-                float elapsed = 0f;
-                const float duration = 1.1f;
-                bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
-                Vector2 from = VisualCenter(caster, enemyCaster ? _enemyOrigin : _playerOrigin);
-                Vector2 to = self ? from : VisualCenter(target, enemyCaster ? _playerOrigin : _enemyOrigin);
-                while (elapsed < duration)
-                {
-                    float time = Mathf.Clamp01(elapsed / duration);
-                    if (_skillEffect != null) _skillEffect.Present(skill.Element, skill.Kind, from, to, time,
-                        skill.PowerPercent, ReducedMotion, damage == 0 && !self);
-                    if (!updated && time >= BattleCinematicPlayer.ContactTime)
-                    {
-                        updated = true;
-                        ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
-                        SetDisplayedHp(playerHp, enemyHp);
-                    }
-                    elapsed += Time.unscaledDeltaTime;
-                    yield return null;
-                }
-                if (_skillEffect != null) _skillEffect.ResetEffect();
-            }
-            if (!updated) { ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter); SetDisplayedHp(playerHp, enemyHp); }
+            // Preserve a readable turn cadence while combat resolves without cast effects.
+            _cinematicPlayer?.PlaySkillCue(skill, 0);
+            yield return new WaitForSecondsRealtime(.2f);
+            _cinematicPlayer?.PlaySkillCue(skill, 1);
+            yield return new WaitForSecondsRealtime(.35f);
+            _cinematicPlayer?.PlaySkillCue(skill, damage <= 0 && skill.PowerPercent > 0 ? 3 : 2, critical);
+            ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
+            SetDisplayedHp(playerHp, enemyHp);
+            yield return new WaitForSecondsRealtime(.3f);
+            _cinematicPlayer?.PlaySkillCue(skill, 4);
+            yield return new WaitForSecondsRealtime(.25f);
         }
 
         private void ReactToHit(bool enemyCaster, int damage, bool shieldShattered = false)
