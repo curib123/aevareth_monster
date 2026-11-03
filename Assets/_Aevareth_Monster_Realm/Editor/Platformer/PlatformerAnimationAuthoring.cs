@@ -160,7 +160,35 @@ namespace Aevareth.Editor
                 .Concat(ImportSheet(Art + id + "-platformer-reactions.png", 260f, reactions, true)).ToArray();
         }
 
-        private static Sprite[] ImportSheet(string path, float pixelsPerUnit, Frame[] frames, bool compressed)
+        [MenuItem("Tools/Aevareth/Project/Apply Chibi Walk Poses")]
+        public static void ApplyChibiWalkPoses()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            foreach (var item in new[] { ("wanderer", 496f, 139f), ("wayfarer", 552f, 106f) })
+            {
+                string path = Art + item.Item1 + "-walk-cycle.png";
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var frames = Enumerable.Range(0, 4).Select(i => new Frame
+                {
+                    Name = "WalkCycle" + i,
+                    Rect = new Rect(i * 543, 0, 543, 724),
+                    Pivot = new Vector2(.5f, item.Item3 / 724f)
+                }).ToArray();
+                var sprites = ImportSheet(path, item.Item2 / 1.8f, frames, false, 4096);
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(Output + "/" + item.Item1 + "/Walk.anim");
+                if (clip == null) throw new InvalidOperationException("Missing walk clip for " + item.Item1);
+                var keys = new ObjectReferenceKeyframe[5];
+                for (int i = 0; i < keys.Length; i++)
+                    keys[i] = new ObjectReferenceKeyframe { time = i * .12f, value = sprites[i % 4] };
+                AnimationUtility.SetObjectReferenceCurve(clip,
+                    EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"), keys);
+                EditorUtility.SetDirty(clip);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static Sprite[] ImportSheet(string path, float pixelsPerUnit, Frame[] frames, bool compressed, int maxSize = 2048)
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("Missing character artwork: " + path);
@@ -170,7 +198,7 @@ namespace Aevareth.Editor
             importer.mipmapEnabled = false;
             importer.isReadable = false;
             importer.alphaIsTransparency = true;
-            importer.maxTextureSize = 2048;
+            importer.maxTextureSize = maxSize;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.textureCompression = compressed ? TextureImporterCompression.Compressed : TextureImporterCompression.Uncompressed;
             importer.filterMode = FilterMode.Bilinear;

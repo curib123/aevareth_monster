@@ -1,0 +1,963 @@
+fileFormatVersion: 2
+guid: 1dfe393be5e1ef943872f13c8d018211
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 933219068699401100
+    second: wayfarer-walk-cycle_0
+  - first:
+      213: -5909490694704822737
+    second: wayfarer-walk-cycle_1
+  - first:
+      213: 5551870013761293846
+    second: wayfarer-walk-cycle_2
+  - first:
+      213: 559911239934549038
+    second: wayfarer-walk-cycle_3
+  - first:
+      213: -4890397789815719606
+    second: wayfarer-walk-cycle_4
+  - first:
+      213: -8557689510277539207
+    second: wayfarer-walk-cycle_5
+  - first:
+      213: 5080400211151233692
+    second: wayfarer-walk-cycle_6
+  - first:
+      213: 1110154498631009567
+    second: wayfarer-walk-cycle_7
+  - first:
+      213: 369851585925868030
+    second: wayfarer-walk-cycle_8
+  - first:
+      213: 4185868681501076592
+    second: wayfarer-walk-cycle_9
+  - first:
+      213: 6301540022495480067
+    second: wayfarer-walk-cycle_10
+  - first:
+      213: 8243706275153517248
+    second: wayfarer-walk-cycle_11
+  - first:
+      213: -8728926391202478077
+    second: wayfarer-walk-cycle_12
+  - first:
+      213: -3352657064190832286
+    second: wayfarer-walk-cycle_13
+  - first:
+      213: -4307099873533920983
+    second: wayfarer-walk-cycle_14
+  - first:
+      213: 1060846315099514124
+    second: wayfarer-walk-cycle_15
+  - first:
+      213: 4670944619061906263
+    second: wayfarer-walk-cycle_16
+  - first:
+      213: 5599298146761054146
+    second: wayfarer-walk-cycle_17
+  - first:
+      213: -5084887750794441005
+    second: wayfarer-walk-cycle_18
+  - first:
+      213: 7456425400453064282
+    second: wayfarer-walk-cycle_19
+  - first:
+      213: -5438812915924708414
+    second: wayfarer-walk-cycle_20
+  - first:
+      213: 3699346432861178217
+    second: wayfarer-walk-cycle_21
+  - first:
+      213: 173618096169928295
+    second: wayfarer-walk-cycle_22
+  - first:
+      213: 3654090133823624670
+    second: wayfarer-walk-cycle_23
+  - first:
+      213: 4821751448146371784
+    second: wayfarer-walk-cycle_24
+  - first:
+      213: -8378931687292095395
+    second: wayfarer-walk-cycle_25
+  - first:
+      213: -4337828371582913419
+    second: wayfarer-walk-cycle_26
+  - first:
+      213: -8049131880611047169
+    second: wayfarer-walk-cycle_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 306.6667
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 560
+        height: 684
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bd27f6cc573fc00800000000000000
+      internalID: 933219068699401100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_1
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 37
+        width: 482
+        height: 665
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2684a2e5854dfda0800000000000000
+      internalID: -5909490694704822737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_2
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 17
+        width: 562
+        height: 669
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e8269cc543c0d40800000000000000
+      internalID: 5551870013761293846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_3
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 15
+        width: 516
+        height: 671
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c1c026e4435c700800000000000000
+      internalID: 559911239934549038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_4
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 657
+        width: 68
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49bdafde11d12cb0800000000000000
+      internalID: -4890397789815719606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_5
+      rect:
+        serializedVersion: 2
+        x: 2093
+        y: 661
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a12d12bbafc3980800000000000000
+      internalID: -8557689510277539207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_6
+      rect:
+        serializedVersion: 2
+        x: 2089
+        y: 632
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c922d7e2315318640800000000000000
+      internalID: 5080400211151233692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_7
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 589
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1504b872af086f00800000000000000
+      internalID: 1110154498631009567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_8
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 186
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9e9bece0af12500800000000000000
+      internalID: 369851585925868030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_9
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 63
+        width: 32
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ced4d5361371a30800000000000000
+      internalID: 4185868681501076592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_10
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 75
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30900c27341937750800000000000000
+      internalID: 6301540022495480067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_11
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 101
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca1f232e27876270800000000000000
+      internalID: 8243706275153517248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_12
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 95
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30808dde1bf9cd680800000000000000
+      internalID: -8728926391202478077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_13
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 65
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261933bc928f871d0800000000000000
+      internalID: -3352657064190832286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_14
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 78
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92971e92c7b1a34c0800000000000000
+      internalID: -4307099873533920983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_15
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 87
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05e9cc5a12e8be00800000000000000
+      internalID: 1060846315099514124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_16
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 79
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b05b0226782d040800000000000000
+      internalID: 4670944619061906263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_17
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 75
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c712358ff3b4bd40800000000000000
+      internalID: 5599298146761054146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_18
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 71
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de89231889de69b0800000000000000
+      internalID: -5084887750794441005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_19
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 63
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a566438556b8a7760800000000000000
+      internalID: 7456425400453064282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_20
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 55
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3508218747584b0800000000000000
+      internalID: -5438812915924708414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_21
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 65
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9698ccf0bf7b65330800000000000000
+      internalID: 3699346432861178217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_22
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 55
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766c9c41db0d86200800000000000000
+      internalID: 173618096169928295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_23
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 57
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed511d3dd9fe5b230800000000000000
+      internalID: 3654090133823624670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_24
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 31
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c46df5356d4ae240800000000000000
+      internalID: 4821751448146371784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_25
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 15
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54b0bd160e08bb80800000000000000
+      internalID: -8378931687292095395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_26
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 17
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 574703f2410fcc3c0800000000000000
+      internalID: -4337828371582913419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wayfarer-walk-cycle_27
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 19
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff818e1633dbb4090800000000000000
+      internalID: -8049131880611047169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14640884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1572199dbc0cbc2418ed70de5f531ff7
+      internalID: 1793832230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14640884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c129cd77ea0a0c1498b78000d8c05850
+      internalID: 2064474682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle2
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14640884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69fd33a0753630a43a81e8e4e6d3cbef
+      internalID: 1197822064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle3
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.14640884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a9d0b8ec1fca234f8e66f6b4dd26622
+      internalID: 798617075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3f8fa427526d5a44ca87ef0c65cc1a14
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Platformer_WalkCycle0: 1793832230
+      Platformer_WalkCycle1: 2064474682
+      Platformer_WalkCycle2: 1197822064
+      Platformer_WalkCycle3: 798617075
+      wayfarer-walk-cycle_0: 933219068699401100
+      wayfarer-walk-cycle_1: -5909490694704822737
+      wayfarer-walk-cycle_10: 6301540022495480067
+      wayfarer-walk-cycle_11: 8243706275153517248
+      wayfarer-walk-cycle_12: -8728926391202478077
+      wayfarer-walk-cycle_13: -3352657064190832286
+      wayfarer-walk-cycle_14: -4307099873533920983
+      wayfarer-walk-cycle_15: 1060846315099514124
+      wayfarer-walk-cycle_16: 4670944619061906263
+      wayfarer-walk-cycle_17: 5599298146761054146
+      wayfarer-walk-cycle_18: -5084887750794441005
+      wayfarer-walk-cycle_19: 7456425400453064282
+      wayfarer-walk-cycle_2: 5551870013761293846
+      wayfarer-walk-cycle_20: -5438812915924708414
+      wayfarer-walk-cycle_21: 3699346432861178217
+      wayfarer-walk-cycle_22: 173618096169928295
+      wayfarer-walk-cycle_23: 3654090133823624670
+      wayfarer-walk-cycle_24: 4821751448146371784
+      wayfarer-walk-cycle_25: -8378931687292095395
+      wayfarer-walk-cycle_26: -4337828371582913419
+      wayfarer-walk-cycle_27: -8049131880611047169
+      wayfarer-walk-cycle_3: 559911239934549038
+      wayfarer-walk-cycle_4: -4890397789815719606
+      wayfarer-walk-cycle_5: -8557689510277539207
+      wayfarer-walk-cycle_6: 5080400211151233692
+      wayfarer-walk-cycle_7: 1110154498631009567
+      wayfarer-walk-cycle_8: 369851585925868030
+      wayfarer-walk-cycle_9: 4185868681501076592
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

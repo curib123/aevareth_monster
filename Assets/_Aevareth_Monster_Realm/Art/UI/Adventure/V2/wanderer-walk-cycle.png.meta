@@ -1,0 +1,2211 @@
+fileFormatVersion: 2
+guid: 30061459024d6924490a218aeb33ea7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2385914339622818891
+    second: wanderer-walk-cycle_0
+  - first:
+      213: 309093059622008599
+    second: wanderer-walk-cycle_1
+  - first:
+      213: 3981651702278509050
+    second: wanderer-walk-cycle_2
+  - first:
+      213: 234957233658901756
+    second: wanderer-walk-cycle_3
+  - first:
+      213: -5864814879156265944
+    second: wanderer-walk-cycle_4
+  - first:
+      213: -5022858305131943085
+    second: wanderer-walk-cycle_5
+  - first:
+      213: 8154674573680612168
+    second: wanderer-walk-cycle_6
+  - first:
+      213: -1087331388255283216
+    second: wanderer-walk-cycle_7
+  - first:
+      213: 9156688235779845276
+    second: wanderer-walk-cycle_8
+  - first:
+      213: -6278772598808132000
+    second: wanderer-walk-cycle_9
+  - first:
+      213: -9035493405927347125
+    second: wanderer-walk-cycle_10
+  - first:
+      213: 7363622689451764705
+    second: wanderer-walk-cycle_11
+  - first:
+      213: 1504750877258095549
+    second: wanderer-walk-cycle_12
+  - first:
+      213: 2417041410470549173
+    second: wanderer-walk-cycle_13
+  - first:
+      213: 3181201588006403116
+    second: wanderer-walk-cycle_14
+  - first:
+      213: -1777657438240948869
+    second: wanderer-walk-cycle_15
+  - first:
+      213: 6313340924991924940
+    second: wanderer-walk-cycle_16
+  - first:
+      213: 934998752871128365
+    second: wanderer-walk-cycle_17
+  - first:
+      213: 4304669397717365411
+    second: wanderer-walk-cycle_18
+  - first:
+      213: 4771397174189986435
+    second: wanderer-walk-cycle_19
+  - first:
+      213: -6887842284449083964
+    second: wanderer-walk-cycle_20
+  - first:
+      213: 7225903821371381128
+    second: wanderer-walk-cycle_21
+  - first:
+      213: 7765657678975260500
+    second: wanderer-walk-cycle_22
+  - first:
+      213: 6333908099930910906
+    second: wanderer-walk-cycle_23
+  - first:
+      213: -6761914839887817208
+    second: wanderer-walk-cycle_24
+  - first:
+      213: -6413907193461001604
+    second: wanderer-walk-cycle_25
+  - first:
+      213: -7458783831891121888
+    second: wanderer-walk-cycle_26
+  - first:
+      213: -7504990949731169978
+    second: wanderer-walk-cycle_27
+  - first:
+      213: -18024776472353883
+    second: wanderer-walk-cycle_28
+  - first:
+      213: 1838477092395062517
+    second: wanderer-walk-cycle_29
+  - first:
+      213: -7098637893725259323
+    second: wanderer-walk-cycle_30
+  - first:
+      213: 6172600643656866521
+    second: wanderer-walk-cycle_31
+  - first:
+      213: 6961811815581064802
+    second: wanderer-walk-cycle_32
+  - first:
+      213: -2229518675114458042
+    second: wanderer-walk-cycle_33
+  - first:
+      213: 3734775538387890253
+    second: wanderer-walk-cycle_34
+  - first:
+      213: 3816113794104881101
+    second: wanderer-walk-cycle_35
+  - first:
+      213: 835716694423173872
+    second: wanderer-walk-cycle_36
+  - first:
+      213: 7050229274173210495
+    second: wanderer-walk-cycle_37
+  - first:
+      213: 556328729301438493
+    second: wanderer-walk-cycle_38
+  - first:
+      213: -5882616264791943282
+    second: wanderer-walk-cycle_39
+  - first:
+      213: 1783250531247437790
+    second: wanderer-walk-cycle_40
+  - first:
+      213: -3858119068519409266
+    second: wanderer-walk-cycle_41
+  - first:
+      213: -1279118850078285209
+    second: wanderer-walk-cycle_42
+  - first:
+      213: 7044148474606875276
+    second: wanderer-walk-cycle_43
+  - first:
+      213: 693407029610557540
+    second: wanderer-walk-cycle_44
+  - first:
+      213: -3816641509629680146
+    second: wanderer-walk-cycle_45
+  - first:
+      213: 5178383480025464964
+    second: wanderer-walk-cycle_46
+  - first:
+      213: -4861222533494210013
+    second: wanderer-walk-cycle_47
+  - first:
+      213: -2754748429384687038
+    second: wanderer-walk-cycle_48
+  - first:
+      213: 2236993179258083756
+    second: wanderer-walk-cycle_49
+  - first:
+      213: 5944433378289915114
+    second: wanderer-walk-cycle_50
+  - first:
+      213: -3523977550202891543
+    second: wanderer-walk-cycle_51
+  - first:
+      213: 2973045168547787786
+    second: wanderer-walk-cycle_52
+  - first:
+      213: 7507343576746751670
+    second: wanderer-walk-cycle_53
+  - first:
+      213: 6820789903852302611
+    second: wanderer-walk-cycle_54
+  - first:
+      213: -5212489858799981098
+    second: wanderer-walk-cycle_55
+  - first:
+      213: -938973771858556280
+    second: wanderer-walk-cycle_56
+  - first:
+      213: 6948785706060723614
+    second: wanderer-walk-cycle_57
+  - first:
+      213: -6599156033890491038
+    second: wanderer-walk-cycle_58
+  - first:
+      213: -1307207437522282923
+    second: wanderer-walk-cycle_59
+  - first:
+      213: 427285105345063098
+    second: wanderer-walk-cycle_60
+  - first:
+      213: 3075998900660856905
+    second: wanderer-walk-cycle_61
+  - first:
+      213: -5480099070381320463
+    second: wanderer-walk-cycle_62
+  - first:
+      213: -7536568818915964742
+    second: wanderer-walk-cycle_63
+  - first:
+      213: -5374344397814382679
+    second: wanderer-walk-cycle_64
+  - first:
+      213: -7842731118466421117
+    second: wanderer-walk-cycle_65
+  - first:
+      213: 7397221274720533293
+    second: wanderer-walk-cycle_66
+  - first:
+      213: -3298696544340907423
+    second: wanderer-walk-cycle_67
+  - first:
+      213: -1937219246776101680
+    second: wanderer-walk-cycle_68
+  - first:
+      213: -6787895574362687954
+    second: wanderer-walk-cycle_69
+  - first:
+      213: -7382735018674087368
+    second: wanderer-walk-cycle_70
+  - first:
+      213: 3958613544109307552
+    second: wanderer-walk-cycle_71
+  - first:
+      213: 3307337515135712263
+    second: wanderer-walk-cycle_72
+  - first:
+      213: 377987710106679457
+    second: wanderer-walk-cycle_73
+  - first:
+      213: 824301824052168881
+    second: wanderer-walk-cycle_74
+  - first:
+      213: -2995406730079903106
+    second: wanderer-walk-cycle_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 275.55557
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 502
+        height: 688
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb654a9c8783eed0800000000000000
+      internalID: -2385914339622818891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_1
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 667
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717fe45008e1a4400800000000000000
+      internalID: 309093059622008599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 637
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1d3a5a02ba14730800000000000000
+      internalID: 3981651702278509050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_3
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 657
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4b5a1fb5cb24300800000000000000
+      internalID: 234957233658901756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_4
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 644
+        width: 72
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c1776c0fdfb9ea0800000000000000
+      internalID: -5864814879156265944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_5
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 643
+        width: 90
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b6d75dbf83b4ab0800000000000000
+      internalID: -5022858305131943085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_6
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 570
+        width: 134
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8439427c1593b2170800000000000000
+      internalID: 8154674573680612168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_7
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 0
+        width: 566
+        height: 700
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f759e10dd509e0f0800000000000000
+      internalID: -1087331388255283216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_8
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 673
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ce7acaf67131f70800000000000000
+      internalID: 9156688235779845276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 659
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066c59676915dd8a0800000000000000
+      internalID: -6278772598808132000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_10
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 0
+        width: 524
+        height: 710
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ce0519e9a7b9280800000000000000
+      internalID: -9035493405927347125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_11
+      rect:
+        serializedVersion: 2
+        x: 2079
+        y: 651
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb67c862d7d03660800000000000000
+      internalID: 7363622689451764705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_12
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 655
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb1d6a43f2f1e410800000000000000
+      internalID: 1504750877258095549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_13
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 647
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b691865b5e0b8120800000000000000
+      internalID: 2417041410470549173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_14
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 655
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2cb7045df5e52c20800000000000000
+      internalID: 3181201588006403116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_15
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 622
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d31557afd7457e0800000000000000
+      internalID: -1777657438240948869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_16
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 506
+        width: 74
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca641c2f1e7d9750800000000000000
+      internalID: 6313340924991924940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_17
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 17
+        width: 544
+        height: 629
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d11527968c9fc00800000000000000
+      internalID: 934998752871128365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 634
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2307692024dbb30800000000000000
+      internalID: 4304669397717365411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_19
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 642
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38295e13378673240800000000000000
+      internalID: 4771397174189986435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_20
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 622
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd4f768fe77960a0800000000000000
+      internalID: -6887842284449083964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_21
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 584
+        width: 41
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8859af5bd31974460800000000000000
+      internalID: 7225903821371381128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_22
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 600
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 457da9ac38825cb60800000000000000
+      internalID: 7765657678975260500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_23
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 584
+        width: 43
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0f950cbdf86e750800000000000000
+      internalID: 6333908099930910906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_24
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 618
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8065b0f774ad822a0800000000000000
+      internalID: -6761914839887817208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_25
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 614
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c723f6fc3693df6a0800000000000000
+      internalID: -6413907193461001604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_26
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 618
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029e3bb8f931d7890800000000000000
+      internalID: -7458783831891121888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_27
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 618
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64980ce8e7ae8d790800000000000000
+      internalID: -7504990949731169978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_28
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 554
+        width: 53
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3a531bf86ffbff0800000000000000
+      internalID: -18024776472353883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_29
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 621
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f496e3cc25938910800000000000000
+      internalID: 1838477092395062517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_30
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 602
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9f06322729c7d90800000000000000
+      internalID: -7098637893725259323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_31
+      rect:
+        serializedVersion: 2
+        x: 2091
+        y: 580
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dad381e49b79a550800000000000000
+      internalID: 6172600643656866521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_32
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 572
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e93d406f25d9060800000000000000
+      internalID: 6961811815581064802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_33
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 566
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64404b5d3982f01e0800000000000000
+      internalID: -2229518675114458042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_34
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 576
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40bd61809694d330800000000000000
+      internalID: 3734775538387890253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_35
+      rect:
+        serializedVersion: 2
+        x: 2122
+        y: 584
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcfe610f64f85f430800000000000000
+      internalID: 3816113794104881101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_36
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 554
+        width: 39
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0faf4ffd7ef099b00800000000000000
+      internalID: 835716694423173872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_37
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 535
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f7720db2277d160800000000000000
+      internalID: 7050229274173210495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_38
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 530
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d105b50280a78b700800000000000000
+      internalID: 556328729301438493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_39
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 417
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e871423bcafbc5ea0800000000000000
+      internalID: -5882616264791943282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_40
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 387
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed7b78cf8e06fb810800000000000000
+      internalID: 1783250531247437790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_41
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 158
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e895dbbf525357ac0800000000000000
+      internalID: -3858119068519409266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_42
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 143
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762e393de28af3ee0800000000000000
+      internalID: -1279118850078285209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_43
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 146
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c827d0657b7d1c160800000000000000
+      internalID: 7044148474606875276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_44
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 136
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46032b4050a7f9900800000000000000
+      internalID: 693407029610557540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_45
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 136
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee52387b4c0980bc0800000000000000
+      internalID: -3816641509629680146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_46
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 63
+        width: 49
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4804badb6505dd740800000000000000
+      internalID: 5178383480025464964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_47
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 112
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32204f49cd7798cb0800000000000000
+      internalID: -4861222533494210013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_48
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 130
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242e5f416ea25c9d0800000000000000
+      internalID: -2754748429384687038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_49
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 122
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca956a6c1756b0f10800000000000000
+      internalID: 2236993179258083756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_50
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 114
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae412ff99aede7250800000000000000
+      internalID: 5944433378289915114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_51
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 90
+        width: 31
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e294b3c611581fc0800000000000000
+      internalID: -3523977550202891543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_52
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 118
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a047b7434d0624920800000000000000
+      internalID: 2973045168547787786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_53
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 111
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6fcca15317f2860800000000000000
+      internalID: 7507343576746751670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_54
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311ffaa874058ae50800000000000000
+      internalID: 6820789903852302611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_55
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 82
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dda6e2271489a7b0800000000000000
+      internalID: -5212489858799981098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_56
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 83
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a46f2545818f2f0800000000000000
+      internalID: -938973771858556280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_57
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 77
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95bf0e88cb0f6060800000000000000
+      internalID: 6948785706060723614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_58
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265e49e0d861b64a0800000000000000
+      internalID: -6599156033890491038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_59
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 77
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5565cbee2cddbdde0800000000000000
+      internalID: -1307207437522282923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_60
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 67
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab868e91a850ee500800000000000000
+      internalID: 427285105345063098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_61
+      rect:
+        serializedVersion: 2
+        x: 1555
+        y: 53
+        width: 17
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 948e16be3b420ba20800000000000000
+      internalID: 3075998900660856905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_62
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f619f72ee6c2f3b0800000000000000
+      internalID: -5480099070381320463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_63
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 81
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab88a33f69ab86790800000000000000
+      internalID: -7536568818915964742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_64
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 76
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afb9a3ae3e7a65b0800000000000000
+      internalID: -5374344397814382679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_65
+      rect:
+        serializedVersion: 2
+        x: 1735
+        y: 69
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e28eea995092390800000000000000
+      internalID: -7842731118466421117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_66
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 65
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bfda4ae8538a660800000000000000
+      internalID: 7397221274720533293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_67
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 71
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a60cc58fca832d0800000000000000
+      internalID: -3298696544340907423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_68
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 65
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d45cdfdb5d9d15e0800000000000000
+      internalID: -1937219246776101680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_69
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 57
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e267aad50fc8cc1a0800000000000000
+      internalID: -6787895574362687954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_70
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 47
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a181dad914b8990800000000000000
+      internalID: -7382735018674087368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_71
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 29
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a67fa37b02dfe630800000000000000
+      internalID: 3958613544109307552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_72
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 43
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cbcfd62f506ed20800000000000000
+      internalID: 3307337515135712263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_73
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a83f56d1d1ee3500800000000000000
+      internalID: 377987710106679457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_74
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 23
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b806524422807b00800000000000000
+      internalID: 824301824052168881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wanderer-walk-cycle_75
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 17
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72e5c7037d2e66d0800000000000000
+      internalID: -2995406730079903106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19198895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c1b62ce03ec394c99d560868f43c10
+      internalID: -612081563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19198895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed17ff3905b6ade4bb6127c622d764d1
+      internalID: 1269758147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle2
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19198895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7bdf49e62c2baa48acfd27104678f7a
+      internalID: 800809474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Platformer_WalkCycle3
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 0
+        width: 543
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19198895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7580ef07a24de240bc9fbf359af4781
+      internalID: 360359494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c41797f6ee278e64c8a490fb8d16751a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Platformer_WalkCycle0: -612081563
+      Platformer_WalkCycle1: 1269758147
+      Platformer_WalkCycle2: 800809474
+      Platformer_WalkCycle3: 360359494
+      wanderer-walk-cycle_0: -2385914339622818891
+      wanderer-walk-cycle_1: 309093059622008599
+      wanderer-walk-cycle_10: -9035493405927347125
+      wanderer-walk-cycle_11: 7363622689451764705
+      wanderer-walk-cycle_12: 1504750877258095549
+      wanderer-walk-cycle_13: 2417041410470549173
+      wanderer-walk-cycle_14: 3181201588006403116
+      wanderer-walk-cycle_15: -1777657438240948869
+      wanderer-walk-cycle_16: 6313340924991924940
+      wanderer-walk-cycle_17: 934998752871128365
+      wanderer-walk-cycle_18: 4304669397717365411
+      wanderer-walk-cycle_19: 4771397174189986435
+      wanderer-walk-cycle_2: 3981651702278509050
+      wanderer-walk-cycle_20: -6887842284449083964
+      wanderer-walk-cycle_21: 7225903821371381128
+      wanderer-walk-cycle_22: 7765657678975260500
+      wanderer-walk-cycle_23: 6333908099930910906
+      wanderer-walk-cycle_24: -6761914839887817208
+      wanderer-walk-cycle_25: -6413907193461001604
+      wanderer-walk-cycle_26: -7458783831891121888
+      wanderer-walk-cycle_27: -7504990949731169978
+      wanderer-walk-cycle_28: -18024776472353883
+      wanderer-walk-cycle_29: 1838477092395062517
+      wanderer-walk-cycle_3: 234957233658901756
+      wanderer-walk-cycle_30: -7098637893725259323
+      wanderer-walk-cycle_31: 6172600643656866521
+      wanderer-walk-cycle_32: 6961811815581064802
+      wanderer-walk-cycle_33: -2229518675114458042
+      wanderer-walk-cycle_34: 3734775538387890253
+      wanderer-walk-cycle_35: 3816113794104881101
+      wanderer-walk-cycle_36: 835716694423173872
+      wanderer-walk-cycle_37: 7050229274173210495
+      wanderer-walk-cycle_38: 556328729301438493
+      wanderer-walk-cycle_39: -5882616264791943282
+      wanderer-walk-cycle_4: -5864814879156265944
+      wanderer-walk-cycle_40: 1783250531247437790
+      wanderer-walk-cycle_41: -3858119068519409266
+      wanderer-walk-cycle_42: -1279118850078285209
+      wanderer-walk-cycle_43: 7044148474606875276
+      wanderer-walk-cycle_44: 693407029610557540
+      wanderer-walk-cycle_45: -3816641509629680146
+      wanderer-walk-cycle_46: 5178383480025464964
+      wanderer-walk-cycle_47: -4861222533494210013
+      wanderer-walk-cycle_48: -2754748429384687038
+      wanderer-walk-cycle_49: 2236993179258083756
+      wanderer-walk-cycle_5: -5022858305131943085
+      wanderer-walk-cycle_50: 5944433378289915114
+      wanderer-walk-cycle_51: -3523977550202891543
+      wanderer-walk-cycle_52: 2973045168547787786
+      wanderer-walk-cycle_53: 7507343576746751670
+      wanderer-walk-cycle_54: 6820789903852302611
+      wanderer-walk-cycle_55: -5212489858799981098
+      wanderer-walk-cycle_56: -938973771858556280
+      wanderer-walk-cycle_57: 6948785706060723614
+      wanderer-walk-cycle_58: -6599156033890491038
+      wanderer-walk-cycle_59: -1307207437522282923
+      wanderer-walk-cycle_6: 8154674573680612168
+      wanderer-walk-cycle_60: 427285105345063098
+      wanderer-walk-cycle_61: 3075998900660856905
+      wanderer-walk-cycle_62: -5480099070381320463
+      wanderer-walk-cycle_63: -7536568818915964742
+      wanderer-walk-cycle_64: -5374344397814382679
+      wanderer-walk-cycle_65: -7842731118466421117
+      wanderer-walk-cycle_66: 7397221274720533293
+      wanderer-walk-cycle_67: -3298696544340907423
+      wanderer-walk-cycle_68: -1937219246776101680
+      wanderer-walk-cycle_69: -6787895574362687954
+      wanderer-walk-cycle_7: -1087331388255283216
+      wanderer-walk-cycle_70: -7382735018674087368
+      wanderer-walk-cycle_71: 3958613544109307552
+      wanderer-walk-cycle_72: 3307337515135712263
+      wanderer-walk-cycle_73: 377987710106679457
+      wanderer-walk-cycle_74: 824301824052168881
+      wanderer-walk-cycle_75: -2995406730079903106
+      wanderer-walk-cycle_8: 9156688235779845276
+      wanderer-walk-cycle_9: -6278772598808132000
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
