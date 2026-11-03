@@ -17,6 +17,178 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm";
         public const string PrefabPath = Root + "/Prefabs/UI/CommerceShell.prefab";
 
+        [MenuItem("Tools/Aevareth/Project/Replace Commerce Screens and Header Actions")]
+        public static void ReplaceCommerceScreensAndHeaders()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            var inventoryIcon = ImportHeaderIcon("header_inventory");
+            var shopIcon = ImportHeaderIcon("header_shop");
+            var theme = CommerceUiTheme.Load();
+            if (theme == null || inventoryIcon == null || shopIcon == null)
+                throw new InvalidOperationException("Commerce theme or header artwork is missing.");
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                while (view.transform.childCount > 0) Object.DestroyImmediate(view.transform.GetChild(0).gameObject);
+                view.Author(theme);
+                var data = new SerializedObject(view);
+                var title = (Text)data.FindProperty("_title").objectReferenceValue;
+                var toggle = (Button)data.FindProperty("_switch").objectReferenceValue;
+                var page = (RectTransform)data.FindProperty("_page").objectReferenceValue;
+                var product = (Button)data.FindProperty("_productTemplate").objectReferenceValue;
+                var detail = (RectTransform)data.FindProperty("_detailTemplate").objectReferenceValue;
+                if (title == null || toggle == null || page == null || product == null || detail == null)
+                    throw new InvalidOperationException("Could not author the replacement commerce controls.");
+                title.alignment = TextAnchor.MiddleLeft;
+                AddCommerceTitleBacking(page, title, theme);
+                var toggleIcon = CommerceUi.Art("Commerce Switch Icon", toggle.transform, shopIcon, .06f, .17f, .32f, .83f);
+                CommerceUi.Region(toggle.GetComponentInChildren<Text>(true).rectTransform, .35f, .08f, .98f, .92f);
+                data.FindProperty("_switchIcon").objectReferenceValue = toggleIcon;
+                data.FindProperty("_shopIcon").objectReferenceValue = shopIcon;
+                data.FindProperty("_inventoryIcon").objectReferenceValue = inventoryIcon;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                CommerceUi.Region((RectTransform)product.transform.Find("Product Artwork"), .16f, .42f, .84f, .96f);
+                CommerceUi.Region((RectTransform)product.transform.Find("Product Name"), .06f, .24f, .94f, .42f);
+                CommerceUi.Region((RectTransform)product.transform.Find("Product State"), .06f, .04f, .94f, .23f);
+                AddClassificationIcon(product.transform, "Product Monster Element", .05f, .75f, .18f, .94f);
+                AddClassificationIcon(product.transform, "Product Monster Type", .20f, .75f, .33f, .94f);
+                AddClassificationIcon(detail, "Detail Monster Element", .29f, .79f, .35f, .94f);
+                AddClassificationIcon(detail, "Detail Monster Type", .36f, .79f, .42f, .94f);
+                var header = root.transform.Find("Commerce Portrait/Shared Commerce Header");
+                if (header == null) throw new InvalidOperationException("The shared commerce header is missing.");
+                var bag = header.Find("Commerce Bag")?.GetComponent<Button>();
+                var gear = header.Find("Commerce Gear")?.GetComponent<Button>();
+                var wallet = header.Find("Real Coin Wallet") as RectTransform;
+                if (bag == null || gear == null || wallet == null || header.Find("Commerce Shop") != null)
+                    throw new InvalidOperationException("The shared commerce header has unexpected controls.");
+                CommerceUi.Region(wallet, .22f, .22f, .60f, .80f);
+                CommerceUi.Region((RectTransform)bag.transform, .64f, .04f, .75f, .96f);
+                var bagArt = bag.GetComponentsInChildren<Image>(true).Single(image => image.name == "Bag Icon");
+                bagArt.sprite = inventoryIcon; bagArt.color = Color.white;
+                var shop = Object.Instantiate(bag, header); shop.name = "Commerce Shop"; shop.onClick = new Button.ButtonClickedEvent();
+                CommerceUi.Region((RectTransform)shop.transform, .76f, .04f, .87f, .96f);
+                var shopArt = shop.GetComponentsInChildren<Image>(true).Single(image => image.name == "Bag Icon");
+                shopArt.name = "Shop Icon"; shopArt.sprite = shopIcon;
+                CommerceUi.Region((RectTransform)gear.transform, .88f, .04f, .99f, .96f);
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null) throw new InvalidOperationException("Could not save the commerce shell.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            foreach (string path in new[] { Root + "/Scenes/Home/Home.unity", Root + "/Scenes/World Map/World Map.unity" })
+                ReplaceSceneHeaders(path, inventoryIcon, shopIcon);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static Sprite ImportHeaderIcon(string name)
+        {
+            string path = Root + "/Art/UI/Generated/Icons/Navigation/" + name + ".png";
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("Missing header icon: " + path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.alphaIsTransparency = true;
+            importer.maxTextureSize = 512;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        private static void AddClassificationIcon(Transform parent, string name, float left, float bottom, float right, float top)
+        {
+            var icon = CommerceUi.Art(name, parent, null, left, bottom, right, top);
+            icon.enabled = true;
+            icon.gameObject.SetActive(false);
+        }
+
+        private static void AddCommerceTitleBacking(RectTransform page, Text title, CommerceUiTheme theme)
+        {
+            if (page.Find("Commerce Title Backing") != null) return;
+            var backing = CommerceUi.Surface("Commerce Title Backing", page, theme, .045f, .82f, .55f, .90f);
+            backing.raycastTarget = false;
+            backing.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
+            CommerceUi.Region(title.rectTransform, .065f, .82f, .53f, .90f);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Finish Commerce Classification Sockets")]
+        public static void FinishCommerceClassificationSockets()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = root.GetComponentsInChildren<InventoryShopView>(true).Single();
+                var fields = new SerializedObject(view);
+                var product = (Button)fields.FindProperty("_productTemplate").objectReferenceValue;
+                var detail = (RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue;
+                var page = (RectTransform)fields.FindProperty("_page").objectReferenceValue;
+                var title = (Text)fields.FindProperty("_title").objectReferenceValue;
+                if (page == null || title == null) throw new InvalidOperationException("The replacement commerce title is missing.");
+                AddCommerceTitleBacking(page, title, CommerceUiTheme.Load());
+                foreach (var entry in new[] { (product.transform, "Product Monster Element"), (product.transform, "Product Monster Type"),
+                    ((Transform)detail, "Detail Monster Element"), ((Transform)detail, "Detail Monster Type") })
+                {
+                    var image = entry.Item1.Find(entry.Item2)?.GetComponent<Image>();
+                    if (image == null) throw new InvalidOperationException("Missing classification socket: " + entry.Item2);
+                    image.enabled = true;
+                }
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null) throw new InvalidOperationException("Could not save the commerce shell.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        private static void ReplaceSceneHeaders(string path, Sprite inventoryIcon, Sprite shopIcon)
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var host = roots.SelectMany(item => item.GetComponentsInChildren<CommerceHost>(true)).Single();
+                var hostFields = new SerializedObject(host);
+                var sharedHeader = hostFields.FindProperty("_header").objectReferenceValue as GameObject;
+                var sharedShop = sharedHeader != null ? sharedHeader.transform.Find("Commerce Shop")?.GetComponent<Button>() : null;
+                if (sharedShop == null) throw new InvalidOperationException("The scene commerce shop binding is missing: " + path);
+                Set(hostFields, "_shop", sharedShop); hostFields.ApplyModifiedPropertiesWithoutUndo();
+                var journalButtons = new System.Collections.Generic.HashSet<Button>();
+                foreach (var header in roots.SelectMany(item => item.GetComponentsInChildren<CelestialHeader>(true)))
+                {
+                    var fields = new SerializedObject(header);
+                    var bag = fields.FindProperty("_bagButton").objectReferenceValue as Button;
+                    var journal = fields.FindProperty("_journalButton").objectReferenceValue as Button;
+                    if (bag == null || fields.FindProperty("_shopButton").objectReferenceValue != null)
+                        throw new InvalidOperationException("The saved header has unexpected action bindings: " + header.name);
+                    var inventoryArt = bag.GetComponentsInChildren<Image>(true).Single(image => image.name.Contains("Action Icon"));
+                    inventoryArt.sprite = inventoryIcon; inventoryArt.color = Color.white;
+                    var shop = journal != null ? journal : Object.Instantiate(bag, header.transform);
+                    if (journal != null) journalButtons.Add(journal);
+                    shop.name = "Celestial Shop Button"; shop.onClick = new Button.ButtonClickedEvent();
+                    var art = shop.GetComponentsInChildren<Image>(true).Single(image => image.name.Contains("Action Icon"));
+                    art.sprite = shopIcon; art.color = Color.white;
+                    Set(fields, "_shopButton", shop); Set(fields, "_journalButton", null); fields.ApplyModifiedPropertiesWithoutUndo();
+                    header.RefreshAvatar();
+                }
+                var realm = roots.SelectMany(item => item.GetComponentsInChildren<RealmAdventureHost>(true)).Single();
+                var realmFields = new SerializedObject(realm);
+                var journals = realmFields.FindProperty("_journalButtons");
+                var remaining = Enumerable.Range(0, journals.arraySize).Select(i => journals.GetArrayElementAtIndex(i).objectReferenceValue as Button)
+                    .Where(button => button != null && !journalButtons.Contains(button)).Cast<Object>().ToArray();
+                SanctuaryUi.Array(realmFields, "_journalButtons", remaining); realmFields.ApplyModifiedPropertiesWithoutUndo();
+                var atlas = roots.SelectMany(item => item.GetComponentsInChildren<WorldSelectionView>(true)).SingleOrDefault();
+                if (atlas != null)
+                {
+                    var fields = new SerializedObject(atlas);
+                    var oldJournal = fields.FindProperty("_realmJournalButton").objectReferenceValue as Button;
+                    Set(fields, "_gildedShopButton", oldJournal); Set(fields, "_realmJournalButton", null); fields.ApplyModifiedPropertiesWithoutUndo();
+                }
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + path);
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Polish Inventory and Shop Header")]
         public static void PolishInventoryShopHeader()
         {

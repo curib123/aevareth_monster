@@ -17,7 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private MonsterCodexView _codex;
         [SerializeField] private bool _ownsSettingsAction;
         [SerializeField] private CommerceHost _commerceHost;
-        [SerializeField] private Button _bagButton, _journalButton;
+        [SerializeField] private Button _bagButton, _shopButton, _journalButton;
         private int _lastCoinBalance = int.MinValue;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
@@ -28,14 +28,17 @@ namespace Aevareth.UI
             if ((_ownsSettingsAction || (_commerceHost != null && _home == null)) && _settingsButton != null) _settingsButton.onClick.AddListener(OpenSettings);
             if ((_ownsSettingsAction || _commerceHost != null) && _avatarButton != null) _avatarButton.onClick.AddListener(EditAdventurer);
             if (_commerceHost != null && _bagButton != null) _bagButton.onClick.AddListener(OpenInventory);
+            if (_commerceHost != null && _shopButton != null) _shopButton.onClick.AddListener(OpenShop);
         }
         private void Unbind()
         {
             if (_settingsButton != null) _settingsButton.onClick.RemoveListener(OpenSettings);
             if (_avatarButton != null) _avatarButton.onClick.RemoveListener(EditAdventurer);
             if (_bagButton != null) _bagButton.onClick.RemoveListener(OpenInventory);
+            if (_shopButton != null) _shopButton.onClick.RemoveListener(OpenShop);
         }
         private void OpenInventory() => _commerceHost?.OpenInventory();
+        private void OpenShop() => _commerceHost?.OpenShop();
         private void EditAdventurer() { if (_commerceHost != null) { _commerceHost.OpenIdentity(); return; } if (_codex != null && _codex.IsOpen) _codex.Close(); _home?.EditParty(); }
         private void OpenSettings()
         {
@@ -68,9 +71,9 @@ namespace Aevareth.UI
             rect.anchorMin = rect.anchorMax = new Vector2(.09f, .525f);
             rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Vector2.zero;
             rect.sizeDelta = Vector2.one * size;
-            if (_journalButton != null) size = Mathf.Min(size, header.rect.width * .105f);
-            FitAction(_bagButton, _journalButton != null ? .70f : .76f, size);
-            FitAction(_journalButton, .81f, size);
+            if (_shopButton != null || _journalButton != null) size = Mathf.Min(size, header.rect.width * .105f);
+            FitAction(_bagButton, _shopButton != null || _journalButton != null ? .70f : .76f, size);
+            FitAction(_shopButton != null ? _shopButton : _journalButton, .81f, size);
             // The retained settings slot is only a positioning parent; the action itself
             // gets the same generous target as the avatar and bag on every screen.
             if (_settingsButton != null && _settingsButton.transform.parent != transform)

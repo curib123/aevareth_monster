@@ -77,12 +77,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(fields.FindProperty(field).objectReferenceValue,Is.Null,field);
             var host=view.GetComponentInParent<RealmAdventureHost>(true);
             Assert.That(host,Is.Not.Null);
-            var journal=fields.FindProperty("_realmJournalButton").objectReferenceValue as Button;
-            var journalButtons=new SerializedObject(host).FindProperty("_journalButtons");
-            Assert.That(journal,Is.Not.Null);
-            Assert.That(Enumerable.Range(0,journalButtons.arraySize).Any(i=>journalButtons.GetArrayElementAtIndex(i).objectReferenceValue==journal),Is.True);
+            var shop=fields.FindProperty("_gildedShopButton").objectReferenceValue as Button;
+            Assert.That(fields.FindProperty("_realmJournalButton").objectReferenceValue,Is.Null);
+            Assert.That(shop,Is.Not.Null);
             var header=(RectTransform)fields.FindProperty("_gildedHeader").objectReferenceValue;
-            Assert.That(journal.transform.IsChildOf(header),Is.True);
+            Assert.That(shop.transform.IsChildOf(header),Is.True);
             foreach(var name in new[]{"Atlas Header","WorldSelectionRecenterButton","Realm Journal Button","Gilded Realm Guide Element"})
             {
                 var control=view.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name);

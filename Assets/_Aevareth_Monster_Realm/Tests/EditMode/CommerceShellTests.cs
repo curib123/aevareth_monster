@@ -27,6 +27,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(shell.GetComponentsInChildren<SharedSettingsView>(true), Has.Length.EqualTo(1));
             foreach (string name in new[] { "Inventory and Shop", "Settings Controls", "Help Content", "Saved Identity" })
                 Assert.That(shell.GetComponentsInChildren<RectTransform>(true).Count(rect => rect.name == name), Is.EqualTo(1), name);
+            Assert.That(shell.GetComponentsInChildren<RectTransform>(true).Count(rect => rect.name == "Commerce Title Backing"), Is.EqualTo(1));
+            foreach (string name in new[] { "Product Monster Element", "Product Monster Type", "Detail Monster Element", "Detail Monster Type" })
+                Assert.That(shell.GetComponentsInChildren<Image>(true).Single(image => image.name == name).enabled, Is.True, name);
             Assert.That(shell.GetComponentsInChildren<Slider>(true), Has.Length.EqualTo(3));
             Assert.That(shell.GetComponentsInChildren<Toggle>(true), Has.Length.EqualTo(3));
         }
@@ -54,7 +57,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(shells[0]),
                     Is.EqualTo(Root + "/Prefabs/UI/CommerceShell.prefab"));
                 var serialized = new SerializedObject(hosts[0]);
-                foreach (string name in new[] { "_overlay", "_frame", "_header", "_dock", "_coins", "_close", "_avatar", "_bag", "_gear", "_adventurerHead", "_inventory", "_settings", "_identityPanel", "_identityName", "_identityDetails", "_identityHead", "_identityClose", "_firstBondArt", "_firstBondName" })
+                foreach (string name in new[] { "_overlay", "_frame", "_header", "_dock", "_coins", "_close", "_avatar", "_bag", "_shop", "_gear", "_adventurerHead", "_inventory", "_settings", "_identityPanel", "_identityName", "_identityDetails", "_identityHead", "_identityClose", "_firstBondArt", "_firstBondName" })
                 {
                     var field = serialized.FindProperty(name);
                     Assert.That(field, Is.Not.Null, name);
@@ -63,7 +66,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(obj, Is.Not.Null, name);
                     Assert.That(obj.transform == shells[0] || obj.transform.IsChildOf(shells[0]), Is.True, name);
                 }
-                Assert.That(shells[0].Find("Commerce Portrait/Shared Commerce Header").GetComponentsInChildren<Button>(true), Has.Length.EqualTo(3));
+                Assert.That(shells[0].Find("Commerce Portrait/Shared Commerce Header").GetComponentsInChildren<Button>(true), Has.Length.EqualTo(4));
                 Assert.That(shells[0].Find("Commerce Portrait/Shared Three Destination Dock").GetComponentsInChildren<Button>(true), Has.Length.EqualTo(3));
             }
             finally

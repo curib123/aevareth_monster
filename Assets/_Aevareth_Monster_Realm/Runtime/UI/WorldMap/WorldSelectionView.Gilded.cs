@@ -12,6 +12,7 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _gildedDestinations=System.Array.Empty<Button>();
         [SerializeField] private Button _gildedProfileButton,_gildedSettingsButton;
         [SerializeField] private Button _gildedBagButton;
+        [SerializeField] private Button _gildedShopButton;
         [SerializeField] private Button _realmJournalButton;
         [SerializeField] private RectTransform _gildedHeader;
         [SerializeField] private float _atlasMapTop = 152f;
@@ -34,9 +35,9 @@ namespace Aevareth.UI
             for(int i=0;i<3;i++)GildedLink(_gildedDestinations[i],_gildedDestinations[(i+2)%3],_gildedDestinations[(i+1)%3],upper,first);
             GildedLink(_recenterButton,_gildedProfileButton,_gildedSettingsButton,_gildedSettingsButton,first);
             GildedLink(_gildedProfileButton,_gildedDestinations[0],_gildedBagButton!=null?_gildedBagButton:_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_gildedBagButton,_gildedProfileButton,_realmJournalButton!=null?_realmJournalButton:_gildedSettingsButton,_gildedDestinations[0],first);
-            GildedLink(_realmJournalButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[1],first);
-            GildedLink(_gildedSettingsButton,_realmJournalButton!=null?_realmJournalButton:(_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton),_recenterButton!=null?_recenterButton:first,_gildedDestinations[2],first);
+            GildedLink(_gildedBagButton,_gildedProfileButton,_gildedShopButton!=null?_gildedShopButton:_gildedSettingsButton,_gildedDestinations[0],first);
+            GildedLink(_gildedShopButton,_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton,_gildedSettingsButton,_gildedDestinations[1],first);
+            GildedLink(_gildedSettingsButton,_gildedShopButton!=null?_gildedShopButton:(_gildedBagButton!=null?_gildedBagButton:_gildedProfileButton),_recenterButton!=null?_recenterButton:first,_gildedDestinations[2],first);
         }
         private void FitGildedGuidePortraits()
         {

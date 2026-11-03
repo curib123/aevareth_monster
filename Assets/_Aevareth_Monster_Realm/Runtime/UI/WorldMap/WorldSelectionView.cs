@@ -245,6 +245,7 @@ namespace Aevareth.UI
             if (_controls != null) { _controls.interactable = available; _controls.blocksRaycasts = available; }
             foreach (WorldSelectionNodeView node in _nodes) if (node != null) node.SetInteraction(available);
             if(_realmJournalButton!=null)_realmJournalButton.interactable=available;
+            if(_gildedShopButton!=null)_gildedShopButton.interactable=available;
             if (_homeButton != null) _homeButton.interactable = available;
             if (_companionsButton != null) _companionsButton.interactable = available;
             if (_enterButton != null) _enterButton.interactable = available && _inspected != null && IsUnlocked(_inspected) &&

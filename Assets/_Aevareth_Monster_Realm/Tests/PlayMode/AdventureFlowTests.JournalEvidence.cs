@@ -13,20 +13,20 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        [UnityTest] public IEnumerator AtlasHeaderJournalOpensAndClosesWithoutChangingSaves()
+        [UnityTest] public IEnumerator AtlasHeaderShopOpensAndClosesWithoutChangingSaves()
         {
             yield return LoadScene(MapPath);
             var screen=CurrentMapScreen();var atlas=SceneComponent<WorldSelectionView>();
             Assert.That(screen.IsWorldSelectionOpen,Is.True);
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
-            var journal=ActiveCommerceButton("Celestial Journal Button");
-            Assert.That(journal.transform.IsChildOf(atlas.transform),Is.True);
-            yield return Click(journal);
-            var host=SceneComponent<RealmAdventureHost>();
-            Assert.That(host.IsOpen,Is.True,"The header button must open the existing journal.");
-            Assert.That(host.GetComponentInChildren<AdventureJournalView>(true).IsOpen,Is.True);
-            yield return Click(ActiveCommerceButton("Close Realm Panel"));
-            yield return WaitFor(()=>!host.IsOpen,"Closing the journal must return to the Atlas.");
+            var shop=ActiveCommerceButton("Celestial Shop Button");
+            Assert.That(shop.transform.IsChildOf(atlas.transform),Is.True);
+            yield return Click(shop);
+            var host=SceneComponent<CommerceHost>();
+            Assert.That(host.IsOpen,Is.True);
+            Assert.That(host.InventoryView.IsShop,Is.True);
+            host.Close();
+            yield return WaitFor(()=>!host.IsOpen,"Closing the shop must return to the Atlas.");
             Assert.That(screen.IsWorldSelectionOpen,Is.True);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));

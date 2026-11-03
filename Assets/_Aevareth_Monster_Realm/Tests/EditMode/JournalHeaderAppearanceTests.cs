@@ -12,18 +12,16 @@ namespace Aevareth.Tests.EditMode
     {
         [TestCase("Home/Home.unity")]
         [TestCase("World Map/World Map.unity")]
-        public void JournalUsesTheDarkTealHeaderInk(string path)
+        public void JournalIsAbsentFromTheHeader(string path)
         {
             var previous = EditorSceneManager.GetSceneManagerSetup();
             try
             {
                 var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/" + path);
-                var header = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<CelestialHeader>(true))
-                    .Single(item => new SerializedObject(item).FindProperty("_journalButton").objectReferenceValue != null);
-                var button = (Button)new SerializedObject(header).FindProperty("_journalButton").objectReferenceValue;
-                var icon = button.GetComponentsInChildren<Image>(true).Single(image => image.name.Contains("Action Icon"));
-                Assert.That(icon.sprite.name, Is.EqualTo("nav_journal"));
-                Assert.That(icon.color, Is.EqualTo(new Color(.063f, .173f, .188f)));
+                var headers = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<CelestialHeader>(true)).ToArray();
+                Assert.That(headers, Is.Not.Empty);
+                foreach (var header in headers)
+                    Assert.That(new SerializedObject(header).FindProperty("_journalButton").objectReferenceValue, Is.Null);
             }
             finally
             {

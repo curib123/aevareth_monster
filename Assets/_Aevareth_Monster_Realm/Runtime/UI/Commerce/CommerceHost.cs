@@ -22,7 +22,7 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _overlay,_frame;
         [SerializeField] private GameObject _header,_dock;
         [SerializeField] private Text _coins;
-        [SerializeField] private Button _close,_avatar,_bag,_gear;
+        [SerializeField] private Button _close,_avatar,_bag,_shop,_gear;
         [SerializeField] private Button[] _destinations=Array.Empty<Button>();
         [SerializeField] private RawImage _adventurerHead;
         private RectTransform _body;
@@ -50,6 +50,7 @@ namespace Aevareth.UI
         public Transform NavigationRoot => IsOpen?_frame:null;
         public bool CanOpen => (!Application.isPlaying && _previewSession != null)||IsOpen||(_worldMap!=null?_worldMap.CanOpenCommerce:_home!=null?_home.CanOpenCommerce:false);
         public void OpenInventory() { if(!Prepare("Inventory"))return;_inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); }
+        public void OpenShop() { if (!Prepare("Inventory")) return; _inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); _inventory.ShowShop(true); }
         public void OpenIdentity()
         {
             if(!Prepare("Identity"))return;var root=AppRoot.Instance;var profile=_previewProfile??(root!=null?root.SavedProfile:null);
@@ -106,6 +107,7 @@ namespace Aevareth.UI
         {
             if(_chromeBound||!HasAuthoredShell())return;
             _avatar.onClick.AddListener(OpenIdentity);_bag.onClick.AddListener(OpenInventory);_gear.onClick.AddListener(OpenSettings);_close.onClick.AddListener(Close);
+            if(_shop!=null)_shop.onClick.AddListener(OpenShop);
             _identityClose.onClick.AddListener(Close);
             _destinations[0].onClick.AddListener(NavigateHome);_destinations[1].onClick.AddListener(NavigateAdventure);_destinations[2].onClick.AddListener(NavigateCodex);_chromeBound=true;
         }
@@ -114,6 +116,7 @@ namespace Aevareth.UI
             if(!_chromeBound)return;
             if(_identityClose!=null)_identityClose.onClick.RemoveListener(Close);
             if(_avatar!=null)_avatar.onClick.RemoveListener(OpenIdentity);if(_bag!=null)_bag.onClick.RemoveListener(OpenInventory);if(_gear!=null)_gear.onClick.RemoveListener(OpenSettings);if(_close!=null)_close.onClick.RemoveListener(Close);
+            if(_shop!=null)_shop.onClick.RemoveListener(OpenShop);
             if(_destinations[0]!=null)_destinations[0].onClick.RemoveListener(NavigateHome);if(_destinations[1]!=null)_destinations[1].onClick.RemoveListener(NavigateAdventure);if(_destinations[2]!=null)_destinations[2].onClick.RemoveListener(NavigateCodex);_chromeBound=false;
         }
         private void NavigateHome()=>Navigate(0);
