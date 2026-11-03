@@ -93,6 +93,10 @@ namespace Aevareth.Editor
                 host.InventoryView.ChangeQuantity(1);host.InventoryView.ConfirmPurchase();capture("shop-confirm");host.Close();
                 host.Preview(session,profile,2);capture("shop-monsters");
                 host.InventoryView.SelectMonster(monster);capture("shop-monster-detail");host.Close();
+                host.Preview(session,profile,3);capture("identity");host.Close();
+                host.Preview(session,profile,4);capture("settings");
+                var help=host.GetComponentsInChildren<Button>(true).Single(button=>button.name=="How to Play"&&button.gameObject.activeInHierarchy);
+                help.onClick.Invoke();capture("settings-help");host.Close();
             }
             finally{RestoreScenes(previous);}
         }

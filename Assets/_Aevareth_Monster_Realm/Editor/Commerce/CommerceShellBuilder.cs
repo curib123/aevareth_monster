@@ -229,6 +229,48 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
+        [MenuItem("Tools/Aevareth/Project/Unify Settings Control Artwork")]
+        public static void UnifySettingsControlArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes(); Guard(allowScopedSession: true);
+            var trackSprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Generated/Bars/progress_track.png");
+            var knobSprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/UI/Generated/Buttons/wayfarer_medallion.png");
+            if (trackSprite == null || knobSprite == null) throw new InvalidOperationException("The shared Wayfarer controls are missing.");
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var settings = root.GetComponentInChildren<SharedSettingsView>(true);
+                if (settings == null) throw new InvalidOperationException("The shared settings view is missing.");
+                var fields = new SerializedObject(settings);
+                var volumes = fields.FindProperty("_volumes");
+                var toggles = fields.FindProperty("_toggles");
+                if (volumes.arraySize != 3 || toggles.arraySize != 3) throw new InvalidOperationException("Unexpected settings controls.");
+                for (int i = 0; i < volumes.arraySize; i++)
+                {
+                    var slider = volumes.GetArrayElementAtIndex(i).objectReferenceValue as Slider;
+                    var track = slider != null ? slider.transform.Find("Volume Track")?.GetComponent<Image>() : null;
+                    var handle = slider != null && slider.handleRect != null ? slider.handleRect.GetComponent<Image>() : null;
+                    if (track == null || handle == null || slider.fillRect == null) throw new InvalidOperationException("The saved volume controls are incomplete.");
+                    track.sprite = trackSprite; track.type = Image.Type.Sliced; track.color = Color.white; track.preserveAspect = false;
+                    track.raycastTarget = false;
+                    var fill = slider.fillRect; fill.anchorMin = new Vector2(fill.anchorMin.x, .22f); fill.anchorMax = new Vector2(fill.anchorMax.x, .78f);
+                    fill.offsetMin = new Vector2(8f, 0f); fill.offsetMax = new Vector2(-8f, 0f);
+                    handle.sprite = knobSprite; handle.color = Color.white; handle.preserveAspect = true;
+                }
+                for (int i = 0; i < toggles.arraySize; i++)
+                {
+                    var toggle = toggles.GetArrayElementAtIndex(i).objectReferenceValue as Toggle;
+                    var track = toggle != null ? toggle.transform.Find("Preference Track")?.GetComponent<Image>() : null;
+                    var thumb = track != null ? track.transform.Find("Preference On")?.GetComponent<Image>() : null;
+                    if (track == null || thumb == null) throw new InvalidOperationException("The saved toggle controls are incomplete.");
+                    track.sprite = trackSprite; track.type = Image.Type.Sliced; track.preserveAspect = false; track.raycastTarget = false;
+                    thumb.sprite = knobSprite; thumb.color = Color.white; thumb.preserveAspect = true; thumb.raycastTarget = false;
+                }
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null) throw new InvalidOperationException("Could not save settings control art.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         internal static Sprite ImportHeaderIcon(string name)
         {
             string path = Root + "/Art/UI/Generated/Icons/Navigation/" + name + ".png";

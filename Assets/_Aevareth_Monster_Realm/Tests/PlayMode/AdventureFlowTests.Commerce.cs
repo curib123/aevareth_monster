@@ -90,5 +90,24 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("commerce-codex-bag");host.Close();yield return null;Assert.That(codex.IsOpen,Is.True);codex.Close();yield return null;
             Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
+        [UnityTest] public IEnumerator WayfarerSettingsControlsKeepTheirPreferenceActions()
+        {
+            yield return LoadScene(HomePath);
+            var host=SceneComponent<CommerceHost>();host.OpenSettings();yield return null;
+            var view=host.GetComponentsInChildren<SharedSettingsView>(true).Single();
+            var toggle=view.GetComponentsInChildren<Toggle>().Single(item=>item.name=="Mute all sound");
+            var slider=view.GetComponentsInChildren<Slider>().Single(item=>item.name=="Music Volume Slider");
+            bool previousMute=AevarethUiPreferences.Muted;float previousVolume=AevarethUiPreferences.MusicVolume;
+            try
+            {
+                toggle.isOn=!previousMute;
+                Assert.That(AevarethUiPreferences.Muted,Is.EqualTo(!previousMute));
+                slider.value=.37f;
+                Assert.That(AevarethUiPreferences.MusicVolume,Is.EqualTo(.37f).Within(.01f));
+                Assert.That(slider.handleRect.GetComponent<Image>().sprite.name,Is.EqualTo("wayfarer_medallion"));
+                Assert.That(slider.transform.Find("Volume Track").GetComponent<Image>().sprite.name,Is.EqualTo("progress_track"));
+            }
+            finally { AevarethUiPreferences.Muted=previousMute;AevarethUiPreferences.MusicVolume=previousVolume;host.Close(); }
+        }
     }
 }
