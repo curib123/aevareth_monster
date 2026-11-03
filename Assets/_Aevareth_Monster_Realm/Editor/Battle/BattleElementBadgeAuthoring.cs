@@ -16,6 +16,30 @@ namespace Aevareth.Editor
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
 
+        [MenuItem("Tools/Aevareth/Battle/Unify Item Bag Artwork")]
+        public static void UnifyItemBagArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            const string artPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_inventory.png";
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(artPath);
+            if (sprite == null) throw new InvalidOperationException("The shared inventory artwork is missing.");
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var button = screen.GetComponentsInChildren<Button>(true).Single(item => item.name == "BattleItemsButton");
+                var icon = button.transform.Find("Action Artwork")?.GetComponent<Image>();
+                if (icon == null || icon.raycastTarget) throw new InvalidOperationException("The saved battle item artwork socket is missing.");
+                icon.sprite = sprite; icon.color = Color.white; icon.preserveAspect = true;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save battle artwork.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         private static void RequireLegacyHealth(SerializedObject data)
         {
             if (data.FindProperty("_enemyHealthPanel").objectReferenceValue != null ||

@@ -11,6 +11,33 @@ namespace Aevareth.Editor
 {
     public static class PlatformerOverlayPreview
     {
+        [MenuItem("Tools/Aevareth/Project/Capture Course Navigation Artwork")]
+        public static void CaptureNavigationArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string output = System.Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_DIR");
+            if (string.IsNullOrWhiteSpace(System.Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION")) ||
+                string.IsNullOrWhiteSpace(output) || Path.GetFullPath(output).StartsWith(Path.GetFullPath(Application.dataPath), System.StringComparison.OrdinalIgnoreCase))
+                throw new System.InvalidOperationException("A scoped session and preview directory outside Assets are required.");
+            Directory.CreateDirectory(output);
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                course.gameObject.SetActive(true);
+                var modal = (GameObject)new SerializedObject(course).FindProperty("_pauseRoot").objectReferenceValue;
+                modal.SetActive(true);
+                var canvas = course.GetComponentsInChildren<Canvas>(true).Single(item => item.name == "Platformer HUD");
+                var camera = course.CourseCamera; camera.scene = scene;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1f;
+                var player = course.GetComponentsInChildren<Rigidbody2D>(true).Single();
+                camera.transform.position = new Vector3(player.position.x + 2f, player.position.y + 2f, -10f);
+                foreach (int height in new[] { 960, 1200 })
+                    StartupSceneBuilder.RenderPreview(canvas, camera, 540, height, Path.Combine(output, "course-pause-540x" + height + ".png"));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Capture Platformer Overlay")]
         public static void Capture()
         {

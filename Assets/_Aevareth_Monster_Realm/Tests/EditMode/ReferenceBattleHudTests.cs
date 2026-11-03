@@ -315,7 +315,7 @@ namespace Aevareth.Tests.EditMode
                 var theme = AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "Resources/Aevareth/UI/AevarethUiTheme.asset");
                 var content = screen.transform.Find("Portrait Content");
                 var actions = new[] { "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton" };
-                var paths = new[] { "Art/UI/Generated/Icons/Navigation/nav_bag.png", "Art/UI/Battle/battle_action_retreat_icon.png", "Art/UI/Battle/battle_action_switch_icon.png" };
+                var paths = new[] { "Art/UI/Generated/Icons/Navigation/header_inventory.png", "Art/UI/Battle/battle_action_retreat_icon.png", "Art/UI/Battle/battle_action_switch_icon.png" };
                 var expected = paths.Select(path => AssetDatabase.LoadAssetAtPath<Sprite>(Root + path)).ToArray();
                 var hpPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/Shared/MonsterHealthPanel.prefab");
                 Assert.That(hpPrefab, Is.Not.Null);

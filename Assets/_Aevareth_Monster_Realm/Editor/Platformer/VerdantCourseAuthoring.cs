@@ -1196,6 +1196,39 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(course); }
         }
 
+        [MenuItem("Tools/Aevareth/Project/Unify Course Navigation Artwork")]
+        public static void UnifyCourseNavigationArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            var course = PrefabUtility.LoadPrefabContents(Output);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                var fields = new SerializedObject(view);
+                string[] names = { "_homeButton", "_worldsButton", "_codexButton" };
+                string[] art = { "nav_art_home.png", "nav_art_adventure.png", "nav_art_codex.png" };
+                for (int i = 0; i < names.Length; i++)
+                {
+                    var button = fields.FindProperty(names[i]).objectReferenceValue as Button;
+                    var image = button != null ? button.transform.Find("Icon")?.GetComponent<Image>() : null;
+                    var sprite = Required<Sprite>("Art/UI/Generated/Icons/Navigation/" + art[i]);
+                    if (button == null || image == null || button.targetGraphic == null)
+                        throw new InvalidOperationException("Missing existing course navigation control: " + names[i]);
+                    image.sprite = sprite; image.color = Color.white; image.preserveAspect = true; image.raycastTarget = false;
+                    var rect = image.rectTransform;
+                    rect.anchorMin = new Vector2(.04f, .04f); rect.anchorMax = new Vector2(.96f, .96f);
+                    rect.offsetMin = rect.offsetMax = Vector2.zero;
+                    var face = button.GetComponent<Image>();
+                    if (face == null) throw new InvalidOperationException("The course button needs its authored hit target.");
+                    button.targetGraphic = face; face.color = new Color(1f, 1f, 1f, 0f); face.raycastTarget = true;
+                }
+                if (PrefabUtility.SaveAsPrefabAsset(course, Output) == null)
+                    throw new InvalidOperationException("Could not save the course navigation artwork.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
         private static void RestyleControl(Transform control, Sprite medallion, Sprite arrow, float angle)
         {
             if (control == null || control.GetComponent<PlatformerTouchButton>() == null)
