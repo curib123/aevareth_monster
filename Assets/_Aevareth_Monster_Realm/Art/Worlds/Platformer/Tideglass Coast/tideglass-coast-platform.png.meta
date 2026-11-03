@@ -1,0 +1,3601 @@
+fileFormatVersion: 2
+guid: ad7610b57ea9064478369853a66cb0a7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3280652549133538226
+    second: tideglass-coast-platform_0
+  - first:
+      213: 3093168797208075992
+    second: tideglass-coast-platform_1
+  - first:
+      213: 9100615579454959738
+    second: tideglass-coast-platform_2
+  - first:
+      213: -8338687467639201220
+    second: tideglass-coast-platform_3
+  - first:
+      213: 6327303851015580330
+    second: tideglass-coast-platform_4
+  - first:
+      213: -39724125419768667
+    second: tideglass-coast-platform_5
+  - first:
+      213: -3078146141837401567
+    second: tideglass-coast-platform_6
+  - first:
+      213: -7618388000208707934
+    second: tideglass-coast-platform_7
+  - first:
+      213: 5803346824104801609
+    second: tideglass-coast-platform_8
+  - first:
+      213: 2834560058520899603
+    second: tideglass-coast-platform_9
+  - first:
+      213: 6693224010165205978
+    second: tideglass-coast-platform_10
+  - first:
+      213: 1715898630011109769
+    second: tideglass-coast-platform_11
+  - first:
+      213: 877985648938562820
+    second: tideglass-coast-platform_12
+  - first:
+      213: 124396791058670228
+    second: tideglass-coast-platform_13
+  - first:
+      213: -7879137538812771835
+    second: tideglass-coast-platform_14
+  - first:
+      213: 9052291278845076839
+    second: tideglass-coast-platform_15
+  - first:
+      213: 2152332613978548257
+    second: tideglass-coast-platform_16
+  - first:
+      213: 4117978391623690341
+    second: tideglass-coast-platform_17
+  - first:
+      213: 7196229591408008698
+    second: tideglass-coast-platform_18
+  - first:
+      213: 7975951530105459142
+    second: tideglass-coast-platform_19
+  - first:
+      213: -1723623421329938230
+    second: tideglass-coast-platform_20
+  - first:
+      213: 8683624169173876359
+    second: tideglass-coast-platform_21
+  - first:
+      213: 2975081622632809692
+    second: tideglass-coast-platform_22
+  - first:
+      213: 2218452269796019634
+    second: tideglass-coast-platform_23
+  - first:
+      213: -3689625303194407568
+    second: tideglass-coast-platform_24
+  - first:
+      213: 2599465462695918360
+    second: tideglass-coast-platform_25
+  - first:
+      213: 6219281996889319151
+    second: tideglass-coast-platform_26
+  - first:
+      213: -3161464086367746812
+    second: tideglass-coast-platform_27
+  - first:
+      213: -4500336871724096221
+    second: tideglass-coast-platform_28
+  - first:
+      213: -6467875441393072419
+    second: tideglass-coast-platform_29
+  - first:
+      213: 6845381967738340765
+    second: tideglass-coast-platform_30
+  - first:
+      213: -7901572631312401974
+    second: tideglass-coast-platform_31
+  - first:
+      213: -5182525414433766498
+    second: tideglass-coast-platform_32
+  - first:
+      213: -6006469507972639021
+    second: tideglass-coast-platform_33
+  - first:
+      213: -6282905927283232128
+    second: tideglass-coast-platform_34
+  - first:
+      213: -1390840117069622794
+    second: tideglass-coast-platform_35
+  - first:
+      213: 269179071005160469
+    second: tideglass-coast-platform_36
+  - first:
+      213: 1298471999820061108
+    second: tideglass-coast-platform_37
+  - first:
+      213: 7163060355205357734
+    second: tideglass-coast-platform_38
+  - first:
+      213: 2426839269113874447
+    second: tideglass-coast-platform_39
+  - first:
+      213: 1591961001056162208
+    second: tideglass-coast-platform_40
+  - first:
+      213: -690405220805827823
+    second: tideglass-coast-platform_41
+  - first:
+      213: 3824166220056047822
+    second: tideglass-coast-platform_42
+  - first:
+      213: 5305239832597906580
+    second: tideglass-coast-platform_43
+  - first:
+      213: 5894375935400834771
+    second: tideglass-coast-platform_44
+  - first:
+      213: -8432839659635048937
+    second: tideglass-coast-platform_45
+  - first:
+      213: 1302911657468856823
+    second: tideglass-coast-platform_46
+  - first:
+      213: 6248506300119155683
+    second: tideglass-coast-platform_47
+  - first:
+      213: 9215324823056910895
+    second: tideglass-coast-platform_48
+  - first:
+      213: -1699176138411405772
+    second: tideglass-coast-platform_49
+  - first:
+      213: -322879435966581857
+    second: tideglass-coast-platform_50
+  - first:
+      213: -1502279311627871746
+    second: tideglass-coast-platform_51
+  - first:
+      213: 5425059624189446205
+    second: tideglass-coast-platform_52
+  - first:
+      213: 2053767281475570795
+    second: tideglass-coast-platform_53
+  - first:
+      213: 4337978686959129206
+    second: tideglass-coast-platform_54
+  - first:
+      213: 404007272453529400
+    second: tideglass-coast-platform_55
+  - first:
+      213: -3168188661293530960
+    second: tideglass-coast-platform_56
+  - first:
+      213: 1539183960266654357
+    second: tideglass-coast-platform_57
+  - first:
+      213: 930792979508106412
+    second: tideglass-coast-platform_58
+  - first:
+      213: 7739496979278039962
+    second: tideglass-coast-platform_59
+  - first:
+      213: -8999520619616960077
+    second: tideglass-coast-platform_60
+  - first:
+      213: 407441360270280586
+    second: tideglass-coast-platform_61
+  - first:
+      213: -6075428188254299804
+    second: tideglass-coast-platform_62
+  - first:
+      213: 454603514968646644
+    second: tideglass-coast-platform_63
+  - first:
+      213: -8001829892723140000
+    second: tideglass-coast-platform_64
+  - first:
+      213: 7294560292109418904
+    second: tideglass-coast-platform_65
+  - first:
+      213: 7515942742236307759
+    second: tideglass-coast-platform_66
+  - first:
+      213: -6628112903844087497
+    second: tideglass-coast-platform_67
+  - first:
+      213: 8741184645223518379
+    second: tideglass-coast-platform_68
+  - first:
+      213: 6314983799478074392
+    second: tideglass-coast-platform_69
+  - first:
+      213: 326923467706844554
+    second: tideglass-coast-platform_70
+  - first:
+      213: 2398112022236443181
+    second: tideglass-coast-platform_71
+  - first:
+      213: -7917074962871858522
+    second: tideglass-coast-platform_72
+  - first:
+      213: 1023777845278612221
+    second: tideglass-coast-platform_73
+  - first:
+      213: -5346143249342495631
+    second: tideglass-coast-platform_74
+  - first:
+      213: 5179129763335762838
+    second: tideglass-coast-platform_75
+  - first:
+      213: 8040099622443143145
+    second: tideglass-coast-platform_76
+  - first:
+      213: -8698956547134380082
+    second: tideglass-coast-platform_77
+  - first:
+      213: 2923577778860087939
+    second: tideglass-coast-platform_78
+  - first:
+      213: 5922915470665200460
+    second: tideglass-coast-platform_79
+  - first:
+      213: 3968741612808448960
+    second: tideglass-coast-platform_80
+  - first:
+      213: 1407341868317544837
+    second: tideglass-coast-platform_81
+  - first:
+      213: -5590022722290559972
+    second: tideglass-coast-platform_82
+  - first:
+      213: -4729928565872898115
+    second: tideglass-coast-platform_83
+  - first:
+      213: 2214573104946918765
+    second: tideglass-coast-platform_84
+  - first:
+      213: 1593226415992493943
+    second: tideglass-coast-platform_85
+  - first:
+      213: 7415505026889634551
+    second: tideglass-coast-platform_86
+  - first:
+      213: -1930304006682449503
+    second: tideglass-coast-platform_87
+  - first:
+      213: -1099241822935478476
+    second: tideglass-coast-platform_88
+  - first:
+      213: -3697972256781935847
+    second: tideglass-coast-platform_89
+  - first:
+      213: -800720531771566607
+    second: tideglass-coast-platform_90
+  - first:
+      213: 1642380569327368622
+    second: tideglass-coast-platform_91
+  - first:
+      213: -5975620566291288912
+    second: tideglass-coast-platform_92
+  - first:
+      213: -5592546867319382710
+    second: tideglass-coast-platform_93
+  - first:
+      213: -3504383925557722775
+    second: tideglass-coast-platform_94
+  - first:
+      213: 309480010279918956
+    second: tideglass-coast-platform_95
+  - first:
+      213: -8912442546278192631
+    second: tideglass-coast-platform_96
+  - first:
+      213: -6306835446509969468
+    second: tideglass-coast-platform_97
+  - first:
+      213: 593267149014631726
+    second: tideglass-coast-platform_98
+  - first:
+      213: -5359595791851795906
+    second: tideglass-coast-platform_99
+  - first:
+      213: -4120529740593357841
+    second: tideglass-coast-platform_100
+  - first:
+      213: 312575511467260439
+    second: tideglass-coast-platform_101
+  - first:
+      213: -8590443125278637653
+    second: tideglass-coast-platform_102
+  - first:
+      213: -1323231093685873848
+    second: tideglass-coast-platform_103
+  - first:
+      213: 8204864262998531725
+    second: tideglass-coast-platform_104
+  - first:
+      213: 1323848745175269118
+    second: tideglass-coast-platform_105
+  - first:
+      213: 2631467801042103760
+    second: tideglass-coast-platform_106
+  - first:
+      213: 4962015531633543975
+    second: tideglass-coast-platform_107
+  - first:
+      213: -3806238208067740831
+    second: tideglass-coast-platform_108
+  - first:
+      213: -4512777523258450094
+    second: tideglass-coast-platform_109
+  - first:
+      213: 5707402729446069354
+    second: tideglass-coast-platform_110
+  - first:
+      213: 1131571410026268823
+    second: tideglass-coast-platform_111
+  - first:
+      213: -3401141967901351934
+    second: tideglass-coast-platform_112
+  - first:
+      213: 545035519842427666
+    second: tideglass-coast-platform_113
+  - first:
+      213: -7201031941648727738
+    second: tideglass-coast-platform_114
+  - first:
+      213: 6667612406910160998
+    second: tideglass-coast-platform_115
+  - first:
+      213: -1277947040962907250
+    second: tideglass-coast-platform_116
+  - first:
+      213: -8710583002663130957
+    second: tideglass-coast-platform_117
+  - first:
+      213: 7594645635419996261
+    second: tideglass-coast-platform_118
+  - first:
+      213: -8348088963629386774
+    second: tideglass-coast-platform_119
+  - first:
+      213: -2236300472680049503
+    second: tideglass-coast-platform_120
+  - first:
+      213: -7930885509608972641
+    second: tideglass-coast-platform_121
+  - first:
+      213: -6561282759219207561
+    second: tideglass-coast-platform_122
+  - first:
+      213: 4004945478964442320
+    second: tideglass-coast-platform_123
+  - first:
+      213: 1179653810428079372
+    second: tideglass-coast-platform_124
+  - first:
+      213: 6100232694782632775
+    second: tideglass-coast-platform_125
+  - first:
+      213: -356295683658586270
+    second: tideglass-coast-platform_126
+  - first:
+      213: 7061650241816536695
+    second: tideglass-coast-platform_127
+  - first:
+      213: 4824144671633412314
+    second: tideglass-coast-platform_128
+  - first:
+      213: -2336607036514298506
+    second: tideglass-coast-platform_129
+  - first:
+      213: 6727331813527521167
+    second: tideglass-coast-platform_130
+  - first:
+      213: 6345461047885791061
+    second: tideglass-coast-platform_131
+  - first:
+      213: -4089384890713549351
+    second: tideglass-coast-platform_132
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tideglass-coast-platform_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 534
+        width: 210
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3959e9c18378d20800000000000000
+      internalID: 3280652549133538226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_1
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 659
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ded8ebf1a42dea20800000000000000
+      internalID: 3093168797208075992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_2
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 659
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a707cc207a1eb4e70800000000000000
+      internalID: 9100615579454959738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_3
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 643
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c322d5eade7074c80800000000000000
+      internalID: -8338687467639201220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_4
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 659
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaaaeb934591fc750800000000000000
+      internalID: 6327303851015580330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_5
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 530
+        width: 130
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4775f4e1fd27ff0800000000000000
+      internalID: -39724125419768667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_6
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 642
+        width: 50
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122ea09846a3845d0800000000000000
+      internalID: -3078146141837401567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_7
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 594
+        width: 126
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae167e4a7c064690800000000000000
+      internalID: -7618388000208707934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_8
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 499
+        width: 144
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94578276031a98050800000000000000
+      internalID: 5803346824104801609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_9
+      rect:
+        serializedVersion: 2
+        x: 1912
+        y: 506
+        width: 161
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31016a6ea51665720800000000000000
+      internalID: 2834560058520899603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_10
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 538
+        width: 37
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb330866cb13ec50800000000000000
+      internalID: 6693224010165205978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_11
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 614
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981446876b810d710800000000000000
+      internalID: 1715898630011109769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_12
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 594
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405bfd2cb4b3f2c00800000000000000
+      internalID: 877985648938562820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_13
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 594
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492204ee832f9b100800000000000000
+      internalID: 124396791058670228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_14
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 610
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5028e96672ea7a290800000000000000
+      internalID: -7879137538812771835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_15
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 577
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7656deef4f230ad70800000000000000
+      internalID: 9052291278845076839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_16
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 594
+        width: 25
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128edaedb1f9edd10800000000000000
+      internalID: 2152332613978548257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_17
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 546
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568e679778ff52930800000000000000
+      internalID: 4117978391623690341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_18
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 588
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd5706afa42ed360800000000000000
+      internalID: 7196229591408008698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_19
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 582
+        width: 71
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c15ba188a540be60800000000000000
+      internalID: 7975951530105459142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_20
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 582
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8e51561a57418e0800000000000000
+      internalID: -1723623421329938230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_21
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 578
+        width: 62
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78efa9e8c2e628870800000000000000
+      internalID: 8683624169173876359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_22
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 506
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd442de19fc994920800000000000000
+      internalID: 2975081622632809692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_23
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 518
+        width: 56
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdc954e59689ce10800000000000000
+      internalID: 2218452269796019634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_24
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 503
+        width: 55
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07dedc0d551dbccc0800000000000000
+      internalID: -3689625303194407568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_25
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 568
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81bf2e5d018231420800000000000000
+      internalID: 2599465462695918360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_26
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 502
+        width: 206
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6e19666045f4650800000000000000
+      internalID: 6219281996889319151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_27
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 576
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40545e1e9293024d0800000000000000
+      internalID: -3161464086367746812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_28
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 618
+        width: 30
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325ea4f75779b81c0800000000000000
+      internalID: -4500336871724096221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_29
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 584
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd60b48ed8d7d36a0800000000000000
+      internalID: -6467875441393072419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_30
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 554
+        width: 72
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9588ea91aeaffe50800000000000000
+      internalID: 6845381967738340765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_31
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 593
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9fcaf5e89f75290800000000000000
+      internalID: -7901572631312401974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_32
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 626
+        width: 34
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93cd310898f318b0800000000000000
+      internalID: -5182525414433766498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_33
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 518
+        width: 65
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6531f5ecbb4aca0800000000000000
+      internalID: -6006469507972639021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_34
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 585
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082361fe852aec8a0800000000000000
+      internalID: -6282905927283232128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_35
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 582
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1d3b2584eb2bce0800000000000000
+      internalID: -1390840117069622794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_36
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 584
+        width: 37
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5147b3c50f05cb300800000000000000
+      internalID: 269179071005160469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_37
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 492
+        width: 88
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9d01c7769150210800000000000000
+      internalID: 1298471999820061108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_38
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 584
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0e2b8017d486360800000000000000
+      internalID: 7163060355205357734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_39
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 582
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f084082157ddda120800000000000000
+      internalID: 2426839269113874447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_40
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 562
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a15a3c8818c71610800000000000000
+      internalID: 1591961001056162208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_41
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 492
+        width: 160
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1132bce0c103b66f0800000000000000
+      internalID: -690405220805827823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_42
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 568
+        width: 71
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec03d747aea221530800000000000000
+      internalID: 3824166220056047822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_43
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 578
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4944046f48fff9940800000000000000
+      internalID: 5305239832597906580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_44
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 578
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d67d2afea70dc150800000000000000
+      internalID: 5894375935400834771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_45
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 578
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e70a7320988fa80800000000000000
+      internalID: -8432839659635048937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_46
+      rect:
+        serializedVersion: 2
+        x: 1973
+        y: 596
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f98525df3fd41210800000000000000
+      internalID: 1302911657468856823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_47
+      rect:
+        serializedVersion: 2
+        x: 2001
+        y: 612
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3846bbf5727b650800000000000000
+      internalID: 6248506300119155683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_48
+      rect:
+        serializedVersion: 2
+        x: 2037
+        y: 578
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a85280a1963ef70800000000000000
+      internalID: 9215324823056910895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_49
+      rect:
+        serializedVersion: 2
+        x: 2047
+        y: 610
+        width: 38
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e0b230e405b68e0800000000000000
+      internalID: -1699176138411405772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_50
+      rect:
+        serializedVersion: 2
+        x: 2056
+        y: 576
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93fee91dd6e48bf0800000000000000
+      internalID: -322879435966581857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_51
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 512
+        width: 59
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9900dece4d62be0800000000000000
+      internalID: -1502279311627871746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_52
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 578
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3840292cfea94b40800000000000000
+      internalID: 5425059624189446205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_53
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 580
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ccbaf0672708c10800000000000000
+      internalID: 2053767281475570795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_54
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 536
+        width: 53
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6721a67d1a8933c30800000000000000
+      internalID: 4337978686959129206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_55
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 558
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f544949725b9500800000000000000
+      internalID: 404007272453529400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_56
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 577
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0cd26c2355804d0800000000000000
+      internalID: -3168188661293530960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_57
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 580
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5924cab28a74c5510800000000000000
+      internalID: 1539183960266654357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_58
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 566
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca412078847daec00800000000000000
+      internalID: 930792979508106412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_59
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 525
+        width: 27
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b831e3f77386b60800000000000000
+      internalID: 7739496979278039962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_60
+      rect:
+        serializedVersion: 2
+        x: 1655
+        y: 496
+        width: 54
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b18dee8da74b1380800000000000000
+      internalID: -8999520619616960077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_61
+      rect:
+        serializedVersion: 2
+        x: 1683
+        y: 577
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8746b922c587a500800000000000000
+      internalID: 407441360270280586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_62
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 578
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46915b4704ebfaba0800000000000000
+      internalID: -6075428188254299804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_63
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 582
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3a95ffc731f4600800000000000000
+      internalID: 454603514968646644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_64
+      rect:
+        serializedVersion: 2
+        x: 2001
+        y: 570
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a922bab1ac3f090800000000000000
+      internalID: -8001829892723140000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_65
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 578
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8910adbffeb7b3560800000000000000
+      internalID: 7294560292109418904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_66
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 564
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21ab275a1efd4860800000000000000
+      internalID: 7515942742236307759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_67
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 562
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739b0336e663404a0800000000000000
+      internalID: -6628112903844087497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_68
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 506
+        width: 62
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba095ae3f1dee4970800000000000000
+      internalID: 8741184645223518379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_69
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 550
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81cbc32be4453a750800000000000000
+      internalID: 6314983799478074392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_70
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 554
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85c7696927798400800000000000000
+      internalID: 326923467706844554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_71
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 574
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d223ff0bd2ec74120800000000000000
+      internalID: 2398112022236443181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_72
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 538
+        width: 16
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa42e98446e02290800000000000000
+      internalID: -7917074962871858522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_73
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 566
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa1fbca680353e00800000000000000
+      internalID: 1023777845278612221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_74
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 546
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17486903a0faec5b0800000000000000
+      internalID: -5346143249342495631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_75
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 564
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693f74d5417ffd740800000000000000
+      internalID: 5179129763335762838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_76
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 558
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efc972220c249f60800000000000000
+      internalID: 8040099622443143145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_77
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 552
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec72f730c19174780800000000000000
+      internalID: -8698956547134380082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_78
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 543
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a5e260082a29820800000000000000
+      internalID: 2923577778860087939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_79
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 560
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c433aa75d3c623250800000000000000
+      internalID: 5922915470665200460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_80
+      rect:
+        serializedVersion: 2
+        x: 2057
+        y: 548
+        width: 38
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb22c4387dc31730800000000000000
+      internalID: 3968741612808448960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_81
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 538
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5811a9a09f1e78310800000000000000
+      internalID: 1407341868317544837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_82
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 544
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c14528783ff3c62b0800000000000000
+      internalID: -5590022722290559972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_83
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 510
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf4c22970beb5eb0800000000000000
+      internalID: -4729928565872898115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_84
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 544
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65be71718ebbbe10800000000000000
+      internalID: 2214573104946918765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_85
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 514
+        width: 46
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777500cebf64c1610800000000000000
+      internalID: 1593226415992493943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_86
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 498
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f251ed688a29e660800000000000000
+      internalID: 7415505026889634551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_87
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 536
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9ed2dabbe2635e0800000000000000
+      internalID: -1930304006682449503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_88
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 544
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f8da5d265beb0f0800000000000000
+      internalID: -1099241822935478476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_89
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 546
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b534d33d92eacc0800000000000000
+      internalID: -3697972256781935847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_90
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 548
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f5d4633be443e4f0800000000000000
+      internalID: -800720531771566607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_91
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 518
+        width: 43
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9f2c41d68eac610800000000000000
+      internalID: 1642380569327368622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_92
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 540
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc60b151c4521da0800000000000000
+      internalID: -5975620566291288912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_93
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 522
+        width: 30
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d54b731484362b0800000000000000
+      internalID: -5592546867319382710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_94
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 532
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9610b80036ded5fc0800000000000000
+      internalID: -3504383925557722775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_95
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 542
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d91ddfd6e7b4400800000000000000
+      internalID: 309480010279918956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_96
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 540
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90aa20c69b4a05480800000000000000
+      internalID: -8912442546278192631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_97
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 530
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf5ee1939e9978a0800000000000000
+      internalID: -6306835446509969468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_98
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 512
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e250de92455bb3800800000000000000
+      internalID: 593267149014631726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_99
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 524
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3acefe0604ee95b0800000000000000
+      internalID: -5359595791851795906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_100
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 494
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb108d4800f0d6c0800000000000000
+      internalID: -4120529740593357841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_101
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 513
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71afd7685cd765400800000000000000
+      internalID: 312575511467260439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_102
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 522
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1029edd7d98c880800000000000000
+      internalID: -8590443125278637653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_103
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 522
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8431a11c450f2ade0800000000000000
+      internalID: -1323231093685873848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_104
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 501
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e135273988dd170800000000000000
+      internalID: 8204864262998531725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_105
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 512
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efeb4807b614f5210800000000000000
+      internalID: 1323848745175269118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_106
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 522
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd2efed50ad48420800000000000000
+      internalID: 2631467801042103760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_107
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 512
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b0dfc06de9cd440800000000000000
+      internalID: 4962015531633543975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_108
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 500
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b5a9d14868d2bc0800000000000000
+      internalID: -3806238208067740831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_109
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 516
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f10d790c46f51c0800000000000000
+      internalID: -4512777523258450094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_110
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 514
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a645ab61b84c43f40800000000000000
+      internalID: 5707402729446069354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_111
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 506
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7988a9cb33624bf00800000000000000
+      internalID: 1131571410026268823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_112
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 506
+        width: 33
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20021947667bcc0d0800000000000000
+      internalID: -3401141967901351934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_113
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 506
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213ad26eaea509700800000000000000
+      internalID: 545035519842427666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_114
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 498
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64149cd0a9bc01c90800000000000000
+      internalID: -7201031941648727738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_115
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 482
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6601ed5582e188c50800000000000000
+      internalID: 6667612406910160998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_116
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 490
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83f4a5efe1d34ee0800000000000000
+      internalID: -1277947040962907250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_117
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 112
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b865b3e8eacd1780800000000000000
+      internalID: -8710583002663130957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_118
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 85
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5600e2e97f9956960800000000000000
+      internalID: 7594645635419996261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_119
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 79
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3f2815151a52c80800000000000000
+      internalID: -8348088963629386774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_120
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a41eda819017f0e0800000000000000
+      internalID: -2236300472680049503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_121
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ed67d06a5dfe190800000000000000
+      internalID: -7930885509608972641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_122
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 83
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77228d9f714a1f4a0800000000000000
+      internalID: -6561282759219207561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_123
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 79
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d47b7aa1bc649730800000000000000
+      internalID: 4004945478964442320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_124
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d6088f3e8fe5010800000000000000
+      internalID: 1179653810428079372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_125
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 77
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7432eb3c05168a450800000000000000
+      internalID: 6100232694782632775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_126
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 57
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2676684a6fe2e0bf0800000000000000
+      internalID: -356295683658586270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_127
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 64
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776a68f0b75000260800000000000000
+      internalID: 7061650241816536695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_128
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 45
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad09dc9f40ec2f240800000000000000
+      internalID: 4824144671633412314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_129
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 27
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67513e8b744b29fd0800000000000000
+      internalID: -2336607036514298506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_130
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 17
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f870e7734a84c5d50800000000000000
+      internalID: 6727331813527521167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_131
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f7f4f043b9f0850800000000000000
+      internalID: 6345461047885791061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tideglass-coast-platform_132
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 15
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d55b2fbb169f37c0800000000000000
+      internalID: -4089384890713549351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tideglass-coast-platform_0: 3280652549133538226
+      tideglass-coast-platform_1: 3093168797208075992
+      tideglass-coast-platform_10: 6693224010165205978
+      tideglass-coast-platform_100: -4120529740593357841
+      tideglass-coast-platform_101: 312575511467260439
+      tideglass-coast-platform_102: -8590443125278637653
+      tideglass-coast-platform_103: -1323231093685873848
+      tideglass-coast-platform_104: 8204864262998531725
+      tideglass-coast-platform_105: 1323848745175269118
+      tideglass-coast-platform_106: 2631467801042103760
+      tideglass-coast-platform_107: 4962015531633543975
+      tideglass-coast-platform_108: -3806238208067740831
+      tideglass-coast-platform_109: -4512777523258450094
+      tideglass-coast-platform_11: 1715898630011109769
+      tideglass-coast-platform_110: 5707402729446069354
+      tideglass-coast-platform_111: 1131571410026268823
+      tideglass-coast-platform_112: -3401141967901351934
+      tideglass-coast-platform_113: 545035519842427666
+      tideglass-coast-platform_114: -7201031941648727738
+      tideglass-coast-platform_115: 6667612406910160998
+      tideglass-coast-platform_116: -1277947040962907250
+      tideglass-coast-platform_117: -8710583002663130957
+      tideglass-coast-platform_118: 7594645635419996261
+      tideglass-coast-platform_119: -8348088963629386774
+      tideglass-coast-platform_12: 877985648938562820
+      tideglass-coast-platform_120: -2236300472680049503
+      tideglass-coast-platform_121: -7930885509608972641
+      tideglass-coast-platform_122: -6561282759219207561
+      tideglass-coast-platform_123: 4004945478964442320
+      tideglass-coast-platform_124: 1179653810428079372
+      tideglass-coast-platform_125: 6100232694782632775
+      tideglass-coast-platform_126: -356295683658586270
+      tideglass-coast-platform_127: 7061650241816536695
+      tideglass-coast-platform_128: 4824144671633412314
+      tideglass-coast-platform_129: -2336607036514298506
+      tideglass-coast-platform_13: 124396791058670228
+      tideglass-coast-platform_130: 6727331813527521167
+      tideglass-coast-platform_131: 6345461047885791061
+      tideglass-coast-platform_132: -4089384890713549351
+      tideglass-coast-platform_14: -7879137538812771835
+      tideglass-coast-platform_15: 9052291278845076839
+      tideglass-coast-platform_16: 2152332613978548257
+      tideglass-coast-platform_17: 4117978391623690341
+      tideglass-coast-platform_18: 7196229591408008698
+      tideglass-coast-platform_19: 7975951530105459142
+      tideglass-coast-platform_2: 9100615579454959738
+      tideglass-coast-platform_20: -1723623421329938230
+      tideglass-coast-platform_21: 8683624169173876359
+      tideglass-coast-platform_22: 2975081622632809692
+      tideglass-coast-platform_23: 2218452269796019634
+      tideglass-coast-platform_24: -3689625303194407568
+      tideglass-coast-platform_25: 2599465462695918360
+      tideglass-coast-platform_26: 6219281996889319151
+      tideglass-coast-platform_27: -3161464086367746812
+      tideglass-coast-platform_28: -4500336871724096221
+      tideglass-coast-platform_29: -6467875441393072419
+      tideglass-coast-platform_3: -8338687467639201220
+      tideglass-coast-platform_30: 6845381967738340765
+      tideglass-coast-platform_31: -7901572631312401974
+      tideglass-coast-platform_32: -5182525414433766498
+      tideglass-coast-platform_33: -6006469507972639021
+      tideglass-coast-platform_34: -6282905927283232128
+      tideglass-coast-platform_35: -1390840117069622794
+      tideglass-coast-platform_36: 269179071005160469
+      tideglass-coast-platform_37: 1298471999820061108
+      tideglass-coast-platform_38: 7163060355205357734
+      tideglass-coast-platform_39: 2426839269113874447
+      tideglass-coast-platform_4: 6327303851015580330
+      tideglass-coast-platform_40: 1591961001056162208
+      tideglass-coast-platform_41: -690405220805827823
+      tideglass-coast-platform_42: 3824166220056047822
+      tideglass-coast-platform_43: 5305239832597906580
+      tideglass-coast-platform_44: 5894375935400834771
+      tideglass-coast-platform_45: -8432839659635048937
+      tideglass-coast-platform_46: 1302911657468856823
+      tideglass-coast-platform_47: 6248506300119155683
+      tideglass-coast-platform_48: 9215324823056910895
+      tideglass-coast-platform_49: -1699176138411405772
+      tideglass-coast-platform_5: -39724125419768667
+      tideglass-coast-platform_50: -322879435966581857
+      tideglass-coast-platform_51: -1502279311627871746
+      tideglass-coast-platform_52: 5425059624189446205
+      tideglass-coast-platform_53: 2053767281475570795
+      tideglass-coast-platform_54: 4337978686959129206
+      tideglass-coast-platform_55: 404007272453529400
+      tideglass-coast-platform_56: -3168188661293530960
+      tideglass-coast-platform_57: 1539183960266654357
+      tideglass-coast-platform_58: 930792979508106412
+      tideglass-coast-platform_59: 7739496979278039962
+      tideglass-coast-platform_6: -3078146141837401567
+      tideglass-coast-platform_60: -8999520619616960077
+      tideglass-coast-platform_61: 407441360270280586
+      tideglass-coast-platform_62: -6075428188254299804
+      tideglass-coast-platform_63: 454603514968646644
+      tideglass-coast-platform_64: -8001829892723140000
+      tideglass-coast-platform_65: 7294560292109418904
+      tideglass-coast-platform_66: 7515942742236307759
+      tideglass-coast-platform_67: -6628112903844087497
+      tideglass-coast-platform_68: 8741184645223518379
+      tideglass-coast-platform_69: 6314983799478074392
+      tideglass-coast-platform_7: -7618388000208707934
+      tideglass-coast-platform_70: 326923467706844554
+      tideglass-coast-platform_71: 2398112022236443181
+      tideglass-coast-platform_72: -7917074962871858522
+      tideglass-coast-platform_73: 1023777845278612221
+      tideglass-coast-platform_74: -5346143249342495631
+      tideglass-coast-platform_75: 5179129763335762838
+      tideglass-coast-platform_76: 8040099622443143145
+      tideglass-coast-platform_77: -8698956547134380082
+      tideglass-coast-platform_78: 2923577778860087939
+      tideglass-coast-platform_79: 5922915470665200460
+      tideglass-coast-platform_8: 5803346824104801609
+      tideglass-coast-platform_80: 3968741612808448960
+      tideglass-coast-platform_81: 1407341868317544837
+      tideglass-coast-platform_82: -5590022722290559972
+      tideglass-coast-platform_83: -4729928565872898115
+      tideglass-coast-platform_84: 2214573104946918765
+      tideglass-coast-platform_85: 1593226415992493943
+      tideglass-coast-platform_86: 7415505026889634551
+      tideglass-coast-platform_87: -1930304006682449503
+      tideglass-coast-platform_88: -1099241822935478476
+      tideglass-coast-platform_89: -3697972256781935847
+      tideglass-coast-platform_9: 2834560058520899603
+      tideglass-coast-platform_90: -800720531771566607
+      tideglass-coast-platform_91: 1642380569327368622
+      tideglass-coast-platform_92: -5975620566291288912
+      tideglass-coast-platform_93: -5592546867319382710
+      tideglass-coast-platform_94: -3504383925557722775
+      tideglass-coast-platform_95: 309480010279918956
+      tideglass-coast-platform_96: -8912442546278192631
+      tideglass-coast-platform_97: -6306835446509969468
+      tideglass-coast-platform_98: 593267149014631726
+      tideglass-coast-platform_99: -5359595791851795906
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
