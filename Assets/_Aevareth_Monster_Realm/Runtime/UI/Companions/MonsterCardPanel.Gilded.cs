@@ -6,6 +6,8 @@ namespace Aevareth.UI
     public sealed partial class MonsterCardPanel
     {
         [SerializeField] private bool _gilded, _compactGilded;
+        [SerializeField] private bool _authoredCompactIcons;
+        [SerializeField, Range(0f, .9f)] private float _compactPortraitBottom = .35f;
         [SerializeField] private bool _commerceCodexGrid;
         [SerializeField] private bool _authoredGridIcons;
         [SerializeField, Range(0f, .9f)] private float _gridPortraitBottom = .24f;
@@ -43,7 +45,7 @@ namespace Aevareth.UI
                 _sigilGlyph.gameObject.SetActive(false);
                 _elementGlyph.gameObject.SetActive(_gildedDiscovered && _elementGlyph.sprite != null);
                 _elementGlyph.color=Color.white;
-                Region(_elementGlyph.rectTransform,.61f,.68f,.71f,.94f);
+                if (!_authoredCompactIcons) Region(_elementGlyph.rectTransform,.61f,.68f,.71f,.94f);
                 Region(_name.rectTransform, .055f, .64f, .59f, .93f);
                 Region(_elementLabel.rectTransform, .21f, .46f, .58f, .62f);
                 Region(_condition.rectTransform, .055f, .40f, .59f, .63f);
@@ -93,8 +95,8 @@ namespace Aevareth.UI
             for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
                 if (_sprites[i] == _portrait.sprite) { bounds = _visibleRects[i]; break; }
             MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, bounds,
-                new Vector2(size.x * (_compactGilded ? .79f : .80f), size.y * (_compactGilded ? .35f : .055f)),
-                new Vector2(size.x * (_compactGilded ? .37f : .40f), size.y * (_compactGilded ? .59f : .88f)), _gildedDiscovered ? Color.white : Color.black);
+                new Vector2(size.x * (_compactGilded ? .79f : .80f), size.y * (_compactGilded ? _compactPortraitBottom : .055f)),
+                new Vector2(size.x * (_compactGilded ? .37f : .40f), size.y * (_compactGilded ? .94f - _compactPortraitBottom : .88f)), _gildedDiscovered ? Color.white : Color.black);
             // The Home art button deliberately shares this image with the portrait fitter.
             if(_portrait.GetComponent<Button>()!=null)_portrait.raycastTarget=true;
         }

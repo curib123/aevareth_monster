@@ -19,6 +19,38 @@ namespace Aevareth.Editor
         private static readonly string[] CardPrefabs = { "Prefabs/UI/Components/AevarethGildedMonsterCard.prefab", "Prefabs/UI/Components/AevarethCelestialMonsterCard.prefab" };
         private static readonly string[] Scenes = { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity" };
 
+        [MenuItem("Tools/Aevareth/Project/Place Inline Home Collection Icons Below Portrait")]
+        public static void AuthorInlineHomeCollectionIconLayout()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            string path = Root + "Scenes/Home/Home.unity";
+            var scene = SceneManager.GetSceneByPath(path);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var collection = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterRestCollection>(true)).Single();
+                var card = new SerializedObject(collection).FindProperty("_template").objectReferenceValue as MonsterRestCard;
+                var panel = card != null ? card.GetComponent<MonsterCardPanel>() : null;
+                if (panel == null) throw new InvalidOperationException("The inline collection template is missing.");
+                var data = new SerializedObject(panel);
+                var element = data.FindProperty("_elementGlyph").objectReferenceValue as Image;
+                var type = data.FindProperty("_typeGlyph").objectReferenceValue as Image;
+                if (!data.FindProperty("_compactGilded").boolValue || element == null || type == null || type.transform.parent != element.transform)
+                    throw new InvalidOperationException("The inline collection icon bindings are unexpected.");
+                data.FindProperty("_authoredCompactIcons").boolValue = true;
+                data.FindProperty("_compactPortraitBottom").floatValue = .50f;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                CommerceUi.Region(element.rectTransform, .69f, .34f, .79f, .47f);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Home scene.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Place Home Collection Icons Below Portraits")]
         public static void AuthorHomeCollectionIconLayout()
         {
