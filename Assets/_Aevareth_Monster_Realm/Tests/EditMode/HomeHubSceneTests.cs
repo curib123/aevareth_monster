@@ -79,7 +79,8 @@ namespace Aevareth.Tests.EditMode
             var session = new WorldSession(Path.Combine(Path.GetTempPath(), "home-sleep-" + System.Guid.NewGuid().ToString("N") + ".json"));
             hub.RefreshParty(session, monster);
             Assert.That(session.IsMonsterSleeping(monster), Is.False);
-            Assert.That(control.GetComponentInChildren<Text>().text, Is.EqualTo("Zz"));
+            Assert.That(control.transform.Find("Sleep Icon").GetComponent<Image>().sprite.name, Is.EqualTo("nav_art_sleep"));
+            Assert.That(control.transform.Find("Sleep Glyph").GetComponent<Text>().enabled, Is.False);
             control.onClick.Invoke();
             Assert.That(session.IsMonsterSleeping(monster), Is.True);
             Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Wake"), Is.True);

@@ -80,7 +80,7 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
-        private static Sprite ImportHeaderIcon(string name)
+        internal static Sprite ImportHeaderIcon(string name)
         {
             string path = Root + "/Art/UI/Generated/Icons/Navigation/" + name + ".png";
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);

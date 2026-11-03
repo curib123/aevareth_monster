@@ -1,0 +1,1391 @@
+fileFormatVersion: 2
+guid: b7f21778f26c1f6488958c3daf8b31b5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7580784400158836509
+    second: nav_art_sleep_0
+  - first:
+      213: 7272374099446356776
+    second: nav_art_sleep_1
+  - first:
+      213: -3008026526997868430
+    second: nav_art_sleep_2
+  - first:
+      213: -6726826714719234097
+    second: nav_art_sleep_3
+  - first:
+      213: 5714113671536372024
+    second: nav_art_sleep_4
+  - first:
+      213: -2371349978201021870
+    second: nav_art_sleep_5
+  - first:
+      213: 3248696647022357270
+    second: nav_art_sleep_6
+  - first:
+      213: 9116194919522821375
+    second: nav_art_sleep_7
+  - first:
+      213: 710544943582394028
+    second: nav_art_sleep_8
+  - first:
+      213: -7140732766187349757
+    second: nav_art_sleep_9
+  - first:
+      213: 1203192264747143255
+    second: nav_art_sleep_10
+  - first:
+      213: -1330085529349401353
+    second: nav_art_sleep_11
+  - first:
+      213: 7268401832326764351
+    second: nav_art_sleep_12
+  - first:
+      213: 1916829465245573687
+    second: nav_art_sleep_13
+  - first:
+      213: 6207206026186104277
+    second: nav_art_sleep_14
+  - first:
+      213: 6537620004230292882
+    second: nav_art_sleep_15
+  - first:
+      213: -1218778170767619795
+    second: nav_art_sleep_16
+  - first:
+      213: -6481576268899925146
+    second: nav_art_sleep_17
+  - first:
+      213: 1483411797265573839
+    second: nav_art_sleep_18
+  - first:
+      213: 1454400862016288781
+    second: nav_art_sleep_19
+  - first:
+      213: -3308436997133282757
+    second: nav_art_sleep_20
+  - first:
+      213: 3735982945589685375
+    second: nav_art_sleep_21
+  - first:
+      213: -4334603439901554584
+    second: nav_art_sleep_22
+  - first:
+      213: 8984349555558352301
+    second: nav_art_sleep_23
+  - first:
+      213: -3416583348769988045
+    second: nav_art_sleep_24
+  - first:
+      213: 873584175594046399
+    second: nav_art_sleep_25
+  - first:
+      213: 8745189065536131832
+    second: nav_art_sleep_26
+  - first:
+      213: -854745025713280765
+    second: nav_art_sleep_27
+  - first:
+      213: 143714192217610774
+    second: nav_art_sleep_28
+  - first:
+      213: 1042224219543143923
+    second: nav_art_sleep_29
+  - first:
+      213: 1497100887043847095
+    second: nav_art_sleep_30
+  - first:
+      213: 5314630710523714013
+    second: nav_art_sleep_31
+  - first:
+      213: -2306531599677312995
+    second: nav_art_sleep_32
+  - first:
+      213: 226146561072944142
+    second: nav_art_sleep_33
+  - first:
+      213: -4018493553703781806
+    second: nav_art_sleep_34
+  - first:
+      213: 8494976245197491649
+    second: nav_art_sleep_35
+  - first:
+      213: -6192310261960607685
+    second: nav_art_sleep_36
+  - first:
+      213: 116459887110644965
+    second: nav_art_sleep_37
+  - first:
+      213: -2070495564230406119
+    second: nav_art_sleep_38
+  - first:
+      213: -8189457209033266690
+    second: nav_art_sleep_39
+  - first:
+      213: -8828558121914957869
+    second: nav_art_sleep_40
+  - first:
+      213: -7949602132312420351
+    second: nav_art_sleep_41
+  - first:
+      213: -5265625221741203400
+    second: nav_art_sleep_42
+  - first:
+      213: 6883372515325210491
+    second: nav_art_sleep_43
+  - first:
+      213: 4915366493768623697
+    second: nav_art_sleep_44
+  - first:
+      213: 1750294734047327901
+    second: nav_art_sleep_45
+  - first:
+      213: 6019170929138882989
+    second: nav_art_sleep_46
+  - first:
+      213: -6125859749541166569
+    second: nav_art_sleep_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nav_art_sleep_0
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1237
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d174a4a4f3b543960800000000000000
+      internalID: 7580784400158836509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_1
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 1221
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b504776b9ace460800000000000000
+      internalID: 7272374099446356776
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1235
+        height: 1235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27017579fc75146d0800000000000000
+      internalID: -3008026526997868430
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_3
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1221
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc75d834eb285a2a0800000000000000
+      internalID: -6726826714719234097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_4
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1213
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839e02e0c1c9c4f40800000000000000
+      internalID: 5714113671536372024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_5
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1179
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252a23f32c5471fd0800000000000000
+      internalID: -2371349978201021870
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_6
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1202
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b25cc5360b51d20800000000000000
+      internalID: 3248696647022357270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_7
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 1136
+        width: 78
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4e069cafa338e70800000000000000
+      internalID: 9116194919522821375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_8
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1140
+        width: 27
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6bd2f8cdc5cd900800000000000000
+      internalID: 710544943582394028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_9
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1181
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3091963e16507ec90800000000000000
+      internalID: -7140732766187349757
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_10
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1163
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75050c07df892b010800000000000000
+      internalID: 1203192264747143255
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_11
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1139
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4dd3612469a8de0800000000000000
+      internalID: -1330085529349401353
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_12
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1156
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3792a4f4fc8ed460800000000000000
+      internalID: 7268401832326764351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_13
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1140
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732e6fa2e32f99a10800000000000000
+      internalID: 1916829465245573687
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_14
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 1137
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd9c7e5efc642650800000000000000
+      internalID: 6207206026186104277
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_15
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 1040
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29562ac81ca4aba50800000000000000
+      internalID: 6537620004230292882
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_16
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1082
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29456706b7061fe0800000000000000
+      internalID: -1218778170767619795
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_17
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 1055
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6634e9b69b0dc06a0800000000000000
+      internalID: -6481576268899925146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 1020
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc763af8b23269410800000000000000
+      internalID: 1483411797265573839
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_19
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 1012
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08b085d0e11f2410800000000000000
+      internalID: 1454400862016288781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_20
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1005
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b325c1874121612d0800000000000000
+      internalID: -3308436997133282757
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_21
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 964
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c6ac6e1b0e8d330800000000000000
+      internalID: 3735982945589685375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_22
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 947
+        width: 31
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8684b7a132568d3c0800000000000000
+      internalID: -4334603439901554584
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_23
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 953
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da58ef4d152deac70800000000000000
+      internalID: 8984349555558352301
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_24
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 916
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332ec0fcb8bd590d0800000000000000
+      internalID: -3416583348769988045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_25
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 929
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb38fa3ed289f1c00800000000000000
+      internalID: 873584175594046399
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_26
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 933
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f259e00f172d5970800000000000000
+      internalID: 8745189065536131832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_27
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 885
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309e3d08de55324f0800000000000000
+      internalID: -854745025713280765
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_28
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 915
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a1050eb439ef100800000000000000
+      internalID: 143714192217610774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_29
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 913
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f58d2ed769b67e00800000000000000
+      internalID: 1042224219543143923
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 809
+        width: 5
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3bb252355c6c410800000000000000
+      internalID: 1497100887043847095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_31
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 753
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9d52d197c51c940800000000000000
+      internalID: 5314630710523714013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_32
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 714
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10350a0bbd8dffd0800000000000000
+      internalID: -2306531599677312995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_33
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 715
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04ddef591f632300800000000000000
+      internalID: 226146561072944142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_34
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 664
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25af94f57617b38c0800000000000000
+      internalID: -4018493553703781806
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_35
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 622
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdc06ef2e734e570800000000000000
+      internalID: 8494976245197491649
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_36
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 580
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38f4d000ae701aa0800000000000000
+      internalID: -6192310261960607685
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_37
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 505
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4efc976afbd9100800000000000000
+      internalID: 116459887110644965
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_38
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 258
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9105609114f1443e0800000000000000
+      internalID: -2070495564230406119
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_39
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 196
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef96f48de04395e80800000000000000
+      internalID: -8189457209033266690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_40
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 101
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df7e50f929aa7580800000000000000
+      internalID: -8828558121914957869
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_41
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 111
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10094ddbaf65da190800000000000000
+      internalID: -7949602132312420351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_42
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 70
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83037c162cdbce6b0800000000000000
+      internalID: -5265625221741203400
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_43
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 81
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f65a045d6a68f50800000000000000
+      internalID: 6883372515325210491
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_44
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 31
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156afe988c3e63440800000000000000
+      internalID: 4915366493768623697
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_45
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 49
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96b02389cb4a4810800000000000000
+      internalID: 1750294734047327901
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_46
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 47
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da95ea1b114688350800000000000000
+      internalID: 6019170929138882989
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nav_art_sleep_47
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 35
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7124cb493039cfaa0800000000000000
+      internalID: -6125859749541166569
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nav_art_sleep_0: 7580784400158836509
+      nav_art_sleep_1: 7272374099446356776
+      nav_art_sleep_10: 1203192264747143255
+      nav_art_sleep_11: -1330085529349401353
+      nav_art_sleep_12: 7268401832326764351
+      nav_art_sleep_13: 1916829465245573687
+      nav_art_sleep_14: 6207206026186104277
+      nav_art_sleep_15: 6537620004230292882
+      nav_art_sleep_16: -1218778170767619795
+      nav_art_sleep_17: -6481576268899925146
+      nav_art_sleep_18: 1483411797265573839
+      nav_art_sleep_19: 1454400862016288781
+      nav_art_sleep_2: -3008026526997868430
+      nav_art_sleep_20: -3308436997133282757
+      nav_art_sleep_21: 3735982945589685375
+      nav_art_sleep_22: -4334603439901554584
+      nav_art_sleep_23: 8984349555558352301
+      nav_art_sleep_24: -3416583348769988045
+      nav_art_sleep_25: 873584175594046399
+      nav_art_sleep_26: 8745189065536131832
+      nav_art_sleep_27: -854745025713280765
+      nav_art_sleep_28: 143714192217610774
+      nav_art_sleep_29: 1042224219543143923
+      nav_art_sleep_3: -6726826714719234097
+      nav_art_sleep_30: 1497100887043847095
+      nav_art_sleep_31: 5314630710523714013
+      nav_art_sleep_32: -2306531599677312995
+      nav_art_sleep_33: 226146561072944142
+      nav_art_sleep_34: -4018493553703781806
+      nav_art_sleep_35: 8494976245197491649
+      nav_art_sleep_36: -6192310261960607685
+      nav_art_sleep_37: 116459887110644965
+      nav_art_sleep_38: -2070495564230406119
+      nav_art_sleep_39: -8189457209033266690
+      nav_art_sleep_4: 5714113671536372024
+      nav_art_sleep_40: -8828558121914957869
+      nav_art_sleep_41: -7949602132312420351
+      nav_art_sleep_42: -5265625221741203400
+      nav_art_sleep_43: 6883372515325210491
+      nav_art_sleep_44: 4915366493768623697
+      nav_art_sleep_45: 1750294734047327901
+      nav_art_sleep_46: 6019170929138882989
+      nav_art_sleep_47: -6125859749541166569
+      nav_art_sleep_5: -2371349978201021870
+      nav_art_sleep_6: 3248696647022357270
+      nav_art_sleep_7: 9116194919522821375
+      nav_art_sleep_8: 710544943582394028
+      nav_art_sleep_9: -7140732766187349757
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

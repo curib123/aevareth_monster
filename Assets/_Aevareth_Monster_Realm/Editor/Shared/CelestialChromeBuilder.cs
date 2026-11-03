@@ -1,5 +1,6 @@
 using System.Linq;
 using Aevareth.UI;
+using Aevareth.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -18,6 +19,158 @@ namespace Aevareth.Editor
         internal static readonly Color Gold = new Color(.94f, .79f, .49f);
         internal static readonly Color Paper = new Color(.88f, .93f, 1f);
         private static AevarethUiTheme Theme => AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(Root + "/Resources/Aevareth/UI/AevarethUiTheme.asset");
+
+        [MenuItem("Tools/Aevareth/Project/Author Fantasy Navigation Artwork")]
+        public static void AuthorFantasyNavigationArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new System.InvalidOperationException("Use a closed, clean batch Editor with an explicit AEVARETH_TEST_SESSION.");
+            JourneySavePaths.ResolveDirectory(System.Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
+            var icons = new[] { "nav_art_home", "nav_art_adventure", "nav_art_codex", "nav_art_settings", "nav_art_sleep" }
+                .Select(CommerceShellBuilder.ImportHeaderIcon).ToArray();
+            if (icons.Any(icon => icon == null)) throw new System.InvalidOperationException("The fantasy navigation artwork is incomplete.");
+            AuthorCommerceNavigation(icons);
+            AuthorCourseNavigation(icons);
+            foreach (string path in new[] { Root + "/Scenes/Home/Home.unity", Root + "/Scenes/World Map/World Map.unity" })
+                AuthorSceneNavigation(path, icons);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void AuthorCommerceNavigation(Sprite[] icons)
+        {
+            var root = PrefabUtility.LoadPrefabContents(CommerceShellBuilder.PrefabPath);
+            try
+            {
+                var frame = root.transform.Find("Commerce Portrait");
+                var dock = frame?.Find("Shared Three Destination Dock");
+                var header = frame?.Find("Shared Commerce Header");
+                if (dock == null || header == null) throw new System.InvalidOperationException("The shared commerce chrome is missing.");
+                string[] names = { "Home", "Adventure", "Codex" };
+                for (int i = 0; i < names.Length; i++)
+                {
+                    var button = dock.Find("Commerce Dock " + names[i]);
+                    var circle = button?.Find("Destination Medallion");
+                    var image = button?.Find("Destination Icon")?.GetComponent<Image>();
+                    if (circle == null || image == null) throw new System.InvalidOperationException("Missing commerce navigation: " + names[i]);
+                    HideCircle(circle);
+                    image.sprite = icons[i]; image.color = Color.white; image.preserveAspect = true; image.raycastTarget = false;
+                    CommerceUi.Region(image.rectTransform, .30f, .30f, .70f, .92f);
+                }
+                var settings = header.Find("Commerce Gear/Settings Icon")?.GetComponent<Image>();
+                if (settings == null) throw new System.InvalidOperationException("Commerce settings artwork is missing.");
+                settings.sprite = icons[3]; settings.color = Color.white; settings.preserveAspect = true;
+                if (PrefabUtility.SaveAsPrefabAsset(root, CommerceShellBuilder.PrefabPath) == null)
+                    throw new System.InvalidOperationException("Could not save the commerce navigation.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        private static void AuthorCourseNavigation(Sprite[] icons)
+        {
+            const string path = Root + "/Prefabs/VerdantCourse.prefab";
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view = root.GetComponent<PlatformerAdventureView>();
+                if (view == null) throw new System.InvalidOperationException("The authored course presentation is missing.");
+                var fields = new SerializedObject(view);
+                string[] names = { "_homeButton", "_worldsButton", "_codexButton" };
+                for (int i = 0; i < names.Length; i++)
+                {
+                    var button = fields.FindProperty(names[i]).objectReferenceValue as Button;
+                    var image = button != null ? button.transform.Find("Icon")?.GetComponent<Image>() : null;
+                    var hit = button != null ? button.GetComponent<Image>() : null;
+                    if (button == null || hit == null || image == null)
+                        throw new System.InvalidOperationException("The course navigation binding is missing: " + names[i]);
+                    hit.sprite = null; hit.color = Color.clear;
+                    SetFantasyIcon(image, icons[i]);
+                    SetIconFeedback(button, image);
+                }
+                if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new System.InvalidOperationException("Could not save the course navigation.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        private static void AuthorSceneNavigation(string path, Sprite[] icons)
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                foreach (var dock in roots.SelectMany(root => root.GetComponentsInChildren<CelestialNavigation>(true)))
+                {
+                    var fields = new SerializedObject(dock);
+                    var images = fields.FindProperty("_icons");
+                    if (images.arraySize != 3) throw new System.InvalidOperationException("Unexpected navigation bindings: " + dock.name);
+                    for (int i = 0; i < images.arraySize; i++)
+                    {
+                        var image = images.GetArrayElementAtIndex(i).objectReferenceValue as Image;
+                        if (image == null || image.transform.parent == null) throw new System.InvalidOperationException("A navigation icon is unbound.");
+                        HideCircle(image.transform.parent); SetFantasyIcon(image, icons[i]);
+                    }
+                }
+                foreach (var header in roots.SelectMany(root => root.GetComponentsInChildren<CelestialHeader>(true)))
+                {
+                    var button = new SerializedObject(header).FindProperty("_settingsButton").objectReferenceValue as Button;
+                    var image = button != null ? button.GetComponentsInChildren<Image>(true).SingleOrDefault(item => item.name.Contains("Action Icon")) : null;
+                    if (image == null) throw new System.InvalidOperationException("A settings icon is missing: " + header.name);
+                    image.sprite = icons[3]; image.color = Color.white; image.preserveAspect = true;
+                }
+                var hub = roots.SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).SingleOrDefault();
+                if (hub != null) AuthorSleepIcon(hub, icons[4]);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Could not save " + path);
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void HideCircle(Transform circle)
+        {
+            var background = circle.GetComponent<Image>();
+            if (background == null) throw new System.InvalidOperationException("The navigation artwork socket is missing its background.");
+            background.enabled = false;
+            foreach (var outline in circle.GetComponents<Outline>()) outline.enabled = false;
+        }
+
+        private static void SetFantasyIcon(Image image, Sprite sprite)
+        {
+            image.sprite = sprite; image.color = Color.white; image.preserveAspect = true; image.raycastTarget = false;
+            CommerceUi.Region(image.rectTransform, .03f, .03f, .97f, .97f);
+        }
+
+        private static void SetIconFeedback(Button button, Image icon)
+        {
+            button.targetGraphic = icon;
+            var colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = colors.selectedColor = new Color(1f, .88f, .64f);
+            colors.pressedColor = new Color(.78f, .70f, .57f);
+            colors.disabledColor = new Color(.55f, .55f, .55f, .65f);
+            button.colors = colors;
+        }
+
+        private static void AuthorSleepIcon(HomeHubScreen hub, Sprite sprite)
+        {
+            var fields = new SerializedObject(hub);
+            var button = fields.FindProperty("_sleepButton").objectReferenceValue as Button;
+            var label = fields.FindProperty("_sleepAction").objectReferenceValue as Text;
+            var oldGlyph = button != null ? button.transform.Find("Sleep Glyph")?.GetComponent<Text>() : null;
+            var hit = button != null ? button.GetComponent<Image>() : null;
+            if (button == null || label == null || oldGlyph == null || hit == null)
+                throw new System.InvalidOperationException("The Home sleep control is incomplete.");
+            var icon = button.transform.Find("Sleep Icon")?.GetComponent<Image>();
+            if (icon == null) icon = CommerceUi.Art("Sleep Icon", button.transform, sprite, .13f, .27f, .87f, .97f);
+            else CommerceUi.Region(icon.rectTransform, .13f, .27f, .87f, .97f);
+            icon.sprite = sprite; icon.enabled = true; icon.preserveAspect = true; icon.raycastTarget = true;
+            oldGlyph.enabled = false;
+            CommerceUi.Region(label.rectTransform, .04f, .03f, .96f, .28f);
+            label.color = CommerceUi.Ink;
+            hit.sprite = null; hit.color = Color.clear;
+            SetIconFeedback(button, icon);
+        }
 
         [MenuItem("Tools/Aevareth/Project/Author Journal Header Buttons")]
         public static void AuthorJournalHeaders()
