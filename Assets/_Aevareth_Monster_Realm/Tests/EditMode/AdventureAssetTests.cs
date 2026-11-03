@@ -18,6 +18,25 @@ namespace Aevareth.Tests.EditMode
         private static readonly string[] WorldIds = { "verdant-reach", "tideglass-coast", "emberfall-peaks", "zephyr-heights",
             "stormforge-reach", "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
 
+        [Test]
+        public void WorldCatalogMonsterTexturesHaveBoundedAndroidMemory()
+        {
+            ValidationSession.RequireSafeStorage();
+            var textures = AssetDatabase.GetDependencies(Root + "/Scenes/World Map/World Map.unity", true)
+                .Where(path => path.StartsWith(Root + "/Art/Monsters/", System.StringComparison.Ordinal) && path.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
+                .ToArray();
+            Assert.That(textures.Length, Is.GreaterThanOrEqualTo(800));
+            foreach (string path in textures)
+            {
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                Assert.That(importer, Is.Not.Null, path);
+                var android = importer.GetPlatformTextureSettings("Android");
+                Assert.That(android.overridden, Is.True, path);
+                Assert.That(android.maxTextureSize, Is.LessThanOrEqualTo(1024), path);
+                Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ETC2_RGBA8), path);
+            }
+        }
+
         private readonly List<string> _legacyRouteFolders = new List<string>();
         private WorldSession LegacyRouteSession()
         {

@@ -247,6 +247,30 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.EqualTo("aquafin"));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(committedBeforeLoading));
         }
 
+        [UnityTest] public IEnumerator LeafkitSelectionReachesTutorial() => StarterReachesTutorial("leafkit");
+        [UnityTest] public IEnumerator AquafinSelectionReachesTutorial() => StarterReachesTutorial("aquafin");
+        [UnityTest] public IEnumerator FlampioSelectionReachesTutorial() => StarterReachesTutorial("flampio");
+
+        private IEnumerator StarterReachesTutorial(string id)
+        {
+            yield return Launch(); yield return SaveCharacter(); yield return ChooseStarter(id);
+            Object.FindAnyObjectByType<ChoiceSelectionScreen>().ConfirmSelection();
+            var saved = new JourneyProfileStore(ProfilePath).Load();
+            Assert.That(saved.StarterId, Is.EqualTo(id));
+            Assert.That(saved.OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Introduction));
+            yield return WaitFor(() => SceneManager.GetActiveScene().path == JourneyStartup.WorldScene && !GildedLoadingScreen.IsVisible,
+                "The selected starter must load the world scene.", 300);
+            yield return WaitFor(() => Object.FindAnyObjectByType<JourneyIntroductionView>()?.IsPlaying == true,
+                "The selected starter must enter the introduction.");
+            var intro = Object.FindAnyObjectByType<JourneyIntroductionView>();
+            intro.SendMessage("OnApplicationFocus", true);
+            yield return Click(FindButton("IntroductionContinueButton"));
+            yield return WaitTutorial();
+            Assert.That(AppRoot.Instance.SavedProfile.StarterId, Is.EqualTo(id));
+            Assert.That(AppRoot.Instance.SavedProfile.OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Tutorial));
+            Assert.That(Object.FindAnyObjectByType<WorldMapScreen>().IsPlatformerOpen, Is.True);
+        }
+
         [UnityTest] public IEnumerator LoadingProgressIsAnimatedMonotonicAndCompletesTheExistingAsyncLoad()
         {
             yield return LoadSceneReady(JourneyStartup.TitleScene);FindButton("BeginJourneyButton").onClick.Invoke();var overlay=Object.FindAnyObjectByType<GildedLoadingScreen>();Assert.That(overlay,Is.Not.Null);float last=0;bool sampledPartial=false;float deadline=Time.realtimeSinceStartup+30;
