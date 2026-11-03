@@ -74,7 +74,8 @@ namespace Aevareth.Editor
                     scenes = scenes,
                     locationPathName = output,
                     target = BuildTarget.Android,
-                    options = BuildOptions.CompressWithLz4HC
+                    // Android ZIP reduces download size without changing asset fidelity.
+                    options = BuildOptions.None
                 });
                 var receipt = new Receipt
                 {
