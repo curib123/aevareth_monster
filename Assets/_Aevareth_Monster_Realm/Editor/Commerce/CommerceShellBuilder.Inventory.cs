@@ -64,6 +64,7 @@ namespace Aevareth.Editor
                 var targetBar=Object.Instantiate(bar,targetScroll.transform,false);targetBar.name="Inventory Target Scrollbar";
                 CommerceUi.Region((RectTransform)targetBar.transform,.987f,0,1,1);
                 targetScroll.verticalScrollbar=targetBar;targetScroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+                MaximizeInventoryPresentation(inventory);
                 if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the clean Inventory.");
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
@@ -138,7 +139,77 @@ namespace Aevareth.Editor
         private static void FitInventoryOwnedCount(RectTransform sheet,CommerceUiTheme theme)
         {
             var count=sheet.Find("Owned Count").GetComponent<Text>();
-            CommerceUi.Region(count.rectTransform,.53f,.303f,.925f,.373f);ShopText(count,theme.Body,34,TextAnchor.MiddleRight);
+            CommerceUi.Region(count.rectTransform,.53f,.275f,.925f,.345f);ShopText(count,theme.Body,36,TextAnchor.MiddleRight);count.fontStyle=FontStyle.Bold;
+            var label=sheet.Find("Inventory Owned Label").GetComponent<Text>();
+            CommerceUi.Region(label.rectTransform,.075f,.275f,.50f,.345f);label.fontSize=36;label.fontStyle=FontStyle.Bold;
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Maximize Inventory Space and Text")]
+        public static void MaximizeCleanInventory()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();Guard(allowScopedSession:true);
+            if(!Application.isBatchMode||!JourneySavePaths.IsTestSession)throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var inventory=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null);
+                if(!inventory.UsesCleanInventory)throw new InvalidOperationException("Author the clean Inventory first.");
+                MaximizeInventoryPresentation(inventory);
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the Inventory spacing and text.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void MaximizeInventoryPresentation(InventoryShopView inventory)
+        {
+            var fields=new SerializedObject(inventory);
+            fields.FindProperty("_inventoryTileAspect").floatValue=1.40f;
+            fields.FindProperty("_inventoryModalSize").vector2Value=new Vector2(960,1120);
+            fields.FindProperty("_productGap").floatValue=16f;
+            fields.FindProperty("_listLeft").floatValue=.035f;fields.FindProperty("_listRight").floatValue=.94f;
+            fields.FindProperty("_listBottom").floatValue=.136f;fields.FindProperty("_inventoryListTop").floatValue=.815f;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            var page=(RectTransform)fields.FindProperty("_page").objectReferenceValue;
+            var title=(Text)fields.FindProperty("_title").objectReferenceValue;
+            CommerceUi.Region(title.rectTransform,.09f,.85f,.91f,.91f);InventoryBoldText(title,68,60);
+            foreach(string suffix in new[]{" Left"," Right"," Diamond"})
+            {
+                var divider=(RectTransform)page.Find("Inventory Title Divider"+suffix);
+                divider.anchorMin=new Vector2(divider.anchorMin.x,.843f);divider.anchorMax=new Vector2(divider.anchorMax.x,.843f);
+            }
+            CommerceUi.Region((RectTransform)((GameObject)fields.FindProperty("_inventoryBackdrop").objectReferenceValue).transform,.015f,.124f,.985f,.826f);
+            var scroll=(ScrollRect)fields.FindProperty("_scroll").objectReferenceValue;
+            CommerceUi.Region((RectTransform)scroll.verticalScrollbar.transform,.957f,.136f,.969f,.815f);
+            var tile=(Button)fields.FindProperty("_productTemplate").objectReferenceValue;
+            CommerceUi.Region((RectTransform)tile.transform.Find("Product Artwork"),.08f,.41f,.92f,.99f);
+            var prism=tile.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null)CommerceUi.Region((RectTransform)prism.transform,.08f,.41f,.92f,.99f);
+            var name=tile.transform.Find("Product Name").GetComponent<Text>();CommerceUi.Region(name.rectTransform,.02f,.18f,.98f,.395f);InventoryBoldText(name,42,34);
+            var count=tile.transform.Find("Product State").GetComponent<Text>();CommerceUi.Region(count.rectTransform,.04f,.045f,.96f,.18f);InventoryBoldText(count,36,30);
+
+            var sheet=(RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue;
+            void Place(string name,float l,float b,float r,float t)=>CommerceUi.Region((RectTransform)sheet.Find(name),l,b,r,t);
+            Place("Detail Name",.06f,.89f,.94f,.975f);InventoryBoldText(sheet.Find("Detail Name").GetComponent<Text>(),56,48);
+            Place("Detail Artwork",.10f,.49f,.90f,.84f);
+            var detailPrism=sheet.GetComponentInChildren<PrismIconGraphic>(true);if(detailPrism!=null)CommerceUi.Region((RectTransform)detailPrism.transform,.10f,.49f,.90f,.84f);
+            Place("Item Effect Scroll",.075f,.365f,.925f,.475f);
+            var description=sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>(true);description.fontSize=34;
+            FitInventoryOwnedCount(sheet,CommerceUiTheme.Load());
+            Place("Battle Item Guidance",.075f,.205f,.925f,.255f);sheet.Find("Battle Item Guidance").GetComponent<Text>().fontSize=30;
+            Place("Inventory Modal Status",.075f,.14f,.925f,.195f);InventoryBoldText(sheet.Find("Inventory Modal Status").GetComponent<Text>(),24,20);
+            Place("Inventory Close Bounds",.06f,.04f,.48f,.135f);Place("Inventory Target Back Bounds",.06f,.04f,.94f,.135f);
+            Place("Close Inventory Item",.06f,.04f,.48f,.135f);Place("Choose Item Target",.52f,.04f,.94f,.135f);
+            foreach(string button in new[]{"Close Inventory Item","Choose Item Target"})InventoryBoldText(sheet.Find(button).GetComponentInChildren<Text>(true),40,34);
+            Place("Owned Item Targets",.06f,.205f,.94f,.84f);
+            var target=(Button)fields.FindProperty("_targetTemplate").objectReferenceValue;
+            target.GetComponentInChildren<Text>(true).fontSize=34;
+            foreach(var text in inventory.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
+            foreach(var text in sheet.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
+        }
+
+        private static void InventoryBoldText(Text text,int maximum,int minimum)
+        {
+            text.fontSize=maximum;text.fontStyle=FontStyle.Bold;text.resizeTextForBestFit=true;
+            text.resizeTextMinSize=minimum;text.resizeTextMaxSize=maximum;
         }
     }
 }
