@@ -196067,6 +196067,9 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: ffef030fe3106c443a8c3a77e1f92b8d, type: 2}
     Template: {fileID: 2889719112990100240, guid: 4c6a573a78e9de14ca2d61baf1db7913, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfall Peaks.unity
+  - Map: {fileID: 11400000, guid: 4ad7aee3142f3a44988f1c7cd9910e51, type: 2}
+    Template: {fileID: 8066372028383164280, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
+    ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Zephyr Heights.unity
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
