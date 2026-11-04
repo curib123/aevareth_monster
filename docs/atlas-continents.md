@@ -50,6 +50,7 @@ world IDs, references, and positions while extending these arrays.
 The visual is discovered when the Atlas opens; adding it does not itself unlock
 or make a course playable. Story prerequisites remain on the map and in
 `WorldSession`, and `WorldMapScreen` checks authored platformer course and saved
-checkpoint coverage before travel. Verdant Reach is the only authored playable
-course until another course is completed. Test the new world's unlock, marker,
+checkpoint coverage before travel. All ten campaign worlds now have authored
+playable courses; entry still requires the predecessor story and guardian.
+Test a future world's unlock, marker,
 scroll bounds, checkpoint recovery and course entry before making it available.

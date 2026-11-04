@@ -42,3 +42,50 @@ Structural dependency inspection found no unknown flag producers or blocked flag
 All **3,108 protected art, data, audio, monster-prefab and skill-prefab files** matched the pre-verification SHA-256 baseline in both source and validation projects. No production gameplay, story content, scene, prefab, package, save format, or world identifier was changed by this verification. No campaign progression blocker was reproduced in the complete guided domain journeys; native verification remains partial because of the failing legacy fixture. Changes consist of regression coverage and this record.
 
 Complete domain journeys supply battle victories through the existing encounter resolution API. They verify progression authority and persistence, not combat balance or a full human campaign playthrough. Selected native UI tests exercise actual scene/input flows; they do not play all 425 activities through rendered UI or exhaust every optional encounter. No device or release-build validation was performed for this story-only task.
+
+
+## Ten-course integration, 2026-11-05
+
+All ten worlds now have independent saved platformer scenes and templates in the
+Atlas registry and Build Settings. All 1,338 canonical map locations have authored
+physical checkpoints. The original world IDs, 785 activities, 95 quests, 51
+challenges and 425 main activities are preserved. Each world's predecessor story,
+mandatory quests and guardian remain the unlock authority; the original Lanterns
+of Home gates are retained.
+
+Native Unity 6000.5.6f1 ran in the current checkout, in closed batch Editors with
+fresh `AEVARETH_TEST_SESSION` values. Saved course, scenery, character, checkpoint,
+content and unlock coverage passed 133/133 EditMode cases after integration fixes.
+The six unchanged campaign authority cases also passed, including both chosen
+routes, all ten guardians and the strict finale. Each save-backed route reloaded
+1,806 committed steps, preserved the unchosen witness, and completed the Home
+epilogue exactly once. These domain journeys supply battle victories through the
+existing authority API; they do not certify combat balance or a human campaign
+playthrough.
+
+Local receipts are under ignored `Logs/CampaignCompletion/`. `integration-green.xml`
+contains the 133 passing saved-course cases. The six campaign authority passes
+are in `integration-red.xml`; that earlier integration run also exposed the scenery
+and actor presentation defects subsequently corrected. Do not treat that whole
+red run as passing.
+
+Live PlayMode coverage passed 41 distinct cases across `play.xml` (39 passing
+cases) and `play-retry.xml` (the two corrected new fixtures). The all-world
+navigation journey uses previously visited legacy arrivals to isolate loading,
+physical movement, camera/HUD ownership, Atlas caching/re-entry and Home
+continuation; it does not bypass the separately tested modern unlock gates.
+The Tideglass journey earns a real wild victory at a distant authored location
+and checks the exact live return position, cleared encounter, saved checkpoint
+and full scenery coverage. Guardian unlock/revisit, optional completion,
+exactly-once treasure, physics, touch and modal input are covered by the other
+passing live cases. The initial two failures were fixture setup errors (arrival
+notices and retired graph travel), not suppressed production assertions.
+
+The final presentation pass also passed 38/38 saved-binding cases in
+`bindings-final.xml`. Native camera previews at 480 x 900 cover arrival and a
+main-story midpoint in all ten worlds; their PNGs and receipt are under
+`Previews/`. Location labels use compact wrapped text and a dark shadow, and
+short-prop labels sit above the avatar. Camera previews use disposable authored
+visibility, rather than a complete played story state. The later worlds reuse
+existing elemental scenery and shared tinted terrain; they are not new bespoke
+terrain art sets. No Android device or release-player build was verified.

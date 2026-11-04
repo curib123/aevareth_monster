@@ -1,4 +1,4 @@
-﻿# Platformer worlds and story ownership
+# Platformer worlds and story ownership
 
 The World Map remains the Atlas and navigation owner. Each available course is
 an authored scene referenced by the `WorldMapScreen` course registry, with an
@@ -17,12 +17,42 @@ retried from the dialogue. A companion that cannot battle can return Home to
 recover. Chest rewards remain committed by the existing session before their
 dialogue is shown, so dismissing or revisiting the notice cannot grant them again.
 
-Verdant Reach's scene contains the existing course prefab instance, its
-scene-authored story presentation and atmosphere. Tideglass Coast has an
-independent placeholder scene that supports only its arrival checkpoint and
-contains no story triggers or completion path. The remaining eight worlds have
-authored story data, but no platformer course yet; they remain unavailable for
-entry. Unsupported saved checkpoints are retained and shown on the Atlas.
+All ten worlds have independent course scenes, saved templates, Atlas entries
+and enabled Build Settings paths. Each course supports every canonical map
+location, including main-story stops, required quests, regional side stories,
+guardians, treasures and postgame returns. Unknown future saved checkpoints
+remain untouched and return to the Atlas.
+
+| Order | World | Map locations | Main story activities | Modular chapter |
+| --- | --- | ---: | ---: | --- |
+| 1 | Verdant Reach | 104 | 29 | The Refuge Beneath the Roots |
+| 2 | Tideglass Coast | 108 | 32 | The Harbor That Remembers |
+| 3 | Emberfall Peaks | 124 | 35 | A Hearth for Every Refuge |
+| 4 | Zephyr Heights | 130 | 38 | The Wind Organ's Promise |
+| 5 | Stormforge Reach | 133 | 41 | The Current We Share |
+| 6 | Frostveil Expanse | 139 | 44 | Shelters of the Long Aurora |
+| 7 | Dawnspire Sanctuary | 142 | 47 | The Garden Without Walls |
+| 8 | Umbral Hollow | 148 | 50 | Names for the Patient Watch |
+| 9 | Venomfen Marsh | 151 | 53 | Medicine in the Living Fen |
+| 10 | Astral Reverie | 159 | 56 | The Memory That Holds the Concord |
+
+Verdant retains its existing course, actors, optional raised paths and atmosphere.
+Its western regional extension adds the missing map locations, including
+`heart-tree`, `root-warden` and `hidden-root` for the Lanterns of Home chain.
+Tideglass upgrades its original template in place; its historical
+`TideglassPlaceholder.prefab` filename and presenter identity remain stable.
+The other eight templates are independent assets. Their ordered story route
+extends east, while optional regional locations extend west. Each has continuous
+walkable ground, boundary walls, a bounded following camera, optional one-way
+raised platforms, location labels and authored actors. Shared player and HUD
+prefabs retain the existing movement, touch, safe-area and pause behavior.
+
+The courses reuse existing frontal scenery and sprite assets rather than the
+retired top-down exploration artwork. Tideglass uses its coastal background and
+terrain; the eight later courses use their corresponding elemental backgrounds
+and tinted shared terrain. Venomfen uses the existing grass terrain. These are
+shared terrain textures, not eight newly painted terrain sets. Designers can
+adjust the saved course scenes and prefabs directly in the Inspector.
 
 Verdant's guardian encounter uses Oakwarden at the node's authored battle
 level and fifth form. An authoritative victory awards it at level one once;
@@ -76,3 +106,21 @@ Scene authoring and migration operations are explicit Editor tools. Preserve the
 existing scene, prefab and data GUIDs, use a closed clean batch Editor and a fresh
 `AEVARETH_TEST_SESSION` for native validation, and do not rebuild an existing
 world merely to add another one.
+
+The explicit `CompleteVerdantWorld` tool extends missing Verdant locations;
+`AuthorCampaignWorld` takes one successor ID from `AEVARETH_AUTHOR_WORLD`.
+Both require a scoped clean batch Editor. Existing completed campaign templates
+are verified and registered without rebuilding their hierarchy. Newly placed
+checkpoints are adjusted away from tile joins and all triggers before saving.
+The author checks each location's visual, trigger, player, respawn and standable
+checkpoint bindings. `PlatformerCampaignPreview.Capture` renders disposable
+portrait previews of arrival and a main-story midpoint in every world, under
+ignored `Logs/CampaignCompletion/Previews`, without advancing or saving a journey.
+
+The ten-course integration was verified on 2026-11-05: 139 distinct native
+EditMode cases (133 saved-course/content cases plus six full campaign authority
+cases), 41 distinct PlayMode cases, and 20 portrait camera previews. The final
+label pass has separate saved-binding and authoring receipts. See
+[storyline verification](storyline-verification.md#ten-course-integration-2026-11-05)
+for exact receipt coverage and limits. This does not claim Android device or
+release-player validation.
