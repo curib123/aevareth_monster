@@ -36,6 +36,11 @@ namespace Aevareth.Tests.EditMode
 
                 Assert.That(result.activeSelf, Is.True);
                 Assert.That(result.transform.GetSiblingIndex(), Is.EqualTo(result.transform.parent.childCount - 1));
+                var resultCanvas = result.GetComponent<Canvas>();
+                Assert.That(resultCanvas, Is.Not.Null);
+                Assert.That(resultCanvas.overrideSorting, Is.True);
+                Assert.That(resultCanvas.sortingOrder, Is.GreaterThan(screen.GetComponent<Canvas>().sortingOrder));
+                Assert.That(result.GetComponent<UnityEngine.UI.GraphicRaycaster>(), Is.Not.Null);
 
                 result.transform.SetAsFirstSibling();
                 screen.PreviewCaptureResult(monster, 2, null);

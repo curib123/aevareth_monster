@@ -479,6 +479,14 @@ namespace Aevareth.Editor
             var group = panel.GetComponent<CanvasGroup>();
             if (group == null) group = panel.AddComponent<CanvasGroup>();
             data.FindProperty("_resultCanvasGroup").objectReferenceValue = group;
+            var canvas = panel.GetComponent<Canvas>();
+            if (canvas == null) canvas = panel.AddComponent<Canvas>();
+            if (panel.GetComponent<GraphicRaycaster>() == null) panel.AddComponent<GraphicRaycaster>();
+            var sorting = new SerializedObject(canvas);
+            sorting.FindProperty("m_OverrideSorting").boolValue = true;
+            sorting.FindProperty("m_SortingOrder").intValue = 100;
+            sorting.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(canvas);
         }
 
         [MenuItem("Tools/Aevareth/Project/Verify Shared Battle Health Panels")]

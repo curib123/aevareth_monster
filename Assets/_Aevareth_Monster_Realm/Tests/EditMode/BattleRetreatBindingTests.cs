@@ -31,7 +31,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(no, Is.Not.Null);
                 Assert.That(yes.transform.IsChildOf(modal.transform) && no.transform.IsChildOf(modal.transform), Is.True);
                 Assert.That(modal.GetComponentsInChildren<Text>(true).Any(text => text.text == "Are you sure you want to retreat?"), Is.True);
-                Assert.That(screen.GetComponentsInChildren<Canvas>(true).Count(canvas => canvas != screen.GetComponent<Canvas>() && canvas.overrideSorting), Is.Zero);
+                var result = (GameObject)fields.FindProperty("_resultPanel").objectReferenceValue;
+                Assert.That(screen.GetComponentsInChildren<Canvas>(true).Where(canvas => canvas != screen.GetComponent<Canvas>() && canvas.overrideSorting),
+                    Is.EquivalentTo(new[] { result.GetComponent<Canvas>() }));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
