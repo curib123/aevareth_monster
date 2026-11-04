@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Aevareth.Editor
 {
     /// <summary>Explicit, narrow authoring of the existing World Map and course assets.</summary>
-    public static class PlatformerWorldSceneAuthoring
+    public static partial class PlatformerWorldSceneAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private const string CoursePath = "Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab";

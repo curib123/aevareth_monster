@@ -56,10 +56,10 @@ namespace Aevareth.Tests.EditMode
                     "Western exploration has a break at x=" + covered);
                 covered = Mathf.Min(covered, span.Min);
             }
-            Assert.That(covered, Is.LessThanOrEqualTo(-32f));
+            Assert.That(covered, Is.LessThanOrEqualTo(-289f));
             var camera = _course.GetComponentInChildren<PlatformerCamera>(true);
             var bounds = new SerializedObject(camera).FindProperty("_bounds").rectValue;
-            Assert.That(bounds.xMin, Is.LessThanOrEqualTo(-32f));
+            Assert.That(bounds.xMin, Is.LessThanOrEqualTo(-289f));
             Assert.That(_course.transform.Find("Entry Spawn").position.x, Is.EqualTo(-2.5f).Within(.01f));
         }
 
@@ -67,7 +67,7 @@ namespace Aevareth.Tests.EditMode
         public void ExistingStoryPointsRetainTheirLocationsAndCheckpoints()
         {
             var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            Assert.That(points.Length, Is.EqualTo(62));
+            Assert.That(points.Length, Is.GreaterThanOrEqualTo(62), "The existing main route is retained alongside the regional extension.");
             foreach (var point in points)
             {
                 var fields = new SerializedObject(point);

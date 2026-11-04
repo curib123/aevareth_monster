@@ -1,0 +1,506 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Editor
+{
+    public static partial class PlatformerWorldSceneAuthoring
+    {
+        private const string CampaignRoot = "Assets/_Aevareth_Monster_Realm/";
+        private const string CampaignMarker = "Authored Campaign Course";
+        private static readonly string[] CampaignWorlds = { "tideglass-coast", "emberfall-peaks", "zephyr-heights",
+            "stormforge-reach", "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
+
+        [MenuItem("Tools/Aevareth/Project/Author Selected Campaign Course")]
+        public static void AuthorCampaignWorld()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
+            if (!CampaignWorlds.Contains(id)) throw new InvalidOperationException("AEVARETH_AUTHOR_WORLD must select one successor world; Verdant is extended separately.");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
+            var catalog = RealmAdventureCatalog.Load();
+            if (map == null || map.Id != id || map.Nodes == null || map.Nodes.Length == 0 ||
+                map.Nodes.Any(node => node == null || string.IsNullOrWhiteSpace(node.Id)) ||
+                map.Nodes.Select(node => node.Id).Distinct(StringComparer.Ordinal).Count() != map.Nodes.Length ||
+                catalog == null || !catalog.IsWorldStoryValid(id))
+                throw new InvalidOperationException("The selected world has incomplete or conflicting authored content.");
+            string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+            string scenePath = PlatformerScenes + "/" + map.DisplayName + ".unity";
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (existing != null && existing.transform.Find(CampaignMarker) != null)
+            {
+                VerifyCampaignCourse(existing, map);
+                EnsureCampaignScene(scenePath, path);
+                RegisterCampaignCourse(map, path, scenePath);
+                return;
+            }
+            if (existing != null && (id != "tideglass-coast" || existing.GetComponent<PlatformerAdventureView>() == null ||
+                new SerializedObject(existing.GetComponent<PlatformerAdventureView>()).FindProperty("_placeholderWorldId").stringValue != id))
+                throw new InvalidOperationException("Preserve the existing non-generated course instead of rebuilding it: " + path);
+            var preview = EditorSceneManager.NewPreviewScene();
+            GameObject clone = null, target = null;
+            long previousViewId = 0;
+            try
+            {
+                var source = AssetDatabase.LoadAssetAtPath<GameObject>(CoursePath);
+                if (source == null) throw new InvalidOperationException("The canonical authored player/HUD course template is missing.");
+                clone = (GameObject)PrefabUtility.InstantiatePrefab(source, preview);
+                clone.SetActive(false);
+                PrefabUtility.UnpackPrefabInstance(clone, PrefabUnpackMode.OutermostRoot, InteractionMode.AutomatedAction);
+                BuildCampaignCourse(clone, map);
+                VerifyCampaignCourse(clone, map);
+                if (existing != null)
+                {
+                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(existing.GetComponent<PlatformerAdventureView>(), out string _, out previousViewId);
+                    target = PrefabUtility.LoadPrefabContents(path);
+                    TransferCampaignCourse(clone, target);
+                    VerifyCampaignCourse(target, map);
+                }
+                var saved = PrefabUtility.SaveAsPrefabAsset(target != null ? target : clone, path);
+                if (saved == null) throw new InvalidOperationException("Could not save " + path);
+                if (previousViewId != 0)
+                {
+                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(saved.GetComponent<PlatformerAdventureView>(), out string _, out long currentId);
+                    if (currentId != previousViewId) throw new InvalidOperationException("The upgraded Tideglass presenter must retain its saved file identity.");
+                }
+            }
+            finally
+            {
+                if (target != null) PrefabUtility.UnloadPrefabContents(target);
+                if (clone != null) Object.DestroyImmediate(clone);
+                EditorSceneManager.ClosePreviewScene(preview);
+            }
+            EnsureCampaignScene(scenePath, path);
+            RegisterCampaignCourse(map, path, scenePath);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void BuildCampaignCourse(GameObject course, MapDefinition map)
+        {
+            var motor = course.GetComponentInChildren<PlatformerMotor>(true);
+            var follow = course.GetComponentInChildren<PlatformerCamera>(true);
+            var hud = course.transform.Find("Platformer HUD");
+            var spawn = course.transform.Find("Entry Spawn");
+            if (motor == null || follow == null || hud == null || spawn == null || course.GetComponent<PlatformerRespawn>() == null)
+                throw new InvalidOperationException("The canonical movement, camera, HUD and respawn bindings are required.");
+            Transform TopChild(Transform child) { while (child.parent != course.transform) child = child.parent; return child; }
+            var keep = new[] { TopChild(motor.transform), TopChild(follow.transform), hud, spawn };
+            foreach (var child in course.transform.Cast<Transform>().Where(child => !keep.Contains(child)).ToArray()) Object.DestroyImmediate(child.gameObject);
+            course.name = map.DisplayName + " Course";
+            var view = course.GetComponent<PlatformerAdventureView>();
+            var fields = new SerializedObject(view);
+            fields.FindProperty("_owner").objectReferenceValue = null;
+            fields.FindProperty("_storyPoints").arraySize = 0;
+            fields.FindProperty("_placeholderWorldId").stringValue = string.Empty;
+            fields.FindProperty("_placeholderEntryId").stringValue = string.Empty;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            var parallax = course.GetComponent<PlatformerParallax>();
+            if (parallax == null) parallax = course.AddComponent<PlatformerParallax>();
+            var layerFields = new SerializedObject(parallax);
+            layerFields.FindProperty("_camera").objectReferenceValue = follow.transform;
+            layerFields.FindProperty("_layers").arraySize = 0;
+            layerFields.ApplyModifiedPropertiesWithoutUndo();
+            new GameObject(CampaignMarker).transform.SetParent(course.transform, false);
+            const float ground = 0f, step = 8f;
+            var main = CampaignMainRoute(map);
+            var optional = map.Nodes.Where(node => !main.Contains(node)).ToArray();
+            AppendCourseLocations(course, map, main.ToArray(), 0f, step, ground);
+            AppendCourseLocations(course, map, optional, -step, -step, ground);
+            float min = -step * optional.Length - 16f, max = step * (main.Count - 1) + 8f;
+            var platform = AssetDatabase.LoadAssetAtPath<GameObject>(CampaignRoot + "Prefabs/" + (map.Element == MapElement.Poison ? "VerdantPlatform.prefab" : "TideglassPlatform.prefab"));
+            if (platform == null) throw new InvalidOperationException("The authored shared ground prefab is missing.");
+            var route = new GameObject("Campaign Ground").transform;route.SetParent(course.transform, false);
+            AddGroundRoute(course, route, platform, min, max, ground, CampaignGroundTint(map.Element));
+            AdjustCourseCheckpoints(course, map);
+            AddCampaignElevations(course, platform, min + 3f, ground, CampaignGroundTint(map.Element));
+            var boundaries = new GameObject("Course Boundaries").transform;boundaries.SetParent(course.transform, false);
+            foreach (float x in new[] { min - .4f, max + .4f })
+            {
+                var wall = new GameObject(x < 0f ? "West Boundary" : "East Boundary", typeof(BoxCollider2D));wall.transform.SetParent(boundaries, false);
+                wall.transform.localPosition = new Vector3(x, ground + 4f, 0);wall.GetComponent<BoxCollider2D>().size = new Vector2(.4f, 12f);
+            }
+            spawn.localPosition = new Vector3(-2.5f, ground + .03f, 0f);
+            var body = CampaignPlayerBody(course);body.transform.localPosition = spawn.localPosition;body.linearVelocity = Vector2.zero;
+            CampaignReference(course.GetComponent<PlatformerRespawn>(), "_spawn", spawn);
+            CampaignReference(course.GetComponent<PlatformerRespawn>(), "_player", body);
+            follow.transform.localPosition = new Vector3(spawn.localPosition.x, ground + 4f, -10f);
+            var cameraFields = new SerializedObject(follow);
+            cameraFields.FindProperty("_bounds").rectValue = new Rect(min, ground - 5f, max - min, 18f);
+            cameraFields.FindProperty("_offset").vector2Value = new Vector2(0f, 4f);
+            cameraFields.ApplyModifiedPropertiesWithoutUndo();
+            AddCampaignScenery(course, map, follow, parallax);
+            AppendActorBindings(view, map);
+            var objective = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
+            if (objective != null)
+            {
+                var objectiveFields = new SerializedObject(objective);
+                ((Text)objectiveFields.FindProperty("_worldName").objectReferenceValue).text = map.DisplayName;
+                ((Text)objectiveFields.FindProperty("_objective").objectReferenceValue).text = "Follow the story markers. Optional paths extend west.";
+            }
+        }
+
+        internal static PlatformerStoryPoint[] AppendCourseLocations(GameObject course, MapDefinition map, MapNodeDefinition[] nodes, float startX, float step, float ground)
+        {
+            if (course == null || map == null || nodes == null || Mathf.Abs(step) < 4f) throw new ArgumentException("Course locations need a map and separated authored stops.");
+            var view = course.GetComponent<PlatformerAdventureView>();var body = CampaignPlayerBody(course);
+            var respawn = course.GetComponent<PlatformerRespawn>();
+            if (view == null || body == null || respawn == null) throw new InvalidOperationException("Preserve the existing course movement and respawn owners.");
+            var required = new HashSet<MapNodeDefinition>(CampaignMainRoute(map));
+            var created = new List<PlatformerStoryPoint>();
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                var node = nodes[i];
+                if (node == null || !map.Nodes.Contains(node)) throw new InvalidOperationException("A course stop must belong to its canonical map.");
+                if (view.SupportsLocation(map.Id, node.Id)) continue;
+                float x = startX + i * step;
+                var checkpoint = new GameObject("Checkpoint - " + node.Id).transform;checkpoint.SetParent(course.transform, false);
+                checkpoint.localPosition = new Vector3(x - Mathf.Sign(step) * 1.4f, ground + .03f, 0f);
+                var go = new GameObject("Story - " + node.Id, typeof(BoxCollider2D), typeof(PlatformerStoryPoint));go.transform.SetParent(course.transform, false);
+                go.transform.localPosition = new Vector3(x, ground + 1f, 0f);
+                var trigger = go.GetComponent<BoxCollider2D>();trigger.isTrigger = true;trigger.size = new Vector2(1.4f, 2.2f);
+                var point = go.GetComponent<PlatformerStoryPoint>();var fields = new SerializedObject(point);
+                fields.FindProperty("_owner").objectReferenceValue = null;fields.FindProperty("_player").objectReferenceValue = body;
+                fields.FindProperty("_respawn").objectReferenceValue = respawn;fields.FindProperty("_checkpoint").objectReferenceValue = checkpoint;
+                fields.FindProperty("_worldId").stringValue = map.Id;fields.FindProperty("_locationId").stringValue = node.Id;
+                fields.FindProperty("_onlyWhenAvailable").boolValue = !required.Contains(node);fields.ApplyModifiedPropertiesWithoutUndo();created.Add(point);
+            }
+            var data = new SerializedObject(view);var list = data.FindProperty("_storyPoints");
+            foreach (var point in created) { int index = list.arraySize;list.InsertArrayElementAtIndex(index);list.GetArrayElementAtIndex(index).objectReferenceValue = point; }
+            data.ApplyModifiedPropertiesWithoutUndo();return created.ToArray();
+        }
+
+        internal static void AdjustCourseCheckpoints(GameObject course, MapDefinition map)
+        {
+            var player = CampaignPlayerBody(course).GetComponent<CapsuleCollider2D>();
+            float halfWidth = player.size.x * Mathf.Abs(player.transform.lossyScale.x) * .5f;
+            var ground = course.GetComponentsInChildren<BoxCollider2D>(true).Where(item => item.enabled && !item.isTrigger).ToArray();
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            foreach (var point in points)
+            {
+                var fields = new SerializedObject(point);
+                var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
+                if (fields.FindProperty("_worldId").stringValue != map.Id || checkpoint == null || !checkpoint.name.StartsWith("Checkpoint - ", StringComparison.Ordinal)) continue;
+                Vector3 original = checkpoint.position;
+                float direction = Mathf.Sign(original.x - point.transform.position.x);
+                bool placed = false;
+                for (int sample = 0; sample <= 15; sample++)
+                {
+                    Vector3 candidate = original + Vector3.right * direction * sample * .1f;
+                    bool supported = ground.Any(item =>
+                    {
+                        Vector3 center = item.transform.TransformPoint(item.offset);
+                        float half = Mathf.Abs(item.size.x * item.transform.lossyScale.x) * .5f;
+                        float top = item.transform.TransformPoint(item.offset + Vector2.up * item.size.y * .5f).y;
+                        return candidate.x >= center.x - half + halfWidth && candidate.x <= center.x + half - halfWidth && Mathf.Abs(candidate.y - top) < .1f;
+                    });
+                    bool clear = points.All(other =>
+                    {
+                        var trigger = other.GetComponent<BoxCollider2D>();
+                        return Mathf.Abs(candidate.x - other.transform.position.x) > Mathf.Abs(trigger.size.x * trigger.transform.lossyScale.x) * .5f + halfWidth;
+                    });
+                    if (!supported || !clear) continue;
+                    checkpoint.position = candidate;placed = true;break;
+                }
+                if (!placed) throw new InvalidOperationException("A new checkpoint needs stable, clear terrain: " + point.name);
+            }
+        }
+
+        internal static void AddGroundRoute(GameObject course, Transform parent, GameObject platformPrefab, float minX, float maxX, float ground, Color tint)
+        {
+            var source = platformPrefab != null ? platformPrefab.GetComponent<BoxCollider2D>() : null;
+            if (course == null || parent == null || source == null || source.isTrigger || maxX <= minX) throw new ArgumentException("Ground requires an authored solid platform and a positive span.");
+            float width = Mathf.Abs(source.size.x * platformPrefab.transform.localScale.x);
+            if (width < .1f) throw new InvalidOperationException("The shared platform has no standable width.");
+            int count = Mathf.CeilToInt((maxX - minX) / width);
+            for (int i = 0; i < count; i++)
+            {
+                var platform = (GameObject)PrefabUtility.InstantiatePrefab(platformPrefab, parent);platform.name = "Ground " + (i + 1);
+                platform.transform.position = course.transform.TransformPoint(new Vector3(minX + width * (i + .5f), ground, 0f));
+                var collider = platform.GetComponent<BoxCollider2D>();
+                float top = collider.transform.TransformPoint(collider.offset + Vector2.up * collider.size.y * .5f).y;
+                platform.transform.position += Vector3.up * (course.transform.TransformPoint(new Vector3(0, ground, 0)).y - top);
+                platform.GetComponent<SpriteRenderer>().color = tint;
+            }
+        }
+
+        internal static void AppendActorBindings(PlatformerAdventureView course, MapDefinition map)
+        {
+            if (course == null || map == null) throw new ArgumentNullException();
+            var body = CampaignPlayerBody(course.gameObject);
+            var presenter = course.GetComponent<PlatformerStoryPresentation>();
+            if (presenter == null) presenter = course.gameObject.AddComponent<PlatformerStoryPresentation>();
+            var fields = new SerializedObject(presenter);fields.FindProperty("_player").objectReferenceValue = body.transform;
+            var actors = fields.FindProperty("_actors");var catalog = RealmAdventureCatalog.Load();
+            foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>(true))
+            {
+                var pointFields = new SerializedObject(point);string location = pointFields.FindProperty("_locationId").stringValue;
+                string world = pointFields.FindProperty("_worldId").stringValue;
+                if (world != map.Id || Enumerable.Range(0, actors.arraySize).Any(index =>
+                    actors.GetArrayElementAtIndex(index).FindPropertyRelative("WorldId").stringValue == world &&
+                    actors.GetArrayElementAtIndex(index).FindPropertyRelative("LocationId").stringValue == location)) continue;
+                var node = map.Nodes.SingleOrDefault(node => node.Id == location);if (node == null) throw new InvalidOperationException("A story point references an unknown location: " + location);
+                var activity = !string.IsNullOrEmpty(node.AdventureId) ? catalog?.FindActivity(node.AdventureId) : catalog?.FindAt(map.Id, node.Id);
+                string speaker = activity?.Speaker ?? node.Speaker ?? string.Empty;
+                var visual = CreateCampaignActor(course.gameObject, point, node, map, speaker);
+                int i = actors.arraySize;actors.InsertArrayElementAtIndex(i);var actor = actors.GetArrayElementAtIndex(i);
+                actor.FindPropertyRelative("Visual").objectReferenceValue = visual;
+                actor.FindPropertyRelative("Trigger").objectReferenceValue = point.GetComponent<Collider2D>();
+                actor.FindPropertyRelative("WorldId").stringValue = map.Id;actor.FindPropertyRelative("LocationId").stringValue = location;
+                actor.FindPropertyRelative("AlternativeLocationId").stringValue = pointFields.FindProperty("_alternativeLocationId").stringValue;
+                actor.FindPropertyRelative("Identity").stringValue = node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? string.Empty : speaker;
+            }
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static GameObject CreateCampaignActor(GameObject course, PlatformerStoryPoint point, MapNodeDefinition node, MapDefinition map, string speaker)
+        {
+            string name = "Course Visual - " + node.Id;
+            if (course.transform.Find(name) != null) throw new InvalidOperationException("Preserve the unbound existing visual: " + name);
+            var visual = new GameObject(name);visual.transform.SetParent(course.transform, false);
+            var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+            visual.transform.localPosition = new Vector3(point.transform.localPosition.x + .5f, checkpoint.localPosition.y - .03f, 0f);
+            MonsterDefinition monster = node.Trigger == NodeTrigger.Wild ? (node.WildPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) ??
+                (map.EncounterPool ?? Array.Empty<MonsterDefinition>()).FirstOrDefault(item => item != null) :
+                node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? node.TrainerMonster ?? node.TrainerTeam?.FirstOrDefault()?.Monster : null;
+            bool treasure = node.Trigger == NodeTrigger.Treasure;
+            bool portal = node.Trigger == NodeTrigger.Portal;
+            bool marker = monster == null && !treasure && !portal && string.IsNullOrWhiteSpace(speaker) && node.Trigger == NodeTrigger.None;
+            Sprite sprite = monster != null ? monster.GetFrontForLevel(node.Level) : treasure ?
+                AssetDatabase.LoadAllAssetsAtPath(CampaignRoot + "Art/UI/Adventure/V2/verdant-platformer-chest.png").OfType<Sprite>().FirstOrDefault() :
+                portal || marker ? AssetDatabase.LoadAssetAtPath<Sprite>(CampaignRoot + "Art/Worlds/Platformer/Verdant Reach/" + (portal ? "verdant-passage.png" : "fernbrook-waymarker.png")) : CampaignNpcSprite(speaker);
+            if (sprite == null) throw new InvalidOperationException("A course marker needs existing authored artwork: " + node.Id);
+            var artRoot = new GameObject("Artwork");artRoot.transform.SetParent(visual.transform, false);
+            var art = new GameObject("Sprite", typeof(SpriteRenderer));art.transform.SetParent(artRoot.transform, false);
+            var renderer = art.GetComponent<SpriteRenderer>();renderer.sprite = sprite;renderer.sortingOrder = 4;
+            var theme = CommerceUiTheme.Load();Rect visible = theme != null ? theme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1);
+            Bounds bounds = sprite.bounds;float height = monster != null ? 2.1f : portal ? 2.4f : treasure ? 1.2f : marker ? 1f : 1.8f;
+            float scale = height / Mathf.Max(.01f, bounds.size.y * visible.height);artRoot.transform.localScale = Vector3.one * scale;
+            artRoot.transform.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * visible.center.x) * scale,
+                -(bounds.min.y + bounds.size.y * visible.yMin) * scale, 0f);
+            if (monster == null && !portal && !marker)
+            {
+                var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(CampaignRoot + (treasure ?
+                    "Animations/PlatformerTreasure/Chest.controller" : "Animations/PlatformerNpcs/Character.controller"));
+                if (controller != null)
+                {
+                    var animator = art.AddComponent<Animator>();animator.runtimeAnimatorController = controller;
+                    if (treasure)
+                    {
+                        var chest = art.AddComponent<PlatformerTreasureChest>();CampaignReference(chest, "_animator", animator);
+                        CampaignReference(point, "_chest", chest);
+                    }
+                }
+            }
+            var labelObject = new GameObject("Location Label", typeof(TextMesh));labelObject.transform.SetParent(visual.transform, false);
+            labelObject.transform.localPosition = new Vector3(0, height + .15f, 0);
+            var text = labelObject.GetComponent<TextMesh>();string caption = string.IsNullOrWhiteSpace(node.Title) ? node.Id : node.Title;
+            text.text = caption.Length > 28 ? caption.Substring(0, 25) + "..." : caption;
+            text.font = theme != null ? theme.Body : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.fontSize = 40;text.characterSize = .1f;text.anchor = TextAnchor.LowerCenter;text.alignment = TextAlignment.Center;
+            text.color = new Color(.97f, .93f, .78f);var labelRenderer = text.GetComponent<MeshRenderer>();labelRenderer.sharedMaterial = text.font.material;labelRenderer.sortingOrder = 6;
+            return visual;
+        }
+
+        private static Sprite CampaignNpcSprite(string speaker)
+        {
+            string path = CampaignRoot + "Art/UI/Adventure/V2/";
+            if (speaker.IndexOf("Lira", StringComparison.OrdinalIgnoreCase) >= 0) return AssetDatabase.LoadAssetAtPath<Sprite>(path + "lira-platformer.png");
+            if (speaker.IndexOf("tender", StringComparison.OrdinalIgnoreCase) >= 0 || speaker.IndexOf("camp", StringComparison.OrdinalIgnoreCase) >= 0)
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path + "verdant-lantern-tender.png");
+            string slice = speaker.IndexOf("sentinel", StringComparison.OrdinalIgnoreCase) >= 0 ? "ShrineSentinel" :
+                speaker.IndexOf("witness", StringComparison.OrdinalIgnoreCase) >= 0 ? "NeighborWitness" : "PracticalKeeper";
+            return AssetDatabase.LoadAllAssetsAtPath(path + "verdant-platformer-npcs.png").OfType<Sprite>().SingleOrDefault(sprite => sprite.name == slice);
+        }
+
+        private static List<MapNodeDefinition> CampaignMainRoute(MapDefinition map)
+        {
+            var catalog = RealmAdventureCatalog.Load();var ordered = new List<MapNodeDefinition>();var visiting = new HashSet<string>(StringComparer.Ordinal);
+            void Add(MapNodeDefinition node)
+            {
+                if (node == null || ordered.Contains(node) || !visiting.Add(node.Id)) return;
+                foreach (string id in node.PrerequisiteNodeIds ?? Array.Empty<string>()) Add(map.Nodes.SingleOrDefault(candidate => candidate.Id == id));
+                var activity = !string.IsNullOrEmpty(node.AdventureId) ? catalog?.FindActivity(node.AdventureId) : catalog?.FindAt(map.Id, node.Id);
+                foreach (string flag in (node.AdventureRequiredFlags ?? Array.Empty<string>()).Concat(activity?.RequiredFlags ?? Array.Empty<string>()).Concat(new[] { node.RequiredStoryFlag }))
+                {
+                    if (string.IsNullOrWhiteSpace(flag)) continue;
+                    var producer = map.Nodes.FirstOrDefault(candidate => candidate.GrantedStoryFlag == flag);
+                    if (producer == null && flag.StartsWith("adventure-complete-", StringComparison.Ordinal))
+                    {
+                        var required = catalog?.FindActivity(flag.Substring("adventure-complete-".Length));
+                        producer = required != null && required.MapId == map.Id ? map.Nodes.SingleOrDefault(candidate => candidate.Id == required.NodeId) : null;
+                    }
+                    Add(producer);
+                }
+                visiting.Remove(node.Id);ordered.Add(node);
+            }
+            Add(map.Nodes.First());
+            foreach (var chapter in catalog?.Chapters ?? Array.Empty<RealmChapter>()) if (chapter.MapId == map.Id)
+                foreach (string id in chapter.MainActivityIds ?? Array.Empty<string>())
+                { var activity = catalog.FindActivity(id);Add(map.Nodes.SingleOrDefault(node => node.Id == activity?.NodeId)); }
+            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Boss || node.Id == "world-passage")) Add(node);
+            return ordered;
+        }
+
+        private static Rigidbody2D CampaignPlayerBody(GameObject course)
+        {
+            var motor = course.GetComponentInChildren<PlatformerMotor>(true);
+            return motor != null ? new SerializedObject(motor).FindProperty("_body").objectReferenceValue as Rigidbody2D ?? motor.GetComponent<Rigidbody2D>() : null;
+        }
+
+        private static void CampaignReference(Object owner, string field, Object value)
+        { var data = new SerializedObject(owner);data.FindProperty(field).objectReferenceValue = value;data.ApplyModifiedPropertiesWithoutUndo(); }
+
+        private static Color CampaignGroundTint(MapElement element)
+        {
+            switch (element)
+            {
+                case MapElement.Fire: return new Color(.48f, .36f, .31f);
+                case MapElement.Air: return new Color(.91f, .95f, 1f);
+                case MapElement.Electric: return new Color(.64f, .69f, .83f);
+                case MapElement.Ice: return new Color(.83f, .96f, 1f);
+                case MapElement.Light: return new Color(1f, .95f, .81f);
+                case MapElement.Dark: return new Color(.51f, .43f, .64f);
+                case MapElement.Poison: return new Color(.60f, .77f, .46f);
+                case MapElement.Psychic: return new Color(.79f, .66f, .96f);
+                default: return Color.white;
+            }
+        }
+
+        private static void AddCampaignScenery(GameObject course, MapDefinition map, PlatformerCamera follow, PlatformerParallax parallax)
+        {
+            string[] backgrounds = { "01-land", "02-water", "03-fire", "04-air", "05-electric", "06-ice", "07-light", "08-dark", "09-poison", "10-psychic" };
+            string path = map.Id == "tideglass-coast" ? CampaignRoot + "Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-distant.png" :
+                CampaignRoot + "Art/UI/Commerce/ElementBackgrounds/" + backgrounds[(int)map.Element] + ".png";
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);if (sprite == null) throw new InvalidOperationException("The selected world's existing frontal scenery is missing: " + path);
+            var background = new GameObject("World Distant Scenery", typeof(SpriteRenderer));background.transform.SetParent(course.transform, false);
+            background.transform.localPosition = new Vector3(follow.transform.localPosition.x, follow.transform.localPosition.y, 1f);
+            background.transform.localScale = Vector3.one * (follow.GetComponent<Camera>().orthographicSize * 2.2f / sprite.bounds.size.y);
+            var renderer = background.GetComponent<SpriteRenderer>();renderer.sprite = sprite;renderer.sortingOrder = -20;
+            var fields = new SerializedObject(parallax);var layers = fields.FindProperty("_layers");layers.arraySize = 1;
+            layers.GetArrayElementAtIndex(0).FindPropertyRelative("Transform").objectReferenceValue = background.transform;
+            layers.GetArrayElementAtIndex(0).FindPropertyRelative("Factor").vector2Value = Vector2.one;fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void AddCampaignElevations(GameObject course, GameObject platformPrefab, float start, float ground, Color tint)
+        {
+            var root = new GameObject("Optional Elevated Walks").transform;root.SetParent(course.transform, false);
+            for (int i = 0; i < 3; i++)
+            {
+                var platform = (GameObject)PrefabUtility.InstantiatePrefab(platformPrefab, root);platform.name = "Optional Step " + (i + 1);
+                platform.transform.localScale = new Vector3(platform.transform.localScale.x * .12f, platform.transform.localScale.y, platform.transform.localScale.z);
+                platform.transform.position = course.transform.TransformPoint(new Vector3(start + i * 1.5f, ground, 0));
+                var collider = platform.GetComponent<BoxCollider2D>();float top = collider.transform.TransformPoint(collider.offset + Vector2.up * collider.size.y * .5f).y;
+                float height = i == 1 ? .7f : .35f;platform.transform.position += Vector3.up * (course.transform.TransformPoint(new Vector3(0, ground + height, 0)).y - top);
+                platform.GetComponent<SpriteRenderer>().color = tint;collider.usedByEffector = true;
+                var effector = platform.AddComponent<PlatformEffector2D>();effector.useOneWay = true;effector.surfaceArc = 30f;
+            }
+        }
+
+        private static void TransferCampaignCourse(GameObject source, GameObject target)
+        {
+            var targetView = target.GetComponent<PlatformerAdventureView>();
+            if (targetView == null) throw new InvalidOperationException("The existing Tideglass presenter must be preserved.");
+            foreach (var child in target.transform.Cast<Transform>().ToArray()) Object.DestroyImmediate(child.gameObject);
+            var remap = new Dictionary<Object, Object> { [source] = target, [source.transform] = target.transform, [source.GetComponent<PlatformerAdventureView>()] = targetView };
+            foreach (var component in source.GetComponents<Component>().Where(component => !(component is Transform) && !(component is PlatformerAdventureView)))
+            {
+                var copy = target.GetComponent(component.GetType()) ?? target.AddComponent(component.GetType());
+                EditorUtility.CopySerialized(component, copy);remap[component] = copy;
+            }
+            foreach (var child in source.transform.Cast<Transform>().ToArray()) child.SetParent(target.transform, false);
+            EditorUtility.CopySerialized(source.GetComponent<PlatformerAdventureView>(), targetView);
+            foreach (var component in target.GetComponentsInChildren<Component>(true).Where(component => component != null))
+            {
+                var fields = new SerializedObject(component);var property = fields.GetIterator();bool changed = false;
+                while (property.Next(true)) if (property.propertyType == SerializedPropertyType.ObjectReference && property.objectReferenceValue != null && remap.TryGetValue(property.objectReferenceValue, out var replacement))
+                { property.objectReferenceValue = replacement;changed = true; }
+                if (changed) fields.ApplyModifiedPropertiesWithoutUndo();
+            }
+            target.name = source.name;target.SetActive(false);
+        }
+
+        private static void VerifyCampaignCourse(GameObject course, MapDefinition map)
+        {
+            var view = course.GetComponent<PlatformerAdventureView>();var body = CampaignPlayerBody(course);
+            if (view == null || view.CourseCamera == null || body == null || course.GetComponent<PlatformerRespawn>() == null ||
+                course.GetComponent<PlatformerStoryPresentation>() == null || course.transform.Find("Platformer HUD") == null)
+                throw new InvalidOperationException("The course must retain saved movement, camera, HUD, respawn and story presentation.");
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);var solids = course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => !collider.isTrigger).ToArray();
+            var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+            foreach (var node in map.Nodes)
+            {
+                if (!view.SupportsLocation(map.Id, node.Id) || points.Count(point => point.Matches(map.Id, node.Id)) != 1)
+                    throw new InvalidOperationException("The saved course must support each map location exactly once: " + node.Id);
+                var point = points.Single(point => point.Matches(map.Id, node.Id));var fields = new SerializedObject(point);
+                var actor = Enumerable.Range(0, actors.arraySize).Select(index => actors.GetArrayElementAtIndex(index)).SingleOrDefault(item =>
+                    item.FindPropertyRelative("WorldId").stringValue == map.Id && item.FindPropertyRelative("LocationId").stringValue == node.Id);
+                var visual = actor?.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
+                if (actor == null || visual == null || actor.FindPropertyRelative("Trigger").objectReferenceValue != point.GetComponent<Collider2D>() ||
+                    visual.GetComponentInChildren<TextMesh>(true) == null || visual.GetComponentInChildren<SpriteRenderer>(true) == null)
+                    throw new InvalidOperationException("A course location needs its saved visual, label and matching trigger: " + node.Id);
+                var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
+                if (checkpoint == null || fields.FindProperty("_player").objectReferenceValue != body || fields.FindProperty("_respawn").objectReferenceValue != course.GetComponent<PlatformerRespawn>())
+                    throw new InvalidOperationException("The story checkpoint bindings are incomplete: " + node.Id);
+                float halfWidth = body.GetComponent<CapsuleCollider2D>().size.x * body.transform.lossyScale.x * .5f;
+                if (!solids.Any(collider =>
+                {
+                    Vector3 center = collider.transform.TransformPoint(collider.offset);float half = Mathf.Abs(collider.size.x * collider.transform.lossyScale.x) * .5f;
+                    float top = collider.transform.TransformPoint(collider.offset + Vector2.up * collider.size.y * .5f).y;
+                    return checkpoint.position.x >= center.x - half + halfWidth && checkpoint.position.x <= center.x + half - halfWidth && Mathf.Abs(checkpoint.position.y - top) < .1f;
+                })) throw new InvalidOperationException("A saved checkpoint has no standable ground: " + node.Id);
+            }
+        }
+
+        private static void EnsureCampaignScene(string path, string prefabPath)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) == null) { SaveCourseScene(path, prefab);return; }
+            var scene = EditorSceneManager.OpenPreviewScene(path);
+            try
+            {
+                var courses = scene.GetRootGameObjects().Where(root => root.GetComponent<PlatformerAdventureView>() != null).ToArray();
+                if (courses.Length != 1 || PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(courses[0]) != prefabPath || courses[0].transform.Find(CampaignMarker) == null)
+                    throw new InvalidOperationException("Preserve the existing independent scene instead of replacing it: " + path);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static void RegisterCampaignCourse(MapDefinition map, string prefabPath, string scenePath)
+        {
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var fields = new SerializedObject(owner);var entries = fields.FindProperty("_courseScenes");var matches = new List<int>();
+                for (int i = 0; i < entries.arraySize; i++)
+                { var savedMap = entries.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue as MapDefinition;if (savedMap != null && savedMap.Id == map.Id) matches.Add(i); }
+                if (matches.Count > 1) throw new InvalidOperationException("The Atlas has duplicate course entries for " + map.Id);
+                int index = matches.Count == 1 ? matches[0] : entries.arraySize;
+                if (index == entries.arraySize) entries.InsertArrayElementAtIndex(index);
+                var entry = entries.GetArrayElementAtIndex(index);string oldPath = entry.FindPropertyRelative("ScenePath").stringValue;
+                if (matches.Count == 1 && !string.IsNullOrEmpty(oldPath) && oldPath != scenePath) throw new InvalidOperationException("Preserve the existing Atlas scene binding for " + map.Id);
+                entry.FindPropertyRelative("Map").objectReferenceValue = map;
+                entry.FindPropertyRelative("Template").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<PlatformerAdventureView>();
+                entry.FindPropertyRelative("ScenePath").stringValue = scenePath;fields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the existing Atlas course registry.");
+            }
+            finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
+            var buildScenes = EditorBuildSettings.scenes.ToList();var existing = buildScenes.FindIndex(item => item.path == scenePath);
+            if (existing < 0) buildScenes.Add(new EditorBuildSettingsScene(scenePath, true));else buildScenes[existing] = new EditorBuildSettingsScene(scenePath, true);
+            EditorBuildSettings.scenes = buildScenes.ToArray();
+        }
+    }
+}

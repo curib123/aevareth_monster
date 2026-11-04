@@ -144,7 +144,7 @@ namespace Aevareth.Tests.EditMode
             var parallaxFields = new SerializedObject(parallax);
             Assert.That(parallaxFields.FindProperty("_camera").objectReferenceValue, Is.EqualTo(follow.transform));
             var layers = parallaxFields.FindProperty("_layers");
-            Assert.That(layers.arraySize, Is.EqualTo(13));
+            Assert.That(layers.arraySize, Is.GreaterThanOrEqualTo(13));
             for (int i = 0; i < layers.arraySize; i++)
                 Assert.That(layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue, Is.Not.Null);
             var fields = new SerializedObject(controls);
@@ -193,7 +193,7 @@ namespace Aevareth.Tests.EditMode
                 "wild-canopy", "trail-wild-canopy-lorekeeper-1", "secret-kodorei-canopy", "lorekeeper", "trail-wild-ruins-lorekeeper-1",
                 "wild-ruins", "trail-wild-ruins-path-rise-1", "path-rise", "trail-sentinel-path-rise-1", "sentinel",
                 "shrine", "trail-shrine-guardian-1", "guardian", "world-passage" };
-            Assert.That(points.arraySize, Is.EqualTo(ids.Length));
+            Assert.That(points.arraySize, Is.GreaterThanOrEqualTo(ids.Length), "The existing ordered route remains the prefix of the extended course.");
             for (int i = 0; i < ids.Length; i++)
             {
                 var point = points.GetArrayElementAtIndex(i).objectReferenceValue as PlatformerStoryPoint;

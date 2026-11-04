@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace Aevareth.Editor
 {
     /// <summary>Authors one Verdant traversal prefab without changing any open scene.</summary>
-    public static class VerdantCourseAuthoring
+    public static partial class VerdantCourseAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Output = Root + "Prefabs/VerdantCourse.prefab";
