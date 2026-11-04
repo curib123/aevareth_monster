@@ -43,6 +43,17 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(bounds.min.y,Is.GreaterThanOrEqualTo(outer.yMin));Assert.That(bounds.max.y,Is.LessThanOrEqualTo(outer.yMax));
                 sheet.Find("Cancel Purchase").GetComponent<Button>().onClick.Invoke();Assert.That(shop.ActiveShopModal,Is.Null);
                 Assert.That(shop.ListScroll.content.anchoredPosition.y,Is.EqualTo(scroll));Assert.That(File.ReadAllText(path),Is.EqualTo(before));
+                shop.SelectMonster(monster);
+                Assert.That(sheet.Find("Quantity Label").GetComponent<Text>().text,Is.EqualTo("Level"));
+                Assert.That(sheet.Find("Purchase Quantity").gameObject.activeSelf,Is.True);
+                Assert.That(sheet.Find("Purchase Quantity").GetComponent<Text>().text,Is.EqualTo(catalog.MonsterPurchaseLevelFor(monster).ToString()));
+                Assert.That(sheet.Find("Increase Quantity").gameObject.activeSelf,Is.False);Assert.That(sheet.Find("Decrease Quantity").gameObject.activeSelf,Is.False);
+                Assert.That(sheet.Find("Detail Monster Element").gameObject.activeSelf,Is.False);Assert.That(sheet.Find("Detail Monster Type").gameObject.activeSelf,Is.False);
+                Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Not.Contain("Lv."),"The level belongs in the shared item-style information row.");
+                shop.SelectItem(catalog.Items[0]);
+                Assert.That(sheet.Find("Quantity Label").GetComponent<Text>().text,Is.EqualTo("Quantity"));
+                Assert.That(sheet.Find("Increase Quantity").gameObject.activeSelf,Is.True);
+                Assert.That(File.ReadAllText(path),Is.EqualTo(before));
             }
             finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(monster);Directory.Delete(folder,true);}
         }

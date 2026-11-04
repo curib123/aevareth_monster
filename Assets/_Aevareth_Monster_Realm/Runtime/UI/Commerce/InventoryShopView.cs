@@ -262,7 +262,7 @@ namespace Aevareth.UI
             if(_shopModalSheet!=null)_shopModalSheet.gameObject.SetActive(selected&&UsesShopModal);
             ApplyLayout();if(!selected){CommerceUi.Navigate(transform);return;}
             var parent=UsesShopModal?(Transform)_shopModalSheet:_detailTemplate.transform;
-            SetMonsterIcons(parent,_monster,_monster!=null&&(_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||
+            SetMonsterIcons(parent,_monster,!_unifiedShop&&_monster!=null&&(_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||
                 _shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0),"Detail");
             if(!UsesShopModal&&parent.Find("Detail Monster Element")!=null)
                 CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
@@ -273,14 +273,16 @@ namespace Aevareth.UI
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0;artwork.color=seen?Color.white:Color.black;
             if(_unifiedShop)FitShopArtwork(artwork,"Detail Artwork Bounds",_monster!=null);
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
-            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster)+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
+            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+(_unifiedShop?" · "+_monster.Type:" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster))+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
-            if(!UsesShopModal)CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);FitEffectText();_effectScroll.verticalNormalizedPosition=1;
+            if(!UsesShopModal)CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);
+            if(_unifiedShop)LayoutShopDescription();
+            FitEffectText();_effectScroll.verticalNormalizedPosition=1;
             var decrease=BindButton(parent,"Decrease Quantity",()=>ChangeQuantity(-1));decrease.gameObject.SetActive(_shop&&_item!=null);decrease.interactable=_quantity>1;
             var increase=BindButton(parent,"Increase Quantity",()=>ChangeQuantity(1));increase.gameObject.SetActive(_shop&&_item!=null);increase.interactable=_quantity<99;
-            var quantity=parent.Find("Purchase Quantity").GetComponent<Text>();quantity.gameObject.SetActive(_shop&&_item!=null);quantity.text=_quantity.ToString();
-            if(_shopQuantityLabel!=null)_shopQuantityLabel.text=_item!=null?"Quantity":"Lv. "+_catalog.MonsterPurchaseLevelFor(_monster);
+            var quantity=parent.Find("Purchase Quantity").GetComponent<Text>();quantity.gameObject.SetActive(_shop&&(_item!=null||_unifiedShop&&_monster!=null));quantity.text=_unifiedShop&&_monster!=null?_catalog.MonsterPurchaseLevelFor(_monster).ToString():_quantity.ToString();
+            if(_shopQuantityLabel!=null)_shopQuantityLabel.text=_item!=null?"Quantity":"Level";
             var total=parent.Find("Purchase Total").GetComponent<Text>();total.gameObject.SetActive(_shop);
             var buy=BindButton(parent,"Confirm Purchase",ConfirmPurchase);buy.gameObject.SetActive(_shop);
             Text owned=null,guidance=null; Button choose=null; ScrollRect targetScroll=null;

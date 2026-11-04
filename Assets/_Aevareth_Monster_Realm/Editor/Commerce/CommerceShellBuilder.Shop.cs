@@ -106,10 +106,40 @@ namespace Aevareth.Editor
             if(tile.transform.Find("Product Artwork Bounds")==null)CommerceUi.Rect("Product Artwork Bounds",tile.transform,.18f,.45f,.82f,.96f);
             var sheet=(RectTransform)fields.FindProperty("_shopModalSheet").objectReferenceValue;
             if(sheet.Find("Detail Artwork Bounds")==null)CommerceUi.Rect("Detail Artwork Bounds",sheet,.25f,.56f,.75f,.83f);
+            FitShopMonsterDialog(sheet);
             var name=tile.transform.Find("Product Name").GetComponent<Text>();name.fontStyle=FontStyle.Bold;name.fontSize=36;name.resizeTextMaxSize=36;
             var price=tile.transform.Find("Product Price").GetComponent<Text>();
             CommerceUi.Region(price.rectTransform,.43f,.095f,.77f,.26f);price.fontStyle=FontStyle.Bold;price.resizeTextForBestFit=true;price.resizeTextMinSize=28;price.resizeTextMaxSize=36;
             CommerceUi.Region((RectTransform)tile.transform.Find("Product Coin"),.29f,.115f,.41f,.245f);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Fit Shop Monster Dialog")]
+        public static void FitShopMonsterDialog()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();Guard(allowScopedSession:true);
+            if(!Application.isBatchMode||!JourneySavePaths.IsTestSession)throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var shop=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null).DedicatedShop;
+                if(!shop.UsesUnifiedShop)throw new InvalidOperationException("Author the dedicated Shop first.");
+                var fields=new SerializedObject(shop);var sheet=(RectTransform)fields.FindProperty("_shopModalSheet").objectReferenceValue;
+                FitShopMonsterDialog(sheet);
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the Shop monster dialog.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void FitShopMonsterDialog(RectTransform sheet)
+        {
+            if(sheet.Find("Monster Artwork Bounds")==null)CommerceUi.Rect("Monster Artwork Bounds",sheet,.10f,.52f,.90f,.84f);
+            if(sheet.Find("Monster Description Bounds")==null)CommerceUi.Rect("Monster Description Bounds",sheet,.075f,.40f,.925f,.50f);
+            if(sheet.Find("Item Description Bounds")==null)
+            {
+                var current=(RectTransform)sheet.Find("Item Effect Scroll");var saved=CommerceUi.Rect("Item Description Bounds",sheet);
+                saved.anchorMin=current.anchorMin;saved.anchorMax=current.anchorMax;saved.pivot=current.pivot;
+                saved.offsetMin=current.offsetMin;saved.offsetMax=current.offsetMax;
+            }
         }
 
         private static void StyleShopTile(Button tile,CommerceUiTheme theme)

@@ -115,8 +115,10 @@ namespace Aevareth.Tests.EditMode
                 var type=sheet.Find("Detail Monster Type").GetComponent<Image>();
                 Assert.That(sheet.Find("Detail Name").GetComponent<Text>().text,Is.EqualTo("???"));
                 Assert.That(element.gameObject.activeSelf,Is.False);Assert.That(type.gameObject.activeSelf,Is.False);
+                Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Not.Contain("Fire"));
                 rare.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_view.SelectMonster(rare);
-                Assert.That(element.gameObject.activeSelf,Is.True);Assert.That(type.gameObject.activeSelf,Is.True);
+                Assert.That(element.gameObject.activeSelf,Is.False);Assert.That(type.gameObject.activeSelf,Is.False);
+                Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Contain("Fire · Rare"));
             }
             finally{Object.DestroyImmediate(rare);}
         }
