@@ -57,8 +57,9 @@ namespace Aevareth.UI
             if(_collectionRemoveButton!=null)_collectionRemoveButton.gameObject.SetActive(owned);
             if(!owned){if(_partyNotice!=null)_partyNotice.gameObject.SetActive(false);return;}
             bool equipped=EquippedIds().Contains(_entry.Id);
-            if(_partyToggleLabel!=null)_partyToggleLabel.text=equipped?"Remove":"Equip";
-            if(_partyToggleIcon!=null)_partyToggleIcon.sprite=equipped?_partyUnequipIcon:_partyEquipIcon;
+            bool sleeping=_monsterSession.IsMonsterSleeping(_entry.Monster);
+            if(_partyToggleLabel!=null)_partyToggleLabel.text=sleeping?"Wake":equipped?"Remove":"Equip";
+            if(_partyToggleIcon!=null)_partyToggleIcon.sprite=equipped&&!sleeping?_partyUnequipIcon:_partyEquipIcon;
             if(_partyNotice!=null)_partyNotice.gameObject.SetActive(!string.IsNullOrEmpty(_partyNotice.text));
         }
 
@@ -122,8 +123,9 @@ namespace Aevareth.UI
         private void ToggleLibraryPartyMember(MonsterCodexEntry entry,Button origin)
         {
             if(!IsOpen||IsDetailOpen||!_ownedLibrary||entry==null||!entry.Owned||_monsterSession==null)return;
+            bool sleeping=_monsterSession.IsMonsterSleeping(entry.Monster);
             bool equipped=EquippedIds().Contains(entry.Id);
-            bool changed=equipped
+            bool changed=sleeping?_monsterSession.TrySetMonsterSleeping(entry.Monster,false):equipped
                 ?_monsterSession.TryUnequipMonster(entry.Id,_monsterStarter,_catalog)
                 :_monsterSession.TryEquipMonster(entry.Id,_monsterStarter,_catalog);
             SetLibraryPartyNotice(changed?string.Empty:_monsterSession.LastError);
@@ -155,8 +157,9 @@ namespace Aevareth.UI
         private void TogglePartyMember()
         {
             if(_entry==null||!_entry.Owned||_monsterSession==null)return;
+            bool sleeping=_monsterSession.IsMonsterSleeping(_entry.Monster);
             bool equipped=EquippedIds().Contains(_entry.Id);
-            bool changed=equipped
+            bool changed=sleeping?_monsterSession.TrySetMonsterSleeping(_entry.Monster,false):equipped
                 ?_monsterSession.TryUnequipMonster(_entry.Id,_monsterStarter,_catalog)
                 :_monsterSession.TryEquipMonster(_entry.Id,_monsterStarter,_catalog);
             if(_partyNotice!=null)

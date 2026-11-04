@@ -43,19 +43,19 @@ namespace Aevareth.UI
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }
         public void SetSelected(bool selected){if(_panel!=null)_panel.SetSelected(selected||(_panel.IsGilded&&_owned));}
-        public void SetPartyState(bool visible, bool equipped)
+        public void SetPartyState(bool visible, bool equipped, bool sleeping = false)
         {
             if(_partyState==null)return;
             _partyState.gameObject.SetActive(visible);
-            if(visible)_partyState.text=equipped?"EQUIPPED":"RESERVE";
+            if(visible)_partyState.text=(equipped?"EQUIPPED":"RESERVE")+(sleeping?" · SLEEPING":"");
         }
-        public void SetPartyActions(MonsterCodexEntry entry, bool visible, bool equipped,
+        public void SetPartyActions(MonsterCodexEntry entry, bool visible, bool equipped, bool sleeping,
             Action<MonsterCodexEntry,Button> remove, Action<MonsterCodexEntry,Button> toggle)
         {
             ClearPartyActions();
             if(_actions!=null)_actions.gameObject.SetActive(visible);
             if(!visible)return;
-            if(_partyButtonLabel!=null)_partyButtonLabel.text=equipped?"Unequip":"Equip";
+            if(_partyButtonLabel!=null)_partyButtonLabel.text=sleeping?"Wake":equipped?"Unequip":"Equip";
             if(_removeButton!=null&&remove!=null){_removeClicked=()=>remove(entry,_removeButton);_removeButton.onClick.AddListener(_removeClicked);}
             if(_partyButton!=null&&toggle!=null){_partyClicked=()=>toggle(entry,_partyButton);_partyButton.onClick.AddListener(_partyClicked);}
         }

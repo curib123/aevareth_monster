@@ -296,8 +296,7 @@ namespace Aevareth.Adventure
             {
                 if (Encounter.CompanionId == monsterId)
                 {
-                    LastError = _loadError ?? string.Empty;
-                    return true;
+                    return CanBattleWith(monsterId, starterId, catalog);
                 }
                 LastError = "The encounter companion has already been chosen.";
                 return false;

@@ -177,7 +177,7 @@ namespace Aevareth.UI
                     }
                     _needsRecovery = hp <= 0 || (hasMoves && !hasUsableMove);
                     string element = active.Element == MapElement.Grass ? "Land" : active.Element.ToString();
-                    _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum + "  /  " + (_heroSleeping ? "Sleeping" : world.IsMonsterInBattle(active.Id) ? "In battle" : "Ready");
+                    _heroMeta.text = "Lv. " + level + "  ·  " + element + "  ·  HP " + hp + "/" + maximum + "  /  " + (_heroSleeping ? "Sleeping · Recovering" : world.IsMonsterInBattle(active.Id) ? "In battle" : hp <= 0 ? "Fainted" : "Ready");
                     if (_hpFill != null) _hpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)hp / maximum) : 0f;
                 }
             }

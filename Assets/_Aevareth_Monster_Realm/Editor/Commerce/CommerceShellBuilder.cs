@@ -17,6 +17,28 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm";
         public const string PrefabPath = Root + "/Prefabs/UI/CommerceShell.prefab";
 
+        [MenuItem("Tools/Aevareth/Project/Update Sleep Recovery Help")]
+        public static void UpdateSleepRecoveryHelp()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Guard(allowScopedSession: true);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var help = root.GetComponentsInChildren<Text>(true).Single(text => text.name == "Actual Journey Help");
+                const string previous = "Companions recover automatically.";
+                const string updated = "Put a companion to Sleep at Home to recover HP over time. Wake it before battle.";
+                if (!help.text.Contains(previous) && !help.text.Contains(updated))
+                    throw new InvalidOperationException("The authored help text differs from the expected version.");
+                help.text = help.text.Replace(previous, updated);
+                if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath) == null)
+                    throw new InvalidOperationException("Could not save the shared commerce help.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         [MenuItem("Tools/Aevareth/Project/Replace Commerce Screens and Header Actions")]
         public static void ReplaceCommerceScreensAndHeaders()
         {

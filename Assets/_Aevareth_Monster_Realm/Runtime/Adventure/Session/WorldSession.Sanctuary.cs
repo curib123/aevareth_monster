@@ -11,7 +11,9 @@ namespace Aevareth.Adventure
             foreach (var monster in GetOwnedMonsters(starterId, catalog))
                 if (monster.Id == id)
                 {
-                    if (Progress.GetMonsterHp(monster) <= 0) { LastError = "This companion is fainted. It is sleeping and will recover automatically."; return false; }
+                    if (!IsMonsterEquipped(id, starterId, catalog)) { LastError = "Equip this companion before entering battle."; return false; }
+                    if (IsMonsterSleeping(monster)) { LastError = "This companion is sleeping and recovering. Wake it before battle."; return false; }
+                    if (Progress.GetMonsterHp(monster) <= 0) { LastError = "This companion is fainted. Put it to sleep to recover."; return false; }
                     LastError = _loadError ?? string.Empty; return true;
                 }
             LastError = "Choose an owned companion from your collection."; return false;
@@ -22,13 +24,16 @@ namespace Aevareth.Adventure
             if(HasPendingBattle)throw new InvalidOperationException("Resume the saved battle before creating another encounter.");
             if (!TryUpdateRecovery(starterId, catalog)) throw new InvalidOperationException(LastError);
             var monster = Encounter?.CompanionDefinition ?? GetBattleReadyMonster(starterId, catalog);
-            if (monster == null || !TryBindEncounterCompanion(monster.Id, starterId, catalog))throw new InvalidOperationException(LastError);
+            if (monster == null) throw new InvalidOperationException("Wake a healthy equipped companion before battle.");
+            if (!TryBindEncounterCompanion(monster.Id, starterId, catalog))throw new InvalidOperationException(LastError);
             var equipped = GetEquippedMonsters(starterId, catalog);
+            var ready = new List<MonsterDefinition>();
+            foreach (var member in equipped) if (!IsMonsterSleeping(member)) ready.Add(member);
             bool leadEquipped = false;
-            foreach (var member in equipped) if (member.Id == monster.Id) leadEquipped = true;
+            foreach (var member in ready) if (member.Id == monster.Id) leadEquipped = true;
             if (!leadEquipped || Progress.GetMonsterHp(monster) <= 0) throw new InvalidOperationException("Choose a healthy equipped companion.");
             WorldProgress assigned = Progress.Copy();
-            foreach (var member in equipped)
+            foreach (var member in ready)
             {
                 assigned.MaterializeSkills(member);
                 assigned.SetRecovery(member.Id, RecoveryNow, assigned.RecoveryFraction(member.Id), true);
@@ -39,7 +44,7 @@ namespace Aevareth.Adventure
                 GameBalance.Current.EnemyStats(Encounter.Enemy,Encounter.Level,Encounter.Node.Strategy,Encounter.Node.DifficultyTier),Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true);
             var party = new List<BattlePartyMember>();
             AddBattlePartyMember(party, monster, assigned);
-            foreach (var member in equipped) if (member.Id != monster.Id) AddBattlePartyMember(party, member, assigned);
+            foreach (var member in ready) if (member.Id != monster.Id) AddBattlePartyMember(party, member, assigned);
             pending.ConfigurePlayerParty(party);
             if (Encounter.IsTrainer)
             {

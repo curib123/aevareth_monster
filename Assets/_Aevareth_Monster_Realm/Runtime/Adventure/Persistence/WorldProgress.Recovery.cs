@@ -20,6 +20,8 @@ namespace Aevareth.Adventure
             new Dictionary<string, MonsterRecoveryRecord>(StringComparer.Ordinal);
         internal IEnumerable<MonsterRecoveryRecord> MonsterRecovery => _monsterRecovery.Values;
         internal double RecoveryFraction(string id) => _monsterRecovery.TryGetValue(id, out var record) ? record.Fraction : 0;
+        // The saved inBattle flag also means recovery is paused while awake. This retains the existing save shape.
+        internal bool IsRecovering(string id) => _monsterRecovery.TryGetValue(id, out var record) && !record.InBattle;
 
         public static double HpRegenPerMinute(int maximumHp, int level) =>
             Math.Max(0, maximumHp) * (.10 + Math.Min(MonsterGrowth.ClampLevel(level) * .0015, .10));
@@ -45,11 +47,12 @@ namespace Aevareth.Adventure
                 fraction = Math.Max(0, bounded - whole);
             }
             if (hp >= maximum) fraction = 0;
+            bool paused = inBattle || !exists || previous.InBattle;
             // Healthy monsters need no recurring writes. Repeated timestamps never award HP twice.
-            if (exists && hp == GetMonsterHp(monster) && fraction == previous.Fraction && inBattle == previous.InBattle &&
-                ((hp >= maximum && previous.UtcTicks >= EarliestRecoveryUtcTicks && previous.UtcTicks <= now) || previous.UtcTicks == now)) return false;
+            if (exists && hp == GetMonsterHp(monster) && fraction == previous.Fraction && paused == previous.InBattle &&
+                (paused || (hp >= maximum && previous.UtcTicks >= EarliestRecoveryUtcTicks && previous.UtcTicks <= now) || previous.UtcTicks == now)) return false;
             SetMonsterHp(monster.Id, hp);
-            SetRecovery(monster.Id, now, fraction, inBattle);
+            SetRecovery(monster.Id, now, fraction, paused);
             return true;
         }
 
@@ -60,7 +63,7 @@ namespace Aevareth.Adventure
                 (hp + RecoveryFraction(monster.Id)) * maximum / Math.Max(1, oldMaximum));
             int whole = (int)Math.Floor(exact);
             SetMonsterHp(monster.Id, whole);
-            SetRecovery(monster.Id, now, exact - whole, false);
+            SetRecovery(monster.Id, now, exact - whole, !IsRecovering(monster.Id));
         }
     }
 }

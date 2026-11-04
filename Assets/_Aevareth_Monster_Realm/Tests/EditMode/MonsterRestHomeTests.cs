@@ -28,7 +28,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void HomeProvidesHorizontalMonsterCollectionWithoutFarmNavigation()
         {
             var collection = _canvas.GetComponentsInChildren<ScrollRect>(true).FirstOrDefault(item => item.name == "Monster Collection");
-            Assert.That(collection, Is.Not.Null, "Home must show the automatic resting collection directly.");
+            Assert.That(collection, Is.Not.Null, "Home must show the sleep and recovery collection directly.");
             Assert.That(collection.horizontal && !collection.vertical, Is.True);
             Assert.That(collection.viewport.GetComponent<RectMask2D>(), Is.Not.Null);
             Assert.That(_canvas.GetComponentsInChildren<Button>(true).Any(button => button.name == "SanctuaryButton" && button.gameObject.activeInHierarchy), Is.False);

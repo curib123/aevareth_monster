@@ -238,8 +238,10 @@ namespace Aevareth.UI
                 bool visible=i<_results.Count;_cards[i].gameObject.SetActive(visible);
                 if(!visible){_cards[i].Unbind(i);continue;}
                 MonsterCodexEntry entry=_results[i];_cards[i].Bind(entry,OpenEntry);
-                _cards[i].SetPartyState(_ownedLibrary&&entry.Owned,party.Contains(entry.Id));
-                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,party.Contains(entry.Id),RequestLibraryRemoval,ToggleLibraryPartyMember);
+                _cards[i].SetPartyState(_ownedLibrary&&entry.Owned,party.Contains(entry.Id),
+                    _monsterSession!=null&&_monsterSession.IsMonsterSleeping(entry.Monster));
+                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,party.Contains(entry.Id),
+                    _monsterSession!=null&&_monsterSession.IsMonsterSleeping(entry.Monster),RequestLibraryRemoval,ToggleLibraryPartyMember);
                 _cards[i].SetSelected(_entry!=null&&_entry.Id==entry.Id);
             }
             _empty.gameObject.SetActive(_results.Count==0);

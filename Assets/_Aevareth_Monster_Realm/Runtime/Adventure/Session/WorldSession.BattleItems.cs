@@ -120,7 +120,8 @@ namespace Aevareth.Adventure
                 var active=saved.state.playerParty[saved.state.activePlayerIndex];
                 if(active.monsterId!=saved.companionId)return CommerceFail("The saved battle's active companion is inconsistent. Your save is preserved.");
                 var equipped=new HashSet<string>(StringComparer.Ordinal);
-                foreach(var member in GetEquippedMonsters(starterId,monsters))equipped.Add(member.Id);
+                foreach(var member in GetEquippedMonsters(starterId,monsters))
+                    if(!IsMonsterSleeping(member))equipped.Add(member.Id);
                 if(equipped.Count!=saved.state.playerParty.Length)
                     return CommerceFail("The saved battle party does not match your equipped companions. Your save is preserved.");
                 foreach(var entry in saved.state.playerParty)

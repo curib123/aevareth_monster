@@ -252,6 +252,45 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SleepingEquippedMonstersRemainOnTeamButCannotJoinBattle()
+        {
+            var session = Load(new[] { "m1", "m2" });
+            Assert.That(session.CanBattleWith("m1", "m0", _catalog), Is.False);
+            Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TryEquipMonster("m2", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TrySetMonsterSleeping(_catalog[0], true), Is.True);
+            Assert.That(session.TrySetMonsterSleeping(_catalog[1], true), Is.True);
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Select(m => m.Id),
+                Is.EqualTo(new[] { "m0", "m1", "m2" }));
+            Assert.That(session.CanBattleWith("m0", "m0", _catalog), Is.False);
+            Assert.That(session.CanBattleWith("m1", "m0", _catalog), Is.False);
+            Assert.That(session.GetBattleReadyMonster("m0", _catalog).Id, Is.EqualTo("m2"));
+            session.SelectMap(_map);
+            Assert.That(session.VisitNode(_map, "wild", 1), Is.EqualTo(NodeVisitResult.Battle));
+            var battle = session.CreateBattle("m0", _catalog, 42);
+            Assert.That(battle.PlayerPartyCount, Is.EqualTo(1));
+            Assert.That(battle.GetPartyMember(0).Id, Is.EqualTo("m2"));
+            var loaded = new WorldSession(_path);
+            Assert.That(loaded.TryResumeItemBattle(new[] { _map }, _catalog, "m0"), Is.True, loaded.LastError);
+            Assert.That(loaded.CreateBattle("m0", _catalog, 99).PlayerPartyCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AllSleepingEquippedMonstersBlockBattleEntry()
+        {
+            var session = Load(new[] { "m1" });
+            Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.TrySetMonsterSleeping(_catalog[0], true), Is.True);
+            Assert.That(session.TrySetMonsterSleeping(_catalog[1], true), Is.True);
+            Assert.That(session.GetBattleReadyMonster("m0", _catalog), Is.Null);
+            session.SelectMap(_map);
+            Assert.That(session.VisitNode(_map, "wild", 1), Is.EqualTo(NodeVisitResult.Battle));
+            Assert.That(() => session.CreateBattle("m0", _catalog, 42),
+                Throws.InvalidOperationException.With.Message.Contains("Wake a healthy equipped companion"));
+            Assert.That(session.HasPendingBattle, Is.False);
+        }
+
+        [Test]
         public void SwitchingCommitsOnceAndResumesTheActiveFighter()
         {
             var session = Load(new[] { "m1" });

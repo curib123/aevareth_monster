@@ -132,7 +132,7 @@ namespace Aevareth.Adventure
             {
                 ApplyEarnedCatchUp(updated,starterId,monsters);
                 foreach(var monster in GetOwnedMonsters(starterId,monsters))
-                {updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);updated.RestoreSkillUses(monster.Id);updated.SetRecovery(monster.Id,RecoveryNow,0,false);}
+                {updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);updated.RestoreSkillUses(monster.Id);updated.SetRecovery(monster.Id,RecoveryNow,0,!updated.IsRecovering(monster.Id));}
                 MapElement element=_adventureMaps.TryGetValue(activity.MapId,out var campMap)?campMap.Element:MapElement.Grass;
                 long total=PrismTotal(updated);int supply=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-total);
                 if(supply>0&&!updated.ChangeItem(ItemIds.Prism(element),supply))return AdventureFail(activityId,"The camp supply could not be stored.");
@@ -174,7 +174,7 @@ namespace Aevareth.Adventure
             var challenge=catalog.FindChallenge(challengeId);if(challenge==null||!PostgameRules.HasFlags(Progress,challenge.RequiredFlags))return CommerceFail("Complete this challenge's investigations and earlier floors first.");
             MapDefinition map=null;if(maps!=null)foreach(var candidate in maps)if(candidate!=null&&candidate.Id==challenge.MapId){map=candidate;break;}
             var node=AdventureNode(map,challenge.NodeId);if(map==null||node==null||!IsWorldUnlocked(map)||!IsUnlocked(map,node))return CommerceFail("This challenge's world or location is unavailable.");
-            var active=GetBattleReadyMonster(starterId,monsters);if(active==null||!CanBattleWith(active.Id,starterId,monsters))return CommerceFail("Rest an equipped companion before entering this challenge.");
+            var active=GetBattleReadyMonster(starterId,monsters);if(active==null||!CanBattleWith(active.Id,starterId,monsters))return CommerceFail("An awake, healthy equipped companion is required for this challenge.");
             MonsterDefinition enemy=node.TrainerMonster;
             int? enemyLevel=null;
             if(node.Trigger==NodeTrigger.Wild)enemy=node.WildPool!=null&&node.WildPool.Length>0?node.WildPool[0]:map.EncounterPool!=null&&map.EncounterPool.Length>0?map.EncounterPool[0]:null;

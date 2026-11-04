@@ -48,14 +48,14 @@ namespace Aevareth.UI
             _sleeping = _session.IsMonsterSleeping(_monster);
             if (_name != null) _name.text = _monster.DisplayName + "  ·  Lv. " + level;
             if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
-            string condition = inBattle ? "In battle" : _sleeping ? "Sleeping" : "Ready";
+            string condition = inBattle ? "In battle" : _sleeping ? "Sleeping · Recovering" : hp <= 0 ? "Fainted" : "Ready";
             if (_panel == null) _condition.text = condition;
             if (_panel == null || !_panel.IsGilded)
                 _condition.color = _sleeping ? new Color(.72f, .83f, 1f) : new Color(.55f, .94f, .74f);
             double seconds = Math.Ceiling(_session.RecoverySecondsRemaining(_monster));
-            string eta = inBattle ? "Recovery paused" : hp < maximum ?
-                (hp == 0 ? "Fainted · " : string.Empty) + (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Recovering…") :
-                _sleeping ? "Resting" : "Fully recovered";
+            string eta = inBattle ? "Recovery paused" : !_sleeping ?
+                (hp < maximum ? "Sleep to recover HP" : "Fully recovered") : hp < maximum ?
+                (seconds >= 1 ? TimeSpan.FromSeconds(seconds).ToString(@"m\:ss") + " until full" : "Recovering…") : "Resting";
             if (_eta != null && _panel == null) _eta.text = eta;
             if (_panel != null)
             {

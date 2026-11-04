@@ -83,9 +83,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(control.transform.Find("Sleep Glyph").GetComponent<Text>().enabled, Is.False);
             control.onClick.Invoke();
             Assert.That(session.IsMonsterSleeping(monster), Is.True);
+            Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.False);
             Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Wake"), Is.True);
             control.onClick.Invoke();
             Assert.That(session.IsMonsterSleeping(monster), Is.False);
+            Assert.That(session.CanBattleWith(monster.Id, monster.Id, new[] { monster }), Is.True);
             Assert.That(control.GetComponentsInChildren<Text>().Any(label => label.text == "Sleep"), Is.True);
         }
 

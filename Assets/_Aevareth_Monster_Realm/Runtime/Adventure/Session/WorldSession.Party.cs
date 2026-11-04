@@ -36,15 +36,23 @@ namespace Aevareth.Adventure
             return result.AsReadOnly();
         }
 
-        /// <summary>Use the selected lead when healthy, otherwise the first healthy equipped reserve.</summary>
+        public bool IsMonsterEquipped(string id, string starterId, MonsterDefinition[] catalog)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            foreach (var monster in GetEquippedMonsters(starterId, catalog))
+                if (monster.Id == id) return true;
+            return false;
+        }
+
+        /// <summary>Use the selected awake lead when healthy, otherwise an awake equipped reserve.</summary>
         public MonsterDefinition GetBattleReadyMonster(string starterId, MonsterDefinition[] catalog)
         {
             var party = GetEquippedMonsters(starterId, catalog);
             var active = GetActiveMonster(starterId, catalog);
             foreach (var monster in party)
-                if (active != null && monster.Id == active.Id && Progress.GetMonsterHp(monster) > 0) return monster;
+                if (active != null && monster.Id == active.Id && Progress.GetMonsterHp(monster) > 0 && !IsMonsterSleeping(monster)) return monster;
             foreach (var monster in party)
-                if (Progress.GetMonsterHp(monster) > 0) return monster;
+                if (Progress.GetMonsterHp(monster) > 0 && !IsMonsterSleeping(monster)) return monster;
             return null;
         }
 

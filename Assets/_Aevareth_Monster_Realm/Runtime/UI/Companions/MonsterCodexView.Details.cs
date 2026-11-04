@@ -190,6 +190,8 @@ namespace Aevareth.UI
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
             if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
             ShowStatGrid(stats);
+            if(_stats!=null&&_entry.Owned&&_monsterSession!=null&&_monsterSession.IsMonsterSleeping(_entry.Monster))
+                _stats.text+=" · Sleeping / recovering";
             if(_statsGrid!=null)_statsGrid.gameObject.SetActive(overview);
             if(_monsterGrowthPoints!=null)_monsterGrowthPoints.text=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster)+(_monsterCompactGrowthPoints?string.Empty:" points available"):"Bond to train";
             string[] values={stats.Offence.ToString(),stats.Defence.ToString(),stats.MaxHp.ToString(),(stats.CriticalChance*100f).ToString("0.#")+"%"};

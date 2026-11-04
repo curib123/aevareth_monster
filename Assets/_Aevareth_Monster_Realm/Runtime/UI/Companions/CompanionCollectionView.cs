@@ -94,7 +94,9 @@ namespace Aevareth.UI
             MonsterDefinition active = _session.GetActiveMonster(_starterId, _catalog);
             if (active != null && active.Id != previousId)
                 AevarethUiRuntime.PlayCue("sfx_monster_card_select");
-            SetStatus(active != null ? DisplayName(active) + " is ready to travel with you." : string.Empty, false);
+            SetStatus(active == null ? string.Empty : _session.IsMonsterSleeping(active)
+                ? DisplayName(active) + " is sleeping and recovering. Wake it at Home before battle."
+                : DisplayName(active) + " is ready to travel with you.", false);
             return true;
         }
 
@@ -315,7 +317,9 @@ namespace Aevareth.UI
                 if (row.Border != null) row.Border.color = selected ? Gold : MutedGold;
                 if (row.Indicator != null)
                 {
-                    row.Indicator.text = _session.IsMonsterInBattle(row.Monster.Id) ? "In battle" : _session.IsMonsterSleeping(row.Monster) ? "Sleeping" : "Ready";
+                    row.Indicator.text = _session.IsMonsterInBattle(row.Monster.Id) ? "In battle" :
+                        _session.IsMonsterSleeping(row.Monster) ? "Sleeping · Recovering" :
+                        _session.IsMonsterEquipped(row.Monster.Id, _starterId, _catalog) ? "Equipped" : "Reserve";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
                 AevarethUiSkin.ApplyCollectionState(row.Button, row.Monster.Element.ToString(), selected,

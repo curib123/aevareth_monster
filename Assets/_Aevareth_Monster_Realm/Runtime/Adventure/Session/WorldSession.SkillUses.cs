@@ -22,7 +22,7 @@ namespace Aevareth.Adventure
             WorldProgress updated=Progress.Copy();
             ApplyEarnedCatchUp(updated,starterId,catalog);
             foreach(var monster in owned)
-            { updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp); updated.RestoreSkillUses(monster.Id); updated.SetRecovery(monster.Id,RecoveryNow,0,false); }
+            { updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp); updated.RestoreSkillUses(monster.Id); updated.SetRecovery(monster.Id,RecoveryNow,0,!updated.IsRecovering(monster.Id)); }
             updated.GrantStoryFlag("sanctuary-first-rest");
             if(updated.HasStoryFlag("lanterns-homecoming")) updated.GrantStoryFlag("sanctuary-epilogue");
             return CommitSanctuary(updated);

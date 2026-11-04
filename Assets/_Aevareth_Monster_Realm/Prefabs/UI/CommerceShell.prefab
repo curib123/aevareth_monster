@@ -13138,7 +13138,7 @@ MonoBehaviour:
 
     AT HOME
 
-    Companions recover automatically.
+    Put a companion to Sleep at Home to recover HP over time. Wake it before battle.
     Open a monster''s artwork for shared details, then Train for skills. Camps restore
     HP and move uses, and resupply Prisms for free.
 

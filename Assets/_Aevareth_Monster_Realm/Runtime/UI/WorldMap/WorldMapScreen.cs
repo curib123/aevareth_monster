@@ -587,7 +587,7 @@ namespace Aevareth.UI
             if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
             {
                 _battleRecoveryRequired=true;
-                ShowModalError(_session.LastError + " Choose another companion, or return home to recover for free.");
+                ShowModalError(_session.LastError + " Choose an awake equipped companion, or return Home to put one to sleep.");
                 return;
             }
             Navigate(_battleScenePath);
@@ -746,7 +746,7 @@ namespace Aevareth.UI
             {
                 _battleRecoveryRequired = true;
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused",
-                    Text = "Your companion cannot battle. Tap to return home and recover for free." } },
+                    Text = "Your companion cannot battle. Return Home to wake an equipped companion or let one sleep to recover HP." } },
                     () => FinishEncounterRecovery(encounter), cancelled: () => CancelEncounterDialogue(encounter));
                 return false;
             }

@@ -10,36 +10,33 @@ namespace Aevareth.Adventure
         private readonly Func<DateTime> _utcNow = () => DateTime.UtcNow;
         private string _recoveryStarter;
         private MonsterDefinition[] _recoveryCatalog;
-        private readonly Dictionary<string, bool> _sleepOverrides = new Dictionary<string, bool>(StringComparer.Ordinal);
         public int RecoveryRevision { get; private set; }
 
         private long RecoveryNow => _utcNow().ToUniversalTime().Ticks;
         public bool IsMonsterInBattle(string id) => TryBattleMemberHp(id, out _);
 
-        /// <summary>Sleep is a session presentation state; automatic HP recovery is independent of it.</summary>
+        /// <summary>Sleep is the saved recovery state, except while this monster is in a battle.</summary>
         public bool IsMonsterSleeping(MonsterDefinition monster)
         {
-            if (monster == null || string.IsNullOrEmpty(monster.Id) || IsMonsterInBattle(monster.Id)) return false;
-            bool belowHalf = BelowHalfHealth(monster);
-            if (_sleepOverrides.TryGetValue(monster.Id, out bool sleeping))
-            {
-                if (sleeping || belowHalf) return sleeping;
-                _sleepOverrides.Remove(monster.Id);
-            }
-            return belowHalf;
+            return monster != null && !string.IsNullOrEmpty(monster.Id) &&
+                !IsMonsterInBattle(monster.Id) && Progress.IsRecovering(monster.Id);
         }
 
         public bool TrySetMonsterSleeping(MonsterDefinition monster, bool sleeping)
         {
             if (monster == null || string.IsNullOrEmpty(monster.Id) || IsMonsterInBattle(monster.Id)) return false;
-            if (sleeping || BelowHalfHealth(monster)) _sleepOverrides[monster.Id] = sleeping;
-            else _sleepOverrides.Remove(monster.Id);
+            if (!string.IsNullOrEmpty(_loadError)) { LastError = _loadError; return false; }
+            if (IsMonsterSleeping(monster) == sleeping) { LastError = string.Empty; return true; }
+            long now = RecoveryNow;
+            var updated = Progress.Copy();
+            updated.AdvanceRecovery(monster, now, false, null);
+            updated.SetRecovery(monster.Id, now, updated.RecoveryFraction(monster.Id), !sleeping);
+            if (!TrySave(updated)) return false;
+            Progress = updated;
             RecoveryRevision++;
+            LastError = string.Empty;
             return true;
         }
-
-        private bool BelowHalfHealth(MonsterDefinition monster) =>
-            (long)Progress.GetMonsterHp(monster) * 2 < Progress.GetMonsterStats(monster).MaxHp;
 
         private bool TryBattleMemberHp(string id,out int hp)
         {
@@ -87,10 +84,6 @@ namespace Aevareth.Adventure
                 Progress = updated;
                 RecoveryRevision++;
             }
-            // A manually woken injured companion can sleep automatically after a later injury.
-            foreach (var monster in owned)
-                if (_sleepOverrides.TryGetValue(monster.Id, out bool sleeping) && !sleeping && !BelowHalfHealth(monster))
-                    _sleepOverrides.Remove(monster.Id);
             return true;
         }
 
@@ -110,7 +103,7 @@ namespace Aevareth.Adventure
 
         public double RecoverySecondsRemaining(MonsterDefinition monster)
         {
-            if (monster == null) return 0;
+            if (monster == null || !IsMonsterSleeping(monster)) return 0;
             int maximum = Progress.GetMonsterStats(monster).MaxHp;
             int missing = maximum - Progress.GetMonsterHp(monster);
             if (missing <= 0) return 0;
@@ -126,7 +119,7 @@ namespace Aevareth.Adventure
         private void ResumeRecovery(WorldProgress progress, MonsterDefinition monster)
         {
             double fraction = progress.GetMonsterHp(monster) >= progress.GetMonsterStats(monster).MaxHp ? 0 : progress.RecoveryFraction(monster.Id);
-            progress.SetRecovery(monster.Id, RecoveryNow, fraction, false);
+            progress.SetRecovery(monster.Id, RecoveryNow, fraction, !progress.IsRecovering(monster.Id));
         }
         private static bool ValidRecovery(RecoveryData[] records)
         {
