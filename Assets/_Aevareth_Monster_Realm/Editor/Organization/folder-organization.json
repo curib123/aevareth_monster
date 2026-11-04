@@ -34,6 +34,13 @@
       "replacement": "Art/UI/Generated/Panels/merchant_stall_panel.png",
       "reason": "The separate merchant stall replaces the former shared Wayfarer shop backdrop.",
       "retainedFor": "The explicit earlier Shop authoring tool still references this artwork; retain until that compatibility path is retired."
+    },
+    {
+      "asset": "Art/UI/Generated/Panels/merchant_stall_panel.png",
+      "guid": "d34f6dfe88a232b40b48e9bbf6b231fb",
+      "replacement": "Prefabs/UI/CommerceShell.prefab",
+      "reason": "The dedicated Shop now uses the approved clean parchment catalog and purchase panel authored in the shared commerce prefab.",
+      "retainedFor": "The explicit earlier separate-commerce authoring tool still references this merchant artwork; retain for that compatibility path and design history."
     }
   ]
 }

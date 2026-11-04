@@ -91,7 +91,7 @@ namespace Aevareth.UI
             _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();_page=page;
             _inventory.gameObject.SetActive(page=="Inventory" || page=="Shop"&&_inventory.DedicatedShop==null);if(_inventory.DedicatedShop!=null)_inventory.DedicatedShop.gameObject.SetActive(page=="Shop");_settings.gameObject.SetActive(page=="Settings");_identityPanel.gameObject.SetActive(page=="Identity");
             _body=(RectTransform)((page=="Inventory"||page=="Shop")?InventoryView.transform:page=="Settings"?_settings.transform:_identityPanel);
-            _close.gameObject.SetActive(page=="Inventory"||page=="Shop");
+            _close.gameObject.SetActive(page=="Inventory"||page=="Shop"&&!InventoryView.UsesUnifiedShop);
             _header.SetActive(page=="Inventory"||page=="Shop");_dock.SetActive(page=="Inventory"||page=="Shop");
             _openedFrame=Time.frameCount;_lastCoins=int.MinValue;
             _revealedFocus=null;

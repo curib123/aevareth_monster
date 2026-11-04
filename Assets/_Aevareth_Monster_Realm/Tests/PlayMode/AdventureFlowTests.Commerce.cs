@@ -77,8 +77,8 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(ActiveCommerceButton("CommerceItem_"+ItemIds.VitalDraught));yield return Click(ActiveCommerceButton("Choose Item Target"));yield return Click(ActiveCommerceButton("HealTarget_flampio"));
             var flampio=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(flampio),Is.EqualTo(28));
             Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught),Is.Zero);
-            yield return Click(ActiveCommerceButton("Commerce Shop"));yield return Click(ActiveCommerceButton("Shop Monsters Tab"));
-            host.InventoryView.SelectMonster(Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="aquafin"));yield return null;
+            yield return Click(ActiveCommerceButton("Commerce Shop"));
+            var offer=ActiveCommerceButton("ShopMonster_aquafin");EventSystem.current.SetSelectedGameObject(offer.gameObject);CommerceUi.Reveal(host.InventoryView.ListScroll,offer.gameObject);yield return null;yield return Click(offer);
             int coins=world.Progress.Coins;string active=world.Progress.ActiveMonsterId;yield return Click(ActiveCommerceButton("Confirm Purchase"));yield return Click(ActiveCommerceButton("Confirm Purchase"));
             Assert.That(world.Progress.Coins,Is.EqualTo(coins-250));Assert.That(world.Progress.GetMonsterLevel("aquafin"),Is.EqualTo(1));Assert.That(world.Progress.ActiveMonsterId,Is.EqualTo(active));Assert.That(world.GetOwnedMonsters("flampio",Resources.FindObjectsOfTypeAll<MonsterDefinition>()).Any(m=>m.Id=="aquafin"),Is.True);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
@@ -90,6 +90,44 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("commerce-codex-bag");host.Close();yield return null;Assert.That(codex.IsOpen,Is.True);codex.Close();yield return null;
             Assert.That(Vector2.Distance(camera,atlas.Scroll.content.anchoredPosition),Is.LessThan(.1f));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(world));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
+        [UnityTest] public IEnumerator UnifiedShopModalBlocksHeaderAndCancelRestoresTheCatalog()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":2000}");yield return LoadScene(HomePath);
+            var host=SceneComponent<CommerceHost>();host.OpenShop();yield return null;
+            var view=host.InventoryView;Assert.That(view.UsesUnifiedShop,Is.True);
+            Assert.That(view.ListScroll.content.GetComponentsInChildren<Button>().Any(button=>button.name.StartsWith("ShopMonster_")),Is.True);
+            Assert.That(view.GetComponentsInChildren<Button>().Any(button=>button.name=="Shop Items Tab"||button.name=="Shop Monsters Tab"),Is.False);
+            var item=CommerceCatalog.Load().Items.Last();var tile=ActiveCommerceButton("CommerceItem_"+item.Id);
+            CommerceUi.Reveal(view.ListScroll,tile.gameObject);yield return null;float scroll=view.ListScroll.content.anchoredPosition.y;
+            string saved=File.ReadAllText(WorldPath);yield return Click(tile);Assert.That(view.ActiveShopModal,Is.Not.Null);
+            // Newly enabled graphics receive their raycast depth during the next canvas render.
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            AssertShopModalNavigation(view.ActiveShopModal);
+            var bag=host.GetComponentsInChildren<Button>().Single(button=>button.name=="Commerce Bag");
+            var canvas=bag.GetComponentInParent<Canvas>();var rect=(RectTransform)bag.transform;
+            var pointer=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(canvas.worldCamera,rect.TransformPoint(rect.rect.center))};
+            var hits=new System.Collections.Generic.List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);
+            var blocker=view.ActiveShopModal.GetComponent<Image>();
+            string diagnostic=" target="+blocker.raycastTarget+" depth="+blocker.depth+" cull="+blocker.canvasRenderer.cull+" contains="+RectTransformUtility.RectangleContainsScreenPoint(blocker.rectTransform,pointer.position,canvas.worldCamera)+" filter="+blocker.Raycast(pointer.position,canvas.worldCamera)+" groups="+string.Join(",",blocker.GetComponentsInParent<CanvasGroup>(true).Select(group=>group.name+":"+group.blocksRaycasts));
+            Assert.That(hits.Count,Is.GreaterThan(0));Assert.That(hits[0].gameObject.transform==view.ActiveShopModal||hits[0].gameObject.transform.IsChildOf(view.ActiveShopModal),Is.True,"The purchase overlay blocks the header. Hits: "+string.Join(", ",hits.Take(6).Select(hit=>hit.gameObject.name))+diagnostic);
+            yield return Click(ActiveCommerceButton("Increase Quantity"));AssertShopModalNavigation(view.ActiveShopModal);yield return Click(ActiveCommerceButton("Confirm Purchase"));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));yield return Click(ActiveCommerceButton("Cancel Purchase"));
+            Assert.That(view.ActiveShopModal,Is.Null);Assert.That(view.ListScroll.content.anchoredPosition.y,Is.EqualTo(scroll).Within(1f));
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(tile.gameObject));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            host.Close();host.OpenShop();yield return null;Assert.That(host.InventoryView,Is.SameAs(view));Assert.That(view.ActiveShopModal,Is.Null);
+        }
+
+        private static void AssertShopModalNavigation(Transform modal)
+        {
+            foreach(var control in modal.GetComponentsInChildren<Selectable>().Where(control=>control.IsInteractable()))
+            {
+                var navigation=control.navigation;Assert.That(navigation.mode,Is.EqualTo(Navigation.Mode.Explicit),control.name);
+                foreach(var target in new[]{navigation.selectOnUp,navigation.selectOnDown,navigation.selectOnLeft,navigation.selectOnRight})
+                    Assert.That(target==null||target.transform.IsChildOf(modal),Is.True,"Directional navigation stays in the purchase modal.");
+            }
+        }
+
         [UnityTest] public IEnumerator WayfarerSettingsControlsKeepTheirPreferenceActions()
         {
             yield return LoadScene(HomePath);

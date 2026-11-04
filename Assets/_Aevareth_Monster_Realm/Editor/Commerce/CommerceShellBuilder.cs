@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Editor
 {
     /// <summary>Explicit, additive authoring of one reusable commerce shell. Never runs on import or Play Mode entry.</summary>
-    public static class CommerceShellBuilder
+    public static partial class CommerceShellBuilder
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm";
         public const string PrefabPath = Root + "/Prefabs/UI/CommerceShell.prefab";

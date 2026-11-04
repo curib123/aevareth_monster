@@ -33,9 +33,14 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _shopBackdrop, _shopModalRoot;
         [SerializeField] private GameObject _inventoryBackdrop, _inventoryModalRoot;
         [SerializeField] private InventoryShopView _dedicatedShop;
+        [SerializeField] private bool _unifiedShop;
+        [SerializeField] private float _shopTileAspect=1.45f;
+        [SerializeField] private Vector2 _shopModalSize=new Vector2(880,1000);
+        [SerializeField] private Text _shopQuantityLabel;
         [SerializeField] private float _productHeight=240f, _productGap=18f;
         [SerializeField] private float _listLeft=.10f, _listRight=.90f, _listBottom=.16f, _inventoryListTop=.80f, _shopListTop=.72f;
         public InventoryShopView DedicatedShop => _dedicatedShop;
+        public bool UsesUnifiedShop => _unifiedShop;
         public Transform ActiveModal => ActiveShopModal != null ? ActiveShopModal :
             _inventoryModalRoot != null && _inventoryModalRoot.activeInHierarchy ? _inventoryModalRoot.transform : null;
         [SerializeField] private RectTransform _shopModalSheet;
@@ -50,6 +55,7 @@ namespace Aevareth.UI
         private Text _effect;
         private ItemDefinition _item;
         private MonsterDefinition _monster;
+        private Button _selectionOrigin;
         private int _quantity=1, _lastActionFrame=-1;
         
         private bool _shop, _monsterTab, _confirmation, _targets;
@@ -68,7 +74,7 @@ namespace Aevareth.UI
         public void Open(WorldSession session,string starter,MonsterDefinition[] monsters,MapDefinition[] maps,CommerceCatalog catalog,CommerceUiTheme theme,Action changed)
         {
             _session=session;_starter=starter;_monsters=monsters??Array.Empty<MonsterDefinition>();_maps=maps??Array.Empty<MapDefinition>();_catalog=catalog;_theme=theme;_changed=changed;
-            _shop=false;_monsterTab=false;_item=null;_monster=null;_quantity=1;_confirmation=false;_targets=false;_lastActionFrame=-1;
+            _shop=false;_monsterTab=false;_item=null;_monster=null;_selectionOrigin=null;_quantity=1;_confirmation=false;_targets=false;_lastActionFrame=-1;
             _switch.onClick.RemoveListener(SwitchShop);_switch.onClick.AddListener(SwitchShop);
             _itemsTab.onClick.RemoveListener(ShowItems);_itemsTab.onClick.AddListener(ShowItems);
             _monstersTab.onClick.RemoveListener(ShowMonsterShop);_monstersTab.onClick.AddListener(ShowMonsterShop);
@@ -76,6 +82,7 @@ namespace Aevareth.UI
         }
         private void FocusDefault()
         {
+            if(_selectionOrigin!=null&&_selectionOrigin.IsActive()){CommerceUi.Focus(_selectionOrigin);return;}
             if(_switch!=null&&_switch.IsActive()){CommerceUi.Focus(_switch);return;}
             foreach(var button in _list.GetComponentsInChildren<Button>())if(button.IsInteractable()){CommerceUi.Focus(button);return;}
             if(_shop&&_itemsTab.IsActive())CommerceUi.Focus(_itemsTab);
@@ -108,19 +115,28 @@ namespace Aevareth.UI
         public void ShowShop(bool shop)
         { bool changed=_shop!=shop||_monsterTab;_shop=shop;_monsterTab=false;ResetSelection();RefreshProducts();ShowDetail();FocusDefault();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
         public void ShowMonsters(bool monsters)
-        { bool changed=_monsterTab!=monsters;_monsterTab=monsters;ResetSelection();RefreshProducts();ShowDetail();CommerceUi.Focus(monsters?_monstersTab:_itemsTab);if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch"); }
+        {
+            bool changed=_monsterTab!=monsters;_monsterTab=monsters;ResetSelection();RefreshProducts();ShowDetail();
+            if(_unifiedShop)
+            {
+                foreach(var button in _list.GetComponentsInChildren<Button>())
+                    if(!monsters||button.name.StartsWith("ShopMonster_",StringComparison.Ordinal)){CommerceUi.Focus(button);CommerceUi.Reveal(_scroll,button.gameObject);break;}
+            }
+            else CommerceUi.Focus(monsters?_monstersTab:_itemsTab);
+            if(changed)AevarethUiRuntime.PlayCue("sfx_ui_tab_switch");
+        }
         private void ResetSelection()
         { _item=null;_monster=null;_quantity=1;_confirmation=_targets=false;_transaction=Guid.NewGuid().ToString("N");if(_status!=null)_status.text=""; }
         public void SelectItem(ItemDefinition item)
-        { bool changed=item!=null&&(_item==null||_item.Id!=item.Id);ResetSelection();_item=item;ShowDetail();FocusSelectionAction();if(changed)AevarethUiRuntime.PlayCue("ui_item"); }
+        { bool changed=item!=null&&(_item==null||_item.Id!=item.Id);ResetSelection();_item=item;if(item!=null)_productPool.TryGetValue("CommerceItem_"+item.Id,out _selectionOrigin);ShowDetail();FocusSelectionAction();if(changed)AevarethUiRuntime.PlayCue("ui_item"); }
         public void SelectMonster(MonsterDefinition monster)
-        { bool changed=monster!=null&&(_monster==null||_monster.Id!=monster.Id);ResetSelection();_monster=monster;ShowDetail();FocusSelectionAction();if(changed)AevarethUiRuntime.PlayCue("sfx_monster_card_select"); }
+        { bool changed=monster!=null&&(_monster==null||_monster.Id!=monster.Id);ResetSelection();_monster=monster;if(monster!=null)_productPool.TryGetValue("ShopMonster_"+monster.Id,out _selectionOrigin);ShowDetail();FocusSelectionAction();if(changed)AevarethUiRuntime.PlayCue("sfx_monster_card_select"); }
         private void FocusSelectionAction()
         {
             Button close=null;string action=_shop?"Confirm Purchase":"Choose Item Target";
             foreach(var control in ActiveDetail.GetComponentsInChildren<Button>())
             {
-                if(control.name=="Close Selection")close=control;
+                if(control.name=="Close Selection"||control.name=="Cancel Purchase")close=control;
                 if(control.name==action&&control.IsInteractable()){CommerceUi.Focus(control);return;}
             }
             CommerceUi.Focus(close);
@@ -133,10 +149,26 @@ namespace Aevareth.UI
             if(_inventoryBackdrop!=null)_inventoryBackdrop.SetActive(!_shop);
             _title.text=_shop?"Shop":"Inventory";_switch.GetComponentInChildren<Text>(true).text=_shop?"Inventory":"Shop";
             if(_switchIcon!=null)_switchIcon.sprite=_shop?_inventoryIcon:_shopIcon;
-            _itemsTab.gameObject.SetActive(_shop);_monstersTab.gameObject.SetActive(_shop);StyleShopTab(_itemsTab,!_monsterTab);StyleShopTab(_monstersTab,_monsterTab);
+            _itemsTab.gameObject.SetActive(_shop&&!_unifiedShop);_monstersTab.gameObject.SetActive(_shop&&!_unifiedShop);
+            if(!_unifiedShop){StyleShopTab(_itemsTab,!_monsterTab);StyleShopTab(_monstersTab,_monsterTab);}
             foreach(var product in _productPool.Values)if(product!=null)product.gameObject.SetActive(false);
             int index=0;float width=418,height=_productHeight,gap=_productGap;
-            if(_shop&&_monsterTab)
+            if(_catalog!=null&&(!_shop||!_monsterTab||_unifiedShop))
+            {
+                foreach(var item in _catalog.Items)
+                {
+                    if(item==null)continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
+                    ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
+                    SetMonsterIcons(button.transform,null,false,"Product");
+                    var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);art.color=Color.white;
+                    var prism=button.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){prism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)prism.Element=item.PrismElement;}
+                    button.transform.Find("Product Name").GetComponent<Text>().text=item.DisplayName;
+                    bool affordable=_session.Progress.Coins>=item.Price;
+                    var state=button.transform.Find("Product State").GetComponent<Text>();state.text=_shop?item.Price+" coins"+(affordable?"":"\nNot enough coins"):"×"+count;
+                    if(_unifiedShop)BindShopTilePrice(button,item.Price,affordable?string.Empty:"Not enough coins");
+                }
+            }
+            if(_shop&&(_monsterTab||_unifiedShop))
             {
                 var entries=new MonsterCodexIndex(_monsters,_maps,_session.Progress,_starter).Entries;
                 foreach(var entry in entries)
@@ -148,29 +180,19 @@ namespace Aevareth.UI
                     int price=_catalog.MonsterPriceFor(species);
                     bool revealed=entry.Discovered||species.Type==MonsterType.Rare;
                     var button=Product("ShopMonster_"+species.Id,index++,width,height,gap,()=>SelectMonster(species));
-                    SetMonsterIcons(button.transform,species,revealed,"Product");
+                    SetMonsterIcons(button.transform,species,revealed&&!_unifiedShop,"Product");
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,true);art.sprite=species.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(species));art.enabled=art.sprite!=null;art.color=revealed?Color.white:Color.black;
                     button.GetComponentInChildren<PrismIconGraphic>(true).gameObject.SetActive(false);
-                    CommerceUi.Region(art.rectTransform,.08f,.43f,.92f,.96f);
-                    CommerceUi.Region(button.transform.Find("Product Name").GetComponent<RectTransform>(),.055f,.25f,.945f,.43f);
-                    CommerceUi.Region(button.transform.Find("Product State").GetComponent<RectTransform>(),.055f,.035f,.945f,.24f);
+                    if(!_unifiedShop)
+                    {
+                        CommerceUi.Region(art.rectTransform,.08f,.43f,.92f,.96f);
+                        CommerceUi.Region(button.transform.Find("Product Name").GetComponent<RectTransform>(),.055f,.25f,.945f,.43f);
+                        CommerceUi.Region(button.transform.Find("Product State").GetComponent<RectTransform>(),.055f,.035f,.945f,.24f);
+                    }
                     button.transform.Find("Product Name").GetComponent<Text>().text=revealed?species.DisplayName:"???";
                     string state=entry.Owned?"Owned":!string.IsNullOrEmpty(reason)?"Locked":_session.Progress.Coins<price?"Not enough coins":"Lv. "+_catalog.MonsterPurchaseLevelFor(species);
                     button.transform.Find("Product State").GetComponent<Text>().text=price+" coins · "+state;
-                }
-            }
-            else if(_catalog!=null)
-            {
-                foreach(var item in _catalog.Items)
-                {
-                    if(item==null)continue;int count=_session.Progress.GetItemCount(item.Id);if(!_shop&&count<=0)continue;
-                    ItemDefinition selected=item;var button=Product("CommerceItem_"+item.Id,index++,width,height,gap,()=>SelectItem(selected));
-                    SetMonsterIcons(button.transform,null,false,"Product");
-                    var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);
-                    var prism=button.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){prism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)prism.Element=item.PrismElement;}
-                    button.transform.Find("Product Name").GetComponent<Text>().text=item.DisplayName;
-                    bool affordable=_session.Progress.Coins>=item.Price;
-                    var state=button.transform.Find("Product State").GetComponent<Text>();state.text=_shop?item.Price+" coins"+(affordable?"":"\nNot enough coins"):"×"+count;
+                    if(_unifiedShop)BindShopTilePrice(button,price,state);
                 }
             }
             _list.sizeDelta=new Vector2(0,Mathf.Max(index==0?420:1,Mathf.CeilToInt(index/2f)*(height+gap)-gap));
@@ -210,13 +232,14 @@ namespace Aevareth.UI
             if(_scroll==null)return;
             bool selected=_item!=null||_monster!=null;
             CommerceUi.Region((RectTransform)_scroll.transform,_listLeft,selected&&!UsesShopModal&&_inventoryModalRoot==null?_detail.anchorMax.y+.015f:_listBottom,_listRight,_shop?_shopListTop:_inventoryListTop);
+            if(_unifiedShop)LayoutShopProducts();
             _detail.gameObject.SetActive(selected&&!UsesShopModal);
             if(_shopModalRoot!=null)_shopModalRoot.SetActive(selected&&UsesShopModal);
             if(_inventoryModalRoot!=null)_inventoryModalRoot.SetActive(selected&&!_shop);
             foreach(var button in _list.GetComponentsInChildren<Button>())
             {
                 bool active=(_item!=null&&button.name=="CommerceItem_"+_item.Id)||(_monster!=null&&button.name=="ShopMonster_"+_monster.Id);
-                var colors=button.colors;colors.normalColor=active?new Color(.90f,.81f,.61f):Color.white;button.colors=colors;
+                var colors=button.colors;colors.normalColor=_unifiedShop?(active?new Color(.73f,.58f,.33f,.12f):Color.clear):active?new Color(.90f,.81f,.61f):Color.white;button.colors=colors;
             }
             FitEffectText();
         }
@@ -244,10 +267,11 @@ namespace Aevareth.UI
             if(!UsesShopModal&&parent.Find("Detail Monster Element")!=null)
                 CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
             BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();FocusDefault();});
-            if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>CancelSelection());
+            if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>{if(_unifiedShop){ResetSelection();ShowDetail();FocusDefault();}else CancelSelection();});
             var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(_monster));artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0;artwork.color=seen?Color.white:Color.black;
+            if(_unifiedShop)FitShopArtwork(artwork,"Detail Artwork Bounds",_monster!=null);
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
             string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster)+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
@@ -256,6 +280,7 @@ namespace Aevareth.UI
             var decrease=BindButton(parent,"Decrease Quantity",()=>ChangeQuantity(-1));decrease.gameObject.SetActive(_shop&&_item!=null);decrease.interactable=_quantity>1;
             var increase=BindButton(parent,"Increase Quantity",()=>ChangeQuantity(1));increase.gameObject.SetActive(_shop&&_item!=null);increase.interactable=_quantity<99;
             var quantity=parent.Find("Purchase Quantity").GetComponent<Text>();quantity.gameObject.SetActive(_shop&&_item!=null);quantity.text=_quantity.ToString();
+            if(_shopQuantityLabel!=null)_shopQuantityLabel.text=_item!=null?"Quantity":"Lv. "+_catalog.MonsterPurchaseLevelFor(_monster);
             var total=parent.Find("Purchase Total").GetComponent<Text>();total.gameObject.SetActive(_shop);
             var buy=BindButton(parent,"Confirm Purchase",ConfirmPurchase);buy.gameObject.SetActive(_shop);
             Text owned=null,guidance=null; Button choose=null; ScrollRect targetScroll=null;
@@ -268,8 +293,8 @@ namespace Aevareth.UI
             }
             if(_shop)
             {
-                long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPriceFor(_monster);total.text="Total: "+price+" coins";
-                buy.GetComponentInChildren<Text>().text=_confirmation?"Confirm purchase":"Buy";
+                long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPriceFor(_monster);total.text=_unifiedShop?price.ToString():"Total: "+price+" coins";
+                buy.GetComponentInChildren<Text>().text=_confirmation?(_unifiedShop?"Confirm":"Confirm purchase"):"Buy";
                 if(!UsesShopModal)CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
                 string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
                 buy.interactable=_session.Progress.Coins>=price&&string.IsNullOrEmpty(reason);
@@ -282,7 +307,7 @@ namespace Aevareth.UI
                 choose.interactable=_item.Effect==ItemEffect.Heal&&_session.Progress.GetItemCount(_item.Id)>0;guidance.gameObject.SetActive(!choose.interactable);
             }
             if(UsesShopModal&&_shopModalStatus!=null)_shopModalStatus.text=_status.text;
-            CommerceUi.Navigate(transform);
+            CommerceUi.Navigate(ActiveModal??transform);
             foreach(var control in ActiveDetail.GetComponentsInChildren<Button>())if(control.name==previousFocus&&control.interactable){CommerceUi.Focus(control);return;}
             if(_targets)
             {
@@ -338,6 +363,6 @@ namespace Aevareth.UI
         private void ResetAfterWrite()
         { _item=null;_monster=null;_confirmation=_targets=false;RefreshProducts();ShowDetail();FocusDefault(); }
         public bool CancelSelection()
-        { if(_item==null&&_monster==null)return false;if(_confirmation||_targets){_confirmation=_targets=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
+        { if(_item==null&&_monster==null)return false;if((_confirmation||_targets)&&!_unifiedShop){_confirmation=_targets=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
     }
 }
