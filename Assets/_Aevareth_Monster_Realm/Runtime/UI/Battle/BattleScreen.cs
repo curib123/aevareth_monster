@@ -715,7 +715,7 @@ namespace Aevareth.UI
 
                 }
             }
-            if (_resultPanel != null) _resultPanel.SetActive(true);
+            ShowResultPanel();
             if (!_resultEntrancePlayed && _battle != null && !_battle.Captured &&
                 (_battle.Victory || _battle.PlayerHp <= 0))
             {
@@ -1071,7 +1071,7 @@ namespace Aevareth.UI
             SetText(_resultDescription, "The path ahead is now open.\n+20 coins earned.");
             ShowGrowth(player, previousExperience, newExperience, awarded);
             ShowEvolution(player, previousExperience, newExperience);
-            if (_resultPanel != null) _resultPanel.SetActive(true);
+            ShowResultPanel();
             if (_progressionController != null)
             {
                 var record = MonsterProgressionRecord.Preview(player, previousExperience, newExperience);

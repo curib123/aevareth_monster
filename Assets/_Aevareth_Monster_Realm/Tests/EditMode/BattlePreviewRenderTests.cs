@@ -18,6 +18,32 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const int Width = 540, Height = 960;
 
+        [Test]
+        public void BattleResultOpensAboveOtherBattleControls()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var result = (GameObject)new SerializedObject(screen).FindProperty("_resultPanel").objectReferenceValue;
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/flampio.asset");
+                Assert.That(result, Is.Not.Null);
+                Assert.That(result.transform.GetSiblingIndex(), Is.LessThan(result.transform.parent.childCount - 1));
+
+                screen.PreviewBattle(map, map.EncounterPool[0], monster, true);
+                screen.PreviewResultModal(monster, 2, true);
+
+                Assert.That(result.activeSelf, Is.True);
+                Assert.That(result.transform.GetSiblingIndex(), Is.EqualTo(result.transform.parent.childCount - 1));
+
+                result.transform.SetAsFirstSibling();
+                screen.PreviewCaptureResult(monster, 2, null);
+                Assert.That(result.transform.GetSiblingIndex(), Is.EqualTo(result.transform.parent.childCount - 1));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCase(540, 960)]
         [TestCase(810, 1080)]
         public void NativeCapturePreviewRendersTheSavedCard(int width, int height)

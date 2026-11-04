@@ -32,6 +32,13 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
         private MonsterDefinition _resultDisplayedMonster;
 
+        private void ShowResultPanel()
+        {
+            if (_resultPanel == null) return;
+            _resultPanel.SetActive(true);
+            _resultPanel.transform.SetAsLastSibling();
+        }
+
         [Header("Wild capture result")]
         [SerializeField] private GameObject _captureResultCard;
         [SerializeField] private Image _captureResultBackground, _captureResultMonster, _captureResultPrism;
@@ -335,7 +342,7 @@ namespace Aevareth.UI
         public void PreviewCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism)
         {
             if (Application.isPlaying || monster == null || _resultPanel == null || _captureResultCard == null) return;
-            _resultPanel.SetActive(true);
+            ShowResultPanel();
             if (_resultCard != null) _resultCard.SetActive(false);
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             if (_progressionController != null) _progressionController.Hide();
@@ -349,7 +356,7 @@ namespace Aevareth.UI
         public void PreviewResultModal(MonsterDefinition monster, int level, bool victory)
         {
             if (Application.isPlaying || monster == null || _resultPanel == null) return;
-            _resultPanel.SetActive(true);
+            ShowResultPanel();
             if (_resultCard != null) _resultCard.SetActive(true);
             if (_captureResultCard != null) _captureResultCard.SetActive(false);
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);

@@ -63,6 +63,9 @@ namespace Aevareth.Tests.PlayMode
             int second=session.Progress.GetAllocation("leafkit").Offence;
             yield return WaitFor(()=>progression.IsPlaying&&progression.CurrentIndex==0&&
                 FindText("Result Monster Name").text==flampio.DisplayName,"The first record must show Flampio.");
+            var result = FindObject("Battle Result Content").transform;
+            Assert.That(result.GetSiblingIndex(), Is.EqualTo(result.parent.childCount - 1),
+                "The battle result must appear above the other battle controls.");
             Assert.That(FindImage("Result Element Background").sprite.name,Is.EqualTo("03-fire"));
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
