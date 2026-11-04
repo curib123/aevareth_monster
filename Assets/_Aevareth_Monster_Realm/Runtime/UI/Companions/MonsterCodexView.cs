@@ -76,8 +76,6 @@ namespace Aevareth.UI
         [SerializeField] private GameObject[] _monsterTabIndicators=Array.Empty<GameObject>();
         [SerializeField] private Image[] _monsterTabIcons=Array.Empty<Image>();
         [SerializeField] private Text[] _monsterTabLabels=Array.Empty<Text>();
-        [SerializeField] private Sprite[] _monsterTabFaces=Array.Empty<Sprite>();
-        [SerializeField] private Sprite _monsterTabSelected,_monsterTabUnselected;
         [SerializeField] private Color _monsterTabSelectedColor=new Color(.96f,.89f,.68f),_monsterTabUnselectedColor=new Color(.063f,.173f,.188f);
         [SerializeField] private bool _monsterTabStyleAuthored;
         [SerializeField] private RectTransform _monsterGrowth;

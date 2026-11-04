@@ -256,7 +256,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data=new SerializedObject(view);
-                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterTabSelected","_monsterTabUnselected","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups"})
+                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
                 foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterElementIcons",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {

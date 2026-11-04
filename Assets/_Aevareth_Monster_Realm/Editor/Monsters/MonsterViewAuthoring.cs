@@ -266,28 +266,12 @@ namespace Aevareth.Editor
             finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
         }
 
-        [MenuItem("Tools/Aevareth/Project/Author Dedicated Monster Tabs")]
-        public static void AuthorDedicatedMonsterTabs()
+        [MenuItem("Tools/Aevareth/Project/Author Minimal Monster Tabs")]
+        public static void AuthorMinimalMonsterTabs()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            const string artwork="Assets/_Aevareth_Monster_Realm/Art/UI/MonsterView/";
-            string[] ids={"overview","skills","growth"};
-            foreach(string id in ids)
-            {
-                string path=artwork+"monster_tab_"+id+".png";
-                var importer=AssetImporter.GetAtPath(path) as TextureImporter;
-                if(importer==null)throw new InvalidOperationException("Missing monster tab artwork: "+path);
-                if(importer.textureType!=TextureImporterType.Sprite||importer.spriteImportMode!=SpriteImportMode.Single||
-                   !importer.alphaIsTransparency||importer.mipmapEnabled||importer.wrapMode!=TextureWrapMode.Clamp||importer.filterMode!=FilterMode.Bilinear)
-                {
-                    importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
-                    importer.alphaIsTransparency=true;importer.mipmapEnabled=false;
-                    importer.wrapMode=TextureWrapMode.Clamp;importer.filterMode=FilterMode.Bilinear;
-                    importer.SaveAndReimport();
-                }
-            }
-            var faces=ids.Select(id=>AssetDatabase.LoadAssetAtPath<Sprite>(artwork+"monster_tab_"+id+".png")).ToArray();
-            if(faces.Any(face=>face==null))throw new InvalidOperationException("All three dedicated monster tab sprites are required.");
+            if(!Application.isBatchMode||!Aevareth.Core.JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             string[] names={"Home/Home","World Map/World Map"};
             var scenes=new Scene[names.Length];var opened=new bool[names.Length];var views=new MonsterCodexView[names.Length];
             try
@@ -298,51 +282,67 @@ namespace Aevareth.Editor
                     opened[i]=!scenes[i].IsValid()||!scenes[i].isLoaded;
                     if(opened[i])scenes[i]=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
                     views[i]=scenes[i].GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
-                    var data=new SerializedObject(views[i]);var buttons=data.FindProperty("_monsterTabButtons");
-                    var markers=data.FindProperty("_monsterTabIndicators");var labels=data.FindProperty("_monsterTabLabels");
-                    if(buttons.arraySize!=3||markers.arraySize!=3||labels.arraySize!=3)
-                        throw new InvalidOperationException("Three authored monster tabs are required in "+path);
-                    for(int j=0;j<3;j++)
+                    var data=new SerializedObject(views[i]);
+                    foreach(string field in new[]{"_monsterTabButtons","_monsterTabIndicators","_monsterTabLabels"})
                     {
-                        var button=(Button)buttons.GetArrayElementAtIndex(j).objectReferenceValue;
-                        var marker=markers.GetArrayElementAtIndex(j).objectReferenceValue as GameObject;
-                        var label=labels.GetArrayElementAtIndex(j).objectReferenceValue as Text;
-                        if(button==null||button.image==null||marker==null||marker.GetComponent<Image>()==null||label==null||
-                           !marker.transform.IsChildOf(button.transform)||!label.transform.IsChildOf(button.transform))
-                            throw new InvalidOperationException("A monster tab is incomplete in "+path);
+                        var values=data.FindProperty(field);
+                        if(values.arraySize!=3||Enumerable.Range(0,3).Any(index=>values.GetArrayElementAtIndex(index).objectReferenceValue==null))
+                            throw new InvalidOperationException("The shared monster tabs are incomplete in "+path);
                     }
                 }
                 for(int i=0;i<views.Length;i++)
                 {
-                    var data=new SerializedObject(views[i]);var buttons=data.FindProperty("_monsterTabButtons");
-                    var markers=data.FindProperty("_monsterTabIndicators");var labels=data.FindProperty("_monsterTabLabels");
-                    for(int j=0;j<3;j++)
-                    {
-                        var button=(Button)buttons.GetArrayElementAtIndex(j).objectReferenceValue;
-                        button.image.sprite=faces[j];button.image.type=Image.Type.Simple;button.image.preserveAspect=false;
-                        button.image.color=Color.white;button.targetGraphic=button.image;
-                        var colors=button.colors;colors.normalColor=Color.white;colors.highlightedColor=Color.white;
-                        colors.selectedColor=Color.white;colors.pressedColor=new Color(.82f,.82f,.82f,1f);
-                        colors.disabledColor=new Color(.54f,.54f,.54f,.85f);button.colors=colors;
-                        foreach(string old in new[]{"Approved Tab Frame","Gilded Frame","Tab Icon"})
-                        {var child=button.transform.Find(old);if(child!=null)child.gameObject.SetActive(false);}
-                        var label=(Text)labels.GetArrayElementAtIndex(j).objectReferenceValue;
-                        label.alignment=TextAnchor.MiddleCenter;label.fontSize=36;label.resizeTextForBestFit=true;
-                        label.resizeTextMinSize=22;label.resizeTextMaxSize=36;label.raycastTarget=false;
-                        CommerceUi.Region(label.rectTransform,.29f,.16f,.96f,.91f);
-                        var marker=((GameObject)markers.GetArrayElementAtIndex(j).objectReferenceValue).GetComponent<Image>();
-                        marker.sprite=null;marker.color=new Color(.98f,.79f,.36f,1f);marker.raycastTarget=false;
-                        CommerceUi.Region(marker.rectTransform,.32f,.08f,.91f,.12f);marker.transform.SetAsLastSibling();
-                    }
-                    Array(data,"_monsterTabFaces",faces);
-                    data.FindProperty("_monsterTabSelectedColor").colorValue=new Color(1f,.86f,.53f,1f);
-                    data.FindProperty("_monsterTabUnselectedColor").colorValue=new Color(.90f,.88f,.79f,1f);
-                    data.ApplyModifiedPropertiesWithoutUndo();
+                    StyleMinimalMonsterTabs(new SerializedObject(views[i]));
                     EditorSceneManager.MarkSceneDirty(scenes[i]);
                     if(!EditorSceneManager.SaveScene(scenes[i]))throw new InvalidOperationException("Could not save "+scenes[i].path);
                 }
             }
             finally{for(int i=scenes.Length-1;i>=0;i--)if(opened[i]&&scenes[i].IsValid()&&scenes[i].isLoaded)EditorSceneManager.CloseScene(scenes[i],true);}
+            RemoveDedicatedMonsterTabArtwork();
+        }
+
+        private static void StyleMinimalMonsterTabs(SerializedObject data)
+        {
+            var buttons=data.FindProperty("_monsterTabButtons");var labels=data.FindProperty("_monsterTabLabels");
+            var markers=data.FindProperty("_monsterTabIndicators");
+            for(int i=0;i<buttons.arraySize;i++)
+            {
+                var button=(Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
+                button.image.sprite=null;button.image.overrideSprite=null;button.image.type=Image.Type.Simple;
+                button.image.color=Color.clear;button.image.raycastTarget=true;button.targetGraphic=button.image;
+                button.transition=Selectable.Transition.ColorTint;button.spriteState=default;
+                var colors=button.colors;colors.normalColor=Color.clear;
+                colors.highlightedColor=colors.selectedColor=new Color(.73f,.58f,.33f,.10f);
+                colors.pressedColor=new Color(.73f,.58f,.33f,.20f);colors.disabledColor=Color.clear;button.colors=colors;
+                foreach(string old in new[]{"Approved Tab Frame","Gilded Frame","Tab Icon"})
+                {var child=button.transform.Find(old);if(child!=null)child.gameObject.SetActive(false);}
+                var label=(Text)labels.GetArrayElementAtIndex(i).objectReferenceValue;
+                label.alignment=TextAnchor.MiddleCenter;label.fontStyle=FontStyle.Bold;
+                label.fontSize=36;label.resizeTextForBestFit=true;label.resizeTextMinSize=22;label.resizeTextMaxSize=36;
+                label.raycastTarget=false;label.color=i==0?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f);
+                CommerceUi.Region(label.rectTransform,.04f,.18f,.96f,.90f);
+                var marker=((GameObject)markers.GetArrayElementAtIndex(i).objectReferenceValue).GetComponent<Image>();
+                marker.sprite=null;marker.color=new Color(.73f,.58f,.33f);marker.raycastTarget=false;
+                CommerceUi.Region(marker.rectTransform,.18f,.10f,.82f,.125f);marker.gameObject.SetActive(i==0);
+            }
+            data.FindProperty("_monsterTabSelectedColor").colorValue=new Color(.48f,.32f,.10f);
+            data.FindProperty("_monsterTabUnselectedColor").colorValue=new Color(.063f,.173f,.188f);
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void RemoveDedicatedMonsterTabArtwork()
+        {
+            const string folder="Assets/_Aevareth_Monster_Realm/Art/UI/MonsterView";
+            var artwork=new[]{"overview","skills","growth"}.Select(name=>folder+"/monster_tab_"+name+".png").ToArray();
+            foreach(string path in AssetDatabase.GetAllAssetPaths().Where(path=>path.StartsWith("Assets/",StringComparison.Ordinal)&&
+                new[]{".unity",".prefab",".asset",".mat",".anim",".controller"}.Contains(Path.GetExtension(path))))
+                if(AssetDatabase.GetDependencies(path,true).Any(dependency=>artwork.Contains(dependency)))
+                    throw new InvalidOperationException("Dedicated tab artwork is still referenced by "+path);
+            foreach(string path in artwork)
+                if(AssetDatabase.LoadMainAssetAtPath(path)!=null&&!AssetDatabase.DeleteAsset(path))
+                    throw new InvalidOperationException("Could not remove "+path);
+            if(Directory.Exists(folder)&&!Directory.EnumerateFileSystemEntries(folder).Any()&&!AssetDatabase.DeleteAsset(folder))
+                throw new InvalidOperationException("Could not remove the empty tab artwork folder.");
         }
 
         [MenuItem("Tools/Aevareth/Project/Author Home Monster Tap")]
@@ -697,7 +697,9 @@ namespace Aevareth.Editor
                 for(int i=0;i<names.Length;i++)
                 {
                     showTab.Invoke(view,new object[]{i});
-                    StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,1080,1920,Path.Combine(output,"monster-"+names[i]+".png"),view.ApplyLayout);
+                    foreach(var size in new[]{(w:540,h:960),(w:540,h:1200),(w:660,h:880)})
+                        StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,size.w,size.h,
+                            Path.Combine(output,"monster-"+names[i]+"-"+size.w+"x"+size.h+".png"),view.ApplyLayout);
                     if(i==0)
                     {
                         var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
@@ -945,8 +947,7 @@ namespace Aevareth.Editor
 
             var tabs=data.FindProperty("_monsterTabButtons");
             var indicators=data.FindProperty("_monsterTabIndicators");
-            var tabSelected=data.FindProperty("_monsterTabSelected");var tabUnselected=data.FindProperty("_monsterTabUnselected");
-            if(tabs==null||tabs.arraySize!=3||indicators==null||indicators.arraySize!=3||tabSelected==null||tabUnselected==null)
+            if(tabs==null||tabs.arraySize!=3||indicators==null||indicators.arraySize!=3)
                 throw new InvalidOperationException("The three monster view tabs and indicators are required.");
             var buttons=new Button[tabs.arraySize];var tabLabels=new Text[tabs.arraySize];var tabIndicators=new Image[tabs.arraySize];
             for(int i=0;i<tabs.arraySize;i++)
@@ -1011,20 +1012,7 @@ namespace Aevareth.Editor
             var shadeImage=shade.GetComponent<Image>();
             shade.gameObject.SetActive(true);shadeImage.color=new Color(.965f,.94f,.86f,.92f);shadeImage.raycastTarget=false;
             CommerceUi.Region((RectTransform)shade,.025f,.70f,.70f,.99f);
-            for(int i=0;i<buttons.Length;i++)
-            {
-                var icon=buttons[i].transform.Find("Tab Icon");if(icon!=null)icon.gameObject.SetActive(false);
-                CommerceUi.Region(tabLabels[i].rectTransform,.04f,.08f,.96f,.92f);
-                buttons[i].image.sprite=theme.Paper;
-                var marker=tabIndicators[i];marker.sprite=null;marker.color=new Color(.045f,.34f,.22f);
-                marker.raycastTarget=false;CommerceUi.Region(marker.rectTransform,.018f,.08f,.982f,.92f);
-                marker.transform.SetAsFirstSibling();
-                var frame=buttons[i].transform.Find("Approved Tab Frame")?.GetComponent<Image>();
-                if(frame==null)frame=CommerceUi.Art("Approved Tab Frame",buttons[i].transform,theme.Border,0,0,1,1);
-                frame.sprite=theme.Border;frame.preserveAspect=false;frame.type=Image.Type.Sliced;frame.fillCenter=false;frame.pixelsPerUnitMultiplier=3;frame.raycastTarget=false;
-                frame.transform.SetAsLastSibling();
-            }
-            tabSelected.objectReferenceValue=theme.Paper;tabUnselected.objectReferenceValue=theme.Paper;
+            StyleMinimalMonsterTabs(data);
             var forms=data.FindProperty("_forms");
             for(int i=0;i<forms.arraySize;i++)
             {
@@ -1252,9 +1240,9 @@ namespace Aevareth.Editor
                 label.fontSize=24;label.resizeTextForBestFit=true;label.resizeTextMinSize=18;label.resizeTextMaxSize=24;
                 CommerceUi.Region(label.rectTransform,.03f,.01f,.97f,.38f);
             }
-            Set(data,"_monsterTabSelected",theme.Primary);Set(data,"_monsterTabUnselected",theme.Paper);
             Array(data,"_monsterTabIcons",icons);Array(data,"_monsterTabLabels",labels);
             data.FindProperty("_monsterTabStyleAuthored").boolValue=true;data.ApplyModifiedPropertiesWithoutUndo();
+            StyleMinimalMonsterTabs(data);
         }
         private static void EnrichDetail(SerializedObject data,GameObject detail,CommerceUiTheme theme)
         {

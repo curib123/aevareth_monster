@@ -20,34 +20,26 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("Home/Home")]
         [TestCase("World Map/World Map")]
-        public void SavedTabsUseDedicatedArtAndKeepTheirSelectionState(string scenePath)
+        public void SavedMinimalTabsKeepTheirSelectionStateWithoutButtonArtwork(string scenePath)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + scenePath + ".unity");
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data = new SerializedObject(view);
-                var faces = data.FindProperty("_monsterTabFaces");
                 var buttons = data.FindProperty("_monsterTabButtons");
                 var indicators = data.FindProperty("_monsterTabIndicators");
                 var labels = data.FindProperty("_monsterTabLabels");
-                Assert.That(faces, Is.Not.Null);
-                Assert.That(faces.arraySize, Is.EqualTo(3));
                 Assert.That(buttons.arraySize, Is.EqualTo(3));
                 Assert.That(indicators.arraySize, Is.EqualTo(3));
                 Assert.That(labels.arraySize, Is.EqualTo(3));
 
-                var expected = Names.Select(name => AssetDatabase.LoadAssetAtPath<Sprite>(
-                    Root + "Art/UI/MonsterView/monster_tab_" + name + ".png")).ToArray();
-                Assert.That(expected.All(sprite => sprite != null), Is.True, "Each tab must have dedicated imported artwork.");
-                Assert.That(expected.Distinct().Count(), Is.EqualTo(3));
                 for (int i = 0; i < 3; i++)
                 {
                     var button = (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
                     Assert.That(button, Is.Not.Null, Names[i]);
-                    Assert.That(faces.GetArrayElementAtIndex(i).objectReferenceValue, Is.SameAs(expected[i]), Names[i]);
                     Assert.That(button.image, Is.Not.Null, Names[i]);
-                    Assert.That(button.image.sprite, Is.SameAs(expected[i]), Names[i]);
+                    Assert.That(button.image.sprite, Is.Null, Names[i]+" uses a plain text tab.");
                     Assert.That(button.targetGraphic, Is.SameAs(button.image), Names[i]);
                     foreach (string obsolete in new[] { "Approved Tab Frame", "Gilded Frame", "Tab Icon" })
                     {
@@ -68,7 +60,7 @@ namespace Aevareth.Tests.EditMode
                         var button = (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
                         var marker = (GameObject)indicators.GetArrayElementAtIndex(i).objectReferenceValue;
                         var label = (Text)labels.GetArrayElementAtIndex(i).objectReferenceValue;
-                        Assert.That(button.image.sprite, Is.SameAs(expected[i]), "Switching tabs must preserve each face.");
+                        Assert.That(button.image.sprite, Is.Null, "Refreshing must not restore decorative button artwork.");
                         Assert.That(marker.activeSelf, Is.EqualTo(i == selected), Names[i] + " selected marker");
                         Assert.That(label, Is.Not.Null, Names[i]);
                     }
@@ -92,7 +84,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("Home/Home", 1080, 2400)]
         [TestCase("World Map/World Map", 360, 640)]
         [TestCase("World Map/World Map", 1080, 2400)]
-        public void DedicatedButtonsFitThePortraitTabBar(string path, int width, int height)
+        public void MinimalTabsFitThePortraitTabBar(string path, int width, int height)
         {
             var previous = EditorSceneManager.GetSceneManagerSetup();
             Camera camera = null;
