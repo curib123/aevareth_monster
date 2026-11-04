@@ -69,14 +69,17 @@ namespace Aevareth.Tests.PlayMode
             yield return UiAuditRecorder.Capture("commerce-read-only-identity");yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(host.IsOpen,Is.False);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(avatar.gameObject));
             host.OpenSettings();yield return null;Assert.That(host.IsOpen,Is.True);yield return Click(ActiveCommerceButton("How to Play"));Assert.That(Resources.FindObjectsOfTypeAll<Text>().Single(text=>text.gameObject.activeInHierarchy&&text.name=="Settings Title").text,Is.EqualTo("How to Play"));yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(Resources.FindObjectsOfTypeAll<Text>().Single(text=>text.gameObject.activeInHierarchy&&text.name=="Settings Title").text,Is.EqualTo("Settings"));yield return PressCollectionKey(Key.Escape);yield return null;Assert.That(host.IsOpen,Is.False);Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
-        [UnityTest] public IEnumerator CommerceFieldHealingAndMonsterPurchaseKeepPermanentFirstBondAndActiveSelection()
+        [UnityTest] public IEnumerator CommerceInventoryInspectionAndMonsterPurchaseKeepPermanentFirstBondAndActiveSelection()
         {
             File.WriteAllText(WorldPath,"{\"version\":12,\"coins\":1000,\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
             var seed=new WorldSession(WorldPath);Assert.That(seed.TryPurchaseItem(CommerceCatalog.Load(),ItemIds.VitalDraught,1,"native-heal-seed"),Is.True);yield return LoadScene(MapPath);
             var host=SceneComponent<CommerceHost>();var world=AppRoot.Instance.World;string profile=File.ReadAllText(ProfilePath);host.OpenInventory();yield return null;
-            yield return Click(ActiveCommerceButton("CommerceItem_"+ItemIds.VitalDraught));yield return Click(ActiveCommerceButton("Choose Item Target"));yield return Click(ActiveCommerceButton("HealTarget_flampio"));
-            var flampio=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(flampio),Is.EqualTo(28));
-            Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught),Is.Zero);
+            string saved=File.ReadAllText(WorldPath);
+            yield return Click(ActiveCommerceButton("CommerceItem_"+ItemIds.VitalDraught));
+            yield return Click(ActiveCommerceButton("Close Inventory Item"));
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            var flampio=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(m=>m.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(flampio),Is.EqualTo(10));
+            Assert.That(world.Progress.GetItemCount(ItemIds.VitalDraught),Is.EqualTo(1));
             yield return Click(ActiveCommerceButton("Commerce Shop"));
             var offer=ActiveCommerceButton("ShopMonster_aquafin");EventSystem.current.SetSelectedGameObject(offer.gameObject);CommerceUi.Reveal(host.InventoryView.ListScroll,offer.gameObject);yield return null;yield return Click(offer);
             int coins=world.Progress.Coins;string active=world.Progress.ActiveMonsterId;yield return Click(ActiveCommerceButton("Confirm Purchase"));yield return Click(ActiveCommerceButton("Confirm Purchase"));
@@ -118,7 +121,7 @@ namespace Aevareth.Tests.PlayMode
             host.Close();host.OpenShop();yield return null;Assert.That(host.InventoryView,Is.SameAs(view));Assert.That(view.ActiveShopModal,Is.Null);
         }
 
-        [UnityTest] public IEnumerator CleanInventoryEmptyBagAndItemTargetsKeepTheirNavigationAndSavedAuthority()
+        [UnityTest] public IEnumerator CleanInventoryIsReadOnlyAndKeepsModalNavigation()
         {
             File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":10000,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
             yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();host.OpenInventory();yield return null;yield return null;
@@ -133,15 +136,18 @@ namespace Aevareth.Tests.PlayMode
             string saved=File.ReadAllText(WorldPath);yield return Click(ActiveCommerceButton("CommerceItem_"+heal.Id));yield return null;
             var modal=view.ActiveModal;Assert.That(modal,Is.Not.Null);AssertShopModalNavigation(modal);
             Assert.That(modal.GetComponentsInChildren<Text>().Single(text=>text.name=="Owned Count").text,Is.EqualTo("2"));
-            yield return Click(ActiveCommerceButton("Choose Item Target"));
-            Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.False);
-            Assert.That(ActiveCommerceButton("Close Inventory Item").GetComponentInChildren<Text>().text,Is.EqualTo("Back"));
-            yield return Click(ActiveCommerceButton("Close Inventory Item"));Assert.That(view.ActiveModal,Is.SameAs(modal));
-            Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.True);Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
-            yield return Click(ActiveCommerceButton("Choose Item Target"));AssertShopModalNavigation(modal);
-            yield return Click(ActiveCommerceButton("HealTarget_flampio"));Assert.That(view.ActiveModal,Is.Null);
-            Assert.That(world.Progress.GetItemCount(heal.Id),Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(heal.Id),Is.EqualTo(1));
-            var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(item=>item.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(monster),Is.GreaterThan(10));
+            foreach(var item in new[]{heal,catalog.Items.First(item=>item.IsPrism)})
+            {
+                view.SelectItem(item);yield return null;AssertShopModalNavigation(modal);
+                var actions=modal.GetComponentsInChildren<Button>().Where(button=>button.IsInteractable()).ToArray();
+                Assert.That(actions.Select(button=>button.name),Is.EquivalentTo(new[]{"Close Inventory Item"}));
+                Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.True);
+                yield return Click(ActiveCommerceButton("Close Inventory Item"));Assert.That(view.ActiveModal,Is.Null);
+                Assert.That(world.Progress.GetItemCount(item.Id),Is.EqualTo(2));
+                Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(item.Id),Is.EqualTo(2));
+            }
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(item=>item.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(monster),Is.EqualTo(10));
             host.Close();host.OpenInventory();yield return null;Assert.That(host.InventoryView,Is.SameAs(view));Assert.That(view.ActiveModal,Is.Null);
         }
 

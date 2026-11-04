@@ -144,6 +144,33 @@ namespace Aevareth.Editor
             CommerceUi.Region(label.rectTransform,.075f,.275f,.50f,.345f);label.fontSize=36;label.fontStyle=FontStyle.Bold;
         }
 
+        [MenuItem("Tools/Aevareth/Project/Make Inventory Read Only")]
+        public static void MakeInventoryReadOnly()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();Guard(allowScopedSession:true);
+            if(!Application.isBatchMode||!JourneySavePaths.IsTestSession)throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var inventory=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null);
+                if(!inventory.UsesCleanInventory)throw new InvalidOperationException("Author the clean Inventory first.");
+                var fields=new SerializedObject(inventory);
+                AuthorReadOnlyInventory((RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue);
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the read-only Inventory.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void AuthorReadOnlyInventory(RectTransform sheet)
+        {
+            // Retain serialized controls for compatibility, without an Inventory action or target flow.
+            foreach(string name in new[]{"Choose Item Target","Battle Item Guidance","Owned Item Targets"})sheet.Find(name).gameObject.SetActive(false);
+            CommerceUi.Region((RectTransform)sheet.Find("Inventory Close Bounds"),.06f,.04f,.94f,.135f);
+            var close=sheet.Find("Close Inventory Item").GetComponent<Button>();
+            CommerceUi.Region((RectTransform)close.transform,.06f,.04f,.94f,.135f);
+            close.GetComponentInChildren<Text>(true).text="Close";
+        }
+
         [MenuItem("Tools/Aevareth/Project/Maximize Inventory Space and Text")]
         public static void MaximizeCleanInventory()
         {
@@ -204,6 +231,7 @@ namespace Aevareth.Editor
             target.GetComponentInChildren<Text>(true).fontSize=34;
             foreach(var text in inventory.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
             foreach(var text in sheet.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
+            AuthorReadOnlyInventory(sheet);
         }
 
         private static void BoldCommerceText(Text text,int maximum,int minimum)

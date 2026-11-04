@@ -15,7 +15,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080,1920)]
         [TestCase(1080,2400)]
         [TestCase(1320,1760)]
-        public void CleanInventoryRetainsOwnedCountsItemUseAndModalNavigation(int width,int height)
+        public void CleanInventoryInspectsItemsWithoutUsingThem(int width,int height)
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab");
             var root=UnityEngine.Object.Instantiate(prefab);
@@ -43,17 +43,21 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(sheet.Find("Close Selection").gameObject.activeSelf,Is.False);
                 Assert.That(sheet.Find("Owned Count").GetComponent<Text>().text,Is.EqualTo("2"));
                 var close=sheet.Find("Close Inventory Item").GetComponent<Button>();
-                sheet.Find("Choose Item Target").GetComponent<Button>().onClick.Invoke();
-                Assert.That(sheet.Find("Owned Item Targets").GetComponent<ScrollRect>().verticalScrollbar.gameObject.activeSelf,Is.False,"A single target fits without a scrollbar.");
-                Assert.That(sheet.Find("Detail Artwork").gameObject.activeSelf,Is.False,"Targets use the body space instead of sitting below item art.");
-                Assert.That(close.GetComponentInChildren<Text>().text,Is.EqualTo("Back"));close.onClick.Invoke();
-                Assert.That(sheet.Find("Detail Artwork").gameObject.activeSelf,Is.True);Assert.That(File.ReadAllText(path),Is.EqualTo(before));
-                close.onClick.Invoke();Assert.That(inventory.ActiveModal,Is.Null);Assert.That(File.ReadAllText(path),Is.EqualTo(before));
-                var heal=catalog.Items.First(item=>item.Effect==ItemEffect.Heal);inventory.SelectItem(heal);
-                sheet.Find("Choose Item Target").GetComponent<Button>().onClick.Invoke();
-                sheet.GetComponentsInChildren<Button>().Single(button=>button.name=="HealTarget_leafkit").onClick.Invoke();
-                Assert.That(session.Progress.GetItemCount(heal.Id),Is.EqualTo(1));Assert.That(session.Progress.GetMonsterHp(monster),Is.GreaterThan(10));
-                Assert.That(inventory.ActiveModal,Is.Null);Assert.That(new WorldSession(path).Progress.GetItemCount(heal.Id),Is.EqualTo(1));
+                foreach(var item in catalog.Items)
+                {
+                    inventory.SelectItem(item);
+                    Assert.That(sheet.Find("Choose Item Target").gameObject.activeSelf,Is.False,"Inventory is read-only for "+item.Id);
+                    sheet.Find("Choose Item Target").GetComponent<Button>().onClick.Invoke();
+                    inventory.ConfirmPurchase();
+                    Assert.That(sheet.Find("Owned Item Targets").gameObject.activeSelf,Is.False);
+                    Assert.That(sheet.Find("Battle Item Guidance").gameObject.activeSelf,Is.False);
+                    Assert.That(sheet.Find("Detail Artwork").gameObject.activeSelf,Is.EqualTo(item.Icon!=null));
+                    Assert.That(close.GetComponentInChildren<Text>().text,Is.EqualTo("Close"));
+                    close.onClick.Invoke();Assert.That(inventory.ActiveModal,Is.Null);
+                    Assert.That(session.Progress.GetItemCount(item.Id),Is.EqualTo(2));
+                }
+                Assert.That(session.Progress.GetMonsterHp(monster),Is.EqualTo(10));
+                Assert.That(File.ReadAllText(path),Is.EqualTo(before),"Inspection must not write the player's save.");
             }
             finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(monster);Directory.Delete(folder,true);}
         }

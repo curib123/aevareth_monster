@@ -152,7 +152,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ReopeningTheHealingPickerReusesItsRowsWithoutUsingAnItem()
+        public void ReopeningInventoryDetailsNeverCreatesHealingTargets()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -169,25 +169,18 @@ namespace Aevareth.Tests.EditMode
                 _view.Open(_session, monster.Id, new[] { monster }, new[] { map }, _catalog, _theme, null);
                 _view.SelectItem(_catalog.FindItem(ItemIds.VitalDraught));
                 var detail = Field<RectTransform>("_detail");
-                detail.Find("Commerce Detail/Choose Item Target").GetComponent<Button>().onClick.Invoke();
-                var targets = detail.Find("Commerce Detail/Owned Item Targets").GetComponent<ScrollRect>().content;
-                var row = targets.Find("HealTarget_leafkit");
-                Assert.That(row, Is.Not.Null);
-                var label = row.GetComponentInChildren<Text>();
-                label.color = Color.magenta;
-                label.fontSize = 23;
-                int coins = _session.Progress.Coins;
-
-                for (int cycle = 0; cycle < 3; cycle++)
+                var choose=detail.Find("Commerce Detail/Choose Item Target").GetComponent<Button>();
+                var targets=detail.Find("Commerce Detail/Owned Item Targets").GetComponent<ScrollRect>();
+                int coins=_session.Progress.Coins;
+                for(int cycle=0;cycle<3;cycle++)
                 {
-                    Assert.That(_view.CancelSelection(), Is.True);
-                    detail.Find("Commerce Detail/Choose Item Target").GetComponent<Button>().onClick.Invoke();
+                    Assert.That(choose.gameObject.activeInHierarchy,Is.False);
+                    choose.onClick.Invoke();
+                    Assert.That(targets.gameObject.activeInHierarchy,Is.False);
+                    Assert.That(targets.content.childCount,Is.Zero);
+                    Assert.That(_view.CancelSelection(),Is.True);
+                    _view.SelectItem(_catalog.FindItem(ItemIds.VitalDraught));
                 }
-                var currentTargets = detail.Find("Commerce Detail/Owned Item Targets").GetComponent<ScrollRect>().content;
-                Assert.That(currentTargets.Find("HealTarget_leafkit"), Is.SameAs(row));
-                Assert.That(currentTargets.childCount, Is.EqualTo(1), "Returning to target mode must not accumulate hidden rows.");
-                Assert.That(label.color, Is.EqualTo(Color.magenta));
-                Assert.That(label.fontSize, Is.EqualTo(23));
                 Assert.That(_session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
                 Assert.That(_session.Progress.Coins, Is.EqualTo(coins));
             }
