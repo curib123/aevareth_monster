@@ -196076,6 +196076,9 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: f9abf48974880754193b8cea6f561022, type: 2}
     Template: {fileID: 3929727232943265689, guid: 3267dff69cdd7b644845f1fd6d3009c2, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Frostveil Expanse.unity
+  - Map: {fileID: 11400000, guid: 7c39661b5afc55245a885f1768ab5a4f, type: 2}
+    Template: {fileID: 1854812055298007370, guid: c675fb2cd7072524c8f49334a493b99f, type: 3}
+    ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Dawnspire Sanctuary.unity
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
