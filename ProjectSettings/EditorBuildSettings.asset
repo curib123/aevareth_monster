@@ -47,6 +47,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Dawnspire Sanctuary.unity
     guid: 4fdb92761ef99364dbc1eddab218ec9a
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Umbral Hollow.unity
+    guid: 1e9f56365c8be774ba1e4729b0b691ab
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
