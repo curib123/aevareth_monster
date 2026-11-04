@@ -14118,7 +14118,6 @@ Transform:
   - {fileID: 4333490193709451451}
   - {fileID: 7096553746195363293}
   - {fileID: 5210244351652434172}
-  - {fileID: 3263783309105115325}
   - {fileID: 1787504519302296475}
   - {fileID: 3493383808339312016}
   - {fileID: 6768350926900016056}
@@ -14269,7 +14268,7 @@ MonoBehaviour:
   _camera: {fileID: 326938639650151841}
   _layers:
   - Transform: {fileID: 3263783309105115325}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &8525564003349698865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14825,7 +14824,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6909381143990208062}
     Trigger: {fileID: 4353793221816593724}
     WorldId: stormforge-reach
@@ -14837,7 +14836,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3981386756756196915}
     Trigger: {fileID: 853623769954780085}
     WorldId: stormforge-reach
@@ -14879,7 +14878,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8775235285971094794}
     Trigger: {fileID: 5292856236061282380}
     WorldId: stormforge-reach
@@ -14891,7 +14890,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1195842187821730344}
     Trigger: {fileID: 2912165539328573073}
     WorldId: stormforge-reach
@@ -14909,7 +14908,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2274554467946761738}
     Trigger: {fileID: 6536737734165557815}
     WorldId: stormforge-reach
@@ -15059,7 +15058,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 9033143944348896292}
     Trigger: {fileID: 1303339729391846172}
     WorldId: stormforge-reach
@@ -15077,37 +15076,37 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-stormforge-reach-act-commons-return-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3180811327425885340}
     Trigger: {fileID: 8634844620878039975}
     WorldId: stormforge-reach
     LocationId: adv-stormforge-reach-act-commons-return-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1984718520081857777}
     Trigger: {fileID: 7020297660045999990}
     WorldId: stormforge-reach
     LocationId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7997974464099432689}
     Trigger: {fileID: 3443351205047875686}
     WorldId: stormforge-reach
     LocationId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1128600989404011452}
     Trigger: {fileID: 6320333643611710963}
     WorldId: stormforge-reach
     LocationId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1771846788991854652}
     Trigger: {fileID: 1743592084001292564}
     WorldId: stormforge-reach
     LocationId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2259434637422296942}
     Trigger: {fileID: 8342492974955869731}
     WorldId: stormforge-reach
@@ -15203,7 +15202,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5292811875717031793}
     Trigger: {fileID: 2324436164590790059}
     WorldId: stormforge-reach
@@ -15215,7 +15214,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6421991507613254003}
     Trigger: {fileID: 1132169613766040874}
     WorldId: stormforge-reach
@@ -15227,7 +15226,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3193470240732935274}
     Trigger: {fileID: 2442183507788034156}
     WorldId: stormforge-reach
@@ -15239,7 +15238,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-concord-tower-05-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 526737868443705973}
     Trigger: {fileID: 760329687866802798}
     WorldId: stormforge-reach
@@ -15251,7 +15250,7 @@ MonoBehaviour:
     WorldId: stormforge-reach
     LocationId: adv-concord-tower-15-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 809652912199742648}
     Trigger: {fileID: 8822372300610495562}
     WorldId: stormforge-reach
@@ -37211,7 +37210,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3263783309105115325}
   m_Father: {fileID: 5415715826143022990}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &5466396277075332589
@@ -47354,11 +47354,11 @@ Transform:
   m_GameObject: {fileID: 7570676534765839924}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5415715826143022990}
+  m_Father: {fileID: 326938639650151841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8206754842843067330
 SpriteRenderer:

@@ -930,79 +930,79 @@ MonoBehaviour:
     WorldId: verdant-reach
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1197957465}
     Trigger: {fileID: 1149733097}
     WorldId: verdant-reach
     LocationId: adv-camp-rival
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 234363146}
     Trigger: {fileID: 1149733096}
     WorldId: verdant-reach
     LocationId: adv-camp-root-warden
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1559942663}
     Trigger: {fileID: 1149733095}
     WorldId: verdant-reach
     LocationId: adv-lost-cartographer-evidence
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 788459222}
     Trigger: {fileID: 1149733094}
     WorldId: verdant-reach
     LocationId: adv-lost-cartographer-mechanism
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 740492699}
     Trigger: {fileID: 1149733093}
     WorldId: verdant-reach
     LocationId: adv-lost-cartographer-resolution
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 592885775}
     Trigger: {fileID: 1149733092}
     WorldId: verdant-reach
     LocationId: adv-grove-boundary-evidence
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 242200975}
     Trigger: {fileID: 1149733091}
     WorldId: verdant-reach
     LocationId: adv-grove-boundary-mechanism
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 649489805}
     Trigger: {fileID: 1149733090}
     WorldId: verdant-reach
     LocationId: adv-grove-boundary-resolution
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 886424021}
     Trigger: {fileID: 1149733089}
     WorldId: verdant-reach
     LocationId: adv-legendary-trace
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 1754085001}
     Trigger: {fileID: 1149733088}
     WorldId: verdant-reach
     LocationId: adv-legendary-invitation
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 1225846071}
     Trigger: {fileID: 1149733087}
     WorldId: verdant-reach
     LocationId: adv-legendary-resolution
     AlternativeLocationId:
-    Identity: Lira
+    Identity: lira
   - Visual: {fileID: 1152260396}
     Trigger: {fileID: 1149733086}
     WorldId: verdant-reach
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1213779560}
     Trigger: {fileID: 1149733085}
     WorldId: verdant-reach
@@ -1014,7 +1014,7 @@ MonoBehaviour:
     WorldId: verdant-reach
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1117360016}
     Trigger: {fileID: 1149733083}
     WorldId: verdant-reach
@@ -1026,7 +1026,7 @@ MonoBehaviour:
     WorldId: verdant-reach
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 24127738}
     Trigger: {fileID: 1149733081}
     WorldId: verdant-reach
@@ -1038,7 +1038,7 @@ MonoBehaviour:
     WorldId: verdant-reach
     LocationId: adv-concord-tower-01-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 268190057}
     Trigger: {fileID: 1149733079}
     WorldId: verdant-reach
@@ -1050,7 +1050,7 @@ MonoBehaviour:
     WorldId: verdant-reach
     LocationId: adv-concord-tower-11-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 497560826}
     Trigger: {fileID: 1149733077}
     WorldId: verdant-reach

@@ -13,6 +13,7 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class PlatformerStoryArrivalTests
     {
+        private static readonly int[] SuccessorIndexes = Enumerable.Range(1, RealmAdventureContent.WorldIds.Length - 1).ToArray();
         private Scene _scene;
         private WorldMapScreen _screen;
         private WorldSession _session;
@@ -185,6 +186,87 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.Progress.HasCompleted(_map.Id, "guardian"), Is.True);
             TravelStop("world-passage", NodeVisitResult.Portal);
             Assert.That(_map.Nodes.Single(n => n.Id == "world-passage").TargetWorldId, Is.EqualTo("tideglass-coast"));
+        }
+
+        [Test]
+        public void EveryWorldsMainStoryAndRequiredQuestLocationsUseItsOwnRegisteredCourse()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm";
+            var catalog = RealmAdventureCatalog.Load();
+            var entries = new SerializedObject(_screen).FindProperty("_courseScenes");
+            foreach (string worldId in RealmAdventureContent.WorldIds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "/Data/Adventure/Maps/" + worldId + ".asset");
+                var matches = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex)
+                    .Where(entry => entry.FindPropertyRelative("Map").objectReferenceValue == map).ToArray();
+                Assert.That(matches.Length, Is.EqualTo(1), worldId);
+                var course = matches.Single().FindPropertyRelative("Template").objectReferenceValue as PlatformerAdventureView;
+                Assert.That(course, Is.Not.Null, worldId);
+                var chapter = catalog.Chapters.Single(candidate => candidate.MapId == worldId);
+                var requiredIds = chapter.MainActivityIds.Concat(catalog.Quests
+                    .Where(quest => quest.MapId == worldId && !quest.Optional).SelectMany(quest => quest.ActivityIds)).Distinct();
+                foreach (string activityId in requiredIds)
+                {
+                    var activity = catalog.FindActivity(activityId);
+                    Assert.That(activity, Is.Not.Null, activityId);
+                    Assert.That(activity.MapId, Is.EqualTo(worldId), activityId);
+                    var node = map.Nodes.Single(candidate => candidate.Id == activity.NodeId);
+                    Assert.That(node.AdventureId, Is.EqualTo(activityId), activityId);
+                    Assert.That(course.SupportsLocation(worldId, node.Id), Is.True, activityId + " needs an authored physical stop.");
+                }
+            }
+        }
+
+        [TestCaseSource(nameof(SuccessorIndexes))]
+        public void CompleteCoursesDoNotBypassTheirPredecessorsStoryAndGuardian(int worldIndex)
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/";
+            var previous = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + RealmAdventureContent.WorldIds[worldIndex - 1] + ".asset");
+            var next = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + RealmAdventureContent.WorldIds[worldIndex] + ".asset");
+            Assert.That(next.RequiredWorldId, Is.EqualTo(previous.Id));
+            Assert.That(next.RequiredWorldNodeId, Is.EqualTo("guardian"));
+            var catalog = RealmAdventureCatalog.Load();
+            var chapter = catalog.Chapters.Single(candidate => candidate.MapId == previous.Id);
+            var requiredIds = chapter.MainActivityIds.Concat(catalog.Quests.Where(quest => quest.MapId == previous.Id && !quest.Optional)
+                .SelectMany(quest => quest.ActivityIds)).Distinct().ToArray();
+            Assert.That(requiredIds, Is.Not.Empty, previous.Id);
+            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "aevareth-platformer-gate-" + System.Guid.NewGuid().ToString("N") + ".json");
+            void Save(bool guardian, bool story)
+            {
+                var completedActivities = story ? requiredIds : requiredIds.Where(id => id != requiredIds.Last());
+                var flags = new[] { AdventureFlags.Initialized }.Concat(PostgameRules.FinalStoryFlags)
+                    .Concat(completedActivities.Select(AdventureFlags.Done));
+                System.IO.File.WriteAllText(path, "{\"version\":13,\"currentMapId\":\"" + previous.Id + "\",\"completedNodes\":[" +
+                    (guardian ? "\"" + previous.Id + "/guardian\"" : string.Empty) + "],\"storyFlags\":[" +
+                    string.Join(",", flags.Select(flag => "\"" + flag + "\"")) + "]}");
+                _session = new WorldSession(path);
+                typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_screen, _session);
+            }
+            try
+            {
+                foreach (bool guardian in new[] { false, true })
+                {
+                    Save(guardian, !guardian);
+                    string before = System.IO.File.ReadAllText(path);
+                    Assert.That(_screen.CanEnterPlatformerWorld(next), Is.True, "A complete course is available independently of earned story access.");
+                    Assert.That(_session.IsWorldCompleted(previous), Is.False, previous.Id);
+                    Assert.That(_session.IsWorldUnlocked(next), Is.False, next.Id);
+                    Assert.That(_session.TryBeginPlatformerTravel(next, "arrival"), Is.False, next.Id);
+                    Assert.That(_session.TryEnterWorld(next), Is.False, next.Id);
+                    Assert.That(_session.Progress.CurrentMapId, Is.EqualTo(previous.Id));
+                    Assert.That(_session.Progress.GetCurrentNodeId(next.Id), Is.Empty);
+                    Assert.That(System.IO.File.ReadAllText(path), Is.EqualTo(before), "Blocked course entry must preserve the save.");
+                }
+                Save(true, true);
+                Assert.That(_session.IsWorldCompleted(previous), Is.True, previous.Id);
+                Assert.That(_session.IsWorldUnlocked(next), Is.True, next.Id);
+                Assert.That(_session.TryEnterWorld(next), Is.True, _session.LastError);
+                Assert.That(_session.TryBeginPlatformerTravel(next, "arrival"), Is.True, _session.LastError);
+                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+                Assert.That(new WorldSession(path).Progress.CurrentMapId, Is.EqualTo(next.Id));
+                Assert.That(new WorldSession(path).Progress.GetCurrentNodeId(next.Id), Is.EqualTo("arrival"));
+            }
+            finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
         }
 
         [Test]

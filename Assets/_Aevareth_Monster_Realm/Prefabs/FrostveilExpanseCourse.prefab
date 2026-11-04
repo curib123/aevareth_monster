@@ -39307,11 +39307,11 @@ Transform:
   m_GameObject: {fileID: 5880226186647153367}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3084201968719862634}
+  m_Father: {fileID: 1956205639959849510}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2860864378186209741
 SpriteRenderer:
@@ -44395,7 +44395,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5453885687889323212}
   m_Father: {fileID: 3084201968719862634}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &164490465712785766
@@ -49454,7 +49455,6 @@ Transform:
   - {fileID: 1195781382784509517}
   - {fileID: 8838318053789763377}
   - {fileID: 5306815510341905473}
-  - {fileID: 5453885687889323212}
   - {fileID: 1272069027090016770}
   - {fileID: 108335386229764667}
   - {fileID: 3806497827006259982}
@@ -49611,7 +49611,7 @@ MonoBehaviour:
   _camera: {fileID: 1956205639959849510}
   _layers:
   - Transform: {fileID: 5453885687889323212}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2971262975226746216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50191,7 +50191,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4638167907149584085}
     Trigger: {fileID: 1913708320472293359}
     WorldId: frostveil-expanse
@@ -50203,7 +50203,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5236674078332459712}
     Trigger: {fileID: 8318988662839943534}
     WorldId: frostveil-expanse
@@ -50245,7 +50245,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8405596842353077465}
     Trigger: {fileID: 1020984288722816724}
     WorldId: frostveil-expanse
@@ -50257,7 +50257,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7957187121270113821}
     Trigger: {fileID: 8661482318435388564}
     WorldId: frostveil-expanse
@@ -50275,7 +50275,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 575628529955615330}
     Trigger: {fileID: 6339533502391422049}
     WorldId: frostveil-expanse
@@ -50425,7 +50425,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5221380371301335932}
     Trigger: {fileID: 877484335598135582}
     WorldId: frostveil-expanse
@@ -50443,37 +50443,37 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5846872775727016283}
     Trigger: {fileID: 8153907627267028846}
     WorldId: frostveil-expanse
     LocationId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7137669827401722594}
     Trigger: {fileID: 5229753743420045544}
     WorldId: frostveil-expanse
     LocationId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 9087883994565808902}
     Trigger: {fileID: 3406747970365367024}
     WorldId: frostveil-expanse
     LocationId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3244888739344923366}
     Trigger: {fileID: 8272841784450852978}
     WorldId: frostveil-expanse
     LocationId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4100124148082949771}
     Trigger: {fileID: 7240952656763896351}
     WorldId: frostveil-expanse
     LocationId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6240491790705117303}
     Trigger: {fileID: 7622303111027086655}
     WorldId: frostveil-expanse
@@ -50587,7 +50587,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4813578388435855572}
     Trigger: {fileID: 8842218747675257498}
     WorldId: frostveil-expanse
@@ -50599,7 +50599,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7986268770026534965}
     Trigger: {fileID: 5449780781663299533}
     WorldId: frostveil-expanse
@@ -50611,7 +50611,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1115780978433381478}
     Trigger: {fileID: 8162849461026534598}
     WorldId: frostveil-expanse
@@ -50623,7 +50623,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-concord-tower-06-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3440961169347702459}
     Trigger: {fileID: 6491167344081449572}
     WorldId: frostveil-expanse
@@ -50635,7 +50635,7 @@ MonoBehaviour:
     WorldId: frostveil-expanse
     LocationId: adv-concord-tower-16-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3632086737952535517}
     Trigger: {fileID: 6302689347309170796}
     WorldId: frostveil-expanse

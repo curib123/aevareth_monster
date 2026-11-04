@@ -257,7 +257,6 @@ Transform:
   - {fileID: 4880126942477244288}
   - {fileID: 5967605577411324714}
   - {fileID: 8021853081202258392}
-  - {fileID: 4885274003899675066}
   - {fileID: 8562066169974362441}
   - {fileID: 946174546245595310}
   - {fileID: 8678734019318827467}
@@ -1752,11 +1751,11 @@ Transform:
   m_GameObject: {fileID: 301779587594245831}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.3641489, y: 1.3641489, z: 1.3641489}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6048788140828394757}
+  m_Father: {fileID: 7192478557116715021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5026461470541140098
 SpriteRenderer:
@@ -14518,7 +14517,7 @@ MonoBehaviour:
   _camera: {fileID: 7192478557116715021}
   _layers:
   - Transform: {fileID: 4885274003899675066}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2867705287249892280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14915,7 +14914,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: trail-wild-meadow-path-brook-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 758362592317862699}
     Trigger: {fileID: 713483364122605396}
     WorldId: tideglass-coast
@@ -14927,7 +14926,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: trail-wild-ruins-lorekeeper-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1857269245544168022}
     Trigger: {fileID: 1867554254276678029}
     WorldId: tideglass-coast
@@ -14957,7 +14956,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: trail-sentinel-path-rise-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 884812912720010780}
     Trigger: {fileID: 4163195441733432806}
     WorldId: tideglass-coast
@@ -14975,13 +14974,13 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 467804936564632114}
     Trigger: {fileID: 5181504850695703502}
     WorldId: tideglass-coast
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8491645892142757834}
     Trigger: {fileID: 6578199866651047760}
     WorldId: tideglass-coast
@@ -15011,13 +15010,13 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6132790187297639504}
     Trigger: {fileID: 5557390533141129056}
     WorldId: tideglass-coast
     LocationId: adv-camp-rival
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3414933668348715445}
     Trigger: {fileID: 1200514482991351019}
     WorldId: tideglass-coast
@@ -15035,37 +15034,37 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2969329056318372804}
     Trigger: {fileID: 2028601648218058271}
     WorldId: tideglass-coast
     LocationId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4095880406411902204}
     Trigger: {fileID: 5859876529133236041}
     WorldId: tideglass-coast
     LocationId: adv-tideglass-coast-act-reef-air-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8837544648259079108}
     Trigger: {fileID: 9180286759865443473}
     WorldId: tideglass-coast
     LocationId: adv-tideglass-coast-act-reef-air-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5810552212289762272}
     Trigger: {fileID: 2732367909999002974}
     WorldId: tideglass-coast
     LocationId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5828421518619047534}
     Trigger: {fileID: 6191135221004373727}
     WorldId: tideglass-coast
     LocationId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 323509246777272557}
     Trigger: {fileID: 359204099870050984}
     WorldId: tideglass-coast
@@ -15143,7 +15142,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5199203163466579682}
     Trigger: {fileID: 6355794175144955674}
     WorldId: tideglass-coast
@@ -15155,7 +15154,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3123393167708002924}
     Trigger: {fileID: 2787009575618635561}
     WorldId: tideglass-coast
@@ -15167,7 +15166,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5286213480638882892}
     Trigger: {fileID: 3418033942494127332}
     WorldId: tideglass-coast
@@ -15179,7 +15178,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-concord-tower-02-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1483901150737126626}
     Trigger: {fileID: 5621697573404179202}
     WorldId: tideglass-coast
@@ -15191,7 +15190,7 @@ MonoBehaviour:
     WorldId: tideglass-coast
     LocationId: adv-concord-tower-12-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6459366210788388357}
     Trigger: {fileID: 3781275312833456477}
     WorldId: tideglass-coast
@@ -16424,7 +16423,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4885274003899675066}
   m_Father: {fileID: 6048788140828394757}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &7001661428078733666

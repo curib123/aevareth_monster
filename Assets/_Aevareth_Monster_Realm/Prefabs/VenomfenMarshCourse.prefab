@@ -44462,7 +44462,6 @@ Transform:
   - {fileID: 1630406698440942457}
   - {fileID: 1297184790935793461}
   - {fileID: 2319046080560736014}
-  - {fileID: 8707802751668641213}
   - {fileID: 5569510001736894061}
   - {fileID: 3341597191194217431}
   - {fileID: 1340405446923946631}
@@ -44631,7 +44630,7 @@ MonoBehaviour:
   _camera: {fileID: 5806250396711564936}
   _layers:
   - Transform: {fileID: 8707802751668641213}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2141574930362410092
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45277,7 +45276,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2531950356103032983}
     Trigger: {fileID: 8766177819732249398}
     WorldId: venomfen-marsh
@@ -45289,7 +45288,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1276095321851985606}
     Trigger: {fileID: 2822647884714167502}
     WorldId: venomfen-marsh
@@ -45331,7 +45330,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2085356954794085614}
     Trigger: {fileID: 3382378124112551646}
     WorldId: venomfen-marsh
@@ -45343,7 +45342,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2495893459985410470}
     Trigger: {fileID: 5942358056934108570}
     WorldId: venomfen-marsh
@@ -45361,7 +45360,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 176803111677441698}
     Trigger: {fileID: 369562323785542925}
     WorldId: venomfen-marsh
@@ -45511,7 +45510,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2177668249877561725}
     Trigger: {fileID: 3659738086500253328}
     WorldId: venomfen-marsh
@@ -45529,37 +45528,37 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7323398235497607973}
     Trigger: {fileID: 5471207165162353740}
     WorldId: venomfen-marsh
     LocationId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2452177007837452973}
     Trigger: {fileID: 2388418871078369569}
     WorldId: venomfen-marsh
     LocationId: adv-venomfen-marsh-act-research-drain-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8223710398355967473}
     Trigger: {fileID: 7532970185201165863}
     WorldId: venomfen-marsh
     LocationId: adv-venomfen-marsh-act-research-drain-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2453893763026234462}
     Trigger: {fileID: 4864895907870548001}
     WorldId: venomfen-marsh
     LocationId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 9208801751209080145}
     Trigger: {fileID: 7316425030764628530}
     WorldId: venomfen-marsh
     LocationId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4433618683087790896}
     Trigger: {fileID: 8027153060928834156}
     WorldId: venomfen-marsh
@@ -45691,7 +45690,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2499910272708702554}
     Trigger: {fileID: 6962191724242927425}
     WorldId: venomfen-marsh
@@ -45703,7 +45702,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6074586910163657479}
     Trigger: {fileID: 2897020575483918678}
     WorldId: venomfen-marsh
@@ -45715,7 +45714,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 9136176019926248310}
     Trigger: {fileID: 5043047923692359442}
     WorldId: venomfen-marsh
@@ -45727,7 +45726,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-concord-tower-09-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 852240618884194673}
     Trigger: {fileID: 7630020725741083318}
     WorldId: venomfen-marsh
@@ -45739,7 +45738,7 @@ MonoBehaviour:
     WorldId: venomfen-marsh
     LocationId: adv-concord-tower-19-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3073038364179732340}
     Trigger: {fileID: 2443461917997873984}
     WorldId: venomfen-marsh
@@ -57024,7 +57023,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8707802751668641213}
   m_Father: {fileID: 8371833485035366393}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &627159681998169399
@@ -58627,11 +58627,11 @@ Transform:
   m_GameObject: {fileID: 8199700112222503967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8371833485035366393}
+  m_Father: {fileID: 5806250396711564936}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6052055324754374172
 SpriteRenderer:

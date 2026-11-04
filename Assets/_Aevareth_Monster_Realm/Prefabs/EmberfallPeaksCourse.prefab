@@ -2418,7 +2418,6 @@ Transform:
   - {fileID: 2697715147570115651}
   - {fileID: 5240557435486690181}
   - {fileID: 8417649561898176473}
-  - {fileID: 7299564236750457453}
   - {fileID: 2947405234746385289}
   - {fileID: 6177695278384993994}
   - {fileID: 8665447134228873747}
@@ -2560,7 +2559,7 @@ MonoBehaviour:
   _camera: {fileID: 6939061227945040084}
   _layers:
   - Transform: {fileID: 7299564236750457453}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2037280288931624987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3071,7 +3070,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5121352091117858184}
     Trigger: {fileID: 7435001436595530364}
     WorldId: emberfall-peaks
@@ -3083,7 +3082,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 93616722232904465}
     Trigger: {fileID: 127489755325653702}
     WorldId: emberfall-peaks
@@ -3125,7 +3124,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2683379477478019554}
     Trigger: {fileID: 6966656973955122150}
     WorldId: emberfall-peaks
@@ -3137,7 +3136,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8280162817470763517}
     Trigger: {fileID: 984086625114730595}
     WorldId: emberfall-peaks
@@ -3155,7 +3154,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6895981005596853502}
     Trigger: {fileID: 2036183849337128410}
     WorldId: emberfall-peaks
@@ -3305,7 +3304,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6056035481451895462}
     Trigger: {fileID: 5963094039204650110}
     WorldId: emberfall-peaks
@@ -3323,37 +3322,37 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6395882115185075557}
     Trigger: {fileID: 5765285034690303994}
     WorldId: emberfall-peaks
     LocationId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6987853324164427476}
     Trigger: {fileID: 6852550842306718151}
     WorldId: emberfall-peaks
     LocationId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2245067425109702975}
     Trigger: {fileID: 8082836282081685738}
     WorldId: emberfall-peaks
     LocationId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4670695651542671612}
     Trigger: {fileID: 3157761796204856158}
     WorldId: emberfall-peaks
     LocationId: adv-emberfall-peaks-act-public-flue-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3556067084660071668}
     Trigger: {fileID: 8348699492704154335}
     WorldId: emberfall-peaks
     LocationId: adv-emberfall-peaks-act-public-flue-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1188134264206155559}
     Trigger: {fileID: 131991942533177950}
     WorldId: emberfall-peaks
@@ -3431,7 +3430,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5452717116767613334}
     Trigger: {fileID: 5493536297403072423}
     WorldId: emberfall-peaks
@@ -3443,7 +3442,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2129840640857943425}
     Trigger: {fileID: 3767153908473816605}
     WorldId: emberfall-peaks
@@ -3455,7 +3454,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7068506416036846249}
     Trigger: {fileID: 4919285979581666240}
     WorldId: emberfall-peaks
@@ -3467,7 +3466,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-concord-tower-03-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2866170091369367631}
     Trigger: {fileID: 1160541344030493895}
     WorldId: emberfall-peaks
@@ -3479,7 +3478,7 @@ MonoBehaviour:
     WorldId: emberfall-peaks
     LocationId: adv-concord-tower-13-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1322314678175087696}
     Trigger: {fileID: 4373176524857692175}
     WorldId: emberfall-peaks
@@ -32701,7 +32700,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7299564236750457453}
   m_Father: {fileID: 6199899500065759435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &279813514950128533
@@ -35988,11 +35988,11 @@ Transform:
   m_GameObject: {fileID: 5946876881368344315}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6199899500065759435}
+  m_Father: {fileID: 6939061227945040084}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5488019399898053969
 SpriteRenderer:

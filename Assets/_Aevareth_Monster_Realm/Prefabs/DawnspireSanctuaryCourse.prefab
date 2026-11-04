@@ -1877,7 +1877,6 @@ Transform:
   - {fileID: 364398873005707697}
   - {fileID: 4612668042431665402}
   - {fileID: 5678912712195109642}
-  - {fileID: 9203958094714108389}
   - {fileID: 6894259810086012262}
   - {fileID: 4055134221710799647}
   - {fileID: 1859006389242612054}
@@ -2037,7 +2036,7 @@ MonoBehaviour:
   _camera: {fileID: 9196511772656848521}
   _layers:
   - Transform: {fileID: 9203958094714108389}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2605323075570274939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2638,7 +2637,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8208912490144378004}
     Trigger: {fileID: 6383395791120305664}
     WorldId: dawnspire-sanctuary
@@ -2650,7 +2649,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3778543758408494260}
     Trigger: {fileID: 4520655846957729214}
     WorldId: dawnspire-sanctuary
@@ -2692,7 +2691,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 482710775614747111}
     Trigger: {fileID: 4146921264079223764}
     WorldId: dawnspire-sanctuary
@@ -2704,7 +2703,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3664838382088204246}
     Trigger: {fileID: 1490982468630613056}
     WorldId: dawnspire-sanctuary
@@ -2722,7 +2721,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7822476868054222369}
     Trigger: {fileID: 756871616890003269}
     WorldId: dawnspire-sanctuary
@@ -2872,7 +2871,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4935570494729793898}
     Trigger: {fileID: 4729862964706986024}
     WorldId: dawnspire-sanctuary
@@ -2890,37 +2889,37 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3931167237420523270}
     Trigger: {fileID: 7083637967643377727}
     WorldId: dawnspire-sanctuary
     LocationId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6170793595175476929}
     Trigger: {fileID: 7223345592443665127}
     WorldId: dawnspire-sanctuary
     LocationId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5426205909077600861}
     Trigger: {fileID: 9032811338696830589}
     WorldId: dawnspire-sanctuary
     LocationId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6165760678766888820}
     Trigger: {fileID: 2509512716550987453}
     WorldId: dawnspire-sanctuary
     LocationId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2429823925485357177}
     Trigger: {fileID: 8355021321839043553}
     WorldId: dawnspire-sanctuary
     LocationId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4514522812901603332}
     Trigger: {fileID: 6236645436962706263}
     WorldId: dawnspire-sanctuary
@@ -3034,7 +3033,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 460486415899019299}
     Trigger: {fileID: 5143909344547461184}
     WorldId: dawnspire-sanctuary
@@ -3046,7 +3045,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7563437653733523558}
     Trigger: {fileID: 6656408835423665975}
     WorldId: dawnspire-sanctuary
@@ -3058,7 +3057,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8475385172968890748}
     Trigger: {fileID: 2258245239015560476}
     WorldId: dawnspire-sanctuary
@@ -3070,7 +3069,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-concord-tower-07-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2515204869894938352}
     Trigger: {fileID: 7431982345593517657}
     WorldId: dawnspire-sanctuary
@@ -3082,7 +3081,7 @@ MonoBehaviour:
     WorldId: dawnspire-sanctuary
     LocationId: adv-concord-tower-17-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1523873505449066369}
     Trigger: {fileID: 7088652314604483615}
     WorldId: dawnspire-sanctuary
@@ -38917,11 +38916,11 @@ Transform:
   m_GameObject: {fileID: 5626201839537911947}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3415919120672504055}
+  m_Father: {fileID: 9196511772656848521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4016630421656980554
 SpriteRenderer:
@@ -48783,7 +48782,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 9203958094714108389}
   m_Father: {fileID: 3415919120672504055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &5305630102240145645

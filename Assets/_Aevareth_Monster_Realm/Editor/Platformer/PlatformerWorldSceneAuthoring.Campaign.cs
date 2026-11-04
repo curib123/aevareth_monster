@@ -89,6 +89,38 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Aevareth/Project/Stabilize Campaign Backdrops")]
+        public static void StabilizeCampaignBackdrops()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string id in CampaignWorlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
+                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    if (course.transform.Find(CampaignMarker) == null) throw new InvalidOperationException("Only campaign-authored courses can be updated: " + id);
+                    var camera = course.GetComponent<PlatformerAdventureView>().CourseCamera;
+                    var background = course.GetComponentsInChildren<SpriteRenderer>(true).Single(item => item.name == "World Distant Scenery").transform;
+                    background.SetParent(camera.transform, false);
+                    background.localPosition = new Vector3(0f, 0f, 11f);
+                    var fields = new SerializedObject(course.GetComponent<PlatformerParallax>());
+                    var layers = fields.FindProperty("_layers");
+                    int index = Enumerable.Range(0, layers.arraySize).Single(i => layers.GetArrayElementAtIndex(i).FindPropertyRelative("Transform").objectReferenceValue == background);
+                    layers.GetArrayElementAtIndex(index).FindPropertyRelative("Factor").vector2Value = Vector2.zero;
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    NormalizeCampaignActorIdentities(course.GetComponent<PlatformerAdventureView>(), map);
+                    VerifyCampaignCourse(course, map);
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save the course backdrop: " + id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         private static void BuildCampaignCourse(GameObject course, MapDefinition map)
         {
             var motor = course.GetComponentInChildren<PlatformerMotor>(true);
@@ -261,7 +293,37 @@ namespace Aevareth.Editor
                 actor.FindPropertyRelative("Trigger").objectReferenceValue = point.GetComponent<Collider2D>();
                 actor.FindPropertyRelative("WorldId").stringValue = map.Id;actor.FindPropertyRelative("LocationId").stringValue = location;
                 actor.FindPropertyRelative("AlternativeLocationId").stringValue = pointFields.FindProperty("_alternativeLocationId").stringValue;
-                actor.FindPropertyRelative("Identity").stringValue = node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? string.Empty : speaker;
+                actor.FindPropertyRelative("Identity").stringValue = node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? string.Empty : CampaignActorIdentity(speaker);
+            }
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            NormalizeCampaignActorIdentities(course, map);
+        }
+
+        private static string CampaignActorIdentity(string speaker)
+        {
+            switch (speaker)
+            {
+                case "Lira": case "Lira, Grove Keeper": return "lira";
+                case "A Lantern Road Tender": return "shelter-tender";
+                case "The Practical Keeper": return "practical-keeper";
+                case "The Neighbor's Witness": return "neighbor-witness";
+                case "The Shrine Sentinel": return "sentinel";
+                default: return speaker;
+            }
+        }
+
+        private static void NormalizeCampaignActorIdentities(PlatformerAdventureView course, MapDefinition map)
+        {
+            var presenter = course.GetComponent<PlatformerStoryPresentation>();
+            var fields = new SerializedObject(presenter);
+            var actors = fields.FindProperty("_actors");
+            for (int i = 0; i < actors.arraySize; i++)
+            {
+                var actor = actors.GetArrayElementAtIndex(i);
+                var visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
+                if (actor.FindPropertyRelative("WorldId").stringValue != map.Id || visual == null || !visual.name.StartsWith("Course Visual - ", StringComparison.Ordinal)) continue;
+                string identity = actor.FindPropertyRelative("Identity").stringValue;
+                actor.FindPropertyRelative("Identity").stringValue = CampaignActorIdentity(identity);
             }
             fields.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -386,13 +448,13 @@ namespace Aevareth.Editor
             string path = map.Id == "tideglass-coast" ? CampaignRoot + "Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-distant.png" :
                 CampaignRoot + "Art/UI/Commerce/ElementBackgrounds/" + backgrounds[(int)map.Element] + ".png";
             var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);if (sprite == null) throw new InvalidOperationException("The selected world's existing frontal scenery is missing: " + path);
-            var background = new GameObject("World Distant Scenery", typeof(SpriteRenderer));background.transform.SetParent(course.transform, false);
-            background.transform.localPosition = new Vector3(follow.transform.localPosition.x, follow.transform.localPosition.y, 1f);
+            var background = new GameObject("World Distant Scenery", typeof(SpriteRenderer));background.transform.SetParent(follow.transform, false);
+            background.transform.localPosition = new Vector3(0f, 0f, 11f);
             background.transform.localScale = Vector3.one * (follow.GetComponent<Camera>().orthographicSize * 2.2f / sprite.bounds.size.y);
             var renderer = background.GetComponent<SpriteRenderer>();renderer.sprite = sprite;renderer.sortingOrder = -20;
             var fields = new SerializedObject(parallax);var layers = fields.FindProperty("_layers");layers.arraySize = 1;
             layers.GetArrayElementAtIndex(0).FindPropertyRelative("Transform").objectReferenceValue = background.transform;
-            layers.GetArrayElementAtIndex(0).FindPropertyRelative("Factor").vector2Value = Vector2.one;fields.ApplyModifiedPropertiesWithoutUndo();
+            layers.GetArrayElementAtIndex(0).FindPropertyRelative("Factor").vector2Value = Vector2.zero;fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void AddCampaignElevations(GameObject course, GameObject platformPrefab, float start, float ground, Color tint)

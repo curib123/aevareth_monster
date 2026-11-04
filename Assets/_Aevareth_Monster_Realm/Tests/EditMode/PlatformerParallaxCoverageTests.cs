@@ -21,7 +21,7 @@ namespace Aevareth.Tests.EditMode
             for (int group = 0; group < groups.Length; group++)
             {
                 var entries = Enumerable.Range(0, layers.arraySize).Select(i => layers.GetArrayElementAtIndex(i))
-                    .Where(p => ((Transform)p.FindPropertyRelative("Transform").objectReferenceValue).name.StartsWith(groups[group])).ToArray();
+                    .Where(p => ((Transform)p.FindPropertyRelative("Transform").objectReferenceValue).name.StartsWith(groups[group]) || ((Transform)p.FindPropertyRelative("Transform").objectReferenceValue).name.StartsWith("Regional " + groups[group])).ToArray();
                 Assert.That(entries.Length, Is.GreaterThanOrEqualTo(3), groups[group]);
                 foreach (var entry in entries)
                     Assert.That(entry.FindPropertyRelative("Factor").vector2Value.x, Is.EqualTo(factors[group]).Within(.001f));
@@ -47,14 +47,14 @@ namespace Aevareth.Tests.EditMode
                 Set(parallax, "_camera", camera);
                 Invoke(parallax, "OnEnable");
                 foreach (var position in new[] { new Vector2(0f, 0f), new Vector2(40f, 3f), new Vector2(120f, 0f),
-                             new Vector2(220f, 3f), new Vector2(278f, 0f), new Vector2(-3f, 3f), new Vector2(-27f, 0f) })
+                             new Vector2(220f, 3f), new Vector2(278f, 0f), new Vector2(-3f, 3f), new Vector2(-27f, 0f), new Vector2(-160f, 3f), new Vector2(-282f, 0f) })
                 {
                     float x = position.x;
                     camera.position = new Vector3(x, position.y, camera.position.z);
                     Invoke(parallax, "LateUpdate");
                     foreach (string name in new[] { "Distant Valley", "Midground Foliage", "Forest Canopy" })
                     {
-                        var tiles = renderers.Where(r => r.name.StartsWith(name)).OrderBy(r => r.bounds.center.x).ToArray();
+                        var tiles = renderers.Where(r => (r.name.StartsWith(name) || r.name.StartsWith("Regional " + name))).OrderBy(r => r.bounds.center.x).ToArray();
                         Assert.That(tiles.Length, Is.GreaterThanOrEqualTo(3), name);
                         Assert.That(tiles[0].bounds.min.x, Is.LessThanOrEqualTo(x - 3.1f), name + " left edge at " + x);
                         Assert.That(tiles[tiles.Length - 1].bounds.max.x, Is.GreaterThanOrEqualTo(x + 3.1f), name + " right edge at " + x);
@@ -73,7 +73,7 @@ namespace Aevareth.Tests.EditMode
                 Invoke(parallax, "OnEnable");
                 camera.position += Vector3.right * 70f;
                 Invoke(parallax, "LateUpdate");
-                var valley = renderers.Where(r => r.name.StartsWith("Distant Valley")).ToArray();
+                var valley = renderers.Where(r => (r.name.StartsWith("Distant Valley") || r.name.StartsWith("Regional Distant Valley"))).ToArray();
                 Assert.That(valley.Min(r => r.bounds.min.x), Is.LessThan(camera.position.x - 3.1f));
                 Assert.That(valley.Max(r => r.bounds.max.x), Is.GreaterThan(camera.position.x + 3.1f));
             }

@@ -4562,7 +4562,6 @@ Transform:
   - {fileID: 8950259132782611253}
   - {fileID: 3182809074499769282}
   - {fileID: 2029455125208736497}
-  - {fileID: 8804186423213817672}
   - {fileID: 4558503831381748422}
   - {fileID: 3832012095428198068}
   - {fileID: 2671356703553932651}
@@ -4710,7 +4709,7 @@ MonoBehaviour:
   _camera: {fileID: 3510113897641692047}
   _layers:
   - Transform: {fileID: 8804186423213817672}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &5071474294563331531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5245,7 +5244,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4065796441462646446}
     Trigger: {fileID: 2835367962550606152}
     WorldId: zephyr-heights
@@ -5257,7 +5256,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3803073337531296649}
     Trigger: {fileID: 8405180881856058120}
     WorldId: zephyr-heights
@@ -5299,7 +5298,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 461432181800093707}
     Trigger: {fileID: 1670870647816834310}
     WorldId: zephyr-heights
@@ -5311,7 +5310,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3743181665905256761}
     Trigger: {fileID: 2651145087247315819}
     WorldId: zephyr-heights
@@ -5329,7 +5328,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4529136536059035778}
     Trigger: {fileID: 2475550711848184788}
     WorldId: zephyr-heights
@@ -5479,7 +5478,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4476177876936065890}
     Trigger: {fileID: 5763599781156704353}
     WorldId: zephyr-heights
@@ -5497,37 +5496,37 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 9212143734901487863}
     Trigger: {fileID: 6413497147822055469}
     WorldId: zephyr-heights
     LocationId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3278199033018005835}
     Trigger: {fileID: 8552630583898223358}
     WorldId: zephyr-heights
     LocationId: adv-zephyr-heights-act-weather-record-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8934119144822873793}
     Trigger: {fileID: 2252767867292139542}
     WorldId: zephyr-heights
     LocationId: adv-zephyr-heights-act-weather-record-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8216905294443586197}
     Trigger: {fileID: 4589487301462106068}
     WorldId: zephyr-heights
     LocationId: adv-zephyr-heights-act-garden-access-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6527901193607703479}
     Trigger: {fileID: 5906948407861245745}
     WorldId: zephyr-heights
     LocationId: adv-zephyr-heights-act-garden-access-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5858536506426825460}
     Trigger: {fileID: 7906394528428704939}
     WorldId: zephyr-heights
@@ -5623,7 +5622,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4835104348034915347}
     Trigger: {fileID: 4864280777751064582}
     WorldId: zephyr-heights
@@ -5635,7 +5634,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3601125232586860309}
     Trigger: {fileID: 6329387550943266963}
     WorldId: zephyr-heights
@@ -5647,7 +5646,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5737541040397697874}
     Trigger: {fileID: 5229158755602001298}
     WorldId: zephyr-heights
@@ -5659,7 +5658,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-concord-tower-04-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6598587567099796858}
     Trigger: {fileID: 1695909820709526742}
     WorldId: zephyr-heights
@@ -5671,7 +5670,7 @@ MonoBehaviour:
     WorldId: zephyr-heights
     LocationId: adv-concord-tower-14-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3369812122020677142}
     Trigger: {fileID: 8376154857653125662}
     WorldId: zephyr-heights
@@ -47664,11 +47663,11 @@ Transform:
   m_GameObject: {fileID: 7776672663681366056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8957035673173398324}
+  m_Father: {fileID: 3510113897641692047}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5388765037534182025
 SpriteRenderer:
@@ -51931,7 +51930,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8804186423213817672}
   m_Father: {fileID: 8957035673173398324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &9204781893566596614

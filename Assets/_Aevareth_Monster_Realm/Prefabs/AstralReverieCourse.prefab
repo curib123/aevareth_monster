@@ -7451,11 +7451,11 @@ Transform:
   m_GameObject: {fileID: 1048752989073505492}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4978260870819830228}
+  m_Father: {fileID: 8070040736126762691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2277399219768361469
 SpriteRenderer:
@@ -38143,7 +38143,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1236998725661657529}
   m_Father: {fileID: 4978260870819830228}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &1661780499544256563
@@ -64368,7 +64369,6 @@ Transform:
   - {fileID: 6962219282868054531}
   - {fileID: 5226265240410118307}
   - {fileID: 4771290737697176606}
-  - {fileID: 1236998725661657529}
   - {fileID: 2649989520747716193}
   - {fileID: 7261820993555650247}
   - {fileID: 938821594543567627}
@@ -64545,7 +64545,7 @@ MonoBehaviour:
   _camera: {fileID: 8070040736126762691}
   _layers:
   - Transform: {fileID: 1236998725661657529}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2253104183469533076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65217,7 +65217,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1680133275662891421}
     Trigger: {fileID: 3327258478620927121}
     WorldId: astral-reverie
@@ -65229,7 +65229,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5254011507108539921}
     Trigger: {fileID: 6784880883530212679}
     WorldId: astral-reverie
@@ -65271,7 +65271,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4145759102983171688}
     Trigger: {fileID: 5829614935412191387}
     WorldId: astral-reverie
@@ -65283,7 +65283,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3262802218505089785}
     Trigger: {fileID: 7845404186670822823}
     WorldId: astral-reverie
@@ -65301,7 +65301,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 9089605447515914244}
     Trigger: {fileID: 2490953768504345899}
     WorldId: astral-reverie
@@ -65451,7 +65451,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8555118271034378028}
     Trigger: {fileID: 7031131217321407602}
     WorldId: astral-reverie
@@ -65469,37 +65469,37 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-astral-reverie-act-vow-provenance-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7507179874124211701}
     Trigger: {fileID: 1613936596181168326}
     WorldId: astral-reverie
     LocationId: adv-astral-reverie-act-vow-provenance-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1058940332474302439}
     Trigger: {fileID: 550106538264283278}
     WorldId: astral-reverie
     LocationId: adv-astral-reverie-act-memory-refuge-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7869129966831704049}
     Trigger: {fileID: 4000709243710000296}
     WorldId: astral-reverie
     LocationId: adv-astral-reverie-act-memory-refuge-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 583697424444430945}
     Trigger: {fileID: 6442570738367181316}
     WorldId: astral-reverie
     LocationId: adv-astral-reverie-act-assembly-neighbor-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 672911839228087014}
     Trigger: {fileID: 6518620617164400249}
     WorldId: astral-reverie
     LocationId: adv-astral-reverie-act-assembly-neighbor-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5760061217063003230}
     Trigger: {fileID: 5940797650846944036}
     WorldId: astral-reverie
@@ -65649,7 +65649,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4523216704307390771}
     Trigger: {fileID: 796131874150045158}
     WorldId: astral-reverie
@@ -65661,7 +65661,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5151183139724951157}
     Trigger: {fileID: 7661565652150489308}
     WorldId: astral-reverie
@@ -65673,7 +65673,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5939006230887246480}
     Trigger: {fileID: 2179502295338444847}
     WorldId: astral-reverie
@@ -65685,7 +65685,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-concord-tower-10-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 86339630000277103}
     Trigger: {fileID: 7019901414487936103}
     WorldId: astral-reverie
@@ -65697,7 +65697,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-concord-tower-20-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1148135767897074832}
     Trigger: {fileID: 6951935458309192807}
     WorldId: astral-reverie
@@ -65709,7 +65709,7 @@ MonoBehaviour:
     WorldId: astral-reverie
     LocationId: adv-concord-superboss-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6166470046288745094}
     Trigger: {fileID: 3829337732208483341}
     WorldId: astral-reverie

@@ -34326,7 +34326,6 @@ Transform:
   - {fileID: 4747535985162574085}
   - {fileID: 3104909984306535018}
   - {fileID: 9124927779464257899}
-  - {fileID: 8419228730704193638}
   - {fileID: 5553512509882990229}
   - {fileID: 4058645828313691995}
   - {fileID: 2629797661320574641}
@@ -34492,7 +34491,7 @@ MonoBehaviour:
   _camera: {fileID: 1687180112083973131}
   _layers:
   - Transform: {fileID: 8419228730704193638}
-    Factor: {x: 1, y: 1}
+    Factor: {x: 0, y: 0}
 --- !u!114 &2456283548461543306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35117,7 +35116,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: trail-path-brook-wild-meadow-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 3499946522942129436}
     Trigger: {fileID: 489729382384106858}
     WorldId: umbral-hollow
@@ -35129,7 +35128,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: trail-path-bridge-wild-canopy-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 7212996481218683686}
     Trigger: {fileID: 6141277176656310749}
     WorldId: umbral-hollow
@@ -35171,7 +35170,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: trail-lorekeeper-wild-ruins-4
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2141262697000771281}
     Trigger: {fileID: 2980359540718349687}
     WorldId: umbral-hollow
@@ -35183,7 +35182,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: trail-path-rise-sentinel-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 997196912543264101}
     Trigger: {fileID: 1880771717342737254}
     WorldId: umbral-hollow
@@ -35201,7 +35200,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: trail-shrine-guardian-1
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8219113293298121238}
     Trigger: {fileID: 9115094938955473633}
     WorldId: umbral-hollow
@@ -35351,7 +35350,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-camp-sparring
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2140553372057569092}
     Trigger: {fileID: 8676248139937672226}
     WorldId: umbral-hollow
@@ -35369,37 +35368,37 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-umbral-hollow-act-civilian-names-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 1137486026848132669}
     Trigger: {fileID: 4292331999849639189}
     WorldId: umbral-hollow
     LocationId: adv-umbral-hollow-act-civilian-names-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2410395913375781997}
     Trigger: {fileID: 162831017973906050}
     WorldId: umbral-hollow
     LocationId: adv-umbral-hollow-act-answering-choir-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4963078620720648734}
     Trigger: {fileID: 2283929391192108690}
     WorldId: umbral-hollow
     LocationId: adv-umbral-hollow-act-answering-choir-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 863269254085547193}
     Trigger: {fileID: 8006687663799637733}
     WorldId: umbral-hollow
     LocationId: adv-umbral-hollow-act-refuge-exit-trial-a-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 5035033191673734828}
     Trigger: {fileID: 351656733276638465}
     WorldId: umbral-hollow
     LocationId: adv-umbral-hollow-act-refuge-exit-trial-b-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 2599350953922390136}
     Trigger: {fileID: 3543956027737322131}
     WorldId: umbral-hollow
@@ -35531,7 +35530,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-champion-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 6645499703329275973}
     Trigger: {fileID: 4787162894282267935}
     WorldId: umbral-hollow
@@ -35543,7 +35542,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-elite-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 132165581436905782}
     Trigger: {fileID: 2947512865008351490}
     WorldId: umbral-hollow
@@ -35555,7 +35554,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-legendary-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 627961456148133489}
     Trigger: {fileID: 325171341162602399}
     WorldId: umbral-hollow
@@ -35567,7 +35566,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-concord-tower-08-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 4822159560500214837}
     Trigger: {fileID: 5930537580235096477}
     WorldId: umbral-hollow
@@ -35579,7 +35578,7 @@ MonoBehaviour:
     WorldId: umbral-hollow
     LocationId: adv-concord-tower-18-camp
     AlternativeLocationId:
-    Identity: A Lantern Road Tender
+    Identity: shelter-tender
   - Visual: {fileID: 8673822869772628193}
     Trigger: {fileID: 4412780313905546089}
     WorldId: umbral-hollow
@@ -47017,11 +47016,11 @@ Transform:
   m_GameObject: {fileID: 6554561123283367906}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11}
   m_LocalScale: {x: 1.1816406, y: 1.1816406, z: 1.1816406}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2405323961172008282}
+  m_Father: {fileID: 1687180112083973131}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1849104116854947413
 SpriteRenderer:
@@ -61477,7 +61476,8 @@ Transform:
   m_LocalPosition: {x: -2.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8419228730704193638}
   m_Father: {fileID: 2405323961172008282}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &2614531884095273663

@@ -141,7 +141,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(portrait, Is.Not.Null, speaker + " needs a detailed portrait.");
                     var actor = actors.SingleOrDefault(a => a.Identity == identity && (a.LocationId == node.Id || a.AlternativeLocationId == node.Id));
                     Assert.That(actor.Visual, Is.Not.Null, node.Id + " needs its speaker's authored chibi avatar.");
-                    var visual = actor.Visual.GetComponent<SpriteRenderer>();
+                    var visual = actor.Visual.GetComponentInChildren<SpriteRenderer>(true);
                     Assert.That(visual != null ? visual.sprite : null, Is.Not.Null, node.Id);
                     Assert.That(visual.sprite, Is.Not.SameAs(portrait), node.Id + " must use distinct chibi and dialogue art.");
                     var expectedChibi = identity == "lira" ? "lira-platformer.png" : identity == "shelter-tender" ? "verdant-lantern-tender.png" : "verdant-platformer-npcs.png";
