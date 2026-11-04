@@ -196085,6 +196085,9 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: a8a3941d69007bb44a3832d4a4bbc207, type: 2}
     Template: {fileID: 1841713865321879013, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Venomfen Marsh.unity
+  - Map: {fileID: 11400000, guid: 245835c4d913b6f48bba72b49bc66de0, type: 2}
+    Template: {fileID: 2645441280629900366, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
+    ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Astral Reverie.unity
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}

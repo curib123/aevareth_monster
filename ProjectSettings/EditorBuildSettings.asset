@@ -53,6 +53,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Venomfen Marsh.unity
     guid: 12134f7fc5c5cd448a63e02708e1af59
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Astral Reverie.unity
+    guid: c364f9e7093c7c446923b01041e5b105
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
