@@ -196052,7 +196052,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3604ef66b5a14ad88d021aa1f4a432cb, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.WorldMapScreen
   _gildedCodex: {fileID: 36328600}
   _gildedSettings: {fileID: 506287803}
@@ -196064,6 +196064,9 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: eb8504cc185cfd447abb4587342d589e, type: 2}
     Template: {fileID: 5571109002682810660, guid: 620be9ee46893634498fc61046be2b7b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity
+  - Map: {fileID: 11400000, guid: ffef030fe3106c443a8c3a77e1f92b8d, type: 2}
+    Template: {fileID: 2889719112990100240, guid: 4c6a573a78e9de14ca2d61baf1db7913, type: 3}
+    ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfall Peaks.unity
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}

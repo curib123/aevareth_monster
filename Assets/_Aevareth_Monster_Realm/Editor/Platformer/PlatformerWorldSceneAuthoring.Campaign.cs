@@ -26,6 +26,9 @@ namespace Aevareth.Editor
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var initial = SceneManager.GetActiveScene();
+            if (SceneManager.sceneCount == 1 && string.IsNullOrEmpty(initial.path) && !initial.isDirty && initial.rootCount == 0)
+                EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
             if (!CampaignWorlds.Contains(id)) throw new InvalidOperationException("AEVARETH_AUTHOR_WORLD must select one successor world; Verdant is extended separately.");
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
