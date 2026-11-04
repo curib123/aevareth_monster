@@ -205,7 +205,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator GuardianVictoryUnlocksStoryWhileTheUnbuiltNextWorldRemainsUnavailable()
+        public IEnumerator GuardianVictoryUnlocksTheNextAuthoredWorldAndPreservesTheRevisitedCheckpoint()
         {
             // This fixture proves native unlock/revisit behavior, not a level-one boss balance claim.
             const int veteranLevel = 40;
@@ -238,20 +238,26 @@ namespace Aevareth.Tests.PlayMode
             }
             Assert.That(CurrentMapScreen().IsPlatformerOpen, Is.True);
             yield return OpenJourneyWorldSelection();
-            Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(water), Is.False);
-            string saved = File.ReadAllText(WorldPath);
-            Vector2 avatar = SceneComponent<WorldSelectionView>().AvatarPosition;
-            CurrentMapScreen().SelectWorld(water.Id);
-            yield return null;
-            Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.True);
-            Assert.That(CurrentMapScreen().IsSelectingWorld, Is.False);
-            Assert.That(SceneComponent<WorldSelectionView>().AvatarPosition, Is.EqualTo(avatar));
-            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved), "Unlocking story progress cannot enter an unbuilt world.");
-            Assert.That(WorldNodeStatus(grass), Is.EqualTo("CURRENT"));
+            Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(water), Is.True);
+            yield return EnterWorld(water.Id);
+            var waterCourse = ActiveCampaignCourse();
+            AssertCampaignCourseBindings(waterCourse, water);
+            var saved = new WorldSession(WorldPath);
+            Assert.That(saved.Progress.CurrentMapId, Is.EqualTo(water.Id));
+            Assert.That(saved.GetCurrentNode(water).Id, Is.EqualTo("arrival"));
+            Assert.That(saved.IsWorldUnlocked(water), Is.True);
+            yield return ChooseCampaignDestination(waterCourse, "Adventure");
             yield return EnterWorld(grass.Id);
+            var returned = ActiveCampaignCourse();
+            var motor = returned.GetComponentInChildren<PlatformerMotor>();
+            yield return WaitFor(() => motor.Grounded, "The revisited guardian checkpoint must settle on the Verdant course.");
+            Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, CampaignCheckpoint(returned, grass.Id, guardian.Id)), Is.LessThan(.2f));
             Assert.That(AppRoot.Instance.World.GetCurrentNode(CurrentMapScreen().CurrentMap).Id, Is.EqualTo(guardian.Id));
             Assert.That(CurrentMapScreen().IsModalOpen, Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.HasCompleted(grass.Id, guardian.Id), Is.True);
+            saved = new WorldSession(WorldPath);
+            Assert.That(saved.Progress.HasCompleted(grass.Id, guardian.Id), Is.True);
+            Assert.That(saved.IsWorldCompleted(grass), Is.True);
+            Assert.That(saved.GetCurrentNode(water).Id, Is.EqualTo("arrival"));
         }
 
         [UnityTest]

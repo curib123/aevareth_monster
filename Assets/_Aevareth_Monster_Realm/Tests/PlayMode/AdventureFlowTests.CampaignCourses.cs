@@ -1,0 +1,204 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator AllTenAtlasWorldsLoadIndependentCoursesAndResumeTheirSavedCheckpoints()
+        {
+            ValidationSession.RequireSafeStorage();
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            // Previously visited legacy locations isolate navigation from modern campaign unlock tests.
+            string positions = string.Join(",", RealmAdventureContent.WorldIds.Select(id =>
+                "{\"mapId\":\"" + id + "\",\"nodeId\":\"arrival\",\"facing\":0}"));
+            string completedArrivals = string.Join(",", RealmAdventureContent.WorldIds.Select(id => "\"" + id + "/arrival\""));
+            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[" + positions + "],\"completedNodes\":[" + completedArrivals + "]}");
+            yield return LoadScene(MapPath);
+            var session = AppRoot.Instance.World;
+            Assert.That(PostgameRules.IsLegacy(session.Progress), Is.True);
+            var courses = new HashSet<PlatformerAdventureView>();
+            Vector2 lastCheckpoint = default;
+            foreach (string worldId in RealmAdventureContent.WorldIds)
+            {
+                var map = WorldMaps().Single(candidate => candidate.Id == worldId);
+                yield return EnterWorld(worldId);
+                var course = ActiveCampaignCourse();
+                Assert.That(courses.Add(course), Is.True, "Each world loads its own authored course root: " + worldId);
+                AssertCampaignCourseBindings(course, map);
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                var body = CampaignPlayerBody(motor);
+                Vector2 checkpoint = CampaignCheckpoint(course, worldId, "arrival");
+                var screen = CurrentMapScreen();
+                try
+                {
+                    yield return WaitFor(() => motor.Grounded && screen.CanProcessPlatformerStory,
+                        "The " + worldId + " checkpoint must settle and accept course input.");
+                }
+                finally
+                {
+                    var dialogue = screen.GetComponentsInChildren<StoryDialogueView>(true).FirstOrDefault(view => view.IsOpen);
+                    TestContext.WriteLine("CAMPAIGN_CHECKPOINT world=" + worldId + "; body=" + body.position + "; checkpoint=" + checkpoint +
+                        "; velocity=" + body.linearVelocity + "; grounded=" + motor.Grounded + "; process=" + screen.CanProcessPlatformerStory +
+                        "; modal=" + screen.IsModalOpen + "; loading=" + screen.IsLoading + "; travelling=" + screen.IsTravelling +
+                        "; scale=" + Time.timeScale + "; dialogue=" + (dialogue != null ? dialogue.CurrentText : "closed"));
+                }
+                Assert.That(Vector2.Distance(body.position, checkpoint), Is.LessThan(.2f), worldId + " restores its own physical checkpoint.");
+                InputSystem.QueueStateEvent(_keyboard, new KeyboardState()); yield return null;
+                float before = body.position.x;
+                InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.RightArrow));yield return null;
+                for (int frame = 0; frame < 6; frame++) yield return new WaitForFixedUpdate();
+                InputSystem.QueueStateEvent(_keyboard, new KeyboardState()); yield return null;
+                yield return new WaitForFixedUpdate();
+                Assert.That(body.position.x, Is.GreaterThan(before + .1f), worldId + " uses the live platformer motor and keyboard input.");
+                Vector3 visible = course.CourseCamera.WorldToViewportPoint(body.GetComponent<Collider2D>().bounds.center);
+                Assert.That(visible.x, Is.InRange(0f, 1f));Assert.That(visible.y, Is.InRange(0f, 1f));
+                Assert.That(session.Progress.GetCurrentNodeId(worldId), Is.EqualTo("arrival"));
+                yield return ChooseCampaignDestination(course, "Adventure");
+                Assert.That(CurrentMapScreen().IsWorldSelectionOpen, Is.True);
+                Assert.That(course.gameObject.activeInHierarchy, Is.False);
+                Assert.That(CurrentMapScreen().GetComponent<Canvas>().worldCamera, Is.Not.SameAs(course.CourseCamera));
+                yield return EnterWorld(worldId);
+                Assert.That(ActiveCampaignCourse(), Is.SameAs(course), "Atlas re-entry reuses the correct cached course.");
+                yield return WaitFor(() => motor.Grounded, worldId + " must settle after Atlas re-entry.");
+                Assert.That(Vector2.Distance(body.position, checkpoint), Is.LessThan(.2f), "Atlas re-entry restores the saved checkpoint.");
+                AssertCampaignCourseBindings(course, map);
+                lastCheckpoint = checkpoint;
+                yield return ChooseCampaignDestination(course, worldId == RealmAdventureContent.WorldIds.Last() ? "Home" : "Adventure");
+            }
+            Assert.That(courses.Count, Is.EqualTo(10));
+            string lastWorld = RealmAdventureContent.WorldIds.Last();
+            yield return WaitForScene(HomePath);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(lastWorld));
+            yield return Click(FindButton("ExploreButton"));yield return WaitForScene(MapPath);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CurrentMap.Id == lastWorld,
+                "Home continuation must reopen the saved world's authored course.");
+            var resumed = ActiveCampaignCourse();
+            AssertCampaignCourseBindings(resumed, CurrentMapScreen().CurrentMap);
+            var resumedMotor = resumed.GetComponentInChildren<PlatformerMotor>();
+            yield return WaitFor(() => resumedMotor.Grounded, "The Home continuation checkpoint must settle.");
+            Assert.That(Vector2.Distance(CampaignPlayerBody(resumedMotor).position, lastCheckpoint), Is.LessThan(.2f));
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(lastWorld), Is.EqualTo("arrival"));
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator TideglassLateWildVictoryReturnsToLiveCoursePositionWithCoveredScenery()
+        {
+            ValidationSession.RequireSafeStorage();
+            // A trained legacy companion isolates the native course/battle return from campaign balance and unlock gates.
+            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"tideglass-coast\",\"currentNodes\":[{\"mapId\":\"tideglass-coast\",\"nodeId\":\"arrival\",\"facing\":0}]," +
+                "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
+            yield return OpenMap();
+            var map = CurrentMapScreen().CurrentMap;
+            Assert.That(map.Id, Is.EqualTo("tideglass-coast"));
+            var wild = map.Nodes.Single(node => node.Id == "wild-ruins");
+            CompleteRequirements(map, wild, new HashSet<string>());
+            var world = AppRoot.Instance.World;
+            Assert.That(world.TryBeginPlatformerTravel(map, wild.Id), Is.True, world.LastError);
+            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
+            yield return ReloadExploration();
+            var course = ActiveCampaignCourse();
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(candidate => candidate.Matches(map.Id, wild.Id));
+            Assert.That(point.transform.position.x, Is.GreaterThan(50f), "The fixture must exercise scenery far east of its authored spawn.");
+            AssertCampaignSceneryCoversViewport(course);
+            yield return ReachCourseLocation(wild);
+            float expectedX = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>()).position.x;
+            Assert.That(Mathf.Abs(expectedX - CampaignCheckpoint(course, map.Id, wild.Id).x), Is.GreaterThan(.3f),
+                "Battle return must distinguish the live encounter position from its authored checkpoint.");
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
+            yield return FinishStorySection();yield return WaitForScene(BattlePath);
+            yield return WinCurrentBattle();yield return FinishResultProgression();
+            yield return Click(FindButton("BattleReturnButton"));yield return WaitForScene(MapPath);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "Victory must reopen the saved Tideglass course.");
+            yield return new WaitForSecondsRealtime(.8f);
+            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(MapPath), "Returning inside the wild trigger must not reopen battle.");
+            Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
+            var returned = ActiveCampaignCourse();
+            AssertCampaignCourseBindings(returned, CurrentMapScreen().CurrentMap);
+            Assert.That(CampaignPlayerBody(returned.GetComponentInChildren<PlatformerMotor>()).position.x, Is.EqualTo(expectedX).Within(.1f),
+                "Victory returns to the live battle-entry position, not the checkpoint or course spawn.");
+            AssertCampaignSceneryCoversViewport(returned);
+            var saved = new WorldSession(WorldPath);
+            Assert.That(saved.Progress.CurrentMapId, Is.EqualTo(map.Id));
+            Assert.That(saved.GetCurrentNode(map).Id, Is.EqualTo(wild.Id));
+            yield return UiAuditRecorder.Capture("tideglass-late-wild-victory-return");
+        }
+
+        private static void AssertCampaignSceneryCoversViewport(PlatformerAdventureView course)
+        {
+            var background = course.GetComponentsInChildren<SpriteRenderer>().Single(renderer => renderer.name == "World Distant Scenery");
+            Assert.That(background.enabled && background.gameObject.activeInHierarchy, Is.True);
+            var camera = course.CourseCamera;
+            float depth = background.transform.position.z - camera.transform.position.z;
+            Vector3 lower = camera.ViewportToWorldPoint(new Vector3(0f, 0f, depth));
+            Vector3 upper = camera.ViewportToWorldPoint(new Vector3(1f, 1f, depth));
+            Bounds bounds = background.bounds;
+            Assert.That(bounds.min.x, Is.LessThanOrEqualTo(lower.x + .02f), "Distant scenery covers the viewport's west edge.");
+            Assert.That(bounds.max.x, Is.GreaterThanOrEqualTo(upper.x - .02f), "Distant scenery covers the viewport's east edge.");
+            Assert.That(bounds.min.y, Is.LessThanOrEqualTo(lower.y + .02f), "Distant scenery covers the viewport's lower edge.");
+            Assert.That(bounds.max.y, Is.GreaterThanOrEqualTo(upper.y - .02f), "Distant scenery covers the viewport's upper edge.");
+        }
+
+        private static PlatformerAdventureView ActiveCampaignCourse() =>
+            Resources.FindObjectsOfTypeAll<PlatformerAdventureView>().Single(course =>
+                course.gameObject.scene == SceneManager.GetActiveScene() && course.gameObject.activeInHierarchy);
+
+        private static void AssertCampaignCourseBindings(PlatformerAdventureView course, MapDefinition map)
+        {
+            var screen = CurrentMapScreen();
+            Assert.That(screen.IsPlatformerOpen, Is.True);
+            Assert.That(screen.CurrentMap.Id, Is.EqualTo(map.Id));
+            Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.EqualTo(map.Id));
+            Assert.That(course.CourseCamera.isActiveAndEnabled, Is.True);
+            Assert.That(course.CourseCamera.transform.IsChildOf(course.transform), Is.True);
+            Assert.That(screen.GetComponent<Canvas>().worldCamera, Is.SameAs(course.CourseCamera));
+            Assert.That(course.GetComponentsInChildren<PlatformerMotor>().Length, Is.EqualTo(1));
+            Assert.That(course.GetComponentsInChildren<PlatformerTouchControls>().Single().isActiveAndEnabled, Is.True);
+            Assert.That(course.GetComponent<PlatformerRespawn>(), Is.Not.Null);
+            Assert.That(course.GetComponentsInChildren<PlatformerStoryPoint>(true).Length, Is.GreaterThan(1));
+            foreach (var node in map.Nodes) Assert.That(course.SupportsLocation(map.Id, node.Id), Is.True, map.Id + "/" + node.Id);
+            var hud = course.GetComponentsInChildren<Canvas>().Single(canvas => canvas.name == "Platformer HUD");
+            Assert.That(hud.isActiveAndEnabled, Is.True);
+            if (hud.renderMode != RenderMode.ScreenSpaceOverlay) Assert.That(hud.worldCamera, Is.SameAs(course.CourseCamera));
+            Assert.That(hud.GetComponentsInChildren<Text>().Any(text => text.text == map.DisplayName), Is.True,
+                "The active HUD names the world bound to this course.");
+        }
+
+        private static Rigidbody2D CampaignPlayerBody(PlatformerMotor motor) =>
+            (Rigidbody2D)typeof(PlatformerMotor).GetField("_body", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(motor)
+                ?? motor.GetComponent<Rigidbody2D>();
+
+        private static Vector2 CampaignCheckpoint(PlatformerAdventureView course, string worldId, string nodeId)
+        {
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(candidate => candidate.Matches(worldId, nodeId));
+            var checkpoint = (Transform)typeof(PlatformerStoryPoint).GetField("_checkpoint", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(point);
+            Assert.That(checkpoint.IsChildOf(course.transform), Is.True, "The checkpoint must belong to this world's course.");
+            return checkpoint.position;
+        }
+
+        private IEnumerator ChooseCampaignDestination(PlatformerAdventureView course, string destination)
+        {
+            var buttons = course.GetComponentsInChildren<Button>(true);
+            yield return Click(buttons.Single(button => button.name == "Pause Button"));
+            var action = buttons.Single(button => button.name == destination);
+            yield return WaitForRaycastDepth(action);
+            yield return Click(action);
+            if (destination == "Adventure") yield return WaitFor(() => CurrentMapScreen().IsWorldSelectionOpen,
+                "The course pause action must return to the Atlas.");
+        }
+    }
+}

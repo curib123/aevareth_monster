@@ -43,7 +43,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(restored.Progress.Coins, Is.EqualTo(earned));
         }
 
-        [UnityTest] public IEnumerator UnsupportedOptionalNodeRetainsItsDomainCompletionAndReward()
+        [UnityTest] public IEnumerator AuthoredOptionalNodeRestoresItsCheckpointAndRetainsItsOneTimeReward()
         {
             yield return LoadScene(MapPath);
             var map = CurrentMapScreen().CurrentMap;
@@ -62,7 +62,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(earned, Is.EqualTo(coins + traveler.RewardCoins));
             Assert.That(world.CompleteNode(map, traveler), Is.True, world.LastError);
             Assert.That(world.Progress.Coins, Is.EqualTo(earned));
-            Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(map), Is.False);
+            Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(map), Is.True);
+            world.RequestExplorationReturn();
+            yield return LoadScene(MapPath);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The authored optional location must reopen its saved course.");
+            var course = ActiveCampaignCourse();
+            AssertCampaignCourseBindings(course, map);
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            yield return WaitFor(() => motor.Grounded, "The traveler checkpoint must settle on its authored platform.");
+            Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, CampaignCheckpoint(course, map.Id, traveler.Id)), Is.LessThan(.2f));
             var restored = new Aevareth.Adventure.WorldSession(WorldPath);
             Assert.That(restored.GetCurrentNode(map).Id, Is.EqualTo(traveler.Id));
             Assert.That(restored.Progress.HasCompleted(map.Id, traveler.Id), Is.True);
