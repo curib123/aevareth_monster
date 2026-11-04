@@ -121,6 +121,29 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Aevareth/Project/Polish Campaign Labels")]
+        public static void PolishCampaignLabels()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string id in CampaignWorlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
+                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    if (course.transform.Find(CampaignMarker) == null) throw new InvalidOperationException("Only campaign-authored labels can be updated: " + id);
+                    PolishCampaignActorLabels(course.GetComponent<PlatformerAdventureView>(), map);
+                    VerifyCampaignCourse(course, map);
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save the course labels: " + id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         private static void BuildCampaignCourse(GameObject course, MapDefinition map)
         {
             var motor = course.GetComponentInChildren<PlatformerMotor>(true);
@@ -297,6 +320,7 @@ namespace Aevareth.Editor
             }
             fields.ApplyModifiedPropertiesWithoutUndo();
             NormalizeCampaignActorIdentities(course, map);
+            PolishCampaignActorLabels(course, map);
         }
 
         private static string CampaignActorIdentity(string speaker)
@@ -368,13 +392,58 @@ namespace Aevareth.Editor
                 }
             }
             var labelObject = new GameObject("Location Label", typeof(TextMesh));labelObject.transform.SetParent(visual.transform, false);
-            labelObject.transform.localPosition = new Vector3(0, height + .15f, 0);
-            var text = labelObject.GetComponent<TextMesh>();string caption = string.IsNullOrWhiteSpace(node.Title) ? node.Id : node.Title;
-            text.text = caption.Length > 28 ? caption.Substring(0, 25) + "..." : caption;
-            text.font = theme != null ? theme.Body : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = 40;text.characterSize = .1f;text.anchor = TextAnchor.LowerCenter;text.alignment = TextAlignment.Center;
-            text.color = new Color(.97f, .93f, .78f);var labelRenderer = text.GetComponent<MeshRenderer>();labelRenderer.sharedMaterial = text.font.material;labelRenderer.sortingOrder = 6;
+            labelObject.transform.localPosition = new Vector3(-.45f, height + .15f, 0);
+            labelObject.GetComponent<TextMesh>().font = theme != null ? theme.Body : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             return visual;
+        }
+
+        private static void PolishCampaignActorLabels(PlatformerAdventureView course, MapDefinition map)
+        {
+            var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+            for (int i = 0; i < actors.arraySize; i++)
+            {
+                var actor = actors.GetArrayElementAtIndex(i);
+                var visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
+                if (actor.FindPropertyRelative("WorldId").stringValue != map.Id || visual == null || !visual.name.StartsWith("Course Visual - ", StringComparison.Ordinal)) continue;
+                string location = actor.FindPropertyRelative("LocationId").stringValue;
+                var node = map.Nodes.Single(item => item.Id == location);
+                var label = visual.transform.Find("Location Label")?.GetComponent<TextMesh>();
+                if (label == null || label.font == null) throw new InvalidOperationException("Preserve the generated label binding: " + location);
+                label.text = CampaignWrappedCaption(string.IsNullOrWhiteSpace(node.Title) ? node.Id : node.Title);
+                label.fontSize = 40;label.characterSize = .045f;label.fontStyle = FontStyle.Bold;
+                label.anchor = TextAnchor.LowerCenter;label.alignment = TextAlignment.Center;label.color = new Color(.97f, .93f, .78f);
+                var position = label.transform.localPosition;position.x = -.45f;position.y = Mathf.Max(2.2f, position.y);label.transform.localPosition = position;
+                var renderer = label.GetComponent<MeshRenderer>();renderer.sharedMaterial = label.font.material;renderer.sortingOrder = 6;
+                var shadow = visual.transform.Find("Location Label Shadow")?.GetComponent<TextMesh>();
+                if (shadow == null)
+                {
+                    var go = new GameObject("Location Label Shadow", typeof(TextMesh));go.transform.SetParent(visual.transform, false);
+                    shadow = go.GetComponent<TextMesh>();
+                }
+                shadow.transform.localPosition = position + new Vector3(.018f, -.018f, .01f);
+                shadow.transform.localRotation = label.transform.localRotation;shadow.transform.localScale = label.transform.localScale;
+                shadow.text = label.text;shadow.font = label.font;shadow.fontSize = label.fontSize;
+                shadow.characterSize = label.characterSize;shadow.fontStyle = label.fontStyle;shadow.anchor = label.anchor;shadow.alignment = label.alignment;
+                shadow.color = new Color(.025f, .06f, .07f, .9f);
+                var shadowRenderer = shadow.GetComponent<MeshRenderer>();shadowRenderer.sharedMaterial = label.font.material;
+                shadowRenderer.sortingLayerID = renderer.sortingLayerID;shadowRenderer.sortingOrder = 5;
+            }
+        }
+
+        private static string CampaignWrappedCaption(string caption)
+        {
+            string remaining = string.Join(" ", caption.Split(new[] { ' ', '\r', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+            var lines = new List<string>(2);
+            for (int line = 0; line < 2 && remaining.Length > 0; line++)
+            {
+                if (remaining.Length <= 16) { lines.Add(remaining);break; }
+                int limit = line == 0 ? 16 : 13;
+                int split = remaining.LastIndexOf(' ', limit);
+                if (split < 1) split = limit;
+                lines.Add(remaining.Substring(0, split).TrimEnd() + (line == 1 ? "..." : string.Empty));
+                remaining = remaining.Substring(split).TrimStart();
+            }
+            return string.Join("\n", lines);
         }
 
         private static Sprite CampaignNpcSprite(string speaker)

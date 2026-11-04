@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.Editor
+{
+    /// <summary>Renders saved campaign courses in disposable Editor preview scenes without advancing a journey.</summary>
+    public static class PlatformerCampaignPreview
+    {
+        private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
+        private const int Width = 480, Height = 900;
+        private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        [Serializable] private sealed class Shot
+        {
+            public string WorldId, ScenePath, LocationId, ImagePath;
+            public Vector3 CameraPosition;
+            public string HudTitle, HudObjective;
+        }
+
+        [Serializable] private sealed class Receipt
+        {
+            public string Evidence = "Native EditMode camera previews of saved course scenes and HUD; authored visibility, no gameplay progression, PlayMode, device or save verification.";
+            public string UnityVersion, TestSession, CapturedUtc;
+            public int Width = PlatformerCampaignPreview.Width, Height = PlatformerCampaignPreview.Height;
+            public Shot[] Shots;
+        }
+
+        public static void Capture()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION to capture campaign previews.");
+            string session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
+            JourneySavePaths.ResolveDirectory(session);
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs/CampaignCompletion/Previews"));
+            Directory.CreateDirectory(output);
+            var shots = new List<Shot>();
+            var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+            try
+            {
+                var owner = atlas.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                var entries = new SerializedObject(owner).FindProperty("_courseScenes");
+                var catalog = RealmAdventureCatalog.Load();
+                if (catalog == null || entries.arraySize != RealmAdventureContent.WorldIds.Length)
+                    throw new InvalidOperationException("All ten authored campaign courses and their canonical story catalog are required.");
+                foreach (string worldId in RealmAdventureContent.WorldIds)
+                {
+                    var matches = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex)
+                        .Where(entry => (entry.FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id == worldId).ToArray();
+                    if (matches.Length != 1) throw new InvalidOperationException("Register exactly one independent course for " + worldId);
+                    var map = (MapDefinition)matches[0].FindPropertyRelative("Map").objectReferenceValue;
+                    string scenePath = matches[0].FindPropertyRelative("ScenePath").stringValue;
+                    if (!EditorBuildSettings.scenes.Any(scene => scene.enabled && scene.path == scenePath))
+                        throw new InvalidOperationException("The registered course must be enabled in Build Settings: " + scenePath);
+                    var chapter = catalog.Chapters.Single(item => item.MapId == worldId);
+                    string middle = catalog.FindActivity(chapter.MainActivityIds[chapter.MainActivityIds.Length / 2]).NodeId;
+                    shots.Add(CaptureShot(map, scenePath, "arrival", "arrival", output));
+                    shots.Add(CaptureShot(map, scenePath, middle, "main", output));
+                }
+                // Repeat the first entry after the other renders so the receipt uses a warmed renderer.
+                var firstMap = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + RealmAdventureContent.WorldIds[0] + ".asset");
+                shots[0] = CaptureShot(firstMap, shots[0].ScenePath, "arrival", "arrival", output);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+            File.WriteAllText(Path.Combine(output, "receipt.json"), JsonUtility.ToJson(new Receipt
+            {
+                UnityVersion = Application.unityVersion, TestSession = session,
+                CapturedUtc = DateTime.UtcNow.ToString("O"), Shots = shots.ToArray()
+            }, true));
+            Debug.Log("CAMPAIGN_PREVIEWS_CAPTURED: " + shots.Count + " native camera images at " + output);
+        }
+
+        private static Shot CaptureShot(MapDefinition map, string scenePath, string locationId, string label, string output)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(scenePath);
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var fields = new SerializedObject(course);
+                if (!string.IsNullOrEmpty(fields.FindProperty("_placeholderWorldId").stringValue) || !course.SupportsLocation(map.Id, locationId))
+                    throw new InvalidOperationException("Capture requires an authored checkpoint, not a placeholder: " + map.Id + "/" + locationId);
+                var authoredText = course.GetComponentsInChildren<Text>(true).ToDictionary(text => text, text => text.text);
+                course.gameObject.SetActive(true);
+                foreach (var text in authoredText) text.Key.text = text.Value;
+                var pause = fields.FindProperty("_pauseRoot").objectReferenceValue as GameObject;
+                if (pause != null) pause.SetActive(false);
+                var camera = course.CourseCamera;
+                var follow = camera != null ? camera.GetComponent<PlatformerCamera>() : null;
+                var canvas = course.GetComponentsInChildren<Canvas>(true).Single(item => item.name == "Platformer HUD");
+                if (follow == null || canvas.GetComponent<CanvasScaler>() == null)
+                    throw new InvalidOperationException("The saved course camera and HUD are required: " + scenePath);
+                camera.scene = scene;
+                typeof(PlatformerCamera).GetField("_camera", PrivateInstance).SetValue(follow, camera);
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1f;
+                var parallax = course.GetComponentsInChildren<PlatformerParallax>(true);
+                foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("OnEnable", PrivateInstance).Invoke(layer, null);
+                var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, locationId));
+                if (!point.RestoreCheckpoint()) throw new InvalidOperationException("The saved checkpoint could not restore: " + map.Id + "/" + locationId);
+                string imagePath = Path.Combine(output, map.Id + "-" + label + ".png");
+                StartupSceneBuilder.RenderPreview(canvas, camera, Width, Height, imagePath, () =>
+                {
+                    follow.SnapToTarget();
+                    foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("LateUpdate", PrivateInstance).Invoke(layer, null);
+                    foreach (var safeArea in canvas.GetComponentsInChildren<AevarethSafeArea>(true))
+                        typeof(AevarethSafeArea).GetMethod("Apply", PrivateInstance).Invoke(safeArea, null);
+                });
+                var objective = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
+                var objectiveFields = objective != null ? new SerializedObject(objective) : null;
+                return new Shot
+                {
+                    WorldId = map.Id, ScenePath = scenePath, LocationId = locationId,
+                    ImagePath = imagePath, CameraPosition = camera.transform.position,
+                    HudTitle = (objectiveFields?.FindProperty("_worldName").objectReferenceValue as Text)?.text,
+                    HudObjective = (objectiveFields?.FindProperty("_objective").objectReferenceValue as Text)?.text
+                };
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+    }
+}
