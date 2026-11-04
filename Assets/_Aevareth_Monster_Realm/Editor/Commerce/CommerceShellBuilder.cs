@@ -43,7 +43,7 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("Could not author the replacement commerce controls.");
                 title.alignment = TextAnchor.MiddleLeft;
                 AddCommerceTitleBacking(page, title, theme);
-                var toggleIcon = CommerceUi.Art("Commerce Switch Icon", toggle.transform, shopIcon, .06f, .17f, .32f, .83f);
+                var toggleIcon = CommerceUi.Art("Commerce Switch Icon", toggle.transform, shopIcon, .04f, .13f, .32f, .87f);
                 CommerceUi.Region(toggle.GetComponentInChildren<Text>(true).rectTransform, .35f, .08f, .98f, .92f);
                 data.FindProperty("_switchIcon").objectReferenceValue = toggleIcon;
                 data.FindProperty("_shopIcon").objectReferenceValue = shopIcon;
@@ -411,7 +411,7 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The commerce header has already been authored; preserve its existing styling.");
                 var backdrop=CommerceUi.Surface("Commerce Title Backing",page,theme,.045f,.82f,.52f,.90f);
                 backdrop.raycastTarget=false;backdrop.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
-                var icon=CommerceUi.Art("Commerce Switch Icon",button.transform,shopIcon,.045f,.20f,.31f,.80f);
+                var icon=CommerceUi.Art("Commerce Switch Icon",button.transform,shopIcon,.04f,.13f,.32f,.87f);
                 FitInventoryShopHeader(title,button,backdrop.rectTransform,icon,label);
                 iconField.objectReferenceValue=icon;shopField.objectReferenceValue=shopIcon;inventoryField.objectReferenceValue=inventoryIcon;
                 data.ApplyModifiedPropertiesWithoutUndo();
@@ -444,7 +444,7 @@ namespace Aevareth.Editor
                 if(HeaderRegionMatches(title.rectTransform,.055f,.82f,.52f,.90f)&&
                    HeaderRegionMatches((RectTransform)button.transform,.54f,.82f,.82f,.90f)&&
                    HeaderRegionMatches(backdrop,.045f,.82f,.52f,.90f)&&
-                   HeaderRegionMatches(icon.rectTransform,.045f,.20f,.31f,.80f)&&
+                   HeaderRegionMatches(icon.rectTransform,.04f,.13f,.32f,.87f)&&
                    HeaderRegionMatches(label.rectTransform,.33f,.08f,.98f,.92f))return;
                 FitInventoryShopHeader(title,button,backdrop,icon,label);
                 if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("The shared commerce prefab could not be saved.");
@@ -461,7 +461,7 @@ namespace Aevareth.Editor
             CommerceUi.Region(title.rectTransform,.055f,.82f,.52f,.90f);
             CommerceUi.Region((RectTransform)button.transform,.54f,.82f,.82f,.90f);
             CommerceUi.Region(backdrop,.045f,.82f,.52f,.90f);
-            CommerceUi.Region(icon.rectTransform,.045f,.20f,.31f,.80f);
+            CommerceUi.Region(icon.rectTransform,.04f,.13f,.32f,.87f);
             CommerceUi.Region(label.rectTransform,.33f,.08f,.98f,.92f);
         }
 

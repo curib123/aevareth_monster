@@ -120,7 +120,7 @@ namespace Aevareth.Editor
                 var icon = icons.GetArrayElementAtIndex(i).objectReferenceValue as Graphic;
                 if (icon == null || !(icon.transform.parent is RectTransform medallion))
                     throw new InvalidOperationException("A gilded navigation icon or medallion is missing.");
-                SanctuaryUi.Region(medallion, .33f, .23f, .67f, .77f);
+                SanctuaryUi.Region(medallion, .14f, .10f, .86f, .90f);
             }
         }
     }
