@@ -171,7 +171,7 @@ namespace Aevareth.Editor
             fields.ApplyModifiedPropertiesWithoutUndo();
             var page=(RectTransform)fields.FindProperty("_page").objectReferenceValue;
             var title=(Text)fields.FindProperty("_title").objectReferenceValue;
-            CommerceUi.Region(title.rectTransform,.09f,.85f,.91f,.91f);InventoryBoldText(title,68,60);
+            CommerceUi.Region(title.rectTransform,.09f,.85f,.91f,.91f);BoldCommerceText(title,68,60);
             foreach(string suffix in new[]{" Left"," Right"," Diamond"})
             {
                 var divider=(RectTransform)page.Find("Inventory Title Divider"+suffix);
@@ -183,22 +183,22 @@ namespace Aevareth.Editor
             var tile=(Button)fields.FindProperty("_productTemplate").objectReferenceValue;
             CommerceUi.Region((RectTransform)tile.transform.Find("Product Artwork"),.08f,.41f,.92f,.99f);
             var prism=tile.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null)CommerceUi.Region((RectTransform)prism.transform,.08f,.41f,.92f,.99f);
-            var name=tile.transform.Find("Product Name").GetComponent<Text>();CommerceUi.Region(name.rectTransform,.02f,.18f,.98f,.395f);InventoryBoldText(name,42,34);
-            var count=tile.transform.Find("Product State").GetComponent<Text>();CommerceUi.Region(count.rectTransform,.04f,.045f,.96f,.18f);InventoryBoldText(count,36,30);
+            var name=tile.transform.Find("Product Name").GetComponent<Text>();CommerceUi.Region(name.rectTransform,.02f,.18f,.98f,.395f);BoldCommerceText(name,42,34);
+            var count=tile.transform.Find("Product State").GetComponent<Text>();CommerceUi.Region(count.rectTransform,.04f,.045f,.96f,.18f);BoldCommerceText(count,36,30);
 
             var sheet=(RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue;
             void Place(string name,float l,float b,float r,float t)=>CommerceUi.Region((RectTransform)sheet.Find(name),l,b,r,t);
-            Place("Detail Name",.06f,.89f,.94f,.975f);InventoryBoldText(sheet.Find("Detail Name").GetComponent<Text>(),56,48);
+            Place("Detail Name",.06f,.89f,.94f,.975f);BoldCommerceText(sheet.Find("Detail Name").GetComponent<Text>(),56,48);
             Place("Detail Artwork",.10f,.49f,.90f,.84f);
             var detailPrism=sheet.GetComponentInChildren<PrismIconGraphic>(true);if(detailPrism!=null)CommerceUi.Region((RectTransform)detailPrism.transform,.10f,.49f,.90f,.84f);
             Place("Item Effect Scroll",.075f,.365f,.925f,.475f);
             var description=sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>(true);description.fontSize=34;
             FitInventoryOwnedCount(sheet,CommerceUiTheme.Load());
             Place("Battle Item Guidance",.075f,.205f,.925f,.255f);sheet.Find("Battle Item Guidance").GetComponent<Text>().fontSize=30;
-            Place("Inventory Modal Status",.075f,.14f,.925f,.195f);InventoryBoldText(sheet.Find("Inventory Modal Status").GetComponent<Text>(),24,20);
+            Place("Inventory Modal Status",.075f,.14f,.925f,.195f);BoldCommerceText(sheet.Find("Inventory Modal Status").GetComponent<Text>(),24,20);
             Place("Inventory Close Bounds",.06f,.04f,.48f,.135f);Place("Inventory Target Back Bounds",.06f,.04f,.94f,.135f);
             Place("Close Inventory Item",.06f,.04f,.48f,.135f);Place("Choose Item Target",.52f,.04f,.94f,.135f);
-            foreach(string button in new[]{"Close Inventory Item","Choose Item Target"})InventoryBoldText(sheet.Find(button).GetComponentInChildren<Text>(true),40,34);
+            foreach(string button in new[]{"Close Inventory Item","Choose Item Target"})BoldCommerceText(sheet.Find(button).GetComponentInChildren<Text>(true),40,34);
             Place("Owned Item Targets",.06f,.205f,.94f,.84f);
             var target=(Button)fields.FindProperty("_targetTemplate").objectReferenceValue;
             target.GetComponentInChildren<Text>(true).fontSize=34;
@@ -206,7 +206,7 @@ namespace Aevareth.Editor
             foreach(var text in sheet.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
         }
 
-        private static void InventoryBoldText(Text text,int maximum,int minimum)
+        private static void BoldCommerceText(Text text,int maximum,int minimum)
         {
             text.fontSize=maximum;text.fontStyle=FontStyle.Bold;text.resizeTextForBestFit=true;
             text.resizeTextMinSize=minimum;text.resizeTextMaxSize=maximum;

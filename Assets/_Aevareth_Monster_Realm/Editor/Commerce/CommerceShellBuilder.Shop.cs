@@ -111,6 +111,74 @@ namespace Aevareth.Editor
             var price=tile.transform.Find("Product Price").GetComponent<Text>();
             CommerceUi.Region(price.rectTransform,.43f,.095f,.77f,.26f);price.fontStyle=FontStyle.Bold;price.resizeTextForBestFit=true;price.resizeTextMinSize=28;price.resizeTextMaxSize=36;
             CommerceUi.Region((RectTransform)tile.transform.Find("Product Coin"),.29f,.115f,.41f,.245f);
+            MaximizeShopPresentation(shop);
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Maximize Shop Space and Text")]
+        public static void MaximizeCleanShop()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();Guard(allowScopedSession:true);
+            if(!Application.isBatchMode||!JourneySavePaths.IsTestSession)throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var root=PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var shop=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null).DedicatedShop;
+                if(!shop.UsesUnifiedShop)throw new InvalidOperationException("Author the dedicated Shop first.");
+                MaximizeShopPresentation(shop);
+                if(PrefabUtility.SaveAsPrefabAsset(root,PrefabPath)==null)throw new InvalidOperationException("Could not save the Shop spacing and text.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void MaximizeShopPresentation(InventoryShopView shop)
+        {
+            var fields=new SerializedObject(shop);
+            fields.FindProperty("_shopTileAspect").floatValue=1.35f;
+            fields.FindProperty("_shopModalSize").vector2Value=new Vector2(960,1120);
+            fields.FindProperty("_productGap").floatValue=16f;
+            fields.FindProperty("_listLeft").floatValue=.035f;fields.FindProperty("_listRight").floatValue=.94f;
+            fields.FindProperty("_listBottom").floatValue=.136f;fields.FindProperty("_shopListTop").floatValue=.815f;
+            fields.FindProperty("_inventoryListTop").floatValue=.815f;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            var page=(RectTransform)fields.FindProperty("_page").objectReferenceValue;
+            var title=(Text)fields.FindProperty("_title").objectReferenceValue;
+            CommerceUi.Region(title.rectTransform,.09f,.85f,.91f,.91f);BoldCommerceText(title,68,60);
+            foreach(string suffix in new[]{" Left"," Right"," Diamond"})
+            {
+                var divider=(RectTransform)page.Find("Shop Title Divider"+suffix);
+                divider.anchorMin=new Vector2(divider.anchorMin.x,.843f);divider.anchorMax=new Vector2(divider.anchorMax.x,.843f);
+            }
+            CommerceUi.Region((RectTransform)((GameObject)fields.FindProperty("_shopBackdrop").objectReferenceValue).transform,.015f,.124f,.985f,.826f);
+            var scroll=(ScrollRect)fields.FindProperty("_scroll").objectReferenceValue;
+            CommerceUi.Region((RectTransform)scroll.verticalScrollbar.transform,.957f,.136f,.969f,.815f);
+            var tile=(Button)fields.FindProperty("_productTemplate").objectReferenceValue;
+            foreach(string child in new[]{"Product Artwork","Product Artwork Bounds"})CommerceUi.Region((RectTransform)tile.transform.Find(child),.08f,.475f,.92f,.99f);
+            var prism=tile.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null)CommerceUi.Region((RectTransform)prism.transform,.08f,.475f,.92f,.99f);
+            var itemName=tile.transform.Find("Product Name").GetComponent<Text>();CommerceUi.Region(itemName.rectTransform,.02f,.27f,.98f,.46f);BoldCommerceText(itemName,42,34);
+            var price=tile.transform.Find("Product Price").GetComponent<Text>();CommerceUi.Region(price.rectTransform,.44f,.12f,.79f,.27f);BoldCommerceText(price,36,30);
+            CommerceUi.Region((RectTransform)tile.transform.Find("Product Coin"),.27f,.13f,.41f,.265f);
+            var state=tile.transform.Find("Product State").GetComponent<Text>();CommerceUi.Region(state.rectTransform,.025f,.02f,.975f,.12f);BoldCommerceText(state,26,22);
+
+            var sheet=(RectTransform)fields.FindProperty("_shopModalSheet").objectReferenceValue;
+            void Place(string child,float l,float b,float r,float t)=>CommerceUi.Region((RectTransform)sheet.Find(child),l,b,r,t);
+            Place("Detail Name",.06f,.89f,.94f,.975f);BoldCommerceText(sheet.Find("Detail Name").GetComponent<Text>(),56,48);
+            foreach(string child in new[]{"Detail Artwork","Detail Artwork Bounds","Monster Artwork Bounds"})Place(child,.10f,.49f,.90f,.84f);
+            var detailPrism=sheet.GetComponentInChildren<PrismIconGraphic>(true);if(detailPrism!=null)CommerceUi.Region((RectTransform)detailPrism.transform,.10f,.49f,.90f,.84f);
+            foreach(string child in new[]{"Item Effect Scroll","Item Description Bounds","Monster Description Bounds"})Place(child,.075f,.365f,.925f,.475f);
+            sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>(true).fontSize=34;
+            Place("Quantity Label",.075f,.27f,.50f,.35f);sheet.Find("Quantity Label").GetComponent<Text>().fontSize=36;
+            Place("Decrease Quantity",.565f,.27f,.655f,.35f);Place("Purchase Quantity",.67f,.27f,.805f,.35f);Place("Increase Quantity",.82f,.27f,.91f,.35f);
+            BoldCommerceText(sheet.Find("Purchase Quantity").GetComponent<Text>(),36,30);
+            foreach(string child in new[]{"Decrease Quantity","Increase Quantity"})BoldCommerceText(sheet.Find(child).GetComponentInChildren<Text>(true),40,34);
+            Place("Total Divider",.065f,.263f,.935f,.263f);((RectTransform)sheet.Find("Total Divider")).sizeDelta=new Vector2(0,1.5f);
+            Place("Total Label",.075f,.195f,.50f,.255f);sheet.Find("Total Label").GetComponent<Text>().fontSize=36;
+            Place("Purchase Coin",.70f,.208f,.765f,.255f);Place("Purchase Total",.78f,.195f,.925f,.255f);
+            var total=sheet.Find("Purchase Total").GetComponent<Text>();total.alignment=TextAnchor.MiddleLeft;BoldCommerceText(total,36,20);
+            Place("Shop Modal Status",.075f,.14f,.925f,.19f);BoldCommerceText(sheet.Find("Shop Modal Status").GetComponent<Text>(),24,20);
+            Place("Cancel Purchase",.06f,.04f,.48f,.135f);Place("Confirm Purchase",.52f,.04f,.94f,.135f);
+            foreach(string child in new[]{"Cancel Purchase","Confirm Purchase"})BoldCommerceText(sheet.Find(child).GetComponentInChildren<Text>(true),40,34);
+            foreach(var text in shop.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
+            foreach(var text in sheet.GetComponentsInChildren<Text>(true))text.fontStyle=FontStyle.Bold;
         }
 
         [MenuItem("Tools/Aevareth/Project/Fit Shop Monster Dialog")]
