@@ -196082,6 +196082,9 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: 62875032f6f1cd64bac8aca55a097441, type: 2}
     Template: {fileID: 7887962851490356745, guid: b621db8a29f6c294d92a4a38ed78918b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Umbral Hollow.unity
+  - Map: {fileID: 11400000, guid: a8a3941d69007bb44a3832d4a4bbc207, type: 2}
+    Template: {fileID: 1841713865321879013, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+    ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Venomfen Marsh.unity
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
