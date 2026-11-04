@@ -91,7 +91,7 @@ namespace Aevareth.UI
             _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();_page=page;
             _inventory.gameObject.SetActive(page=="Inventory" || page=="Shop"&&_inventory.DedicatedShop==null);if(_inventory.DedicatedShop!=null)_inventory.DedicatedShop.gameObject.SetActive(page=="Shop");_settings.gameObject.SetActive(page=="Settings");_identityPanel.gameObject.SetActive(page=="Identity");
             _body=(RectTransform)((page=="Inventory"||page=="Shop")?InventoryView.transform:page=="Settings"?_settings.transform:_identityPanel);
-            _close.gameObject.SetActive(page=="Inventory"||page=="Shop"&&!InventoryView.UsesUnifiedShop);
+            _close.gameObject.SetActive(page=="Inventory"&&!_inventory.UsesCleanInventory||page=="Shop"&&!InventoryView.UsesUnifiedShop);
             _header.SetActive(page=="Inventory"||page=="Shop");_dock.SetActive(page=="Inventory"||page=="Shop");
             _openedFrame=Time.frameCount;_lastCoins=int.MinValue;
             _revealedFocus=null;
@@ -182,7 +182,13 @@ namespace Aevareth.UI
             _identityPanel.anchoredPosition=Vector2.zero;
             _identityPanel.sizeDelta=new Vector2(_frame.rect.width*.91f,Mathf.Min(1320f,_frame.rect.height*.77f));
         }
-        private void FocusClose(){CommerceUi.Navigate(_frame);if(_close.IsActive())CommerceUi.Focus(_close);else foreach(var control in _body.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);break;}}
+        private void FocusClose()
+        {
+            CommerceUi.Navigate(_frame);
+            if(_close.IsActive()){CommerceUi.Focus(_close);return;}
+            foreach(var control in _body.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);return;}
+            foreach(var control in _frame.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);return;}
+        }
         private void LateUpdate()
         {
             if(!IsOpen)return;PortraitResponsiveLayout.GetDisplayBounds(GetComponent<Canvas>(),out var display,out var safe);if(_lastSize!=_overlay.rect.size||_lastSafe!=safe||_lastDisplay!=display)Fit();RefreshBalance();

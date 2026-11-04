@@ -41,6 +41,13 @@
       "replacement": "Prefabs/UI/CommerceShell.prefab",
       "reason": "The dedicated Shop now uses the approved clean parchment catalog and purchase panel authored in the shared commerce prefab.",
       "retainedFor": "The explicit earlier separate-commerce authoring tool still references this merchant artwork; retain for that compatibility path and design history."
+    },
+    {
+      "asset": "Art/UI/Generated/Panels/traveler_inventory_panel.png",
+      "guid": "56adac8317678aa43b145c0d548c52a6",
+      "replacement": "Prefabs/UI/CommerceShell.prefab",
+      "reason": "Inventory now shares the approved clean parchment catalog and item dialog style authored in the commerce prefab.",
+      "retainedFor": "The explicit earlier separate-commerce authoring tool still references this artwork; retain for compatibility and design history."
     }
   ]
 }

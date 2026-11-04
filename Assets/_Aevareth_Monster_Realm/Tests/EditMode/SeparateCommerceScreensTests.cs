@@ -15,6 +15,52 @@ namespace Aevareth.Tests.EditMode
         [TestCase(1080,1920)]
         [TestCase(1080,2400)]
         [TestCase(1320,1760)]
+        public void CleanInventoryRetainsOwnedCountsItemUseAndModalNavigation(int width,int height)
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab");
+            var root=UnityEngine.Object.Instantiate(prefab);
+            var monster=ScriptableObject.CreateInstance<MonsterDefinition>();monster.Id="leafkit";monster.DisplayName="Leafkit";
+            string folder=Path.Combine(Path.GetTempPath(),"aevareth-inventory-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);
+            string path=Path.Combine(folder,"world.json");File.WriteAllText(path,"{\"version\":14,\"coins\":10000,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":10}]}");
+            try
+            {
+                root.SetActive(true);var inventory=root.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null);
+                ((RectTransform)inventory.transform.parent).sizeDelta=new Vector2(width,height);inventory.gameObject.SetActive(true);
+                var authored=new SerializedObject(inventory);var authoredSheet=(RectTransform)authored.FindProperty("_detailTemplate").objectReferenceValue;
+                var titleRect=(RectTransform)authoredSheet.Find("Detail Name");var descriptionRect=(RectTransform)authoredSheet.Find("Item Effect Scroll");
+                var titleMin=titleRect.anchorMin;var titleMax=titleRect.anchorMax;var descriptionMin=descriptionRect.anchorMin;var descriptionMax=descriptionRect.anchorMax;
+                var session=new WorldSession(path);var catalog=CommerceCatalog.Load();
+                foreach(var item in catalog.Items)Assert.That(session.TryPurchaseItem(catalog,item.Id,2,"seed-"+item.Id),Is.True,session.LastError);
+                string before=File.ReadAllText(path);inventory.Open(session,"leafkit",new[]{monster},Array.Empty<MapDefinition>(),catalog,CommerceUiTheme.Load(),null);
+                var product=inventory.ListScroll.content.GetComponentsInChildren<Button>().First();
+                Assert.That(product.image.sprite,Is.Null,"The catalog uses unframed tiles on one parchment surface.");
+                Assert.That(product.transform.Find("Product State").GetComponent<Text>().text,Is.EqualTo("×2"));
+                inventory.SelectItem(catalog.Items.First(item=>item.Effect==ItemEffect.Heal));
+                var modal=inventory.ActiveModal;Assert.That(modal,Is.Not.Null);
+                var fields=new SerializedObject(inventory);var sheet=(RectTransform)fields.FindProperty("_detailTemplate").objectReferenceValue;
+                Assert.That(titleRect.anchorMin,Is.EqualTo(titleMin));Assert.That(titleRect.anchorMax,Is.EqualTo(titleMax));
+                Assert.That(descriptionRect.anchorMin,Is.EqualTo(descriptionMin));Assert.That(descriptionRect.anchorMax,Is.EqualTo(descriptionMax),"Refresh must preserve the authored clean description layout.");
+                Assert.That(sheet.Find("Close Selection").gameObject.activeSelf,Is.False);
+                Assert.That(sheet.Find("Owned Count").GetComponent<Text>().text,Is.EqualTo("2"));
+                var close=sheet.Find("Close Inventory Item").GetComponent<Button>();
+                sheet.Find("Choose Item Target").GetComponent<Button>().onClick.Invoke();
+                Assert.That(sheet.Find("Owned Item Targets").GetComponent<ScrollRect>().verticalScrollbar.gameObject.activeSelf,Is.False,"A single target fits without a scrollbar.");
+                Assert.That(sheet.Find("Detail Artwork").gameObject.activeSelf,Is.False,"Targets use the body space instead of sitting below item art.");
+                Assert.That(close.GetComponentInChildren<Text>().text,Is.EqualTo("Back"));close.onClick.Invoke();
+                Assert.That(sheet.Find("Detail Artwork").gameObject.activeSelf,Is.True);Assert.That(File.ReadAllText(path),Is.EqualTo(before));
+                close.onClick.Invoke();Assert.That(inventory.ActiveModal,Is.Null);Assert.That(File.ReadAllText(path),Is.EqualTo(before));
+                var heal=catalog.Items.First(item=>item.Effect==ItemEffect.Heal);inventory.SelectItem(heal);
+                sheet.Find("Choose Item Target").GetComponent<Button>().onClick.Invoke();
+                sheet.GetComponentsInChildren<Button>().Single(button=>button.name=="HealTarget_leafkit").onClick.Invoke();
+                Assert.That(session.Progress.GetItemCount(heal.Id),Is.EqualTo(1));Assert.That(session.Progress.GetMonsterHp(monster),Is.GreaterThan(10));
+                Assert.That(inventory.ActiveModal,Is.Null);Assert.That(new WorldSession(path).Progress.GetItemCount(heal.Id),Is.EqualTo(1));
+            }
+            finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(monster);Directory.Delete(folder,true);}
+        }
+
+        [TestCase(1080,1920)]
+        [TestCase(1080,2400)]
+        [TestCase(1320,1760)]
         public void DedicatedShopCombinesProductsAndKeepsItsDialogInsideThePortrait(int width,int height)
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/UI/CommerceShell.prefab");
@@ -70,7 +116,8 @@ namespace Aevareth.Tests.EditMode
             var invFields=new SerializedObject(inventory);var shopFields=new SerializedObject(shop);
             var invArt=(GameObject)invFields.FindProperty("_inventoryBackdrop").objectReferenceValue;
             var shopArt=(GameObject)shopFields.FindProperty("_shopBackdrop").objectReferenceValue;
-            Assert.That(invArt.GetComponent<Image>().sprite,Is.Not.SameAs(shopArt.GetComponent<Image>().sprite));
+            Assert.That(invArt,Is.Not.SameAs(shopArt));
+            Assert.That(invArt.GetComponent<Image>().sprite,Is.SameAs(CommerceUiTheme.Load().Paper));
             Assert.That(((Button)invFields.FindProperty("_switch").objectReferenceValue).gameObject.activeSelf,Is.False);
             Assert.That(((Button)shopFields.FindProperty("_switch").objectReferenceValue).gameObject.activeSelf,Is.False);
             foreach(var fields in new[]{invFields,shopFields})

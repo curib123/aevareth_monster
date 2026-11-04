@@ -118,6 +118,33 @@ namespace Aevareth.Tests.PlayMode
             host.Close();host.OpenShop();yield return null;Assert.That(host.InventoryView,Is.SameAs(view));Assert.That(view.ActiveShopModal,Is.Null);
         }
 
+        [UnityTest] public IEnumerator CleanInventoryEmptyBagAndItemTargetsKeepTheirNavigationAndSavedAuthority()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":10000,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":10}]}");
+            yield return LoadScene(HomePath);var host=SceneComponent<CommerceHost>();host.OpenInventory();yield return null;yield return null;
+            var view=host.InventoryView;Assert.That(view.UsesCleanInventory,Is.True);
+            Assert.That(view.ListScroll.content.GetComponentsInChildren<Button>(),Is.Empty);
+            Assert.That(EventSystem.current.currentSelectedGameObject,Is.Not.Null);
+            Assert.That(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(host.NavigationRoot),Is.True,"An empty bag still has usable header/dock navigation.");
+            Assert.That(host.transform.Find("Commerce Overlay").GetComponentsInChildren<GameCloseButtonGraphic>(),Is.Empty);
+            var world=AppRoot.Instance.World;var catalog=CommerceCatalog.Load();
+            foreach(var item in catalog.Items)Assert.That(world.TryPurchaseItem(catalog,item.Id,2,"inventory-style-"+item.Id),Is.True,world.LastError);
+            host.OpenInventory();yield return null;var heal=catalog.Items.First(item=>item.Effect==ItemEffect.Heal);
+            string saved=File.ReadAllText(WorldPath);yield return Click(ActiveCommerceButton("CommerceItem_"+heal.Id));yield return null;
+            var modal=view.ActiveModal;Assert.That(modal,Is.Not.Null);AssertShopModalNavigation(modal);
+            Assert.That(modal.GetComponentsInChildren<Text>().Single(text=>text.name=="Owned Count").text,Is.EqualTo("2"));
+            yield return Click(ActiveCommerceButton("Choose Item Target"));
+            Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.False);
+            Assert.That(ActiveCommerceButton("Close Inventory Item").GetComponentInChildren<Text>().text,Is.EqualTo("Back"));
+            yield return Click(ActiveCommerceButton("Close Inventory Item"));Assert.That(view.ActiveModal,Is.SameAs(modal));
+            Assert.That(modal.GetComponentsInChildren<Image>().Any(image=>image.name=="Detail Artwork"),Is.True);Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return Click(ActiveCommerceButton("Choose Item Target"));AssertShopModalNavigation(modal);
+            yield return Click(ActiveCommerceButton("HealTarget_flampio"));Assert.That(view.ActiveModal,Is.Null);
+            Assert.That(world.Progress.GetItemCount(heal.Id),Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(heal.Id),Is.EqualTo(1));
+            var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Single(item=>item.Id=="flampio");Assert.That(world.Progress.GetMonsterHp(monster),Is.GreaterThan(10));
+            host.Close();host.OpenInventory();yield return null;Assert.That(host.InventoryView,Is.SameAs(view));Assert.That(view.ActiveModal,Is.Null);
+        }
+
         private static void AssertShopModalNavigation(Transform modal)
         {
             foreach(var control in modal.GetComponentsInChildren<Selectable>().Where(control=>control.IsInteractable()))
