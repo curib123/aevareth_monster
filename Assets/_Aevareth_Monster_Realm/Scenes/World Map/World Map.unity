@@ -196073,6 +196073,9 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: 5357262367a868947a6055226c24c2e4, type: 2}
     Template: {fileID: 6121209597900976743, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Stormforge Reach.unity
+  - Map: {fileID: 11400000, guid: f9abf48974880754193b8cea6f561022, type: 2}
+    Template: {fileID: 3929727232943265689, guid: 3267dff69cdd7b644845f1fd6d3009c2, type: 3}
+    ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Frostveil Expanse.unity
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
