@@ -1051,19 +1051,19 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator DefeatSavesZeroHpAndReturnsHomeForAutomaticRecovery()
+        public IEnumerator DefeatSavesZeroHpAndReturnsHomeForExplicitSleepRecovery()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(2);
             File.WriteAllText(WorldPath, "{\"version\":12,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":1}],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
-            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_defeat"));
-            Assert.That(FindImage("Result Element Background").sprite.name, Is.EqualTo("03-fire"));
+            AssertMinimalResultOutcome("DEFEAT");
+            yield return UiAuditRecorder.Capture("minimal-result-defeat");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetBackForLevel(2)));
             Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
-            Assert.That(FindText("Result Current Level").text, Is.EqualTo("2"));
-            Assert.That(FindText("Result Next Level").text, Is.EqualTo("3"));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 2"));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 3"));
             Assert.That(FindText("Result Available Points").text, Is.EqualTo("1"));
             yield return Click(FindButton("Result Add Defence"));
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation("flampio").Defence, Is.EqualTo(1));
@@ -1073,11 +1073,29 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text, Is.EqualTo("BACK TO HOME"));
             int coins = AppRoot.Instance.World.Progress.Coins;
             yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
-            Assert.That(Object.FindAnyObjectByType<MonsterRestCard>().IsSleeping, Is.True);
+            var world = AppRoot.Instance.World;
+            var card = Object.FindAnyObjectByType<MonsterRestCard>();
+            var monster = card.Monster;
+            Assert.That(card.IsSleeping, Is.False, "Returning Home does not enter Sleeping Mode automatically.");
+            Assert.That(world.Progress.GetMonsterHp(monster), Is.Zero);
             Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
-            yield return new WaitForSecondsRealtime(.35f);
-            Assert.That(Object.FindAnyObjectByType<MonsterRestCard>().IsSleeping, Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.Coins, Is.EqualTo(coins));
+            Assert.That(world.Progress.GetMonsterHp(monster), Is.Zero, "An awake monster must not recover HP.");
+            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(monster), Is.Zero);
+            var sleep = CurrentVisibleUi<Button>("Home Sleep Toggle");
+            yield return Click(sleep);
+            Assert.That(world.IsMonsterSleeping(monster), Is.True);
+            Assert.That(card.IsSleeping, Is.True);
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(1)), Is.True);
+            int recovered = world.Progress.GetMonsterHp(monster);
+            Assert.That(recovered, Is.GreaterThan(0).And.LessThan(world.Progress.GetMonsterStats(monster).MaxHp));
+            yield return Click(sleep);
+            Assert.That(world.IsMonsterSleeping(monster), Is.False);
+            Assert.That(card.IsSleeping, Is.False);
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            Assert.That(world.Progress.GetMonsterHp(monster), Is.EqualTo(recovered), "Waking stops recovery immediately.");
+            var saved = new WorldSession(WorldPath).Progress;
+            Assert.That(saved.GetMonsterHp(monster), Is.EqualTo(recovered));
+            Assert.That(saved.Coins, Is.EqualTo(coins));
         }
 
         [UnityTest]
@@ -1474,12 +1492,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(progression.IsPlaying, Is.True);
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True, "Progression plays within the result card.");
             Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
-            Assert.That(FindText("Result Current Level").text, Is.EqualTo("40"));
-            Assert.That(FindText("Result Next Level").text, Is.EqualTo("41"));
-            yield return WaitFor(() => FindText("Result Current Level").text == "41", "The current level updates after the XP bar fills.");
-            Assert.That(FindText("Result Next Level").text, Is.EqualTo("42"));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
+            yield return WaitFor(() => FindText("Result Current Level").text == "Lv. 41", "The current level updates after the XP bar fills.");
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 42"));
             yield return FinishResultProgression();
-            Assert.That(FindText("Result Current Level").text, Is.EqualTo("41"));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 41"));
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
         }
 
@@ -1499,7 +1517,7 @@ namespace Aevareth.Tests.PlayMode
             float began = Time.realtimeSinceStartup;
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True);
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(before));
-            Assert.That(FindText("Result Current Level").text, Is.EqualTo("40"));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"));
             yield return new WaitForSecondsRealtime(2f);
             var incoming = FindImage("Result Evolution Art");
             Assert.That(incoming.sprite, Is.SameAs(after));
@@ -1508,7 +1526,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(Time.realtimeSinceStartup - began, Is.InRange(3f, 5f));
             yield return WaitFor(() => !progression.IsPlaying, "Evolution should finish without a second Continue action.");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(after));
-            Assert.That(FindText("Result Next Level").text, Is.EqualTo("41"));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
         }
 
@@ -1521,12 +1539,12 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.GreaterThan(initialExperience));
-            Assert.That(FindText("Result Current Level").text, Is.EqualTo("40"), "XP below the next threshold must not change the current level.");
-            Assert.That(FindText("Result Next Level").text, Is.EqualTo("41"));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"), "XP below the next threshold must not change the current level.");
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
             Assert.That(FindImage("Result Experience Fill").rectTransform.anchorMax.x, Is.GreaterThan(0f).And.LessThan(1f));
             Assert.That(FindObject("Battle Result Content").GetComponent<Image>(), Is.Not.Null);
-            Assert.That(FindImage("Result Title Artwork").sprite.name, Is.EqualTo("battle_result_victory"));
-            Assert.That(FindImage("Result Element Background").sprite.name, Is.EqualTo("03-fire"));
+            AssertMinimalResultOutcome("VICTORY");
+            yield return UiAuditRecorder.Capture("minimal-result-victory");
             var progress = AppRoot.Instance.World.Progress;
             int level = progress.GetMonsterLevel("flampio");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetFrontForLevel(level)));
@@ -2195,6 +2213,19 @@ namespace Aevareth.Tests.PlayMode
             if (requireInteractable)
                 Assert.That(button.isActiveAndEnabled && button.interactable, Is.True, name + " must be ready.");
             return button;
+        }
+
+        private static void AssertMinimalResultOutcome(string outcome)
+        {
+            var title=FindText("Result Fallback Title");
+            Assert.That(title.gameObject.activeInHierarchy,Is.True);
+            Assert.That(title.text,Is.EqualTo(outcome));
+            foreach(string name in new[]{"Result Title Artwork","Result Element Background"})
+            {
+                var image=FindImage(name);
+                Assert.That(image.isActiveAndEnabled,Is.False,"Result refresh must preserve the plain parchment presentation.");
+                Assert.That(image.sprite,Is.Null,"The replaced decoration must not retain an artwork dependency.");
+            }
         }
 
         private static Image FindImage(string name) => FindComponent<Image>(name);

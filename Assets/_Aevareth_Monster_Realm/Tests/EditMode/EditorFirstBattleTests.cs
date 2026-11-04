@@ -1,7 +1,9 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -14,7 +16,7 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         [Test]
-        public void SavedBattleResultHasAuthoredOutcomeArtAndFourBoundStatControls()
+        public void SavedMinimalBattleResultHasItsTitleAndFourBoundStatControls()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -25,9 +27,9 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(result,Is.Not.Null);
                 Assert.That(result.GetComponent<Image>(),Is.Not.Null,"The modal must block input behind it.");
                 var card=result.transform.Find("Battle Result Card");
-                Assert.That(card,Is.Not.Null,"Proposal 1 needs its authored parchment card.");
+                Assert.That(card,Is.Not.Null,"The result uses its saved parchment sheet.");
                 Assert.That(card.gameObject.activeSelf,Is.False,"The card opens only for a result, not a progression preview.");
-                foreach(string field in new[]{"_resultTitleArtwork","_victoryTitleSprite","_defeatTitleSprite","_resultMonsterArt","_resultEvolutionArt","_resultMonsterName","_resultCurrentLevel","_resultNextLevel","_resultExperienceFill","_resultProgressionGroup","_resultCelebration","_resultPoints"})
+                foreach(string field in new[]{"_resultFallbackTitle","_resultMonsterArt","_resultEvolutionArt","_resultMonsterName","_resultCurrentLevel","_resultNextLevel","_resultExperienceFill","_resultProgressionGroup","_resultCelebration","_resultPoints"})
                 {
                     var property=data.FindProperty(field);
                     Assert.That(property,Is.Not.Null,field); Assert.That(property.objectReferenceValue,Is.Not.Null,field);
@@ -77,7 +79,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ResultHeaderUsesEachMonstersElementBehindSmallerOutcomeArt()
+        public void ResultPreviewsKeepThePortraitIsolatedForEveryElementAndOutcome()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             MonsterDefinition monster=null;
@@ -85,35 +87,39 @@ namespace Aevareth.Tests.EditMode
             {
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data=new SerializedObject(screen);
-                var property=data.FindProperty("_resultElementBackground");
-                Assert.That(property,Is.Not.Null,"The saved card needs an authored elemental header.");
-                var background=property.objectReferenceValue as Image;
-                Assert.That(background,Is.Not.Null);
-                var title=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
-                var viewport=(RectTransform)data.FindProperty("_resultArtViewport").objectReferenceValue;
-                Assert.That(background.transform.parent,Is.SameAs(title.transform.parent));
-                Assert.That(background.transform.GetSiblingIndex(),Is.LessThan(title.transform.GetSiblingIndex()));
-                Assert.That(background.transform.GetSiblingIndex(),Is.LessThan(viewport.GetSiblingIndex()));
-                Assert.That(title.rectTransform.anchorMax.x-title.rectTransform.anchorMin.x,Is.LessThan(.8f),"The title should be smaller than the previous design.");
-                var fallback=(Text)data.FindProperty("_resultFallbackTitle").objectReferenceValue;
-                Assert.That(fallback.color.r,Is.GreaterThan(.8f),"Retreat text must stay readable over the shaded header.");
-                var theme=(CommerceUiTheme)data.FindProperty("_resultArtTheme").objectReferenceValue;
                 var original=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
                 monster=UnityEngine.Object.Instantiate(original);
                 for(int i=0;i<10;i++)
                 {
                     monster.Element=(MapElement)i;
-                    screen.PreviewResultModal(monster,2,true);
-                    Assert.That(background.sprite,Is.SameAs(theme.Background(i)),"Victory element "+monster.Element);
-                    screen.PreviewResultModal(monster,2,false);
-                    Assert.That(background.sprite,Is.SameAs(theme.Background(i)),"Defeat element "+monster.Element);
+                    foreach(bool victory in new[]{true,false})
+                    {
+                        screen.PreviewResultModal(monster,2,victory);
+                        var title=(Text)data.FindProperty("_resultFallbackTitle").objectReferenceValue;
+                        Assert.That(title.isActiveAndEnabled,Is.True);
+                        Assert.That(title.text,Is.EqualTo(victory?"VICTORY":"DEFEAT"));
+                        foreach(string field in new[]{"_resultTitleArtwork","_resultElementBackground"})
+                        {
+                            var image=data.FindProperty(field)?.objectReferenceValue as Image;
+                            Assert.That(image==null||!image.isActiveAndEnabled,Is.True,
+                                field+" must not return when the outcome or monster element changes.");
+                        }
+                        var card=(GameObject)data.FindProperty("_resultCard").objectReferenceValue;
+                        var statFace=card.transform.Find("Result Stat Panel")?.GetComponent<Image>();
+                        Assert.That(statFace==null||!statFace.isActiveAndEnabled||statFace.color.a<.001f,Is.True,
+                            "Stat rows share the result sheet instead of drawing another card.");
+                        var statFrame=statFace!=null?statFace.transform.Find("Gilded Frame"):null;
+                        Assert.That(statFrame==null||!statFrame.gameObject.activeInHierarchy,Is.True,"The stat group has no nested frame.");
+                        var portraitBackground=card.transform.Find("Result Portrait Viewport/Result Portrait Background");
+                        Assert.That(portraitBackground==null||!portraitBackground.gameObject.activeInHierarchy,Is.True);
+                    }
                 }
             }
             finally{if(monster!=null)UnityEngine.Object.DestroyImmediate(monster);EditorSceneManager.ClosePreviewScene(scene);}
         }
 
         [Test]
-        public void ResultPreviewSwitchesOriginalOutcomeArtWithoutChangingAuthoredStyling()
+        public void MinimalResultPreviewSwitchesOutcomeWithoutChangingAuthoredStyling()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -121,29 +127,76 @@ namespace Aevareth.Tests.EditMode
                 var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data=new SerializedObject(screen);
                 var art=(Image)data.FindProperty("_resultMonsterArt").objectReferenceValue;
-                var title=(Image)data.FindProperty("_resultTitleArtwork").objectReferenceValue;
+                var title=(Text)data.FindProperty("_resultFallbackTitle").objectReferenceValue;
                 var name=(Text)data.FindProperty("_resultMonsterName").objectReferenceValue;
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
                 var artTint=new Color(.7f,.8f,.9f,.9f);var nameTint=new Color(.2f,.3f,.4f,1f);
                 art.color=artTint;name.color=nameTint;
+                var titleMin=title.rectTransform.anchorMin;var titleMax=title.rectTransform.anchorMax;
+                int titleSize=title.fontSize;
+                var action=(Button)data.FindProperty("_returnButton").objectReferenceValue;
+                var actionRect=(RectTransform)action.transform;
+                var actionMin=actionRect.anchorMin;var actionMax=actionRect.anchorMax;
                 screen.PreviewResultModal(monster,2,true);
                 Assert.That(name.text,Is.EqualTo(monster.DisplayName));
-                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text,Is.EqualTo("2"));
-                Assert.That(((Text)data.FindProperty("_resultNextLevel").objectReferenceValue).text,Is.EqualTo("3"));
+                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text,Is.EqualTo("Lv. 2"));
+                Assert.That(((Text)data.FindProperty("_resultNextLevel").objectReferenceValue).text,Is.EqualTo("Lv. 3"));
                 Assert.That(art.sprite,Is.SameAs(monster.GetFrontForLevel(2)));
-                Assert.That(title.sprite,Is.SameAs(data.FindProperty("_victoryTitleSprite").objectReferenceValue));
+                Assert.That(title.isActiveAndEnabled,Is.True);Assert.That(title.text,Is.EqualTo("VICTORY"));
                 Assert.That(((Text)data.FindProperty("_resultPoints").objectReferenceValue).text,Is.EqualTo("1"));
                 screen.PreviewResultModal(monster,2,false);
                 Assert.That(art.sprite,Is.SameAs(monster.GetBackForLevel(2)));
-                Assert.That(title.sprite,Is.SameAs(data.FindProperty("_defeatTitleSprite").objectReferenceValue));
+                Assert.That(title.isActiveAndEnabled,Is.True);Assert.That(title.text,Is.EqualTo("DEFEAT"));
+                Assert.That(title.rectTransform.anchorMin,Is.EqualTo(titleMin));Assert.That(title.rectTransform.anchorMax,Is.EqualTo(titleMax));
+                Assert.That(title.fontSize,Is.EqualTo(titleSize));
+                Assert.That(actionRect.anchorMin,Is.EqualTo(actionMin));Assert.That(actionRect.anchorMax,Is.EqualTo(actionMax));
                 Assert.That(art.color,Is.EqualTo(artTint));Assert.That(name.color,Is.EqualTo(nameTint));
                 Assert.That(((Button)data.FindProperty("_returnButton").objectReferenceValue).GetComponentInChildren<Text>(true).text,Is.EqualTo("BACK TO HOME"));
                 screen.PreviewResultModal(monster,MonsterGrowth.MaxLevel,true);
-                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text,Is.EqualTo("100"));
+                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text,Is.EqualTo("Lv. 100"));
                 Assert.That(((Text)data.FindProperty("_resultNextLevel").objectReferenceValue).text,Is.EqualTo("MAX"));
                 Assert.That(((RectTransform)data.FindProperty("_resultExperienceFill").objectReferenceValue).anchorMax.x,Is.EqualTo(1f));
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
+        public void FourResultAllocationButtonsSpendAndSaveTheirCorrespondingStatPoints()
+        {
+            ValidationSession.RequireSafeStorage();
+            string path=Path.Combine(Path.GetTempPath(),"result-stats-"+Guid.NewGuid().ToString("N")+".json");
+            File.WriteAllText(path,"{\"version\":14,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            var previous=AppRoot.Instance;var appObject=new GameObject("In-memory result allocation app");appObject.SetActive(false);
+            var setter=typeof(AppRoot).GetProperty("Instance").GetSetMethod(true);
+            try
+            {
+                var app=appObject.AddComponent<AppRoot>();app.SelectCharacter("wanderer");app.SelectStarter("flampio");setter.Invoke(null,new object[]{app});
+                var screen=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
+                var world=new WorldSession(path);int points=world.Progress.GetFreeStatPoints(monster);Assert.That(points,Is.GreaterThanOrEqualTo(4));
+                var battle=new BattleState(monster,monster,false,0);
+                typeof(BattleState).GetProperty("IsOver").GetSetMethod(true).Invoke(battle,new object[]{true});
+                var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                (string,object)[] fields={("_world",world),("_playerMonster",monster),("_resultDisplayedMonster",monster),
+                    ("_monsters",new[]{monster}),("_battle",battle),("_resolved",true)};
+                foreach(var field in fields)typeof(BattleScreen).GetField(field.Item1,flags).SetValue(screen,field.Item2);
+                typeof(BattleScreen).GetMethod("BindResultStats",flags).Invoke(screen,new object[]{true});
+                var buttons=new SerializedObject(screen).FindProperty("_resultStatButtons");
+                for(int i=0;i<4;i++)
+                {
+                    ((Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).onClick.Invoke();
+                    Assert.That(world.Progress.GetFreeStatPoints(monster),Is.EqualTo(points-i-1),"Each click spends exactly one point.");
+                }
+                var allocation=new WorldSession(path).Progress.GetAllocation(monster.Id);
+                Assert.That(new[]{allocation.Offence,allocation.Defence,allocation.Hp,allocation.Critical},Is.EqualTo(new[]{1,1,1,1}),
+                    "All four saved callbacks must allocate their own stat, rather than sharing one callback.");
+            }
+            finally
+            {
+                setter.Invoke(null,new object[]{previous});UnityEngine.Object.DestroyImmediate(appObject);
+                EditorSceneManager.ClosePreviewScene(scene);if(File.Exists(path))File.Delete(path);
+            }
         }
 
         [Test]

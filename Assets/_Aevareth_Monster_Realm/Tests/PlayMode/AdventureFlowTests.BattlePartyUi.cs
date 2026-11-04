@@ -66,13 +66,13 @@ namespace Aevareth.Tests.PlayMode
             var result = FindObject("Battle Result Content").transform;
             Assert.That(result.GetSiblingIndex(), Is.EqualTo(result.parent.childCount - 1),
                 "The battle result must appear above the other battle controls.");
-            Assert.That(FindImage("Result Element Background").sprite.name,Is.EqualTo("03-fire"));
+            AssertMinimalResultOutcome("VICTORY");
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
             Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.EqualTo(second));
             yield return WaitFor(()=>progression.CurrentIndex==1&&FindText("Result Monster Name").text==leafkit.DisplayName,
                 "The second record must show Leafkit.");
-            Assert.That(FindImage("Result Element Background").sprite.name,Is.EqualTo("01-land"));
+            AssertMinimalResultOutcome("VICTORY");
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
             Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.EqualTo(second+1));

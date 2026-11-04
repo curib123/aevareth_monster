@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using Aevareth.Adventure;
 using Aevareth.Core;
@@ -13,7 +13,7 @@ namespace Aevareth.UI
         [Header("Battle result modal")]
         [SerializeField] private GameObject _resultCard, _resultProgressionBackdrop;
         [SerializeField] private Image _resultTitleArtwork, _resultElementBackground;
-        [SerializeField] private Sprite _victoryTitleSprite, _defeatTitleSprite;
+        [SerializeField] private Color _resultVictoryColor = new Color(.55f, .36f, .07f), _resultDefeatColor = new Color(.65f, .27f, .17f);
         [SerializeField] private Text _resultFallbackTitle;
         [SerializeField] private RectTransform _resultArtViewport;
         [SerializeField] private Image _resultMonsterArt, _resultEvolutionArt;
@@ -88,17 +88,7 @@ namespace Aevareth.UI
             bool defeat = _battle != null && !_battle.Victory && _battle.PlayerHp <= 0;
             if (!victory || _resultDisplayedMonster == null) _resultDisplayedMonster = _playerMonster;
             var resultMonster = _resultDisplayedMonster;
-            if (_resultTitleArtwork != null)
-            {
-                _resultTitleArtwork.sprite = victory ? _victoryTitleSprite : defeat ? _defeatTitleSprite : null;
-                _resultTitleArtwork.enabled = _resultTitleArtwork.sprite != null;
-            }
-            if (_resultFallbackTitle != null)
-            {
-                _resultFallbackTitle.gameObject.SetActive(!victory && !defeat);
-                _resultFallbackTitle.text = _battle == null ? "THE ROAD AWAITS" : "A SAFE RETREAT";
-            }
-            SetResultElementBackground(resultMonster);
+            BindResultOutcome(victory, defeat);
             if (resultMonster != null && _world != null)
             {
                 int level = _world.Progress.GetMonsterLevel(resultMonster.Id);
@@ -123,6 +113,7 @@ namespace Aevareth.UI
             }
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
+                defeat ? "Return Home to recover." :
                 _battle == null ? _resultDescription != null ? _resultDescription.text : string.Empty : string.Empty);
         }
 
@@ -188,15 +179,13 @@ namespace Aevareth.UI
             }
         }
 
-        private void SetResultElementBackground(MonsterDefinition monster)
+        private void BindResultOutcome(bool victory, bool defeat)
         {
-            if (_resultElementBackground == null) return;
-            Sprite background = _resultArtTheme != null
-                ? (monster != null ? _resultArtTheme.Background((int)monster.Element) : _resultArtTheme.Terrace)
-                : null;
-            if (background == null && _resultArtTheme != null) background = _resultArtTheme.Terrace;
-            _resultElementBackground.sprite = background;
-            _resultElementBackground.enabled = background != null;
+            if (_resultFallbackTitle == null) return;
+            _resultFallbackTitle.gameObject.SetActive(true);
+            _resultFallbackTitle.text = victory ? "VICTORY" : defeat ? "DEFEAT" :
+                _battle == null ? "THE ROAD AWAITS" : "A SAFE RETREAT";
+            _resultFallbackTitle.color = victory ? _resultVictoryColor : defeat ? _resultDefeatColor : CommerceUi.Ink;
         }
 
         private void SetResultNotice(string message)
@@ -229,8 +218,8 @@ namespace Aevareth.UI
             bool cap = level >= MonsterGrowth.MaxLevel;
             int start = MonsterGrowth.ExperienceForLevel(level);
             int span = cap ? 0 : MonsterGrowth.ExperienceForLevel(level + 1) - start;
-            SetText(_resultCurrentLevel, level.ToString());
-            SetText(_resultNextLevel, cap ? "MAX" : (level + 1).ToString());
+            SetText(_resultCurrentLevel, "Lv. " + level);
+            SetText(_resultNextLevel, cap ? "MAX" : "Lv. " + (level + 1));
             if (_resultExperienceFill != null)
                 _resultExperienceFill.anchorMax = new Vector2(cap ? 1f : Mathf.Clamp01((float)(experience - start) / Math.Max(1, span)), 1f);
         }
@@ -267,7 +256,6 @@ namespace Aevareth.UI
                         {
                             _resultDisplayedMonster = monster;
                             SetText(_resultMonsterName, monster.DisplayName);
-                            SetResultElementBackground(monster);
                             RefreshResultStats();
                             break;
                         }
@@ -361,9 +349,7 @@ namespace Aevareth.UI
             if (_captureResultCard != null) _captureResultCard.SetActive(false);
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             if (_progressionController != null) _progressionController.Hide();
-            if (_resultTitleArtwork != null) { _resultTitleArtwork.sprite = victory ? _victoryTitleSprite : _defeatTitleSprite; _resultTitleArtwork.enabled = true; }
-            if (_resultFallbackTitle != null) _resultFallbackTitle.gameObject.SetActive(false);
-            SetResultElementBackground(monster);
+            BindResultOutcome(victory, !victory);
             SetText(_resultMonsterName, monster.DisplayName);
             SetResultExperience(MonsterGrowth.ExperienceForLevel(level), level);
             if (_resultMonsterArt != null) { _resultMonsterArt.sprite = victory ? monster.GetFrontForLevel(level) : monster.GetBackForLevel(level); _resultMonsterArt.enabled = true; }
@@ -374,7 +360,7 @@ namespace Aevareth.UI
             SetText(_resultPoints, points.ToString());
             for (int i = 0; i < _resultStatButtons.Length; i++) if (_resultStatButtons[i] != null) _resultStatButtons[i].interactable = points > 0;
             if (_returnButton != null) { _returnButton.interactable = true; SetText(_returnButton.GetComponentInChildren<Text>(true), victory ? "CONTINUE" : "BACK TO HOME"); }
-            SetResultNotice(string.Empty);
+            SetResultNotice(victory ? string.Empty : "Return Home to recover.");
             Canvas.ForceUpdateCanvases();
             FitResultMonsterArt();
         }

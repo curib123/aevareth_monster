@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.IO;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -86,14 +87,12 @@ namespace Aevareth.Editor
             var back = data.FindProperty("_returnButton").objectReferenceValue as Button;
             var description = data.FindProperty("_resultDescription").objectReferenceValue as Text;
             var theme = CommerceUiTheme.Load();
-            var victory = AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath + "battle_result_victory.png");
-            var defeat = AssetDatabase.LoadAssetAtPath<Sprite>(ArtPath + "battle_result_defeat.png");
             string iconRoot = "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/";
             var plus = AssetDatabase.LoadAssetAtPath<Sprite>(iconRoot + "Stats/stat_plus.png");
             var icons = new[] { "Stats/stat_attack.png", "Stats/stat_defense.png", "Stats/stat_hp.png", "States/state_target.png" }
                 .Select(path => AssetDatabase.LoadAssetAtPath<Sprite>(iconRoot + path)).ToArray();
             if (root == null || back == null || description == null || theme == null || theme.Paper == null ||
-                theme.Border == null || theme.Primary == null || theme.Circle == null || victory == null || defeat == null ||
+                theme.Border == null || theme.Primary == null || theme.Circle == null ||
                 plus == null || icons.Any(icon => icon == null))
                 throw new InvalidOperationException("The result controls or existing artwork are incomplete.");
             if (root.transform.Find("Battle Result Card") != null)
@@ -110,9 +109,9 @@ namespace Aevareth.Editor
             AdventureUiBuilder.Place(card.rectTransform, 540f, 960f, 950f, 1650f);
             card.rectTransform.localScale = Vector3.one * (1016f / 1080f);
             card.raycastTarget = true;
-            var title = CommerceUi.Art("Result Title Artwork", card.transform, victory, .07f, .87f, .93f, .98f);
+            var title = CommerceUi.Art("Result Title Artwork", card.transform, null, .07f, .87f, .93f, .98f);
             var fallback = CommerceUi.Text("Result Fallback Title", card.transform, "A SAFE RETREAT", theme, .07f, .87f, .93f, .98f, 64, true);
-            fallback.gameObject.SetActive(false);
+            title.gameObject.SetActive(false);
             var viewport = CommerceUi.Rect("Result Portrait Viewport", card.transform, .07f, .60f, .93f, .86f);
             var sceneArt = CommerceUi.Art("Result Portrait Background", viewport, GildedArtBuilder.Sprite("TerraceCard"), 0f, 0f, 1f, 1f);
             sceneArt.preserveAspect = false; sceneArt.color = new Color(1f, 1f, 1f, .12f);
@@ -156,8 +155,6 @@ namespace Aevareth.Editor
             data.FindProperty("_resultCard").objectReferenceValue = card.gameObject;
             data.FindProperty("_resultProgressionBackdrop").objectReferenceValue = progressionBackdrop.gameObject;
             data.FindProperty("_resultTitleArtwork").objectReferenceValue = title;
-            data.FindProperty("_victoryTitleSprite").objectReferenceValue = victory;
-            data.FindProperty("_defeatTitleSprite").objectReferenceValue = defeat;
             data.FindProperty("_resultFallbackTitle").objectReferenceValue = fallback;
             data.FindProperty("_resultArtViewport").objectReferenceValue = viewport;
             data.FindProperty("_resultMonsterArt").objectReferenceValue = monster;
@@ -329,75 +326,156 @@ namespace Aevareth.Editor
             data.FindProperty("_resultProgressionGroup").objectReferenceValue = group;
             data.ApplyModifiedPropertiesWithoutUndo();
             ConfigureResultCelebration(screen);
-            ConfigureResultElementalHeader(screen);
+            ConfigureMinimalResult(screen);
         }
 
-        [MenuItem("Tools/Aevareth/Project/Author Battle Result Elemental Header")]
-        public static void AuthorResultElementalHeader()
+        [MenuItem("Tools/Aevareth/Project/Author Minimal Battle Results")]
+        public static void AuthorMinimalResultModal()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            bool opened = !scene.IsValid() || !scene.isLoaded;
-            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            if (!Application.isBatchMode || !Aevareth.Core.JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
             try
             {
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
-                ConfigureResultElementalHeader(screen);
+                ConfigureMinimalResult(screen);
                 EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the minimal battle result.");
             }
-            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+            RemoveResultBanners();
         }
 
-        private static void ConfigureResultElementalHeader(BattleScreen screen)
+        private static void ConfigureMinimalResult(BattleScreen screen)
         {
             var data = new SerializedObject(screen);
-            var card = (data.FindProperty("_resultCard").objectReferenceValue as GameObject)?.transform;
+            var card = (data.FindProperty("_resultCard").objectReferenceValue as GameObject)?.GetComponent<RectTransform>();
+            var title = data.FindProperty("_resultFallbackTitle").objectReferenceValue as Text;
             var viewport = data.FindProperty("_resultArtViewport").objectReferenceValue as RectTransform;
-            var title = data.FindProperty("_resultTitleArtwork").objectReferenceValue as Image;
-            var fallback = data.FindProperty("_resultFallbackTitle").objectReferenceValue as Text;
-            var theme = data.FindProperty("_resultArtTheme").objectReferenceValue as CommerceUiTheme;
-            var shadeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Backgrounds/readability_gradient.png");
-            var oldBackground = viewport != null ? viewport.Find("Result Portrait Background") : null;
-            if (card == null || viewport == null || title == null || fallback == null || theme == null ||
-                theme.Elements == null || theme.Elements.Length < 10 || theme.Elements.Take(10).Any(sprite => sprite == null) ||
-                shadeSprite == null || oldBackground == null)
-                throw new InvalidOperationException("The authored result card, element backgrounds or readability artwork are incomplete.");
-            if (card.Find("Result Element Background") != null)
-                throw new InvalidOperationException("The result elemental header already exists; edit its authored controls in the Inspector.");
-            var background = CommerceUi.Art("Result Element Background", card, theme.Background(0), .015f, .64f, .985f, .985f);
-            background.preserveAspect = false;
-            background.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
-            var shade = CommerceUi.Art("Result Header Readability", background.transform, shadeSprite, 0f, 0f, 1f, 1f);
-            shade.preserveAspect = false; shade.color = new Color(1f, 1f, 1f, .7f);
-            shade.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
-            oldBackground.gameObject.SetActive(false);
-            CommerceUi.Region(title.rectTransform, .18f, .895f, .82f, .97f);
-            CommerceUi.Region(fallback.rectTransform, .18f, .895f, .82f, .97f);
-            fallback.color = new Color(.96f, .89f, .68f);
-            data.FindProperty("_resultElementBackground").objectReferenceValue = background;
+            var action = data.FindProperty("_returnButton").objectReferenceValue as Button;
+            var theme = CommerceUiTheme.Load();
+            if (card == null || title == null || viewport == null || action == null || theme == null)
+                throw new InvalidOperationException("The saved result sheet bindings are incomplete.");
+            var root = (GameObject)data.FindProperty("_resultPanel").objectReferenceValue;
+            root.GetComponent<Image>().color = Color.clear;
+            var backdrop = root.transform.Find("Result Modal Backdrop")?.GetComponent<Image>() ??
+                CommerceUi.Rect("Result Modal Backdrop", root.transform).gameObject.AddComponent<Image>();
+            CommerceUi.Region(backdrop.rectTransform, 0f, 0f, 1f, 1f);
+            backdrop.color = new Color(.01f, .025f, .035f, .62f);backdrop.raycastTarget = true;
+            backdrop.transform.SetAsFirstSibling();
+            var gold = new Color(.73f, .58f, .33f);
+            card.GetComponent<Image>().sprite = theme.Paper;
+            card.GetComponent<Image>().type = Image.Type.Simple;
+            card.Find("Gilded Frame")?.gameObject.SetActive(false);
+            ResultOutline(card, gold);
+            foreach (string field in new[] { "_resultTitleArtwork", "_resultElementBackground" })
+            {
+                var image = data.FindProperty(field).objectReferenceValue as Image;
+                if (image != null) { image.sprite = null; image.gameObject.SetActive(false); }
+            }
+            viewport.Find("Result Portrait Background")?.gameObject.SetActive(false);
+            CommerceUi.Region(title.rectTransform, .07f, .90f, .93f, .975f);
+            ResultText(title, theme.Heading, 78, TextAnchor.MiddleCenter);title.text = "VICTORY";title.gameObject.SetActive(true);
+            data.FindProperty("_resultVictoryColor").colorValue = title.color = new Color(.55f, .36f, .07f);
+            data.FindProperty("_resultDefeatColor").colorValue = new Color(.65f, .27f, .17f);
+            ResultRule("Result Title Rule Left", card, .20f, .885f, .478f, gold, 2f);
+            ResultRule("Result Title Rule Right", card, .522f, .885f, .80f, gold, 2f);
+            var diamond = ResultRule("Result Title Diamond", card, .5f, .885f, .5f, gold, 14f);
+            diamond.sizeDelta = new Vector2(14f, 14f);diamond.localEulerAngles = new Vector3(0, 0, 45f);
+            CommerceUi.Region(viewport, .10f, .645f, .90f, .865f);
+            var cue = (Text)data.FindProperty("_resultProgressionCue").objectReferenceValue;
+            ResultText(cue, theme.Heading, 36, TextAnchor.MiddleCenter);cue.color = new Color(.55f, .36f, .07f);
+            var name = (Text)data.FindProperty("_resultMonsterName").objectReferenceValue;
+            CommerceUi.Region(name.rectTransform, .07f, .59f, .93f, .64f);ResultText(name, theme.Heading, 54, TextAnchor.MiddleCenter);
+            var experience = (RectTransform)card.Find("Result Experience");
+            CommerceUi.Region(experience, .10f, .535f, .90f, .585f);
+            foreach (string field in new[] { "_resultCurrentLevel", "_resultNextLevel" })
+                ResultText((Text)data.FindProperty(field).objectReferenceValue, theme.Body, 38, TextAnchor.MiddleCenter);
+            var track = card.Find("Result Experience/Result Experience Track").GetComponent<Image>();
+            track.sprite = null;track.type = Image.Type.Simple;track.color = new Color(.82f, .78f, .65f, .65f);
+            var fill = ((RectTransform)data.FindProperty("_resultExperienceFill").objectReferenceValue).GetComponent<Image>();
+            fill.sprite = null;fill.type = Image.Type.Simple;fill.color = new Color(.15f, .65f, .62f);
+            var stats = (RectTransform)card.Find("Result Stat Panel");
+            CommerceUi.Region(stats, .08f, .205f, .92f, .51f);
+            stats.GetComponent<Image>().sprite = null;stats.GetComponent<Image>().enabled = false;
+            stats.Find("Gilded Frame")?.gameObject.SetActive(false);
+            var heading = stats.Find("Result Points Heading").GetComponent<Text>();
+            heading.text = "Available points";ResultText(heading, theme.Body, 40, TextAnchor.MiddleLeft);
+            ResultText((Text)data.FindProperty("_resultPoints").objectReferenceValue, theme.Body, 42, TextAnchor.MiddleRight);
+            var values = data.FindProperty("_resultStatValues");var buttons = data.FindProperty("_resultStatButtons");
+            string[] labels = { "Offence", "Defence", "HP", "Critical" };
+            for (int i = 0; i < 4; i++)
+            {
+                var button = (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue;
+                var row = (RectTransform)button.transform.parent;
+                row.Find("Result Stat Disc")?.gameObject.SetActive(false);
+                var label = row.Find("Result Stat Label").GetComponent<Text>();
+                label.text = labels[i];CommerceUi.Region(label.rectTransform, .035f, 0f, .59f, 1f);
+                ResultText(label, theme.Body, 40, TextAnchor.MiddleLeft);
+                var value = (Text)values.GetArrayElementAtIndex(i).objectReferenceValue;
+                CommerceUi.Region(value.rectTransform, .61f, 0f, .78f, 1f);ResultText(value, theme.Body, 42, TextAnchor.MiddleRight);
+                button.transform.Find("Result Plus Icon")?.gameObject.SetActive(false);
+                var plus = button.transform.Find("Result Plus Label")?.GetComponent<Text>() ??
+                    CommerceUi.Text("Result Plus Label", button.transform, "+", theme, 0f, 0f, 1f, 1f, 56);
+                ResultText(plus, theme.Body, 56, TextAnchor.MiddleCenter);plus.color = Color.white;
+                button.targetGraphic = plus;button.transition = Selectable.Transition.ColorTint;button.spriteState = default;
+                var colors = ColorBlock.defaultColorBlock;colors.normalColor = gold;colors.highlightedColor = colors.selectedColor = CommerceUi.Ink;
+                colors.pressedColor = new Color(.48f, .32f, .10f);colors.disabledColor = new Color(.6f, .6f, .6f, .35f);button.colors = colors;
+                ResultRule("Result Row Divider", row, .025f, 0f, .98f, new Color(gold.r, gold.g, gold.b, .25f), 1f);
+            }
+            ResultRule("Result Points Divider", stats, .025f, .81f, .98f, new Color(gold.r, gold.g, gold.b, .25f), 1f);
+            var notice = (Text)data.FindProperty("_resultDescription").objectReferenceValue;
+            CommerceUi.Region(notice.rectTransform, .08f, .135f, .92f, .195f);ResultText(notice, theme.Body, 30, TextAnchor.MiddleCenter);
+            CommerceUi.Region((RectTransform)action.transform, .06f, .045f, .94f, .12f);
+            action.transform.Find("Gilded Frame")?.gameObject.SetActive(false);
+            action.image.sprite = theme.Paper;action.image.type = Image.Type.Simple;action.image.color = Color.white;
+            action.targetGraphic = action.image;action.transition = Selectable.Transition.ColorTint;action.spriteState = default;
+            var actionColors = ColorBlock.defaultColorBlock;actionColors.highlightedColor = actionColors.selectedColor = new Color(.96f, .92f, .83f);
+            action.colors = actionColors;ResultOutline(action.transform, gold);
+            ResultText(action.GetComponentInChildren<Text>(true), theme.Heading, 48, TextAnchor.MiddleCenter);
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        [MenuItem("Tools/Aevareth/Project/Tune Battle Result Header Text")]
-        public static void TuneResultHeaderText()
+        private static void ResultText(Text text, Font font, int size, TextAnchor alignment)
         {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            bool opened = !scene.IsValid() || !scene.isLoaded;
-            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
-            try
+            text.font = font;text.fontSize = size;text.fontStyle = FontStyle.Bold;text.color = CommerceUi.Ink;
+            text.alignment = alignment;text.resizeTextForBestFit = true;text.resizeTextMinSize = Mathf.RoundToInt(size * .8f);
+            text.resizeTextMaxSize = size;text.raycastTarget = false;
+        }
+
+        private static RectTransform ResultRule(string name, Transform parent, float left, float y, float right, Color color, float thickness)
+        {
+            var rect = parent.Find(name) as RectTransform ?? CommerceUi.Rect(name, parent);
+            CommerceUi.Region(rect, left, y, right, y);rect.sizeDelta = new Vector2(0f, thickness);
+            var image = rect.GetComponent<Image>() ?? rect.gameObject.AddComponent<Image>();image.color = color;image.raycastTarget = false;
+            return rect;
+        }
+
+        private static void ResultOutline(Transform parent, Color color)
+        {
+            foreach (var edge in new[] { ("Top", new Vector2(0, 1), Vector2.one), ("Bottom", Vector2.zero, new Vector2(1, 0)),
+                ("Left", Vector2.zero, new Vector2(0, 1)), ("Right", new Vector2(1, 0), Vector2.one) })
             {
-                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var data = new SerializedObject(screen);
-                var fallback = data.FindProperty("_resultFallbackTitle").objectReferenceValue as Text;
-                if (fallback == null || data.FindProperty("_resultElementBackground").objectReferenceValue == null)
-                    throw new InvalidOperationException("The authored result header or fallback title is missing.");
-                fallback.color = new Color(.96f, .89f, .68f);
-                EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the battle scene.");
+                var rect = ResultRule("Result " + edge.Item1 + " Edge", parent, 0, 0, 1, color, 2f);
+                rect.anchorMin = edge.Item2;rect.anchorMax = edge.Item3;
+                bool vertical = edge.Item2.x == edge.Item3.x;
+                rect.sizeDelta = vertical ? new Vector2(4f, 0) : new Vector2(0, 4f);
+                rect.anchoredPosition = vertical ? new Vector2(edge.Item2.x < .5f ? 2f : -2f, 0) :
+                    new Vector2(0, edge.Item2.y < .5f ? 2f : -2f);
             }
-            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void RemoveResultBanners()
+        {
+            var banners = new[] { ArtPath + "battle_result_victory.png", ArtPath + "battle_result_defeat.png" };
+            foreach (string path in AssetDatabase.GetAllAssetPaths().Where(path => path.StartsWith("Assets/", StringComparison.Ordinal) &&
+                new[] { ".unity", ".prefab", ".asset", ".mat", ".anim", ".controller" }.Contains(Path.GetExtension(path))))
+                if (AssetDatabase.GetDependencies(path, true).Any(dependency => banners.Contains(dependency)))
+                    throw new InvalidOperationException("Result banner artwork is still referenced by " + path);
+            foreach (string path in banners)
+                if (AssetDatabase.LoadMainAssetAtPath(path) != null && !AssetDatabase.DeleteAsset(path))
+                    throw new InvalidOperationException("Could not remove " + path);
         }
 
         [MenuItem("Tools/Aevareth/Project/Tune Battle Result Experience Artwork")]

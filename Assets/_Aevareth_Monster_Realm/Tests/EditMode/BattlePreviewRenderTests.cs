@@ -10,6 +10,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -97,11 +98,13 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCase(true, "flampio")]
-        [TestCase(false, "flampio")]
-        [TestCase(true, "aquafin")]
-        [TestCase(false, "aquafin")]
-        public void NativeResultPreviewRendersExperienceAndOutcome(bool victory, string monsterId)
+        [TestCase(true, "flampio", 540, 960)]
+        [TestCase(false, "flampio", 540, 960)]
+        [TestCase(true, "aquafin", 540, 1200)]
+        [TestCase(false, "aquafin", 540, 1200)]
+        [TestCase(true, "flampio", 660, 880)]
+        [TestCase(false, "flampio", 660, 880)]
+        public void NativeMinimalResultPreviewKeepsItsOutcomeAndControlsInsidePortraitBounds(bool victory, string monsterId, int width, int height)
         {
             ValidationSession.RequireSafeStorage();
             for (int i = 0; i < SceneManager.sceneCount; i++)
@@ -111,7 +114,7 @@ namespace Aevareth.Tests.EditMode
             bool retain = !string.IsNullOrEmpty(directory);
             if (!retain) directory = Path.GetTempPath();
             Directory.CreateDirectory(directory);
-            string path = Path.Combine(directory, retain ? (monsterId + (victory ? "-victory.png" : "-defeat.png")) : "result-preview-" + Guid.NewGuid().ToString("N") + ".png");
+            string path = Path.Combine(directory, retain ? (monsterId + (victory ? "-victory-" : "-defeat-") + width + "x" + height + ".png") : "result-preview-" + Guid.NewGuid().ToString("N") + ".png");
             Texture2D readback = null;
             try
             {
@@ -123,16 +126,47 @@ namespace Aevareth.Tests.EditMode
                 screen.PreviewBattle(map, map.EncounterPool[0], monster, true);
                 screen.PreviewResultModal(monster, 2, victory);
                 int halfway = (MonsterGrowth.ExperienceForLevel(2) + MonsterGrowth.ExperienceForLevel(3)) / 2;
-                typeof(BattleScreen).GetMethod("SetResultExperience", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(screen, new object[] { halfway, 2 });
+                var data = new SerializedObject(screen);
+                var result = (GameObject)data.FindProperty("_resultPanel").objectReferenceValue;
+                var card = (RectTransform)((GameObject)data.FindProperty("_resultCard").objectReferenceValue).transform;
+                Action layout = () =>
+                {
+                    screen.GetComponent<BattleStageLayout>().RefreshItemDrawerLayout();
+                    screen.PreviewResultModal(monster, 2, victory);
+                    typeof(BattleScreen).GetMethod("SetResultExperience", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(screen, new object[] { halfway, 2 });
+                    foreach (var graphic in result.GetComponentsInChildren<Graphic>()) graphic.SetAllDirty();
+                    Canvas.ForceUpdateCanvases();
+                    AssertInside((RectTransform)result.transform, card);
+                    foreach (var rect in card.GetComponentsInChildren<Button>().Select(button => (RectTransform)button.transform))
+                        AssertInside(card, rect);
+                    foreach (string field in new[] { "_resultFallbackTitle", "_resultMonsterName", "_resultArtViewport" })
+                        AssertInside(card, ((Component)data.FindProperty(field).objectReferenceValue).GetComponent<RectTransform>());
+                    var corners = new Vector3[4];card.GetWorldCorners(corners);
+                    foreach (Vector3 corner in corners)
+                    {
+                        Vector3 point = canvas.worldCamera.WorldToViewportPoint(corner);
+                        Assert.That(point.x, Is.InRange(0f, 1f), "The result stays inside the portrait screen.");
+                        Assert.That(point.y, Is.InRange(0f, 1f), "The result stays inside the portrait screen.");
+                    }
+                    var action = (Button)data.FindProperty("_returnButton").objectReferenceValue;
+                    Rect actionBounds = RelativeRect(card, (RectTransform)action.transform);
+                    Assert.That(actionBounds.width, Is.GreaterThanOrEqualTo(card.rect.width * .8f), "The primary action uses the footer width.");
+                    Assert.That(actionBounds.center.x, Is.EqualTo(card.rect.center.x).Within(2f));
+                };
                 var render = Type.GetType("Aevareth.Editor.StartupSceneBuilder, Aevareth.Editor").GetMethod("RenderPreview", BindingFlags.Static | BindingFlags.NonPublic);
-                render.Invoke(null, new object[] { canvas, canvas.worldCamera, Width, Height, path, null });
+                render.Invoke(null, new object[] { canvas, canvas.worldCamera, width, height, path, layout });
                 readback = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 Assert.That(readback.LoadImage(File.ReadAllBytes(path)), Is.True);
-                Assert.That(readback.width, Is.EqualTo(Width));
-                Assert.That(readback.height, Is.EqualTo(Height));
-                Assert.That(screen.GetComponentsInChildren<UnityEngine.UI.Text>(true).Single(t => t.name == "Result Current Level").text, Is.EqualTo("2"));
-                Assert.That(screen.GetComponentsInChildren<UnityEngine.UI.Text>(true).Single(t => t.name == "Result Next Level").text, Is.EqualTo("3"));
+                Assert.That(readback.width, Is.EqualTo(width));
+                Assert.That(readback.height, Is.EqualTo(height));
+                var title = (Text)data.FindProperty("_resultFallbackTitle").objectReferenceValue;
+                Assert.That(title.isActiveAndEnabled, Is.True);
+                Assert.That(title.text, Is.EqualTo(victory ? "VICTORY" : "DEFEAT"));
+                Assert.That(((Text)data.FindProperty("_resultCurrentLevel").objectReferenceValue).text, Is.EqualTo("Lv. 2"));
+                Assert.That(((Text)data.FindProperty("_resultNextLevel").objectReferenceValue).text, Is.EqualTo("Lv. 3"));
+                Assert.That(((RectTransform)data.FindProperty("_resultExperienceFill").objectReferenceValue).anchorMax.x,
+                    Is.EqualTo(.5f).Within(.05f), "The result still presents earned XP progress.");
             }
             finally
             {
@@ -142,6 +176,23 @@ namespace Aevareth.Tests.EditMode
                     EditorSceneManager.RestoreSceneManagerSetup(previousScenes);
                 else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             }
+        }
+
+        private static Rect RelativeRect(RectTransform parent, RectTransform child)
+        {
+            var corners = new Vector3[4];child.GetWorldCorners(corners);
+            var points = corners.Select(corner => (Vector2)parent.InverseTransformPoint(corner)).ToArray();
+            return Rect.MinMaxRect(points.Min(point => point.x), points.Min(point => point.y),
+                points.Max(point => point.x), points.Max(point => point.y));
+        }
+
+        private static void AssertInside(RectTransform parent, RectTransform child)
+        {
+            Rect bounds = RelativeRect(parent, child);
+            Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(parent.rect.xMin - 1f), child.name);
+            Assert.That(bounds.xMax, Is.LessThanOrEqualTo(parent.rect.xMax + 1f), child.name);
+            Assert.That(bounds.yMin, Is.GreaterThanOrEqualTo(parent.rect.yMin - 1f), child.name);
+            Assert.That(bounds.yMax, Is.LessThanOrEqualTo(parent.rect.yMax + 1f), child.name);
         }
 
         [TestCase(false)]
