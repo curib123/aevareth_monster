@@ -37,7 +37,7 @@ namespace Aevareth.UI
             var parent=(RectTransform)artwork.transform.parent;
             var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(parent,slot);
             var ground=new Vector2(bounds.center.x-parent.rect.xMin,bounds.min.y-parent.rect.yMin);
-            MonsterSilhouetteLayout.FitTinted(artwork,artwork.sprite,_theme.VisibleBounds(artwork.sprite),ground,bounds.size,artwork.color);
+            MonsterSilhouetteLayout.FitTinted(artwork,artwork.sprite,_theme.VisibleBounds(artwork.sprite),ground,bounds.size,artwork.color,MonsterSizeContext.Shop);
         }
 
         private void LayoutShopDescription()

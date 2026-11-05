@@ -16,6 +16,7 @@ namespace Aevareth.UI
             public Button Button;
             public Image Portrait, Element, Type, HpFill;
             public Text Name, Health, Status;
+            [NonSerialized] public MonsterArtworkSlot PortraitSlot;
         }
         [SerializeField] private GameObject _sheet;
         [SerializeField] private Button _close;
@@ -79,6 +80,7 @@ namespace Aevareth.UI
                 {
                     slot.Portrait.sprite = member.Definition != null ? member.Definition.GetFrontForLevel(member.Level) : null;
                     slot.Portrait.enabled = slot.Portrait.sprite != null;
+                    FitPortrait(slot);
                 }
                 int element = member.Definition != null ? (int)member.Definition.Element : -1;
                 if (slot.Element != null)
@@ -109,6 +111,17 @@ namespace Aevareth.UI
             var callback = _selected;
             Hide();
             callback?.Invoke(index);
+        }
+        private static void FitPortrait(Slot slot)
+        {
+            if (slot?.Portrait == null || slot.Portrait.sprite == null) return;
+            MonsterSilhouetteLayout.FitInRect(slot.Portrait, slot.Portrait.sprite, new Rect(0, 0, 1, 1),
+                slot.PortraitSlot.Resolve(slot.Portrait.rectTransform), MonsterSizeContext.Card);
+        }
+        private void OnRectTransformDimensionsChange()
+        {
+            if (!IsOpen) return;
+            foreach (var slot in _slots) FitPortrait(slot);
         }
         public void Close()
         {

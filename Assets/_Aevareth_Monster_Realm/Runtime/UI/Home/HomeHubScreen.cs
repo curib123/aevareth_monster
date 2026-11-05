@@ -239,7 +239,7 @@ namespace Aevareth.UI
             // Reserve the collection strip first; compact hosts reduce the hero rather than overlap HP/status text.
             float feet = _collection != null ? NameplateY(h) + 110f : h * .49f;
             float height = _collection != null ? Mathf.Clamp(Mathf.Min(h - 330f, h * .815f - 48f) - feet, 160f, 430f) : 530f;
-            MonsterSilhouetteLayout.Fit(_hero, sprite, visible, new Vector2(w * .5f, feet), new Vector2(660f, height));
+            MonsterSilhouetteLayout.Fit(_hero, sprite, visible, new Vector2(w * .5f, feet), new Vector2(660f, height), MonsterSizeContext.Home);
             float shadowScale = _collection != null ? Mathf.Clamp(height / 430f, .55f, 1f) : 1f;
             if (_shadow != null) Place(_shadow.rectTransform, w * .5f, feet, 370f * shadowScale, 65f * shadowScale);
             _lastSprite = sprite;

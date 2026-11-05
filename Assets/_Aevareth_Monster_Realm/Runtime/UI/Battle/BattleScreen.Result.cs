@@ -31,6 +31,7 @@ namespace Aevareth.UI
         [SerializeField] private Text[] _resultStatValues = Array.Empty<Text>();
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
         private MonsterDefinition _resultDisplayedMonster;
+        private MonsterArtworkSlot _legacyEvolutionBeforeSlot, _legacyEvolutionAfterSlot;
 
         private void ShowResultPanel()
         {
@@ -300,6 +301,13 @@ namespace Aevareth.UI
 
         private void FitResultMonsterArt() { FitResultMonsterArt(_resultMonsterArt); FitResultMonsterArt(_resultEvolutionArt); }
 
+        private void FitEvolutionPreviewArt(Image art)
+        {
+            if (art == null || art.sprite == null) return;
+            Rect slot = art == _evolutionAfterArt ? _legacyEvolutionAfterSlot.Resolve(art.rectTransform) : _legacyEvolutionBeforeSlot.Resolve(art.rectTransform);
+            MonsterSilhouetteLayout.FitInRect(art, art.sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Progression);
+        }
+
         private void FitResultMonsterArt(Image art) => FitMonsterArt(art, _resultArtViewport, _resultMonsterFit);
 
         private void FitMonsterArt(Image art, RectTransform viewport, float fit)
@@ -307,6 +315,8 @@ namespace Aevareth.UI
             if (art == null || art.sprite == null || viewport == null) return;
             Sprite sprite = art.sprite;
             Rect visible = _resultArtTheme != null ? _resultArtTheme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1);
+            var sizing = MonsterStageSizing.Load();
+            if (sizing != null) visible = sizing.VisibleBounds(sprite, visible);
             if (visible.width <= 0f || visible.height <= 0f) visible = new Rect(0, 0, 1, 1);
             Vector2 area = viewport.rect.size;
             if (area.x <= 0f || area.y <= 0f) return;
@@ -315,9 +325,9 @@ namespace Aevareth.UI
                 area.y * fit / (pixels.y * visible.height));
             RectTransform rect = art.rectTransform;
             rect.anchorMin = rect.anchorMax = Vector2.zero;
-            rect.pivot = new Vector2(visible.center.x, visible.yMin);
+            rect.pivot = sizing != null ? sizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
             rect.anchoredPosition = new Vector2(area.x * .5f, area.y * .04f);
-            rect.sizeDelta = pixels * scale;
+            rect.sizeDelta = sizing != null ? sizing.FitSpriteSize(sprite, visible, area * fit, MonsterSizeContext.Result) : pixels * scale;
         }
 
         private void OnRectTransformDimensionsChange()

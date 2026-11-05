@@ -31,6 +31,7 @@ namespace Aevareth.UI
         private bool _advanceRequested;
         private Vector2 _floatOrigin;
         private bool _floatOriginReady;
+        private MonsterArtworkSlot _portraitSlot, _afterPortraitSlot;
         public ProgressionPhase Phase { get; private set; }
         public int DisplayedExperience { get; private set; }
         public int DisplayedLevel { get; private set; }
@@ -314,8 +315,25 @@ namespace Aevareth.UI
         private void Play(AudioClip clip, float volume)
         { if (_audio != null && clip != null && !AevarethUiPreferences.Muted) _audio.PlayOneShot(clip, volume); }
         private static void Set(Text text, string value) { if (text != null) text.text = value; }
-        private static void Art(Image image, Sprite sprite)
-        { if (image != null) { image.sprite = sprite; image.enabled = sprite != null; image.preserveAspect = true; image.color = Color.white; } }
+        private void Art(Image image, Sprite sprite)
+        {
+            if (image == null) return;
+            image.sprite = sprite; image.enabled = sprite != null; image.preserveAspect = true; image.color = Color.white;
+            FitPortrait(image);
+        }
+
+        private void FitPortrait(Image image)
+        {
+            if (image == null || image.sprite == null) return;
+            Rect slot = image == _afterPortrait ? _afterPortraitSlot.Resolve(image.rectTransform) : _portraitSlot.Resolve(image.rectTransform);
+            MonsterSilhouetteLayout.FitInRect(image, image.sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Progression);
+        }
+
+        private void OnRectTransformDimensionsChange()
+        {
+            FitPortrait(_portrait);
+            FitPortrait(_afterPortrait);
+        }
 
         public void Preview(MonsterProgressionRecord record, ProgressionPhase phase, float progress)
         {

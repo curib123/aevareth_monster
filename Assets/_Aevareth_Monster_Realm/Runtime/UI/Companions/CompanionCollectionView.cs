@@ -30,6 +30,7 @@ namespace Aevareth.UI
             public UnityAction Listener;
             public Button TrainingButton;
             public UnityAction TrainingListener;
+            public MonsterArtworkSlot PortraitSlot;
         }
 
         private static readonly Color Gold = new Color(0.91f, 0.79f, 0.53f);
@@ -297,6 +298,7 @@ namespace Aevareth.UI
             Image portrait = row.Button.transform.Find("Portrait").GetComponent<Image>();
             portrait.sprite = _session.IsMonsterSleeping(monster) ? monster.GetBackForLevel(level) : monster.GetFrontForLevel(level);
             portrait.enabled = portrait.sprite != null;
+            FitRowPortrait(row, portrait);
             row.Button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
             Text element = row.Button.transform.Find("Element").GetComponent<Text>();
             element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + monster.GetEvolutionStage(level);
@@ -306,6 +308,18 @@ namespace Aevareth.UI
                 (level >= MonsterGrowth.MaxLevel ? "MAX LEVEL" :
                     $"XP {MonsterGrowth.ExperienceIntoLevel(experience)} / {MonsterGrowth.ExperienceToNextLevel(experience)}") +
                 "  ·  " + _session.Progress.GetFreeStatPoints(monster) + " free points";
+        }
+
+        private static void FitRowPortrait(Row row, Image portrait)
+        {
+            MonsterSilhouetteLayout.FitInRect(portrait, portrait.sprite, new Rect(0, 0, 1, 1),
+                row.PortraitSlot.Resolve(portrait.rectTransform), MonsterSizeContext.Card);
+        }
+
+        private void OnRectTransformDimensionsChange()
+        {
+            foreach (var row in _rows)
+                if (row.Button != null) FitRowPortrait(row, row.Button.transform.Find("Portrait").GetComponent<Image>());
         }
 
         private void RefreshActive()

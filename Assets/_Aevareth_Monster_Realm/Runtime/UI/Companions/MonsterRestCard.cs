@@ -20,6 +20,8 @@ namespace Aevareth.UI
         private MonsterDefinition _monster;
         private Vector3 _baseScale;
         private Quaternion _baseRotation;
+        private RectTransform _motionPortrait;
+        private MonsterArtworkSlot _portraitSlot;
         private Vector2 _zzzPosition;
         private float _nextRefresh, _fillTarget;
         private bool _sleeping, _selected;
@@ -33,10 +35,17 @@ namespace Aevareth.UI
         {
             _session = session; _monster = monster;
             _shownPanelLevel = -1; _shownPanelCondition = null;
-            if (_panel != null) { _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false); _portrait = _panel.Portrait; }
-            _baseScale = _portrait.rectTransform.localScale;
-            _baseRotation = _portrait.rectTransform.localRotation;
-            _zzzPosition = _zzz.rectTransform.anchoredPosition;
+            if (_panel != null) _portrait = _panel.Portrait;
+            if (_motionPortrait != _portrait.rectTransform)
+            {
+                _motionPortrait = _portrait.rectTransform;
+                _baseScale = _motionPortrait.localScale;
+                _baseRotation = _motionPortrait.localRotation;
+                _zzzPosition = _zzz.rectTransform.anchoredPosition;
+            }
+            _motionPortrait.localRotation = _baseRotation;
+            _zzz.rectTransform.anchoredPosition = _zzzPosition;
+            if (_panel != null) _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false);
             Refresh(); if (_hpFill != null) _hpFill.fillAmount = _fillTarget;
         }
         public void Refresh()
@@ -67,14 +76,18 @@ namespace Aevareth.UI
                 }
                 _portrait.sprite = _sleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
                 _portrait.enabled = _portrait.sprite != null;
+                // Health layout fits the actual front/back sprite, after the sleep-facing swap.
                 _panel.SetHealth(hp, maximum, eta);
-                _baseScale = _portrait.rectTransform.localScale;
             }
             else
             {
                 _portrait.sprite = _sleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
                 _portrait.enabled = _portrait.sprite != null;
+                MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, new Rect(0, 0, 1, 1),
+                    _portraitSlot.Resolve(_portrait.rectTransform), MonsterSizeContext.Card);
             }
+            // Sizing owns sizeDelta; motion always starts from the authored transform, never a previous breath.
+            _portrait.rectTransform.localScale = _baseScale;
             _fillTarget = maximum > 0 ? (float)hp / maximum : 0;
             _zzz.enabled = _sleeping;
             if (_glow != null) { _glow.enabled = _sleeping && hp > 0; _glow.rectTransform.anchorMax = new Vector2(_fillTarget, 1f); }

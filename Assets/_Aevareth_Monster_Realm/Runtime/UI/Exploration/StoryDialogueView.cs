@@ -120,6 +120,7 @@ namespace Aevareth.UI
             var line = _lines[_line];
             _speaker.text = string.IsNullOrWhiteSpace(line.Speaker) ? "Aevareth" : line.Speaker;
             _portrait.sprite = _catalog.PortraitFor(line); _portrait.enabled = _portrait.sprite != null;
+            LayoutPortrait();
             _body.text = (line.Text ?? string.Empty).Replace("{player}", _player ?? "Traveler").Replace("{starter}", _starter ?? "your first monster");
             _body.pageToDisplay = 1; _body.maxVisibleCharacters = int.MaxValue;
             _body.ForceMeshUpdate(true); _page = 0; BeginPage();
@@ -244,10 +245,7 @@ namespace Aevareth.UI
                 ? new Vector2(Mathf.Min(_rewardPanelSize.x * scale, width - 48 * scale), Mathf.Min(_rewardPanelSize.y * scale, height - 48 * scale))
                 : new Vector2(Mathf.Min(1500 * scale, width - 48 * scale), Mathf.Clamp(height * (wide ? .31f : .23f), 260 * scale, 410 * scale));
             _panelPosition = new Vector2(0, 24 * scale); _panel.anchoredPosition = _panelPosition;
-            _portrait.rectTransform.anchorMin = _portrait.rectTransform.anchorMax = new Vector2(.5f, 0);
-            _portrait.rectTransform.pivot = new Vector2(.5f, 0);
-            _portrait.rectTransform.anchoredPosition = new Vector2(0, _panelPosition.y + _panel.sizeDelta.y - 4);
-            _portrait.rectTransform.sizeDelta = new Vector2(Mathf.Min(520 * scale, width * .55f), Mathf.Min(700 * scale, height - _panel.sizeDelta.y - 80 * scale));
+            LayoutPortrait();
             _body.fontSize = (wide ? 30 : 32) * scale;
             _speaker.fontSize = Mathf.RoundToInt(34 * scale); _indicator.fontSize = _error.fontSize = Mathf.RoundToInt(22 * scale);
             _lastSize = size; _lastDisplay = display; _lastSafe = safe;
@@ -257,6 +255,25 @@ namespace Aevareth.UI
                 _body.maxVisibleCharacters = int.MaxValue; _body.pageToDisplay = 1; _body.ForceMeshUpdate(true);
                 _page = 0; BeginPage();
             }
+        }
+
+        private void LayoutPortrait()
+        {
+            if (_portrait == null || _canvas == null || _panel == null) return;
+            var size = ((RectTransform)_canvas.transform).rect.size;
+            PortraitResponsiveLayout.GetDisplayBounds(_canvas.rootCanvas, out var display, out var safe);
+            if (display.x <= 0 || display.y <= 0) return;
+            float width = size.x * safe.width / display.x, height = size.y * safe.height / display.y;
+            float scale = Mathf.Sqrt(display.x / 1080f * display.y / 1920f) / Mathf.Max(.001f, _canvas.rootCanvas.scaleFactor);
+            var rect = _portrait.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0);
+            rect.pivot = new Vector2(.5f, 0);
+            rect.anchoredPosition = new Vector2(0, _panelPosition.y + _panel.sizeDelta.y - 4);
+            rect.sizeDelta = new Vector2(Mathf.Min(520 * scale, width * .55f), Mathf.Min(700 * scale, height - _panel.sizeDelta.y - 80 * scale));
+            var sizing = MonsterStageSizing.Load();
+            if (sizing == null || !sizing.TryGetForm(_portrait.sprite, out _, out _)) return;
+            var slot = new Rect((Vector2)rect.localPosition + rect.rect.min, rect.rect.size);
+            MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Dialogue);
         }
 
         private void StartBackdropCapture(int version)

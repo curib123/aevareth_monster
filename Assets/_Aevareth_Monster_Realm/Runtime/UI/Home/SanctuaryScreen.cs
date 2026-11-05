@@ -233,7 +233,7 @@ namespace Aevareth.UI
             if(slot<0 || slot>=_residents.Length || _residents[slot]==null) return;
             Rect bounds = new Rect(0,0,1,1);
             for(int i=0;i<Mathf.Min(_sprites.Length,_visibleRects.Length);i++) if(_sprites[i]==sprite) { bounds=_visibleRects[i]; break; }
-            MonsterSilhouetteLayout.Fit(_residents[slot],sprite,bounds,new Vector2(180,130),new Vector2(190,205));
+            MonsterSilhouetteLayout.Fit(_residents[slot],sprite,bounds,new Vector2(180,130),new Vector2(190,205),MonsterSizeContext.Sanctuary);
         }
         public void RefreshFarm()
         {
@@ -332,7 +332,7 @@ namespace Aevareth.UI
             Sprite sprite = resident != null ? (Root.World.IsMonsterSleeping(resident) ? resident.GetBackForLevel(progress.GetMonsterLevel(id)) : resident.GetFrontForLevel(progress.GetMonsterLevel(id))) : null;
             Rect bounds=new Rect(0,0,1,1);
             for(int i=0;i<Mathf.Min(_sprites.Length,_visibleRects.Length);i++)if(_sprites[i]==sprite){bounds=_visibleRects[i];break;}
-            MonsterSilhouetteLayout.Fit(_residentPreview,sprite,bounds,new Vector2(_assignmentPanel.rect.width*.5f,_assignmentPanel.rect.height*.46f),new Vector2(430,300));
+            MonsterSilhouetteLayout.Fit(_residentPreview,sprite,bounds,new Vector2(_assignmentPanel.rect.width*.5f,_assignmentPanel.rect.height*.46f),new Vector2(430,300),MonsterSizeContext.Sanctuary);
             if (_residentInfo != null) _residentInfo.text = resident != null ? resident.DisplayName + "  ·  Lv. " +
                 progress.GetMonsterLevel(id) + "  ·  HP " + progress.GetMonsterHp(resident) + "/" +
                 progress.GetMonsterStats(resident).MaxHp + " · " + FarmRecoverySummary.UsesLabel(progress, resident) : id;

@@ -19,6 +19,7 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _growthGroup, _skillGroup;
         [SerializeField] private Text _title, _identity, _points, _evolution, _passive, _status, _elementMatchups;
         [SerializeField] private Image _portrait;
+        private MonsterArtworkSlot _portraitSlot;
         [SerializeField] private Button _close, _growthTab, _skillsTab, _elementFilter, _knownFilter;
         [SerializeField] private Text _elementFilterLabel, _knownFilterLabel, _equipmentHint;
         [SerializeField] private Text[] _statValues = Array.Empty<Text>();
@@ -176,6 +177,7 @@ namespace Aevareth.UI
             scrollRect.offsetMax = new Vector2(-24f, _showSkills ? -800f : -248f);
             LayoutRebuilder.ForceRebuildLayoutImmediate(_content);
             Canvas.ForceUpdateCanvases();
+            FitLegacyPortrait();
             _lastSize = size; _lastSafe = safe; _lastDisplay = display;
         }
 
@@ -282,6 +284,7 @@ namespace Aevareth.UI
                 "  ·  FORM " + _monster.GetEvolutionStage(level);
             AevarethUiSkin.ApplyElementLabel(_identity, _monster.Element.ToString());
             _portrait.sprite = _monster.GetFrontForLevel(level); _portrait.enabled = _portrait.sprite != null;
+            FitLegacyPortrait();
             RefreshCommerceTraining();
             _points.text = free + (free == 1 ? " POINT AVAILABLE" : " POINTS AVAILABLE");
             string[] values = {
@@ -489,6 +492,13 @@ namespace Aevareth.UI
                 controls[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnUp = previous, selectOnDown = next, selectOnLeft = previous, selectOnRight = next };
             }
+        }
+
+        private void FitLegacyPortrait()
+        {
+            if (_commercePresentation || _portrait == null || _portrait.sprite == null) return;
+            MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, new Rect(0, 0, 1, 1),
+                _portraitSlot.Resolve(_portrait.rectTransform), MonsterSizeContext.Detail);
         }
 
         private static void AddControl(List<Selectable> controls, Selectable button)

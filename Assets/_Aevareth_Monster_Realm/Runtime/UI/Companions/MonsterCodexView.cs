@@ -309,7 +309,7 @@ namespace Aevareth.UI
             }
             if(_bounds.Count==0)for(int i=0;i<Math.Min(_sprites.Length,_visibleRects.Length);i++)if(_sprites[i]!=null)_bounds[_sprites[i]]=_visibleRects[i];
             Rect bounds=sprite!=null&&_bounds.TryGetValue(sprite,out Rect value)?value:new Rect(0,0,1,1);
-            MonsterSilhouetteLayout.Fit(image,sprite,bounds,ground,maximum);
+            MonsterSilhouetteLayout.Fit(image,sprite,bounds,ground,maximum,image == _monsterArt ? MonsterSizeContext.Detail : MonsterSizeContext.Card);
         }
         public void ApplyLayout()
         {
@@ -520,7 +520,7 @@ namespace Aevareth.UI
                     if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null&&_monsterFormArt[i].sprite!=null)
                     {
                         var sprite=_monsterFormArt[i].sprite;Rect visible=_bounds.TryGetValue(sprite,out Rect b)?b:new Rect(0,0,1,1);
-                        MonsterSilhouetteLayout.FitTinted(_monsterFormArt[i],sprite,visible,new Vector2(formWidth*.5f,labelHeight+4f),new Vector2(formWidth*.72f,formHeight-labelHeight-16f),_monsterFormArt[i].color);
+                        MonsterSilhouetteLayout.FitTinted(_monsterFormArt[i],sprite,visible,new Vector2(formWidth*.5f,labelHeight+4f),new Vector2(formWidth*.72f,formHeight-labelHeight-16f),_monsterFormArt[i].color,MonsterSizeContext.Card);
                     }
                 }
                 if(count>0)top+=formHeight+16f;

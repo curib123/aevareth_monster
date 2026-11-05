@@ -29,6 +29,7 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _identityPanel;
         [SerializeField] private Text _identityName,_identityDetails,_firstBondName;
         [SerializeField] private Image _firstBondArt;
+        private MonsterArtworkSlot _firstBondSlot;
         [SerializeField] private RawImage _identityHead;
         [SerializeField] private Button _identityClose;
         private GameObject _returnFocus,_revealedFocus;
@@ -64,6 +65,7 @@ namespace Aevareth.UI
             string savedStarter=profile!=null?profile.StarterId:_starter;
             MonsterDefinition first=null;foreach(var m in _monsters)if(m!=null&&m.Id==savedStarter){first=m;break;}
             _firstBondArt.sprite=first?.GetFrontForLevel(1);_firstBondArt.enabled=_firstBondArt.sprite!=null;
+            FitFirstBond();
             _firstBondName.text=first?.DisplayName??"First bond";
             FocusClose();
         }
@@ -181,6 +183,13 @@ namespace Aevareth.UI
             _identityPanel.anchorMin=_identityPanel.anchorMax=Vector2.one*.5f;
             _identityPanel.anchoredPosition=Vector2.zero;
             _identityPanel.sizeDelta=new Vector2(_frame.rect.width*.91f,Mathf.Min(1320f,_frame.rect.height*.77f));
+            FitFirstBond();
+        }
+        private void FitFirstBond()
+        {
+            if (_firstBondArt == null || _firstBondArt.sprite == null) return;
+            MonsterSilhouetteLayout.FitInRect(_firstBondArt, _firstBondArt.sprite, new Rect(0, 0, 1, 1),
+                _firstBondSlot.Resolve(_firstBondArt.rectTransform), MonsterSizeContext.Identity);
         }
         private void FocusClose()
         {

@@ -171,7 +171,7 @@ namespace Aevareth.UI
             var close=(RectTransform)_close.transform;close.SetParent(_panel,false);CommerceUi.PositionCloseButton(_close,.85f,.845f,.975f,.89f);GameCloseButtonGraphic.Apply(_close);_close.transform.SetAsLastSibling();
             LayoutRebuilder.ForceRebuildLayoutImmediate(_content);Canvas.ForceUpdateCanvases();
             if(_portrait.sprite!=null&&_header.rect.height>0)
-                MonsterSilhouetteLayout.Fit(_portrait,_portrait.sprite,_commerceTheme.VisibleBounds(_portrait.sprite),new Vector2(_header.rect.width*.52f,_header.rect.height*.16f),new Vector2(_header.rect.width*.68f,_header.rect.height*.66f));
+                MonsterSilhouetteLayout.Fit(_portrait,_portrait.sprite,_commerceTheme.VisibleBounds(_portrait.sprite),new Vector2(_header.rect.width*.52f,_header.rect.height*.16f),new Vector2(_header.rect.width*.68f,_header.rect.height*.66f),MonsterSizeContext.Detail);
         }
     }
 }

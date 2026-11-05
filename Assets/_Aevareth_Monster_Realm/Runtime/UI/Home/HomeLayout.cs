@@ -101,6 +101,9 @@ namespace Aevareth.UI
                 contentWidth * 0.44f, panelHeight * 0.79f);
             Place(_starterPortrait, originX, originY, starterX, portraitY,
                 contentWidth * 0.45f, panelHeight * 0.64f);
+            if (_starterPortrait != null && _starterPortrait.TryGetComponent<Image>(out var starterArt))
+                MonsterSilhouetteLayout.FitInRect(starterArt, starterArt.sprite, new Rect(0, 0, 1, 1),
+                    new Rect((Vector2)_starterPortrait.localPosition + _starterPortrait.rect.min, _starterPortrait.rect.size), MonsterSizeContext.Home);
             Place(_characterName, originX, originY, characterX, nameY,
                 contentWidth * 0.42f, 70f * unit);
             Place(_starterName, originX, originY, starterX, nameY,

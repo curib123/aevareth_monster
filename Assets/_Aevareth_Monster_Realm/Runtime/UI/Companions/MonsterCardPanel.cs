@@ -51,6 +51,7 @@ namespace Aevareth.UI
             _portrait.sprite = monster != null ? (visible ? monster.GetFrontForLevel(Mathf.Max(1, level)) : monster.Front) : null;
             _portrait.color = visible ? Color.white : Color.black;
             _portrait.enabled = _portrait.sprite != null;
+            if (_gilded) RefreshGildedVisibility();
             SetSelected(selected && visible);
             HideHealth();
             FitPortrait();
@@ -84,7 +85,7 @@ namespace Aevareth.UI
                 if (_sprites[i] == _portrait.sprite) { visible = _visibleRects[i]; break; }
             float ground = _healthRoot != null && _healthRoot.activeSelf ? .39f : .23f;
             MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
-                new Vector2(size.x * .60f, size.y * ground), new Vector2(size.x * .73f, size.y * (.97f - ground)), _gildedDiscovered ? Color.white : Color.black);
+                new Vector2(size.x * .60f, size.y * ground), new Vector2(size.x * .73f, size.y * (.97f - ground)), _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
         }
 
         private void FitTypography(Vector2 size)
@@ -118,7 +119,7 @@ namespace Aevareth.UI
         }
         public void OnSelect(BaseEventData eventData) { if (_focus != null) _focus.SetActive(true); }
         public void OnDeselect(BaseEventData eventData) { if (_focus != null) _focus.SetActive(false); }
-        private void OnEnable() => FitPortrait();
+        private void OnEnable() { if (_gilded) RefreshGildedVisibility(); FitPortrait(); }
         private void OnDisable() { if (_focus != null) _focus.SetActive(false); }
         private void OnRectTransformDimensionsChange() => FitPortrait();
     }

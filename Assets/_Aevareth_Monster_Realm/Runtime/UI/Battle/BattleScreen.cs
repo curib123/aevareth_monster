@@ -1208,6 +1208,8 @@ namespace Aevareth.UI
             if (!evolved) return false;
             SetArt(_evolutionBeforeArt, player.GetFrontForLevel(oldLevel));
             SetArt(_evolutionAfterArt, player.GetFrontForLevel(newLevel));
+            FitEvolutionPreviewArt(_evolutionBeforeArt);
+            FitEvolutionPreviewArt(_evolutionAfterArt);
             if (_evolutionAfterArt != null)
             {
                 _evolutionAfterArt.color = Color.white;

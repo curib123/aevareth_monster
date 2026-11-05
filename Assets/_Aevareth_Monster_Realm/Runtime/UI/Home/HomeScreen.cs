@@ -245,6 +245,8 @@ namespace Aevareth.UI
             if (_starterName != null) _starterName.text = starter;
             SetPortrait(_characterPortrait, characterSprite);
             SetPortrait(_starterPortrait, starterSprite);
+            if (TryGetComponent<HomeLayout>(out var legacyLayout) && !TryGetComponent<HomeHubScreen>(out _) && !TryGetComponent<SanctuaryScreen>(out _))
+                legacyLayout.ApplyLayout();
             if (TryGetComponent<SanctuaryScreen>(out var farm)) farm.RefreshFarm();
             if (TryGetComponent<HomeHubScreen>(out var hub)) hub.RefreshParty(root.World, active);
             foreach (var gallery in GetComponentsInChildren<MonsterRestCollection>(true))

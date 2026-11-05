@@ -71,6 +71,12 @@ namespace Aevareth.UI
             image.rectTransform.anchorMin = image.rectTransform.anchorMax = Vector2.zero;
             image.rectTransform.anchoredPosition = Project(center + Vector2.right * _frame.CutInOffset);
             image.rectTransform.sizeDelta = Vector2.Scale(size, rectTransform.rect.size / new Vector2(1080, 1920));
+            if (image == _casterPortrait && image.sprite != null)
+            {
+                var rect = image.rectTransform;
+                var slot = new Rect((Vector2)rect.localPosition - rect.sizeDelta * .5f, rect.sizeDelta);
+                MonsterSilhouetteLayout.FitInRect(image, image.sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.SkillCutIn);
+            }
             tint.a = image.sprite == null ? 0f : Mathf.Clamp01(alpha);
             image.color = tint;
         }

@@ -121,6 +121,7 @@ namespace Aevareth.UI
             PlaceButton(_enterButton, side + homeWidth + buttonGap + enterWidth * .5f, 80f, enterWidth, 132f);
             PlaceButton(_companionsButton, width - side - companionWidth * .5f, 80f, companionWidth, 132f);
             PlaceButton(_recenterButton, width - 172f, height - 310f, 280f, 132f);
+            FitGildedGuidePortraits();
             _lastLayoutSize = size;
             if (_worldScroll != null && _worldScroll.content != null && _worldScroll.viewport != null)
             {
