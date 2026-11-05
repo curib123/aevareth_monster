@@ -45,6 +45,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/arrival
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -56,6 +58,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -79,6 +82,8 @@ MonoBehaviour:
     - return-passage
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/keeper
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -87,12 +92,13 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Selene, Dream Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
     Dialogue: Nine roads have carried you here. Our observatories once dreamed of
       a concord where every realm could answer another. Follow the star bridges,
       gather the dream's missing memory and ask the Astral Sigil to complete that
       promise.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -117,6 +123,8 @@ MonoBehaviour:
     - adv-keepers-history-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/path-brook
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -128,6 +136,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -153,6 +162,8 @@ MonoBehaviour:
     - adv-companion-memory-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/wild-meadow
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -164,6 +175,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
@@ -190,6 +202,8 @@ MonoBehaviour:
     - adv-contradictory-archive-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/path-bridge
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -201,6 +215,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -226,6 +241,8 @@ MonoBehaviour:
     - adv-dream-sequence-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/wild-canopy
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -237,6 +254,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
@@ -264,6 +282,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/lorekeeper
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -272,11 +292,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Selene, Dream Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
     Dialogue: A dream becomes real through the lives it changes. Root, tide, hearth,
       wind, storm, frost, dawn, dusk and mire now answer one another. Carry their
       promises to the final guardian, then bring your companions home.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -302,6 +323,8 @@ MonoBehaviour:
     - adv-unwritten-letter-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/wild-ruins
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -313,6 +336,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
@@ -339,6 +363,8 @@ MonoBehaviour:
     - adv-star-cartographer-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/path-rise
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -350,6 +376,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -374,6 +401,8 @@ MonoBehaviour:
     - adv-assembly-seat-evidence
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/sentinel
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: astral-reverie-oath
@@ -381,11 +410,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: Starward Sentinel
-    Portrait: {fileID: 0}
+    Speaker: Vega, Starward Sentinel
+    Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 98
     AdventureId: 
@@ -409,6 +439,8 @@ MonoBehaviour:
     - adv-assembly-seat-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/shrine
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: astral-reverie-sentinel
@@ -420,6 +452,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
@@ -450,6 +483,8 @@ MonoBehaviour:
     - adv-concord-superboss-camp
     AllowReplay: 0
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/guardian
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: astral-reverie-shrine
@@ -461,7 +496,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: You have carried every realm's hope. Let this last bond complete the
       concord, and let every road lead home.
-    TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 99
     AdventureId: 
@@ -540,6 +576,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-keeper-path-brook-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -551,6 +589,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-main-1
@@ -576,6 +615,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-keeper-path-brook-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -587,6 +628,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-main-2
@@ -608,6 +650,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-path-brook-wild-meadow-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -619,6 +663,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-camp-wild-meadow
@@ -642,6 +687,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-meadow-path-bridge-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -653,6 +700,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-main-3
@@ -674,6 +722,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-meadow-path-bridge-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -685,6 +735,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -706,6 +757,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-path-bridge-wild-canopy-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -717,6 +770,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-camp-wild-canopy
@@ -739,6 +793,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -750,6 +806,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-main-4
@@ -771,6 +828,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -782,6 +841,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -803,6 +863,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -814,6 +876,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -835,6 +898,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -846,6 +911,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -867,6 +933,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -878,6 +946,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -899,6 +968,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -910,6 +981,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -931,6 +1003,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -942,6 +1016,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -963,6 +1038,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -974,6 +1051,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-camp-wild-ruins
@@ -995,6 +1073,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-ruins-path-rise-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1006,6 +1086,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-main-5
@@ -1027,6 +1108,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-ruins-path-rise-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1038,6 +1121,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1059,6 +1143,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-path-rise-sentinel-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1070,6 +1156,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-camp-sentinel
@@ -1091,6 +1178,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-sentinel-shrine-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1102,6 +1191,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1123,6 +1213,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-sentinel-shrine-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1134,6 +1226,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1155,6 +1248,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-shrine-guardian-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1166,6 +1261,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-camp-guardian
@@ -1188,6 +1284,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/traveler
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1195,11 +1293,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Wayfarer of Astral Reverie
-    Portrait: {fileID: 0}
+    Speaker: Oris, Dream Astronomer
+    Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: The roads are safer when we travel together. Weaken a wild companion
       before offering an orb; the guardians and trainers already have partners.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 87
     AdventureId: 
@@ -1221,6 +1320,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-meadow-traveler-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1232,6 +1333,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1253,6 +1355,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-meadow-traveler-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1264,6 +1368,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1285,6 +1390,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-meadow-traveler-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1296,6 +1403,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1317,6 +1425,8 @@ MonoBehaviour:
     - traveler
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-meadow-traveler-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1328,6 +1438,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1349,6 +1460,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/treasure-cache
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1360,6 +1473,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 87
     AdventureId: 
@@ -1381,6 +1495,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1392,6 +1508,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1413,6 +1530,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1424,6 +1543,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1445,6 +1565,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1456,6 +1578,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1477,6 +1600,8 @@ MonoBehaviour:
     - treasure-cache
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1488,6 +1613,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1511,6 +1637,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/sparring
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1518,11 +1646,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Fellow Sigil Seeker
-    Portrait: {fileID: 0}
+    Speaker: Lyren, Star Duelist
+    Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 94
     AdventureId: 
@@ -1544,6 +1673,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-sparring-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1555,6 +1686,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1576,6 +1708,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-sparring-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1587,6 +1721,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1608,6 +1743,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-sparring-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1619,6 +1756,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1640,6 +1778,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-lorekeeper-sparring-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1651,6 +1791,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1672,6 +1813,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-traveler-path-brook-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1683,6 +1826,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1704,6 +1848,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-traveler-path-brook-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1715,6 +1861,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1736,6 +1883,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-traveler-path-brook-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1747,6 +1896,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1768,6 +1918,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-traveler-path-brook-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1779,6 +1931,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1800,6 +1953,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-sparring-wild-ruins-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1811,6 +1966,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1832,6 +1988,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-sparring-wild-ruins-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1843,6 +2001,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1864,6 +2023,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-sparring-wild-ruins-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1875,6 +2036,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1896,6 +2058,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/trail-sparring-wild-ruins-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1907,6 +2071,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1927,6 +2092,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/return-passage
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1938,6 +2105,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1959,6 +2127,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/world-passage
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1971,6 +2141,7 @@ MonoBehaviour:
     Dialogue: Every realm answers the concord. Return to Verdant Reach, then bring
       your companions home to Lanternroot Farm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1992,6 +2163,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2003,6 +2176,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-camp-sparring
@@ -2023,6 +2197,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2034,6 +2210,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-route-a
@@ -2055,6 +2232,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2066,6 +2245,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-route-b
@@ -2088,6 +2268,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2099,6 +2281,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-witness
@@ -2121,6 +2304,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2132,6 +2317,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-record
@@ -2154,6 +2340,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2165,6 +2353,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-approach
@@ -2188,6 +2377,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2199,6 +2390,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-mechanism
@@ -2222,6 +2414,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2233,6 +2427,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-dispute
@@ -2256,6 +2451,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2267,6 +2464,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-action
@@ -2290,6 +2488,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2301,6 +2501,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-balance
@@ -2324,6 +2525,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2335,6 +2538,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-1
@@ -2358,6 +2562,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2369,6 +2575,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-2
@@ -2391,6 +2598,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2402,6 +2611,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-3
@@ -2424,6 +2634,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-5
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2435,6 +2647,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-4
@@ -2457,6 +2670,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-6
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2468,6 +2683,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-5
@@ -2490,6 +2706,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-7
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -2501,6 +2719,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-6
@@ -2523,6 +2742,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-8
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -2534,6 +2755,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-7
@@ -2556,6 +2778,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-9
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -2567,6 +2791,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-8
@@ -2589,6 +2814,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-9
     QuestId: 
     RequiredStoryFlag: 
@@ -2600,6 +2827,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-9
@@ -2622,6 +2850,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2633,6 +2863,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-conclusion
@@ -2655,6 +2886,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2666,6 +2899,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-trial-a-camp
@@ -2688,6 +2922,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-dispute
     AllowReplay: 0
     RewardCoins: 126
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2695,12 +2931,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Lyren, Star Duelist
+    Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 93
     AdventureId: 
@@ -2723,6 +2960,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2734,6 +2973,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-trial-b-camp
@@ -2756,6 +2996,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-1
     AllowReplay: 0
     RewardCoins: 126
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2763,12 +3005,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Aster, Memory Witness
+    Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 94
     AdventureId: 
@@ -2791,6 +3034,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2802,6 +3047,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-witness
@@ -2824,6 +3070,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2835,6 +3083,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-record
@@ -2857,6 +3106,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2868,6 +3119,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-approach
@@ -2891,6 +3143,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2902,6 +3156,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-mechanism
@@ -2925,6 +3180,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2936,6 +3193,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-dispute
@@ -2959,6 +3217,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2970,6 +3230,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-action
@@ -2993,6 +3254,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3004,6 +3267,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-balance
@@ -3027,6 +3291,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3038,6 +3304,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-1
@@ -3061,6 +3328,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3072,6 +3341,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-2
@@ -3094,6 +3364,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3105,6 +3377,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-3
@@ -3127,6 +3400,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-5
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3138,6 +3413,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-4
@@ -3160,6 +3436,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-6
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3171,6 +3449,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-5
@@ -3193,6 +3472,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-7
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -3204,6 +3485,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-6
@@ -3226,6 +3508,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-8
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -3237,6 +3521,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-7
@@ -3259,6 +3544,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-9
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -3270,6 +3557,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-8
@@ -3292,6 +3580,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-9
     QuestId: 
     RequiredStoryFlag: 
@@ -3303,6 +3593,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-9
@@ -3325,6 +3616,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3336,6 +3629,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-conclusion
@@ -3358,6 +3652,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3369,6 +3665,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-trial-a-camp
@@ -3391,6 +3688,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-dispute
     AllowReplay: 0
     RewardCoins: 136
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3398,12 +3697,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Lyren, Star Duelist
+    Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 95
     AdventureId: 
@@ -3426,6 +3726,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3437,6 +3739,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-trial-b-camp
@@ -3459,6 +3762,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-extension-1
     AllowReplay: 0
     RewardCoins: 136
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3466,12 +3771,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Aster, Memory Witness
+    Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 96
     AdventureId: 
@@ -3494,6 +3800,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3505,6 +3813,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-witness
@@ -3527,6 +3836,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3538,6 +3849,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-record
@@ -3560,6 +3872,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3571,6 +3885,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-approach
@@ -3594,6 +3909,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3605,6 +3922,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-mechanism
@@ -3628,6 +3946,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3639,6 +3959,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-dispute
@@ -3662,6 +3983,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3673,6 +3996,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-action
@@ -3696,6 +4020,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3707,6 +4033,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-balance
@@ -3730,6 +4057,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3741,6 +4070,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-1
@@ -3764,6 +4094,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3775,6 +4107,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-2
@@ -3797,6 +4130,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3808,6 +4143,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-3
@@ -3830,6 +4166,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-5
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3841,6 +4179,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-4
@@ -3863,6 +4202,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-6
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3874,6 +4215,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-5
@@ -3896,6 +4238,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-7
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -3907,6 +4251,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-6
@@ -3929,6 +4274,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-8
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -3940,6 +4287,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-7
@@ -3962,6 +4310,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-9
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -3973,6 +4323,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-8
@@ -3995,6 +4346,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-9
     QuestId: 
     RequiredStoryFlag: 
@@ -4006,6 +4359,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-9
@@ -4028,6 +4382,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -4039,6 +4395,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-conclusion
@@ -4061,6 +4418,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4072,6 +4431,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-trial-a-camp
@@ -4094,6 +4454,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-dispute
     AllowReplay: 0
     RewardCoins: 146
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -4101,12 +4463,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Lyren, Star Duelist
+    Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 97
     AdventureId: 
@@ -4129,6 +4492,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4140,6 +4505,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-trial-b-camp
@@ -4162,6 +4528,8 @@ MonoBehaviour:
     - adv-astral-reverie-act-assembly-neighbor-extension-1
     AllowReplay: 0
     RewardCoins: 146
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -4169,12 +4537,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Aster, Memory Witness
+    Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 97
     AdventureId: 
@@ -4197,6 +4566,8 @@ MonoBehaviour:
     - adv-keepers-history-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-keepers-history-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4208,6 +4579,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-keepers-history-evidence
@@ -4229,6 +4601,8 @@ MonoBehaviour:
     - adv-keepers-history-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-keepers-history-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4240,6 +4614,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-keepers-history-mechanism
@@ -4262,6 +4637,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-keepers-history-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4273,6 +4650,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-keepers-history-resolution
@@ -4295,6 +4673,8 @@ MonoBehaviour:
     - adv-companion-memory-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-companion-memory-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4306,6 +4686,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-companion-memory-evidence
@@ -4327,6 +4708,8 @@ MonoBehaviour:
     - adv-companion-memory-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-companion-memory-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4338,6 +4721,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-companion-memory-mechanism
@@ -4360,6 +4744,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-companion-memory-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4371,6 +4757,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-companion-memory-resolution
@@ -4393,6 +4780,8 @@ MonoBehaviour:
     - adv-contradictory-archive-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-contradictory-archive-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4404,6 +4793,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-contradictory-archive-evidence
@@ -4425,6 +4815,8 @@ MonoBehaviour:
     - adv-contradictory-archive-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-contradictory-archive-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4436,6 +4828,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-contradictory-archive-mechanism
@@ -4458,6 +4851,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-contradictory-archive-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4469,6 +4864,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-contradictory-archive-resolution
@@ -4491,6 +4887,8 @@ MonoBehaviour:
     - adv-dream-sequence-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-dream-sequence-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4502,6 +4900,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-dream-sequence-evidence
@@ -4523,6 +4922,8 @@ MonoBehaviour:
     - adv-dream-sequence-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-dream-sequence-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4534,6 +4935,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-dream-sequence-mechanism
@@ -4556,6 +4958,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-dream-sequence-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4567,6 +4971,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-dream-sequence-resolution
@@ -4589,6 +4994,8 @@ MonoBehaviour:
     - adv-unwritten-letter-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-unwritten-letter-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4600,6 +5007,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-unwritten-letter-evidence
@@ -4621,6 +5029,8 @@ MonoBehaviour:
     - adv-unwritten-letter-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-unwritten-letter-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4632,6 +5042,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-unwritten-letter-mechanism
@@ -4654,6 +5065,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-unwritten-letter-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4665,6 +5078,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-unwritten-letter-resolution
@@ -4687,6 +5101,8 @@ MonoBehaviour:
     - adv-star-cartographer-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-star-cartographer-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4698,6 +5114,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-star-cartographer-evidence
@@ -4719,6 +5136,8 @@ MonoBehaviour:
     - adv-star-cartographer-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-star-cartographer-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4730,6 +5149,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-star-cartographer-mechanism
@@ -4752,6 +5172,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-star-cartographer-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4763,6 +5185,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-star-cartographer-resolution
@@ -4785,6 +5208,8 @@ MonoBehaviour:
     - adv-assembly-seat-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-assembly-seat-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4796,6 +5221,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-assembly-seat-evidence
@@ -4817,6 +5243,8 @@ MonoBehaviour:
     - adv-assembly-seat-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-assembly-seat-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4828,6 +5256,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-assembly-seat-mechanism
@@ -4850,6 +5279,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-assembly-seat-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4861,6 +5292,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-assembly-seat-resolution
@@ -4882,6 +5314,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4893,6 +5327,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-legendary-trace
@@ -4914,6 +5349,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4925,6 +5362,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-legendary-invitation
@@ -4947,6 +5385,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4958,6 +5398,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-legendary-resolution
@@ -4981,6 +5422,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4992,6 +5435,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-champion-camp
@@ -5013,6 +5457,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -5020,13 +5466,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Realm Champion
-    Portrait: {fileID: 0}
+    Speaker: Nova, Reverie Trainer
+    Portrait: {fileID: 887035045, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: Selene invites a stronger, fair rematch built around The floor combines
       recovery, pressure and disruption. Every prepared option has a use; no capture
       or inventory purchase is required. The original guardian blessing and its first
       reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 94
     AdventureId: 
@@ -5049,6 +5496,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5060,6 +5509,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-elite-camp
@@ -5081,6 +5531,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -5088,13 +5540,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Guardian of the Concord
-    Portrait: {fileID: 0}
+    Speaker: Vega, Starward Sentinel
+    Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Dialogue: An optional enclave tests the lesson of The Memory That Holds the Concord.
       An aggressive challenger commits damage early. Survive its opening and answer
       while its strongest option cools down. This encounter is never required to
       finish the regional story.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 94
     AdventureId: 
@@ -5118,6 +5571,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5129,6 +5584,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: astral-reverie-legendary-camp
@@ -5150,6 +5606,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -5164,6 +5622,7 @@ MonoBehaviour:
       if this species is already owned, a successful capture still completes the
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
     Level: 94
@@ -5189,6 +5648,8 @@ MonoBehaviour:
     - adv-concord-tower-10
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-concord-tower-10-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5200,6 +5661,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-10-camp
@@ -5221,6 +5683,8 @@ MonoBehaviour:
     - adv-concord-tower-10-camp
     AllowReplay: 1
     RewardCoins: 190
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-concord-tower-10
     QuestId: 
     RequiredStoryFlag: 
@@ -5235,6 +5699,7 @@ MonoBehaviour:
       Free rest is available before this floor. A clear is saved once; leaving preserves
       every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 89
     AdventureId: 
@@ -5258,6 +5723,8 @@ MonoBehaviour:
     - adv-concord-tower-20
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-concord-tower-20-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5269,6 +5736,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-20-camp
@@ -5290,6 +5758,8 @@ MonoBehaviour:
     - adv-concord-tower-20-camp
     AllowReplay: 1
     RewardCoins: 290
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-concord-tower-20
     QuestId: 
     RequiredStoryFlag: 
@@ -5304,6 +5774,7 @@ MonoBehaviour:
       Free rest is available before this floor. A clear is saved once; leaving preserves
       every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 94
     AdventureId: 
@@ -5327,6 +5798,8 @@ MonoBehaviour:
     - adv-concord-superboss
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-concord-superboss-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5338,6 +5811,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-superboss-camp
@@ -5359,6 +5833,8 @@ MonoBehaviour:
     - adv-concord-superboss-camp
     AllowReplay: 1
     RewardCoins: 1000
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: astral-reverie/adv-concord-superboss
     QuestId: 
     RequiredStoryFlag: 
@@ -5373,6 +5849,7 @@ MonoBehaviour:
       its setup before committing your strongest move. Defeat permits a free-rest
       retry; victory preserves the concord's open eleventh seat.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 100
     AdventureId: 
@@ -5403,6 +5880,41 @@ MonoBehaviour:
     DifficultyTier: 5
     CaptureResistance: 1
     Legendary: 0
+  - Id: secret-quetzelle-refuge
+    Title: Unwritten Observatory
+    Position: {x: 0.2824218, y: 0.60669965}
+    FieldPosition: {x: 0.2824218, y: 0.60669965}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds: []
+    AllowReplay: 1
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    EventId: astral-reverie/secret-quetzelle-refuge
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Level: 1
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1.65
+    Legendary: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper

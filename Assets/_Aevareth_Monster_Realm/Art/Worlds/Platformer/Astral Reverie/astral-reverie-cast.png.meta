@@ -1,0 +1,402 @@
+fileFormatVersion: 2
+guid: 83320d14a36f0da40bd9602a2b833a69
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4274226311921737096
+    second: astral-reverie-cast_0
+  - first:
+      213: 9137176203819854074
+    second: astral-reverie-cast_1
+  - first:
+      213: -2669800222292227815
+    second: astral-reverie-cast_2
+  - first:
+      213: -984946865379719512
+    second: astral-reverie-cast_3
+  - first:
+      213: 6165075455013358968
+    second: astral-reverie-cast_4
+  - first:
+      213: -3276863198859401138
+    second: astral-reverie-cast_5
+  - first:
+      213: 1430561727113137309
+    second: astral-reverie-cast_6
+  - first:
+      213: -6155964811113971935
+    second: astral-reverie-cast_7
+  - first:
+      213: -5796858781767656495
+    second: astral-reverie-cast_8
+  - first:
+      213: 6373264908648264941
+    second: astral-reverie-cast_9
+  - first:
+      213: 8198586853399516013
+    second: astral-reverie-cast_10
+  - first:
+      213: -1209376846057490892
+    second: astral-reverie-cast_11
+  - first:
+      213: -3984024886382750176
+    second: astral-reverie-cast_12
+  - first:
+      213: 159983432615088340
+    second: astral-reverie-cast_13
+  - first:
+      213: -1570291274141015118
+    second: astral-reverie-cast_14
+  - first:
+      213: 3259343269371532399
+    second: astral-reverie-cast_15
+  - first:
+      213: -1910981081276959552
+    second: astral-reverie-cast_16
+  - first:
+      213: 3604685613438243842
+    second: astral-reverie-cast_17
+  - first:
+      213: -8284043641027704650
+    second: astral-reverie-cast_18
+  - first:
+      213: -7961663850347400118
+    second: astral-reverie-cast_19
+  - first:
+      213: 6957451485720614517
+    second: astral-reverie-cast_20
+  - first:
+      213: -8811910761269077071
+    second: astral-reverie-cast_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 539
+        width: 275
+        height: 461
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa779506de34f344b3dc71d040adb87
+      internalID: -1203492040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 538
+        width: 253
+        height: 455
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 292ad3264f0f4f4488a5c841d0d14b48
+      internalID: -1086253509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 538
+        width: 332
+        height: 482
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4e7aa50e9d17a8438ee3ce969bc117a
+      internalID: -2038961901
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 538
+        width: 272
+        height: 468
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5106c9b909be1ab4c9615269408b6f17
+      internalID: -960106407
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 380
+        height: 503
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b31287c32695f0489ea76cc5520c51a
+      internalID: -923414837
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 3
+        width: 382
+        height: 499
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4ed8ee32b2469b4faff94fff7dc1167
+      internalID: 2123799916
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 3
+        width: 382
+        height: 509
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89f73b951c4af744582d8cd6d36559af
+      internalID: -1926712675
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 3
+        width: 379
+        height: 505
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c0b75e52d20c5142bd197eb5a6dad29
+      internalID: 887035045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 37d520c22fc69e242883f631b6650c75
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: -1203492040
+      SupportChibi2: -1086253509
+      SupportChibi3: -2038961901
+      SupportChibi4: -960106407
+      SupportPortrait1: -923414837
+      SupportPortrait2: 2123799916
+      SupportPortrait3: -1926712675
+      SupportPortrait4: 887035045
+      astral-reverie-cast_0: 4274226311921737096
+      astral-reverie-cast_1: 9137176203819854074
+      astral-reverie-cast_10: 8198586853399516013
+      astral-reverie-cast_11: -1209376846057490892
+      astral-reverie-cast_12: -3984024886382750176
+      astral-reverie-cast_13: 159983432615088340
+      astral-reverie-cast_14: -1570291274141015118
+      astral-reverie-cast_15: 3259343269371532399
+      astral-reverie-cast_16: -1910981081276959552
+      astral-reverie-cast_17: 3604685613438243842
+      astral-reverie-cast_18: -8284043641027704650
+      astral-reverie-cast_19: -7961663850347400118
+      astral-reverie-cast_2: -2669800222292227815
+      astral-reverie-cast_20: 6957451485720614517
+      astral-reverie-cast_21: -8811910761269077071
+      astral-reverie-cast_3: -984946865379719512
+      astral-reverie-cast_4: 6165075455013358968
+      astral-reverie-cast_5: -3276863198859401138
+      astral-reverie-cast_6: 1430561727113137309
+      astral-reverie-cast_7: -6155964811113971935
+      astral-reverie-cast_8: -5796858781767656495
+      astral-reverie-cast_9: 6373264908648264941
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

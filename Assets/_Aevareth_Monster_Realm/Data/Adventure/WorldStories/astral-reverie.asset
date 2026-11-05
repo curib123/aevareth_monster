@@ -81,7 +81,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-keeper-path-brook-1
     Title: 'The Memory That Holds the Concord: The Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: Selene's library contains ten damaged memory tablets. Their shared margin
       shows a root sheltering a wave, a hearth warming a bridge and nine promises
       leaving an empty space for the tenth. The missing memory concerns who benefits
@@ -107,7 +107,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-keeper-path-brook-2
     Title: 'The Memory That Holds the Concord: The First Road'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The observatory preserves the keepers' public vows; the library preserves
       the companions those vows protected. Choose which archive to enter first. Each
       supplies a different witness for the final assembly.
@@ -142,7 +142,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'The Memory That Holds the Concord: The Mechanism'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Three dream doors bear promise, neighbor and empty seat. Which order
       reconstructs the damaged margin without making the final room a throne?
 
@@ -194,7 +194,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-route-a
     Title: Study the keepers' observatory
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The observatory preserves a signed record of shared promises. It will
       let the assembly test its leaders against their own words. Investigate the
       route's evidence here before returning to resolve the shared mechanism.
@@ -219,7 +219,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-route-b
     Title: Enter the companions' memory library
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The memory library preserves the names of creatures sheltered by those
       promises. Their testimony will let the assembly judge what the concord actually
       changed. Investigate the route's evidence here before returning to resolve
@@ -246,7 +246,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'The Memory That Holds the Concord: The Shared Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The assembly's memory tries to replace every imperfect voice with one
       flawless ruler. Present the signed vows or the companions' testimony to show
       why a living concord must permit disagreement.
@@ -286,7 +286,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'The Memory That Holds the Concord: The Last Promise'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The final orrery offers a single perfect star or ten imperfect lights
       answering one another. The empty seat remains beside them. Which ending preserves
       the journeys you witnessed?
@@ -344,7 +344,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -368,7 +368,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -392,7 +392,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -416,7 +416,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -440,7 +440,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -464,7 +464,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -488,7 +488,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-keepers-history-evidence
     Title: 'The Vows and Their Witnesses: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: Ten public vows fill the observatory, but several have no witness notes.
       A companion's margin describes the refuge each vow actually changed.
     QuestId: astral-reverie-keepers-history
@@ -512,7 +512,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-keepers-history-mechanism
     Title: 'The Vows and Their Witnesses: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'What makes the history testable beyond its keepers'' claims?
 
 
@@ -562,7 +562,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-keepers-history-resolution
     Title: 'The Vows and Their Witnesses: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -604,7 +604,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-companion-memory-evidence
     Title: 'The Companion Outside the Dream: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A frightened companion appears outside every memory room. In each room
       an empty place bears the same small paw mark.
     QuestId: astral-reverie-companion-memory
@@ -628,7 +628,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-companion-memory-mechanism
     Title: 'The Companion Outside the Dream: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which change lets the companion enter without rewriting its past?
 
 
@@ -679,7 +679,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-companion-memory-resolution
     Title: 'The Companion Outside the Dream: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -723,7 +723,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-contradictory-archive-evidence
     Title: 'Two True Accounts: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: One archive says the bridge was saved by a keeper; another credits the
       workers. Their dated sketches show the keeper holding a signal while workers
       repaired the span.
@@ -748,7 +748,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-contradictory-archive-mechanism
     Title: 'Two True Accounts: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which conclusion preserves both pieces of evidence?
 
 
@@ -799,7 +799,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-contradictory-archive-resolution
     Title: 'Two True Accounts: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -843,7 +843,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-dream-sequence-evidence
     Title: 'Rooms That Remember Forward: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: Three dream rooms display a gift, its consequence and the person who
       offered it. A note warns that the memory was rearranged to make the consequence
       look like the cause.
@@ -868,7 +868,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-dream-sequence-mechanism
     Title: 'Rooms That Remember Forward: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which order restores the causal memory?
 
 
@@ -917,7 +917,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-dream-sequence-resolution
     Title: 'Rooms That Remember Forward: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -961,7 +961,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-unwritten-letter-evidence
     Title: 'The Letter Selene Never Sent: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: An unsent letter asks the other keepers for help. Its erased ending claims
       that asking would make Selene unworthy of the final sigil.
     QuestId: astral-reverie-unwritten-letter
@@ -985,7 +985,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-unwritten-letter-mechanism
     Title: 'The Letter Selene Never Sent: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which ending fits the ten realms'' shared promises?
 
 
@@ -1035,7 +1035,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-unwritten-letter-resolution
     Title: 'The Letter Selene Never Sent: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1077,7 +1077,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-star-cartographer-evidence
     Title: 'The Star Missing from the Chart: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A perfect star chart leaves no space for a newly discovered light. The
       cartographer's older transparent sheet has open margins and corrections.
     QuestId: astral-reverie-star-cartographer
@@ -1101,7 +1101,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-star-cartographer-mechanism
     Title: 'The Star Missing from the Chart: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which chart can record a discovery without erasing an existing star?
 
 
@@ -1151,7 +1151,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-star-cartographer-resolution
     Title: 'The Star Missing from the Chart: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1195,7 +1195,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-assembly-seat-evidence
     Title: 'The Eleventh Seat: Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The final assembly has ten sigil chairs and an empty plain seat. An
       inscription beneath the plain seat reads: for the one our present promises
       have not yet heard.'
@@ -1220,7 +1220,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-assembly-seat-mechanism
     Title: 'The Eleventh Seat: Test the Evidence'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'What should the assembly do with the plain seat?
 
 
@@ -1270,7 +1270,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-assembly-seat-resolution
     Title: 'The Eleventh Seat: Your Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1312,7 +1312,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-legendary-trace
     Title: A New Trace in Astral Reverie
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
       of The Memory That Holds the Concord. Trace the promise your journey restored,
       or inspect the keeper's surviving records if this road predates your new journal.
@@ -1360,7 +1360,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The final orrery offers a single perfect star or ten imperfect lights
       answering one another. The empty seat remains beside them. Which ending preserves
       the journeys you witnessed?
@@ -1414,7 +1414,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The hidden guardian has accepted a bond. Record what its investigation
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1493,7 +1493,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1518,7 +1518,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-concord-tower-10-camp
     Title: Tower 10 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1543,7 +1543,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-concord-tower-20-camp
     Title: Tower 20 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1568,7 +1568,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-concord-superboss-camp
     Title: The Open Seat Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1593,7 +1593,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-witness
     Title: 'Act I: The Observatory''s Perfect Account: Hear the Witness'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The observatory's history credits a single keeper with every restored
       road. Ten neighboring archives preserve gifts, repairs and rescued companions
       that the perfect account leaves outside its frame.
@@ -1621,7 +1621,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-record
     Title: 'Act I: The Observatory''s Perfect Account: Inspect the Independent Record'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The archivist's key requires a claim, its independent witness and the
       consequence that witness can inspect. A copied keeper's speech is not an independent
       source, even when another library stores it.
@@ -1648,7 +1648,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-approach
     Title: 'Act I: The Observatory''s Perfect Account: Choose Your Investigation'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The observatory''s history credits a single keeper with every restored
       road. Ten neighboring archives preserve gifts, repairs and rescued companions
       that the perfect account leaves outside its frame.
@@ -1688,7 +1688,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-mechanism
     Title: 'Act I: The Observatory''s Perfect Account: Restore the Working Mechanism'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The observatory panel offers a claim, a copied speech and an independent
       repair record. Use the archivist''s key to build evidence for the road''s actual
       consequence.
@@ -1741,7 +1741,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-dispute
     Title: 'Act I: The Observatory''s Perfect Account: Test the Contradiction'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The perfect account dismisses disagreement as damage to the concord.
       The neighboring archives instead disagree about credit while agreeing on the
       gifts and repairs that made the road usable.
@@ -1796,7 +1796,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-action
     Title: 'Act I: The Observatory''s Perfect Account: Act on the Finding'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The perfect account dismisses disagreement as damage to the concord.
       The neighboring archives instead disagree about credit while agreeing on the
       gifts and repairs that made the road usable.
@@ -1842,7 +1842,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-balance
     Title: 'Act I: The Observatory''s Perfect Account: Protect the Next Traveler'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The account can add witnesses but proposes deleting the old single-keeper
       version. Which archive arrangement preserves how the correction was made?
 
@@ -1895,7 +1895,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-1
     Title: 'Act I: The Observatory''s Perfect Account: The Overlooked Margin'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A companion's margin names the shelter opened by the road rather than
       the keeper who celebrated it. Its perspective tests what changed for the people
       the concord meant to serve. This independent margin changes how the act's first
@@ -1924,7 +1924,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-2
     Title: 'Act I: The Observatory''s Perfect Account: Read the Margin''s Requirement'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'A companion''s margin names the shelter opened by the road rather than
       the keeper who celebrated it. Its perspective tests what changed for the people
       the concord meant to serve. Which requirement follows from the margin you inspected
@@ -1978,7 +1978,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-3
     Title: 'Act I: The Observatory''s Perfect Account: Who Can Verify the Correction?'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: Two archive copies use identical ink damage and the same missing line
       despite claiming different witnesses. A separate repair slate preserves the
       line and a distinct author mark. Choose whether the affected witnesses or paired
@@ -2014,7 +2014,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-4
     Title: 'Independent Inspection: vow provenance'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which sources can independently corroborate the missing event?
 
 
@@ -2066,7 +2066,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-5
     Title: 'Act I: The Observatory''s Perfect Account: Care During the Repair'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A repaired road is documented on a bright-day survey, while the neighboring
       archive records a return path hidden at dusk. The source key requires the conditions
       of an observation to remain attached to it. People still need care while this
@@ -2103,7 +2103,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-6
     Title: 'Independent Inspection: vow provenance'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which account can establish the road''s usability without pretending
       one condition covers every journey?
 
@@ -2156,7 +2156,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-7
     Title: 'Act I: The Observatory''s Perfect Account: Preserve an Honest Disagreement'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A traveler confirms that a road opened but says its refuge still refuses
       newcomers. The perfect account had treated road access and refuge access as
       the same consequence. The corrected hearing must preserve this additional evidence
@@ -2192,7 +2192,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-8
     Title: 'Independent Inspection: vow provenance'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which correction keeps the two claims testable?
 
 
@@ -2243,7 +2243,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-extension-9
     Title: 'Act I: The Observatory''s Perfect Account: Return to the Affected Neighbor'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A companion's margin names the shelter opened by the road rather than
       the keeper who celebrated it. Its perspective tests what changed for the people
       the concord meant to serve. Before the final assembly, return the tested finding
@@ -2279,7 +2279,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-conclusion
     Title: 'Act I: The Observatory''s Perfect Account: The Lasting Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The observatory can remember shared work without demanding a perfect
       story. Decide whether each realm should annotate the common account or hold
       a paired account beside its independent local witnesses. The mechanism, witness,
@@ -2316,7 +2316,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-trial-a-camp
     Title: 'Act I: The Observatory''s Perfect Account: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2341,7 +2341,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-trial-b-camp
     Title: 'Act I: The Observatory''s Perfect Account: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2366,7 +2366,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-witness
     Title: 'Act II: The Companion''s Unchosen Room: Hear the Witness'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A companion appears outside every dream room that claims to remember
       it. Each room assigns it a brave role, while its own paw marks lead toward
       a small quiet chamber the curators consider unfinished.
@@ -2394,7 +2394,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-record
     Title: 'Act II: The Companion''s Unchosen Room: Inspect the Independent Record'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The dream keeper's original guide separates offered memories from chosen
       memories. A room is a refuge only if its visitor may enter, leave and decline
       the story written there; a paw mark records an invitation, not consent.
@@ -2422,7 +2422,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-approach
     Title: 'Act II: The Companion''s Unchosen Room: Choose Your Investigation'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'A companion appears outside every dream room that claims to remember
       it. Each room assigns it a brave role, while its own paw marks lead toward
       a small quiet chamber the curators consider unfinished.
@@ -2462,7 +2462,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-mechanism
     Title: 'Act II: The Companion''s Unchosen Room: Restore the Working Mechanism'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The dream panel marks offered rooms and chosen rooms alike. Use the
       original guide to make a route where the companion may enter, leave or decline
       without losing its place in the concord.
@@ -2515,7 +2515,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-dispute
     Title: 'Act II: The Companion''s Unchosen Room: Test the Contradiction'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'A curator says the quiet chamber proves the companion has no memory
       worth preserving. The guide and paw-mark route show an actual choice that the
       heroic rooms did not offer.
@@ -2570,7 +2570,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-action
     Title: 'Act II: The Companion''s Unchosen Room: Act on the Finding'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'A curator says the quiet chamber proves the companion has no memory
       worth preserving. The guide and paw-mark route show an actual choice that the
       heroic rooms did not offer.
@@ -2615,7 +2615,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-balance
     Title: 'Act II: The Companion''s Unchosen Room: Protect the Next Traveler'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The companion enters the quiet room, but a curator proposes closing
       the exit to protect its new memory. Which part of the guide must remain true
       after entry?
@@ -2668,7 +2668,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-1
     Title: 'Act II: The Companion''s Unchosen Room: The Overlooked Margin'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A keeper's letter describes leaving a celebrated memory room to seek
       a quieter life. The curator who wrote the letter later became a guardian of
       other people's right to leave. This independent margin changes how the act's
@@ -2697,7 +2697,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-2
     Title: 'Act II: The Companion''s Unchosen Room: Read the Margin''s Requirement'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'A keeper''s letter describes leaving a celebrated memory room to seek
       a quieter life. The curator who wrote the letter later became a guardian of
       other people''s right to leave. Which requirement follows from the margin you
@@ -2750,7 +2750,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-3
     Title: 'Act II: The Companion''s Unchosen Room: Who Can Verify the Correction?'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The dream room records an initial invitation but not the companion's
       later refusal. The guide marks a continuing choice with an open circle rather
       than a sealed first-answer stamp. Choose whether the affected witnesses or
@@ -2787,7 +2787,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-4
     Title: 'Independent Inspection: memory refuge'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which record preserves the companion''s actual continuing choice?
 
 
@@ -2839,7 +2839,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-5
     Title: 'Act II: The Companion''s Unchosen Room: Care During the Repair'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A curator offers the companion two doors that lead to the same imposed
       heroic room. The visitor's own quiet-room path is absent from the choice panel.
       People still need care while this newly observed condition is corrected. Choose
@@ -2875,7 +2875,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-6
     Title: 'Independent Inspection: memory refuge'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'What must change before the panel offers a real choice of memory?
 
 
@@ -2927,7 +2927,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-7
     Title: 'Act II: The Companion''s Unchosen Room: Preserve an Honest Disagreement'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The companion leaves its quiet room and later returns without choosing
       a heroic title. The guide's open circle allows revision, while a curator calls
       the return proof the first refusal was false. The corrected hearing must preserve
@@ -2964,7 +2964,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-8
     Title: 'Independent Inspection: memory refuge'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'What does the changed visit establish?
 
 
@@ -3015,7 +3015,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-extension-9
     Title: 'Act II: The Companion''s Unchosen Room: Return to the Affected Neighbor'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: A keeper's letter describes leaving a celebrated memory room to seek
       a quieter life. The curator who wrote the letter later became a guardian of
       other people's right to leave. Before the final assembly, return the tested
@@ -3052,7 +3052,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-conclusion
     Title: 'Act II: The Companion''s Unchosen Room: The Lasting Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The dream can hold a companion without deciding its life for it. Choose
       whether to leave the quiet room unnamed at its request or let the companion
       select a name later through its own keeper. The mechanism, witness, contradiction
@@ -3089,7 +3089,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-trial-a-camp
     Title: 'Act II: The Companion''s Unchosen Room: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -3114,7 +3114,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-trial-b-camp
     Title: 'Act II: The Companion''s Unchosen Room: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -3139,7 +3139,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-witness
     Title: 'Act III: The Assembly''s Open Seat: Hear the Witness'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The final assembly has ten sigil seats and one plain chair. A dream of
       perfect agreement offers to replace the plain chair with a single throne that
       would speak for every future traveler.
@@ -3166,7 +3166,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-record
     Title: 'Act III: The Assembly''s Open Seat: Inspect the Independent Record'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The founding margin requires each promise to hear a neighbor and leave
       a place for a voice not yet present. Agreement must record who was heard; silence
       cannot be counted as consent from someone barred from the room.
@@ -3194,7 +3194,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-approach
     Title: 'Act III: The Assembly''s Open Seat: Choose Your Investigation'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The final assembly has ten sigil seats and one plain chair. A dream
       of perfect agreement offers to replace the plain chair with a single throne
       that would speak for every future traveler.
@@ -3234,7 +3234,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-mechanism
     Title: 'Act III: The Assembly''s Open Seat: Restore the Working Mechanism'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The assembly panel offers ten answering lights and a perfect single
       throne. Use the founding margin to preserve a place for a neighbor whose question
       has not yet entered the circle.
@@ -3287,7 +3287,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-dispute
     Title: 'Act III: The Assembly''s Open Seat: Test the Contradiction'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The perfect dream calls the silent outside travelers proof that everyone
       agrees. Their waiting testimony and the closed threshold show why absence cannot
       establish their consent.
@@ -3342,7 +3342,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-action
     Title: 'Act III: The Assembly''s Open Seat: Act on the Finding'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The perfect dream calls the silent outside travelers proof that everyone
       agrees. Their waiting testimony and the closed threshold show why absence cannot
       establish their consent.
@@ -3387,7 +3387,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-balance
     Title: 'Act III: The Assembly''s Open Seat: Protect the Next Traveler'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The plain seat is restored, but the first invited traveler is asked
       to promise never to disagree. Which founding condition would that demand break?
 
@@ -3440,7 +3440,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-1
     Title: 'Act III: The Assembly''s Open Seat: The Overlooked Margin'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The last margin leaves space for a record after the assembly, asking
       what its decision changed in the lives beyond the room. Its work ends with
       a consequence to inspect, not a triumphant speech. This independent margin
@@ -3471,7 +3471,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-2
     Title: 'Act III: The Assembly''s Open Seat: Read the Margin''s Requirement'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'The last margin leaves space for a record after the assembly, asking
       what its decision changed in the lives beyond the room. Its work ends with
       a consequence to inspect, not a triumphant speech. Which requirement follows
@@ -3525,7 +3525,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-3
     Title: 'Act III: The Assembly''s Open Seat: Who Can Verify the Correction?'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The assembly notice uses sigil marks understood by the ten keepers but
       unfamiliar to the waiting travelers. The plain chair's old notice includes
       an ordinary-language key beside those marks. Choose whether the affected witnesses
@@ -3562,7 +3562,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-4
     Title: 'Independent Inspection: assembly neighbor'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which invitation can actually reach the unheard travelers?
 
 
@@ -3614,7 +3614,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-5
     Title: 'Act III: The Assembly''s Open Seat: Care During the Repair'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The assembly's agreement count includes ten keepers and three empty traveler
       places. A margin says only heard replies may enter the count; an empty seat
       records an unfinished hearing. People still need care while this newly observed
@@ -3650,7 +3650,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-6
     Title: 'Independent Inspection: assembly neighbor'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'How should the agreement record treat the three empty places?
 
 
@@ -3702,7 +3702,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-7
     Title: 'Act III: The Assembly''s Open Seat: Preserve an Honest Disagreement'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The final hearing preserves a traveler's question, but the published
       conclusion quotes only the keepers' answer. An independent copy includes the
       traveler's objection to that answer. The corrected hearing must preserve this
@@ -3739,7 +3739,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-8
     Title: 'Independent Inspection: assembly neighbor'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: 'Which record must accompany the conclusion before it can claim the traveler
       was heard fairly?
 
@@ -3791,7 +3791,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-extension-9
     Title: 'Act III: The Assembly''s Open Seat: Return to the Affected Neighbor'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The last margin leaves space for a record after the assembly, asking
       what its decision changed in the lives beyond the room. Its work ends with
       a consequence to inspect, not a triumphant speech. Before the final assembly,
@@ -3828,7 +3828,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-conclusion
     Title: 'Act III: The Assembly''s Open Seat: The Lasting Resolution'
-    Speaker: Selene
+    Speaker: Selene, Dream Keeper
     Prompt: The assembly can face the final guardian as a living concord. Decide
       whether its open-seat promise should travel Home with the companions or remain
       in a public star archive with copies sent to every realm. The mechanism, witness,
@@ -3865,7 +3865,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-trial-a-camp
     Title: 'Act III: The Assembly''s Open Seat: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -3890,7 +3890,7 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-trial-b-camp
     Title: 'Act III: The Assembly''s Open Seat: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Oris, Dream Astronomer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.

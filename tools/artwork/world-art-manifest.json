@@ -318,6 +318,39 @@
       "kit_row_divider_from_top": 470,
       "cast_row_divider_from_top": 480,
       "platform_surface_offset": 0.18
+    },
+    {
+      "id": "astral-reverie",
+      "theme": "surreal dream cosmos, floating opal islands, spiral galaxies, luminous constellations, impossible star bridges, ancient observatories and a vast violet nebula sea",
+      "guide": "Selene, adult woman pale skin long midnight blue hair with silver star clips, lavender eyes, indigo dreamkeeper gown with gold constellation embroidery",
+      "trainer": "Lyren, adult man medium brown skin long white hair tied back, violet eyes, cosmic purple star duelist coat with gold astrolabe brooch and rose sash",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Astral Reverie/astral-reverie-environment.png",
+          "sha256": "6763a35c5453eac87966b6575e38892ca82bfc38d7fe13071d8152cdfb38afdf",
+          "generator": "image_gen",
+          "source": "exec-bc5f0115-90b0-41f7-b281-2a313af29c6e.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Astral Reverie/astral-reverie-far.png",
+          "sha256": "1e63396523292f32866b81f97804bb2cd3f72ea65b6a1ac6bdbc937e7416e07b",
+          "generator": "image_gen",
+          "source": "exec-2657cab9-4473-4c66-8a2b-2dcd37421446.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Astral Reverie/astral-reverie-kit.png",
+          "sha256": "2f3542b739517a9f42c05f98d59086e4b68bb002092b8b8b0a3fd415dca434ac",
+          "generator": "image_gen",
+          "source": "exec-c3e3d0e5-0756-4e27-ae42-403eebef9c7e.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Astral Reverie/astral-reverie-cast.png",
+          "sha256": "9e14db87632d395cb8451252584a163f0117a4a430bf88bccf2a78e1b5c82c4c",
+          "generator": "image_gen",
+          "source": "exec-32bdd9d7-28ba-482d-b0ae-6fdd41f78e42.png"
+        }
+      ],
+      "kit_row_divider_from_top": 490
     }
   ],
   "far_layout": {

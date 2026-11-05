@@ -1,0 +1,382 @@
+fileFormatVersion: 2
+guid: 87319337f01095446aec59e106f66125
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3927438030814544065
+    second: astral-reverie-kit_0
+  - first:
+      213: -1815092690767180804
+    second: astral-reverie-kit_1
+  - first:
+      213: 4300541672577190267
+    second: astral-reverie-kit_2
+  - first:
+      213: -6652496873129414289
+    second: astral-reverie-kit_3
+  - first:
+      213: 2861770334753392221
+    second: astral-reverie-kit_4
+  - first:
+      213: 6788478317892811063
+    second: astral-reverie-kit_5
+  - first:
+      213: -6796018098498281626
+    second: astral-reverie-kit_6
+  - first:
+      213: 9098505364220449399
+    second: astral-reverie-kit_7
+  - first:
+      213: -7541596577483183489
+    second: astral-reverie-kit_8
+  - first:
+      213: -7079095739117254939
+    second: astral-reverie-kit_9
+  - first:
+      213: 725648457875575778
+    second: astral-reverie-kit_10
+  - first:
+      213: 1007983512856212266
+    second: astral-reverie-kit_11
+  - first:
+      213: 1519268609141220037
+    second: astral-reverie-kit_12
+  - first:
+      213: -4477793137255538974
+    second: astral-reverie-kit_13
+  - first:
+      213: 6359136973642705324
+    second: astral-reverie-kit_14
+  - first:
+      213: -8193933606091041631
+    second: astral-reverie-kit_15
+  - first:
+      213: 6905053460548181072
+    second: astral-reverie-kit_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 653
+        width: 373
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ee1d0c60413dae4f94a21fd07ef49ad
+      internalID: 551489990
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 599
+        width: 345
+        height: 344
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51120a78ce2f0054a865b16aeb37576c
+      internalID: 1402652937
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 535
+        width: 367
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 348b24159a636b440aa48178a1b61c99
+      internalID: 1370090308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 585
+        width: 329
+        height: 392
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adca32715661fa847919ec253e437c46
+      internalID: -259085169
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 14
+        width: 304
+        height: 488
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888062b28a3c6e24b999902446070f7f
+      internalID: 873840891
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 12
+        width: 355
+        height: 514
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b4595ddf4baf41449edd580139bf681
+      internalID: -202779356
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 29
+        width: 384
+        height: 475
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0006409d5dbc4384698a4c88d0f89cd7
+      internalID: 344219286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 29
+        width: 380
+        height: 479
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cddcf84ce5ebc4e4cb11f6f5b1e2973b
+      internalID: 1034210789
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7faf02fd54b1e3d46a4d17fc62bf0de5
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -259085169
+      Landmark: 1370090308
+      NpcChibi: 873840891
+      NpcPortrait: 344219286
+      Platform: 551489990
+      Terrain: 1402652937
+      TrainerChibi: -202779356
+      TrainerPortrait: 1034210789
+      astral-reverie-kit_0: 3927438030814544065
+      astral-reverie-kit_1: -1815092690767180804
+      astral-reverie-kit_10: 725648457875575778
+      astral-reverie-kit_11: 1007983512856212266
+      astral-reverie-kit_12: 1519268609141220037
+      astral-reverie-kit_13: -4477793137255538974
+      astral-reverie-kit_14: 6359136973642705324
+      astral-reverie-kit_15: -8193933606091041631
+      astral-reverie-kit_16: 6905053460548181072
+      astral-reverie-kit_2: 4300541672577190267
+      astral-reverie-kit_3: -6652496873129414289
+      astral-reverie-kit_4: 2861770334753392221
+      astral-reverie-kit_5: 6788478317892811063
+      astral-reverie-kit_6: -6796018098498281626
+      astral-reverie-kit_7: 9098505364220449399
+      astral-reverie-kit_8: -7541596577483183489
+      astral-reverie-kit_9: -7079095739117254939
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

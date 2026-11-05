@@ -15,8 +15,8 @@ MonoBehaviour:
   Conversations:
   - Key: activity/astral-reverie-act-assembly-neighbor-action/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The perfect dream calls the silent outside travelers proof that everyone
         agrees. Their waiting testimony and the closed threshold show why absence
@@ -29,8 +29,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/astral-reverie-act-assembly-neighbor-action/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The keepers preserve their disagreements beside the promises they still
         share. Their record shows that a concord can act without making its members
@@ -38,8 +38,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/astral-reverie-act-assembly-neighbor-action/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The waiting travelers identify questions no current sigil has answered.
         Their testimony gives the plain chair a practical purpose beyond completing
@@ -47,8 +47,8 @@ MonoBehaviour:
         community's right to be heard.
   - Key: activity/astral-reverie-act-assembly-neighbor-approach/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The final assembly has ten sigil seats and one plain chair. A dream
         of perfect agreement offers to replace the plain chair with a single throne
@@ -60,24 +60,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/astral-reverie-act-assembly-neighbor-approach/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The keepers preserve their disagreements beside the promises they still
         share. Their record shows that a concord can act without making its members
         identical.
   - Key: activity/astral-reverie-act-assembly-neighbor-approach/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The waiting travelers identify questions no current sigil has answered.
         Their testimony gives the plain chair a practical purpose beyond completing
         the room's symmetry.
   - Key: activity/astral-reverie-act-assembly-neighbor-balance/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The plain seat is restored, but the first invited traveler is asked
         to promise never to disagree. Which founding condition would that demand
@@ -88,15 +88,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-balance/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/astral-reverie-act-assembly-neighbor-balance/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An open seat with a compulsory answer is another closed threshold. Hearing
         includes the possibility of correction. Return to the independent record's
@@ -104,23 +104,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/astral-reverie-act-assembly-neighbor-balance/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An open seat with a compulsory answer is another closed threshold. Hearing
         includes the possibility of correction.
   - Key: activity/astral-reverie-act-assembly-neighbor-balance/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The new neighbor must be heard rather than required to echo. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/astral-reverie-act-assembly-neighbor-conclusion/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly can face the final guardian as a living concord. Decide
         whether its open-seat promise should travel Home with the companions or remain
@@ -129,24 +129,24 @@ MonoBehaviour:
         will carry that work after your party leaves.
   - Key: activity/astral-reverie-act-assembly-neighbor-conclusion/response/paired
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the affected neighbors and record the decision's consequence.
         Two independently held records preserve both the repair and the right to
         question how it is maintained.
   - Key: activity/astral-reverie-act-assembly-neighbor-conclusion/response/public
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly has not yet heard the people outside its threshold. The
         new neighbor must be heard rather than required to echo. The community preserves
         the complete evidence and its chosen public resolution.
   - Key: activity/astral-reverie-act-assembly-neighbor-dispute/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The perfect dream calls the silent outside travelers proof that everyone
         agrees. Their waiting testimony and the closed threshold show why absence
@@ -157,16 +157,16 @@ MonoBehaviour:
         reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-dispute/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/astral-reverie-act-assembly-neighbor-dispute/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Count who could actually reply. A room can manufacture silence by excluding
         the voices it claims to represent. Compare the original witness with the
@@ -174,23 +174,23 @@ MonoBehaviour:
         in the act's earlier journal entries.
   - Key: activity/astral-reverie-act-assembly-neighbor-dispute/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Count who could actually reply. A room can manufacture silence by excluding
         the voices it claims to represent.
   - Key: activity/astral-reverie-act-assembly-neighbor-dispute/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly has not yet heard the people outside its threshold. The
         hearing must now respond to what the evidence establishes instead of repeating
         the original accusation.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-1/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The last margin leaves space for a record after the assembly, asking
         what its decision changed in the lives beyond the room. Its work ends with
@@ -199,8 +199,8 @@ MonoBehaviour:
         the final hearing.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-1/response/inspect
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The last margin leaves space for a record after the assembly, asking
         what its decision changed in the lives beyond the room. Its work ends with
@@ -209,8 +209,8 @@ MonoBehaviour:
         consequence.'
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-2/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The last margin leaves space for a record after the assembly, asking
         what its decision changed in the lives beyond the room. Its work ends with
@@ -223,15 +223,15 @@ MonoBehaviour:
         then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-2/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A throne that speaks for an absent voice cannot hear that voice. The
         margin leaves a place precisely because the present circle is incomplete.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-2/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A throne that speaks for
@@ -239,23 +239,23 @@ MonoBehaviour:
         because the present circle is incomplete.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-2/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-2/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the affected neighbors and record the decision's consequence.
         The overlooked evidence now has a working place in the plan, rather than
         a decorative mention.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-3/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly notice uses sigil marks understood by the ten keepers but
         unfamiliar to the waiting travelers. The plain chair's old notice includes
@@ -264,24 +264,24 @@ MonoBehaviour:
         preserve its specific result for the next mechanism.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-3/response/independent
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the affected neighbors and record the decision's consequence.
         Independent keepers compare the old claim, witness and repaired condition
         without erasing their differences.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-3/response/witnesses
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly has not yet heard the people outside its threshold. The
         original witnesses present the correction with the margin preserved beside
         their account.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-4/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which invitation can actually reach the unheard travelers?
 
@@ -291,15 +291,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-4/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-4/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An invitation must be understandable to its intended audience. The old
         key supplies access without removing the sigils. The specific inspection
@@ -307,23 +307,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-4/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An invitation must be understandable to its intended audience. The old
         key supplies access without removing the sigils.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-4/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Publish the ordinary-language key beside the sigil notice. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-5/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly's agreement count includes ten keepers and three empty traveler
         places. A margin says only heard replies may enter the count; an empty seat
@@ -332,23 +332,23 @@ MonoBehaviour:
         marked alternate refuge, preserving the inspection result for the next test.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-5/response/alternate
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the affected neighbors and record the decision's consequence.
         The alternate refuge keeps the affected people safe while independent keepers
         verify the final record.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-5/response/supervised
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The new neighbor must be heard rather than required to echo. Shared witnesses
         keep this condition available while the hearing is completed.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-6/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'How should the agreement record treat the three empty places?
 
@@ -358,15 +358,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-6/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-6/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Absence is not a reply. The margin preserves an unfinished obligation
         instead of inventing consent. The specific inspection was recorded at the
@@ -374,23 +374,23 @@ MonoBehaviour:
         choosing another arrangement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-6/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Absence is not a reply. The margin preserves an unfinished obligation
         instead of inventing consent.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-6/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Record them as unheard rather than agreeing. The new inspection now has
         a tested consequence in the repair, and its result remains available for
         independent checking.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-7/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The final hearing preserves a traveler's question, but the published
         conclusion quotes only the keepers' answer. An independent copy includes
@@ -400,23 +400,23 @@ MonoBehaviour:
         available for independent review.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-7/response/annotated
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the affected neighbors and record the decision's consequence.
         The original survives with a traceable explanation of what its evidence did
         and did not establish.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-7/response/paired
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly has not yet heard the people outside its threshold. Both
         positions remain visible, with the evidence that distinguishes them.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-8/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which record must accompany the conclusion before it can claim the traveler
         was heard fairly?
@@ -426,15 +426,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-8/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-8/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Hearing someone does not guarantee agreement. The independent copy preserves
         the reply the favorable summary omitted. The specific inspection was recorded
@@ -442,23 +442,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-8/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Hearing someone does not guarantee agreement. The independent copy preserves
         the reply the favorable summary omitted.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-8/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the question, answer and continuing objection together. The
         new inspection now has a tested consequence in the repair, and its result
         remains available for independent checking.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-9/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The last margin leaves space for a record after the assembly, asking
         what its decision changed in the lives beyond the room. Its work ends with
@@ -468,23 +468,23 @@ MonoBehaviour:
         may be mistaken for automatic agreement.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-9/response/addendum
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly has not yet heard the people outside its threshold. The
         public addendum records what changed and what the neighbor still questions.
   - Key: activity/astral-reverie-act-assembly-neighbor-extension-9/response/copy
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the affected neighbors and record the decision's consequence.
         The neighbor keeps a reply that can be compared with the assembly's copy
         rather than overwritten by it.
   - Key: activity/astral-reverie-act-assembly-neighbor-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The assembly panel offers ten answering lights and a perfect single
         throne. Use the founding margin to preserve a place for a neighbor whose
@@ -495,15 +495,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-assembly-neighbor-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/astral-reverie-act-assembly-neighbor-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A throne that speaks for an absent voice cannot hear that voice. The
         margin leaves a place precisely because the present circle is incomplete.
@@ -511,31 +511,31 @@ MonoBehaviour:
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/astral-reverie-act-assembly-neighbor-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A throne that speaks for an absent voice cannot hear that voice. The
         margin leaves a place precisely because the present circle is incomplete.
   - Key: activity/astral-reverie-act-assembly-neighbor-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep ten answering lights and an open plain seat. The mechanism now follows
         the recorded condition; a keeper's practical trial can test that it remains
         safe under pressure.
   - Key: activity/astral-reverie-act-assembly-neighbor-record/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The founding margin requires each promise to hear a neighbor and leave
         a place for a voice not yet present. Agreement must record who was heard;
         silence cannot be counted as consent from someone barred from the room.
   - Key: activity/astral-reverie-act-assembly-neighbor-record/response/inspect
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The founding margin requires each promise to hear a neighbor and leave
         a place for a voice not yet present. Agreement must record who was heard;
@@ -544,46 +544,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/astral-reverie-act-assembly-neighbor-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-act-assembly-neighbor-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-act-assembly-neighbor-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-act-assembly-neighbor-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-act-assembly-neighbor-witness/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The final assembly has ten sigil seats and one plain chair. A dream of
         perfect agreement offers to replace the plain chair with a single throne
         that would speak for every future traveler.
   - Key: activity/astral-reverie-act-assembly-neighbor-witness/response/listen
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The final assembly has ten sigil seats and one plain chair. A dream of
         perfect agreement offers to replace the plain chair with a single throne
@@ -591,8 +591,8 @@ MonoBehaviour:
         its source; compare it with the independent record before deciding the case.
   - Key: activity/astral-reverie-act-memory-refuge-action/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A curator says the quiet chamber proves the companion has no memory
         worth preserving. The guide and paw-mark route show an actual choice that
@@ -605,8 +605,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/astral-reverie-act-memory-refuge-action/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The companion rests at the quiet chamber without entering the heroic
         rooms. You record its chosen approach rather than forcing its behavior to
@@ -614,8 +614,8 @@ MonoBehaviour:
         community's right to be heard.
   - Key: activity/astral-reverie-act-memory-refuge-action/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The curators show that each role was written before the companion arrived.
         Their offered stories can remain as invitations if the visitor can refuse
@@ -623,8 +623,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/astral-reverie-act-memory-refuge-approach/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A companion appears outside every dream room that claims to remember
         it. Each room assigns it a brave role, while its own paw marks lead toward
@@ -636,24 +636,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/astral-reverie-act-memory-refuge-approach/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The companion rests at the quiet chamber without entering the heroic
         rooms. You record its chosen approach rather than forcing its behavior to
         fit a brave title.
   - Key: activity/astral-reverie-act-memory-refuge-approach/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The curators show that each role was written before the companion arrived.
         Their offered stories can remain as invitations if the visitor can refuse
         them.
   - Key: activity/astral-reverie-act-memory-refuge-balance/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The companion enters the quiet room, but a curator proposes closing
         the exit to protect its new memory. Which part of the guide must remain true
@@ -664,15 +664,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-balance/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/astral-reverie-act-memory-refuge-balance/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Consent is not a one-time trap. The refuge remains a place only while
         the visitor's choices remain available. Return to the independent record's
@@ -680,23 +680,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/astral-reverie-act-memory-refuge-balance/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Consent is not a one-time trap. The refuge remains a place only while
         the visitor's choices remain available.
   - Key: activity/astral-reverie-act-memory-refuge-balance/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The visitor must still be able to leave or decline the story. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/astral-reverie-act-memory-refuge-conclusion/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The dream can hold a companion without deciding its life for it. Choose
         whether to leave the quiet room unnamed at its request or let the companion
@@ -705,24 +705,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/astral-reverie-act-memory-refuge-conclusion/response/paired
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the right to leave as part of memory's care. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/astral-reverie-act-memory-refuge-conclusion/response/public
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The quiet approach is a chosen memory, not an absence of value. The visitor
         must still be able to leave or decline the story. The community preserves
         the complete evidence and its chosen public resolution.
   - Key: activity/astral-reverie-act-memory-refuge-dispute/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A curator says the quiet chamber proves the companion has no memory
         worth preserving. The guide and paw-mark route show an actual choice that
@@ -733,16 +733,16 @@ MonoBehaviour:
         reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-dispute/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/astral-reverie-act-memory-refuge-dispute/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A dramatic role is not the measure of a life. The visitor's own route
         provides evidence of what it chose. Compare the original witness with the
@@ -750,23 +750,23 @@ MonoBehaviour:
         in the act's earlier journal entries.
   - Key: activity/astral-reverie-act-memory-refuge-dispute/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A dramatic role is not the measure of a life. The visitor's own route
         provides evidence of what it chose.
   - Key: activity/astral-reverie-act-memory-refuge-dispute/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The quiet approach is a chosen memory, not an absence of value. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/astral-reverie-act-memory-refuge-extension-1/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A keeper's letter describes leaving a celebrated memory room to seek
         a quieter life. The curator who wrote the letter later became a guardian
@@ -774,8 +774,8 @@ MonoBehaviour:
         act's first conclusion must be preserved; inspect it before the final hearing.
   - Key: activity/astral-reverie-act-memory-refuge-extension-1/response/inspect
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A keeper''s letter describes leaving a celebrated memory room to seek
         a quieter life. The curator who wrote the letter later became a guardian
@@ -783,8 +783,8 @@ MonoBehaviour:
         Preserve the right to leave as part of memory''s care.'
   - Key: activity/astral-reverie-act-memory-refuge-extension-2/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A keeper''s letter describes leaving a celebrated memory room to seek
         a quieter life. The curator who wrote the letter later became a guardian
@@ -796,37 +796,37 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-extension-2/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An invitation does not establish consent. The paw mark preserves a place
         without assigning the visitor a role.
   - Key: activity/astral-reverie-act-memory-refuge-extension-2/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. An invitation does not establish
         consent. The paw mark preserves a place without assigning the visitor a role.
   - Key: activity/astral-reverie-act-memory-refuge-extension-2/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/astral-reverie-act-memory-refuge-extension-2/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the right to leave as part of memory's care. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/astral-reverie-act-memory-refuge-extension-3/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The dream room records an initial invitation but not the companion's
         later refusal. The guide marks a continuing choice with an open circle rather
@@ -835,23 +835,23 @@ MonoBehaviour:
         specific result for the next mechanism.
   - Key: activity/astral-reverie-act-memory-refuge-extension-3/response/independent
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the right to leave as part of memory's care. Independent keepers
         compare the old claim, witness and repaired condition without erasing their
         differences.
   - Key: activity/astral-reverie-act-memory-refuge-extension-3/response/witnesses
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The quiet approach is a chosen memory, not an absence of value. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/astral-reverie-act-memory-refuge-extension-4/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which record preserves the companion''s actual continuing choice?
 
@@ -861,15 +861,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-extension-4/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-4/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A later refusal changes the present state. Preserving both entries makes
         the change understandable without trapping the visitor. The specific inspection
@@ -877,23 +877,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-4/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A later refusal changes the present state. Preserving both entries makes
         the change understandable without trapping the visitor.
   - Key: activity/astral-reverie-act-memory-refuge-extension-4/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep the invitation and later refusal as distinct states. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/astral-reverie-act-memory-refuge-extension-5/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A curator offers the companion two doors that lead to the same imposed
         heroic room. The visitor's own quiet-room path is absent from the choice
@@ -902,23 +902,23 @@ MonoBehaviour:
         preserving the inspection result for the next test.
   - Key: activity/astral-reverie-act-memory-refuge-extension-5/response/alternate
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the right to leave as part of memory's care. The alternate refuge
         keeps the affected people safe while independent keepers verify the final
         record.
   - Key: activity/astral-reverie-act-memory-refuge-extension-5/response/supervised
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The visitor must still be able to leave or decline the story. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/astral-reverie-act-memory-refuge-extension-6/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'What must change before the panel offers a real choice of memory?
 
@@ -928,15 +928,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-extension-6/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-6/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The number of buttons does not establish meaningful alternatives. The
         actual destinations and refusal option matter. The specific inspection was
@@ -944,23 +944,23 @@ MonoBehaviour:
         conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-6/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The number of buttons does not establish meaningful alternatives. The
         actual destinations and refusal option matter.
   - Key: activity/astral-reverie-act-memory-refuge-extension-6/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the quiet room and a way to decline every offered role. The new
         inspection now has a tested consequence in the repair, and its result remains
         available for independent checking.
   - Key: activity/astral-reverie-act-memory-refuge-extension-7/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The companion leaves its quiet room and later returns without choosing
         a heroic title. The guide's open circle allows revision, while a curator
@@ -970,22 +970,22 @@ MonoBehaviour:
         result available for independent review.
   - Key: activity/astral-reverie-act-memory-refuge-extension-7/response/annotated
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the right to leave as part of memory's care. The original survives
         with a traceable explanation of what its evidence did and did not establish.
   - Key: activity/astral-reverie-act-memory-refuge-extension-7/response/paired
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The quiet approach is a chosen memory, not an absence of value. Both
         positions remain visible, with the evidence that distinguishes them.
   - Key: activity/astral-reverie-act-memory-refuge-extension-8/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'What does the changed visit establish?
 
@@ -994,15 +994,15 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-extension-8/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-8/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Choices have time and context. Revision does not erase an earlier real
         state or authorize future coercion. The specific inspection was recorded
@@ -1010,23 +1010,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-8/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Choices have time and context. Revision does not erase an earlier real
         state or authorize future coercion.
   - Key: activity/astral-reverie-act-memory-refuge-extension-8/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A visitor can revise a choice without making its earlier refusal untrue.
         The new inspection now has a tested consequence in the repair, and its result
         remains available for independent checking.
   - Key: activity/astral-reverie-act-memory-refuge-extension-9/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A keeper's letter describes leaving a celebrated memory room to seek
         a quieter life. The curator who wrote the letter later became a guardian
@@ -1036,23 +1036,23 @@ MonoBehaviour:
         automatic agreement.
   - Key: activity/astral-reverie-act-memory-refuge-extension-9/response/addendum
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The quiet approach is a chosen memory, not an absence of value. The public
         addendum records what changed and what the neighbor still questions.
   - Key: activity/astral-reverie-act-memory-refuge-extension-9/response/copy
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve the right to leave as part of memory's care. The neighbor keeps
         a reply that can be compared with the assembly's copy rather than overwritten
         by it.
   - Key: activity/astral-reverie-act-memory-refuge-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The dream panel marks offered rooms and chosen rooms alike. Use the
         original guide to make a route where the companion may enter, leave or decline
@@ -1063,15 +1063,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-memory-refuge-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/astral-reverie-act-memory-refuge-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An invitation does not establish consent. The paw mark preserves a place
         without assigning the visitor a role. The independent record remains available.
@@ -1079,31 +1079,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/astral-reverie-act-memory-refuge-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An invitation does not establish consent. The paw mark preserves a place
         without assigning the visitor a role.
   - Key: activity/astral-reverie-act-memory-refuge-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep the room offered until the companion chooses it. The mechanism now
         follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/astral-reverie-act-memory-refuge-record/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The dream keeper's original guide separates offered memories from chosen
         memories. A room is a refuge only if its visitor may enter, leave and decline
         the story written there; a paw mark records an invitation, not consent.
   - Key: activity/astral-reverie-act-memory-refuge-record/response/inspect
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The dream keeper's original guide separates offered memories from chosen
         memories. A room is a refuge only if its visitor may enter, leave and decline
@@ -1112,46 +1112,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/astral-reverie-act-memory-refuge-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-act-memory-refuge-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-act-memory-refuge-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-act-memory-refuge-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-act-memory-refuge-witness/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A companion appears outside every dream room that claims to remember
         it. Each room assigns it a brave role, while its own paw marks lead toward
         a small quiet chamber the curators consider unfinished.
   - Key: activity/astral-reverie-act-memory-refuge-witness/response/listen
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A companion appears outside every dream room that claims to remember
         it. Each room assigns it a brave role, while its own paw marks lead toward
@@ -1160,8 +1160,8 @@ MonoBehaviour:
         the case.
   - Key: activity/astral-reverie-act-vow-provenance-action/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The perfect account dismisses disagreement as damage to the concord.
         The neighboring archives instead disagree about credit while agreeing on
@@ -1174,8 +1174,8 @@ MonoBehaviour:
         title or a stronger companion cannot replace that evidence.'
   - Key: activity/astral-reverie-act-vow-provenance-action/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The neighboring records preserve distinct people, dates and repaired
         places. Their differences make them useful witnesses rather than errors to
@@ -1183,8 +1183,8 @@ MonoBehaviour:
         other community's right to be heard.
   - Key: activity/astral-reverie-act-vow-provenance-action/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The source marks lead several confident claims back to the same copied
         speech. You preserve the chain so repeated copies cannot masquerade as separate
@@ -1192,8 +1192,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/astral-reverie-act-vow-provenance-approach/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The observatory''s history credits a single keeper with every restored
         road. Ten neighboring archives preserve gifts, repairs and rescued companions
@@ -1205,24 +1205,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/astral-reverie-act-vow-provenance-approach/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The neighboring records preserve distinct people, dates and repaired
         places. Their differences make them useful witnesses rather than errors to
         smooth into one voice.
   - Key: activity/astral-reverie-act-vow-provenance-approach/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The source marks lead several confident claims back to the same copied
         speech. You preserve the chain so repeated copies cannot masquerade as separate
         testimony.
   - Key: activity/astral-reverie-act-vow-provenance-balance/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The account can add witnesses but proposes deleting the old single-keeper
         version. Which archive arrangement preserves how the correction was made?
@@ -1233,15 +1233,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-balance/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/astral-reverie-act-vow-provenance-balance/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Correction is inspectable only when its earlier claim and supporting
         evidence remain available. A cleaner story can hide the method. Return to
@@ -1249,23 +1249,23 @@ MonoBehaviour:
         if its protection disappears for the next person who uses it.
   - Key: activity/astral-reverie-act-vow-provenance-balance/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Correction is inspectable only when its earlier claim and supporting
         evidence remain available. A cleaner story can hide the method.
   - Key: activity/astral-reverie-act-vow-provenance-balance/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep the old claim beside its sources and the corrected account. The
         practical protection remains in place after the first success; a second keeper
         can now test your response to a changed tactical pattern.
   - Key: activity/astral-reverie-act-vow-provenance-conclusion/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory can remember shared work without demanding a perfect
         story. Decide whether each realm should annotate the common account or hold
@@ -1274,24 +1274,24 @@ MonoBehaviour:
         that work after your party leaves.
   - Key: activity/astral-reverie-act-vow-provenance-conclusion/response/paired
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the sheltered companion as a witness to consequence. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/astral-reverie-act-vow-provenance-conclusion/response/public
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different credit can coexist with corroborated shared work. Keep the
         old claim beside its sources and the corrected account. The community preserves
         the complete evidence and its chosen public resolution.
   - Key: activity/astral-reverie-act-vow-provenance-dispute/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The perfect account dismisses disagreement as damage to the concord.
         The neighboring archives instead disagree about credit while agreeing on
@@ -1302,16 +1302,16 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-dispute/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/astral-reverie-act-vow-provenance-dispute/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A living history can preserve disagreement while testing concrete events.
         The concord does not require one flattering author. Compare the original
@@ -1319,23 +1319,23 @@ MonoBehaviour:
         Both are preserved in the act's earlier journal entries.
   - Key: activity/astral-reverie-act-vow-provenance-dispute/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A living history can preserve disagreement while testing concrete events.
         The concord does not require one flattering author.
   - Key: activity/astral-reverie-act-vow-provenance-dispute/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different credit can coexist with corroborated shared work. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/astral-reverie-act-vow-provenance-extension-1/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A companion's margin names the shelter opened by the road rather than
         the keeper who celebrated it. Its perspective tests what changed for the
@@ -1343,8 +1343,8 @@ MonoBehaviour:
         act's first conclusion must be preserved; inspect it before the final hearing.
   - Key: activity/astral-reverie-act-vow-provenance-extension-1/response/inspect
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A companion''s margin names the shelter opened by the road rather than
         the keeper who celebrated it. Its perspective tests what changed for the
@@ -1352,8 +1352,8 @@ MonoBehaviour:
         Include the sheltered companion as a witness to consequence.'
   - Key: activity/astral-reverie-act-vow-provenance-extension-2/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'A companion''s margin names the shelter opened by the road rather than
         the keeper who celebrated it. Its perspective tests what changed for the
@@ -1365,15 +1365,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-extension-2/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Two copies of one speech are one source. The repaired place and its independent
         witness can test what the claim means.
   - Key: activity/astral-reverie-act-vow-provenance-extension-2/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. Two copies of one speech
@@ -1381,22 +1381,22 @@ MonoBehaviour:
         the claim means.
   - Key: activity/astral-reverie-act-vow-provenance-extension-2/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/astral-reverie-act-vow-provenance-extension-2/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the sheltered companion as a witness to consequence. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/astral-reverie-act-vow-provenance-extension-3/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Two archive copies use identical ink damage and the same missing line
         despite claiming different witnesses. A separate repair slate preserves the
@@ -1405,23 +1405,23 @@ MonoBehaviour:
         specific result for the next mechanism.
   - Key: activity/astral-reverie-act-vow-provenance-extension-3/response/independent
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the sheltered companion as a witness to consequence. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/astral-reverie-act-vow-provenance-extension-3/response/witnesses
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different credit can coexist with corroborated shared work. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/astral-reverie-act-vow-provenance-extension-4/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which sources can independently corroborate the missing event?
 
@@ -1431,15 +1431,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-extension-4/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-4/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Shared damage exposes a common copying source. Independence comes from
         provenance, not the number of shelves. The specific inspection was recorded
@@ -1447,23 +1447,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-4/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Shared damage exposes a common copying source. Independence comes from
         provenance, not the number of shelves.
   - Key: activity/astral-reverie-act-vow-provenance-extension-4/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The shared-copy chain and the distinct repair slate. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/astral-reverie-act-vow-provenance-extension-5/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A repaired road is documented on a bright-day survey, while the neighboring
         archive records a return path hidden at dusk. The source key requires the
@@ -1473,23 +1473,23 @@ MonoBehaviour:
         inspection result for the next test.
   - Key: activity/astral-reverie-act-vow-provenance-extension-5/response/alternate
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the sheltered companion as a witness to consequence. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/astral-reverie-act-vow-provenance-extension-5/response/supervised
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep the old claim beside its sources and the corrected account. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/astral-reverie-act-vow-provenance-extension-6/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which account can establish the road''s usability without pretending
         one condition covers every journey?
@@ -1499,15 +1499,15 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-extension-6/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-6/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different conditions can explain different observations. The account
         must retain those conditions before making a broader claim. The specific
@@ -1515,23 +1515,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-6/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different conditions can explain different observations. The account
         must retain those conditions before making a broader claim.
   - Key: activity/astral-reverie-act-vow-provenance-extension-6/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Preserve both surveys with their light conditions and inspect the return
         path. The new inspection now has a tested consequence in the repair, and
         its result remains available for independent checking.
   - Key: activity/astral-reverie-act-vow-provenance-extension-7/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A traveler confirms that a road opened but says its refuge still refuses
         newcomers. The perfect account had treated road access and refuge access
@@ -1541,23 +1541,23 @@ MonoBehaviour:
         independent review.
   - Key: activity/astral-reverie-act-vow-provenance-extension-7/response/annotated
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the sheltered companion as a witness to consequence. The original
         survives with a traceable explanation of what its evidence did and did not
         establish.
   - Key: activity/astral-reverie-act-vow-provenance-extension-7/response/paired
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different credit can coexist with corroborated shared work. Both positions
         remain visible, with the evidence that distinguishes them.
   - Key: activity/astral-reverie-act-vow-provenance-extension-8/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which correction keeps the two claims testable?
 
@@ -1566,15 +1566,15 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-extension-8/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-8/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Related outcomes are not identical. The traveler confirms one change
         while supplying evidence about another. The specific inspection was recorded
@@ -1582,23 +1582,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-8/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Related outcomes are not identical. The traveler confirms one change
         while supplying evidence about another.
   - Key: activity/astral-reverie-act-vow-provenance-extension-8/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Record opened travel and disputed refuge access separately. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/astral-reverie-act-vow-provenance-extension-9/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A companion's margin names the shelter opened by the road rather than
         the keeper who celebrated it. Its perspective tests what changed for the
@@ -1608,23 +1608,23 @@ MonoBehaviour:
         for automatic agreement.
   - Key: activity/astral-reverie-act-vow-provenance-extension-9/response/addendum
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Different credit can coexist with corroborated shared work. The public
         addendum records what changed and what the neighbor still questions.
   - Key: activity/astral-reverie-act-vow-provenance-extension-9/response/copy
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Include the sheltered companion as a witness to consequence. The neighbor
         keeps a reply that can be compared with the assembly's copy rather than overwritten
         by it.
   - Key: activity/astral-reverie-act-vow-provenance-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The observatory panel offers a claim, a copied speech and an independent
         repair record. Use the archivist''s key to build evidence for the road''s
@@ -1635,15 +1635,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-act-vow-provenance-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/astral-reverie-act-vow-provenance-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Two copies of one speech are one source. The repaired place and its independent
         witness can test what the claim means. The independent record remains available.
@@ -1651,31 +1651,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/astral-reverie-act-vow-provenance-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Two copies of one speech are one source. The repaired place and its independent
         witness can test what the claim means.
   - Key: activity/astral-reverie-act-vow-provenance-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Pair the claim with an independent witness and inspectable consequence.
         The mechanism now follows the recorded condition; a keeper's practical trial
         can test that it remains safe under pressure.
   - Key: activity/astral-reverie-act-vow-provenance-record/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The archivist's key requires a claim, its independent witness and the
         consequence that witness can inspect. A copied keeper's speech is not an
         independent source, even when another library stores it.
   - Key: activity/astral-reverie-act-vow-provenance-record/response/inspect
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The archivist's key requires a claim, its independent witness and the
         consequence that witness can inspect. A copied keeper's speech is not an
@@ -1683,46 +1683,46 @@ MonoBehaviour:
         conditions remain available in your journal for the mechanisms ahead.
   - Key: activity/astral-reverie-act-vow-provenance-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-act-vow-provenance-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-act-vow-provenance-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-act-vow-provenance-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-act-vow-provenance-witness/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory's history credits a single keeper with every restored
         road. Ten neighboring archives preserve gifts, repairs and rescued companions
         that the perfect account leaves outside its frame.
   - Key: activity/astral-reverie-act-vow-provenance-witness/response/listen
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory's history credits a single keeper with every restored
         road. Ten neighboring archives preserve gifts, repairs and rescued companions
@@ -1731,24 +1731,24 @@ MonoBehaviour:
         case.
   - Key: activity/astral-reverie-assembly-seat-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The final assembly has ten sigil chairs and an empty plain seat. An
         inscription beneath the plain seat reads: for the one our present promises
         have not yet heard.'
   - Key: activity/astral-reverie-assembly-seat-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The final assembly has ten sigil chairs and an empty plain seat. An
         inscription beneath the plain seat reads: for the one our present promises
         have not yet heard. This observation is now recorded for the investigation.'
   - Key: activity/astral-reverie-assembly-seat-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'What should the assembly do with the plain seat?
 
@@ -1757,15 +1757,15 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-assembly-seat-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-assembly-seat-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The seat is not a missing throne to fill with the strongest keeper. Its
         inscription names a future voice. Compare the recorded observation with the
@@ -1773,22 +1773,22 @@ MonoBehaviour:
         reward.
   - Key: activity/astral-reverie-assembly-seat-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The seat is not a missing throne to fill with the strongest keeper. Its
         inscription names a future voice.
   - Key: activity/astral-reverie-assembly-seat-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep it open for an unheard traveler. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/astral-reverie-assembly-seat-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -1802,141 +1802,141 @@ MonoBehaviour:
         witness while preserving another open place beside the circle.'
   - Key: activity/astral-reverie-assembly-seat-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Leave the seat open and record an invitation in every realm's journal.
   - Key: activity/astral-reverie-assembly-seat-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Give the seat to a rotating witness while preserving another open place
         beside the circle.
   - Key: activity/astral-reverie-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-companion-memory-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A frightened companion appears outside every memory room. In each room
         an empty place bears the same small paw mark.
   - Key: activity/astral-reverie-companion-memory-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A frightened companion appears outside every memory room. In each room
         an empty place bears the same small paw mark. This observation is now recorded
         for the investigation.
   - Key: activity/astral-reverie-companion-memory-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which change lets the companion enter without rewriting its past?
 
@@ -1946,15 +1946,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-companion-memory-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-companion-memory-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The repeated paw mark is an invitation left unfinished, not evidence
         that the companion belongs nowhere. Compare the recorded observation with
@@ -1962,22 +1962,22 @@ MonoBehaviour:
         or reward.
   - Key: activity/astral-reverie-companion-memory-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The repeated paw mark is an invitation left unfinished, not evidence
         that the companion belongs nowhere.
   - Key: activity/astral-reverie-companion-memory-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Open the places already marked for it. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/astral-reverie-companion-memory-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -1991,38 +1991,38 @@ MonoBehaviour:
         room between the memories so it can enter at its own pace.'
   - Key: activity/astral-reverie-companion-memory-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Invite it to choose its first memory room and keep the remaining doors
         open.
   - Key: activity/astral-reverie-companion-memory-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Build a quiet shared room between the memories so it can enter at its
         own pace.
   - Key: activity/astral-reverie-contradictory-archive-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: One archive says the bridge was saved by a keeper; another credits the
         workers. Their dated sketches show the keeper holding a signal while workers
         repaired the span.
   - Key: activity/astral-reverie-contradictory-archive-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: One archive says the bridge was saved by a keeper; another credits the
         workers. Their dated sketches show the keeper holding a signal while workers
         repaired the span. This observation is now recorded for the investigation.
   - Key: activity/astral-reverie-contradictory-archive-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which conclusion preserves both pieces of evidence?
 
@@ -2032,15 +2032,15 @@ MonoBehaviour:
         then try again.'
   - Key: activity/astral-reverie-contradictory-archive-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-contradictory-archive-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Conflicting credit is not proof that one account is false. Compare the
         actions shown in both sketches. Compare the recorded observation with the
@@ -2048,22 +2048,22 @@ MonoBehaviour:
         reward.
   - Key: activity/astral-reverie-contradictory-archive-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Conflicting credit is not proof that one account is false. Compare the
         actions shown in both sketches.
   - Key: activity/astral-reverie-contradictory-archive-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The signal and repairs were both necessary. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/astral-reverie-contradictory-archive-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -2077,38 +2077,38 @@ MonoBehaviour:
         descendants to annotate a new account while preserving both originals.'
   - Key: activity/astral-reverie-contradictory-archive-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Publish the two accounts beside a shared chronology rather than naming
         one sole hero.
   - Key: activity/astral-reverie-contradictory-archive-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Invite the descendants to annotate a new account while preserving both
         originals.
   - Key: activity/astral-reverie-dream-sequence-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Three dream rooms display a gift, its consequence and the person who
         offered it. A note warns that the memory was rearranged to make the consequence
         look like the cause.
   - Key: activity/astral-reverie-dream-sequence-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Three dream rooms display a gift, its consequence and the person who
         offered it. A note warns that the memory was rearranged to make the consequence
         look like the cause. This observation is now recorded for the investigation.
   - Key: activity/astral-reverie-dream-sequence-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which order restores the causal memory?
 
@@ -2117,37 +2117,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-dream-sequence-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-dream-sequence-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A consequence can explain why a gift mattered; it cannot be the act that
         came before it. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/astral-reverie-dream-sequence-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A consequence can explain why a gift mattered; it cannot be the act that
         came before it.
   - Key: activity/astral-reverie-dream-sequence-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Giver, gift, then consequence. The evidence supports this route; the
         investigation can reach a resolution.
   - Key: activity/astral-reverie-dream-sequence-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -2162,52 +2162,52 @@ MonoBehaviour:
         difference.'
   - Key: activity/astral-reverie-dream-sequence-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Restore the sequence and leave the rearranged notes as evidence of the
         dream's distortion.
   - Key: activity/astral-reverie-dream-sequence-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep both sequences accessible with a clear explanation so visitors can
         test the difference.
   - Key: activity/astral-reverie-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-keepers-history-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Ten public vows fill the observatory, but several have no witness notes.
         A companion's margin describes the refuge each vow actually changed.
   - Key: activity/astral-reverie-keepers-history-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Ten public vows fill the observatory, but several have no witness notes.
         A companion's margin describes the refuge each vow actually changed. This
         observation is now recorded for the investigation.
   - Key: activity/astral-reverie-keepers-history-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'What makes the history testable beyond its keepers'' claims?
 
@@ -2217,37 +2217,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-keepers-history-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-keepers-history-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A promise can be remembered honestly only when its consequences can also
         be heard. Compare the recorded observation with the claim. You may review
         the evidence and try again without losing an item or reward.
   - Key: activity/astral-reverie-keepers-history-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A promise can be remembered honestly only when its consequences can also
         be heard.
   - Key: activity/astral-reverie-keepers-history-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Join each vow to its companion witness. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/astral-reverie-keepers-history-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -2261,36 +2261,36 @@ MonoBehaviour:
         original vow and circulate the companion testimonies among them.'
   - Key: activity/astral-reverie-keepers-history-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Create a paired archive of vows and witnesses with room for disagreement.
   - Key: activity/astral-reverie-keepers-history-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Let each realm keep its original vow and circulate the companion testimonies
         among them.
   - Key: activity/astral-reverie-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/astral-reverie-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/astral-reverie-legendary-invitation/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The final orrery offers a single perfect star or ten imperfect lights
         answering one another. The empty seat remains beside them. Which ending preserves
@@ -2301,53 +2301,53 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-legendary-invitation/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/astral-reverie-legendary-invitation/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A single star erases the neighbors the margin asked you to hear. The
         empty seat is part of the answer. The guardian responds to the realm's promise,
         not possession of a rare object. Review the trace and try another invitation.
   - Key: activity/astral-reverie-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A single star erases the neighbors the margin asked you to hear. The
         empty seat is part of the answer.
   - Key: activity/astral-reverie-legendary-invitation/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/astral-reverie-legendary-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/astral-reverie-legendary-resolution/response/record
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Astral Reverie adds a living witness to its restored promise. The guardian's
         refuge remains part of the realm, not a prize removed from its history.
   - Key: activity/astral-reverie-legendary-trace/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of The Memory That Holds the Concord. Trace the promise your journey restored,
@@ -2355,8 +2355,8 @@ MonoBehaviour:
         journal.
   - Key: activity/astral-reverie-legendary-trace/response/records
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'You recover the margin rule: remember a promise, hear its neighbor,
         then leave room for a new voice. The dream rooms move only when you choose
@@ -2364,24 +2364,24 @@ MonoBehaviour:
         inventing choices you never made.'
   - Key: activity/astral-reverie-legendary-trace/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory preserves a signed record of shared promises. It will
         let the assembly test its leaders against their own words. The hidden guardian
         recognizes the care recorded on that road.
   - Key: activity/astral-reverie-legendary-trace/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The memory library preserves the names of creatures sheltered by those
         promises. Their testimony will let the assembly judge what the concord actually
         changed. The hidden guardian recognizes the care recorded on that road.
   - Key: activity/astral-reverie-main-1/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Selene's library contains ten damaged memory tablets. Their shared margin
         shows a root sheltering a wave, a hearth warming a bridge and nine promises
@@ -2389,39 +2389,39 @@ MonoBehaviour:
         from a concord, not who commands it.
   - Key: activity/astral-reverie-main-1/response/record
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'You recover the margin rule: remember a promise, hear its neighbor,
         then leave room for a new voice. The dream rooms move only when you choose
         their order.'
   - Key: activity/astral-reverie-main-2/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory preserves the keepers' public vows; the library preserves
         the companions those vows protected. Choose which archive to enter first.
         Each supplies a different witness for the final assembly.
   - Key: activity/astral-reverie-main-2/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory preserves a signed record of shared promises. It will
         let the assembly test its leaders against their own words.
   - Key: activity/astral-reverie-main-2/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The memory library preserves the names of creatures sheltered by those
         promises. Their testimony will let the assembly judge what the concord actually
         changed.
   - Key: activity/astral-reverie-main-3/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Three dream doors bear promise, neighbor and empty seat. Which order
         reconstructs the damaged margin without making the final room a throne?
@@ -2432,61 +2432,61 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-main-3/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The neighbor answers a remembered promise. Start with what was given,
         then listen to its consequence.
   - Key: activity/astral-reverie-main-3/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A throne closes the last room to another voice. The margin deliberately
         leaves a place unfinished. The neighbor answers a remembered promise. Start
         with what was given, then listen to its consequence.
   - Key: activity/astral-reverie-main-3/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A throne closes the last room to another voice. The margin deliberately
         leaves a place unfinished.
   - Key: activity/astral-reverie-main-3/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The star bridges reconnect through the missing room. A memory of the
         Concord's first assembly rises from the dream library.
   - Key: activity/astral-reverie-main-4/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The assembly's memory tries to replace every imperfect voice with one
         flawless ruler. Present the signed vows or the companions' testimony to show
         why a living concord must permit disagreement.
   - Key: activity/astral-reverie-main-4/response/route-a
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory preserves a signed record of shared promises. It will
         let the assembly test its leaders against their own words. The second community
         now receives the same care.
   - Key: activity/astral-reverie-main-4/response/route-b
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The memory library preserves the names of creatures sheltered by those
         promises. Their testimony will let the assembly judge what the concord actually
         changed. The first community now shares its aid with its neighbor.
   - Key: activity/astral-reverie-main-5/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The final orrery offers a single perfect star or ten imperfect lights
         answering one another. The empty seat remains beside them. Which ending preserves
@@ -2497,53 +2497,53 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/astral-reverie-main-5/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/astral-reverie-main-5/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A single star erases the neighbors the margin asked you to hear. The
         empty seat is part of the answer. The evidence remains in your journal. Review
         the first promise and try another arrangement; nothing has been spent.
   - Key: activity/astral-reverie-main-5/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A single star erases the neighbors the margin asked you to hear. The
         empty seat is part of the answer.
   - Key: activity/astral-reverie-main-5/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The missing memory becomes a promise the living can keep. Selene opens
         the road to the final guardian, then the Concord Homecoming. Return Home
         after that journey to hear its new epilogue.
   - Key: activity/astral-reverie-route-a/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory preserves a signed record of shared promises. It will
         let the assembly test its leaders against their own words. Investigate the
         route's evidence here before returning to resolve the shared mechanism.
   - Key: activity/astral-reverie-route-a/response/witness
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The observatory preserves a signed record of shared promises. It will
         let the assembly test its leaders against their own words.
   - Key: activity/astral-reverie-route-b/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The memory library preserves the names of creatures sheltered by those
         promises. Their testimony will let the assembly judge what the concord actually
@@ -2551,31 +2551,31 @@ MonoBehaviour:
         the shared mechanism.
   - Key: activity/astral-reverie-route-b/response/witness
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The memory library preserves the names of creatures sheltered by those
         promises. Their testimony will let the assembly judge what the concord actually
         changed.
   - Key: activity/astral-reverie-star-cartographer-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A perfect star chart leaves no space for a newly discovered light. The
         cartographer's older transparent sheet has open margins and corrections.
   - Key: activity/astral-reverie-star-cartographer-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A perfect star chart leaves no space for a newly discovered light. The
         cartographer's older transparent sheet has open margins and corrections.
         This observation is now recorded for the investigation.
   - Key: activity/astral-reverie-star-cartographer-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which chart can record a discovery without erasing an existing star?
 
@@ -2585,37 +2585,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/astral-reverie-star-cartographer-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-star-cartographer-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Perfect completeness is the defect here. The open margin permits another
         true observation. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/astral-reverie-star-cartographer-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Perfect completeness is the defect here. The open margin permits another
         true observation.
   - Key: activity/astral-reverie-star-cartographer-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The older chart with open margins. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/astral-reverie-star-cartographer-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -2629,36 +2629,36 @@ MonoBehaviour:
         chart as a historical model and build a new shared observation layer.'
   - Key: activity/astral-reverie-star-cartographer-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Restore the open-margin chart and name its new star for the first observer.
   - Key: activity/astral-reverie-star-cartographer-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Keep the perfect chart as a historical model and build a new shared observation
         layer.
   - Key: activity/astral-reverie-unwritten-letter-evidence/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An unsent letter asks the other keepers for help. Its erased ending claims
         that asking would make Selene unworthy of the final sigil.
   - Key: activity/astral-reverie-unwritten-letter-evidence/response/preserve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: An unsent letter asks the other keepers for help. Its erased ending claims
         that asking would make Selene unworthy of the final sigil. This observation
         is now recorded for the investigation.
   - Key: activity/astral-reverie-unwritten-letter-mechanism/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'Which ending fits the ten realms'' shared promises?
 
@@ -2668,37 +2668,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/astral-reverie-unwritten-letter-mechanism/response/force
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/astral-reverie-unwritten-letter-mechanism/response/hint
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The concord was built by answering neighbors. Solitude is not a test
         of worth written in its vows. Compare the recorded observation with the claim.
         You may review the evidence and try again without losing an item or reward.
   - Key: activity/astral-reverie-unwritten-letter-mechanism/response/reverse
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: The concord was built by answering neighbors. Solitude is not a test
         of worth written in its vows.
   - Key: activity/astral-reverie-unwritten-letter-mechanism/response/solve
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Ask the neighboring keepers for help. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/astral-reverie-unwritten-letter-resolution/prompt
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -2712,14 +2712,14 @@ MonoBehaviour:
         a conversation and let Selene decide which words remain private.'
   - Key: activity/astral-reverie-unwritten-letter-resolution/response/community
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Help Selene send the letter with the erased ending preserved honestly.
   - Key: activity/astral-reverie-unwritten-letter-resolution/response/custodians
     Lines:
-    - Speaker: Selene
-      Portrait: {fileID: 0}
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Invite the keepers to a conversation and let Selene decide which words
         remain private.
@@ -20854,56 +20854,56 @@ MonoBehaviour:
         the shared-load knot.
   - Key: node/astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Lyren, Star Duelist
+      Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/astral-reverie/adv-astral-reverie-act-memory-refuge-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Lyren, Star Duelist
+      Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/astral-reverie/adv-astral-reverie-act-memory-refuge-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/astral-reverie/adv-astral-reverie-act-vow-provenance-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Lyren, Star Duelist
+      Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/astral-reverie/adv-astral-reverie-act-vow-provenance-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/astral-reverie/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Nova, Reverie Trainer
+      Portrait: {fileID: 887035045, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Selene invites a stronger, fair rematch built around The floor combines
         recovery, pressure and disruption. Every prepared option has a use; no capture
@@ -20938,8 +20938,8 @@ MonoBehaviour:
         preserves every earned floor.
   - Key: node/astral-reverie/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Vega, Starward Sentinel
+      Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of The Memory That Holds the Concord.
         An aggressive challenger commits damage early. Survive its opening and answer
@@ -20964,7 +20964,7 @@ MonoBehaviour:
   - Key: node/astral-reverie/keeper/base
     Lines:
     - Speaker: Selene, Dream Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Nine roads have carried you here. Our observatories once dreamed of a
         concord where every realm could answer another. Follow the star bridges,
@@ -20973,7 +20973,7 @@ MonoBehaviour:
   - Key: node/astral-reverie/lorekeeper/base
     Lines:
     - Speaker: Selene, Dream Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: A dream becomes real through the lives it changes. Root, tide, hearth,
         wind, storm, frost, dawn, dusk and mire now answer one another. Carry their
@@ -20986,22 +20986,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/astral-reverie/sentinel/base
     Lines:
-    - Speaker: Starward Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Vega, Starward Sentinel
+      Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/astral-reverie/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Lyren, Star Duelist
+      Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/astral-reverie/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Astral Reverie
-      Portrait: {fileID: 0}
+    - Speaker: Oris, Dream Astronomer
+      Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22627,7 +22627,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Selene, Dream Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
     Expressions: []
   - Name: Sora
     Portrait: {fileID: 0}
@@ -22796,4 +22796,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Reed, Spore Trainer
     Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
+  - Name: Lyren, Star Duelist
+    Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
+    Expressions: []
+  - Name: Oris, Dream Astronomer
+    Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Expressions: []
+  - Name: Aster, Memory Witness
+    Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Expressions: []
+  - Name: Vega, Starward Sentinel
+    Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Expressions: []
+  - Name: Nova, Reverie Trainer
+    Portrait: {fileID: 887035045, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
     Expressions: []
