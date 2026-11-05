@@ -140,17 +140,44 @@ namespace Aevareth.Tests.PlayMode
 
         private static void AssertCampaignSceneryCoversViewport(PlatformerAdventureView course)
         {
-            var background = course.GetComponentsInChildren<SpriteRenderer>().Single(renderer => renderer.name == "World Distant Scenery");
-            Assert.That(background.enabled && background.gameObject.activeInHierarchy, Is.True);
             var camera = course.CourseCamera;
-            float depth = background.transform.position.z - camera.transform.position.z;
-            Vector3 lower = camera.ViewportToWorldPoint(new Vector3(0f, 0f, depth));
-            Vector3 upper = camera.ViewportToWorldPoint(new Vector3(1f, 1f, depth));
-            Bounds bounds = background.bounds;
-            Assert.That(bounds.min.x, Is.LessThanOrEqualTo(lower.x + .02f), "Distant scenery covers the viewport's west edge.");
-            Assert.That(bounds.max.x, Is.GreaterThanOrEqualTo(upper.x - .02f), "Distant scenery covers the viewport's east edge.");
-            Assert.That(bounds.min.y, Is.LessThanOrEqualTo(lower.y + .02f), "Distant scenery covers the viewport's lower edge.");
-            Assert.That(bounds.max.y, Is.GreaterThanOrEqualTo(upper.y - .02f), "Distant scenery covers the viewport's upper edge.");
+            var parallax = course.GetComponent<PlatformerParallax>();
+            Assert.That(parallax, Is.Not.Null, "The returned course retains its authored parallax owner.");
+            var layers = (PlatformerParallax.Layer[])typeof(PlatformerParallax)
+                .GetField("_layers", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(parallax);
+            var depths = layers.GroupBy(layer => layer.Factor.x).ToArray();
+            Assert.That(depths.Length, Is.EqualTo(3), "Battle return retains three independent scenery depths.");
+            float farFactor = depths.Max(depth => depth.Key);
+            foreach (var group in depths)
+            {
+                var tiles = group.Select(layer => layer.Transform.GetComponent<SpriteRenderer>())
+                    .OrderBy(renderer => renderer.bounds.min.x).ToArray();
+                Assert.That(tiles.Length, Is.GreaterThanOrEqualTo(3));
+                foreach (var tile in tiles)
+                {
+                    Assert.That(tile.sprite, Is.Not.Null);
+                    Assert.That(tile.enabled && tile.gameObject.activeInHierarchy, Is.True);
+                    Assert.That(tile.transform.IsChildOf(course.transform), Is.True, "The active world owns its scenery tiles.");
+                }
+                float depth = tiles[0].transform.position.z - camera.transform.position.z;
+                Vector3 lower = camera.ViewportToWorldPoint(new Vector3(0f, 0f, depth));
+                Vector3 upper = camera.ViewportToWorldPoint(new Vector3(1f, 1f, depth));
+                Assert.That(tiles[0].bounds.min.x, Is.LessThanOrEqualTo(lower.x + .02f), "Scenery covers the viewport's west edge at depth " + group.Key);
+                Assert.That(tiles.Last().bounds.max.x, Is.GreaterThanOrEqualTo(upper.x - .02f), "Scenery covers the viewport's east edge at depth " + group.Key);
+                for (int i = 1; i < tiles.Length; i++)
+                    Assert.That(tiles[i].bounds.min.x, Is.LessThanOrEqualTo(tiles[i - 1].bounds.max.x + .02f), "Repeated scenery has no horizontal gap.");
+                if (group.Key == farFactor)
+                {
+                    Assert.That(tiles[0].bounds.min.y, Is.LessThanOrEqualTo(lower.y + .02f), "Far scenery covers the viewport's lower edge.");
+                    Assert.That(tiles[0].bounds.max.y, Is.GreaterThanOrEqualTo(upper.y - .02f), "Far scenery covers the viewport's upper edge.");
+                }
+                else
+                {
+                    float visibleHeight = Mathf.Min(tiles[0].bounds.max.y, camera.transform.position.y) -
+                        Mathf.Max(tiles[0].bounds.min.y, lower.y);
+                    Assert.That(visibleHeight, Is.GreaterThan(.1f), "Lower scenery remains visible after battle return at depth " + group.Key);
+                }
+            }
         }
 
         private static PlatformerAdventureView ActiveCampaignCourse() =>
