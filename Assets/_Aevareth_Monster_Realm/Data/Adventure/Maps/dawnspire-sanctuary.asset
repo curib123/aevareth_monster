@@ -43,6 +43,10 @@ MonoBehaviour:
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - keeper
+    - exploration-cache-2
+    - exploration-cache-3
+    - exploration-cache-4
+    - roaming-wild-1
     AllowReplay: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
@@ -163,6 +167,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - adv-travelers-petition-resolution
     - adv-mural-forgery-evidence
+    - roaming-wild-2
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -326,6 +331,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     - adv-aqueduct-garden-resolution
     - adv-shadow-archive-evidence
+    - roaming-wild-3
+    - roaming-wild-4
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -1493,7 +1500,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
-    RandomTreasureRewards: {fileID: 0}
+    RandomTreasureRewards: {fileID: 11400000, guid: 99bdb1365855db54fa647242ad512dc7, type: 2}
     EventId: dawnspire-sanctuary/treasure-cache
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -5491,7 +5498,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
-    Dialogue: 
+    Dialogue: Sunbeams cross on the forgotten sanctuary terrace.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
@@ -5501,8 +5508,264 @@ MonoBehaviour:
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
-    CaptureResistance: 1.65
+    CaptureResistance: 3
     Legendary: 1
+  - Id: exploration-cache-2
+    Title: Dawnspire Sanctuary Cache 2
+    Position: {x: 0.047821466, y: 0.11782297}
+    FieldPosition: {x: 0.047821466, y: 0.11782297}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 99bdb1365855db54fa647242ad512dc7, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-3
+    Title: Dawnspire Sanctuary Cache 3
+    Position: {x: 0.047821466, y: 0.11782297}
+    FieldPosition: {x: 0.047821466, y: 0.11782297}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 99bdb1365855db54fa647242ad512dc7, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-4
+    Title: Dawnspire Sanctuary Cache 4
+    Position: {x: 0.047821466, y: 0.11782297}
+    FieldPosition: {x: 0.047821466, y: 0.11782297}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 99bdb1365855db54fa647242ad512dc7, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-1
+    Title: Auram Habitat
+    Position: {x: 0.047821466, y: 0.11782297}
+    FieldPosition: {x: 0.047821466, y: 0.11782297}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 1
+    RewardCoins: 30
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Level: 20
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-2
+    Title: Dayfoal Habitat
+    Position: {x: 0.43849593, y: 0.26578826}
+    FieldPosition: {x: 0.43849593, y: 0.26578826}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - wild-meadow
+    AllowReplay: 1
+    RewardCoins: 30
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Level: 63
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-3
+    Title: Glimbug Habitat
+    Position: {x: 0.78007066, y: 0.6151849}
+    FieldPosition: {x: 0.78007066, y: 0.6151849}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 30
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Level: 69
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-4
+    Title: Lumink Habitat
+    Position: {x: 0.78007066, y: 0.6151849}
+    FieldPosition: {x: 0.78007066, y: 0.6151849}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 30
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Level: 69
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
