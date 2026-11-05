@@ -51,6 +51,7 @@ namespace Aevareth.UI
                 _visibleRaycasts = _presentation.blocksRaycasts;
             }
             _blocked = Blocked;
+            if (_blocked) CancelHeldInput();
             ApplyModalState();
             if (_motor != null) _motor.SetInputEnabled(!_blocked);
             if (_jump != null) _jump.Pressed += Jump;
@@ -59,8 +60,7 @@ namespace Aevareth.UI
         private void OnDisable()
         {
             if (_jump != null) _jump.Pressed -= Jump;
-            ClearButtons();
-            ClearGestures();
+            CancelHeldInput();
             if (_motor != null) _motor.SetInputEnabled(false);
             _blocked = false;
             ApplyModalState();
@@ -70,9 +70,7 @@ namespace Aevareth.UI
         {
             _focused = focused;
             if (focused) return;
-            ClearButtons();
-            ClearGestures();
-            if (_motor != null) _motor.ClearInput();
+            CancelHeldInput();
         }
 
         private void Update()
@@ -82,7 +80,7 @@ namespace Aevareth.UI
             if (blocked != _blocked)
             {
                 _blocked = blocked;
-                if (blocked) { ClearButtons(); ClearGestures(); }
+                if (blocked) CancelHeldInput();
                 _motor.SetInputEnabled(!blocked);
                 ApplyModalState();
             }

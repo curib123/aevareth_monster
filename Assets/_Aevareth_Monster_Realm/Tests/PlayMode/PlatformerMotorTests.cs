@@ -54,6 +54,73 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator AcceleratesAndBrakesWithinASmallLandingArea()
+        {
+            _motor.SetMove(1f);
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.That(_body.linearVelocity.x, Is.InRange(.1f, _motor.MoveSpeed - .1f), "Input should accelerate instead of snapping to full speed.");
+            for (int i = 0; i < 15; i++) yield return new WaitForFixedUpdate();
+            Assert.That(_body.linearVelocity.x, Is.InRange(_motor.MoveSpeed * .95f, _motor.MoveSpeed),
+                "The physics step may subtract floor friction from the configured walking speed.");
+            float release = _body.position.x;
+            _motor.SetMove(0f);
+            for (int i = 0; i < 8; i++) yield return new WaitForFixedUpdate();
+            Assert.That(_body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
+            Assert.That(_body.position.x - release, Is.LessThan(.25f), "Braking must fit on a narrow authored ledge.");
+        }
+
+        [UnityTest]
+        public IEnumerator JumpPressedBeforeLandingIsBuffered()
+        {
+            _body.position = new Vector2(0f, .72f);
+            _body.linearVelocity = new Vector2(0f, -4f);
+            Physics2D.SyncTransforms();
+            _motor.RequestJump();
+            bool launched = false;
+            for (int i = 0; i < 8; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                launched |= _body.linearVelocity.y > 2f;
+            }
+            Assert.That(launched, Is.True, "A touch just before landing should jump on contact.");
+        }
+
+        [UnityTest]
+        public IEnumerator JumpJustAfterLeavingALedgeIsForgivenButCannotRepeat()
+        {
+            for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
+            _floor.SetActive(false);
+            yield return new WaitForFixedUpdate();
+            _motor.RequestJump();
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.That(_body.linearVelocity.y, Is.GreaterThan(2f));
+            float launched = _body.linearVelocity.y;
+            _motor.RequestJump();
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            Assert.That(_body.linearVelocity.y, Is.LessThan(launched), "Ledge forgiveness is consumed by the first jump.");
+        }
+
+        [UnityTest]
+        public IEnumerator DisablingInputCancelsBufferedJump()
+        {
+            _body.position = new Vector2(0f, .72f);
+            _body.linearVelocity = new Vector2(0f, -4f);
+            Physics2D.SyncTransforms();
+            _motor.RequestJump();
+            _motor.SetInputEnabled(false);
+            _motor.SetInputEnabled(true);
+            for (int i = 0; i < 10; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                Assert.That(_body.linearVelocity.y, Is.LessThanOrEqualTo(.1f));
+            }
+            Assert.That(_motor.Grounded, Is.True);
+        }
+
+        [UnityTest]
         public IEnumerator GroundedJumpCannotBeRepeatedInMidair()
         {
             _motor.RequestJump();

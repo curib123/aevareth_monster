@@ -12,6 +12,55 @@ namespace Aevareth.Editor
     {
         private const string PrefabPath = "Assets/_Aevareth_Monster_Realm/Prefabs/PlatformerPlayer.prefab";
 
+        [MenuItem("Tools/Aevareth/Platformer/Tune Authored Movement")]
+        public static void TuneMovement()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !Aevareth.Core.JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var player = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var motor = player.GetComponent<PlatformerMotor>();
+                if (motor == null) throw new InvalidOperationException("Preserve the existing player prefab and motor binding.");
+                TuneMotor(motor);
+                if (PrefabUtility.SaveAsPrefabAsset(player, PrefabPath) == null)
+                    throw new InvalidOperationException("Could not save the tuned player.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(player); }
+            // Courses retain nested player instances; only explicit old movement overrides need updating.
+            foreach (string id in Aevareth.Adventure.RealmAdventureContent.WorldIds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<Aevareth.Adventure.MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + id + ".asset");
+                string path = "Assets/_Aevareth_Monster_Realm/Prefabs/" + (id == "verdant-reach" ? "VerdantCourse" :
+                    id == "tideglass-coast" ? "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course") + ".prefab";
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    foreach (var motor in course.GetComponentsInChildren<PlatformerMotor>(true)) TuneMotor(motor);
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save " + path);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void TuneMotor(PlatformerMotor motor)
+        {
+            var fields = new SerializedObject(motor);
+            fields.FindProperty("_moveSpeed").floatValue = 3f;
+            fields.FindProperty("_jumpSpeed").floatValue = 8.3f;
+            fields.FindProperty("_runMultiplier").floatValue = 1.2f;
+            fields.FindProperty("_slideSpeed").floatValue = 4.2f;
+            fields.FindProperty("_slideSeconds").floatValue = .22f;
+            fields.FindProperty("_acceleration").floatValue = 32f;
+            fields.FindProperty("_braking").floatValue = 48f;
+            fields.FindProperty("_coyoteSeconds").floatValue = .1f;
+            fields.FindProperty("_jumpBufferSeconds").floatValue = .12f;
+            fields.FindProperty("_maximumFallSpeed").floatValue = 12f;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         [MenuItem("Tools/Aevareth/Author Platformer Player Prefab")]
         public static void Author()
         {

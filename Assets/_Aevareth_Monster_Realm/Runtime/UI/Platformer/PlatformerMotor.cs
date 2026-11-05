@@ -7,18 +7,25 @@ namespace Aevareth.UI
     public sealed class PlatformerMotor : MonoBehaviour
     {
         [SerializeField] private Rigidbody2D _body;
-        [SerializeField, Min(0f)] private float _moveSpeed = 5f;
-        [SerializeField, Min(0f)] private float _jumpSpeed = 8f;
-        [SerializeField, Min(1f)] private float _runMultiplier = 1.4f;
-        [SerializeField, Min(0f)] private float _slideSpeed = 7f;
-        [SerializeField, Min(0f)] private float _slideSeconds = .3f;
+        [SerializeField, Min(0f)] private float _moveSpeed = 3f;
+        [SerializeField, Min(0f)] private float _jumpSpeed = 8.3f;
+        [SerializeField, Min(1f)] private float _runMultiplier = 1.2f;
+        [SerializeField, Min(0f)] private float _slideSpeed = 4.2f;
+        [SerializeField, Min(0f)] private float _slideSeconds = .22f;
+        [SerializeField, Min(.1f)] private float _acceleration = 32f;
+        [SerializeField, Min(.1f)] private float _braking = 48f;
+        [SerializeField, Range(0f, .2f)] private float _coyoteSeconds = .1f;
+        [SerializeField, Range(0f, .2f)] private float _jumpBufferSeconds = .12f;
+        [SerializeField, Min(1f)] private float _maximumFallSpeed = 12f;
         [SerializeField, Min(0.001f)] private float _groundDistance = 0.08f;
         [SerializeField] private LayerMask _groundLayers = ~0;
 
         private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[8];
         private Collider2D _bodyCollider;
         private float _move;
-        private bool _jumpRequested, _running;
+        private bool _running;
+        private float _jumpExpiresAt = float.NegativeInfinity;
+        private float _lastGroundedAt = float.NegativeInfinity;
         private float _slideUntil, _slideDirection;
         private bool _inputEnabled = true;
 
@@ -41,7 +48,7 @@ namespace Aevareth.UI
             _slideDirection = Mathf.Sign(direction);
             _slideUntil = Time.time + _slideSeconds;
         }
-        public void RequestJump() { if (_inputEnabled) _jumpRequested = true; }
+        public void RequestJump() { if (_inputEnabled) _jumpExpiresAt = Time.time + _jumpBufferSeconds; }
 
         public void SetInputEnabled(bool enabled)
         {
@@ -53,7 +60,7 @@ namespace Aevareth.UI
         public void ClearInput()
         {
             _move = 0f;
-            _jumpRequested = false;
+            _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
             _running = false;
             _slideDirection = 0f;
             _slideUntil = 0f;
@@ -64,10 +71,16 @@ namespace Aevareth.UI
         {
             if (_body == null) return;
             Vector2 velocity = _body.linearVelocity;
-            velocity.x = IsSliding ? _slideDirection * _slideSpeed : _move * _moveSpeed * (_running ? _runMultiplier : 1f);
-            if (_jumpRequested && _inputEnabled && velocity.y <= 0.05f && IsGrounded())
+            float target = _move * _moveSpeed * (_running ? _runMultiplier : 1f);
+            float rate = Mathf.Approximately(target, 0f) || Mathf.Sign(target) != Mathf.Sign(velocity.x) ? _braking : _acceleration;
+            velocity.x = IsSliding ? _slideDirection * _slideSpeed : Mathf.MoveTowards(velocity.x, target, rate * Time.fixedDeltaTime);
+            if (velocity.y <= .05f && IsGrounded()) _lastGroundedAt = Time.time;
+            if (_inputEnabled && Time.time <= _jumpExpiresAt && Time.time - _lastGroundedAt <= _coyoteSeconds)
+            {
                 velocity.y = _jumpSpeed;
-            _jumpRequested = false;
+                _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
+            }
+            velocity.y = Mathf.Max(velocity.y, -_maximumFallSpeed);
             _body.linearVelocity = velocity;
         }
 

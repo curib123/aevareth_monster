@@ -117,11 +117,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerMotor
   _body: {fileID: 3070406412697328781}
-  _moveSpeed: 4
-  _jumpSpeed: 8
-  _runMultiplier: 1.4
-  _slideSpeed: 5.6
-  _slideSeconds: 0.3
+  _moveSpeed: 3
+  _jumpSpeed: 8.3
+  _runMultiplier: 1.2
+  _slideSpeed: 4.2
+  _slideSeconds: 0.22
+  _acceleration: 32
+  _braking: 48
+  _coyoteSeconds: 0.1
+  _jumpBufferSeconds: 0.12
+  _maximumFallSpeed: 12
   _groundDistance: 0.08
   _groundLayers:
     serializedVersion: 2
@@ -156,7 +161,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 800918444cce448aac0169c4ae676e2a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerFootstepEffects
   _motor: {fileID: 3344490935819941437}
   _body: {fileID: 3070406412697328781}
@@ -182,7 +187,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 953a0b6f679f41389471818fdc77a01f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerMotionAudio
   _effects: {fileID: 1060895381097222434}
   _walkCue: sfx_platformer_walk
@@ -5135,7 +5140,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0

@@ -77,12 +77,18 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator SavedMotorMovesJumpsAndPauseRestoresAirbornePhysics()
         {
             float start = _body.position.x;
+            const int movementTicks = 12;
+            float movementWindow = movementTicks * Time.fixedDeltaTime;
             _motor.SetMove(1f);
-            yield return new WaitForSeconds(.22f);
-            Assert.That(_body.position.x, Is.GreaterThan(start + .5f));
+            for (int tick = 0; tick < movementTicks; tick++) yield return new WaitForFixedUpdate();
+            Assert.That(_body.position.x - start, Is.GreaterThan(_motor.MoveSpeed * movementWindow * .6f),
+                "The saved speed and acceleration must produce sustained rightward travel.");
+            float turnAround = _body.position.x;
             _motor.SetMove(-1f);
-            yield return new WaitForSeconds(.22f);
-            Assert.That(_body.position.x, Is.LessThan(start + .25f));
+            for (int tick = 0; tick < movementTicks; tick++) yield return new WaitForFixedUpdate();
+            Assert.That(turnAround - _body.position.x, Is.GreaterThan(_motor.MoveSpeed * movementWindow * .3f),
+                "Reversing must overcome acceleration and move back along the course.");
+            Assert.That(_body.linearVelocity.x, Is.LessThan(-_motor.MoveSpeed * .8f));
             _motor.ClearInput();
             _motor.RequestJump();
             for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();

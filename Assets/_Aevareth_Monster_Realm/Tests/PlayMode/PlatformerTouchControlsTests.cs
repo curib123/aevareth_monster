@@ -126,9 +126,8 @@ namespace Aevareth.Tests.PlayMode
                 down.OnPointerDown(pointer);
                 up.OnPointerUp(pointer);
                 yield return null;
-                yield return new WaitForFixedUpdate();
-                yield return new WaitForFixedUpdate();
-                Assert.That(body.linearVelocity.x, Is.GreaterThan(motor.MoveSpeed), "Rapid repeated taps run.");
+                for (int i = 0; i < 6; i++) yield return new WaitForFixedUpdate();
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(motor.MoveSpeed), "Rapid repeated taps accelerate into a run within the tap step.");
                 controls.CancelHeldInput();
                 body.position = camera.ScreenToWorldPoint(new Vector3(Screen.width * .1f, Screen.height * .5f, 10f));
                 pointer.position = new Vector2(Screen.width * .3f, Screen.height * .25f);
@@ -237,10 +236,11 @@ namespace Aevareth.Tests.PlayMode
                 yield return new WaitForFixedUpdate();
                 Assert.That(body.linearVelocity.x, Is.GreaterThan(motor.MoveSpeed * 1.1f), "Holding accelerates into a run.");
                 controls.OnPointerUp(pointer);
+                float releasedAt = body.position.x;
                 yield return null;
-                yield return new WaitForFixedUpdate();
-                yield return new WaitForFixedUpdate();
+                for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
                 Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
+                Assert.That(body.position.x - releasedAt, Is.LessThan(.25f), "Release braking must fit on a small landing.");
 
                 pointer.position = new Vector2(Screen.width * .25f, Screen.height * .25f);
                 controls.OnPointerDown(pointer);
@@ -295,8 +295,10 @@ namespace Aevareth.Tests.PlayMode
             finally { Object.Destroy(root); Object.Destroy(player); Object.Destroy(events.gameObject); }
         }
 
-        [Test]
-        public void CancelHeldInputWaitsForKeyboardReleaseBeforeMovingAgain()
+        [TestCase("cancel")]
+        [TestCase("dialogue")]
+        [TestCase("focus")]
+        public void InterruptedInputWaitsForKeyboardReleaseBeforeMovingAgain(string interruption)
         {
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var player = new GameObject("Player");
@@ -304,6 +306,10 @@ namespace Aevareth.Tests.PlayMode
             body.gravityScale = 0f;
             var motor = player.AddComponent<PlatformerMotor>();
             var controlsObject = new GameObject("Controls");
+            var ownerObject = new GameObject("Inactive world owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            var dialogue = Object.Instantiate(Resources.Load<GameObject>("Aevareth/UI/StoryDialogue")).GetComponent<StoryDialogueView>();
             controlsObject.SetActive(false);
             var controls = controlsObject.AddComponent<PlatformerTouchControls>();
             Set(controls, "_motor", motor);
@@ -317,7 +323,24 @@ namespace Aevareth.Tests.PlayMode
                 controls.SendMessage("Update");
                 motor.SendMessage("FixedUpdate");
                 Assert.That(body.linearVelocity.x, Is.GreaterThan(0f));
-                controls.CancelHeldInput();
+                if (interruption == "dialogue")
+                {
+                    Set(owner, "_storyDialogue", dialogue);
+                    controls.BindOwner(owner);
+                    dialogue.Open(new[] { new DialogueLine { Speaker = "Guide", Text = "The path is clear." } }, null);
+                    Assert.That(owner.IsModalOpen, Is.True);
+                    controls.SendMessage("Update");
+                    dialogue.Close();
+                    // Advance the dialogue's one-frame close guard in this synchronous input test.
+                    Set(dialogue, "_closedFrame", -1);
+                    Assert.That(owner.IsModalOpen, Is.False);
+                }
+                else if (interruption == "focus")
+                {
+                    controls.SendMessage("OnApplicationFocus", false);
+                    controls.SendMessage("OnApplicationFocus", true);
+                }
+                else controls.CancelHeldInput();
                 controls.SendMessage("Update");
                 motor.SendMessage("FixedUpdate");
                 Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
@@ -333,6 +356,8 @@ namespace Aevareth.Tests.PlayMode
             finally
             {
                 InputSystem.RemoveDevice(keyboard);
+                Object.Destroy(dialogue.gameObject);
+                Object.Destroy(ownerObject);
                 Object.Destroy(controlsObject);
                 Object.Destroy(player);
             }
