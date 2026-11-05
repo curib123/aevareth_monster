@@ -182,6 +182,39 @@
           "source": "exec-33612d05-9097-4b55-bbb2-13e662bd4c89.png"
         }
       ]
+    },
+    {
+      "id": "frostveil-expanse",
+      "theme": "glacial fjords, aurora ribbons, blue ice cathedrals, snow-laden silver pines, frozen waterfalls and pale moonlit mountains",
+      "guide": "Eira, adult woman pale skin long white braid, ice-blue eyes, deep blue fur-lined cloak, silver snowflake brooch",
+      "trainer": "Bjorn, adult man tan skin short ash-blond hair and beard, navy snow ranger coat, white fur collar and blue sash",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Frostveil Expanse/frostveil-expanse-environment.png",
+          "sha256": "910f73792eab90d0ea71d9744daacd6e2366b7006eb7791e58e656d423280df5",
+          "generator": "image_gen",
+          "source": "exec-6338941e-cccf-4068-b6c5-6d58b0779061.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Frostveil Expanse/frostveil-expanse-far.png",
+          "sha256": "23198d09e005c7bb738de9d0e88e9bad7f032cb49130fe915fbc45cf458b94df",
+          "generator": "image_gen",
+          "source": "exec-d2502602-e775-4cf2-a91b-8663786b2631.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Frostveil Expanse/frostveil-expanse-kit.png",
+          "sha256": "ca534433de655db4f527de5f3032aa143fad3abb83021212a2f5ec40cda79e1f",
+          "generator": "image_gen",
+          "source": "exec-c10d973a-c817-4d24-abdd-f59b203f9e1c.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Frostveil Expanse/frostveil-expanse-cast.png",
+          "sha256": "cd8610c09e90b8c4e2d9aff48c054f84e8b977361edfd3a7d59e0053ef922c61",
+          "generator": "image_gen",
+          "source": "exec-f173e1bd-1534-4209-822b-ab5668758c45.png"
+        }
+      ],
+      "kit_row_divider_from_top": 460
     }
   ],
   "far_layout": {

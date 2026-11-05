@@ -69,7 +69,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-keeper-path-brook-1
     Title: 'Shelters of the Long Aurora: The Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A glacier relief reflects three shelter signs: an open door, a covered
       lantern and a guiding star. Eira explains that the glacier holds a memory of
       welcoming a traveler, protecting their light and only then sending them onward.'
@@ -93,7 +93,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-keeper-path-brook-2
     Title: 'Shelters of the Long Aurora: The First Road'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: Lost surveyors wait on the surface fjord while a family shelters in blue
       caverns. Choose a route to reach one first; both groups can help reveal the
       glacier's oldest memory.
@@ -127,7 +127,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'Shelters of the Long Aurora: The Mechanism'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Three reflection plates show door, lantern and star. Which sequence
       follows the winter relief and guides travelers safely through the glacier?
 
@@ -178,7 +178,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-route-a
     Title: Follow the surface shelter route
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The surveyors lend a shelter map etched on frostglass. It reveals a safe
       reflection angle through the glacier's outer wall. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
@@ -203,7 +203,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-route-b
     Title: Enter the blue caverns
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The cavern family lends an old covered lantern. Its steady glow reveals
       the glacier's memory without cracking the ice. Investigate the route's evidence
       here before returning to resolve the shared mechanism.
@@ -228,7 +228,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'Shelters of the Long Aurora: The Shared Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A blank panel interrupts the shelter line. Use the frostglass map or
       covered lantern from your rescue route to reveal the missing refuge.
     QuestId: frostveil-expanse-promise
@@ -267,7 +267,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'Shelters of the Long Aurora: The Last Promise'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The aurora shrine remembers one final traveler outside a crowded shelter.
       Its door can be barred or its sleeping places shared. What completes the winter
       vow?
@@ -324,7 +324,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -348,7 +348,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -372,7 +372,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -396,7 +396,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -420,7 +420,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -444,7 +444,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -468,7 +468,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-lost-expedition-evidence
     Title: 'The Last Expedition Note: Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: An expedition journal says the party abandoned the exposed summit when
       its ink began to freeze. Their final sketch shows a low shelter under three
       blue arches.
@@ -493,7 +493,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-lost-expedition-mechanism
     Title: 'The Last Expedition Note: Test the Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Where does the final note place the expedition?
 
 
@@ -543,7 +543,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-lost-expedition-resolution
     Title: 'The Last Expedition Note: Your Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -588,7 +588,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-food-route-evidence
     Title: 'The Shared Winter Table: Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: Two villages claim a supply sled. Its packing list marks half the food
       for each settlement and a third empty compartment for stranded travelers.
     QuestId: frostveil-expanse-food-route
@@ -612,7 +612,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-food-route-mechanism
     Title: 'The Shared Winter Table: Test the Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'What arrangement follows the full packing list?
 
 
@@ -661,7 +661,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-food-route-resolution
     Title: 'The Shared Winter Table: Your Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -705,7 +705,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-aurora-cipher-evidence
     Title: 'The Aurora in the Margins: Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'An astronomer''s notes repeat three shapes beside the aurora: a door,
       a lantern and a star. Their brightness varies, but their order never does.'
     QuestId: frostveil-expanse-aurora-cipher
@@ -729,7 +729,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-aurora-cipher-mechanism
     Title: 'The Aurora in the Margins: Test the Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Which feature decodes the astronomer''s message?
 
 
@@ -778,7 +778,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-aurora-cipher-resolution
     Title: 'The Aurora in the Margins: Your Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -822,7 +822,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-migration-refuge-evidence
     Title: 'Tracks Across Thin Ice: Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A migratory herd avoids a sparkling shortcut. Its older tracks follow
       a matte ridge with roots visible through the snow.
     QuestId: frostveil-expanse-migration-refuge
@@ -846,7 +846,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-migration-refuge-mechanism
     Title: 'Tracks Across Thin Ice: Test the Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Which evidence identifies a stable refuge route?
 
 
@@ -895,7 +895,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-migration-refuge-resolution
     Title: 'Tracks Across Thin Ice: Your Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -939,7 +939,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frozen-song-evidence
     Title: 'The Song Under the Lake: Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A fisher hears notes beneath a frozen lake. Air holes align with old
       bridge supports, and each note changes when a support is tapped gently.
     QuestId: frostveil-expanse-frozen-song
@@ -963,7 +963,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frozen-song-mechanism
     Title: 'The Song Under the Lake: Test the Evidence'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'What is making the winter song?
 
 
@@ -1012,7 +1012,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frozen-song-resolution
     Title: 'The Song Under the Lake: Your Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1056,7 +1056,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-legendary-trace
     Title: A New Trace in Frostveil Expanse
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
       of Shelters of the Long Aurora. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
@@ -1102,7 +1102,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The aurora shrine remembers one final traveler outside a crowded shelter.
       Its door can be barred or its sleeping places shared. What completes the winter
       vow?
@@ -1156,7 +1156,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The hidden guardian has accepted a bond. Record what its investigation
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
@@ -1185,7 +1185,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1210,7 +1210,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1235,7 +1235,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1260,7 +1260,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-concord-tower-06-camp
     Title: Tower 6 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1285,7 +1285,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-concord-tower-16-camp
     Title: Tower 16 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1310,7 +1310,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-witness
     Title: 'Act I: The Shelter with No Space: Hear the Witness'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A winter shelter hangs a full sign while one room holds only unused ceremonial
       bedding. Eira's oldest visitor list names travelers who slept there before
       it was reserved for officials.
@@ -1337,7 +1337,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-record
     Title: 'Act I: The Shelter with No Space: Inspect the Independent Record'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The shelter charter distinguishes occupied beds from reserved stores.
       It requires a dry place, a covered lantern and a marked onward route before
       a traveler is sent outside.
@@ -1364,7 +1364,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-approach
     Title: 'Act I: The Shelter with No Space: Choose Your Investigation'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A winter shelter hangs a full sign while one room holds only unused
       ceremonial bedding. Eira''s oldest visitor list names travelers who slept there
       before it was reserved for officials.
@@ -1404,7 +1404,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-mechanism
     Title: 'Act I: The Shelter with No Space: Restore the Working Mechanism'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The shelter board counts occupied beds and reserved stores as the same
       thing. Use the charter to distinguish actual capacity from a category that
       can be changed deliberately.
@@ -1457,7 +1457,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-dispute
     Title: 'Act I: The Shelter with No Space: Test the Contradiction'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'An official says opening the room would abandon tradition. The oldest
       visitor list records ordinary winter travelers in that same room before its
       reservation changed.
@@ -1512,7 +1512,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-action
     Title: 'Act I: The Shelter with No Space: Act on the Finding'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'An official says opening the room would abandon tradition. The oldest
       visitor list records ordinary winter travelers in that same room before its
       reservation changed.
@@ -1557,7 +1557,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-balance
     Title: 'Act I: The Shelter with No Space: Protect the Next Traveler'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The travelers can rest, but the onward map points across an uninspected
       ridge. Which condition remains before the shelter can call their route ready?
 
@@ -1610,7 +1610,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-1
     Title: 'Act I: The Shelter with No Space: The Overlooked Margin'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The visitor book records a neighboring village sending spare bedding
       during the hardest winter. Its help was later omitted from the official store
       inventory. This independent margin changes how the act's first conclusion must
@@ -1639,7 +1639,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-2
     Title: 'Act I: The Shelter with No Space: Read the Margin''s Requirement'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The visitor book records a neighboring village sending spare bedding
       during the hardest winter. Its help was later omitted from the official store
       inventory. Which requirement follows from the margin you inspected at the previous
@@ -1693,7 +1693,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-3
     Title: 'Act I: The Shelter with No Space: Who Can Verify the Correction?'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The shelter inspection finds one room's bedding dry on top but wet beneath
       the folded stack. A ventilation mark on the shelf was covered by a new ceremonial
       board. Choose whether the affected witnesses or paired independent keepers
@@ -1729,7 +1729,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-4
     Title: 'Independent Inspection: shelter line'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Which repair makes the newly opened room a real dry refuge instead of
       merely changing its capacity label?
 
@@ -1781,7 +1781,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-5
     Title: 'Act I: The Shelter with No Space: Care During the Repair'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A relief keeper marks full rooms with a solid door and available rooms
       with an open door. A copying clerk replaced both with the same decorative snowflake.
       People still need care while this newly observed condition is corrected. Choose
@@ -1817,7 +1817,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-conclusion
     Title: 'Act I: The Shelter with No Space: The Lasting Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The shelter can offer honest capacity and a safe next road. Decide whether
       its room should remain a permanent public refuge or rotate between travel groups
       under a visible occupancy record. The mechanism, witness, contradiction and
@@ -1854,7 +1854,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
     Title: 'Act I: The Shelter with No Space: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1879,7 +1879,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
     Title: 'Act I: The Shelter with No Space: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1904,7 +1904,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-witness
     Title: 'Act II: The Fjord''s Quiet Weight: Hear the Witness'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: Two fjord villages dispute a supply crossing after its ice bridge cracked.
       A heavy ceremonial sled crossed safely once, but the regular supply route bends
       toward rooted ground that the ceremony ignored.
@@ -1932,7 +1932,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-record
     Title: 'Act II: The Fjord''s Quiet Weight: Inspect the Independent Record'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A survey sheet marks rooted banks with a branching sign and unsupported
       ice with a hollow diamond. It requires distributing a load across the rooted
       route rather than treating one successful heavy crossing as proof of permanent
@@ -1961,7 +1961,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-approach
     Title: 'Act II: The Fjord''s Quiet Weight: Choose Your Investigation'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Two fjord villages dispute a supply crossing after its ice bridge cracked.
       A heavy ceremonial sled crossed safely once, but the regular supply route bends
       toward rooted ground that the ceremony ignored.
@@ -2000,7 +2000,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
     Title: 'Act II: The Fjord''s Quiet Weight: Restore the Working Mechanism'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The fjord route board offers a hollow-diamond shortcut and a branching-root
       path. Apply the survey sheet to a supply load using the supports that remain
       today.
@@ -2053,7 +2053,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
     Title: 'Act II: The Fjord''s Quiet Weight: Test the Contradiction'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A village speaker blames the latest supply carrier for the crack. The
       ceremonial log and survey marks show why the route itself lacked its earlier
       supports.
@@ -2108,7 +2108,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-action
     Title: 'Act II: The Fjord''s Quiet Weight: Act on the Finding'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A village speaker blames the latest supply carrier for the crack. The
       ceremonial log and survey marks show why the route itself lacked its earlier
       supports.
@@ -2153,7 +2153,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-balance
     Title: 'Act II: The Fjord''s Quiet Weight: Protect the Next Traveler'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The rooted path is safe, but a narrow rest landing could force every
       sled to stop on one span. Which loading rule follows the survey''s distribution
       principle?
@@ -2206,7 +2206,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
     Title: 'Act II: The Fjord''s Quiet Weight: The Overlooked Margin'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: An older survey lists both villages as joint inspectors of the landing
       roots. The disagreement grew after one village's inspection column was erased.
       This independent margin changes how the act's first conclusion must be preserved;
@@ -2235,7 +2235,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-2
     Title: 'Act II: The Fjord''s Quiet Weight: Read the Margin''s Requirement'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'An older survey lists both villages as joint inspectors of the landing
       roots. The disagreement grew after one village''s inspection column was erased.
       Which requirement follows from the margin you inspected at the previous location?
@@ -2288,7 +2288,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-3
     Title: 'Act II: The Fjord''s Quiet Weight: Who Can Verify the Correction?'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A surveyor finds the rooted landing intact but a guide flag frozen into
       the center of the unsupported span. Its old socket remains on the stable bank.
       Choose whether the affected witnesses or paired independent keepers should
@@ -2324,7 +2324,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-4
     Title: 'Independent Inspection: fjord crossing'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Which placement gives a new carrier accurate guidance to the rooted
       route?
 
@@ -2376,7 +2376,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-5
     Title: 'Act II: The Fjord''s Quiet Weight: Care During the Repair'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The fjord team checks its weighing beam against a known reference sled.
       Ice packed beneath one foot tilts the beam before any supply is added. People
       still need care while this newly observed condition is corrected. Choose a
@@ -2412,7 +2412,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-conclusion
     Title: 'Act II: The Fjord''s Quiet Weight: The Lasting Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The fjord can carry supplies without a contest of blame. Decide whether
       the rooted route should be maintained by mixed crews or by neighbors inspecting
       each other's landings. The mechanism, witness, contradiction and ongoing protection
@@ -2448,7 +2448,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2473,7 +2473,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2498,7 +2498,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-witness
     Title: 'Act III: The Glacier''s Returning Light: Hear the Witness'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: Inside the glacier, a reflection corridor leads visitors toward an impressive
       blue chamber but hides the small shelter door behind them. A rescue keeper
       finds older lantern hooks facing both directions.
@@ -2526,7 +2526,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-record
     Title: 'Act III: The Glacier''s Returning Light: Inspect the Independent Record'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The glacier guide pairs every outward star reflection with a returning
       covered lantern. It warns that a beautiful forward path is incomplete unless
       a traveler can also identify the shelter route back.
@@ -2553,7 +2553,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-approach
     Title: 'Act III: The Glacier''s Returning Light: Choose Your Investigation'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'Inside the glacier, a reflection corridor leads visitors toward an impressive
       blue chamber but hides the small shelter door behind them. A rescue keeper
       finds older lantern hooks facing both directions.
@@ -2593,7 +2593,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
     Title: 'Act III: The Glacier''s Returning Light: Restore the Working Mechanism'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The corridor''s plates can display an outward star or a covered return
       lantern. Use the glacier guide to build a complete route through the blue chamber
       and back to shelter.
@@ -2646,7 +2646,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-dispute
     Title: 'Act III: The Glacier''s Returning Light: Test the Contradiction'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A curator calls the rescue hooks later damage because they interrupt
       the chamber''s symmetry. Their position beneath the original ice-carved guide
       shows they belonged to its earliest route.
@@ -2701,7 +2701,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-action
     Title: 'Act III: The Glacier''s Returning Light: Act on the Finding'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A curator calls the rescue hooks later damage because they interrupt
       the chamber''s symmetry. Their position beneath the original ice-carved guide
       shows they belonged to its earliest route.
@@ -2746,7 +2746,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-balance
     Title: 'Act III: The Glacier''s Returning Light: Protect the Next Traveler'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The chamber now has a return signal, but its shelter door is labeled
       only from inside the refuge. What must be corrected before the route welcomes
       a first visitor?
@@ -2799,7 +2799,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
     Title: 'Act III: The Glacier''s Returning Light: The Overlooked Margin'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A keeper's margin records the names of travelers who corrected the first
       route map. The glacier's memory was maintained through feedback rather than
       one perfect original drawing. This independent margin changes how the act's
@@ -2828,7 +2828,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-2
     Title: 'Act III: The Glacier''s Returning Light: Read the Margin''s Requirement'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'A keeper''s margin records the names of travelers who corrected the
       first route map. The glacier''s memory was maintained through feedback rather
       than one perfect original drawing. Which requirement follows from the margin
@@ -2880,7 +2880,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-3
     Title: 'Act III: The Glacier''s Returning Light: Who Can Verify the Correction?'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A return lantern reflects clearly from inside the blue chamber but is
       hidden by a new case when viewed from the far turn. A visitor's sketch marks
       the sight line from that turn. Choose whether the affected witnesses or paired
@@ -2916,7 +2916,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-4
     Title: 'Independent Inspection: glacier exit'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: 'The return signal works for the curator but not for an approaching visitor.
       Which test should control its placement?
 
@@ -2968,7 +2968,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-5
     Title: 'Act III: The Glacier''s Returning Light: Care During the Repair'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: A shelter map labels left and right from the guide's departure point,
       while visitors arrive from the opposite end. Fixed carved door symbols remain
       the same from either direction. People still need care while this newly observed
@@ -3004,7 +3004,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-conclusion
     Title: 'Act III: The Glacier''s Returning Light: The Lasting Resolution'
-    Speaker: Eira
+    Speaker: Eira, Aurora Keeper
     Prompt: The glacier can lead visitors outward and home again. Decide whether
       its corrected guide should be taught through a rescue walk or kept as paired
       forward-and-return plates at every chamber. The mechanism, witness, contradiction
@@ -3041,7 +3041,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -3066,7 +3066,7 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ulric, Ice Archivist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.

@@ -45,6 +45,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/arrival
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -56,6 +58,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -79,6 +82,8 @@ MonoBehaviour:
     - return-passage
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/keeper
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -87,11 +92,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Eira, Aurora Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: Our aurora used to guide lost companions through the white nights.
       Its reflection is fading beneath the fjord. Follow the old shelter route, listen
       to the glacier's memory and win the Frost Sigil's quiet light.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -116,6 +122,8 @@ MonoBehaviour:
     - adv-lost-expedition-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/path-brook
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -127,6 +135,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -152,6 +161,8 @@ MonoBehaviour:
     - adv-food-route-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/wild-meadow
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -163,6 +174,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
     - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
@@ -187,6 +199,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/path-bridge
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -198,6 +212,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -223,6 +238,8 @@ MonoBehaviour:
     - adv-aurora-cipher-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/wild-canopy
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -234,6 +251,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
@@ -261,6 +279,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/lorekeeper
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -269,11 +289,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Eira, Aurora Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: A winter shelter is never full while someone waits outside. Our ancestors
       carved that promise into the glacier. Take its memory beyond the ice gate and
       let the guardian see whom you protect.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -299,6 +320,8 @@ MonoBehaviour:
     - adv-migration-refuge-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/wild-ruins
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -310,6 +333,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
@@ -334,6 +358,8 @@ MonoBehaviour:
     - trail-path-rise-sentinel-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/path-rise
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -345,6 +371,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -369,6 +396,8 @@ MonoBehaviour:
     - adv-frozen-song-evidence
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/sentinel
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: frostveil-expanse-oath
@@ -376,11 +405,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: Wintergate Sentinel
-    Portrait: {fileID: 0}
+    Speaker: Kiri, Wintergate Sentinel
+    Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 61
     AdventureId: 
@@ -404,6 +434,8 @@ MonoBehaviour:
     - adv-frozen-song-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/shrine
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: frostveil-expanse-sentinel
@@ -415,6 +447,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -444,6 +477,8 @@ MonoBehaviour:
     - adv-concord-tower-16-camp
     AllowReplay: 0
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/guardian
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: frostveil-expanse-shrine
@@ -455,7 +490,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Endure without closing your heart. The longest night ends when one
       lantern answers another.
-    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 62
     AdventureId: 
@@ -522,6 +558,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-keeper-path-brook-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -533,6 +571,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-main-1
@@ -558,6 +597,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-keeper-path-brook-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -569,6 +610,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-main-2
@@ -590,6 +632,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-path-brook-wild-meadow-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -601,6 +645,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-camp-wild-meadow
@@ -624,6 +669,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-meadow-path-bridge-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -635,6 +682,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-main-3
@@ -656,6 +704,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-meadow-path-bridge-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -667,6 +717,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -688,6 +739,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-path-bridge-wild-canopy-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -699,6 +752,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-camp-wild-canopy
@@ -721,6 +775,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -732,6 +788,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-main-4
@@ -753,6 +810,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -764,6 +823,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -785,6 +845,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -796,6 +858,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -817,6 +880,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -828,6 +893,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -849,6 +915,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -860,6 +928,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -881,6 +950,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -892,6 +963,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -913,6 +985,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -924,6 +998,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -945,6 +1020,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -956,6 +1033,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-camp-wild-ruins
@@ -977,6 +1055,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-ruins-path-rise-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -988,6 +1068,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-main-5
@@ -1009,6 +1090,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-ruins-path-rise-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1020,6 +1103,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1041,6 +1125,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-path-rise-sentinel-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1052,6 +1138,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-camp-sentinel
@@ -1073,6 +1160,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-sentinel-shrine-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1084,6 +1173,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1105,6 +1195,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-sentinel-shrine-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1116,6 +1208,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1137,6 +1230,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-shrine-guardian-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1148,6 +1243,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-camp-guardian
@@ -1170,6 +1266,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/traveler
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1177,11 +1275,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Wayfarer of Frostveil Expanse
-    Portrait: {fileID: 0}
+    Speaker: Ulric, Ice Archivist
+    Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: The roads are safer when we travel together. Weaken a wild companion
       before offering an orb; the guardians and trainers already have partners.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 37
     AdventureId: 
@@ -1203,6 +1302,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-meadow-traveler-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1214,6 +1315,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1235,6 +1337,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-meadow-traveler-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1246,6 +1350,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1267,6 +1372,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-meadow-traveler-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1278,6 +1385,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1299,6 +1407,8 @@ MonoBehaviour:
     - traveler
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-meadow-traveler-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1310,6 +1420,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1331,6 +1442,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/treasure-cache
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1342,6 +1455,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 37
     AdventureId: 
@@ -1363,6 +1477,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1374,6 +1490,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1395,6 +1512,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1406,6 +1525,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1427,6 +1547,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1438,6 +1560,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1459,6 +1582,8 @@ MonoBehaviour:
     - treasure-cache
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1470,6 +1595,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1493,6 +1619,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/sparring
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1500,11 +1628,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Fellow Sigil Seeker
-    Portrait: {fileID: 0}
+    Speaker: Bjorn, Snow Ranger
+    Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 56
     AdventureId: 
@@ -1526,6 +1655,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-sparring-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1537,6 +1668,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1558,6 +1690,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-sparring-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1569,6 +1703,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1590,6 +1725,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-sparring-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1601,6 +1738,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1622,6 +1760,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-lorekeeper-sparring-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1633,6 +1773,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1654,6 +1795,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-traveler-path-brook-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1665,6 +1808,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1686,6 +1830,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-traveler-path-brook-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1697,6 +1843,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1718,6 +1865,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-traveler-path-brook-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1729,6 +1878,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1750,6 +1900,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-traveler-path-brook-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1761,6 +1913,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1782,6 +1935,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-sparring-wild-ruins-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1793,6 +1948,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1814,6 +1970,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-sparring-wild-ruins-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1825,6 +1983,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1846,6 +2005,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-sparring-wild-ruins-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1857,6 +2018,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1878,6 +2040,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/trail-sparring-wild-ruins-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1889,6 +2053,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1909,6 +2074,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/return-passage
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1920,6 +2087,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1941,6 +2109,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/world-passage
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1952,6 +2122,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: The sigil answers your bond. Follow its light toward the next realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1973,6 +2144,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1984,6 +2157,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-camp-sparring
@@ -2004,6 +2178,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2015,6 +2191,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-route-a
@@ -2036,6 +2213,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2047,6 +2226,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-route-b
@@ -2069,6 +2249,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2080,6 +2262,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-witness
@@ -2102,6 +2285,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2113,6 +2298,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-record
@@ -2135,6 +2321,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2146,6 +2334,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-approach
@@ -2169,6 +2358,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2180,6 +2371,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-mechanism
@@ -2203,6 +2395,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2214,6 +2408,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-dispute
@@ -2237,6 +2432,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2248,6 +2445,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-action
@@ -2271,6 +2469,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2282,6 +2482,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-balance
@@ -2305,6 +2506,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2316,6 +2519,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-extension-1
@@ -2339,6 +2543,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2350,6 +2556,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-extension-2
@@ -2372,6 +2579,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2383,6 +2592,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-extension-3
@@ -2405,6 +2615,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-5
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2416,6 +2628,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-extension-4
@@ -2438,6 +2651,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2449,6 +2664,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-extension-5
@@ -2471,6 +2687,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2482,6 +2700,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-conclusion
@@ -2504,6 +2723,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2515,6 +2736,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-trial-a-camp
@@ -2537,6 +2759,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-dispute
     AllowReplay: 0
     RewardCoins: 90
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2544,12 +2768,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Bjorn, Snow Ranger
+    Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 54
     AdventureId: 
@@ -2572,6 +2797,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2583,6 +2810,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-shelter-line-trial-b-camp
@@ -2605,6 +2833,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-1
     AllowReplay: 0
     RewardCoins: 90
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2612,12 +2842,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Nessa, Fjord Neighbor
+    Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 55
     AdventureId: 
@@ -2640,6 +2871,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2651,6 +2884,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-witness
@@ -2673,6 +2907,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2684,6 +2920,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-record
@@ -2706,6 +2943,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2717,6 +2956,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-approach
@@ -2740,6 +2980,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2751,6 +2993,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-mechanism
@@ -2774,6 +3017,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2785,6 +3030,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-dispute
@@ -2808,6 +3054,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2819,6 +3067,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-action
@@ -2842,6 +3091,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2853,6 +3104,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-balance
@@ -2876,6 +3128,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2887,6 +3141,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-extension-1
@@ -2910,6 +3165,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2921,6 +3178,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-extension-2
@@ -2943,6 +3201,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2954,6 +3214,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-extension-3
@@ -2976,6 +3237,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-5
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2987,6 +3250,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-extension-4
@@ -3009,6 +3273,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3020,6 +3286,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-extension-5
@@ -3042,6 +3309,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3053,6 +3322,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-conclusion
@@ -3075,6 +3345,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3086,6 +3358,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-trial-a-camp
@@ -3108,6 +3381,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-dispute
     AllowReplay: 0
     RewardCoins: 100
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3115,12 +3390,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Bjorn, Snow Ranger
+    Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 56
     AdventureId: 
@@ -3143,6 +3419,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3154,6 +3432,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-fjord-crossing-trial-b-camp
@@ -3176,6 +3455,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-1
     AllowReplay: 0
     RewardCoins: 100
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3183,12 +3464,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Nessa, Fjord Neighbor
+    Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 57
     AdventureId: 
@@ -3211,6 +3493,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3222,6 +3506,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-witness
@@ -3244,6 +3529,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3255,6 +3542,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-record
@@ -3277,6 +3565,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3288,6 +3578,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-approach
@@ -3311,6 +3602,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3322,6 +3615,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-mechanism
@@ -3345,6 +3639,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3356,6 +3652,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-dispute
@@ -3379,6 +3676,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3390,6 +3689,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-action
@@ -3413,6 +3713,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3424,6 +3726,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-balance
@@ -3447,6 +3750,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3458,6 +3763,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-extension-1
@@ -3481,6 +3787,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3492,6 +3800,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-extension-2
@@ -3514,6 +3823,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3525,6 +3836,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-extension-3
@@ -3547,6 +3859,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-5
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3558,6 +3872,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-extension-4
@@ -3580,6 +3895,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3591,6 +3908,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-extension-5
@@ -3613,6 +3931,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3624,6 +3944,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-conclusion
@@ -3646,6 +3967,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3657,6 +3980,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-trial-a-camp
@@ -3679,6 +4003,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-dispute
     AllowReplay: 0
     RewardCoins: 110
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3686,12 +4012,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Bjorn, Snow Ranger
+    Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 59
     AdventureId: 
@@ -3714,6 +4041,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3725,6 +4054,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-act-glacier-exit-trial-b-camp
@@ -3747,6 +4077,8 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-1
     AllowReplay: 0
     RewardCoins: 110
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3754,12 +4086,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Nessa, Fjord Neighbor
+    Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 60
     AdventureId: 
@@ -3782,6 +4115,8 @@ MonoBehaviour:
     - adv-lost-expedition-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-lost-expedition-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3793,6 +4128,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-lost-expedition-evidence
@@ -3814,6 +4150,8 @@ MonoBehaviour:
     - adv-lost-expedition-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-lost-expedition-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3825,6 +4163,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-lost-expedition-mechanism
@@ -3847,6 +4186,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-lost-expedition-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3858,6 +4199,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-lost-expedition-resolution
@@ -3880,6 +4222,8 @@ MonoBehaviour:
     - adv-food-route-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-food-route-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3891,6 +4235,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-food-route-evidence
@@ -3912,6 +4257,8 @@ MonoBehaviour:
     - adv-food-route-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-food-route-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3923,6 +4270,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-food-route-mechanism
@@ -3945,6 +4293,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-food-route-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3956,6 +4306,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-food-route-resolution
@@ -3978,6 +4329,8 @@ MonoBehaviour:
     - adv-aurora-cipher-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-aurora-cipher-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3989,6 +4342,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-aurora-cipher-evidence
@@ -4010,6 +4364,8 @@ MonoBehaviour:
     - adv-aurora-cipher-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-aurora-cipher-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4021,6 +4377,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-aurora-cipher-mechanism
@@ -4043,6 +4400,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-aurora-cipher-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4054,6 +4413,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-aurora-cipher-resolution
@@ -4076,6 +4436,8 @@ MonoBehaviour:
     - adv-migration-refuge-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-migration-refuge-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4087,6 +4449,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-migration-refuge-evidence
@@ -4108,6 +4471,8 @@ MonoBehaviour:
     - adv-migration-refuge-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-migration-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4119,6 +4484,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-migration-refuge-mechanism
@@ -4141,6 +4507,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-migration-refuge-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4152,6 +4520,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-migration-refuge-resolution
@@ -4174,6 +4543,8 @@ MonoBehaviour:
     - adv-frozen-song-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frozen-song-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4185,6 +4556,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-frozen-song-evidence
@@ -4206,6 +4578,8 @@ MonoBehaviour:
     - adv-frozen-song-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frozen-song-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4217,6 +4591,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-frozen-song-mechanism
@@ -4239,6 +4614,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-frozen-song-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4250,6 +4627,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-frozen-song-resolution
@@ -4271,6 +4649,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4282,6 +4662,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-legendary-trace
@@ -4303,6 +4684,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4314,6 +4697,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-legendary-invitation
@@ -4336,6 +4720,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4347,6 +4733,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-legendary-resolution
@@ -4370,6 +4757,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4381,6 +4770,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-champion-camp
@@ -4402,6 +4792,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4409,12 +4801,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Realm Champion
-    Portrait: {fileID: 0}
+    Speaker: Runa, Glacier Trainer
+    Portrait: {fileID: 1341035195, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: Eira invites a stronger, fair rematch built around A durable challenger
       invites overcommitment. Let its defensive window pass before using your largest
       attack. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4437,6 +4830,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4448,6 +4843,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-elite-camp
@@ -4469,6 +4865,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4476,13 +4874,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Guardian of the Concord
-    Portrait: {fileID: 0}
+    Speaker: Kiri, Wintergate Sentinel
+    Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Dialogue: An optional enclave tests the lesson of Shelters of the Long Aurora.
       A mixed tactical pattern changes priorities after healing. Reassess the enemy
       state instead of repeating an opening script. This encounter is never required
       to finish the regional story.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4506,6 +4905,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4517,6 +4918,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-legendary-camp
@@ -4538,6 +4940,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4552,6 +4956,7 @@ MonoBehaviour:
       if this species is already owned, a successful capture still completes the
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Level: 90
@@ -4577,6 +4982,8 @@ MonoBehaviour:
     - adv-concord-tower-06
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-concord-tower-06-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4588,6 +4995,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-06-camp
@@ -4609,6 +5017,8 @@ MonoBehaviour:
     - adv-concord-tower-06-camp
     AllowReplay: 1
     RewardCoins: 150
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-concord-tower-06
     QuestId: 
     RequiredStoryFlag: 
@@ -4622,6 +5032,7 @@ MonoBehaviour:
       its defensive window pass before using your largest attack. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 87
     AdventureId: 
@@ -4645,6 +5056,8 @@ MonoBehaviour:
     - adv-concord-tower-16
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-concord-tower-16-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4656,6 +5069,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-16-camp
@@ -4677,6 +5091,8 @@ MonoBehaviour:
     - adv-concord-tower-16-camp
     AllowReplay: 1
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: frostveil-expanse/adv-concord-tower-16
     QuestId: 
     RequiredStoryFlag: 
@@ -4690,6 +5106,7 @@ MonoBehaviour:
       defensive window pass before using your largest attack. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 92
     AdventureId: 
@@ -4700,6 +5117,41 @@ MonoBehaviour:
     DifficultyTier: 4
     CaptureResistance: 1
     Legendary: 0
+  - Id: secret-skadyr-refuge
+    Title: Aurora Antler Den
+    Position: {x: 0.66313154, y: 0.62649274}
+    FieldPosition: {x: 0.66313154, y: 0.62649274}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds: []
+    AllowReplay: 1
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    EventId: frostveil-expanse/secret-skadyr-refuge
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Level: 1
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1.65
+    Legendary: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper

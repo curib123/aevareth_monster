@@ -6995,8 +6995,8 @@ MonoBehaviour:
         flue.
   - Key: activity/frostveil-expanse-act-fjord-crossing-action/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A village speaker blames the latest supply carrier for the crack. The
         ceremonial log and survey marks show why the route itself lacked its earlier
@@ -7009,8 +7009,8 @@ MonoBehaviour:
         replace that evidence.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-action/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The supply carriers show repeated tracks along stable roots. Their route
         preserves a history of support rather than a story about a single impressive
@@ -7018,8 +7018,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/frostveil-expanse-act-fjord-crossing-action/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The ceremonial log records temporary supports removed after the parade.
         Its successful crossing depended on conditions that no longer exist. You
@@ -7027,8 +7027,8 @@ MonoBehaviour:
         be heard.
   - Key: activity/frostveil-expanse-act-fjord-crossing-approach/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Two fjord villages dispute a supply crossing after its ice bridge cracked.
         A heavy ceremonial sled crossed safely once, but the regular supply route
@@ -7040,23 +7040,23 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-approach/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The supply carriers show repeated tracks along stable roots. Their route
         preserves a history of support rather than a story about a single impressive
         crossing.
   - Key: activity/frostveil-expanse-act-fjord-crossing-approach/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The ceremonial log records temporary supports removed after the parade.
         Its successful crossing depended on conditions that no longer exist.
   - Key: activity/frostveil-expanse-act-fjord-crossing-balance/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The rooted path is safe, but a narrow rest landing could force every
         sled to stop on one span. Which loading rule follows the survey''s distribution
@@ -7067,15 +7067,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-balance/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/frostveil-expanse-act-fjord-crossing-balance/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A distributed crossing can still be overloaded at a stop. The same support
         principle applies to the entire route. Return to the independent record's
@@ -7083,23 +7083,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/frostveil-expanse-act-fjord-crossing-balance/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A distributed crossing can still be overloaded at a stop. The same support
         principle applies to the entire route.
   - Key: activity/frostveil-expanse-act-fjord-crossing-balance/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Keep resting loads separated on the rooted landings. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/frostveil-expanse-act-fjord-crossing-conclusion/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The fjord can carry supplies without a contest of blame. Decide whether
         the rooted route should be maintained by mixed crews or by neighbors inspecting
@@ -7108,24 +7108,24 @@ MonoBehaviour:
         leaves.
   - Key: activity/frostveil-expanse-act-fjord-crossing-conclusion/response/paired
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Restore both villages' independent landing inspections. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/frostveil-expanse-act-fjord-crossing-conclusion/response/public
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The crossing conditions changed before the latest carrier arrived. Keep
         resting loads separated on the rooted landings. The community preserves the
         complete evidence and its chosen public resolution.
   - Key: activity/frostveil-expanse-act-fjord-crossing-dispute/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A village speaker blames the latest supply carrier for the crack. The
         ceremonial log and survey marks show why the route itself lacked its earlier
@@ -7136,16 +7136,16 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-dispute/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/frostveil-expanse-act-fjord-crossing-dispute/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare support history rather than who happened to cross last. The removed
         parade supports matter to the present route. Compare the original witness
@@ -7153,23 +7153,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/frostveil-expanse-act-fjord-crossing-dispute/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare support history rather than who happened to cross last. The removed
         parade supports matter to the present route.
   - Key: activity/frostveil-expanse-act-fjord-crossing-dispute/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The crossing conditions changed before the latest carrier arrived. The
         hearing must now respond to what the evidence establishes instead of repeating
         the original accusation.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-1/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: An older survey lists both villages as joint inspectors of the landing
         roots. The disagreement grew after one village's inspection column was erased.
@@ -7177,8 +7177,8 @@ MonoBehaviour:
         inspect it before the final hearing.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-1/response/inspect
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'An older survey lists both villages as joint inspectors of the landing
         roots. The disagreement grew after one village''s inspection column was erased.
@@ -7186,8 +7186,8 @@ MonoBehaviour:
         landing inspections.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-2/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'An older survey lists both villages as joint inspectors of the landing
         roots. The disagreement grew after one village''s inspection column was erased.
@@ -7199,15 +7199,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-2/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The parade's removed supports cannot carry today's sled. A successful
         past event does not establish unchanged conditions.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-2/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The parade's removed supports
@@ -7215,22 +7215,22 @@ MonoBehaviour:
         conditions.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-2/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-2/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Restore both villages' independent landing inspections. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-3/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A surveyor finds the rooted landing intact but a guide flag frozen into
         the center of the unsupported span. Its old socket remains on the stable
@@ -7239,24 +7239,24 @@ MonoBehaviour:
         next mechanism.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-3/response/independent
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Restore both villages' independent landing inspections. Independent keepers
         compare the old claim, witness and repaired condition without erasing their
         differences.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-3/response/witnesses
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The crossing conditions changed before the latest carrier arrived. The
         original witnesses present the correction with the margin preserved beside
         their account.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-4/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Which placement gives a new carrier accurate guidance to the rooted
         route?
@@ -7266,15 +7266,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-4/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-4/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A flag describes a route only when its placement follows the inspected
         support. The old socket records that relationship. The specific inspection
@@ -7282,23 +7282,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-4/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A flag describes a route only when its placement follows the inspected
         support. The old socket records that relationship.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-4/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Return the guide flag to its stable-bank socket. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-5/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The fjord team checks its weighing beam against a known reference sled.
         Ice packed beneath one foot tilts the beam before any supply is added. People
@@ -7307,23 +7307,23 @@ MonoBehaviour:
         preserving the inspection result for the next test.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-5/response/alternate
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Restore both villages' independent landing inspections. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/frostveil-expanse-act-fjord-crossing-extension-5/response/supervised
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Keep resting loads separated on the rooted landings. Shared witnesses
         keep this condition available while the hearing is completed.
   - Key: activity/frostveil-expanse-act-fjord-crossing-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The fjord route board offers a hollow-diamond shortcut and a branching-root
         path. Apply the survey sheet to a supply load using the supports that remain
@@ -7334,15 +7334,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-fjord-crossing-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/frostveil-expanse-act-fjord-crossing-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The parade's removed supports cannot carry today's sled. A successful
         past event does not establish unchanged conditions. The independent record
@@ -7350,23 +7350,23 @@ MonoBehaviour:
         the mechanism cannot supply missing evidence.
   - Key: activity/frostveil-expanse-act-fjord-crossing-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The parade's removed supports cannot carry today's sled. A successful
         past event does not establish unchanged conditions.
   - Key: activity/frostveil-expanse-act-fjord-crossing-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Distribute the load along the rooted bank route. The mechanism now follows
         the recorded condition; a keeper's practical trial can test that it remains
         safe under pressure.
   - Key: activity/frostveil-expanse-act-fjord-crossing-record/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A survey sheet marks rooted banks with a branching sign and unsupported
         ice with a hollow diamond. It requires distributing a load across the rooted
@@ -7374,8 +7374,8 @@ MonoBehaviour:
         safety.
   - Key: activity/frostveil-expanse-act-fjord-crossing-record/response/inspect
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A survey sheet marks rooted banks with a branching sign and unsupported
         ice with a hollow diamond. It requires distributing a load across the rooted
@@ -7384,46 +7384,46 @@ MonoBehaviour:
         mechanisms ahead.
   - Key: activity/frostveil-expanse-act-fjord-crossing-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-act-fjord-crossing-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-act-fjord-crossing-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-act-fjord-crossing-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-act-fjord-crossing-witness/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Two fjord villages dispute a supply crossing after its ice bridge cracked.
         A heavy ceremonial sled crossed safely once, but the regular supply route
         bends toward rooted ground that the ceremony ignored.
   - Key: activity/frostveil-expanse-act-fjord-crossing-witness/response/listen
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Two fjord villages dispute a supply crossing after its ice bridge cracked.
         A heavy ceremonial sled crossed safely once, but the regular supply route
@@ -7432,8 +7432,8 @@ MonoBehaviour:
         case.
   - Key: activity/frostveil-expanse-act-glacier-exit-action/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A curator calls the rescue hooks later damage because they interrupt
         the chamber''s symmetry. Their position beneath the original ice-carved guide
@@ -7446,8 +7446,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/frostveil-expanse-act-glacier-exit-action/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The star guide preserves the forward route while marking where its view
         conceals the shelter door. A good destination no longer has to erase the
@@ -7455,8 +7455,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/frostveil-expanse-act-glacier-exit-action/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The rescue keeper restores a covered lantern at the hidden return hook.
         Its light reveals the shelter door without melting or breaking the glacier
@@ -7464,8 +7464,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/frostveil-expanse-act-glacier-exit-approach/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Inside the glacier, a reflection corridor leads visitors toward an impressive
         blue chamber but hides the small shelter door behind them. A rescue keeper
@@ -7477,24 +7477,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/frostveil-expanse-act-glacier-exit-approach/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The star guide preserves the forward route while marking where its view
         conceals the shelter door. A good destination no longer has to erase the
         way home.
   - Key: activity/frostveil-expanse-act-glacier-exit-approach/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The rescue keeper restores a covered lantern at the hidden return hook.
         Its light reveals the shelter door without melting or breaking the glacier
         wall.
   - Key: activity/frostveil-expanse-act-glacier-exit-balance/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The chamber now has a return signal, but its shelter door is labeled
         only from inside the refuge. What must be corrected before the route welcomes
@@ -7505,15 +7505,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-glacier-exit-balance/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/frostveil-expanse-act-glacier-exit-balance/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A sign understood only after arrival cannot guide someone who is still
         lost. Test the route from the traveler's side. Return to the independent
@@ -7521,23 +7521,23 @@ MonoBehaviour:
         disappears for the next person who uses it.
   - Key: activity/frostveil-expanse-act-glacier-exit-balance/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A sign understood only after arrival cannot guide someone who is still
         lost. Test the route from the traveler's side.
   - Key: activity/frostveil-expanse-act-glacier-exit-balance/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Label the shelter door from the approaching corridor. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/frostveil-expanse-act-glacier-exit-conclusion/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The glacier can lead visitors outward and home again. Decide whether
         its corrected guide should be taught through a rescue walk or kept as paired
@@ -7546,24 +7546,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/frostveil-expanse-act-glacier-exit-conclusion/response/paired
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Preserve traveler corrections beside the original guide. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/frostveil-expanse-act-glacier-exit-conclusion/response/public
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The return hooks are part of the original safe design. Label the shelter
         door from the approaching corridor. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/frostveil-expanse-act-glacier-exit-dispute/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A curator calls the rescue hooks later damage because they interrupt
         the chamber''s symmetry. Their position beneath the original ice-carved guide
@@ -7574,16 +7574,16 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-glacier-exit-dispute/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/frostveil-expanse-act-glacier-exit-dispute/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Visual symmetry is not evidence of historical order. Compare the hooks
         with the older carved guide. Compare the original witness with the independent
@@ -7591,23 +7591,23 @@ MonoBehaviour:
         act's earlier journal entries.
   - Key: activity/frostveil-expanse-act-glacier-exit-dispute/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Visual symmetry is not evidence of historical order. Compare the hooks
         with the older carved guide.
   - Key: activity/frostveil-expanse-act-glacier-exit-dispute/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The return hooks are part of the original safe design. The hearing must
         now respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-1/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A keeper's margin records the names of travelers who corrected the first
         route map. The glacier's memory was maintained through feedback rather than
@@ -7615,8 +7615,8 @@ MonoBehaviour:
         first conclusion must be preserved; inspect it before the final hearing.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-1/response/inspect
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A keeper''s margin records the names of travelers who corrected the
         first route map. The glacier''s memory was maintained through feedback rather
@@ -7624,8 +7624,8 @@ MonoBehaviour:
         Preserve traveler corrections beside the original guide.'
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-2/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A keeper''s margin records the names of travelers who corrected the
         first route map. The glacier''s memory was maintained through feedback rather
@@ -7637,37 +7637,37 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-2/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A forward star alone is not a complete route. The guide explicitly pairs
         destination and return.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-2/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A forward star alone is not
         a complete route. The guide explicitly pairs destination and return.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-2/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-2/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Preserve traveler corrections beside the original guide. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-3/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A return lantern reflects clearly from inside the blue chamber but is
         hidden by a new case when viewed from the far turn. A visitor's sketch marks
@@ -7676,23 +7676,23 @@ MonoBehaviour:
         result for the next mechanism.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-3/response/independent
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Preserve traveler corrections beside the original guide. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-3/response/witnesses
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The return hooks are part of the original safe design. The original witnesses
         present the correction with the margin preserved beside their account.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-4/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The return signal works for the curator but not for an approaching visitor.
         Which test should control its placement?
@@ -7702,15 +7702,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-4/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-4/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Brightness does not remove an obstruction. The signal must be visible
         from where a lost visitor actually approaches. The specific inspection was
@@ -7718,23 +7718,23 @@ MonoBehaviour:
         conditions before choosing another arrangement.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-4/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Brightness does not remove an obstruction. The signal must be visible
         from where a lost visitor actually approaches.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-4/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Use the visitor's sight line from the far turn. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-5/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A shelter map labels left and right from the guide's departure point,
         while visitors arrive from the opposite end. Fixed carved door symbols remain
@@ -7743,23 +7743,23 @@ MonoBehaviour:
         marked alternate refuge, preserving the inspection result for the next test.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-5/response/alternate
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Preserve traveler corrections beside the original guide. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/frostveil-expanse-act-glacier-exit-extension-5/response/supervised
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Label the shelter door from the approaching corridor. Shared witnesses
         keep this condition available while the hearing is completed.
   - Key: activity/frostveil-expanse-act-glacier-exit-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The corridor''s plates can display an outward star or a covered return
         lantern. Use the glacier guide to build a complete route through the blue
@@ -7770,15 +7770,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-glacier-exit-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/frostveil-expanse-act-glacier-exit-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A forward star alone is not a complete route. The guide explicitly pairs
         destination and return. The independent record remains available. Its rule
@@ -7786,31 +7786,31 @@ MonoBehaviour:
         missing evidence.
   - Key: activity/frostveil-expanse-act-glacier-exit-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A forward star alone is not a complete route. The guide explicitly pairs
         destination and return.
   - Key: activity/frostveil-expanse-act-glacier-exit-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Pair each outward reflection with a visible return lantern. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/frostveil-expanse-act-glacier-exit-record/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The glacier guide pairs every outward star reflection with a returning
         covered lantern. It warns that a beautiful forward path is incomplete unless
         a traveler can also identify the shelter route back.
   - Key: activity/frostveil-expanse-act-glacier-exit-record/response/inspect
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The glacier guide pairs every outward star reflection with a returning
         covered lantern. It warns that a beautiful forward path is incomplete unless
@@ -7818,46 +7818,46 @@ MonoBehaviour:
         remain available in your journal for the mechanisms ahead.
   - Key: activity/frostveil-expanse-act-glacier-exit-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-act-glacier-exit-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-act-glacier-exit-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-act-glacier-exit-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-act-glacier-exit-witness/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Inside the glacier, a reflection corridor leads visitors toward an impressive
         blue chamber but hides the small shelter door behind them. A rescue keeper
         finds older lantern hooks facing both directions.
   - Key: activity/frostveil-expanse-act-glacier-exit-witness/response/listen
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Inside the glacier, a reflection corridor leads visitors toward an impressive
         blue chamber but hides the small shelter door behind them. A rescue keeper
@@ -7866,8 +7866,8 @@ MonoBehaviour:
         case.
   - Key: activity/frostveil-expanse-act-shelter-line-action/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'An official says opening the room would abandon tradition. The oldest
         visitor list records ordinary winter travelers in that same room before its
@@ -7880,8 +7880,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/frostveil-expanse-act-shelter-line-action/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The travelers show dry footprints that stop beneath the unused room's
         window. Their need is for a safe place now, not a claim to the officials'
@@ -7889,8 +7889,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/frostveil-expanse-act-shelter-line-action/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The store keeper finds enough dry bedding behind the ceremonial screen.
         The reservation category had hidden usable shelter without adding another
@@ -7898,8 +7898,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/frostveil-expanse-act-shelter-line-approach/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A winter shelter hangs a full sign while one room holds only unused
         ceremonial bedding. Eira''s oldest visitor list names travelers who slept
@@ -7911,24 +7911,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/frostveil-expanse-act-shelter-line-approach/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The travelers show dry footprints that stop beneath the unused room's
         window. Their need is for a safe place now, not a claim to the officials'
         titles.
   - Key: activity/frostveil-expanse-act-shelter-line-approach/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The store keeper finds enough dry bedding behind the ceremonial screen.
         The reservation category had hidden usable shelter without adding another
         occupied bed.
   - Key: activity/frostveil-expanse-act-shelter-line-balance/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The travelers can rest, but the onward map points across an uninspected
         ridge. Which condition remains before the shelter can call their route ready?
@@ -7939,15 +7939,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/frostveil-expanse-act-shelter-line-balance/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/frostveil-expanse-act-shelter-line-balance/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The charter's care has three parts. A warm night does not justify sending
         someone toward an unverified crossing. Return to the independent record's
@@ -7955,23 +7955,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/frostveil-expanse-act-shelter-line-balance/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The charter's care has three parts. A warm night does not justify sending
         someone toward an unverified crossing.
   - Key: activity/frostveil-expanse-act-shelter-line-balance/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Mark a safe onward route as well as a dry bed. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/frostveil-expanse-act-shelter-line-conclusion/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The shelter can offer honest capacity and a safe next road. Decide whether
         its room should remain a permanent public refuge or rotate between travel
@@ -7980,24 +7980,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/frostveil-expanse-act-shelter-line-conclusion/response/paired
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Record the neighboring village's bedding as shared provision. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/frostveil-expanse-act-shelter-line-conclusion/response/public
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The reservation is newer than the shared shelter practice. Mark a safe
         onward route as well as a dry bed. The community preserves the complete evidence
         and its chosen public resolution.
   - Key: activity/frostveil-expanse-act-shelter-line-dispute/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'An official says opening the room would abandon tradition. The oldest
         visitor list records ordinary winter travelers in that same room before its
@@ -8008,16 +8008,16 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-shelter-line-dispute/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/frostveil-expanse-act-shelter-line-dispute/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A familiar restriction is not necessarily the oldest promise. Compare
         the dated visitor list with the later store category. Compare the original
@@ -8025,23 +8025,23 @@ MonoBehaviour:
         Both are preserved in the act's earlier journal entries.
   - Key: activity/frostveil-expanse-act-shelter-line-dispute/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A familiar restriction is not necessarily the oldest promise. Compare
         the dated visitor list with the later store category.
   - Key: activity/frostveil-expanse-act-shelter-line-dispute/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The reservation is newer than the shared shelter practice. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-1/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The visitor book records a neighboring village sending spare bedding
         during the hardest winter. Its help was later omitted from the official store
@@ -8049,8 +8049,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-1/response/inspect
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The visitor book records a neighboring village sending spare bedding
         during the hardest winter. Its help was later omitted from the official store
@@ -8058,8 +8058,8 @@ MonoBehaviour:
         village''s bedding as shared provision.'
   - Key: activity/frostveil-expanse-act-shelter-line-extension-2/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The visitor book records a neighboring village sending spare bedding
         during the hardest winter. Its help was later omitted from the official store
@@ -8071,15 +8071,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-shelter-line-extension-2/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A full sign is a conclusion to inspect, not an independent measure. The
         unused room and charter show a safe available place.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-2/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A full sign is a conclusion
@@ -8087,22 +8087,22 @@ MonoBehaviour:
         a safe available place.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-2/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-2/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Record the neighboring village's bedding as shared provision. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-3/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The shelter inspection finds one room's bedding dry on top but wet beneath
         the folded stack. A ventilation mark on the shelf was covered by a new ceremonial
@@ -8111,23 +8111,23 @@ MonoBehaviour:
         next mechanism.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-3/response/independent
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Record the neighboring village's bedding as shared provision. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-3/response/witnesses
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The reservation is newer than the shared shelter practice. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-4/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Which repair makes the newly opened room a real dry refuge instead of
         merely changing its capacity label?
@@ -8137,15 +8137,15 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-shelter-line-extension-4/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-4/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The inspection concerns the whole bed, not its visible surface. Ventilation
         and genuinely dry bedding address both causes. The specific inspection was
@@ -8153,23 +8153,23 @@ MonoBehaviour:
         conditions before choosing another arrangement.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-4/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The inspection concerns the whole bed, not its visible surface. Ventilation
         and genuinely dry bedding address both causes.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-4/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Uncover shelf ventilation and replace the wet bedding. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-5/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A relief keeper marks full rooms with a solid door and available rooms
         with an open door. A copying clerk replaced both with the same decorative
@@ -8178,23 +8178,23 @@ MonoBehaviour:
         alternate refuge, preserving the inspection result for the next test.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-5/response/alternate
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Record the neighboring village's bedding as shared provision. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/frostveil-expanse-act-shelter-line-extension-5/response/supervised
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Mark a safe onward route as well as a dry bed. Shared witnesses keep
         this condition available while the hearing is completed.
   - Key: activity/frostveil-expanse-act-shelter-line-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The shelter board counts occupied beds and reserved stores as the same
         thing. Use the charter to distinguish actual capacity from a category that
@@ -8205,15 +8205,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-act-shelter-line-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/frostveil-expanse-act-shelter-line-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A full sign is a conclusion to inspect, not an independent measure. The
         unused room and charter show a safe available place. The independent record
@@ -8221,31 +8221,31 @@ MonoBehaviour:
         the mechanism cannot supply missing evidence.
   - Key: activity/frostveil-expanse-act-shelter-line-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A full sign is a conclusion to inspect, not an independent measure. The
         unused room and charter show a safe available place.
   - Key: activity/frostveil-expanse-act-shelter-line-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Count occupied beds separately and open the dry reserved room. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/frostveil-expanse-act-shelter-line-record/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The shelter charter distinguishes occupied beds from reserved stores.
         It requires a dry place, a covered lantern and a marked onward route before
         a traveler is sent outside.
   - Key: activity/frostveil-expanse-act-shelter-line-record/response/inspect
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The shelter charter distinguishes occupied beds from reserved stores.
         It requires a dry place, a covered lantern and a marked onward route before
@@ -8253,46 +8253,46 @@ MonoBehaviour:
         your journal for the mechanisms ahead.
   - Key: activity/frostveil-expanse-act-shelter-line-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-act-shelter-line-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-act-shelter-line-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-act-shelter-line-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-act-shelter-line-witness/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A winter shelter hangs a full sign while one room holds only unused ceremonial
         bedding. Eira's oldest visitor list names travelers who slept there before
         it was reserved for officials.
   - Key: activity/frostveil-expanse-act-shelter-line-witness/response/listen
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A winter shelter hangs a full sign while one room holds only unused ceremonial
         bedding. Eira's oldest visitor list names travelers who slept there before
@@ -8300,23 +8300,23 @@ MonoBehaviour:
         compare it with the independent record before deciding the case.
   - Key: activity/frostveil-expanse-aurora-cipher-evidence/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'An astronomer''s notes repeat three shapes beside the aurora: a door,
         a lantern and a star. Their brightness varies, but their order never does.'
   - Key: activity/frostveil-expanse-aurora-cipher-evidence/response/preserve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'An astronomer''s notes repeat three shapes beside the aurora: a door,
         a lantern and a star. Their brightness varies, but their order never does.
         This observation is now recorded for the investigation.'
   - Key: activity/frostveil-expanse-aurora-cipher-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Which feature decodes the astronomer''s message?
 
@@ -8325,37 +8325,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-aurora-cipher-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-aurora-cipher-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The glow changes from page to page; the repeated sequence carries the
         message. Compare the recorded observation with the claim. You may review
         the evidence and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-aurora-cipher-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The glow changes from page to page; the repeated sequence carries the
         message.
   - Key: activity/frostveil-expanse-aurora-cipher-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Read the fixed order, not the brightness. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/frostveil-expanse-aurora-cipher-resolution/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -8369,157 +8369,157 @@ MonoBehaviour:
         village the three-shape cipher so each shelter can send a clear message.'
   - Key: activity/frostveil-expanse-aurora-cipher-resolution/response/community
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Preserve the decoded shelter directions at the observatory for all winter
         travelers.
   - Key: activity/frostveil-expanse-aurora-cipher-resolution/response/custodians
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Teach the village the three-shape cipher so each shelter can send a clear
         message.
   - Key: activity/frostveil-expanse-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-food-route-evidence/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Two villages claim a supply sled. Its packing list marks half the food
         for each settlement and a third empty compartment for stranded travelers.
   - Key: activity/frostveil-expanse-food-route-evidence/response/preserve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Two villages claim a supply sled. Its packing list marks half the food
         for each settlement and a third empty compartment for stranded travelers.
         This observation is now recorded for the investigation.
   - Key: activity/frostveil-expanse-food-route-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'What arrangement follows the full packing list?
 
@@ -8528,37 +8528,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-food-route-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-food-route-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The empty compartment is deliberate provision, not unclaimed space to
         seize. Compare the recorded observation with the claim. You may review the
         evidence and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-food-route-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The empty compartment is deliberate provision, not unclaimed space to
         seize.
   - Key: activity/frostveil-expanse-food-route-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Share both portions and preserve the traveler compartment. The evidence
         supports this route; the investigation can reach a resolution.
   - Key: activity/frostveil-expanse-food-route-resolution/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -8572,37 +8572,37 @@ MonoBehaviour:
         each village carry the other''s portion to establish a mutual shelter route.'
   - Key: activity/frostveil-expanse-food-route-resolution/response/community
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Organize a shared delivery and leave the traveler compartment stocked
         at the central shelter.
   - Key: activity/frostveil-expanse-food-route-resolution/response/custodians
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Let each village carry the other's portion to establish a mutual shelter
         route.
   - Key: activity/frostveil-expanse-frozen-song-evidence/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A fisher hears notes beneath a frozen lake. Air holes align with old
         bridge supports, and each note changes when a support is tapped gently.
   - Key: activity/frostveil-expanse-frozen-song-evidence/response/preserve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A fisher hears notes beneath a frozen lake. Air holes align with old
         bridge supports, and each note changes when a support is tapped gently. This
         observation is now recorded for the investigation.
   - Key: activity/frostveil-expanse-frozen-song-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'What is making the winter song?
 
@@ -8611,37 +8611,37 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-frozen-song-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-frozen-song-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The notes answer the bridge's shape, not a creature trapped below the
         ice. Compare the recorded observation with the claim. You may review the
         evidence and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-frozen-song-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The notes answer the bridge's shape, not a creature trapped below the
         ice.
   - Key: activity/frostveil-expanse-frozen-song-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Air moving through the old hollow supports. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/frostveil-expanse-frozen-song-resolution/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -8656,37 +8656,37 @@ MonoBehaviour:
         quiet.'
   - Key: activity/frostveil-expanse-frozen-song-resolution/response/community
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Restore the supports as a safe winter instrument and mark the thin ice
         beyond them.
   - Key: activity/frostveil-expanse-frozen-song-resolution/response/custodians
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Record the song in the shelter archive and cushion the supports to protect
         the fishers' quiet.
   - Key: activity/frostveil-expanse-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/frostveil-expanse-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/frostveil-expanse-legendary-invitation/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The aurora shrine remembers one final traveler outside a crowded shelter.
         Its door can be barred or its sleeping places shared. What completes the
@@ -8697,15 +8697,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-legendary-invitation/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/frostveil-expanse-legendary-invitation/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Eira's relief begins with an open door. The guardian's memory concerns
         care, not possession of a warmer room. The guardian responds to the realm's
@@ -8713,39 +8713,39 @@ MonoBehaviour:
         invitation.
   - Key: activity/frostveil-expanse-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Eira's relief begins with an open door. The guardian's memory concerns
         care, not possession of a warmer room.
   - Key: activity/frostveil-expanse-legendary-invitation/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/frostveil-expanse-legendary-resolution/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/frostveil-expanse-legendary-resolution/response/record
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Frostveil Expanse adds a living witness to its restored promise. The
         guardian's refuge remains part of the realm, not a prize removed from its
         history.
   - Key: activity/frostveil-expanse-legendary-trace/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of Shelters of the Long Aurora. Trace the promise your journey restored,
@@ -8753,48 +8753,48 @@ MonoBehaviour:
         journal.
   - Key: activity/frostveil-expanse-legendary-trace/response/records
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: You trace door, lantern, star. The reflection plates turn by hand and
         hold their positions until you change them. The keeper identifies the hidden
         guardian's refuge without inventing choices you never made.
   - Key: activity/frostveil-expanse-legendary-trace/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The surveyors lend a shelter map etched on frostglass. It reveals a safe
         reflection angle through the glacier's outer wall. The hidden guardian recognizes
         the care recorded on that road.
   - Key: activity/frostveil-expanse-legendary-trace/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The cavern family lends an old covered lantern. Its steady glow reveals
         the glacier's memory without cracking the ice. The hidden guardian recognizes
         the care recorded on that road.
   - Key: activity/frostveil-expanse-lost-expedition-evidence/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: An expedition journal says the party abandoned the exposed summit when
         its ink began to freeze. Their final sketch shows a low shelter under three
         blue arches.
   - Key: activity/frostveil-expanse-lost-expedition-evidence/response/preserve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: An expedition journal says the party abandoned the exposed summit when
         its ink began to freeze. Their final sketch shows a low shelter under three
         blue arches. This observation is now recorded for the investigation.
   - Key: activity/frostveil-expanse-lost-expedition-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Where does the final note place the expedition?
 
@@ -8803,15 +8803,15 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-lost-expedition-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-lost-expedition-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The summit was the route they abandoned. Follow the final sketch rather
         than the expedition's original ambition. Compare the recorded observation
@@ -8819,22 +8819,22 @@ MonoBehaviour:
         an item or reward.
   - Key: activity/frostveil-expanse-lost-expedition-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The summit was the route they abandoned. Follow the final sketch rather
         than the expedition's original ambition.
   - Key: activity/frostveil-expanse-lost-expedition-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The low shelter beneath three blue arches. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/frostveil-expanse-lost-expedition-resolution/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -8849,22 +8849,22 @@ MonoBehaviour:
         safe survey.'
   - Key: activity/frostveil-expanse-lost-expedition-resolution/response/community
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Lead the expedition back through the shelter chain; their corrected journal
         joins the village archive.
   - Key: activity/frostveil-expanse-lost-expedition-resolution/response/custodians
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Prepare the blue-arch shelter as a winter base and help the expedition
         complete a safe survey.
   - Key: activity/frostveil-expanse-main-1/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'A glacier relief reflects three shelter signs: an open door, a covered
         lantern and a guiding star. Eira explains that the glacier holds a memory
@@ -8872,37 +8872,37 @@ MonoBehaviour:
         onward.'
   - Key: activity/frostveil-expanse-main-1/response/record
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: You trace door, lantern, star. The reflection plates turn by hand and
         hold their positions until you change them.
   - Key: activity/frostveil-expanse-main-2/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Lost surveyors wait on the surface fjord while a family shelters in blue
         caverns. Choose a route to reach one first; both groups can help reveal the
         glacier's oldest memory.
   - Key: activity/frostveil-expanse-main-2/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The surveyors lend a shelter map etched on frostglass. It reveals a safe
         reflection angle through the glacier's outer wall.
   - Key: activity/frostveil-expanse-main-2/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The cavern family lends an old covered lantern. Its steady glow reveals
         the glacier's memory without cracking the ice.
   - Key: activity/frostveil-expanse-main-3/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Three reflection plates show door, lantern and star. Which sequence
         follows the winter relief and guides travelers safely through the glacier?
@@ -8913,59 +8913,59 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/frostveil-expanse-main-3/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The lantern is protected after entry. Turning it toward the star too
         soon leaves the traveler outside.
   - Key: activity/frostveil-expanse-main-3/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A star sends someone onward; first the door must give them shelter. The
         lantern is protected after entry. Turning it toward the star too soon leaves
         the traveler outside.
   - Key: activity/frostveil-expanse-main-3/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A star sends someone onward; first the door must give them shelter.
   - Key: activity/frostveil-expanse-main-3/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The glacier reflects a line of open shelters. A quiet cavern route appears
         beneath the fjord.
   - Key: activity/frostveil-expanse-main-4/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A blank panel interrupts the shelter line. Use the frostglass map or
         covered lantern from your rescue route to reveal the missing refuge.
   - Key: activity/frostveil-expanse-main-4/response/route-a
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The surveyors lend a shelter map etched on frostglass. It reveals a safe
         reflection angle through the glacier's outer wall. The second community now
         receives the same care.
   - Key: activity/frostveil-expanse-main-4/response/route-b
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The cavern family lends an old covered lantern. Its steady glow reveals
         the glacier's memory without cracking the ice. The first community now shares
         its aid with its neighbor.
   - Key: activity/frostveil-expanse-main-5/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The aurora shrine remembers one final traveler outside a crowded shelter.
         Its door can be barred or its sleeping places shared. What completes the
@@ -8976,52 +8976,52 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-main-5/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/frostveil-expanse-main-5/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Eira's relief begins with an open door. The guardian's memory concerns
         care, not possession of a warmer room. The evidence remains in your journal.
         Review the first promise and try another arrangement; nothing has been spent.
   - Key: activity/frostveil-expanse-main-5/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Eira's relief begins with an open door. The guardian's memory concerns
         care, not possession of a warmer room.
   - Key: activity/frostveil-expanse-main-5/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The aurora reflects every open shelter. Eira can guide the lost by a
         living promise whose final door remains open.
   - Key: activity/frostveil-expanse-migration-refuge-evidence/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A migratory herd avoids a sparkling shortcut. Its older tracks follow
         a matte ridge with roots visible through the snow.
   - Key: activity/frostveil-expanse-migration-refuge-evidence/response/preserve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A migratory herd avoids a sparkling shortcut. Its older tracks follow
         a matte ridge with roots visible through the snow. This observation is now
         recorded for the investigation.
   - Key: activity/frostveil-expanse-migration-refuge-mechanism/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'Which evidence identifies a stable refuge route?
 
@@ -9030,37 +9030,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/frostveil-expanse-migration-refuge-mechanism/response/force
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-migration-refuge-mechanism/response/hint
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Sparkle indicates reflected water here. The repeated tracks and roots
         show stable ground. Compare the recorded observation with the claim. You
         may review the evidence and try again without losing an item or reward.
   - Key: activity/frostveil-expanse-migration-refuge-mechanism/response/reverse
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Sparkle indicates reflected water here. The repeated tracks and roots
         show stable ground.
   - Key: activity/frostveil-expanse-migration-refuge-mechanism/response/solve
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The older tracks along the rooted ridge. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/frostveil-expanse-migration-refuge-resolution/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -9074,45 +9074,45 @@ MonoBehaviour:
         fence that leads travelers and creatures toward the same rooted ridge.'
   - Key: activity/frostveil-expanse-migration-refuge-resolution/response/community
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Mark the ridge as a seasonal refuge and remove the misleading shortcut
         sign.
   - Key: activity/frostveil-expanse-migration-refuge-resolution/response/custodians
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Build a low guide fence that leads travelers and creatures toward the
         same rooted ridge.
   - Key: activity/frostveil-expanse-route-a/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The surveyors lend a shelter map etched on frostglass. It reveals a safe
         reflection angle through the glacier's outer wall. Investigate the route's
         evidence here before returning to resolve the shared mechanism.
   - Key: activity/frostveil-expanse-route-a/response/witness
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The surveyors lend a shelter map etched on frostglass. It reveals a safe
         reflection angle through the glacier's outer wall.
   - Key: activity/frostveil-expanse-route-b/prompt
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The cavern family lends an old covered lantern. Its steady glow reveals
         the glacier's memory without cracking the ice. Investigate the route's evidence
         here before returning to resolve the shared mechanism.
   - Key: activity/frostveil-expanse-route-b/response/witness
     Lines:
-    - Speaker: Eira
-      Portrait: {fileID: 0}
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: The cavern family lends an old covered lantern. Its steady glow reveals
         the glacier's memory without cracking the ice.
@@ -21329,8 +21329,8 @@ MonoBehaviour:
       Text: The sigil answers your bond. Follow its light toward the next realm.
   - Key: node/frostveil-expanse/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Runa, Glacier Trainer
+      Portrait: {fileID: 1341035195, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Eira invites a stronger, fair rematch built around A durable challenger
         invites overcommitment. Let its defensive window pass before using your largest
@@ -21354,8 +21354,8 @@ MonoBehaviour:
         this floor. A clear is saved once; leaving preserves every earned floor.
   - Key: node/frostveil-expanse/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Kiri, Wintergate Sentinel
+      Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of Shelters of the Long Aurora.
         A mixed tactical pattern changes priorities after healing. Reassess the enemy
@@ -21363,48 +21363,48 @@ MonoBehaviour:
         to finish the regional story.
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Bjorn, Snow Ranger
+      Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Bjorn, Snow Ranger
+      Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Bjorn, Snow Ranger
+      Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
@@ -21428,7 +21428,7 @@ MonoBehaviour:
   - Key: node/frostveil-expanse/keeper/base
     Lines:
     - Speaker: Eira, Aurora Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Our aurora used to guide lost companions through the white nights. Its
         reflection is fading beneath the fjord. Follow the old shelter route, listen
@@ -21436,7 +21436,7 @@ MonoBehaviour:
   - Key: node/frostveil-expanse/lorekeeper/base
     Lines:
     - Speaker: Eira, Aurora Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: A winter shelter is never full while someone waits outside. Our ancestors
         carved that promise into the glacier. Take its memory beyond the ice gate
@@ -21449,22 +21449,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/frostveil-expanse/sentinel/base
     Lines:
-    - Speaker: Wintergate Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Kiri, Wintergate Sentinel
+      Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/frostveil-expanse/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Bjorn, Snow Ranger
+      Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/frostveil-expanse/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Frostveil Expanse
-      Portrait: {fileID: 0}
+    - Speaker: Ulric, Ice Archivist
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22558,7 +22558,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Eira, Aurora Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Expressions: []
   - Name: Fenward Sentinel
     Portrait: {fileID: 0}
@@ -22736,4 +22736,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Jett, Circuit Trainer
     Portrait: {fileID: -47625762, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Expressions: []
+  - Name: Bjorn, Snow Ranger
+    Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
+    Expressions: []
+  - Name: Ulric, Ice Archivist
+    Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Expressions: []
+  - Name: Nessa, Fjord Neighbor
+    Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Expressions: []
+  - Name: Kiri, Wintergate Sentinel
+    Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Expressions: []
+  - Name: Runa, Glacier Trainer
+    Portrait: {fileID: 1341035195, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
     Expressions: []
