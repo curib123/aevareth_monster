@@ -141,7 +141,7 @@ TextureImporter:
         x: 0
         y: 341
         width: 1536
-        height: 342
+        height: 339
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -163,7 +163,7 @@ TextureImporter:
         x: 0
         y: 0
         width: 1536
-        height: 341
+        height: 338
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
