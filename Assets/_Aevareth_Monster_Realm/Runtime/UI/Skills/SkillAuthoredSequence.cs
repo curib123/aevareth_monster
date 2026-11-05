@@ -41,6 +41,7 @@ namespace Aevareth.UI
         public AnimationCurve CameraPanX = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CameraPanY = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CameraTilt = AnimationCurve.Linear(0, 0, 1, 0);
+        public Vector2 EmissionOffset;
         public SpriteTrack[] Sprites = Array.Empty<SpriteTrack>();
         public ParticleTrack[] Particles = Array.Empty<ParticleTrack>();
         private RectTransform _rect;
@@ -54,6 +55,7 @@ namespace Aevareth.UI
             if (_rect == null) _rect = (RectTransform)transform;
             float direction = to.x < from.x ? -1 : 1;
             if (!reduced) from.y += CasterLift.Evaluate(time);
+            from += new Vector2(EmissionOffset.x * direction, EmissionOffset.y);
             Vector2 projectile = ProjectilePoint(from, to, time, release, contact);
             foreach (var track in Sprites)
             {

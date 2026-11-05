@@ -1,0 +1,10 @@
+{
+  "skill_id": "water-pressure-needle",
+  "tool": "image_gen built-in",
+  "source_file": "exec-e3b162e9-6143-4376-a018-7ade29e7628a.png",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/VFX/PressureNeedle/pressure-needle-atlas.png",
+  "actual_dimensions": [1254, 1254],
+  "transparent_background": true,
+  "prompt": "Create production game VFX sprite atlas for an original anime water skill called Pressure Needle. Transparent background, square 1024x1024 image, exact 4 columns and 4 rows of equal 256px square cells, no borders no grid lines no text. All sprites centered within their cell, separated by transparent margins. Hand painted cel shaded liquid water, deep cobalt edges, bright cyan refractive bodies and sharp ivory specular highlights, sophisticated delicate water detail. Row 1: four chronological frames of droplets spiraling clockwise and condensing around a central bright point; Row 2: four chronological frames of a very thin horizontal water lance pointing RIGHT with an elegant elongated liquid core, two curved spiral pressure ribbons and tiny backward droplets, pulsating growth; Row 3: four chronological frames of a rightward piercing impact splash beginning with small contact star then a sharp elongated starburst then outward crown of thin water spikes then dispersing droplets; Row 4: four chronological frames of the same impact dissipating into sparse elegant water droplets. Clean isolated VFX sprites, no characters, no objects, no scenery, no circles or UI icons, no baked checkerboard, no cast shadow. Every image belongs wholly within its own cell and has genuinely transparent negative space. Designed to remain legible at mobile game scale, fluid organic water silhouettes, no solid background.",
+  "audio_source": "tools/audio/pressure-needle.py"
+}

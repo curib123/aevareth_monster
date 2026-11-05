@@ -90,6 +90,17 @@ namespace Aevareth.Editor
             // Sample the prefab's own camera curve; the preview has no battle HUD or rules.
             var profile = _instance.CinematicProfile;
             var cameraFrame = profile == null ? SkillCinematicFrame.Neutral : profile.Sample(_instance.CanonicalTime(_time), _mirrored, false, _reduced, AevarethUiPreferences.ReducedFlash);
+            var score = _instance.AuthoredSequence;
+            if (score != null && !_reduced)
+            {
+                float direction = _mirrored ? -1 : 1;
+                _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(_time) + (to - from) * .7f * score.CasterAdvance.Evaluate(_time);
+                _caster.rectTransform.localRotation = Quaternion.Euler(0, 0, score.CasterLean.Evaluate(_time) * direction);
+                cameraFrame.Zoom = score.CameraZoom.Evaluate(_time);
+                cameraFrame.Pan = new Vector2(score.CameraPanX.Evaluate(_time) * direction, score.CameraPanY.Evaluate(_time));
+                cameraFrame.Tilt = score.CameraTilt.Evaluate(_time) * direction;
+            }
+            else _caster.rectTransform.localRotation = Quaternion.identity;
             _preview.camera.orthographicSize = .96f / cameraFrame.Zoom;
             _preview.camera.transform.position = new Vector3(-cameraFrame.Pan.x * .001f, -cameraFrame.Pan.y * .001f, -10f);
             _preview.camera.transform.rotation = Quaternion.Euler(0, 0, -cameraFrame.Tilt);

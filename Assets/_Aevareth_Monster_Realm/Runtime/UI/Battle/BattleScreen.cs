@@ -399,6 +399,7 @@ namespace Aevareth.UI
                 accepted = _world != null && _world.TryExecuteBattleCommand(_battle, BattleCommandKind.Skill,
                     skillIndex, transaction, expectedTurn);
                 if (accepted && _battle.IsOver) ResolveResult();
+                if (accepted && _skillPanel != null) _skillPanel.Refresh();
                 return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
             });
             float feedbackStart = -1;
@@ -410,8 +411,8 @@ namespace Aevareth.UI
                     {
                         if (feedbackStart < 0) { feedbackStart = Time.unscaledTime; ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter); }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
-                        SetDisplayedHp(Mathf.RoundToInt(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend)),
-                            Mathf.RoundToInt(Mathf.Lerp(oldEnemyHp, _battle.EnemyHpAfterPlayerAction, blend)));
+                        SetInterpolatedHp(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend),
+                            Mathf.Lerp(oldEnemyHp, _battle.EnemyHpAfterPlayerAction, blend));
                     }
                     yield return cast.Current;
                 }
@@ -497,7 +498,7 @@ namespace Aevareth.UI
                         {
                             if (feedbackStart < 0) { feedbackStart = Time.unscaledTime; ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter); }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
-                            SetDisplayedHp(Mathf.RoundToInt(Mathf.Lerp(oldPlayer, playerHp, blend)), Mathf.RoundToInt(Mathf.Lerp(oldEnemy, enemyHp, blend)));
+                            SetInterpolatedHp(Mathf.Lerp(oldPlayer, playerHp, blend), Mathf.Lerp(oldEnemy, enemyHp, blend));
                         }
                         yield return cast.Current;
                     }
@@ -993,6 +994,15 @@ namespace Aevareth.UI
             else { SetText(_enemyHp, $"{enemyHp} / {_battle.EnemyMaxHp}"); SetFill(_enemyHpFill, enemyHp, _battle.EnemyMaxHp); }
             if (_playerHealthPanel != null) _playerHealthPanel.SetHealth(playerHp, _battle.PlayerMaxHp);
             else { SetText(_playerHp, $"{playerHp} / {_battle.PlayerMaxHp}"); SetFill(_playerHpFill, playerHp, _battle.PlayerMaxHp); }
+        }
+
+        private void SetInterpolatedHp(float playerHp, float enemyHp)
+        {
+            SetDisplayedHp(Mathf.RoundToInt(playerHp), Mathf.RoundToInt(enemyHp));
+            if (_playerHealthPanel != null && _playerHealthPanel.HealthFill != null)
+                _playerHealthPanel.HealthFill.fillAmount = Mathf.Clamp01(playerHp / Mathf.Max(1, _battle.PlayerMaxHp));
+            if (_enemyHealthPanel != null && _enemyHealthPanel.HealthFill != null)
+                _enemyHealthPanel.HealthFill.fillAmount = Mathf.Clamp01(enemyHp / Mathf.Max(1, _battle.EnemyMaxHp));
         }
 
         private void SetControls(bool enabled)
