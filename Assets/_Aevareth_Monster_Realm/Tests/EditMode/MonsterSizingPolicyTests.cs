@@ -242,6 +242,46 @@ namespace Aevareth.Tests.EditMode
             AssertVector(policy.FitSpriteSize(sprite, uprightBody, maximum, MonsterSizeContext.Detail), first);
         }
 
+        [Test]
+        public void MixedThemedAndOverriddenFormsKeepTheSameEnvelopeInEitherFirstRenderOrder()
+        {
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterRoot + "/tideclaw.asset");
+            var theme = CommerceUiTheme.Load();
+            Assert.That(monster, Is.Not.Null);
+            Assert.That(theme, Is.Not.Null);
+            float normalizedHeight = monster.EvolutionFront.Concat(monster.EvolutionBack).Max(sprite =>
+            {
+                Vector2 body = Vector2.Scale(sprite.rect.size, theme.VisibleBounds(sprite).size);
+                return body.y / Mathf.Max(body.x, body.y);
+            });
+            Assert.That(normalizedHeight, Is.LessThan(.95f), "This real family must distinguish its wide envelope from a conservative square.");
+            var policy = Track(Object.Instantiate(SavedPolicy()));
+            var overridden = monster.EvolutionFront[4];
+            var ordinary = monster.EvolutionFront[0];
+            Rect overrideBounds = theme.VisibleBounds(overridden);
+            Rect ordinaryBounds = theme.VisibleBounds(ordinary);
+            var maximum = new Vector2(320, 120);
+            var originalAdjustments = policy.SpriteAdjustments;
+            policy.SpriteAdjustments = originalAdjustments.Where(adjustment => adjustment.Sprite != overridden).ToArray();
+            policy.InvalidateCache();
+            Vector2 baseline = policy.FitSpriteSize(overridden, overrideBounds, maximum, MonsterSizeContext.Detail);
+
+            // An override equal to the authored bounds must not change any geometry.
+            policy.SpriteAdjustments = policy.SpriteAdjustments.Concat(new[] { new MonsterStageSizing.SpriteAdjustment
+            { Sprite = overridden, OverrideVisibleBounds = true, VisibleBounds = overrideBounds } }).ToArray();
+            policy.InvalidateCache();
+            Vector2 overrideFirst = policy.FitSpriteSize(overridden, overrideBounds, maximum, MonsterSizeContext.Detail);
+            Vector2 ordinarySecond = policy.FitSpriteSize(ordinary, ordinaryBounds, maximum, MonsterSizeContext.Detail);
+            policy.InvalidateCache();
+            Vector2 ordinaryFirst = policy.FitSpriteSize(ordinary, ordinaryBounds, maximum, MonsterSizeContext.Detail);
+            Vector2 overrideSecond = policy.FitSpriteSize(overridden, overrideBounds, maximum, MonsterSizeContext.Detail);
+            Assert.That(overrideFirst, Is.EqualTo(baseline), "First rendering an overridden form must still load its siblings' authored bounds.");
+            Assert.That(overrideSecond, Is.EqualTo(baseline));
+            Assert.That(ordinarySecond, Is.EqualTo(ordinaryFirst), "InvalidateCache must not make family size depend on first-render order.");
+            AssertFit(overridden, overrideBounds, overrideFirst, maximum, "mixed override family");
+            AssertFit(ordinary, ordinaryBounds, ordinaryFirst, maximum, "themed sibling");
+        }
+
         [TestCase("missing stages")]
         [TestCase("short stages")]
         [TestCase("equal stages")]

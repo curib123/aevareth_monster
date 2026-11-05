@@ -109,6 +109,7 @@ namespace Aevareth.UI
         private Vector2 Envelope(MonsterDefinition monster)
         {
             EnsureLookup();
+            if (_theme == null) _theme = CommerceUiTheme.Load();
             if (_envelopes.TryGetValue(monster, out Vector2 cached)) return cached;
             Vector2 size = Vector2.zero;
             foreach (var form in _forms.Values)
