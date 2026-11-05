@@ -111,6 +111,45 @@
           "source": "exec-cb53e8fe-bdc0-4b99-8240-399eae76d4ab.png"
         }
       ]
+    },
+    {
+      "id": "zephyr-heights",
+      "theme": "vast floating cloud islands, wind-carved white limestone spires, sky temples, silk wind streamers, pastel cloud seas and soaring waterfalls",
+      "guide": "Sora, adult woman pale skin short silver-blue bob, turquoise eyes, white and mint windkeeper cape, sky ribbons",
+      "trainer": "Taren, adult man warm brown skin wind-swept navy hair, white flight jacket, mint scarf and feather goggles",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Zephyr Heights/zephyr-heights-environment.png",
+          "sha256": "bf5a64dc6c93aa91e5a6a2f4bd676fd786a2fe31fda36896da44fa5e91c352d3",
+          "generator": "image_gen",
+          "source": "exec-3560c06c-b831-40e7-a653-d8647da978da.png",
+          "retained_sources": [
+            {
+              "path": "tools/artwork/world-sources/zephyr-heights-environment-initial.png",
+              "sha256": "2797a4233eec40bf4cd75e542cca37b3818bd36d69567c61c839778ed1a1c2d7",
+              "reason": "Retained original; foreground pavilion cropped into gameplay view"
+            }
+          ]
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Zephyr Heights/zephyr-heights-far.png",
+          "sha256": "46da16350ee3548dea472372122a38e8f8fa58346eece93a5fbbc579edd25d4a",
+          "generator": "image_gen",
+          "source": "exec-f0922071-70c8-4fe6-9258-eef55ec87044.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Zephyr Heights/zephyr-heights-kit.png",
+          "sha256": "a1752e8144115f4b72ff2087e2bfcbe5248b0972cf6c02d5b4c35ab2bae95297",
+          "generator": "image_gen",
+          "source": "exec-4dc3b352-7dbb-4982-ac1f-6ceaab93f247.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Zephyr Heights/zephyr-heights-cast.png",
+          "sha256": "49078a6448cbe4e0225b22ec547bb5930eee4aa8e5785437ec716aba928c432e",
+          "generator": "image_gen",
+          "source": "exec-bf4666a0-682e-4e4f-8bb1-248566868213.png"
+        }
+      ]
     }
   ],
   "far_layout": {

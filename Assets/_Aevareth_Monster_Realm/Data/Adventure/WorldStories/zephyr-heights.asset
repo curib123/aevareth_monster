@@ -63,7 +63,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-keeper-path-brook-1
     Title: 'The Wind Organ''s Promise: The Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: Three organ pipes bear the marks of anchor, bridge and bell. A pilgrim's
       rubbing explains that the anchor steadies the terrace, the bridge carries its
       neighbor and only then can the bell safely call across the heights.
@@ -87,7 +87,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-keeper-path-brook-2
     Title: 'The Wind Organ''s Promise: The First Road'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A monastery terrace drifts away from a garden island. You can establish
       the lower rope anchors or repair the upper bell framework first; each group
       offers a different way to carry the organ's final note.
@@ -121,7 +121,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'The Wind Organ''s Promise: The Mechanism'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'Turn the organ vanes to send breath through three marked pipes. Which
       order prevents the bell''s call from pulling apart an unanchored bridge?
 
@@ -173,7 +173,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-route-a
     Title: Secure the lower rope anchors
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The rope pilgrims teach you a paired knot. It lets two terraces share
       the strain when the organ draws its strongest breath. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
@@ -198,7 +198,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-route-b
     Title: Repair the upper bell framework
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The bellwrights lend a resonant brace. It holds the organ's last pipe
       steady while the neighboring terrace crosses. Investigate the route's evidence
       here before returning to resolve the shared mechanism.
@@ -223,7 +223,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'The Wind Organ''s Promise: The Shared Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The final pipe shakes as two terraces pull against one another. Apply
       the paired knot or resonant brace earned on your chosen route.
     QuestId: zephyr-heights-promise
@@ -262,7 +262,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'The Wind Organ''s Promise: The Last Promise'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'At the Gale Belfry one rope pulls alone and a second distributes its
       weight across two terraces. Which arrangement expresses the organ''s promise?
 
@@ -319,7 +319,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -343,7 +343,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -367,7 +367,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -391,7 +391,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -415,7 +415,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -439,7 +439,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -463,7 +463,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-courier-testimony-evidence
     Title: 'Letters Across the Cloud Sea: Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A courier is blamed for a missing medicine letter. The delivery knot
       is intact, but a bell tower's address was repainted after the parcel left.
     QuestId: zephyr-heights-courier-testimony
@@ -487,7 +487,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-courier-testimony-mechanism
     Title: 'Letters Across the Cloud Sea: Test the Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'Which evidence explains the failed delivery without inventing a thief?
 
 
@@ -537,7 +537,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-courier-testimony-resolution
     Title: 'Letters Across the Cloud Sea: Your Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -582,7 +582,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-bell-history-evidence
     Title: 'The Unstruck Bell: Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A small bell has no striker. Its inscription says it rings when a neighboring
       bell answers through a hollow bridge beam.
     QuestId: zephyr-heights-bell-history
@@ -606,7 +606,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-bell-history-mechanism
     Title: 'The Unstruck Bell: Test the Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'What restores the small bell''s intended voice?
 
 
@@ -655,7 +655,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-bell-history-resolution
     Title: 'The Unstruck Bell: Your Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -699,7 +699,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-lower-gardens-evidence
     Title: 'A Path for Grounded Wings: Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A flightless companion waits beneath an aerial gate. An old gardener's
       plan shows a ramp hidden behind a folded hanging bed.
     QuestId: zephyr-heights-lower-gardens
@@ -723,7 +723,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-lower-gardens-mechanism
     Title: 'A Path for Grounded Wings: Test the Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'Which route lets the companion enter without requiring it to fly?
 
 
@@ -773,7 +773,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-lower-gardens-resolution
     Title: 'A Path for Grounded Wings: Your Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -817,7 +817,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-wind-sails-evidence
     Title: 'Sails Without a Race: Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: Two practice sails pull opposite ways. Their knots use identical strength,
       but one vane points at the wind's source and the other at its destination.
     QuestId: zephyr-heights-wind-sails
@@ -841,7 +841,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-wind-sails-mechanism
     Title: 'Sails Without a Race: Test the Evidence'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'Which adjustment lets the training sails share the load?
 
 
@@ -891,7 +891,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-wind-sails-resolution
     Title: 'Sails Without a Race: Your Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -936,7 +936,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-legendary-trace
     Title: A New Trace in Zephyr Heights
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
       of The Wind Organ's Promise. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
@@ -982,7 +982,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'At the Gale Belfry one rope pulls alone and a second distributes its
       weight across two terraces. Which arrangement expresses the organ''s promise?
 
@@ -1036,7 +1036,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The hidden guardian has accepted a bond. Record what its investigation
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
@@ -1065,7 +1065,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1090,7 +1090,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1115,7 +1115,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1140,7 +1140,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-concord-tower-04-camp
     Title: Tower 4 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1165,7 +1165,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-concord-tower-14-camp
     Title: Tower 14 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1190,7 +1190,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-witness
     Title: 'Act I: The Pilgrims'' Anchor Court: Hear the Witness'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A monastery claims the strongest bridge anchor and asks the lower terrace
       to cut its own rope. Pilgrim wear marks show that travelers once crossed in
       both directions from a shared stone bed.
@@ -1218,7 +1218,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-record
     Title: 'Act I: The Pilgrims'' Anchor Court: Inspect the Independent Record'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: An anchor charter assigns one line to each terrace and a third line to
       mutual rescue. Its diagram marks the central stone as a common load bed, not
       the private property of the highest tower.
@@ -1245,7 +1245,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-approach
     Title: 'Act I: The Pilgrims'' Anchor Court: Choose Your Investigation'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'A monastery claims the strongest bridge anchor and asks the lower terrace
       to cut its own rope. Pilgrim wear marks show that travelers once crossed in
       both directions from a shared stone bed.
@@ -1284,7 +1284,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-mechanism
     Title: 'Act I: The Pilgrims'' Anchor Court: Restore the Working Mechanism'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'Three grooves can carry two terrace lines and a rescue line. Use the
       charter to arrange a crossing that does not make one side dependent on the
       other''s permission.
@@ -1337,7 +1337,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-dispute
     Title: 'Act I: The Pilgrims'' Anchor Court: Test the Contradiction'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The court treats the highest tower as the oldest owner. The charter''s
       equal lines and the common bed''s wear marks instead explain the bridge''s
       original design.
@@ -1392,7 +1392,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-action
     Title: 'Act I: The Pilgrims'' Anchor Court: Act on the Finding'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The court treats the highest tower as the oldest owner. The charter''s
       equal lines and the common bed''s wear marks instead explain the bridge''s
       original design.
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-balance
     Title: 'Act I: The Pilgrims'' Anchor Court: Protect the Next Traveler'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The court can reopen the bridge under a toll or under the charter''s
       rescue duty. Which keeps the third line available during an ordinary crossing?
 
@@ -1489,7 +1489,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-extension-1
     Title: 'Act I: The Pilgrims'' Anchor Court: The Overlooked Margin'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A pilgrim's copy assigns a named witness at either end before any line
       is moved. The duty prevents a repair on one side from surprising travelers
       on the other. This independent margin changes how the act's first conclusion
@@ -1518,7 +1518,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-extension-2
     Title: 'Act I: The Pilgrims'' Anchor Court: Read the Margin''s Requirement'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'A pilgrim''s copy assigns a named witness at either end before any line
       is moved. The duty prevents a repair on one side from surprising travelers
       on the other. Which requirement follows from the margin you inspected at the
@@ -1571,7 +1571,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-extension-3
     Title: 'Act I: The Pilgrims'' Anchor Court: Who Can Verify the Correction?'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A rope inspector measures three equal grooves, but one new iron clamp
       grips both terrace lines together. The rescue line remains independent beneath
       it. Choose whether the affected witnesses or paired independent keepers should
@@ -1606,7 +1606,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-conclusion
     Title: 'Act I: The Pilgrims'' Anchor Court: The Lasting Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The anchor court can recognize both terraces. Decide whether its restored
       charter should hang at the common bed or travel in paired copies with each
       rope keeper. The mechanism, witness, contradiction and ongoing protection are
@@ -1642,7 +1642,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1667,7 +1667,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1692,7 +1692,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-witness
     Title: 'Act II: The Bellwright''s False Calm: Hear the Witness'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The sky bells ring a calm-weather message while a sheltered orchard's
       flags strain sideways. The bellwright's record uses a tower vane that was locked
       for a festival, not the lower garden's working vane.
@@ -1720,7 +1720,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-record
     Title: 'Act II: The Bellwright''s False Calm: Inspect the Independent Record'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The old weather book requires two independent vanes before a bell signal
       is cleared. A fixed festival vane must be labeled display-only, and silence
       means inspect the readings rather than wait for a real storm to end.
@@ -1748,7 +1748,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-approach
     Title: 'Act II: The Bellwright''s False Calm: Choose Your Investigation'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The sky bells ring a calm-weather message while a sheltered orchard''s
       flags strain sideways. The bellwright''s record uses a tower vane that was
       locked for a festival, not the lower garden''s working vane.
@@ -1787,7 +1787,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-mechanism
     Title: 'Act II: The Bellwright''s False Calm: Restore the Working Mechanism'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The bell panel accepts one fixed display reading or two independent
       working readings. Follow the weather book before clearing the signal across
       the pilgrim bridges.
@@ -1840,7 +1840,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-dispute
     Title: 'Act II: The Bellwright''s False Calm: Test the Contradiction'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'A bell apprentice is accused of sending a false warning. The locked
       vane and the orchard flags show that the clear signal, not the apprentice''s
       caution, lacked independent evidence.
@@ -1895,7 +1895,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-action
     Title: 'Act II: The Bellwright''s False Calm: Act on the Finding'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'A bell apprentice is accused of sending a false warning. The locked
       vane and the orchard flags show that the clear signal, not the apprentice''s
       caution, lacked independent evidence.
@@ -1940,7 +1940,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-balance
     Title: 'Act II: The Bellwright''s False Calm: Protect the Next Traveler'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The two working vanes disagree because one remains sheltered by a new
       banner. What should the bellwright do before using their agreement as proof?
 
@@ -1993,7 +1993,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-extension-1
     Title: 'Act II: The Bellwright''s False Calm: The Overlooked Margin'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The weather book's margin requires a record of who cleared a signal and
       which readings they used. It preserves uncertainty rather than pretending that
       every warning is perfect. This independent margin changes how the act's first
@@ -2022,7 +2022,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-extension-2
     Title: 'Act II: The Bellwright''s False Calm: Read the Margin''s Requirement'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The weather book''s margin requires a record of who cleared a signal
       and which readings they used. It preserves uncertainty rather than pretending
       that every warning is perfect. Which requirement follows from the margin you
@@ -2075,7 +2075,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-extension-3
     Title: 'Act II: The Bellwright''s False Calm: Who Can Verify the Correction?'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A bell apprentice turns both vanes by hand and finds that the tower dial
       moves twice as far for the same turn. Its replacement gear has twice the teeth
       of the original marked gear. Choose whether the affected witnesses or paired
@@ -2111,7 +2111,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-conclusion
     Title: 'Act II: The Bellwright''s False Calm: The Lasting Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The bells can speak from working evidence. Decide whether the apprentice
       should teach the new comparison lesson or share it with the festival keepers
       whose vane had become a display. The mechanism, witness, contradiction and
@@ -2148,7 +2148,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
     Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2173,7 +2173,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
     Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2198,7 +2198,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-witness
     Title: 'Act III: The Monastery''s Lower Door: Hear the Witness'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The monastery calls its garden open to all pilgrims, yet a grounded companion
       cannot reach the bell stair. An unused ramp is folded behind a planter bearing
       the founders' open-door mark.
@@ -2225,7 +2225,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-record
     Title: 'Act III: The Monastery''s Lower Door: Inspect the Independent Record'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: A gardener's plan gives the ramp a lower landing, a resting shelf and
       an upper bell threshold. The planter is a movable counterweight; locking it
       in place removes the entrance without changing the welcoming sign.
@@ -2253,7 +2253,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-approach
     Title: 'Act III: The Monastery''s Lower Door: Choose Your Investigation'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The monastery calls its garden open to all pilgrims, yet a grounded
       companion cannot reach the bell stair. An unused ramp is folded behind a planter
       bearing the founders'' open-door mark.
@@ -2292,7 +2292,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-mechanism
     Title: 'Act III: The Monastery''s Lower Door: Restore the Working Mechanism'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The folded entrance has three sections. Use the gardener''s plan to
       establish a continuous approach from the lower landing through its resting
       shelf to the bell threshold.
@@ -2345,7 +2345,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-dispute
     Title: 'Act III: The Monastery''s Lower Door: Test the Contradiction'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'A steward says the garden cannot exclude anyone because its sign is
       unchanged. The grounded companion''s route and the locked counterweight show
       why a sign and an entrance are different evidence.
@@ -2400,7 +2400,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-action
     Title: 'Act III: The Monastery''s Lower Door: Act on the Finding'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'A steward says the garden cannot exclude anyone because its sign is
       unchanged. The grounded companion''s route and the locked counterweight show
       why a sign and an entrance are different evidence.
@@ -2445,7 +2445,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-balance
     Title: 'Act III: The Monastery''s Lower Door: Protect the Next Traveler'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The ramp now reaches the bell threshold, but a market stall blocks its
       resting shelf. Which arrangement keeps the gardener''s intended entrance usable?
 
@@ -2498,7 +2498,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-extension-1
     Title: 'Act III: The Monastery''s Lower Door: The Overlooked Margin'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The founders' visitor book includes wheel-carriers and small grounded
       creatures among the first gardeners. Accessibility was part of the original
       garden, not a favor added afterward. This independent margin changes how the
@@ -2527,7 +2527,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-extension-2
     Title: 'Act III: The Monastery''s Lower Door: Read the Margin''s Requirement'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: 'The founders'' visitor book includes wheel-carriers and small grounded
       creatures among the first gardeners. Accessibility was part of the original
       garden, not a favor added afterward. Which requirement follows from the margin
@@ -2581,7 +2581,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-extension-3
     Title: 'Act III: The Monastery''s Lower Door: Who Can Verify the Correction?'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The reopened ramp reaches the garden, but its upper latch is placed above
       the smallest traveler's reach. A loop drawn in the gardener's margin belongs
       below the latch. Choose whether the affected witnesses or paired independent
@@ -2617,7 +2617,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-conclusion
     Title: 'Act III: The Monastery''s Lower Door: The Lasting Resolution'
-    Speaker: Sora
+    Speaker: Sora, Bell Keeper
     Prompt: The lower door can finally match the monastery's welcome. Decide whether
       the companion should open the first shared garden lesson or choose a quiet
       visit before a public celebration. The mechanism, witness, contradiction and
@@ -2654,7 +2654,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
     Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2679,7 +2679,7 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
     Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Ilyan, Cloud Cartographer
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.

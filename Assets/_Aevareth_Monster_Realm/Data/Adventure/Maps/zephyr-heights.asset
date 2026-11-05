@@ -45,6 +45,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/arrival
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -56,6 +58,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -79,6 +82,8 @@ MonoBehaviour:
     - return-passage
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/keeper
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -87,11 +92,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Sora, Bell Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Dialogue: The sky bells have fallen silent. Without their call, the floating
       terraces drift apart. Follow the pilgrim bridges, listen at the wind organ
       and ask the guardian to lend the Gale Sigil's voice to our concord.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -116,6 +122,8 @@ MonoBehaviour:
     - adv-courier-testimony-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/path-brook
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -127,6 +135,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -150,6 +159,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/wild-meadow
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -161,6 +172,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
     - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
@@ -187,6 +199,8 @@ MonoBehaviour:
     - adv-bell-history-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/path-bridge
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -198,6 +212,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -221,6 +236,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/wild-canopy
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -232,6 +249,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
@@ -261,6 +279,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/lorekeeper
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -269,11 +289,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Sora, Bell Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Dialogue: A bridge holds because each rope carries another. So it is with our
       companions. The wind organ remembers that vow; take its song to the guardian
       above the cloud sea.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -297,6 +318,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/wild-ruins
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -308,6 +331,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
@@ -334,6 +358,8 @@ MonoBehaviour:
     - adv-wind-sails-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/path-rise
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -345,6 +371,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -367,6 +394,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/sentinel
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: zephyr-heights-oath
@@ -374,11 +403,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: Aerie Sentinel
-    Portrait: {fileID: 0}
+    Speaker: Aren, Aerie Sentinel
+    Portrait: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 41
     AdventureId: 
@@ -402,6 +432,8 @@ MonoBehaviour:
     - adv-wind-sails-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/shrine
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: zephyr-heights-sentinel
@@ -413,6 +445,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
@@ -442,6 +475,8 @@ MonoBehaviour:
     - adv-concord-tower-14-camp
     AllowReplay: 0
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/guardian
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: zephyr-heights-shrine
@@ -453,7 +488,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: A free wind may still keep a promise. Let your companion's courage
       ring across the heights.
-    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 42
     AdventureId: 
@@ -514,6 +550,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-keeper-path-brook-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -525,6 +563,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-main-1
@@ -550,6 +589,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-keeper-path-brook-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -561,6 +602,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-main-2
@@ -582,6 +624,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-path-brook-wild-meadow-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -593,6 +637,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-camp-wild-meadow
@@ -616,6 +661,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-meadow-path-bridge-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -627,6 +674,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-main-3
@@ -648,6 +696,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-meadow-path-bridge-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -659,6 +709,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -680,6 +731,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-path-bridge-wild-canopy-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -691,6 +744,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-camp-wild-canopy
@@ -713,6 +767,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -724,6 +780,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-main-4
@@ -745,6 +802,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -756,6 +815,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -777,6 +837,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -788,6 +850,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -809,6 +872,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -820,6 +885,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -841,6 +907,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -852,6 +920,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -873,6 +942,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -884,6 +955,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -905,6 +977,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -916,6 +990,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -937,6 +1012,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -948,6 +1025,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-camp-wild-ruins
@@ -969,6 +1047,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-ruins-path-rise-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -980,6 +1060,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-main-5
@@ -1001,6 +1082,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-ruins-path-rise-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1012,6 +1095,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1033,6 +1117,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-path-rise-sentinel-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1044,6 +1130,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-camp-sentinel
@@ -1065,6 +1152,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-sentinel-shrine-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1076,6 +1165,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1097,6 +1187,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-sentinel-shrine-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1108,6 +1200,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1129,6 +1222,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-shrine-guardian-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1140,6 +1235,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-camp-guardian
@@ -1162,6 +1258,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/traveler
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1169,11 +1267,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Wayfarer of Zephyr Heights
-    Portrait: {fileID: 0}
+    Speaker: Ilyan, Cloud Cartographer
+    Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: The roads are safer when we travel together. Weaken a wild companion
       before offering an orb; the guardians and trainers already have partners.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 20
     AdventureId: 
@@ -1195,6 +1294,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-meadow-traveler-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1206,6 +1307,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1227,6 +1329,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-meadow-traveler-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1238,6 +1342,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1259,6 +1364,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-meadow-traveler-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1270,6 +1377,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1291,6 +1399,8 @@ MonoBehaviour:
     - traveler
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-meadow-traveler-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1302,6 +1412,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1323,6 +1434,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/treasure-cache
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1334,6 +1447,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 20
     AdventureId: 
@@ -1355,6 +1469,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1366,6 +1482,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1387,6 +1504,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1398,6 +1517,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1419,6 +1539,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1430,6 +1552,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1451,6 +1574,8 @@ MonoBehaviour:
     - treasure-cache
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1462,6 +1587,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1485,6 +1611,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/sparring
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1492,11 +1620,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Fellow Sigil Seeker
-    Portrait: {fileID: 0}
+    Speaker: Taren, Sky Racer
+    Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 36
     AdventureId: 
@@ -1518,6 +1647,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-sparring-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1529,6 +1660,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1550,6 +1682,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-sparring-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1561,6 +1695,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1582,6 +1717,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-sparring-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1593,6 +1730,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1614,6 +1752,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-lorekeeper-sparring-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1625,6 +1765,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1646,6 +1787,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-traveler-path-brook-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1657,6 +1800,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1678,6 +1822,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-traveler-path-brook-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1689,6 +1835,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1710,6 +1857,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-traveler-path-brook-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1721,6 +1870,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1742,6 +1892,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-traveler-path-brook-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1753,6 +1905,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1774,6 +1927,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-sparring-wild-ruins-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1785,6 +1940,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1806,6 +1962,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-sparring-wild-ruins-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1817,6 +1975,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1838,6 +1997,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-sparring-wild-ruins-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1849,6 +2010,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1870,6 +2032,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/trail-sparring-wild-ruins-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1881,6 +2045,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1901,6 +2066,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/return-passage
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1912,6 +2079,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1933,6 +2101,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/world-passage
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1944,6 +2114,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: The sigil answers your bond. Follow its light toward the next realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1965,6 +2136,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1976,6 +2149,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-camp-sparring
@@ -1996,6 +2170,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2007,6 +2183,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-route-a
@@ -2028,6 +2205,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2039,6 +2218,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-route-b
@@ -2061,6 +2241,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2072,6 +2254,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-witness
@@ -2094,6 +2277,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2105,6 +2290,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-record
@@ -2127,6 +2313,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2138,6 +2326,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-approach
@@ -2161,6 +2350,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2172,6 +2363,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-mechanism
@@ -2195,6 +2387,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2206,6 +2400,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-dispute
@@ -2229,6 +2424,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2240,6 +2437,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-action
@@ -2263,6 +2461,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2274,6 +2474,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-balance
@@ -2297,6 +2498,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2308,6 +2511,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-extension-1
@@ -2331,6 +2535,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2342,6 +2548,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-extension-2
@@ -2364,6 +2571,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2375,6 +2584,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-extension-3
@@ -2397,6 +2607,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2408,6 +2620,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-conclusion
@@ -2430,6 +2643,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2441,6 +2656,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-trial-a-camp
@@ -2463,6 +2679,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-dispute
     AllowReplay: 0
     RewardCoins: 72
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2470,12 +2688,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Taren, Sky Racer
+    Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
@@ -2498,6 +2717,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2509,6 +2730,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-anchor-rights-trial-b-camp
@@ -2531,6 +2753,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-anchor-rights-extension-1
     AllowReplay: 0
     RewardCoins: 72
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2538,12 +2762,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Pella, Sky Gardener
+    Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 35
     AdventureId: 
@@ -2566,6 +2791,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2577,6 +2804,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-witness
@@ -2599,6 +2827,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2610,6 +2840,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-record
@@ -2632,6 +2863,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2643,6 +2876,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-approach
@@ -2666,6 +2900,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2677,6 +2913,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-mechanism
@@ -2700,6 +2937,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2711,6 +2950,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-dispute
@@ -2734,6 +2974,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2745,6 +2987,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-action
@@ -2768,6 +3011,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2779,6 +3024,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-balance
@@ -2802,6 +3048,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2813,6 +3061,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-extension-1
@@ -2836,6 +3085,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2847,6 +3098,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-extension-2
@@ -2869,6 +3121,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2880,6 +3134,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-extension-3
@@ -2902,6 +3157,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2913,6 +3170,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-conclusion
@@ -2935,6 +3193,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2946,6 +3206,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-trial-a-camp
@@ -2968,6 +3229,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-dispute
     AllowReplay: 0
     RewardCoins: 82
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2975,12 +3238,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Taren, Sky Racer
+    Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 36
     AdventureId: 
@@ -3003,6 +3267,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3014,6 +3280,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-weather-record-trial-b-camp
@@ -3036,6 +3303,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-weather-record-extension-1
     AllowReplay: 0
     RewardCoins: 82
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3043,12 +3312,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Pella, Sky Gardener
+    Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 37
     AdventureId: 
@@ -3071,6 +3341,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3082,6 +3354,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-witness
@@ -3104,6 +3377,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3115,6 +3390,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-record
@@ -3137,6 +3413,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3148,6 +3426,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-approach
@@ -3171,6 +3450,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3182,6 +3463,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-mechanism
@@ -3205,6 +3487,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3216,6 +3500,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-dispute
@@ -3239,6 +3524,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3250,6 +3537,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-action
@@ -3273,6 +3561,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3284,6 +3574,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-balance
@@ -3307,6 +3598,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3318,6 +3611,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-extension-1
@@ -3341,6 +3635,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3352,6 +3648,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-extension-2
@@ -3374,6 +3671,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3385,6 +3684,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-extension-3
@@ -3407,6 +3707,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3418,6 +3720,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-conclusion
@@ -3440,6 +3743,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3451,6 +3756,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-trial-a-camp
@@ -3473,6 +3779,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-dispute
     AllowReplay: 0
     RewardCoins: 92
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3480,12 +3788,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Taren, Sky Racer
+    Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 39
     AdventureId: 
@@ -3508,6 +3817,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3519,6 +3830,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-act-garden-access-trial-b-camp
@@ -3541,6 +3853,8 @@ MonoBehaviour:
     - adv-zephyr-heights-act-garden-access-extension-1
     AllowReplay: 0
     RewardCoins: 92
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3548,12 +3862,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Pella, Sky Gardener
+    Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 40
     AdventureId: 
@@ -3576,6 +3891,8 @@ MonoBehaviour:
     - adv-courier-testimony-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-courier-testimony-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3587,6 +3904,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-courier-testimony-evidence
@@ -3608,6 +3926,8 @@ MonoBehaviour:
     - adv-courier-testimony-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-courier-testimony-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3619,6 +3939,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-courier-testimony-mechanism
@@ -3641,6 +3962,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-courier-testimony-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3652,6 +3975,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-courier-testimony-resolution
@@ -3674,6 +3998,8 @@ MonoBehaviour:
     - adv-bell-history-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-bell-history-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3685,6 +4011,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-bell-history-evidence
@@ -3706,6 +4033,8 @@ MonoBehaviour:
     - adv-bell-history-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-bell-history-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3717,6 +4046,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-bell-history-mechanism
@@ -3739,6 +4069,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-bell-history-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3750,6 +4082,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-bell-history-resolution
@@ -3772,6 +4105,8 @@ MonoBehaviour:
     - adv-lower-gardens-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-lower-gardens-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3783,6 +4118,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-lower-gardens-evidence
@@ -3804,6 +4140,8 @@ MonoBehaviour:
     - adv-lower-gardens-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-lower-gardens-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3815,6 +4153,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-lower-gardens-mechanism
@@ -3837,6 +4176,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-lower-gardens-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3848,6 +4189,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-lower-gardens-resolution
@@ -3870,6 +4212,8 @@ MonoBehaviour:
     - adv-wind-sails-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-wind-sails-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3881,6 +4225,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-wind-sails-evidence
@@ -3902,6 +4247,8 @@ MonoBehaviour:
     - adv-wind-sails-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-wind-sails-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3913,6 +4260,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-wind-sails-mechanism
@@ -3935,6 +4283,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-wind-sails-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3946,6 +4296,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-wind-sails-resolution
@@ -3967,6 +4318,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -3978,6 +4331,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-legendary-trace
@@ -3999,6 +4353,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4010,6 +4366,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-legendary-invitation
@@ -4032,6 +4389,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4043,6 +4402,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-legendary-resolution
@@ -4066,6 +4426,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4077,6 +4439,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-champion-camp
@@ -4098,6 +4461,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4105,13 +4470,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Realm Champion
-    Portrait: {fileID: 0}
+    Speaker: Nim, Wind Trainer
+    Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: Sora invites a stronger, fair rematch built around A controller taxes
       repeated attacks. Vary your actions and preserve enough uses to finish after
       the disruption. The original guardian blessing and its first reward remain
       unchanged.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 88
     AdventureId: 
@@ -4134,6 +4500,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4145,6 +4513,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-elite-camp
@@ -4166,6 +4535,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4173,13 +4544,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Guardian of the Concord
-    Portrait: {fileID: 0}
+    Speaker: Aren, Aerie Sentinel
+    Portrait: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Dialogue: An optional enclave tests the lesson of The Wind Organ's Promise. A
       fast pressure pattern leaves a short recovery opening. Read the visible turn
       state and prepare an answer. This encounter is never required to finish the
       regional story.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 88
     AdventureId: 
@@ -4203,6 +4575,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4214,6 +4588,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-legendary-camp
@@ -4235,6 +4610,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4249,6 +4626,7 @@ MonoBehaviour:
       if this species is already owned, a successful capture still completes the
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     Level: 88
@@ -4274,6 +4652,8 @@ MonoBehaviour:
     - adv-concord-tower-04
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-concord-tower-04-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4285,6 +4665,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-04-camp
@@ -4306,6 +4687,8 @@ MonoBehaviour:
     - adv-concord-tower-04-camp
     AllowReplay: 1
     RewardCoins: 130
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-concord-tower-04
     QuestId: 
     RequiredStoryFlag: 
@@ -4319,6 +4702,7 @@ MonoBehaviour:
       and preserve enough uses to finish after the disruption. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 86
     AdventureId: 
@@ -4342,6 +4726,8 @@ MonoBehaviour:
     - adv-concord-tower-14
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-concord-tower-14-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4353,6 +4739,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-14-camp
@@ -4374,6 +4761,8 @@ MonoBehaviour:
     - adv-concord-tower-14-camp
     AllowReplay: 1
     RewardCoins: 230
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: zephyr-heights/adv-concord-tower-14
     QuestId: 
     RequiredStoryFlag: 
@@ -4387,6 +4776,7 @@ MonoBehaviour:
       and preserve enough uses to finish after the disruption. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 91
     AdventureId: 
@@ -4397,6 +4787,41 @@ MonoBehaviour:
     DifficultyTier: 4
     CaptureResistance: 1
     Legendary: 0
+  - Id: secret-garuvia-refuge
+    Title: Cloudroot Aerie
+    Position: {x: 0.4751167, y: 0.5927585}
+    FieldPosition: {x: 0.4751167, y: 0.5927585}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds: []
+    AllowReplay: 1
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    EventId: zephyr-heights/secret-garuvia-refuge
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Level: 1
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1.65
+    Legendary: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper

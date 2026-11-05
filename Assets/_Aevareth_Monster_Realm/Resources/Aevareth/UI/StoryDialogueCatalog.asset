@@ -19022,8 +19022,8 @@ MonoBehaviour:
         can lift the final sluice without cutting a root.
   - Key: activity/zephyr-heights-act-anchor-rights-action/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The court treats the highest tower as the oldest owner. The charter''s
         equal lines and the common bed''s wear marks instead explain the bridge''s
@@ -19036,8 +19036,8 @@ MonoBehaviour:
         that evidence.'
   - Key: activity/zephyr-heights-act-anchor-rights-action/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The lower keepers preserve a rescue knot that takes strain from either
         side. Their practice proves the third line was built for a neighbor rather
@@ -19045,16 +19045,16 @@ MonoBehaviour:
         other community's right to be heard.
   - Key: activity/zephyr-heights-act-anchor-rights-action/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Under the monastery's crest the stone still bears three equal grooves.
         You reveal them without removing either terrace's working line. You put that
         evidence to work while preserving the other community's right to be heard.
   - Key: activity/zephyr-heights-act-anchor-rights-approach/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A monastery claims the strongest bridge anchor and asks the lower terrace
         to cut its own rope. Pilgrim wear marks show that travelers once crossed
@@ -19066,23 +19066,23 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/zephyr-heights-act-anchor-rights-approach/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The lower keepers preserve a rescue knot that takes strain from either
         side. Their practice proves the third line was built for a neighbor rather
         than a toll collector.
   - Key: activity/zephyr-heights-act-anchor-rights-approach/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Under the monastery's crest the stone still bears three equal grooves.
         You reveal them without removing either terrace's working line.
   - Key: activity/zephyr-heights-act-anchor-rights-balance/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The court can reopen the bridge under a toll or under the charter''s
         rescue duty. Which keeps the third line available during an ordinary crossing?
@@ -19093,15 +19093,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-act-anchor-rights-balance/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/zephyr-heights-act-anchor-rights-balance/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A rescue line cannot depend on a payment dispute without losing its stated
         purpose. Both terrace lines remain protected. Return to the independent record's
@@ -19109,23 +19109,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/zephyr-heights-act-anchor-rights-balance/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A rescue line cannot depend on a payment dispute without losing its stated
         purpose. Both terrace lines remain protected.
   - Key: activity/zephyr-heights-act-anchor-rights-balance/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Keep rescue access independent of any toll. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/zephyr-heights-act-anchor-rights-conclusion/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The anchor court can recognize both terraces. Decide whether its restored
         charter should hang at the common bed or travel in paired copies with each
@@ -19133,24 +19133,24 @@ MonoBehaviour:
         are all recorded; choose who will carry that work after your party leaves.
   - Key: activity/zephyr-heights-act-anchor-rights-conclusion/response/paired
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Require named witnesses at both ends before moving a line. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/zephyr-heights-act-anchor-rights-conclusion/response/public
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Height does not grant ownership of a shared anchor. Keep rescue access
         independent of any toll. The community preserves the complete evidence and
         its chosen public resolution.
   - Key: activity/zephyr-heights-act-anchor-rights-dispute/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The court treats the highest tower as the oldest owner. The charter''s
         equal lines and the common bed''s wear marks instead explain the bridge''s
@@ -19161,16 +19161,16 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-anchor-rights-dispute/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/zephyr-heights-act-anchor-rights-dispute/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The working grooves and charter record function. A tower's position is
         not a deed to a neighbor's crossing. Compare the original witness with the
@@ -19178,23 +19178,23 @@ MonoBehaviour:
         in the act's earlier journal entries.
   - Key: activity/zephyr-heights-act-anchor-rights-dispute/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The working grooves and charter record function. A tower's position is
         not a deed to a neighbor's crossing.
   - Key: activity/zephyr-heights-act-anchor-rights-dispute/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Height does not grant ownership of a shared anchor. The hearing must
         now respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-1/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A pilgrim's copy assigns a named witness at either end before any line
         is moved. The duty prevents a repair on one side from surprising travelers
@@ -19202,8 +19202,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-1/response/inspect
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A pilgrim''s copy assigns a named witness at either end before any line
         is moved. The duty prevents a repair on one side from surprising travelers
@@ -19211,8 +19211,8 @@ MonoBehaviour:
         at both ends before moving a line.'
   - Key: activity/zephyr-heights-act-anchor-rights-extension-2/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A pilgrim''s copy assigns a named witness at either end before any line
         is moved. The duty prevents a repair on one side from surprising travelers
@@ -19224,15 +19224,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-anchor-rights-extension-2/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The central stone shares load. Cutting a neighbor's line would contradict
         the third groove's rescue purpose.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-2/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The central stone shares
@@ -19240,22 +19240,22 @@ MonoBehaviour:
         purpose.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-2/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-2/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Require named witnesses at both ends before moving a line. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-3/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A rope inspector measures three equal grooves, but one new iron clamp
         grips both terrace lines together. The rescue line remains independent beneath
@@ -19263,23 +19263,23 @@ MonoBehaviour:
         present this new inspection; preserve its specific result for the next mechanism.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-3/response/independent
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Require named witnesses at both ends before moving a line. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/zephyr-heights-act-anchor-rights-extension-3/response/witnesses
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Height does not grant ownership of a shared anchor. The original witnesses
         present the correction with the margin preserved beside their account.
   - Key: activity/zephyr-heights-act-anchor-rights-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'Three grooves can carry two terrace lines and a rescue line. Use the
         charter to arrange a crossing that does not make one side dependent on the
@@ -19290,15 +19290,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-anchor-rights-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/zephyr-heights-act-anchor-rights-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The central stone shares load. Cutting a neighbor's line would contradict
         the third groove's rescue purpose. The independent record remains available.
@@ -19306,31 +19306,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/zephyr-heights-act-anchor-rights-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The central stone shares load. Cutting a neighbor's line would contradict
         the third groove's rescue purpose.
   - Key: activity/zephyr-heights-act-anchor-rights-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Keep both terrace lines and the mutual rescue line. The mechanism now
         follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/zephyr-heights-act-anchor-rights-record/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: An anchor charter assigns one line to each terrace and a third line to
         mutual rescue. Its diagram marks the central stone as a common load bed,
         not the private property of the highest tower.
   - Key: activity/zephyr-heights-act-anchor-rights-record/response/inspect
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: An anchor charter assigns one line to each terrace and a third line to
         mutual rescue. Its diagram marks the central stone as a common load bed,
@@ -19338,46 +19338,46 @@ MonoBehaviour:
         remain available in your journal for the mechanisms ahead.
   - Key: activity/zephyr-heights-act-anchor-rights-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-act-anchor-rights-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-act-anchor-rights-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-act-anchor-rights-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-act-anchor-rights-witness/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A monastery claims the strongest bridge anchor and asks the lower terrace
         to cut its own rope. Pilgrim wear marks show that travelers once crossed
         in both directions from a shared stone bed.
   - Key: activity/zephyr-heights-act-anchor-rights-witness/response/listen
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A monastery claims the strongest bridge anchor and asks the lower terrace
         to cut its own rope. Pilgrim wear marks show that travelers once crossed
@@ -19385,8 +19385,8 @@ MonoBehaviour:
         its source; compare it with the independent record before deciding the case.
   - Key: activity/zephyr-heights-act-garden-access-action/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A steward says the garden cannot exclude anyone because its sign is
         unchanged. The grounded companion''s route and the locked counterweight show
@@ -19399,8 +19399,8 @@ MonoBehaviour:
         or a stronger companion cannot replace that evidence.'
   - Key: activity/zephyr-heights-act-garden-access-action/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The companion shows where the climb becomes impossible. You record the
         actual route rather than assuming that a visible welcome sign creates access.
@@ -19408,8 +19408,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/zephyr-heights-act-garden-access-action/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The gardener identifies the planter's original hinge and resting shelf.
         Together you can unfold the ramp without disturbing the garden beds. You
@@ -19417,8 +19417,8 @@ MonoBehaviour:
         be heard.
   - Key: activity/zephyr-heights-act-garden-access-approach/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The monastery calls its garden open to all pilgrims, yet a grounded
         companion cannot reach the bell stair. An unused ramp is folded behind a
@@ -19430,22 +19430,22 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/zephyr-heights-act-garden-access-approach/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The companion shows where the climb becomes impossible. You record the
         actual route rather than assuming that a visible welcome sign creates access.
   - Key: activity/zephyr-heights-act-garden-access-approach/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The gardener identifies the planter's original hinge and resting shelf.
         Together you can unfold the ramp without disturbing the garden beds.
   - Key: activity/zephyr-heights-act-garden-access-balance/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The ramp now reaches the bell threshold, but a market stall blocks its
         resting shelf. Which arrangement keeps the gardener''s intended entrance
@@ -19456,15 +19456,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-garden-access-balance/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/zephyr-heights-act-garden-access-balance/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A shelf is functional access, not spare floor space. Restoring it requires
         keeping the entire approach usable. Return to the independent record's full
@@ -19472,23 +19472,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/zephyr-heights-act-garden-access-balance/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A shelf is functional access, not spare floor space. Restoring it requires
         keeping the entire approach usable.
   - Key: activity/zephyr-heights-act-garden-access-balance/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Keep the resting shelf clear as part of the route. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/zephyr-heights-act-garden-access-conclusion/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The lower door can finally match the monastery's welcome. Decide whether
         the companion should open the first shared garden lesson or choose a quiet
@@ -19497,24 +19497,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/zephyr-heights-act-garden-access-conclusion/response/paired
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Preserve the founders' varied visitors in the public garden record. Two
         independently held records preserve both the repair and the right to question
         how it is maintained.
   - Key: activity/zephyr-heights-act-garden-access-conclusion/response/public
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The unchanged sign does not prove a usable entrance. Keep the resting
         shelf clear as part of the route. The community preserves the complete evidence
         and its chosen public resolution.
   - Key: activity/zephyr-heights-act-garden-access-dispute/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A steward says the garden cannot exclude anyone because its sign is
         unchanged. The grounded companion''s route and the locked counterweight show
@@ -19525,16 +19525,16 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-garden-access-dispute/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/zephyr-heights-act-garden-access-dispute/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Inspect what a traveler can actually traverse. The folded lower section
         interrupts the route despite the words above it. Compare the original witness
@@ -19542,23 +19542,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/zephyr-heights-act-garden-access-dispute/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Inspect what a traveler can actually traverse. The folded lower section
         interrupts the route despite the words above it.
   - Key: activity/zephyr-heights-act-garden-access-dispute/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The unchanged sign does not prove a usable entrance. The hearing must
         now respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/zephyr-heights-act-garden-access-extension-1/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The founders' visitor book includes wheel-carriers and small grounded
         creatures among the first gardeners. Accessibility was part of the original
@@ -19567,8 +19567,8 @@ MonoBehaviour:
         hearing.
   - Key: activity/zephyr-heights-act-garden-access-extension-1/response/inspect
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The founders'' visitor book includes wheel-carriers and small grounded
         creatures among the first gardeners. Accessibility was part of the original
@@ -19576,8 +19576,8 @@ MonoBehaviour:
         Preserve the founders'' varied visitors in the public garden record.'
   - Key: activity/zephyr-heights-act-garden-access-extension-2/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The founders'' visitor book includes wheel-carriers and small grounded
         creatures among the first gardeners. Accessibility was part of the original
@@ -19589,15 +19589,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-garden-access-extension-2/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Opening only the top section makes the entrance look available while
         leaving the lower gap. Follow the whole approach.
   - Key: activity/zephyr-heights-act-garden-access-extension-2/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. Opening only the top section
@@ -19605,23 +19605,23 @@ MonoBehaviour:
         whole approach.
   - Key: activity/zephyr-heights-act-garden-access-extension-2/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/zephyr-heights-act-garden-access-extension-2/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Preserve the founders' varied visitors in the public garden record. The
         overlooked evidence now has a working place in the plan, rather than a decorative
         mention.
   - Key: activity/zephyr-heights-act-garden-access-extension-3/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The reopened ramp reaches the garden, but its upper latch is placed above
         the smallest traveler's reach. A loop drawn in the gardener's margin belongs
@@ -19630,23 +19630,23 @@ MonoBehaviour:
         for the next mechanism.
   - Key: activity/zephyr-heights-act-garden-access-extension-3/response/independent
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Preserve the founders' varied visitors in the public garden record. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/zephyr-heights-act-garden-access-extension-3/response/witnesses
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The unchanged sign does not prove a usable entrance. The original witnesses
         present the correction with the margin preserved beside their account.
   - Key: activity/zephyr-heights-act-garden-access-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The folded entrance has three sections. Use the gardener''s plan to
         establish a continuous approach from the lower landing through its resting
@@ -19657,15 +19657,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-garden-access-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/zephyr-heights-act-garden-access-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Opening only the top section makes the entrance look available while
         leaving the lower gap. Follow the whole approach. The independent record
@@ -19673,31 +19673,31 @@ MonoBehaviour:
         the mechanism cannot supply missing evidence.
   - Key: activity/zephyr-heights-act-garden-access-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Opening only the top section makes the entrance look available while
         leaving the lower gap. Follow the whole approach.
   - Key: activity/zephyr-heights-act-garden-access-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Unfold landing, resting shelf and upper threshold. The mechanism now
         follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/zephyr-heights-act-garden-access-record/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A gardener's plan gives the ramp a lower landing, a resting shelf and
         an upper bell threshold. The planter is a movable counterweight; locking
         it in place removes the entrance without changing the welcoming sign.
   - Key: activity/zephyr-heights-act-garden-access-record/response/inspect
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A gardener's plan gives the ramp a lower landing, a resting shelf and
         an upper bell threshold. The planter is a movable counterweight; locking
@@ -19706,46 +19706,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/zephyr-heights-act-garden-access-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-act-garden-access-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-act-garden-access-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-act-garden-access-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-act-garden-access-witness/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The monastery calls its garden open to all pilgrims, yet a grounded companion
         cannot reach the bell stair. An unused ramp is folded behind a planter bearing
         the founders' open-door mark.
   - Key: activity/zephyr-heights-act-garden-access-witness/response/listen
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The monastery calls its garden open to all pilgrims, yet a grounded companion
         cannot reach the bell stair. An unused ramp is folded behind a planter bearing
@@ -19753,8 +19753,8 @@ MonoBehaviour:
         compare it with the independent record before deciding the case.
   - Key: activity/zephyr-heights-act-weather-record-action/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A bell apprentice is accused of sending a false warning. The locked
         vane and the orchard flags show that the clear signal, not the apprentice''s
@@ -19767,8 +19767,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/zephyr-heights-act-weather-record-action/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The tower keeper reveals the locking pin and preserves the festival label.
         Removing the pin restores an instrument rather than demanding a change in
@@ -19776,8 +19776,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/zephyr-heights-act-weather-record-action/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The orchard keeper records the lower vane beside the strained flags.
         Its independent reading gives the bellwright a second witness to compare.
@@ -19785,8 +19785,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/zephyr-heights-act-weather-record-approach/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The sky bells ring a calm-weather message while a sheltered orchard''s
         flags strain sideways. The bellwright''s record uses a tower vane that was
@@ -19798,23 +19798,23 @@ MonoBehaviour:
         their evidence determines the assistance you can later use.'
   - Key: activity/zephyr-heights-act-weather-record-approach/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The tower keeper reveals the locking pin and preserves the festival label.
         Removing the pin restores an instrument rather than demanding a change in
         the weather.
   - Key: activity/zephyr-heights-act-weather-record-approach/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The orchard keeper records the lower vane beside the strained flags.
         Its independent reading gives the bellwright a second witness to compare.
   - Key: activity/zephyr-heights-act-weather-record-balance/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The two working vanes disagree because one remains sheltered by a new
         banner. What should the bellwright do before using their agreement as proof?
@@ -19825,15 +19825,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-act-weather-record-balance/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/zephyr-heights-act-weather-record-balance/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Agreement is meaningful only when each vane can measure freely. The banner
         is a correctable local condition. Return to the independent record's full
@@ -19841,23 +19841,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/zephyr-heights-act-weather-record-balance/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Agreement is meaningful only when each vane can measure freely. The banner
         is a correctable local condition.
   - Key: activity/zephyr-heights-act-weather-record-balance/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Remove the obstruction and inspect both instruments. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/zephyr-heights-act-weather-record-conclusion/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bells can speak from working evidence. Decide whether the apprentice
         should teach the new comparison lesson or share it with the festival keepers
@@ -19866,24 +19866,24 @@ MonoBehaviour:
         your party leaves.
   - Key: activity/zephyr-heights-act-weather-record-conclusion/response/paired
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Record the readings and the person who cleared the signal. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/zephyr-heights-act-weather-record-conclusion/response/public
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The clear signal relied on a locked display instrument. Remove the obstruction
         and inspect both instruments. The community preserves the complete evidence
         and its chosen public resolution.
   - Key: activity/zephyr-heights-act-weather-record-dispute/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'A bell apprentice is accused of sending a false warning. The locked
         vane and the orchard flags show that the clear signal, not the apprentice''s
@@ -19894,16 +19894,16 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-weather-record-dispute/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/zephyr-heights-act-weather-record-dispute/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A calm message can be wrong. Check the independence of its measurements
         instead of punishing the person who questioned it. Compare the original witness
@@ -19911,23 +19911,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/zephyr-heights-act-weather-record-dispute/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A calm message can be wrong. Check the independence of its measurements
         instead of punishing the person who questioned it.
   - Key: activity/zephyr-heights-act-weather-record-dispute/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The clear signal relied on a locked display instrument. The hearing must
         now respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/zephyr-heights-act-weather-record-extension-1/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The weather book's margin requires a record of who cleared a signal and
         which readings they used. It preserves uncertainty rather than pretending
@@ -19935,8 +19935,8 @@ MonoBehaviour:
         first conclusion must be preserved; inspect it before the final hearing.
   - Key: activity/zephyr-heights-act-weather-record-extension-1/response/inspect
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The weather book''s margin requires a record of who cleared a signal
         and which readings they used. It preserves uncertainty rather than pretending
@@ -19944,8 +19944,8 @@ MonoBehaviour:
         the readings and the person who cleared the signal.'
   - Key: activity/zephyr-heights-act-weather-record-extension-2/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The weather book''s margin requires a record of who cleared a signal
         and which readings they used. It preserves uncertainty rather than pretending
@@ -19957,37 +19957,37 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-weather-record-extension-2/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The festival vane can remain part of the celebration if it is no longer
         treated as an independent instrument.
   - Key: activity/zephyr-heights-act-weather-record-extension-2/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The festival vane can remain
         part of the celebration if it is no longer treated as an independent instrument.
   - Key: activity/zephyr-heights-act-weather-record-extension-2/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/zephyr-heights-act-weather-record-extension-2/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Record the readings and the person who cleared the signal. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/zephyr-heights-act-weather-record-extension-3/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A bell apprentice turns both vanes by hand and finds that the tower dial
         moves twice as far for the same turn. Its replacement gear has twice the
@@ -19996,23 +19996,23 @@ MonoBehaviour:
         its specific result for the next mechanism.
   - Key: activity/zephyr-heights-act-weather-record-extension-3/response/independent
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Record the readings and the person who cleared the signal. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/zephyr-heights-act-weather-record-extension-3/response/witnesses
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The clear signal relied on a locked display instrument. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/zephyr-heights-act-weather-record-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The bell panel accepts one fixed display reading or two independent
         working readings. Follow the weather book before clearing the signal across
@@ -20023,15 +20023,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-act-weather-record-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/zephyr-heights-act-weather-record-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The festival vane can remain part of the celebration if it is no longer
         treated as an independent instrument. The independent record remains available.
@@ -20039,31 +20039,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/zephyr-heights-act-weather-record-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The festival vane can remain part of the celebration if it is no longer
         treated as an independent instrument.
   - Key: activity/zephyr-heights-act-weather-record-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare two working vanes and label the display. The mechanism now follows
         the recorded condition; a keeper's practical trial can test that it remains
         safe under pressure.
   - Key: activity/zephyr-heights-act-weather-record-record/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The old weather book requires two independent vanes before a bell signal
         is cleared. A fixed festival vane must be labeled display-only, and silence
         means inspect the readings rather than wait for a real storm to end.
   - Key: activity/zephyr-heights-act-weather-record-record/response/inspect
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The old weather book requires two independent vanes before a bell signal
         is cleared. A fixed festival vane must be labeled display-only, and silence
@@ -20072,46 +20072,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/zephyr-heights-act-weather-record-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-act-weather-record-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-act-weather-record-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-act-weather-record-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-act-weather-record-witness/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The sky bells ring a calm-weather message while a sheltered orchard's
         flags strain sideways. The bellwright's record uses a tower vane that was
         locked for a festival, not the lower garden's working vane.
   - Key: activity/zephyr-heights-act-weather-record-witness/response/listen
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The sky bells ring a calm-weather message while a sheltered orchard's
         flags strain sideways. The bellwright's record uses a tower vane that was
@@ -20120,23 +20120,23 @@ MonoBehaviour:
         deciding the case.
   - Key: activity/zephyr-heights-bell-history-evidence/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A small bell has no striker. Its inscription says it rings when a neighboring
         bell answers through a hollow bridge beam.
   - Key: activity/zephyr-heights-bell-history-evidence/response/preserve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A small bell has no striker. Its inscription says it rings when a neighboring
         bell answers through a hollow bridge beam. This observation is now recorded
         for the investigation.
   - Key: activity/zephyr-heights-bell-history-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'What restores the small bell''s intended voice?
 
@@ -20145,37 +20145,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/zephyr-heights-bell-history-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/zephyr-heights-bell-history-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Adding a heavy striker would hide the old design. Look for the neighbor
         in its inscription. Compare the recorded observation with the claim. You
         may review the evidence and try again without losing an item or reward.
   - Key: activity/zephyr-heights-bell-history-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Adding a heavy striker would hide the old design. Look for the neighbor
         in its inscription.
   - Key: activity/zephyr-heights-bell-history-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Align it with the answering bridge beam. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/zephyr-heights-bell-history-resolution/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -20190,142 +20190,142 @@ MonoBehaviour:
         one as evidence.'
   - Key: activity/zephyr-heights-bell-history-resolution/response/community
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Restore the answering beam; both bells are named together in the monastery
         record.
   - Key: activity/zephyr-heights-bell-history-resolution/response/custodians
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Move the small bell beside the bridge's surviving hollow beam and preserve
         the broken one as evidence.
   - Key: activity/zephyr-heights-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-courier-testimony-evidence/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A courier is blamed for a missing medicine letter. The delivery knot
         is intact, but a bell tower's address was repainted after the parcel left.
   - Key: activity/zephyr-heights-courier-testimony-evidence/response/preserve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A courier is blamed for a missing medicine letter. The delivery knot
         is intact, but a bell tower's address was repainted after the parcel left.
         This observation is now recorded for the investigation.
   - Key: activity/zephyr-heights-courier-testimony-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'Which evidence explains the failed delivery without inventing a thief?
 
@@ -20335,37 +20335,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-courier-testimony-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/zephyr-heights-courier-testimony-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: An intact seal does not prove arrival; check whether the destination
         changed. Compare the recorded observation with the claim. You may review
         the evidence and try again without losing an item or reward.
   - Key: activity/zephyr-heights-courier-testimony-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: An intact seal does not prove arrival; check whether the destination
         changed.
   - Key: activity/zephyr-heights-courier-testimony-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the old address with the intact knot. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/zephyr-heights-courier-testimony-resolution/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -20380,52 +20380,52 @@ MonoBehaviour:
         record.'
   - Key: activity/zephyr-heights-courier-testimony-resolution/response/community
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Deliver the letter with the old and new addresses recorded; the tower
         keeps a forwarding ledger.
   - Key: activity/zephyr-heights-courier-testimony-resolution/response/custodians
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Ask the tower to collect the medicine with a public correction to the
         courier's record.
   - Key: activity/zephyr-heights-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/zephyr-heights-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/zephyr-heights-legendary-invitation/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'At the Gale Belfry one rope pulls alone and a second distributes its
         weight across two terraces. Which arrangement expresses the organ''s promise?
@@ -20436,100 +20436,100 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-legendary-invitation/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/zephyr-heights-legendary-invitation/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The pilgrim's vow says each rope carries another. Pulling harder on one
         anchor repeats the old failure. The guardian responds to the realm's promise,
         not possession of a rare object. Review the trace and try another invitation.
   - Key: activity/zephyr-heights-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The pilgrim's vow says each rope carries another. Pulling harder on one
         anchor repeats the old failure.
   - Key: activity/zephyr-heights-legendary-invitation/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/zephyr-heights-legendary-resolution/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/zephyr-heights-legendary-resolution/response/record
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Zephyr Heights adds a living witness to its restored promise. The guardian's
         refuge remains part of the realm, not a prize removed from its history.
   - Key: activity/zephyr-heights-legendary-trace/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of The Wind Organ's Promise. Trace the promise your journey restored, or
         inspect the keeper's surviving records if this road predates your new journal.
   - Key: activity/zephyr-heights-legendary-trace/response/records
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: You record anchor, bridge, bell. Wind vanes respond to deliberate turns;
         there is no weather timer or narrow timing window. The keeper identifies
         the hidden guardian's refuge without inventing choices you never made.
   - Key: activity/zephyr-heights-legendary-trace/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The rope pilgrims teach you a paired knot. It lets two terraces share
         the strain when the organ draws its strongest breath. The hidden guardian
         recognizes the care recorded on that road.
   - Key: activity/zephyr-heights-legendary-trace/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bellwrights lend a resonant brace. It holds the organ's last pipe
         steady while the neighboring terrace crosses. The hidden guardian recognizes
         the care recorded on that road.
   - Key: activity/zephyr-heights-lower-gardens-evidence/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A flightless companion waits beneath an aerial gate. An old gardener's
         plan shows a ramp hidden behind a folded hanging bed.
   - Key: activity/zephyr-heights-lower-gardens-evidence/response/preserve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A flightless companion waits beneath an aerial gate. An old gardener's
         plan shows a ramp hidden behind a folded hanging bed. This observation is
         now recorded for the investigation.
   - Key: activity/zephyr-heights-lower-gardens-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'Which route lets the companion enter without requiring it to fly?
 
@@ -20539,37 +20539,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-lower-gardens-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/zephyr-heights-lower-gardens-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The missing ability is not the problem; the garden already contains an
         accessible route. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/zephyr-heights-lower-gardens-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The missing ability is not the problem; the garden already contains an
         accessible route.
   - Key: activity/zephyr-heights-lower-gardens-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Unfold the gardener's ramp. The evidence supports this route; the investigation
         can reach a resolution.
   - Key: activity/zephyr-heights-lower-gardens-resolution/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -20584,59 +20584,59 @@ MonoBehaviour:
         ascent.'
   - Key: activity/zephyr-heights-lower-gardens-resolution/response/community
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Restore the ramp as a public entrance; the gardeners keep it open for
         every grounded traveler.
   - Key: activity/zephyr-heights-lower-gardens-resolution/response/custodians
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Extend the lower garden toward the companion and mark the ramp for a
         later shared ascent.
   - Key: activity/zephyr-heights-main-1/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Three organ pipes bear the marks of anchor, bridge and bell. A pilgrim's
         rubbing explains that the anchor steadies the terrace, the bridge carries
         its neighbor and only then can the bell safely call across the heights.
   - Key: activity/zephyr-heights-main-1/response/record
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: You record anchor, bridge, bell. Wind vanes respond to deliberate turns;
         there is no weather timer or narrow timing window.
   - Key: activity/zephyr-heights-main-2/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A monastery terrace drifts away from a garden island. You can establish
         the lower rope anchors or repair the upper bell framework first; each group
         offers a different way to carry the organ's final note.
   - Key: activity/zephyr-heights-main-2/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The rope pilgrims teach you a paired knot. It lets two terraces share
         the strain when the organ draws its strongest breath.
   - Key: activity/zephyr-heights-main-2/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bellwrights lend a resonant brace. It holds the organ's last pipe
         steady while the neighboring terrace crosses.
   - Key: activity/zephyr-heights-main-3/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'Turn the organ vanes to send breath through three marked pipes. Which
         order prevents the bell''s call from pulling apart an unanchored bridge?
@@ -20647,60 +20647,60 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-main-3/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bridge needs a stable terrace on either side. Read the pilgrim's
         marks from foundation to voice.
   - Key: activity/zephyr-heights-main-3/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A bell is the invitation after safety is restored. It cannot substitute
         for the first anchor. The bridge needs a stable terrace on either side. Read
         the pilgrim's marks from foundation to voice.
   - Key: activity/zephyr-heights-main-3/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A bell is the invitation after safety is restored. It cannot substitute
         for the first anchor.
   - Key: activity/zephyr-heights-main-3/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The organ's first chord steadies the lower spans. A previously broken
         loop now has a safe return crossing.
   - Key: activity/zephyr-heights-main-4/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The final pipe shakes as two terraces pull against one another. Apply
         the paired knot or resonant brace earned on your chosen route.
   - Key: activity/zephyr-heights-main-4/response/route-a
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The rope pilgrims teach you a paired knot. It lets two terraces share
         the strain when the organ draws its strongest breath. The second community
         now receives the same care.
   - Key: activity/zephyr-heights-main-4/response/route-b
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bellwrights lend a resonant brace. It holds the organ's last pipe
         steady while the neighboring terrace crosses. The first community now shares
         its aid with its neighbor.
   - Key: activity/zephyr-heights-main-5/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'At the Gale Belfry one rope pulls alone and a second distributes its
         weight across two terraces. Which arrangement expresses the organ''s promise?
@@ -20711,82 +20711,82 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-main-5/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/zephyr-heights-main-5/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The pilgrim's vow says each rope carries another. Pulling harder on one
         anchor repeats the old failure. The evidence remains in your journal. Review
         the first promise and try another arrangement; nothing has been spent.
   - Key: activity/zephyr-heights-main-5/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The pilgrim's vow says each rope carries another. Pulling harder on one
         anchor repeats the old failure.
   - Key: activity/zephyr-heights-main-5/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The sky bells ring over stable bridges. Sora hears both islands answer,
         and the guardian's road opens to a restored community.
   - Key: activity/zephyr-heights-route-a/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The rope pilgrims teach you a paired knot. It lets two terraces share
         the strain when the organ draws its strongest breath. Investigate the route's
         evidence here before returning to resolve the shared mechanism.
   - Key: activity/zephyr-heights-route-a/response/witness
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The rope pilgrims teach you a paired knot. It lets two terraces share
         the strain when the organ draws its strongest breath.
   - Key: activity/zephyr-heights-route-b/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bellwrights lend a resonant brace. It holds the organ's last pipe
         steady while the neighboring terrace crosses. Investigate the route's evidence
         here before returning to resolve the shared mechanism.
   - Key: activity/zephyr-heights-route-b/response/witness
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The bellwrights lend a resonant brace. It holds the organ's last pipe
         steady while the neighboring terrace crosses.
   - Key: activity/zephyr-heights-wind-sails-evidence/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Two practice sails pull opposite ways. Their knots use identical strength,
         but one vane points at the wind's source and the other at its destination.
   - Key: activity/zephyr-heights-wind-sails-evidence/response/preserve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Two practice sails pull opposite ways. Their knots use identical strength,
         but one vane points at the wind's source and the other at its destination.
         This observation is now recorded for the investigation.
   - Key: activity/zephyr-heights-wind-sails-mechanism/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'Which adjustment lets the training sails share the load?
 
@@ -20796,36 +20796,36 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/zephyr-heights-wind-sails-mechanism/response/force
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/zephyr-heights-wind-sails-mechanism/response/hint
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: More force would tighten the disagreement. Compare direction before strength.
         Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/zephyr-heights-wind-sails-mechanism/response/reverse
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: More force would tighten the disagreement. Compare direction before strength.
   - Key: activity/zephyr-heights-wind-sails-mechanism/response/solve
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Align both vanes toward the same source. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/zephyr-heights-wind-sails-resolution/prompt
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -20840,15 +20840,15 @@ MonoBehaviour:
         knot.'
   - Key: activity/zephyr-heights-wind-sails-resolution/response/community
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Set a cooperative sail exercise; the pilgrims keep its instructions beside
         the practice bridge.
   - Key: activity/zephyr-heights-wind-sails-resolution/response/custodians
     Lines:
-    - Speaker: Sora
-      Portrait: {fileID: 0}
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Turn one sail into a sheltered signal flag and use the other to teach
         the shared-load knot.
@@ -22320,8 +22320,8 @@ MonoBehaviour:
       Text: Follow the lantern road to Tideglass Coast.
   - Key: node/zephyr-heights/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Nim, Wind Trainer
+      Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Sora invites a stronger, fair rematch built around A controller taxes
         repeated attacks. Vary your actions and preserve enough uses to finish after
@@ -22347,8 +22347,8 @@ MonoBehaviour:
         floor.
   - Key: node/zephyr-heights/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Aren, Aerie Sentinel
+      Portrait: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of The Wind Organ's Promise. A fast
         pressure pattern leaves a short recovery opening. Read the visible turn state
@@ -22365,48 +22365,48 @@ MonoBehaviour:
         without replacing its training.
   - Key: node/zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Taren, Sky Racer
+      Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Taren, Sky Racer
+      Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Taren, Sky Racer
+      Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
@@ -22421,7 +22421,7 @@ MonoBehaviour:
   - Key: node/zephyr-heights/keeper/base
     Lines:
     - Speaker: Sora, Bell Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: The sky bells have fallen silent. Without their call, the floating terraces
         drift apart. Follow the pilgrim bridges, listen at the wind organ and ask
@@ -22429,7 +22429,7 @@ MonoBehaviour:
   - Key: node/zephyr-heights/lorekeeper/base
     Lines:
     - Speaker: Sora, Bell Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: A bridge holds because each rope carries another. So it is with our companions.
         The wind organ remembers that vow; take its song to the guardian above the
@@ -22442,22 +22442,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/zephyr-heights/sentinel/base
     Lines:
-    - Speaker: Aerie Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Aren, Aerie Sentinel
+      Portrait: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/zephyr-heights/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Taren, Sky Racer
+      Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/zephyr-heights/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Zephyr Heights
-      Portrait: {fileID: 0}
+    - Speaker: Ilyan, Cloud Cartographer
+      Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22633,7 +22633,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Sora, Bell Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
     Expressions: []
   - Name: Sporecrown Guardian
     Portrait: {fileID: 0}
@@ -22706,4 +22706,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Kova, Forge Trainer
     Portrait: {fileID: -1532323296, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Expressions: []
+  - Name: Taren, Sky Racer
+    Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
+    Expressions: []
+  - Name: Ilyan, Cloud Cartographer
+    Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Expressions: []
+  - Name: Pella, Sky Gardener
+    Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Expressions: []
+  - Name: Aren, Aerie Sentinel
+    Portrait: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Expressions: []
+  - Name: Nim, Wind Trainer
+    Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Expressions: []
