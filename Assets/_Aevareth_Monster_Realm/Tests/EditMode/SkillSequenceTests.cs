@@ -15,6 +15,128 @@ namespace Aevareth.Tests.EditMode
     {
         [TestCase(false)]
         [TestCase(true)]
+        public void NeutralSpriteChannelsPreserveUniformScaleFramesAndAuthoredTint(bool missingLegacyCurves)
+        {
+            WithSpriteTrack((score, track, image) =>
+            {
+                var authored = new Color(.4f, .6f, .8f, .5f);
+                image.color = authored;
+                image.preserveAspect = false;
+                track.Scale = AnimationCurve.Linear(0, 1, 1, 2);
+                if (missingLegacyCurves) track.Rotation = track.ScaleX = track.ScaleY = null;
+                score.Sample(new Vector2(200, 800), new Vector2(800, 1200), .5f, 2, .3f, .7f, false, false);
+                Assert.That(image.enabled, Is.True);
+                Assert.That(image.sprite, Is.SameAs(track.Frames[1]));
+                Assert.That(image.rectTransform.localScale, Is.EqualTo(Vector3.one * 1.5f));
+                Assert.That(Quaternion.Angle(image.rectTransform.localRotation, Quaternion.identity), Is.LessThan(.001f));
+                AssertColor(image.color, new Color(authored.r, authored.g, authored.b, authored.a * .5f));
+                Assert.That(image.preserveAspect, Is.False, "Sampling preserves the authored aspect setting.");
+                score.Sample(new Vector2(200, 800), new Vector2(800, 1200), 1, 2, .3f, .7f, false, false);
+                Assert.That(image.enabled, Is.False, "Extra channels do not extend the track lifetime.");
+                score.ResetEffect();
+                AssertColor(image.color, authored);
+            });
+        }
+
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(true, true)]
+        public void SpriteStretchAndRotationMirrorAndReducedMotionUsesTheirInitialValues(bool reversed, bool aim)
+        {
+            WithSpriteTrack((score, track, image) =>
+            {
+                float direction = reversed ? -1 : 1;
+                Vector2 from = reversed ? new Vector2(800, 1200) : new Vector2(200, 800);
+                Vector2 to = reversed ? new Vector2(200, 800) : new Vector2(800, 1200);
+                track.Aim = aim;
+                track.Anchor = SkillAuthoredSequence.Anchor.Projectile;
+                track.Scale = AnimationCurve.Linear(0, 2, 1, 2);
+                track.ScaleX = AnimationCurve.Linear(0, 1, 1, 2);
+                track.ScaleY = AnimationCurve.Linear(0, 1, 1, .5f);
+                track.Rotation = AnimationCurve.Linear(0, 10, 1, 50);
+                score.Sample(from, to, .5f, 2, .3f, .7f, false, false);
+                Assert.That(Vector3.Distance(image.rectTransform.localScale, new Vector3(aim ? 3 : 3 * direction, 1.5f, 2)), Is.LessThan(.001f));
+                float bearing = aim ? Mathf.Atan2(to.y - from.y, to.x - from.x) * Mathf.Rad2Deg : 0;
+                Assert.That(Quaternion.Angle(image.rectTransform.localRotation,
+                    Quaternion.Euler(0, 0, bearing + 30 * direction)), Is.LessThan(.1f));
+
+                score.Sample(from, to, .75f, 2, .3f, .7f, true, true);
+                Assert.That(Vector3.Distance(image.rectTransform.localScale, new Vector3(aim ? 2 : 2 * direction, 2, 2)), Is.LessThan(.001f));
+                Assert.That(Quaternion.Angle(image.rectTransform.localRotation,
+                    Quaternion.Euler(0, 0, bearing + 10 * direction)), Is.LessThan(.1f));
+                Assert.That(image.sprite, Is.SameAs(track.Frames[1]), "Quiet motion retains the authored frame sequence.");
+                Assert.That(image.color.a, Is.EqualTo(.25f * .45f).Within(.00001f));
+            });
+        }
+
+        [Test] public void SpriteGradientNeverAccumulatesTintAndRestoresAuthoredColorAcrossExplicitResetAndReuse()
+        {
+            WithSpriteTrack((score, track, image) =>
+            {
+                var authored = new Color(.8f, .6f, .4f, .75f);
+                image.color = authored;
+                track.ColorOverLife = new Gradient();
+                track.ColorOverLife.SetKeys(new[]
+                {
+                    new GradientColorKey(new Color(1, .5f, .25f), 0),
+                    new GradientColorKey(new Color(.25f, 1, 1), 1)
+                }, new[] { new GradientAlphaKey(.8f, 0), new GradientAlphaKey(.4f, 1) });
+                Vector2 from = new Vector2(200, 800), to = new Vector2(800, 1200);
+                Color expected = authored * track.ColorOverLife.Evaluate(.5f); expected.a *= .5f;
+                for (int sample = 0; sample < 5; sample++)
+                {
+                    score.Sample(from, to, .5f, 2, .3f, .7f, false, false);
+                    AssertColor(image.color, expected);
+                }
+                score.Sample(from, to, .75f, 2, .3f, .7f, false, false);
+                score.Sample(from, to, .5f, 2, .3f, .7f, true, true);
+                expected.a *= .45f;
+                AssertColor(image.color, expected, "Scrubbing and accessibility changes resample the original tint.");
+                score.ResetEffect();
+                AssertColor(image.color, authored);
+                Assert.That(image.enabled, Is.False);
+
+                authored = new Color(.2f, .4f, .7f, .6f);
+                image.color = authored;
+                score.Sample(from, to, .5f, 2, .3f, .7f, false, false);
+                expected = authored * track.ColorOverLife.Evaluate(.5f); expected.a *= .5f;
+                AssertColor(image.color, expected, "A new use captures the current authored tint.");
+                score.ResetEffect();
+                AssertColor(image.color, authored);
+                Assert.That(image.enabled, Is.False);
+            });
+        }
+
+        private static void WithSpriteTrack(Action<SkillAuthoredSequence, SkillAuthoredSequence.SpriteTrack, Image> inspect)
+        {
+            var root = new GameObject("Sprite channels", typeof(RectTransform), typeof(SkillAuthoredSequence));
+            var texture = new Texture2D(8, 8);
+            var first = Sprite.Create(texture, new Rect(0, 0, 4, 8), Vector2.one * .5f);
+            var second = Sprite.Create(texture, new Rect(4, 0, 4, 8), Vector2.one * .5f);
+            try
+            {
+                ((RectTransform)root.transform).sizeDelta = new Vector2(1080, 1920);
+                var image = new GameObject("Authored sprite", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                image.transform.SetParent(root.transform, false);
+                var score = root.GetComponent<SkillAuthoredSequence>();
+                var track = new SkillAuthoredSequence.SpriteTrack { Image = image, Frames = new[] { first, second }, FramesPerSecond = 1 };
+                score.Sprites = new[] { track };
+                inspect(score, track, image);
+            }
+            finally { Object.DestroyImmediate(root); Object.DestroyImmediate(first); Object.DestroyImmediate(second); Object.DestroyImmediate(texture); }
+        }
+
+        private static void AssertColor(Color actual, Color expected, string message = null)
+        {
+            Assert.That(actual.r, Is.EqualTo(expected.r).Within(.00001f), message);
+            Assert.That(actual.g, Is.EqualTo(expected.g).Within(.00001f), message);
+            Assert.That(actual.b, Is.EqualTo(expected.b).Within(.00001f), message);
+            Assert.That(actual.a, Is.EqualTo(expected.a).Within(.00001f), message);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
         public void AuthoredProjectileArcPinsBothEndpointsAndMirrorsWithoutChangingHeight(bool reversed)
         {
             var root = new GameObject("Trajectory", typeof(RectTransform), typeof(SkillAuthoredSequence));
@@ -83,6 +205,54 @@ namespace Aevareth.Tests.EditMode
                     from + new Vector2(20 * direction, 0)), Is.LessThan(.001f), "Quiet presentation does not apply caster motion.");
             }
             finally { Object.DestroyImmediate(root); Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture); }
+        }
+
+        [Test] public void ProjectileParticlesInCustomSpaceRemainBehindTheirMovingEmitterAndResetClearsThem()
+        {
+            var root = new GameObject("Projectile wake", typeof(RectTransform), typeof(SkillAuthoredSequence));
+            try
+            {
+                ((RectTransform)root.transform).sizeDelta = new Vector2(1080, 1920);
+                var score = root.GetComponent<SkillAuthoredSequence>();
+                var emitter = new GameObject("One stationary wake particle");
+                emitter.transform.SetParent(root.transform, false);
+                var system = emitter.AddComponent<ParticleSystem>();
+                system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                var main = system.main;
+                main.playOnAwake = false; main.loop = false; main.duration = 1;
+                main.startLifetime = 10; main.startSpeed = 0; main.startSize = 1;
+                main.gravityModifier = 0; main.maxParticles = 4;
+                main.simulationSpace = ParticleSystemSimulationSpace.Custom;
+                main.customSimulationSpace = score.transform;
+                var shape = system.shape; shape.enabled = false;
+                var emission = system.emission;
+                emission.enabled = true; emission.rateOverTime = 0; emission.rateOverDistance = 0;
+                emission.SetBursts(new[] { new ParticleSystem.Burst(0, (short)1) });
+                system.useAutoRandomSeed = false; system.randomSeed = 41;
+                score.Particles = new[]
+                {
+                    new SkillAuthoredSequence.ParticleTrack
+                    { System = system, Anchor = SkillAuthoredSequence.Anchor.Projectile, Start = 0, End = 1 }
+                };
+                var particles = new ParticleSystem.Particle[4];
+                Vector2 from = new Vector2(200, 800), to = new Vector2(800, 1200);
+                score.Sample(from, to, .2f, 1, .2f, .8f, false, false);
+                Assert.That(system.GetParticles(particles), Is.EqualTo(1));
+                Vector3 emittedAt = main.customSimulationSpace.TransformPoint(particles[0].position);
+                Assert.That(Vector3.Distance(emittedAt, emitter.transform.position), Is.LessThan(.01f));
+
+                score.Sample(from, to, .5f, 1, .2f, .8f, false, false);
+                Assert.That(system.GetParticles(particles), Is.EqualTo(1));
+                Vector3 retainedAt = main.customSimulationSpace.TransformPoint(particles[0].position);
+                Assert.That(Vector3.Distance(retainedAt, emittedAt), Is.LessThan(.01f),
+                    "A zero-speed particle stays at its emission point in the effect root.");
+                Assert.That(Vector3.Distance(emitter.transform.position, retainedAt), Is.GreaterThan(300),
+                    "The projectile has advanced while its earlier wake remains behind.");
+                score.ResetEffect();
+                Assert.That(system.particleCount, Is.Zero);
+                Assert.That(system.isStopped, Is.True);
+            }
+            finally { Object.DestroyImmediate(root); }
         }
 
         [Test] public void SimultaneousCasterAndTargetLiftKeepBothShadowsGroundedAndResetWithoutDrift()

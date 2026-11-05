@@ -46,6 +46,40 @@ namespace Aevareth.Tests.PlayMode
             Object.DestroyImmediate(_root); Object.DestroyImmediate(_catalog); Object.DestroyImmediate(_sprite); Object.DestroyImmediate(_texture);
         }
 
+        [UnityTest] public IEnumerator AuthoredSpriteTintRestoresOnDisableAndRecapturesAfterReenable()
+        {
+            var effect = Rect("Pooled authored effect", _arena);
+            effect.sizeDelta = new Vector2(1080, 1920);
+            var score = effect.gameObject.AddComponent<SkillAuthoredSequence>();
+            var image = Rect("Tinted illustrated layer", effect).gameObject.AddComponent<Image>();
+            var gradient = new Gradient();
+            gradient.SetKeys(new[]
+            {
+                new GradientColorKey(new Color(1, .5f, .25f), 0),
+                new GradientColorKey(new Color(.25f, 1, 1), 1)
+            }, new[] { new GradientAlphaKey(.8f, 0), new GradientAlphaKey(.4f, 1) });
+            score.Sprites = new[]
+            {
+                new SkillAuthoredSequence.SpriteTrack { Image = image, Frames = new[] { _sprite }, ColorOverLife = gradient }
+            };
+            foreach (Color authored in new[] { new Color(.8f, .6f, .4f, .75f), new Color(.2f, .4f, .7f, .6f) })
+            {
+                image.color = authored;
+                effect.gameObject.SetActive(true);
+                yield return null;
+                score.Sample(new Vector2(200, 800), new Vector2(800, 1200), .5f, 2, .3f, .7f, false, false);
+                Color expected = authored * gradient.Evaluate(.5f); expected.a *= .5f;
+                for (int channel = 0; channel < 4; channel++)
+                    Assert.That(image.color[channel], Is.EqualTo(expected[channel]).Within(.00001f));
+                Assert.That(image.enabled, Is.True);
+
+                effect.gameObject.SetActive(false);
+                yield return null;
+                Assert.That(image.color, Is.EqualTo(authored), "Native OnDisable restores the saved Image tint before pooling.");
+                Assert.That(image.enabled, Is.False);
+            }
+        }
+
         private SkillAuthoredSequence ConfigureMotionScore(float cameraStrength)
         {
             var prototype = _catalog.Find(_skill.Id);

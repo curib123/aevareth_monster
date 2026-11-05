@@ -23,7 +23,36 @@ namespace Aevareth.UI
             public float FramesPerSecond = 12;
             public bool Loop, Aim;
             public AnimationCurve Scale = AnimationCurve.Linear(0, 1, 1, 1);
+            [Tooltip("Additional local X/Y stretch, multiplied by Scale. Reduced motion keeps the initial values.")]
+            public AnimationCurve ScaleX = AnimationCurve.Linear(0, 1, 1, 1);
+            public AnimationCurve ScaleY = AnimationCurve.Linear(0, 1, 1, 1);
+            [Tooltip("Degrees added to the aiming angle, mirrored with the caster. Reduced motion keeps the initial angle.")]
+            public AnimationCurve Rotation = AnimationCurve.Linear(0, 0, 1, 0);
+            [Tooltip("Optional tint multiplied by the authored Image color. No gradient preserves that color.")]
+            public Gradient ColorOverLife;
             public AnimationCurve Opacity = AnimationCurve.Linear(0, 1, 1, 0);
+
+            [NonSerialized] private Image _sampledImage;
+            [NonSerialized] private Color _authoredColor;
+
+            internal void SampleColor(float age, bool softFlash)
+            {
+                if (_sampledImage != Image)
+                {
+                    RestoreColor();
+                    _sampledImage = Image;
+                    _authoredColor = Image.color;
+                }
+                Color tint = _authoredColor * (ColorOverLife != null ? ColorOverLife.Evaluate(age) : Color.white);
+                tint.a *= Mathf.Clamp01(Opacity.Evaluate(age)) * (softFlash ? .45f : 1);
+                Image.color = tint;
+            }
+
+            internal void RestoreColor()
+            {
+                if (_sampledImage != null) _sampledImage.color = _authoredColor;
+                _sampledImage = null;
+            }
         }
 
         [Serializable]
@@ -118,8 +147,11 @@ namespace Aevareth.UI
                 var rect = track.Image.rectTransform;
                 rect.anchoredPosition = Local(point);
                 rect.sizeDelta = Vector2.Scale(track.Size, _rect.rect.size / new Vector2(1080, 1920));
-                rect.localScale = Vector3.one * Mathf.Max(0, track.Scale.Evaluate(age));
-                if (!track.Aim) rect.localScale = Vector3.Scale(rect.localScale, new Vector3(direction, 1, 1));
+                float motionAge = reduced ? 0 : age;
+                float scale = Mathf.Max(0, track.Scale.Evaluate(age));
+                float scaleX = Mathf.Max(0, track.ScaleX?.Evaluate(motionAge) ?? 1);
+                float scaleY = Mathf.Max(0, track.ScaleY?.Evaluate(motionAge) ?? 1);
+                rect.localScale = new Vector3(scale * scaleX * (track.Aim ? 1 : direction), scale * scaleY, scale);
                 Vector2 aim = to - from;
                 if (track.Aim && track.Anchor == Anchor.Projectile && time >= release)
                 {
@@ -128,10 +160,9 @@ namespace Aevareth.UI
                     if (aim.sqrMagnitude < .000001f) aim = to - launch;
                 }
                 float angle = track.Aim ? Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg : 0;
+                angle += (track.Rotation?.Evaluate(motionAge) ?? 0) * direction;
                 rect.localRotation = Quaternion.Euler(0, 0, angle);
-                var tint = track.Image.color;
-                tint.a = Mathf.Clamp01(track.Opacity.Evaluate(age)) * (softFlash ? .45f : 1);
-                track.Image.color = tint;
+                track.SampleColor(age, softFlash);
             }
             foreach (var track in Particles)
             {
@@ -156,7 +187,11 @@ namespace Aevareth.UI
             _previousTime = -1;
             _strikeDelta = _pivotToCenter = Vector2.zero;
             _facing = 0;
-            foreach (var track in Sprites) if (track.Image != null) track.Image.enabled = false;
+            foreach (var track in Sprites)
+            {
+                if (track.Image != null) track.Image.enabled = false;
+                track.RestoreColor();
+            }
             foreach (var track in Particles) if (track.System != null) track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
         private void OnDisable() => ResetEffect();
