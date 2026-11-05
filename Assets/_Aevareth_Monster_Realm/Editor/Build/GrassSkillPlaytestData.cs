@@ -4,6 +4,7 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEngine;
 
 namespace Aevareth.Editor
@@ -13,14 +14,44 @@ namespace Aevareth.Editor
     {
         public static readonly string[] Monsters = { "leafkit", "barkskip", "bramblekin" };
         public static readonly string[] Skills = { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" };
+        public static readonly string[] SupportSkills = { "grass-grove-focus", "grass-root-aegis", "grass-thornbind" };
+
+        public static void Build()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a scoped batch Editor for the isolated skill test APK.");
+            Export();
+            string identifier = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
+            string product = PlayerSettings.productName;
+            try
+            {
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.aevareth.monster.skilltest");
+                PlayerSettings.productName = "Aevareth Skill Test";
+                AndroidPlaytestBuild.Build();
+            }
+            finally
+            {
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, identifier);
+                PlayerSettings.productName = product;
+            }
+        }
 
         public static void Export()
         {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a scoped batch Editor for playtest data.");
             string directory = Path.Combine(JourneySavePaths.DirectoryPath, "GrassSkillDeviceSave");
+            string output = Environment.GetEnvironmentVariable("AEVARETH_PLAYTEST_DATA");
+            if (string.IsNullOrWhiteSpace(output)) throw new InvalidOperationException("Set AEVARETH_PLAYTEST_DATA to a new export directory.");
+            output = Path.GetFullPath(output);
+            if (Directory.Exists(output) || File.Exists(output) ||
+                (output + Path.DirectorySeparatorChar).StartsWith(Path.GetFullPath(Application.dataPath) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("The export must use a new directory outside Assets.");
             Create(directory);
-            Debug.Log("GRASS_PLAYTEST_DATA " + directory);
+            Directory.CreateDirectory(output);
+            foreach (string name in new[] { "journey-profile.json", "world-progress.json" })
+                File.Copy(Path.Combine(directory, name), Path.Combine(output, name));
+            Debug.Log("GRASS_PLAYTEST_DATA " + output);
         }
 
         public static void Create(string directory)
@@ -38,7 +69,7 @@ namespace Aevareth.Editor
             {
                 currentNodes = maps.Select(map => new Position { mapId = map.Id, nodeId = map.Nodes[0].Id }).ToArray(),
                 monsterExperience = Monsters.Select(id => new Experience { monsterId = id, experience = MonsterGrowth.MaxExperience }).ToArray(),
-                equippedSkills = Monsters.Select(id => new Equipment { monsterId = id, skillIds = Skills.Concat(new[] { "" }).ToArray() }).ToArray()
+                equippedSkills = Monsters.Select((id, index) => new Equipment { monsterId = id, skillIds = Skills.Concat(new[] { SupportSkills[index] }).ToArray() }).ToArray()
             };
             Directory.CreateDirectory(path);
             string worldPath = Path.Combine(path, "world-progress.json");
@@ -62,7 +93,7 @@ namespace Aevareth.Editor
             public int version = 14;
             public string currentMapId = "verdant-reach", activeMonsterId = "leafkit";
             public string[] capturedMonsterIds = Monsters, equippedMonsterIds = Monsters;
-            public int coins = 999999;
+            public int coins = 1000000;
             public Position[] currentNodes;
             public Experience[] monsterExperience;
             public Equipment[] equippedSkills;
