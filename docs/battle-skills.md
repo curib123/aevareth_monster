@@ -100,6 +100,14 @@ Results and captures are under
 `Logs/BattleIndependentMotion/20261106-061009/`. These checks use scoped batch
 Editors and do not constitute a physical-device combat playtest.
 
+The Android build of fix commit `2d9e209f` reached Gradle packaging but was
+stopped at 06:36:42 Asia/Manila when C: free space fell to 712,704,000 bytes,
+below the 750 MiB build-monitor threshold. It produced no verified build
+receipt, and this fix has not been installed on the phone. The previous
+eight-skill APK remains installed. Build logs and the stop record are retained
+with the native evidence above. Production settings were restored; a new
+build needs additional disk space.
+
 ## Grass skill device playtest
 
 Leaf Dart (2.6 seconds), Verdant Surge (4.2 seconds), and Seed Lance (3.1 seconds)
