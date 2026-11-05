@@ -140,7 +140,7 @@ namespace Aevareth.Tests.EditMode
                     var art = platform.transform.Find("Platform Artwork")?.GetComponent<SpriteRenderer>();
                     Assert.That(art, Is.Not.Null, platform.name + " needs its saved visual surface.");
                     float visualTop = art.transform.TransformPoint(art.sprite.bounds.max).y;
-                    Assert.That(visualTop - Top(platform), Is.InRange(-.1f, .2f), platform.name + " visual surface must meet its physical landing.");
+                    Assert.That(visualTop - PlatformerWorldArtImport.PlatformSurfaceOffset(map) - Top(platform), Is.InRange(-.1f, .2f), platform.name + " visual surface must meet its physical landing.");
                 }
             }
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);

@@ -52,6 +52,7 @@ namespace Aevareth.Editor
         internal static void UpgradeCoursePresentation(GameObject course, MapDefinition map)
         {
             int index = Array.IndexOf(CampaignWorlds, map.Id);
+            float surfaceOffset = PlatformerWorldArtImport.PlatformSurfaceOffset(map);
             if (index < 0 || course.transform.Find(CampaignMarker) == null)
                 throw new InvalidOperationException("Only an existing successor campaign course may receive this presentation.");
             if (course.transform.Find(ElementalPresentationRoot) != null)
@@ -61,10 +62,10 @@ namespace Aevareth.Editor
                 AuthorElementalActors(course, map, existingSprites);
                 CalibrateElementalDepths(course.transform.Find(ElementalPresentationRoot), course.GetComponent<PlatformerAdventureView>().CourseCamera,
                     course.GetComponent<PlatformerParallax>(), existingSprites);
-                AuthorElementalTerrain(course, existingSprites);
-                RepairIncompleteDiscoveryBranches(course, map, existingSprites, index);
+                AuthorElementalTerrain(course, existingSprites, surfaceOffset);
+                RepairIncompleteDiscoveryBranches(course, map, existingSprites, index, surfaceOffset);
                 foreach (var platform in course.transform.Find(ElementalPresentationRoot).GetComponentsInChildren<BoxCollider2D>(true))
-                    if (platform.transform.Find("Platform Artwork") != null) FitDiscoveryArtwork(platform, existingSprites["Platform"]);
+                    if (platform.transform.Find("Platform Artwork") != null) FitDiscoveryArtwork(platform, existingSprites["Platform"], surfaceOffset);
                 VerifyElementalPresentation(course, map);
                 return;
             }
@@ -78,9 +79,9 @@ namespace Aevareth.Editor
             var root = new GameObject(ElementalPresentationRoot).transform;
             root.SetParent(course.transform, false);
             AuthorElementalDepths(course, root, view.CourseCamera, parallax, sprites);
-            AuthorElementalTerrain(course, sprites);
+            AuthorElementalTerrain(course, sprites, surfaceOffset);
             AuthorElementalActors(course, map, sprites);
-            AuthorExplorationBranches(course, map, root, sprites, index);
+            AuthorExplorationBranches(course, map, root, sprites, index, surfaceOffset);
             AuthorElementalLandmarks(course, map, root, sprites, index);
             AuthorElementalAtmosphere(view.CourseCamera.transform, map, index);
             var objective = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
@@ -182,7 +183,7 @@ namespace Aevareth.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void AuthorElementalTerrain(GameObject course, Dictionary<string, Sprite> sprites)
+        private static void AuthorElementalTerrain(GameObject course, Dictionary<string, Sprite> sprites, float surfaceOffset)
         {
             foreach (var solid in course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => collider.enabled && !collider.isTrigger).ToArray())
             {
@@ -202,11 +203,11 @@ namespace Aevareth.Editor
                 {
                     var art = new GameObject("Elemental Terrain Artwork", typeof(SpriteRenderer));art.transform.SetParent(solid.transform, false);
                     var tile = art.GetComponent<SpriteRenderer>();tile.sprite = sprite;tile.sortingOrder = 1;tile.sharedMaterial = renderer.sharedMaterial;tile.flipX = (i & 1) != 0;
-                    FitPresentationArtwork(art.transform, sprite, left + width * (i + .5f), top - (elevated ? .5f : 2.4f), width + .04f, elevated ? .6f : 2.5f, false);
+                    FitPresentationArtwork(art.transform, sprite, left + width * (i + .5f), top - (elevated ? .5f : 2.4f) + (elevated ? surfaceOffset : 0f), width + .04f, elevated ? .6f : 2.5f, false);
                     if (elevated) continue;
                     var cap = new GameObject("Elemental Surface Artwork", typeof(SpriteRenderer));cap.transform.SetParent(solid.transform, false);
                     var surface = cap.GetComponent<SpriteRenderer>();surface.sprite = sprites["Platform"];surface.sortingOrder = 2;surface.sharedMaterial = renderer.sharedMaterial;surface.flipX = (i & 1) != 0;
-                    FitPresentationArtwork(cap.transform, sprites["Platform"], left + width * (i + .5f), top - .44f, width + .04f, .55f, false);
+                    FitPresentationArtwork(cap.transform, sprites["Platform"], left + width * (i + .5f), top - .44f + surfaceOffset * (.55f / .6f), width + .04f, .55f, false);
                 }
             }
         }
@@ -250,7 +251,7 @@ namespace Aevareth.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void AuthorExplorationBranches(GameObject course, MapDefinition map, Transform root, Dictionary<string, Sprite> sprites, int index)
+        private static void AuthorExplorationBranches(GameObject course, MapDefinition map, Transform root, Dictionary<string, Sprite> sprites, int index, float surfaceOffset)
         {
             var branches = new GameObject(ExplorationMotifs[index]).transform;branches.SetParent(root, false);
             var mandatory = new HashSet<string>(CampaignMainRoute(map).Select(node => node.Id));
@@ -262,13 +263,13 @@ namespace Aevareth.Editor
                 int selected = Mathf.FloorToInt(n * optional.Length / (float)Mathf.Max(1, count));
                 var node = optional[selected];
                 float height = 1.3f + .13f * index + .24f * (n % 3);
-                AuthorDiscoveryAlcove(course, map, branches, sprites, node, height, index + n, index);
+                AuthorDiscoveryAlcove(course, map, branches, sprites, node, height, index + n, index, surfaceOffset);
             }
             foreach (var node in map.Nodes.Where(node => node.Legendary && node.Id.StartsWith("secret-", StringComparison.Ordinal)))
-                AuthorDiscoveryAlcove(course, map, branches, sprites, node, 2.6f + index * .16f, index, index);
+                AuthorDiscoveryAlcove(course, map, branches, sprites, node, 2.6f + index * .16f, index, index, surfaceOffset);
         }
 
-        private static void RepairIncompleteDiscoveryBranches(GameObject course, MapDefinition map, Dictionary<string, Sprite> sprites, int index)
+        private static void RepairIncompleteDiscoveryBranches(GameObject course, MapDefinition map, Dictionary<string, Sprite> sprites, int index, float surfaceOffset)
         {
             var root = course.transform.Find(ElementalPresentationRoot);
             var branches = root.Find(ExplorationMotifs[index]);
@@ -297,10 +298,10 @@ namespace Aevareth.Editor
                 }
             }
             Object.DestroyImmediate(branches.gameObject);
-            AuthorExplorationBranches(course, map, root, sprites, index);
+            AuthorExplorationBranches(course, map, root, sprites, index, surfaceOffset);
         }
 
-        private static void AuthorDiscoveryAlcove(GameObject course, MapDefinition map, Transform parent, Dictionary<string, Sprite> sprites, MapNodeDefinition node, float height, int pattern, int biome)
+        private static void AuthorDiscoveryAlcove(GameObject course, MapDefinition map, Transform parent, Dictionary<string, Sprite> sprites, MapNodeDefinition node, float height, int pattern, int biome, float surfaceOffset)
         {
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, node.Id));
             float x = point.transform.localPosition.x;
@@ -335,12 +336,12 @@ namespace Aevareth.Editor
                         offset = remaining * 1.3f;width = step == steps ? 1.8f : 1.35f + .12f * (pattern % 3);break;
                 }
                 float px = x - direction * offset;
-                AuthorDiscoveryPlatform(branch, sprites["Platform"], "Ascent " + step, px, step * rise, width);
+                AuthorDiscoveryPlatform(branch, sprites["Platform"], "Ascent " + step, px, step * rise, width, surfaceOffset);
             }
-            AuthorDiscoveryPlatform(branch, sprites["Platform"], "Discovery Shelf", x, height, 4.3f);
+            AuthorDiscoveryPlatform(branch, sprites["Platform"], "Discovery Shelf", x, height, 4.3f, surfaceOffset);
             if (biome == 5 || (pattern % 3) == 1)
                 for (int step = steps - 1; step >= 1; step--)
-                    AuthorDiscoveryPlatform(branch, sprites["Platform"], "Return Ledge " + step, x + direction * (steps - step + 1) * 1.25f, step * rise, 1.6f);
+                    AuthorDiscoveryPlatform(branch, sprites["Platform"], "Return Ledge " + step, x + direction * (steps - step + 1) * 1.25f, step * rise, 1.6f, surfaceOffset);
             var fields = new SerializedObject(point);
             var checkpoint = (Transform)fields.FindProperty("_checkpoint").objectReferenceValue;
             checkpoint.localPosition = new Vector3(x - 1.4f, height + .03f, checkpoint.localPosition.z);
@@ -357,7 +358,7 @@ namespace Aevareth.Editor
             AuthorPresentationProp(branch, sprites["Decoration"], "Discovery Detail", x - 1.85f, height, .65f, 3);
         }
 
-        private static void AuthorDiscoveryPlatform(Transform parent, Sprite sprite, string name, float x, float top, float width)
+        private static void AuthorDiscoveryPlatform(Transform parent, Sprite sprite, string name, float x, float top, float width, float surfaceOffset)
         {
             var go = new GameObject(name, typeof(BoxCollider2D), typeof(PlatformEffector2D));go.transform.SetParent(parent, false);
             go.transform.localPosition = new Vector3(x, top - .15f, 0f);
@@ -365,15 +366,15 @@ namespace Aevareth.Editor
             var effector = go.GetComponent<PlatformEffector2D>();effector.useOneWay = true;effector.surfaceArc = 30f;
             var art = new GameObject("Platform Artwork", typeof(SpriteRenderer));art.transform.SetParent(go.transform, false);
             art.GetComponent<SpriteRenderer>().sprite = sprite;art.GetComponent<SpriteRenderer>().sortingOrder = 2;
-            FitDiscoveryArtwork(collider, sprite);
+            FitDiscoveryArtwork(collider, sprite, surfaceOffset);
         }
 
-        private static void FitDiscoveryArtwork(BoxCollider2D platform, Sprite sprite)
+        private static void FitDiscoveryArtwork(BoxCollider2D platform, Sprite sprite, float surfaceOffset)
         {
             var art = platform.transform.Find("Platform Artwork");
             art.GetComponent<SpriteRenderer>().sprite = sprite;
             float width = Mathf.Abs(platform.size.x * platform.transform.lossyScale.x);
-            FitPresentationArtwork(art, sprite, platform.transform.position.x, PresentationTop(platform) - .5f, width + .08f, .6f, false);
+            FitPresentationArtwork(art, sprite, platform.transform.position.x, PresentationTop(platform) - .5f + surfaceOffset, width + .08f, .6f, false);
         }
 
         private static void AuthorElementalLandmarks(GameObject course, MapDefinition map, Transform root, Dictionary<string, Sprite> sprites, int index)

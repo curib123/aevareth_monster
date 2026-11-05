@@ -15,6 +15,15 @@ namespace Aevareth.Editor
         private static readonly string[] EnvironmentNames = { "Far", "Middle", "Foreground" };
         private static readonly string[] KitNames = { "Platform", "Terrain", "Landmark", "Decoration", "NpcChibi", "TrainerChibi", "NpcPortrait", "TrainerPortrait" };
         private static readonly string[] CastNames = { "SupportChibi1", "SupportChibi2", "SupportChibi3", "SupportChibi4", "SupportPortrait1", "SupportPortrait2", "SupportPortrait3", "SupportPortrait4" };
+        [Serializable] private sealed class WorldLayout
+        {
+            public string id = string.Empty;
+            public int kit_row_divider_from_top = 0;
+            public int cast_row_divider_from_top = 0;
+            public float platform_surface_offset = 0f;
+            public int[] environment_row_boundaries_from_top = Array.Empty<int>();
+        }
+        [Serializable] private sealed class ArtLayouts { public WorldLayout[] worlds = Array.Empty<WorldLayout>(); }
 
         public static void ImportSelectedWorld()
         {
@@ -31,12 +40,40 @@ namespace Aevareth.Editor
         internal static void EnsureImported(MapDefinition map)
         {
             if (map == null) throw new ArgumentNullException(nameof(map));
+            var layout = ReadLayout(map);
+            var boundaries = layout.environment_row_boundaries_from_top ?? Array.Empty<int>();
+            if (boundaries.Length != 0 && boundaries.Length != 2) throw new InvalidOperationException("A three-layer atlas needs two row boundaries: " + map.Id);
             string directory = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/" + map.DisplayName + "/";
             ImportAtlas(directory + map.Id + "-environment.png", EnvironmentNames, 1, 3, false,
-                map.Id == "dawnspire-sanctuary" ? 313 : 0, map.Id == "dawnspire-sanctuary" ? 696 : 0);
+                boundaries.Length == 2 ? boundaries[0] : 0, boundaries.Length == 2 ? boundaries[1] : 0);
             ImportAtlas(directory + map.Id + "-far.png", new[] { "Far" }, 1, 1, false);
-            ImportAtlas(directory + map.Id + "-kit.png", KitNames, 4, 2, true, map.Id == "frostveil-expanse" ? 460 : 0);
-            ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true);
+            ImportAtlas(directory + map.Id + "-kit.png", KitNames, 4, 2, true, layout.kit_row_divider_from_top);
+            ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true, layout.cast_row_divider_from_top);
+        }
+
+        public static float PlatformSurfaceOffset(MapDefinition map) => ReadLayout(map).platform_surface_offset;
+
+        private static WorldLayout ReadLayout(MapDefinition map)
+        {
+            if (map == null) throw new ArgumentNullException(nameof(map));
+            string manifest = Path.GetFullPath(Path.Combine(Application.dataPath, "../tools/artwork/world-art-manifest.json"));
+            var layout = JsonUtility.FromJson<ArtLayouts>(File.ReadAllText(manifest)).worlds.SingleOrDefault(world => world.id == map.Id);
+            if (layout == null) throw new InvalidOperationException("Register this world's original artwork and layout before importing: " + map.Id);
+            if (float.IsNaN(layout.platform_surface_offset) || float.IsInfinity(layout.platform_surface_offset) || Mathf.Abs(layout.platform_surface_offset) > .5f)
+                throw new InvalidOperationException("The authored platform contact offset must remain within half a world unit: " + map.Id);
+            return layout;
+        }
+
+        [MenuItem("Tools/Aevareth/Project/Reimport Completed World Artwork")]
+        public static void ReimportCompletedWorldArt()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Reimport in a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string id in RealmAdventureContent.WorldIds.Skip(1))
+                EnsureImported(AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + id + ".asset"));
+            AssetDatabase.SaveAssets();
+            Debug.Log("ELEMENTAL_ART_REIMPORTED: nine successor worlds; Verdant preserved.");
         }
 
         private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0, int secondRowEnd = 0)
