@@ -14,7 +14,6 @@ namespace Aevareth.Tests.EditMode
     {
         private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private static readonly string[] WorldIds = RealmAdventureContent.WorldIds;
-        private static readonly string[] GeneratedWorldIds = RealmAdventureContent.WorldIds.Skip(1).ToArray();
 
         [TestCaseSource(nameof(WorldIds))]
         public void EveryWorldHasACompleteAuthoredPlatformerSceneAndRestorableCheckpoints(string worldId)
@@ -72,7 +71,75 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(atlas); }
         }
 
-        [TestCaseSource(nameof(GeneratedWorldIds))]
+        [TestCaseSource(nameof(WorldIds))]
+        public void SavedMonsterEncountersFitPortraitCameraFromEasternAndWesternCheckpoints(string worldId)
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/" + worldId + ".asset");
+            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + map.DisplayName + ".unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var camera = course.CourseCamera;
+                var follow = camera.GetComponent<PlatformerCamera>();
+                typeof(PlatformerCamera).GetField("_camera", flags).SetValue(follow, camera);
+                var followFields = new SerializedObject(follow);
+                Assert.That(followFields.FindProperty("_minimumHorizontalHalfSpan").floatValue, Is.GreaterThan(0f));
+                Rect level = followFields.FindProperty("_bounds").rectValue;
+                var presenter = course.GetComponent<PlatformerStoryPresentation>();
+                var actors = (PlatformerStoryPresentation.Actor[])typeof(PlatformerStoryPresentation).GetField("_actors", flags).GetValue(presenter);
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var policy = MonsterStageSizing.Load();
+                var theme = CommerceUiTheme.Load();
+                bool east = false, west = false, guardian = false;
+                foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(660, 880) })
+                {
+                    camera.aspect = dimensions.x / dimensions.y;
+                    foreach (var actor in actors.Where(actor => actor.Visual != null && actor.WorldId == worldId))
+                    {
+                        var monsters = actor.Visual.GetComponentsInChildren<SpriteRenderer>(true)
+                            .Where(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _)).ToArray();
+                        if (monsters.Length == 0) continue;
+                        var positions = monsters.ToDictionary(renderer => renderer, renderer => renderer.transform.position);
+                        var point = points.Single(item => item.Matches(worldId, actor.LocationId));
+                        var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                        Vector3 originalCheckpoint = checkpoint.position;
+                        Assert.That(point.RestoreCheckpoint(), Is.True);
+                        follow.SnapToTarget();
+                        foreach (var renderer in monsters)
+                        {
+                            Vector3 originalPosition = positions[renderer];
+                            Rect visible = policy.VisibleBounds(renderer.sprite, theme.VisibleBounds(renderer.sprite));
+                            Bounds bounds = renderer.sprite.bounds;
+                            foreach (Vector2 corner in new[] { visible.min, visible.max, new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
+                            {
+                                Vector3 local = new Vector3((bounds.min.x + bounds.size.x * corner.x) * (renderer.flipX ? -1f : 1f),
+                                    (bounds.min.y + bounds.size.y * corner.y) * (renderer.flipY ? -1f : 1f), 0f);
+                                Vector3 view = camera.WorldToViewportPoint(renderer.transform.TransformPoint(local));
+                                string context = worldId + "/" + actor.LocationId + " at " + dimensions;
+                                Assert.That(view.x, Is.InRange(.02f, .98f), context + " horizontal body clearance");
+                                Assert.That(view.y, Is.InRange(0f, 1f), context + " vertical body clearance");
+                            }
+                            Assert.That(renderer.transform.position, Is.EqualTo(originalPosition));
+                            east |= actor.Visual.transform.position.x > checkpoint.position.x;
+                            west |= actor.Visual.transform.position.x < checkpoint.position.x;
+                        }
+                        guardian |= actor.LocationId == "guardian";
+                        Assert.That(checkpoint.position, Is.EqualTo(originalCheckpoint), "Camera framing never relocates saved ground contacts.");
+                        float halfWidth = camera.orthographicSize * camera.aspect;
+                        Assert.That(camera.transform.position.x - halfWidth, Is.GreaterThanOrEqualTo(level.xMin - .001f));
+                        Assert.That(camera.transform.position.x + halfWidth, Is.LessThanOrEqualTo(level.xMax + .001f));
+                        Assert.That(camera.transform.position.y - camera.orthographicSize, Is.GreaterThanOrEqualTo(level.yMin - .001f));
+                        Assert.That(camera.transform.position.y + camera.orthographicSize, Is.LessThanOrEqualTo(level.yMax + .001f));
+                    }
+                }
+                Assert.That(east && west && guardian, Is.True, "Cover the final Guardian and both directions of authored encounter approach.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [TestCaseSource(nameof(WorldIds))]
         public void GeneratedSceneryCoversThePortraitCameraAfterFarCheckpointBattleReturn(string worldId)
         {
             var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
@@ -88,10 +155,10 @@ namespace Aevareth.Tests.EditMode
                     var camera = course.CourseCamera;
                     var follow = camera.GetComponent<PlatformerCamera>();
                     const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-                    camera.aspect = 480f / 900f;
                     typeof(PlatformerCamera).GetField("_camera", flags).SetValue(follow, camera);
-                    follow.SnapToTarget();
                     var scenery = course.GetComponentsInChildren<SpriteRenderer>(true).Where(renderer => renderer.name == "World Distant Scenery" ||
+                        renderer.name.StartsWith("Distant Valley", System.StringComparison.Ordinal) ||
+                        renderer.name.StartsWith("Regional Distant Valley", System.StringComparison.Ordinal) ||
                         renderer.transform.parent != null && renderer.transform.parent.name == "Far Parallax").ToArray();
                     Assert.That(scenery, Is.Not.Empty, worldId + " must have its saved far scenery.");
                     foreach (var tile in scenery)
@@ -107,27 +174,65 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(layer.gameObject.scene, Is.EqualTo(scene), worldId + " must retain scene-owned layer references.");
                         Assert.That(layer.IsChildOf(course.transform), Is.True, worldId);
                     }
-                    typeof(PlatformerParallax).GetMethod("OnEnable", flags).Invoke(parallax, null);
-                    float startX = camera.transform.position.x;
-                    var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).OrderBy(item => item.transform.position.x).Last();
-                    Assert.That(point.RestoreCheckpoint(), Is.True, worldId);
-                    var player = new SerializedObject(point).FindProperty("_player").objectReferenceValue as Rigidbody2D;
+                    var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                    var east = points.OrderBy(item => item.transform.position.x).Last();
+                    var west = points.OrderBy(item => item.transform.position.x).First();
+                    var high = points.OrderBy(item => ((Transform)new SerializedObject(item).FindProperty("_checkpoint").objectReferenceValue).position.y).Last();
+                    var player = new SerializedObject(east).FindProperty("_player").objectReferenceValue as Rigidbody2D;
                     Assert.That(player, Is.Not.Null, worldId);
                     Assert.That(player.gameObject.scene, Is.EqualTo(scene), worldId);
-                    typeof(PlatformerAdventureView).GetMethod("RestoreBattlePosition", flags).Invoke(course, new object[] { player.position });
-                    typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
-                    Assert.That(camera.transform.position.x - startX, Is.GreaterThan(50f), worldId + " must exercise a distant saved checkpoint.");
-                    float halfHeight = camera.orthographicSize, halfWidth = halfHeight * camera.aspect;
-                    var bounds = scenery[0].bounds;
-                    foreach (var tile in scenery.Skip(1)) bounds.Encapsulate(tile.bounds);
-                    Assert.That(bounds.min.x, Is.LessThanOrEqualTo(camera.transform.position.x - halfWidth + .01f), worldId + " background misses the left edge.");
-                    Assert.That(bounds.max.x, Is.GreaterThanOrEqualTo(camera.transform.position.x + halfWidth - .01f), worldId + " background misses the right edge.");
-                    Assert.That(bounds.min.y, Is.LessThanOrEqualTo(camera.transform.position.y - halfHeight + .01f), worldId + " background misses the lower edge.");
-                    Assert.That(bounds.max.y, Is.GreaterThanOrEqualTo(camera.transform.position.y + halfHeight - .01f), worldId + " background misses the upper edge.");
+                    Vector2 start = player.position;
+                    Vector3 cameraStart = camera.transform.position;
+                    var positions = scenery.ToDictionary(tile => tile, tile => tile.transform.position);
+                    var flips = scenery.ToDictionary(tile => tile, tile => tile.flipX);
+                    foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(660, 880) })
+                    {
+                        foreach (var tile in scenery) { tile.transform.position = positions[tile]; tile.flipX = flips[tile]; }
+                        player.position = start; player.transform.position = new Vector3(start.x, start.y, player.transform.position.z);
+                        camera.transform.position = cameraStart;
+                        camera.aspect = dimensions.x / dimensions.y;
+                        follow.SnapToTarget();
+                        typeof(PlatformerParallax).GetMethod("OnEnable", flags).Invoke(parallax, null);
+                        float startX = camera.transform.position.x;
+                        foreach (var point in new[] { east, west, high }.Distinct())
+                        {
+                            Assert.That(point.RestoreCheckpoint(), Is.True, worldId);
+                            typeof(PlatformerAdventureView).GetMethod("RestoreBattlePosition", flags).Invoke(course, new object[] { player.position });
+                            typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
+                            if (point == east) Assert.That(camera.transform.position.x - startX, Is.GreaterThan(50f), worldId + " must exercise a distant saved checkpoint.");
+                            AssertFarCoverage(camera, scenery, worldId + " at " + dimensions + "/" + point.name);
+                        }
+                        // Exercise the live tall-to-wide path without recaching the parallax tiles.
+                        if (dimensions.y == 1200f)
+                        {
+                            camera.aspect = 3f / 4f;
+                            follow.SnapToTarget();
+                            typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
+                            AssertFarCoverage(camera, scenery, worldId + " after resizing back to 3:4");
+                        }
+                    }
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
             finally { EditorSceneManager.ClosePreviewScene(atlas); }
+        }
+
+        private static void AssertFarCoverage(Camera camera, SpriteRenderer[] scenery, string context)
+        {
+            float halfHeight = camera.orthographicSize, halfWidth = halfHeight * camera.aspect;
+            var tiles = scenery.OrderBy(tile => tile.bounds.center.x).ToArray();
+            Assert.That(tiles[0].bounds.min.x, Is.LessThanOrEqualTo(camera.transform.position.x - halfWidth + .01f), context + " background misses the left edge.");
+            Assert.That(tiles[tiles.Length - 1].bounds.max.x, Is.GreaterThanOrEqualTo(camera.transform.position.x + halfWidth - .01f), context + " background misses the right edge.");
+            foreach (var tile in tiles)
+            {
+                Assert.That(tile.bounds.min.y, Is.LessThanOrEqualTo(camera.transform.position.y - halfHeight + .01f), context + " background misses the lower edge.");
+                Assert.That(tile.bounds.max.y, Is.GreaterThanOrEqualTo(camera.transform.position.y + halfHeight - .01f), context + " background misses the upper edge.");
+            }
+            for (int i = 1; i < tiles.Length; i++)
+            {
+                Assert.That(tiles[i].bounds.min.x, Is.EqualTo(tiles[i - 1].bounds.max.x).Within(.02f), context + " repeated scenery must retain its seam.");
+                Assert.That(tiles[i].flipX, Is.Not.EqualTo(tiles[i - 1].flipX), context + " repeated scenery must retain its mirrored seam.");
+            }
         }
 
         [Test]

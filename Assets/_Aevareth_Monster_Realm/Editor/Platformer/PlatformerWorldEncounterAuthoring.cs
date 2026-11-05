@@ -99,12 +99,13 @@ namespace Aevareth.Editor
             trigger.isTrigger = true; trigger.size = new Vector2(.8f, .45f); trigger.offset = Vector2.zero;
             fields.FindProperty("_onlyWhenAvailable").boolValue = true; fields.ApplyModifiedPropertiesWithoutUndo();
             PlatformerWorldSceneAuthoring.AppendActorBindings(view, map);
-            SetMonsterVisual(presenter, map.Id, "guardian", guardian.GetFrontForLevel(guardianNode.Level));
-            SetMonsterVisual(presenter, map.Id, secretId, legendary.GetFrontForLevel(1));
+            SetMonsterVisual(presenter, map.Id, "guardian", guardian, guardianNode.Level);
+            SetMonsterVisual(presenter, map.Id, secretId, legendary, 1);
         }
 
-        private static void SetMonsterVisual(PlatformerStoryPresentation presenter, string worldId, string locationId, Sprite sprite)
+        private static void SetMonsterVisual(PlatformerStoryPresentation presenter, string worldId, string locationId, MonsterDefinition monster, int level)
         {
+            Sprite sprite = monster.GetFrontForLevel(level);
             var actors = new SerializedObject(presenter).FindProperty("_actors");
             var matches = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
                 .Where(actor => actor.FindPropertyRelative("WorldId").stringValue == worldId &&
@@ -113,13 +114,19 @@ namespace Aevareth.Editor
             var renderer = visual != null ? visual.GetComponentInChildren<SpriteRenderer>(true) : null;
             if (renderer == null || sprite == null) throw new InvalidOperationException("The canonical encounter needs exactly one authored actor visual: " + locationId);
             renderer.sprite = sprite;
+            renderer.transform.localScale = Vector3.one;
+            renderer.transform.localPosition = Vector3.zero;
             var art = renderer.transform.parent;
             var theme = CommerceUiTheme.Load();
             Rect visible = theme != null ? theme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1);
+            var sizing = MonsterStageSizing.Load();
+            if (sizing != null) visible = sizing.VisibleBounds(sprite, visible);
+            Vector2 contact = sizing != null ? sizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
             Bounds bounds = sprite.bounds; float scale = 2.1f / Mathf.Max(.01f, bounds.size.y * visible.height);
             art.localScale = Vector3.one * scale;
-            art.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * visible.center.x) * scale,
-                -(bounds.min.y + bounds.size.y * visible.yMin) * scale, 0f);
+            art.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * contact.x) * scale,
+                -(bounds.min.y + bounds.size.y * contact.y) * scale, 0f);
+            if (sizing != null) MonsterStageSizingAuthoring.FitWorld(renderer, sizing);
         }
 
         private static MapNodeDefinition ValidateMap(MapDefinition map, out int index, out MonsterDefinition guardian, out MonsterDefinition legendary)

@@ -373,10 +373,18 @@ namespace Aevareth.Editor
             var art = new GameObject("Sprite", typeof(SpriteRenderer));art.transform.SetParent(artRoot.transform, false);
             var renderer = art.GetComponent<SpriteRenderer>();renderer.sprite = sprite;renderer.sortingOrder = 4;
             var theme = CommerceUiTheme.Load();Rect visible = theme != null ? theme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1);
+            var sizing = monster != null ? MonsterStageSizing.Load() : null;
+            if (sizing != null) visible = sizing.VisibleBounds(sprite, visible);
+            Vector2 contact = sizing != null ? sizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
             Bounds bounds = sprite.bounds;float height = monster != null ? 2.1f : portal ? 2.4f : treasure ? 1.2f : marker ? 1f : 1.8f;
             float scale = height / Mathf.Max(.01f, bounds.size.y * visible.height);artRoot.transform.localScale = Vector3.one * scale;
-            artRoot.transform.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * visible.center.x) * scale,
-                -(bounds.min.y + bounds.size.y * visible.yMin) * scale, 0f);
+            artRoot.transform.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * contact.x) * scale,
+                -(bounds.min.y + bounds.size.y * contact.y) * scale, 0f);
+            if (sizing != null)
+            {
+                MonsterStageSizingAuthoring.FitWorld(renderer, sizing);
+                height = renderer.bounds.size.y * sizing.VisibleBounds(sprite, visible).height;
+            }
             if (monster == null && !portal && !marker)
             {
                 var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(CampaignRoot + (treasure ?

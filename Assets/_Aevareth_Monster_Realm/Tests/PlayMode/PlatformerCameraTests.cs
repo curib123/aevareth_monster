@@ -67,6 +67,56 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator NarrowViewportKeepsEncounterWidthAndRestoresAuthoredLensWithoutResizeDrift()
+        {
+            var target = new GameObject("Player");
+            var cameraObject = new GameObject("Camera");
+            cameraObject.SetActive(false);
+            var camera = cameraObject.AddComponent<Camera>();
+            camera.orthographic = true; camera.orthographicSize = 5.5f; camera.aspect = 9f / 16f;
+            var follow = cameraObject.AddComponent<PlatformerCamera>();
+            Set(follow, "_target", target.transform);
+            Set(follow, "_bounds", new Rect(-20f, -12f, 40f, 24f));
+            Set(follow, "_offset", new Vector2(.5f, 2f));
+            Set(follow, "_minimumHorizontalHalfSpan", 3.1f);
+            target.transform.position = new Vector3(100f, 100f, 0f);
+            cameraObject.transform.position = new Vector3(0f, 0f, -10f);
+            cameraObject.SetActive(true);
+            try
+            {
+                foreach (float aspect in new[] { 9f / 16f, 9f / 20f, 3f / 4f })
+                {
+                    camera.aspect = aspect;
+                    follow.SnapToTarget();
+                    AssertEncounterViewport(camera);
+                }
+                // Exercise the normal frame path repeatedly; an expanded lens must never become its own baseline.
+                for (int repeat = 0; repeat < 3; repeat++)
+                    foreach (float aspect in new[] { 9f / 20f, 3f / 4f })
+                    {
+                        camera.aspect = aspect;
+                        yield return null; yield return null;
+                        AssertEncounterViewport(camera);
+                    }
+                Assert.That(camera.orthographicSize, Is.EqualTo(5.5f).Within(.0001f));
+                Assert.That(target.transform.position, Is.EqualTo(new Vector3(100f, 100f, 0f)), "Only camera framing changes.");
+                Assert.That(cameraObject.transform.position.z, Is.EqualTo(-10f));
+            }
+            finally { Object.Destroy(cameraObject); Object.Destroy(target); }
+        }
+
+        private static void AssertEncounterViewport(Camera camera)
+        {
+            Assert.That(camera.orthographicSize, Is.EqualTo(Mathf.Max(5.5f, 3.1f / camera.aspect)).Within(.0001f));
+            float halfWidth = camera.orthographicSize * camera.aspect;
+            Assert.That(halfWidth, Is.GreaterThanOrEqualTo(3.0999f));
+            Assert.That(camera.transform.position.x - halfWidth, Is.GreaterThanOrEqualTo(-20.001f));
+            Assert.That(camera.transform.position.x + halfWidth, Is.LessThanOrEqualTo(20.001f));
+            Assert.That(camera.transform.position.y - camera.orthographicSize, Is.GreaterThanOrEqualTo(-12.001f));
+            Assert.That(camera.transform.position.y + camera.orthographicSize, Is.LessThanOrEqualTo(12.001f));
+        }
+
+        [UnityTest]
         public IEnumerator ParallaxMovesEachLayerAtItsAuthoredFractionOfCameraTravel()
         {
             var root = new GameObject("Parallax");

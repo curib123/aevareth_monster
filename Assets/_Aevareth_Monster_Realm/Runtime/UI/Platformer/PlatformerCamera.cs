@@ -10,7 +10,11 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _offset;
         [SerializeField] private Rect _bounds;
         [SerializeField, Min(0.01f)] private float _smoothTime = .25f;
+        [SerializeField, Min(0f), Tooltip("Minimum visible horizontal half-span on narrow viewports. Zero retains the authored camera size.")]
+        private float _minimumHorizontalHalfSpan;
         private Camera _camera;
+        private float _authoredOrthographicSize;
+        private bool _hasAuthoredOrthographicSize;
         private Vector2 _velocity;
 
         private void Awake() => _camera = GetComponent<Camera>();
@@ -19,6 +23,7 @@ namespace Aevareth.UI
         public void SnapToTarget()
         {
             if (_target == null || _camera == null) return;
+            ApplyViewportSize();
             Vector2 point = DesiredPosition();
             transform.position = new Vector3(point.x, point.y, transform.position.z);
             _velocity = Vector2.zero;
@@ -27,10 +32,23 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (_target == null || _camera == null) return;
+            ApplyViewportSize();
             Vector2 point = Vector2.SmoothDamp(transform.position, DesiredPosition(), ref _velocity,
                 Mathf.Max(.01f, _smoothTime));
             point = Constrain(point);
             transform.position = new Vector3(point.x, point.y, transform.position.z);
+        }
+
+        private void ApplyViewportSize()
+        {
+            if (!_camera.orthographic || _minimumHorizontalHalfSpan <= 0f || _camera.aspect <= 0f) return;
+            if (!_hasAuthoredOrthographicSize)
+            {
+                _authoredOrthographicSize = _camera.orthographicSize;
+                _hasAuthoredOrthographicSize = true;
+            }
+            // Always start from the original lens, including after a tall-to-wide resize.
+            _camera.orthographicSize = Mathf.Max(_authoredOrthographicSize, _minimumHorizontalHalfSpan / _camera.aspect);
         }
 
         private Vector2 DesiredPosition() => Constrain((Vector2)_target.position + _offset);
