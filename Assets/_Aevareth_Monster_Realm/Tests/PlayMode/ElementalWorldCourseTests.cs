@@ -164,10 +164,9 @@ namespace Aevareth.Tests.PlayMode
                 Place(new Vector2(first.bounds.center.x, Top(ground) - _footOffset + .03f));
                 for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
                 Assert.That(_motor.Grounded, Is.True, branch.name + " starts on real course terrain.");
-                var branchPlatforms = branch.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => !collider.isTrigger).ToArray();
-                foreach (var ascent in ascents) yield return JumpTo(ascent, branchPlatforms);
+                foreach (var ascent in ascents) yield return JumpTo(ascent);
                 var shelf = branch.Find("Discovery Shelf").GetComponent<BoxCollider2D>();
-                yield return JumpTo(shelf, branchPlatforms, true);
+                yield return JumpTo(shelf, true);
                 Assert.That(_shape.bounds.min.y, Is.EqualTo(Top(shelf)).Within(.12f), branch.name);
                 Assert.That(_body.position.x, Is.InRange(shelf.bounds.min.x, shelf.bounds.max.x), branch.name);
             }
@@ -209,11 +208,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(_body.position.x, Is.EqualTo(checkpoint.position.x).Within(.03f), point.name);
         }
 
-        private IEnumerator JumpTo(BoxCollider2D target, BoxCollider2D[] branchPlatforms, bool requireTarget = false)
+        private IEnumerator JumpTo(BoxCollider2D target, bool requireTarget = false)
         {
             Assert.That(_motor.Grounded, Is.True, target.name + " requires a grounded takeoff.");
-            // Overlapping ledges can catch a normal jump above its first intended landing.
-            bool Reached() => SupportedBy(target) || !requireTarget && branchPlatforms.Any(platform =>
+            // Existing course ledges may catch a jump before its intended intermediate landing.
+            var supports = _course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => collider.enabled && !collider.isTrigger).ToArray();
+            bool Reached() => SupportedBy(target) || !requireTarget && supports.Any(platform =>
                 Top(platform) >= Top(target) - .12f && SupportedBy(platform));
             if (Reached()) { _motor.ClearInput();yield break; }
             _motor.RequestJump();
