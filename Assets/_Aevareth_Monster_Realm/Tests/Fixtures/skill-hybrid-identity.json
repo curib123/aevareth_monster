@@ -1,0 +1,1084 @@
+{
+  "skills": [
+    {
+      "id": "grass-leaf-dart",
+      "name": "Leaf Dart",
+      "type": "Attack",
+      "iconGuid": "591973c603b35b609d42e1119d2d2212",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "grass-vine-lash",
+      "name": "Vine Lash",
+      "type": "Attack",
+      "iconGuid": "44f9bfcd5f60568581114846d87687ed",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "grass-grove-focus",
+      "name": "Grove Focus",
+      "type": "Buff",
+      "iconGuid": "cc1a3a6d518a5fb2aa1ae96be1cd67db",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 30% offence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "grass-root-aegis",
+      "name": "Root Aegis",
+      "type": "Shield",
+      "iconGuid": "68c87b50bce25c1dbccbe885af1873d4",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "grass-thornbind",
+      "name": "Thornbind",
+      "type": "Debuff",
+      "iconGuid": "08456f8ec4f95fd5ad6672867252eac9",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "grass-verdant-surge",
+      "name": "Verdant Surge",
+      "type": "Attack",
+      "iconGuid": "42b97aab9a365aa3b96ff87b5968ef37",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "grass-seed-lance",
+      "name": "Seed Lance",
+      "type": "Attack",
+      "iconGuid": "ee40a88ddbcc5002b7003fdf252be04e",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "grass-bramble-feast",
+      "name": "Bramble Feast",
+      "type": "Attack",
+      "iconGuid": "1305f6c941a65a3ca14444358d019a96",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "grass-earthguard",
+      "name": "Earthguard",
+      "type": "Buff",
+      "iconGuid": "5c6a963638d5559aa07812ee7685f82d",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 attacks made by the affected monster.",
+      "maxUses": 10
+    },
+    {
+      "id": "grass-cleansing-grove",
+      "name": "Cleansing Grove",
+      "type": "Shield",
+      "iconGuid": "6eed7ab5d2065c2cb8ff788ced9b07ee",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "grass-eroding-roots",
+      "name": "Eroding Roots",
+      "type": "Debuff",
+      "iconGuid": "be49e450a5b45c1db84b6932443583e3",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "grass-worldroot-rupture",
+      "name": "Worldroot Rupture",
+      "type": "Attack",
+      "iconGuid": "c1a7d7e27d0f56f7b528d7a6a8ef3cc9",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "water-bubble-shot",
+      "name": "Bubble Shot",
+      "type": "Attack",
+      "iconGuid": "02a2a778a7c15ce6b27db608f1734ea5",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "water-aqua-slash",
+      "name": "Aqua Slash",
+      "type": "Attack",
+      "iconGuid": "def2e8603ba45b1f8aaa5c0f1ad81d9c",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "water-tide-focus",
+      "name": "Tide Focus",
+      "type": "Buff",
+      "iconGuid": "407ff054b4d85d0bb579207e4fc66c8b",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "water-aqua-wall",
+      "name": "Aqua Wall",
+      "type": "Shield",
+      "iconGuid": "1c9f555fe6215c9f9a1e3b0dae54060c",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "water-undertow",
+      "name": "Undertow",
+      "type": "Debuff",
+      "iconGuid": "938175e3a6bd5969be837c463b2c3ae8",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "water-tidal-wave",
+      "name": "Tidal Wave",
+      "type": "Attack",
+      "iconGuid": "5c8a1c5b08ee504ab07d2123616b6dcc",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "water-pressure-needle",
+      "name": "Pressure Needle",
+      "type": "Attack",
+      "iconGuid": "f66e8d5b74d152ceae158bea184d72f8",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "water-leeching-current",
+      "name": "Leeching Current",
+      "type": "Attack",
+      "iconGuid": "5ad26f8fa8bd58b98cbd53a54d3fb522",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "water-deepwater-guard",
+      "name": "Deepwater Guard",
+      "type": "Buff",
+      "iconGuid": "fbd8bd792b2f55aa9c492df87a0b8fe5",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 50% defence for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "water-purifying-tide",
+      "name": "Purifying Tide",
+      "type": "Shield",
+      "iconGuid": "4f349903d072572a910f57f2896df0a6",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "water-eroding-rain",
+      "name": "Eroding Rain",
+      "type": "Debuff",
+      "iconGuid": "5b56d085a72b5b8c907557e12f46b9be",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "water-abyssal-rupture",
+      "name": "Abyssal Rupture",
+      "type": "Attack",
+      "iconGuid": "968dd12852e95ca6a8675970cafc0a2b",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "fire-ember-shot",
+      "name": "Ember Shot",
+      "type": "Attack",
+      "iconGuid": "fee32861de565f8d92f3d90f555f7655",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "fire-blazing-claw",
+      "name": "Blazing Claw",
+      "type": "Attack",
+      "iconGuid": "a089b1e2d1445efc91fb5b70a9314bea",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "fire-kindle",
+      "name": "Kindle",
+      "type": "Buff",
+      "iconGuid": "fe7efc6c95395c9fa7334e8924d0b94c",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 50% defence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "fire-flame-ward",
+      "name": "Flame Ward",
+      "type": "Shield",
+      "iconGuid": "e2af021ccf0b59e5aaa75dcc108b278d",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "fire-scorch",
+      "name": "Scorch",
+      "type": "Debuff",
+      "iconGuid": "be08939675475221830a3f922e876f52",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "fire-inferno-wave",
+      "name": "Inferno Wave",
+      "type": "Attack",
+      "iconGuid": "c47b7a388c12534e94cbf9595eb20f36",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "fire-cinder-lance",
+      "name": "Cinder Lance",
+      "type": "Attack",
+      "iconGuid": "919d4562b8cc594a92fb6980fb1676d1",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "fire-phoenix-fang",
+      "name": "Phoenix Fang",
+      "type": "Attack",
+      "iconGuid": "e3283a2d6c1e53e58c1a72c129b26d83",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "fire-furnace-focus",
+      "name": "Furnace Focus",
+      "type": "Buff",
+      "iconGuid": "96b0f195fbbf56af89be892db3e30874",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "fire-ash-renewal",
+      "name": "Ash Renewal",
+      "type": "Shield",
+      "iconGuid": "73c64dee5ad25f24a6ddda955bf12a66",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 6 absorbed hits.",
+      "maxUses": 10
+    },
+    {
+      "id": "fire-molten-armor",
+      "name": "Molten Armor",
+      "type": "Debuff",
+      "iconGuid": "cd68b555200654aab870e0f53ff8be8c",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "fire-caldera-rupture",
+      "name": "Caldera Rupture",
+      "type": "Attack",
+      "iconGuid": "3c6df520b7355914b9b68c44b1eb4b08",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "air-gale-dart",
+      "name": "Gale Dart",
+      "type": "Attack",
+      "iconGuid": "4e8d0e7122395663a4c9deb66649d34c",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "air-sky-talon",
+      "name": "Sky Talon",
+      "type": "Attack",
+      "iconGuid": "1d50afa386535769b61d074e8b3a3c49",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "air-tailwind",
+      "name": "Tailwind",
+      "type": "Buff",
+      "iconGuid": "17f38ab3eda55670a01010db1fe4ae10",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 30% offence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "air-wind-veil",
+      "name": "Wind Veil",
+      "type": "Shield",
+      "iconGuid": "e7f8d7a2196057319e7e098272fc47f8",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "air-vacuum-bind",
+      "name": "Vacuum Bind",
+      "type": "Debuff",
+      "iconGuid": "54888bbd2f6e504796bbbfc3e14d827f",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "air-tempest-spiral",
+      "name": "Tempest Spiral",
+      "type": "Attack",
+      "iconGuid": "e17cfd99a95a5921b7100540ea81c128",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "air-vacuum-needle",
+      "name": "Vacuum Needle",
+      "type": "Attack",
+      "iconGuid": "a8a59e54c6655ddb93ff2aeab13edcb5",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "air-siphon-talon",
+      "name": "Siphon Talon",
+      "type": "Attack",
+      "iconGuid": "b65373085b2f59aa92c541ba9992744b",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "air-cloudguard",
+      "name": "Cloudguard",
+      "type": "Buff",
+      "iconGuid": "134653ace60356eeb62b607b68da8a74",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "air-clear-skies",
+      "name": "Clear Skies",
+      "type": "Shield",
+      "iconGuid": "b2a53bcb8d7c5d5b8c1da27e09da4296",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "air-shearing-gust",
+      "name": "Shearing Gust",
+      "type": "Debuff",
+      "iconGuid": "623ae3e74e2452c9a42379e35255371d",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "air-heavens-divide",
+      "name": "Heavens Divide",
+      "type": "Attack",
+      "iconGuid": "6773a37d954e5e50a488b9b75222fcc7",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "electric-spark-bolt",
+      "name": "Spark Bolt",
+      "type": "Attack",
+      "iconGuid": "b8a6b2da472d5a18aa7878f1f776cb34",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "electric-thunder-claw",
+      "name": "Thunder Claw",
+      "type": "Attack",
+      "iconGuid": "b9148f0dcbbe52659cfa7504678fa940",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "electric-overcharge",
+      "name": "Overcharge",
+      "type": "Buff",
+      "iconGuid": "6afe9335fbdc534bb24519e1b7c53aff",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "electric-static-barrier",
+      "name": "Static Barrier",
+      "type": "Shield",
+      "iconGuid": "78e512c3c2115c8a8aaa62f271a2cde2",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "electric-voltage-drain",
+      "name": "Voltage Drain",
+      "type": "Debuff",
+      "iconGuid": "d3df62c3e77658e88f0889dd9fee0ac9",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "electric-storm-lance",
+      "name": "Storm Lance",
+      "type": "Attack",
+      "iconGuid": "7e0714af15335384bb2eedfac2e31dd7",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "electric-arc-needle",
+      "name": "Arc Needle",
+      "type": "Attack",
+      "iconGuid": "6705a11808495f49a590573decf7678e",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "electric-battery-bite",
+      "name": "Battery Bite",
+      "type": "Attack",
+      "iconGuid": "fdedf8ebb9c7599dad755901cefd6a14",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "electric-circuit-guard",
+      "name": "Circuit Guard",
+      "type": "Buff",
+      "iconGuid": "ea83482e92ff5400872985f75cc71b6b",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 50% defence for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "electric-grounding-ward",
+      "name": "Grounding Ward",
+      "type": "Shield",
+      "iconGuid": "14c256c220d958b28ff243b8823a27e6",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "electric-ion-corrosion",
+      "name": "Ion Corrosion",
+      "type": "Debuff",
+      "iconGuid": "8a5813a4e07e55ea9cba11fd972b3c73",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 3 hits received by the affected monster.",
+      "maxUses": 10
+    },
+    {
+      "id": "electric-thunderbreak",
+      "name": "Thunderbreak",
+      "type": "Attack",
+      "iconGuid": "66855947cbf65626abce33ff93bf02df",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "ice-frost-shard",
+      "name": "Frost Shard",
+      "type": "Attack",
+      "iconGuid": "a9b890db90685ae58589617cea014cff",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "ice-glacier-fang",
+      "name": "Glacier Fang",
+      "type": "Attack",
+      "iconGuid": "2a19e5322a59597895d6f38743ada3c0",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "ice-rime-guard",
+      "name": "Rime Guard",
+      "type": "Buff",
+      "iconGuid": "d0bfa7f620ce586ca2cd184a9ad83585",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 50% defence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "ice-ice-shield",
+      "name": "Ice Shield",
+      "type": "Shield",
+      "iconGuid": "3cc5c3983f8d558d8a4fd7837d72b462",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "ice-cold-snap",
+      "name": "Cold Snap",
+      "type": "Debuff",
+      "iconGuid": "d7c01883bfe7596c9a4a2e8e9fdb1073",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "ice-frost-destruction",
+      "name": "Frost Destruction",
+      "type": "Attack",
+      "iconGuid": "7970d1f0f5645756a58e1669b34db779",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "ice-permafrost-lance",
+      "name": "Permafrost Lance",
+      "type": "Attack",
+      "iconGuid": "6f6c3e1537b95858b624f5aa86b45a48",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "ice-rime-leech",
+      "name": "Rime Leech",
+      "type": "Attack",
+      "iconGuid": "2667830768d15c7ba8d3803ffb2a3606",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "ice-crystal-focus",
+      "name": "Crystal Focus",
+      "type": "Buff",
+      "iconGuid": "873f356cec7d5d768ce43c3794c22cb6",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "ice-thawing-ward",
+      "name": "Thawing Ward",
+      "type": "Shield",
+      "iconGuid": "85727d3ab5615553b50198ac14a02632",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "ice-brittle-armor",
+      "name": "Brittle Armor",
+      "type": "Debuff",
+      "iconGuid": "5293bcaba1265715b477bc4da097caac",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "ice-glacial-rupture",
+      "name": "Glacial Rupture",
+      "type": "Attack",
+      "iconGuid": "afa12be1b25f58e5ae5b02b884f29ddb",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "light-radiant-ray",
+      "name": "Radiant Ray",
+      "type": "Attack",
+      "iconGuid": "a4a4f59f6cd35be2a384b6ce06dded1a",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "light-dawn-strike",
+      "name": "Dawn Strike",
+      "type": "Attack",
+      "iconGuid": "0e8e1fe4ccba563a981904d1491b30f5",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "light-beacon-focus",
+      "name": "Beacon Focus",
+      "type": "Buff",
+      "iconGuid": "f6766859516d5b78b56c6900a30d6468",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 30% offence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "light-halo-shield",
+      "name": "Halo Shield",
+      "type": "Shield",
+      "iconGuid": "00ab26113b135db38d5c57855a5c57fa",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "light-dazzle",
+      "name": "Dazzle",
+      "type": "Debuff",
+      "iconGuid": "bbe78f0936b455088b82937380fab478",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "light-solar-chorus",
+      "name": "Solar Chorus",
+      "type": "Attack",
+      "iconGuid": "5deb3b5bd5995f20ba93389217e84d28",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "light-prismatic-needle",
+      "name": "Prismatic Needle",
+      "type": "Attack",
+      "iconGuid": "5344f3a60eea5ecfb759d4137f1d2dd4",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "light-dawn-renewal",
+      "name": "Dawn Renewal",
+      "type": "Attack",
+      "iconGuid": "46dab7f05d1d55d6a6f87251e449493e",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "light-sunward-guard",
+      "name": "Sunward Guard",
+      "type": "Buff",
+      "iconGuid": "56b59871e180552aa552c7abb5c2f4ae",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "light-purifying-halo",
+      "name": "Purifying Halo",
+      "type": "Shield",
+      "iconGuid": "faecac098e735d46bd00617fceca633a",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "light-revealing-ray",
+      "name": "Revealing Ray",
+      "type": "Debuff",
+      "iconGuid": "053ecde19e005cca815491e66a76e762",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "light-daybreak-judgment",
+      "name": "Daybreak Judgment",
+      "type": "Attack",
+      "iconGuid": "7a100cef0f0f5ddab6c9db909c3e9a02",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "dark-dark-sphere",
+      "name": "Dark Sphere",
+      "type": "Attack",
+      "iconGuid": "971b4f159fa154408b7bac8b50c5bf09",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "dark-night-slash",
+      "name": "Night Slash",
+      "type": "Attack",
+      "iconGuid": "71c227cdb8a0529cb9d93fc7e7496e7c",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "dark-umbral-focus",
+      "name": "Umbral Focus",
+      "type": "Buff",
+      "iconGuid": "34f957a029dd514380d4f7046d2fa9db",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "dark-night-mantle",
+      "name": "Night Mantle",
+      "type": "Shield",
+      "iconGuid": "556e33b2a6fa5031b2595a80b50fb03d",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "dark-dread-mark",
+      "name": "Dread Mark",
+      "type": "Debuff",
+      "iconGuid": "0c9d4fb6d3b25392afd145a24a8c5d3a",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "dark-eclipse-collapse",
+      "name": "Eclipse Collapse",
+      "type": "Attack",
+      "iconGuid": "527c80b1221250a0acef465566e84ad8",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "dark-shadow-needle",
+      "name": "Shadow Needle",
+      "type": "Attack",
+      "iconGuid": "b8c2c92ee3fb5b11a461a8278881db06",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "dark-night-feast",
+      "name": "Night Feast",
+      "type": "Attack",
+      "iconGuid": "78a655ccca99507bad07de8d205e2f56",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "dark-veiled-guard",
+      "name": "Veiled Guard",
+      "type": "Buff",
+      "iconGuid": "3bd545b0532a5e87a5ac7a75fdb68a06",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 50% defence for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "dark-void-cleansing",
+      "name": "Void Cleansing",
+      "type": "Shield",
+      "iconGuid": "b2b279a657075b7fa36f0dae9db5bb57",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "dark-hollow-armor",
+      "name": "Hollow Armor",
+      "type": "Debuff",
+      "iconGuid": "54d7d3599f3c5ee3815c83442fc4f811",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "dark-oblivion-rupture",
+      "name": "Oblivion Rupture",
+      "type": "Attack",
+      "iconGuid": "20b1b6a2e868500e915a2c423ff08531",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "poison-venom-dart",
+      "name": "Venom Dart",
+      "type": "Attack",
+      "iconGuid": "5950069eec2b590c99eb0ed6d9f93e6e",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "poison-toxic-fang",
+      "name": "Toxic Fang",
+      "type": "Attack",
+      "iconGuid": "6357f56ebb8d55d2bc878ef1017a3ab3",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "poison-fungal-guard",
+      "name": "Fungal Guard",
+      "type": "Buff",
+      "iconGuid": "4980aebd507c56f5a1129ac63cd1acdf",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 50% defence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "poison-spore-shield",
+      "name": "Spore Shield",
+      "type": "Shield",
+      "iconGuid": "2a6865ccb9f35429af73990208da809b",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "poison-virulent-bloom",
+      "name": "Virulent Bloom",
+      "type": "Debuff",
+      "iconGuid": "774c1c446f99586f806d5bae6c10a9f2",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Poison the enemy for 5% maximum HP each turn for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "poison-miasma-burst",
+      "name": "Miasma Burst",
+      "type": "Attack",
+      "iconGuid": "da65ce338f4f587e8dbcb82f8495869e",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "poison-caustic-needle",
+      "name": "Caustic Needle",
+      "type": "Attack",
+      "iconGuid": "8ceae344ef2f54b1b1f457fcdda4b69d",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "poison-parasitic-fang",
+      "name": "Parasitic Fang",
+      "type": "Attack",
+      "iconGuid": "5ceee893920a5bc0b6311ef883a3ffb6",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "poison-venom-focus",
+      "name": "Venom Focus",
+      "type": "Buff",
+      "iconGuid": "9dd372f1988f593eb207c36e9551bb48",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "poison-antidote-ward",
+      "name": "Antidote Ward",
+      "type": "Shield",
+      "iconGuid": "811340d08b5f5e00ba201f5093f54c7d",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "poison-corrosive-bloom",
+      "name": "Corrosive Bloom",
+      "type": "Debuff",
+      "iconGuid": "eb203198d7cf593eb4080af1e21528e9",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "poison-plague-rupture",
+      "name": "Plague Rupture",
+      "type": "Attack",
+      "iconGuid": "5db0a356681c5296b15271ad819f2786",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    },
+    {
+      "id": "psychic-mind-bolt",
+      "name": "Mind Bolt",
+      "type": "Attack",
+      "iconGuid": "d222ea1079d95d9ca52e599d888c00e5",
+      "iconFileId": 21300000,
+      "originalEffect": "125% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
+      "id": "psychic-astral-palm",
+      "name": "Astral Palm",
+      "type": "Attack",
+      "iconGuid": "7d91b5d135bd5255b74d173f7e31582b",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "psychic-clairvoyance",
+      "name": "Clairvoyance",
+      "type": "Buff",
+      "iconGuid": "30924d01cf025c4889a5123f3e016878",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 30% offence for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "psychic-psycho-shield",
+      "name": "Psycho Shield",
+      "type": "Shield",
+      "iconGuid": "b124ce2af4615e6da670505c892aa449",
+      "iconFileId": 21300000,
+      "originalEffect": "Block damage with a shield equal to 30% maximum HP for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "psychic-mind-fracture",
+      "name": "Mind Fracture",
+      "type": "Debuff",
+      "iconGuid": "42cd5275a2d75dd3ad579e502fa83ad8",
+      "iconFileId": 21300000,
+      "originalEffect": "75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "psychic-astral-singularity",
+      "name": "Astral Singularity",
+      "type": "Attack",
+      "iconGuid": "6d5c05e259775d1389794c655909ad7e",
+      "iconFileId": 21300000,
+      "originalEffect": "350% offence as an elemental attack.",
+      "maxUses": 5
+    },
+    {
+      "id": "psychic-thought-needle",
+      "name": "Thought Needle",
+      "type": "Attack",
+      "iconGuid": "c5255ecc86985eb5945bcde8bce52d4e",
+      "iconFileId": 21300000,
+      "originalEffect": "100% offence as an elemental attack. Ignore half enemy defence.",
+      "maxUses": 25
+    },
+    {
+      "id": "psychic-essence-palm",
+      "name": "Essence Palm",
+      "type": "Attack",
+      "iconGuid": "c3072174ee255fb68941961e63db0c32",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as a direct strike. Restore 20% of damage dealt as HP.",
+      "maxUses": 15
+    },
+    {
+      "id": "psychic-mindguard",
+      "name": "Mindguard",
+      "type": "Buff",
+      "iconGuid": "0db4150349e5588aa30cfe487b3ddd1a",
+      "iconFileId": 21300000,
+      "originalEffect": "Gain 15 percentage points of critical chance for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "psychic-lucid-ward",
+      "name": "Lucid Ward",
+      "type": "Shield",
+      "iconGuid": "8a5c7361a91f590fafd25853b4c78be2",
+      "iconFileId": 21300000,
+      "originalEffect": "Remove poison, weaken and sunder; shield 20% maximum HP for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "psychic-fractured-armor",
+      "name": "Fractured Armor",
+      "type": "Debuff",
+      "iconGuid": "a97ec32fd8b950d29deb0ab249943887",
+      "iconFileId": 21300000,
+      "originalEffect": "55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns.",
+      "maxUses": 10
+    },
+    {
+      "id": "psychic-reality-break",
+      "name": "Reality Break",
+      "type": "Attack",
+      "iconGuid": "afcd407e2f175352a9d15fc76e9e39c4",
+      "iconFileId": 21300000,
+      "originalEffect": "300% offence as an elemental attack. Break the enemy shield before dealing damage.",
+      "maxUses": 5
+    }
+  ]
+}

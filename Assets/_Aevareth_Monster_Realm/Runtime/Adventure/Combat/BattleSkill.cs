@@ -3,7 +3,9 @@ using System.Collections.Generic;
 
 namespace Aevareth.Adventure
 {
-    public enum SkillKind { Ranged, Direct, Buff, Shield, Debuff }
+    // Retained serialized presentation values; never reorder to match gameplay types.
+    public enum SkillKind { Ranged = 0, Direct = 1, Buff = 2, Shield = 3, Debuff = 4 }
+    public enum SkillType { Attack = 0, Buff = 1, Debuff = 2, Shield = 3, Passive = 4 }
     public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison, Sunder }
     public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff, Ultimate }
     public enum SkillTier { Beginner, Intermediate, Advanced, Ultimate }
@@ -19,6 +21,8 @@ namespace Aevareth.Adventure
         public int MaxUses => UnlockLevel >= 40 ? 5 : Kind == SkillKind.Direct ? 15 : Kind == SkillKind.Ranged ? 25 : 10;
         public int PowerPercent { get; }
         public SkillKind Kind { get; }
+        public SkillType Type => Kind == SkillKind.Buff ? SkillType.Buff : Kind == SkillKind.Debuff ? SkillType.Debuff :
+            Kind == SkillKind.Shield ? SkillType.Shield : SkillType.Attack;
         public StatusKind Status { get; }
         public int DurationTurns { get; }
         /// <summary>Zero keeps the existing turn clock; positive values expire on qualifying hits.</summary>
@@ -48,7 +52,8 @@ namespace Aevareth.Adventure
             Id = id;
             DisplayName = displayName;
             Element = element;
-            EnergyCost = energyCost;
+            // Keep the old constructor readable; casts spend uses only.
+            EnergyCost = 0;
             PowerPercent = powerPercent;
             Kind = kind;
             Status = status;

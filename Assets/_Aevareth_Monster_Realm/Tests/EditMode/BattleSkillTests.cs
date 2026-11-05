@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(skills.Select(skill => skill.Kind), Is.EqualTo(new[]
                     { SkillKind.Ranged, SkillKind.Direct, SkillKind.Buff, SkillKind.Shield }));
                 Assert.That(skills.All(skill => skill.Element == element && skill.UnlockLevel == 1), Is.True);
-                Assert.That(skills.Select(skill => skill.EnergyCost), Is.EqualTo(new[] { 10, 15, 20, 20 }));
+                Assert.That(skills.Select(skill => skill.EnergyCost), Is.EqualTo(new[] { 0, 0, 0, 0 }));
                 var list = (IList<BattleSkill>)skills;
                 Assert.That(list.IsReadOnly, Is.True);
                 Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));

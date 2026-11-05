@@ -197,7 +197,6 @@ namespace Aevareth.Adventure
             BeginTurn();
             LastPlayerSkill = skill;
             _playerUses[skill.Id]--;
-            _player.Energy = Math.Max(0,_player.Energy-skill.EnergyCost);
             _playerCooldowns[skill.Id] = skill.CooldownTurns + 1;
             LastMessage = _player.Name + " used " + skill.DisplayName + ".";
             ResolveMove(_player, _enemy, skill, true);
@@ -292,7 +291,6 @@ namespace Aevareth.Adventure
             {
                 LastEnemySkill = move;
                 _enemyUses[move.Id]--;
-                _enemy.Energy = Math.Max(0,_enemy.Energy-move.EnergyCost);
                 _enemyCooldowns[move.Id] = move.CooldownTurns + 1;
                 LastMessage += " " + _enemy.Name + " used " + move.DisplayName + ".";
             }

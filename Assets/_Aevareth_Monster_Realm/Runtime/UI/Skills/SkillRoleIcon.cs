@@ -25,6 +25,10 @@ namespace Aevareth.UI
 
         public override Texture mainTexture => Artwork != null ? Artwork.texture : base.mainTexture;
 
+        public void SetType(SkillType type) => SetRole(type == SkillType.Attack ? SkillRole.Direct :
+            type == SkillType.Buff ? SkillRole.Buff : type == SkillType.Debuff ? SkillRole.Debuff :
+            type == SkillType.Shield ? SkillRole.Shield : SkillRole.Ultimate);
+
         public void SetRole(SkillRole role)
         {
             if (_role == role) return;
