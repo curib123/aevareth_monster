@@ -1,126 +1,189 @@
 # Platformer worlds and story ownership
 
-The World Map remains the Atlas and navigation owner. Each available course is
-an authored scene referenced by the `WorldMapScreen` course registry, with an
-Inspector-assigned map, template and enabled Build Settings scene path. The
-course presenter binds to the current World Map owner after loading. Course
-scenes own their presentation; they do not create their fixed screen trees at
-runtime.
+The World Map remains the Atlas and navigation owner. All ten worlds have an
+independent saved course scene, template, Inspector-assigned map and enabled
+Build Settings path in the `WorldMapScreen` course registry. Each course binds
+to that owner after loading and supports every canonical map location. Unknown
+saved checkpoints remain untouched and return to the Atlas.
 
-The World Map's authored `StoryDialogueView` presents platformer conversations,
-encounter introductions, chest rewards and course notices. A wild encounter
-shows the encountered monster's front sprite at its current level; acknowledging
-the dialogue starts the existing battle transition. Trainer and guardian prompts
-also use the shared panel, following any authored trainer conversation. Cancelling
-an encounter leaves its activity unresolved, and unavailable battles can be
-retried from the dialogue. A companion that cannot battle can return Home to
-recover. Chest rewards remain committed by the existing session before their
-dialogue is shown, so dismissing or revisiting the notice cannot grant them again.
+Saved scenes and prefabs own fixed environments, platforms, artwork, particles,
+parallax tiles, character sockets, HUD and controls. Runtime presenters bind
+state and callbacks, move the camera and scenery, and show authored content.
+`WorldSession` and `WorldProgress` retain combat, rewards, travel and persistence
+authority. No top-down exploration presentation is reopened.
 
-All ten worlds have independent course scenes, saved templates, Atlas entries
-and enabled Build Settings paths. Each course supports every canonical map
-location, including main-story stops, required quests, regional side stories,
-guardians, treasures and postgame returns. Unknown future saved checkpoints
-remain untouched and return to the Atlas.
+The shared `StoryDialogueView` presents conversations, encounter introductions,
+treasure rewards and course notices. A wild introduction uses the monster's
+front sprite at its current level. Acknowledging it starts the existing battle
+transition. Cancelling leaves the activity unresolved; unavailable battles can
+be retried. Treasure rewards commit before their dialogue appears, so dismissing
+or revisiting a notice cannot grant them again.
 
-| Order | World | Map locations | Main story activities | Modular chapter |
-| --- | --- | ---: | ---: | --- |
-| 1 | Verdant Reach | 104 | 29 | The Refuge Beneath the Roots |
-| 2 | Tideglass Coast | 108 | 32 | The Harbor That Remembers |
-| 3 | Emberfall Peaks | 124 | 35 | A Hearth for Every Refuge |
-| 4 | Zephyr Heights | 130 | 38 | The Wind Organ's Promise |
-| 5 | Stormforge Reach | 133 | 41 | The Current We Share |
-| 6 | Frostveil Expanse | 139 | 44 | Shelters of the Long Aurora |
-| 7 | Dawnspire Sanctuary | 142 | 47 | The Garden Without Walls |
-| 8 | Umbral Hollow | 148 | 50 | Names for the Patient Watch |
-| 9 | Venomfen Marsh | 151 | 53 | Medicine in the Living Fen |
-| 10 | Astral Reverie | 159 | 56 | The Memory That Holds the Concord |
+## Worlds, scale and exploration
 
-Verdant retains its existing course, actors, optional raised paths and atmosphere.
-Its western regional extension adds the missing map locations, including
-`heart-tree`, `root-warden` and `hidden-root` for the Lanterns of Home chain.
-Tideglass upgrades its original template in place; its historical
-`TideglassPlaceholder.prefab` filename and presenter identity remain stable.
-The other eight templates are independent assets. Their ordered story route
-extends east, while optional regional locations extend west. Each has continuous
-walkable ground, boundary walls, a bounded following camera, optional one-way
-raised platforms, location labels and authored actors. Shared player and HUD
-prefabs retain the existing movement, touch, safe-area and pause behavior.
+The campaign contains 1,347 map locations and retains 785 activities, 95 quests,
+51 challenges and 425 main activities. Each successor adds one optional canonical
+Legendary location. Existing quest, activity, monster, world and location IDs
+remain stable. Width means the saved following-camera bounds in Unity units;
+these course widths already increased through the campaign and are preserved.
 
-The courses reuse existing frontal scenery and sprite assets rather than the
-retired top-down exploration artwork. Tideglass uses its coastal background and
-terrain; the eight later courses use their corresponding elemental backgrounds
-and tinted shared terrain. Venomfen uses the existing grass terrain. These are
-shared terrain textures, not eight newly painted terrain sets. Designers can
-adjust the saved course scenes and prefabs directly in the Inspector.
+| Order | World | Locations | Main activities | Course width | Raised discoveries |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Verdant Reach | 104 | 29 | 578.1 | Existing paths retained |
+| 2 | Tideglass Coast | 109 | 32 | 880 | 4 |
+| 3 | Emberfall Peaks | 125 | 35 | 1008 | 6 |
+| 4 | Zephyr Heights | 131 | 38 | 1056 | 8 |
+| 5 | Stormforge Reach | 134 | 41 | 1080 | 10 |
+| 6 | Frostveil Expanse | 140 | 44 | 1128 | 12 |
+| 7 | Dawnspire Sanctuary | 143 | 47 | 1152 | 14 |
+| 8 | Umbral Hollow | 149 | 50 | 1200 | 16 |
+| 9 | Venomfen Marsh | 152 | 53 | 1224 | 18 |
+| 10 | Astral Reverie | 160 | 56 | 1288 | 20 |
 
-Verdant's guardian encounter uses Oakwarden at the node's authored battle
-level and fifth form. An authoritative victory awards it at level one once;
-collection capacity is checked before battle, and the reward and victory share
-the save transaction. A previously completed guardian remains available for an
-unclaimed Oakwarden reward. An older checkpointed Tuskroot guardian battle
-resumes with its saved opponent and leaves Oakwarden available afterward.
+Raised-discovery counts exclude each successor's additional hidden Legendary
+refuge. Existing optional NPC, trainer and treasure interactions occupy these
+alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
+aeries, conductive gantries, glacier shelves, sunstone terraces, moonroot
+balconies, fungal causeways and constellation paths. Checkpoints have standable
+support, and one-way ascent/return ledges preserve the normal platformer motor.
 
-The course also has a hidden Kodorei encounter above the ground path, available
-after `wild-ruins` is completed. Kodorei starts at level one; Legendary Prism
-capture requires exactly 1 HP. These encounters use the existing battle and
-save owners, and registering more monsters does not open unfinished courses.
+Verdant retains its existing course, story, artwork, actors, environments,
+optional paths and atmosphere. Its previously authored western extension keeps
+`heart-tree`, `root-warden` and `hidden-root` for Lanterns of Home. Tideglass's
+historical `TideglassPlaceholder.prefab` filename and presenter identity remain
+stable. Successor main-story routes extend east and regional optional paths
+extend west, with boundary walls and bounded cameras. Shared player and HUD
+prefabs retain movement, touch, portrait safe-area and pause behavior.
 
-On 2026-11-03, the graphics-enabled Unity 6000.5.6f1 batch EditMode suite
-passed 2,500 tests. Focused PlayMode runs exercised the guardian encounter and
-legacy rematch, a Kodorei jump and retreat, a wild battle return, and seven
-Codex, party and commerce journeys. Saved bindings and sprite framing were
-checked in native EditMode tests. These are Editor test results; a player build,
-camera preview of the guardian visual and physical devices were not verified.
+## Elemental artwork and characters
 
-The original `RealmAdventureCatalog` remains the shared lookup used by the
-existing session and UI. Its `World Stories` references point to one editable
-asset per world under `Assets/_Aevareth_Monster_Realm/Data/Adventure/WorldStories`.
-Each asset owns its chapter, activities, quests and challenges and records the
-stable world ID. Historical catalog ordering is retained; new records not in the
-historical order are appended. Story assets contain IDs, not references to other
-worlds' environment artwork. A malformed world asset is excluded from the lookup
-instead of blocking unrelated worlds; conflicting saved identifiers make the
-affected worlds unavailable until their data is corrected.
+Each successor owns original fantasy anime environment, platform, terrain,
+landmark, decoration and character artwork under
+`Art/Worlds/Platformer/<World>/`. Coastal pearl and coral, volcanic basalt,
+floating cloudstone, storm machinery, aurora ice, sunlit sanctuary stone,
+moonlit hollow roots, luminous fen fungi and astral constellations have separate
+art assets. They replace the former shared tinted terrain presentation.
 
-For a new world, author its map and a separate course scene and template in the
-Editor. Add the scene to Build Settings and add its map, template and scene path
-to the Atlas owner's course registry. Author a separate world story asset, set
-its world ID and reference it from the existing catalog. Set the map's required
-world and required completion node, and configure the chapter's main activities
-and mandatory quests. Keep story locations and checkpoints in the course aligned
-with the map. A placeholder may support its arrival only; do not add a guardian or
-completion trigger until its story is authored and tested.
+Each successor has three saved parallax depths with distinct artwork: far,
+middle and foreground. Three mirrored tiles per depth repeat horizontally.
+The serialized horizontal camera-motion factors are 0.86, 0.58 and 0.25; vertical
+response and framing are tuned separately. `PlatformerParallax` moves and wraps
+the saved tiles smoothly. Transparent middle/foreground artwork leaves the far
+sky visible. Verdant's existing scenery configuration is preserved.
 
-For modern journeys, a world reports complete only after its boss, chapter main
-activities and non-optional world quests are complete. The successor checks its
-configured predecessor milestone and that story completion. Existing legacy
-victories and previously visited worlds remain available without rewriting their
-saves. The first earned Atlas reveal is acknowledged in the existing save; an
-interrupted or unsuccessfully saved acknowledgement remains pending. A world
-passage saves its own story milestone and directs the player to the Atlas rather
-than changing worlds automatically. The Home epilogue and postgame also require
-the modern campaign's world stories and mandatory quests to be complete.
+Each successor has six regional identities: keeper, primary trainer, scholar,
+witness, sentinel and secondary trainer. Each has a distinct chibi course sprite
+and matching detailed dialogue portrait. Map speakers, world-story activities
+and scoped dialogue entries agree on identity. Shared Lira appearances retain
+their original artwork. Narrative events, choices, outcomes and quest IDs stay
+under their existing owners; localized name substitutions update display text.
 
-Scene authoring and migration operations are explicit Editor tools. Preserve the
-existing scene, prefab and data GUIDs, use a closed clean batch Editor and a fresh
-`AEVARETH_TEST_SESSION` for native validation, and do not rebuild an existing
-world merely to add another one.
+Generated PNG sources are retained unchanged. Named sprite regions and import
+metadata remain editable, and `tools/artwork/world-art-manifest.json` records
+provenance and source hashes. Android imports use ASTC 6x6, maximum texture size
+2048, bilinear filtering, disabled mipmaps and non-readable textures. Three saved
+atmosphere systems per successor have at most 12 particles each, with elemental
+color and motion settings. These bounded assets and settings do not establish
+measured Android frame rate, memory use or physical-device performance.
 
-The explicit `CompleteVerdantWorld` tool extends missing Verdant locations;
-`AuthorCampaignWorld` takes one successor ID from `AEVARETH_AUTHOR_WORLD`.
-Both require a scoped clean batch Editor. Existing completed campaign templates
-are verified and registered without rebuilding their hierarchy. Newly placed
-checkpoints are adjusted away from tile joins and all triggers before saving.
-The author checks each location's visual, trigger, player, respawn and standable
-checkpoint bindings. `PlatformerCampaignPreview.Capture` renders disposable
-portrait previews of arrival and a main-story midpoint in every world, under
-ignored `Logs/CampaignCompletion/Previews`, without advancing or saving a journey.
+## Guardians, hidden Legendaries and progression
 
-The ten-course integration was verified on 2026-11-05: 139 distinct native
-EditMode cases (133 saved-course/content cases plus six full campaign authority
-cases), 41 distinct PlayMode cases, and 20 portrait camera previews. The final
-label pass has separate saved-binding and authoring receipts. See
-[storyline verification](storyline-verification.md#ten-course-integration-2026-11-05)
-for exact receipt coverage and limits. This does not claim Android device or
-release-player validation.
+| World | Final Ancient Guardian | Hidden Legendary |
+| --- | --- | --- |
+| Verdant Reach | Oakwarden | Kodorei |
+| Tideglass Coast | Abysswarden | Selendra |
+| Emberfall Peaks | Emberwarden | Fengyra |
+| Zephyr Heights | Galewarden | Garuvia |
+| Stormforge Reach | Stormwarden | Raijun |
+| Frostveil Expanse | Glacierwarden | Skadyr |
+| Dawnspire Sanctuary | Dawnwarden | Simuriel |
+| Umbral Hollow | Duskwarden | Sphyris |
+| Venomfen Marsh | Thornwarden | Naginara |
+| Astral Reverie | Mindwarden | Quetzelle |
+
+Canonical Ancient Guardians occupy the existing final `guardian` node at its
+authored battle level and permanent fifth form. Authoritative victory awards
+the Guardian once at level one. Collection capacity is checked before battle;
+the reward and victory share the existing save transaction. A completed node
+remains available for an unclaimed canonical Guardian reward. Known original
+species in older checkpointed Guardian battles resume as saved without rewriting
+the checkpoint; completing that battle leaves the canonical reward available.
+
+Each hidden Legendary is optional and requires the existing `wild-ruins`
+milestone. Successor refuges require elevated exploration; Verdant retains its
+existing Kodorei canopy. Legendary encounter and acquisition levels remain one.
+Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
+Existing postgame native-species investigations remain separate and unchanged.
+
+Modern world completion requires its Guardian, chapter main activities and all
+mandatory world quests. The successor checks its predecessor's Guardian and
+story completion. Emberfall also retains the restored beacon, Lanterns
+homecoming and Home-rest gates. Existing legacy victories and visited worlds
+remain available without save-format changes. Passages record their milestone
+and return to the Atlas. The Home epilogue and postgame require the full modern
+campaign. Unlock-notice acknowledgement retains its existing retry semantics.
+
+## Editor workflow and evidence
+
+`RealmAdventureCatalog` remains the shared lookup. One editable `RealmWorldStory`
+asset per world under `Data/Adventure/WorldStories` owns chapters, activities,
+quests and challenges. Malformed or conflicting world records are excluded
+without rewriting saved IDs or invalidating unrelated worlds.
+
+Author one world at a time in a closed, clean Unity 6000.5.6f1 batch Editor with
+fresh `AEVARETH_TEST_SESSION` and selected `AEVARETH_AUTHOR_WORLD` values.
+`PlatformerWorldArtImport.ImportSelectedWorld` imports original atlases;
+`PlatformerWorldSceneAuthoring.UpgradeWorldPresentation` updates the selected
+saved course and encounter/dialogue bindings. `UpgradeAndCaptureWorld` combines
+import, authoring and preview. `AuthorCampaignWorld` registers course scenes;
+it does not rebuild an already completed hierarchy. Preserve asset GUIDs,
+serialized identities, unsaved scenes and real player saves throughout.
+
+`PlatformerCampaignPreview.Capture` renders disposable 540x960 saved-scene/HUD
+previews, including requested NPC, trainer, Guardian and secret locations, under
+ignored `Logs/CampaignCompletion/Previews/<world>/`. It uses authored visibility
+without progressing a journey. Native test receipts are under ignored
+`Logs/WorldArtUpgrade/`; failed diagnostic receipts are not passing evidence.
+
+Historical coverage: the 2026-11-03 graphics-enabled batch EditMode suite passed
+2,500 cases. The 2026-11-05 ten-course integration passed 139 distinct EditMode
+and 41 distinct PlayMode cases, plus 20 arrival/midpoint previews, before these
+bespoke successor environments. See [storyline verification](storyline-verification.md#ten-course-integration-2026-11-05).
+
+Final elemental-upgrade checks (Unity 6000.5.6f1, 2026-11-05):
+
+- Verdant's preserved baseline passed 47/47 EditMode cases. Its course, scene,
+  artwork, map and story remain unchanged from commit `155a77ab`. All 2,083
+  protected monster artwork/metadata hashes match that baseline.
+- Each successor passed four selected-world PlayMode checks after its final
+  artwork revision: 36 successful test executions across nine worlds. They
+  exercise real movement, pause, scrolling, supported ascents to a discovery
+  and the hidden refuge, and fall/checkpoint recovery.
+- The final focused EditMode batch passed 188/188, with no failures or skips:
+  45 elemental-presentation cases, 25 saved course-binding cases, 92 campaign,
+  reward, discovery, unlock and compatibility cases, and 26 existing audio cases.
+  Receipt: `final-campaign-presentation.xml`.
+- The final live integration passed 2/2 PlayMode cases: all ten Atlas courses
+  load and resume their saved checkpoints, and a late Tideglass wild victory
+  returns to the live course position with the new scenery depths covered.
+  Receipt: `final-live-integration.xml`.
+- Project-wide saved references and missing-script checks passed 2/2 in a
+  separate batch using `-nographics`. Receipt: `final-project-references.xml`.
+- The nine successor receipts contain 76 saved-scene portrait camera previews
+  at 540x960. These are camera previews, not human-playthrough evidence.
+
+Selected per-world receipts use these final tags: Tideglass `final` (plus
+`encounters-v1`); Emberfall EditMode `final` and PlayMode `reachable-v2`;
+Zephyr `transparent-v3`; Stormforge `border-final`; Frostveil `aligned-v3`;
+Dawnspire `clear-v2`; Umbral `final`; Venomfen `contact-v4`; Astral `final`.
+Earlier failed diagnostic receipts are superseded, not counted as passes.
+
+The attempted full EditMode suite did not finish or produce an XML receipt.
+D3D12 exhausted the local graphics-memory budget while the project-wide
+reference test was loading assets. The focused graphics-enabled checks and
+separate nonvisual reference run above passed; this is not a full-suite pass.
+
+Authority journeys supply battle victories and verify progression/persistence;
+selected PlayMode cases exercise actual input, physics, battles and returns.
+These checks do not certify a full human campaign, measured 30-hour pacing,
+exhaustive combat balance, Android/APK builds or physical-device performance.
