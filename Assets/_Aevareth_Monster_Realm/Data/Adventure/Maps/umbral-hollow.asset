@@ -43,6 +43,10 @@ MonoBehaviour:
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - keeper
+    - exploration-cache-2
+    - exploration-cache-3
+    - exploration-cache-4
+    - roaming-wild-1
     AllowReplay: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
@@ -163,6 +167,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - adv-watchkeepers-name-resolution
     - adv-village-fear-evidence
+    - roaming-wild-2
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -326,6 +331,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
     - trail-sparring-wild-ruins-4
+    - roaming-wild-3
+    - roaming-wild-4
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -1498,7 +1505,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
-    RandomTreasureRewards: {fileID: 0}
+    RandomTreasureRewards: {fileID: 11400000, guid: 5ba3923a1b9f8c349b0405ea270d8f3c, type: 2}
     EventId: umbral-hollow/treasure-cache
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -5719,7 +5726,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
-    Dialogue: 
+    Dialogue: Moonlit roots mark a balcony beyond the hollow.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
@@ -5729,8 +5736,264 @@ MonoBehaviour:
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
-    CaptureResistance: 1.65
+    CaptureResistance: 3
     Legendary: 1
+  - Id: exploration-cache-2
+    Title: Umbral Hollow Cache 2
+    Position: {x: 0.61636555, y: 0.013157895}
+    FieldPosition: {x: 0.61636555, y: 0.013157895}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 5ba3923a1b9f8c349b0405ea270d8f3c, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-3
+    Title: Umbral Hollow Cache 3
+    Position: {x: 0.61636555, y: 0.013157895}
+    FieldPosition: {x: 0.61636555, y: 0.013157895}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 5ba3923a1b9f8c349b0405ea270d8f3c, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-4
+    Title: Umbral Hollow Cache 4
+    Position: {x: 0.61636555, y: 0.013157895}
+    FieldPosition: {x: 0.61636555, y: 0.013157895}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: 5ba3923a1b9f8c349b0405ea270d8f3c, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-1
+    Title: Duskmink Habitat
+    Position: {x: 0.61636555, y: 0.013157895}
+    FieldPosition: {x: 0.61636555, y: 0.013157895}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 1
+    RewardCoins: 33
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Level: 23
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-2
+    Title: Noctyra Habitat
+    Position: {x: 0.33423775, y: 0.2953777}
+    FieldPosition: {x: 0.33423775, y: 0.2953777}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - wild-meadow
+    AllowReplay: 1
+    RewardCoins: 33
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Level: 73
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-3
+    Title: Shadillo Habitat
+    Position: {x: 0.38487214, y: 0.6103077}
+    FieldPosition: {x: 0.38487214, y: 0.6103077}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 33
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Level: 79
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-4
+    Title: Twilup Habitat
+    Position: {x: 0.38487214, y: 0.6103077}
+    FieldPosition: {x: 0.38487214, y: 0.6103077}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 33
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Level: 79
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
