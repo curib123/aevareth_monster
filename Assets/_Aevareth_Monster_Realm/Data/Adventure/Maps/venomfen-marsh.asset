@@ -43,6 +43,10 @@ MonoBehaviour:
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - keeper
+    - exploration-cache-2
+    - exploration-cache-3
+    - exploration-cache-4
+    - roaming-wild-1
     AllowReplay: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
@@ -162,6 +166,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - adv-apothecary-case-resolution
     - adv-medicine-caravan-evidence
+    - roaming-wild-2
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -325,6 +330,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
     - trail-sparring-wild-ruins-4
+    - roaming-wild-3
+    - roaming-wild-4
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -1500,7 +1507,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
-    RandomTreasureRewards: {fileID: 0}
+    RandomTreasureRewards: {fileID: 11400000, guid: a33d200933df239448b66f7d6ba790ee, type: 2}
     EventId: venomfen-marsh/treasure-cache
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -5833,7 +5840,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
-    Dialogue: 
+    Dialogue: Unbroken luminous mushrooms lead above the sleeping marsh.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
@@ -5843,8 +5850,264 @@ MonoBehaviour:
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
-    CaptureResistance: 1.65
+    CaptureResistance: 3
     Legendary: 1
+  - Id: exploration-cache-2
+    Title: Venomfen Marsh Cache 2
+    Position: {x: 0.36663124, y: 0.12739235}
+    FieldPosition: {x: 0.36663124, y: 0.12739235}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a33d200933df239448b66f7d6ba790ee, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-3
+    Title: Venomfen Marsh Cache 3
+    Position: {x: 0.36663124, y: 0.12739235}
+    FieldPosition: {x: 0.36663124, y: 0.12739235}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a33d200933df239448b66f7d6ba790ee, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-4
+    Title: Venomfen Marsh Cache 4
+    Position: {x: 0.36663124, y: 0.12739235}
+    FieldPosition: {x: 0.36663124, y: 0.12739235}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: a33d200933df239448b66f7d6ba790ee, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-1
+    Title: Hoardlet Habitat
+    Position: {x: 0.36663124, y: 0.12739235}
+    FieldPosition: {x: 0.36663124, y: 0.12739235}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 1
+    RewardCoins: 36
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Level: 26
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-2
+    Title: Mirecoil Habitat
+    Position: {x: 0.67585313, y: 0.349195}
+    FieldPosition: {x: 0.67585313, y: 0.349195}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - wild-meadow
+    AllowReplay: 1
+    RewardCoins: 36
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-3
+    Title: Stinglet Habitat
+    Position: {x: 0.46263927, y: 0.6342758}
+    FieldPosition: {x: 0.46263927, y: 0.6342758}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 36
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-4
+    Title: Toxitoad Habitat
+    Position: {x: 0.46263927, y: 0.6342758}
+    FieldPosition: {x: 0.46263927, y: 0.6342758}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 36
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Level: 89
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
