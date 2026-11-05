@@ -11,7 +11,7 @@ using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
-    public static class MonsterViewAuthoring
+    public static partial class MonsterViewAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Scenes/";
 
