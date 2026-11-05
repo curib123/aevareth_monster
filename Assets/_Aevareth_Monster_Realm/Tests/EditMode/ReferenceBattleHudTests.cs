@@ -407,9 +407,12 @@ namespace Aevareth.Tests.EditMode
                 var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
                     .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
                 Assert.That(maps.Length, Is.EqualTo(10));
+                var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                    .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+                Assert.That(families.Length, Is.GreaterThanOrEqualTo(80));
                 foreach (var map in maps)
-                foreach (var monster in map.EncounterPool.Distinct())
-                foreach (int level in new[] { 1, 100 })
+                foreach (var monster in families.Where(monster => monster.Element == map.Element))
+                foreach (int level in Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(monster.GetEvolutionStage).Select(group => group.First()))
                 {
                     stage.Configure(map, monster, monster, level, level);
                     float lower = Bounds(content,(RectTransform)HealthPanel(content,"Player").transform).yMax;

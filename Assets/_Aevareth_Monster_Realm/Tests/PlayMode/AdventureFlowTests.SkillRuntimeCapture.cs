@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -20,7 +21,30 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator GrassPlaytestSkillsRenderAndRestoreTheirBattlePoses()
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" });
 
-        private IEnumerator CaptureLiveSkillCasts(string[] skillIds)
+        [UnityTest]
+        public IEnumerator EvolvedGrassMonstersGrowInBattleAndTheirSkillsStayFramed()
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" }, true);
+
+        [UnityTest] public IEnumerator SizedBattleCastsGrass() => CaptureRealmSizing(MapElement.Grass);
+        [UnityTest] public IEnumerator SizedBattleCastsWater() => CaptureRealmSizing(MapElement.Water);
+        [UnityTest] public IEnumerator SizedBattleCastsFire() => CaptureRealmSizing(MapElement.Fire);
+        [UnityTest] public IEnumerator SizedBattleCastsAir() => CaptureRealmSizing(MapElement.Air);
+        [UnityTest] public IEnumerator SizedBattleCastsElectric() => CaptureRealmSizing(MapElement.Electric);
+        [UnityTest] public IEnumerator SizedBattleCastsIce() => CaptureRealmSizing(MapElement.Ice);
+        [UnityTest] public IEnumerator SizedBattleCastsLight() => CaptureRealmSizing(MapElement.Light);
+        [UnityTest] public IEnumerator SizedBattleCastsDark() => CaptureRealmSizing(MapElement.Dark);
+        [UnityTest] public IEnumerator SizedBattleCastsPoison() => CaptureRealmSizing(MapElement.Poison);
+        [UnityTest] public IEnumerator SizedBattleCastsPsychic() => CaptureRealmSizing(MapElement.Psychic);
+
+        private IEnumerator CaptureRealmSizing(MapElement element)
+        {
+            var skills = new[] { SkillRole.Ranged, SkillRole.Direct, SkillRole.Ultimate }
+                .Select(role => BattleSkills.All.First(skill => skill.Element == element && skill.Role == role).Id).ToArray();
+            return CaptureLiveSkillCasts(skills, true, element, true);
+        }
+
+        private IEnumerator CaptureLiveSkillCasts(string[] skillIds, bool captureEvolution = false,
+            MapElement element = MapElement.Grass, bool bothSides = false)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -29,8 +53,10 @@ namespace Aevareth.Tests.PlayMode
             string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
             if ((directory.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Runtime capture evidence must be outside Assets.");
+            if (bothSides) directory = Path.Combine(directory, element.ToString());
             Directory.CreateDirectory(directory);
-            yield return OpenWildBattle(MapElement.Grass);
+            if (captureEvolution && element == MapElement.Grass) yield return OpenAuthoredSkillBattle("leafkit", skillIds[0], 100, additionalSkills: skillIds.Skip(1).ToArray());
+            else yield return OpenWildBattle(element);
             var player = SceneComponent<BattleCinematicPlayer>();
             var catalog = NativeField<BattleSkillPresentationCatalog>(player, "_catalog");
             var canvas = player.GetComponentInParent<Canvas>().rootCanvas;
@@ -53,25 +79,54 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 Canvas.ForceUpdateCanvases(); portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
                 var caster = FindImage("Player Back Art"); var receiver = FindImage("Enemy Front Art");
+                if (captureEvolution)
+                {
+#if UNITY_EDITOR
+                    // The battle scene has no Atlas view. Resolve its map from the canonical assets.
+                    var map = UnityEditor.AssetDatabase.FindAssets("t:MapDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
+                        .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid)))
+                        .Single(item => item.Element == element);
+                    var monster = map.EncounterPool.First(item => item.Type == MonsterType.Common);
+                    float previous = 0f;
+                    for (int form = 1; form <= 5; form++)
+                    {
+                        int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == form);
+                        stage.Configure(map, monster, monster, level, level);
+                        Canvas.ForceUpdateCanvases();
+                        float size = Mathf.Max(caster.rectTransform.rect.width * CommerceUiTheme.Load().VisibleBounds(caster.sprite).width,
+                            caster.rectTransform.rect.height * CommerceUiTheme.Load().VisibleBounds(caster.sprite).height) * caster.transform.parent.lossyScale.x;
+                        Assert.That(size, Is.GreaterThan(previous)); previous = size;
+                        AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver);
+                        CaptureBattleParticles(camera, target, image);
+                        File.WriteAllBytes(Path.Combine(directory, "evolution-stage-" + form + ".png"), image.EncodeToPNG());
+                    }
+#endif
+                }
+                // These are real production cinematics in a live encounter. Form substitution
+                // above exercises presentation only; battle rules and encounter levels stay intact.
+                for (int side = 0; side < (bothSides ? 2 : 1); side++)
                 foreach (string id in skillIds)
                 {
                     var skill = BattleSkills.Find(id); var prefab = catalog.Find(id);
                     Assert.That(skill, Is.Not.Null); Assert.That(prefab, Is.Not.Null);
+                    var source = side == 0 ? caster : receiver;
+                    var destination = side == 0 ? receiver : caster;
                     Vector3 casterHome = caster.rectTransform.localPosition, receiverHome = receiver.rectTransform.localPosition;
-                    var cast = player.PlaySkill(skill, caster, receiver, stage, false, 20, true);
+                    var cast = player.PlaySkill(skill, source, destination, stage, side == 1, 20, true);
                     bool[] captured = new bool[4];
                     string[] phases = { "anticipation", "release", "impact", "recovery" };
                     try
                     {
                         while (cast.MoveNext())
                         {
+                            AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver);
                             float time = player.NormalizedTime;
                             bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f, player.HasImpacted, time >= prefab.RecoveryTime };
                             for (int i = 0; i < ready.Length; i++)
                             {
                                 if (captured[i] || !ready[i]) continue;
                                 CaptureBattleParticles(camera, target, image);
-                                File.WriteAllBytes(Path.Combine(directory, id + "-" + phases[i] + ".png"), image.EncodeToPNG());
+                                File.WriteAllBytes(Path.Combine(directory, id + (bothSides ? "-side-" + side : "") + "-" + phases[i] + ".png"), image.EncodeToPNG());
                                 captured[i] = true;
                             }
                             yield return cast.Current;
@@ -91,6 +146,20 @@ namespace Aevareth.Tests.PlayMode
                 player.Muted = originalMute; player.ReducedMotion = originalMotion;
                 portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
                 UnityEngine.Object.Destroy(image); target.Release(); UnityEngine.Object.Destroy(target);
+            }
+        }
+
+        private static void AssertLiveSizingBounds(Camera camera, Image art)
+        {
+            var policy = MonsterStageSizing.Load();
+            Rect visible = policy.VisibleBounds(art.sprite, CommerceUiTheme.Load().VisibleBounds(art.sprite));
+            RectTransform rect = art.rectTransform;
+            foreach (Vector2 point in new[] { visible.min, visible.max,
+                new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
+            {
+                Vector3 viewport = camera.WorldToViewportPoint(rect.TransformPoint(Vector2.Scale(point - rect.pivot, rect.rect.size)));
+                Assert.That(viewport.x, Is.InRange(-.001f, 1.001f), art.name + " horizontal cast bounds");
+                Assert.That(viewport.y, Is.InRange(-.001f, 1.001f), art.name + " vertical cast bounds");
             }
         }
     }

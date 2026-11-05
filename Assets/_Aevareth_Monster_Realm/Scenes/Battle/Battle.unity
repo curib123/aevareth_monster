@@ -6607,6 +6607,7 @@ MonoBehaviour:
   _nearCompanionSize: {x: 455, y: 430}
   _farCompanionSize: {x: 365, y: 325}
   _waterFarCompanionSize: {x: 350, y: 320}
+  _monsterSizing: {fileID: 11400000, guid: 735db44be26ec754aa5b300dfbead54c, type: 2}
   _elementGroundAnchors:
   - Element: 0
     Player: {x: 285, y: 805}

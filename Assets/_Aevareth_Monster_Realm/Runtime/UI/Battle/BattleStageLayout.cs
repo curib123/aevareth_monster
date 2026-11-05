@@ -29,6 +29,7 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _nearCompanionSize = new Vector2(480f, 455f);
         [SerializeField] private Vector2 _farCompanionSize = new Vector2(350f, 285f);
         [SerializeField] private Vector2 _waterFarCompanionSize = new Vector2(320f, 255f);
+        [SerializeField] private MonsterStageSizing _monsterSizing;
         [Serializable]
         private struct ElementGroundAnchor
         {
@@ -112,21 +113,30 @@ namespace Aevareth.UI
                 enemyGround = authoredEnemy;
             }
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
-            Fit(_enemyArt, _enemySprite, enemyGround, enemySize,
+            float framingScale = _monsterSizing != null ? _monsterSizing.MaximumScale : 1f;
+            Fit(_enemyArt, _enemySprite, enemyGround, enemySize * framingScale,
                 _enemyShadow, _enemyHalo);
-            Fit(_playerArt, _playerSprite, playerGround, _nearCompanionSize, _playerShadow, _playerHalo);
+            Fit(_playerArt, _playerSprite, playerGround, _nearCompanionSize * framingScale, _playerShadow, _playerHalo);
             Vector2 enemyVisible = _enemySprite != null && _enemyArt != null
                 ? Vector2.Scale(_enemyArt.rectTransform.sizeDelta, VisibleRect(_enemySprite).size) : enemySize;
             Vector2 playerVisible = _playerSprite != null && _playerArt != null
                 ? Vector2.Scale(_playerArt.rectTransform.sizeDelta, VisibleRect(_playerSprite).size) : _nearCompanionSize;
-            Vector2 separation = enemyGround + Vector2.up * enemyVisible.y * .5f -
-                (playerGround + Vector2.up * playerVisible.y * .5f);
+            if (_monsterSizing != null)
+            {
+                // Reserve the largest form for framing. Refitting to each current form would
+                // zoom small monsters up and large ones down, cancelling visible evolution.
+                enemyVisible = enemySize * _monsterSizing.MaximumScale;
+                playerVisible = _nearCompanionSize * _monsterSizing.MaximumScale;
+            }
+            Rect enemyReserve = FramingRect(_enemySprite, enemyVisible);
+            Rect playerReserve = FramingRect(_playerSprite, playerVisible);
+            Vector2 separation = enemyGround + enemyReserve.center - (playerGround + playerReserve.center);
             float distance = separation.magnitude;
             Vector2 strike = separation.normalized * Mathf.Min(distance * .78f, Mathf.Max(0f, distance - 150f));
             bool drawerOpen=content.Find("Battle Items Drawer") is RectTransform drawer && drawer.gameObject.activeSelf;
             if(drawerOpen)strike=Vector2.zero;
-            Rect enemyBounds = FighterPresentationBounds(enemyGround, enemyVisible, -strike);
-            Rect playerBounds = FighterPresentationBounds(playerGround, playerVisible, strike);
+            Rect enemyBounds = FighterPresentationBounds(enemyGround, enemyReserve, -strike);
+            Rect playerBounds = FighterPresentationBounds(playerGround, playerReserve, strike);
             Rect fighters = Rect.MinMaxRect(Mathf.Min(enemyBounds.xMin, playerBounds.xMin),
                 Mathf.Min(enemyBounds.yMin, playerBounds.yMin), Mathf.Max(enemyBounds.xMax, playerBounds.xMax),
                 Mathf.Max(enemyBounds.yMax, playerBounds.yMax));
@@ -175,14 +185,31 @@ namespace Aevareth.UI
             return new Rect(center - fullSize * .5f, fullSize);
         }
 
-        private static Rect FighterPresentationBounds(Vector2 ground, Vector2 visible, Vector2 strike)
+        private Rect FramingRect(Sprite sprite, Vector2 maximum)
+        {
+            Rect reserve = new Rect(-maximum.x * .5f, 0f, maximum.x, maximum.y);
+            if (_monsterSizing == null || !_monsterSizing.TryGetForm(sprite, out MonsterDefinition family, out _)) return reserve;
+            foreach (var form in _monsterSizing.Forms)
+            {
+                if (form.Monster != family || form.Sprite == null) continue;
+                Rect visible = VisibleRect(form.Sprite);
+                Vector2 size = _monsterSizing.FitSpriteSize(form.Sprite, visible, maximum, MonsterSizeContext.Battle);
+                Vector2 contact = _monsterSizing.GroundContact(form.Sprite, visible);
+                Vector2 lower = Vector2.Scale(visible.min - contact, size), upper = Vector2.Scale(visible.max - contact, size);
+                reserve = Rect.MinMaxRect(Mathf.Min(reserve.xMin, lower.x), Mathf.Min(reserve.yMin, lower.y),
+                    Mathf.Max(reserve.xMax, upper.x), Mathf.Max(reserve.yMax, upper.y));
+            }
+            return reserve;
+        }
+
+        private static Rect FighterPresentationBounds(Vector2 ground, Rect visible, Vector2 strike)
         {
             // Both direct-attack directions, idle breathing, windup, critical recoil and shadows.
-            float halfWidth = visible.x * .5f * 1.045f;
-            float height = visible.y * 1.008f;
+            float halfWidth = Mathf.Max(Mathf.Abs(visible.xMin), Mathf.Abs(visible.xMax)) * 1.045f;
+            float height = Mathf.Max(0f, visible.yMax) * 1.008f;
             float sin = Mathf.Sin(5.2f * Mathf.Deg2Rad);
             float horizontal = halfWidth + height * sin + 28f;
-            float vertical = Mathf.Max(halfWidth * sin, visible.x * .105f);
+            float vertical = Mathf.Max(halfWidth * sin, visible.width * .105f) + Mathf.Max(0f, -visible.yMin) * 1.008f;
             Vector2 end = ground + strike;
             return Rect.MinMaxRect(Mathf.Min(ground.x, end.x) - horizontal,
                 Mathf.Min(ground.y, end.y) - vertical, Mathf.Max(ground.x, end.x) + horizontal,
@@ -395,15 +422,15 @@ namespace Aevareth.UI
             RectTransform rect = art.rectTransform;
             rect.anchorMin = rect.anchorMax = Vector2.zero;
             // Scaling and breathing now pivot at the visible feet, not the padded image center.
-            rect.pivot = new Vector2(visible.center.x, visible.yMin);
-            rect.sizeDelta = pixels * scale;
+            rect.pivot = _monsterSizing != null ? _monsterSizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
+            rect.sizeDelta = _monsterSizing != null ? _monsterSizing.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Battle) : pixels * scale;
             rect.anchoredPosition = ground;
             rect.localScale = Vector3.one;
             art.preserveAspect = true;
             art.type = Image.Type.Simple;
             art.color = Color.white;
 
-            float width = silhouette.x * scale;
+            float width = rect.sizeDelta.x * visible.width;
             PlaceGround(shadow, ground, new Vector2(width * 0.76f, width * 0.16f));
             PlaceGround(halo, ground, new Vector2(width * 0.92f, width * 0.21f));
         }
@@ -420,8 +447,8 @@ namespace Aevareth.UI
             if (horizontal < .001f) return Vector2.zero;
             float casterWidth = caster.rectTransform.rect.width * VisibleRect(caster.sprite).width * Mathf.Abs(caster.rectTransform.localScale.x);
             float targetWidth = target.rectTransform.rect.width * VisibleRect(target.sprite).width * Mathf.Abs(target.rectTransform.localScale.x);
-            // The existing silhouettes are centred horizontally on their fitted pivots.
-            // Stop with a small gap even for transparent sprite padding and large forms.
+            // VisualCenter includes an authored contact offset, so asymmetrical body/foot
+            // overrides retain the same gap as ordinary centered sprites.
             float clearance = (casterWidth + targetWidth) * .5f + 16f;
             float fraction = Mathf.Min(.78f, Mathf.Max(0f, horizontal - clearance) / horizontal);
             return separation * fraction;
@@ -431,8 +458,10 @@ namespace Aevareth.UI
         {
             if (art == null || art.sprite == null) return Vector2.zero;
             RectTransform rect = art.rectTransform;
-            return rect.anchoredPosition + Vector2.up *
-                (rect.sizeDelta.y * VisibleRect(art.sprite).height * rect.localScale.y * height);
+            Rect visible = VisibleRect(art.sprite);
+            Vector2 point = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, height));
+            Vector3 offset = rect.localRotation * Vector3.Scale(Vector2.Scale(point - rect.pivot, rect.rect.size), rect.localScale);
+            return rect.anchoredPosition + (Vector2)offset;
         }
 
         /// <summary>Called after each pose change, including interrupted strikes and captures.</summary>
@@ -475,9 +504,9 @@ namespace Aevareth.UI
             {
                 if (_sprites[i] != sprite) continue;
                 Rect rect = _visibleRects[i];
-                if (rect.width > 0f && rect.height > 0f) return rect;
+                if (rect.width > 0f && rect.height > 0f) return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, rect) : rect;
             }
-            return new Rect(0f, 0f, 1f, 1f);
+            return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f)) : new Rect(0f, 0f, 1f, 1f);
         }
 
         private static void PlaceGround(RectTransform rect, Vector2 point, Vector2 size)

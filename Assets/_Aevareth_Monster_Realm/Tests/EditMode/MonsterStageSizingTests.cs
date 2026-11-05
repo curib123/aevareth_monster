@@ -1,0 +1,122 @@
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Editor;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class MonsterStageSizingTests
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+
+        [Test] public void EveryEvolvingFamilyGetsLargerOnBothBattleSidesWithoutCameraCancellation()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var layout = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var canvas = layout.GetComponent<Canvas>(); canvas.renderMode = RenderMode.WorldSpace;
+                var canvasRect = (RectTransform)canvas.transform;
+                canvasRect.localScale = Vector3.one; canvasRect.localPosition = Vector3.zero;
+                canvasRect.sizeDelta = new Vector2(1080, 1920);
+                layout.GetComponent<PortraitFrame>().ApplyLayout();
+                var policy = new SerializedObject(layout).FindProperty("_monsterSizing").objectReferenceValue as MonsterStageSizing;
+                Assert.That(policy, Is.SameAs(MonsterStageSizing.Load()));
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var images = layout.GetComponentsInChildren<Image>(true);
+                var near = images.Single(image => image.name == "Player Back Art");
+                var far = images.Single(image => image.name == "Enemy Front Art");
+                var theme = CommerceUiTheme.Load();
+                int families = 0;
+                foreach (string guid in AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" }))
+                {
+                    var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (monster.Type == MonsterType.AncientGuardian || monster.LockedEvolutionStage > 0) continue;
+                    float lastNear = 0, lastFar = 0;
+                    Vector3 cameraScale = Vector3.zero;
+                    for (int stage = 1; stage <= 5; stage++)
+                    {
+                        int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == stage);
+                        layout.Configure(map, monster, monster, level, level);
+                        float nearSize = Size(near, theme), farSize = Size(far, theme);
+                        Assert.That(nearSize, Is.GreaterThan(lastNear * 1.001f), monster.Id + " near stage " + stage);
+                        Assert.That(farSize, Is.GreaterThan(lastFar * 1.001f), monster.Id + " far stage " + stage);
+                        Assert.That(near.rectTransform.anchoredPosition, Is.EqualTo(layout.PlayerGround));
+                        Assert.That(far.rectTransform.anchoredPosition, Is.EqualTo(layout.EnemyGround));
+                        if (stage > 1) Assert.That(near.transform.parent.localScale, Is.EqualTo(cameraScale));
+                        cameraScale = near.transform.parent.localScale;
+                        lastNear = nearSize; lastFar = farSize;
+                    }
+                    families++;
+                }
+                Assert.That(families, Is.GreaterThanOrEqualTo(70));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static float Size(Image image, CommerceUiTheme theme)
+        {
+            Vector2 visible = Vector2.Scale(image.rectTransform.sizeDelta, theme.VisibleBounds(image.sprite).size);
+            return Mathf.Max(visible.x, visible.y) * image.transform.parent.lossyScale.x;
+        }
+
+        [Test] public void SavedCourseScenesUseStageSizedMonsterSilhouettes()
+        {
+            var stages = MonsterStageSizingAuthoring.SpriteStages();
+            var policy = MonsterStageSizing.Load();
+            var theme = CommerceUiTheme.Load();
+            int worlds = 0, monsters = 0;
+            foreach (string path in Directory.GetFiles(Root + "Scenes/Platformer", "*.unity"))
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(path);
+                try
+                {
+                    foreach (var presenter in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerStoryPresentation>(true)))
+                    {
+                        worlds++;
+                        foreach (var renderer in presenter.GetComponentsInChildren<SpriteRenderer>(true))
+                        {
+                            if (renderer.sprite == null || !stages.TryGetValue(renderer.sprite, out int stage)) continue;
+                            Rect visible = theme.VisibleBounds(renderer.sprite);
+                            Vector2 size = Vector2.Scale(renderer.sprite.bounds.size, visible.size);
+                            size = Vector2.Scale(size, new Vector2(Mathf.Abs(renderer.transform.lossyScale.x), Mathf.Abs(renderer.transform.lossyScale.y)));
+                            Vector2 maximum = policy.WorldSize(stage);
+                            Assert.That(Mathf.Max(size.x / maximum.x, size.y / maximum.y), Is.EqualTo(1f).Within(.002f), path + "/" + renderer.name);
+                            monsters++;
+                        }
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+            Assert.That(worlds, Is.EqualTo(10));
+            Assert.That(monsters, Is.GreaterThan(20));
+        }
+
+        [Test] public void WorldSizingPreservesFeetUnderScaledParentsAndDoesNotAccumulate()
+        {
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset");
+            var parent = new GameObject("Scaled course socket");
+            var child = new GameObject("Monster", typeof(SpriteRenderer));
+            child.transform.SetParent(parent.transform, false);
+            parent.transform.localScale = Vector3.one * 1.7f;
+            child.transform.localPosition = new Vector3(2, 4, 0);
+            var renderer = child.GetComponent<SpriteRenderer>(); renderer.sprite = monster.GetFrontForLevel(100);
+            try
+            {
+                Rect rect = CommerceUiTheme.Load().VisibleBounds(renderer.sprite); Bounds bounds = renderer.sprite.bounds;
+                Vector3 foot = new Vector3(bounds.min.x + bounds.size.x * rect.center.x, bounds.min.y + bounds.size.y * rect.yMin, 0);
+                Vector3 original = child.transform.TransformPoint(foot);
+                Assert.That(MonsterStageSizingAuthoring.FitWorld(renderer, new Vector2(2.5f, 2.5f)), Is.True);
+                Assert.That(Vector3.Distance(original, child.transform.TransformPoint(foot)), Is.LessThan(.0001f));
+                Assert.That(MonsterStageSizingAuthoring.FitWorld(renderer, new Vector2(2.5f, 2.5f)), Is.False);
+            }
+            finally { Object.DestroyImmediate(parent); }
+        }
+    }
+}
