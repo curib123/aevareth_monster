@@ -115,6 +115,12 @@ namespace Aevareth.Editor
                     (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.Legendary))?.Id;
             else if (label == "guardian")
                 id = map.Nodes.SingleOrDefault(node => node.Trigger == NodeTrigger.Boss)?.Id;
+            else if (new[] { "scholar", "witness", "sentinel", "secondary-trainer" }.Contains(label))
+                id = map.Nodes.FirstOrDefault(node =>
+                {
+                    var activity = !string.IsNullOrEmpty(node.AdventureId) ? catalog.FindActivity(node.AdventureId) : catalog.FindAt(map.Id, node.Id);
+                    return PlatformerWorldEncounterAuthoring.CharacterRole(map, activity?.Speaker ?? node.Speaker, node.Id) == label;
+                })?.Id;
             if (string.IsNullOrEmpty(id) || !map.Nodes.Any(node => node.Id == id))
                 throw new InvalidOperationException("The requested preview location is not authored: " + map.Id + "/" + label);
             return id;

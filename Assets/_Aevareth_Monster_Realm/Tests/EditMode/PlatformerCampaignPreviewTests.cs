@@ -71,6 +71,24 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCase("scholar")][TestCase("witness")][TestCase("sentinel")][TestCase("secondary-trainer")]
+        public void CharacterAliasesUseRegionalIdentityInsteadOfAssumingACommonNodeId(string role)
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var catalog = ScriptableObject.CreateInstance<RealmAdventureCatalog>();
+            try
+            {
+                map.Id = "stormforge-reach"; map.Element = MapElement.Electric;
+                map.Nodes = new[] { new MapNodeDefinition { Id = "shared-guide", Speaker = "Lira" },
+                    new MapNodeDefinition { Id = "circuit-note", AdventureId = "regional-note" } };
+                catalog.Activities = new[] { new AdventureActivity { Id = "regional-note", MapId = map.Id,
+                    NodeId = "circuit-note", Speaker = PlatformerWorldEncounterAuthoring.CharacterName(map, role) } };
+                Assert.That(Invoke<string>("ResolveLocation", map, catalog, role), Is.EqualTo("circuit-note"));
+                Assert.Throws<InvalidOperationException>(() => Invoke<string>("ResolveLocation", map, catalog, "villager"));
+            }
+            finally { Object.DestroyImmediate(map); Object.DestroyImmediate(catalog); }
+        }
+
         private static T Invoke<T>(string method, params object[] arguments)
         {
             try

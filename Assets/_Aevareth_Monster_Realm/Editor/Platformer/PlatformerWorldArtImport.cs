@@ -98,6 +98,8 @@ namespace Aevareth.Editor
                     int top = source.height - Mathf.RoundToInt((float)source.height * row / rows);
                     int bottom = source.height - Mathf.RoundToInt((float)source.height * (row + 1) / rows);
                     Rect rect = new Rect(left, bottom, right - left, top - bottom);
+                    // Keep antialiased atlas dividers outside the transparent scenery layers.
+                    if (!crop && rows == 3 && i > 0) rect.height -= 3;
                     if (crop) rect = AlphaBounds(pixels, source.width, left, bottom, right, top);
                     if (!retained.TryGetValue(names[i], out var sprite))
                     {
