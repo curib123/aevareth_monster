@@ -15,36 +15,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private IEnumerator OpenPressureBattle()
-        {
-            File.WriteAllText(WorldPath, "{\"version\":14,\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"aquafin\"," +
-                "\"capturedMonsterIds\":[\"aquafin\"],\"equippedMonsterIds\":[\"aquafin\"]," +
-                "\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(8) + "}]," +
-                "\"equippedSkills\":[{\"monsterId\":\"aquafin\",\"skillIds\":[\"water-pressure-needle\",\"\",\"\",\"\"]}]}");
-#if UNITY_EDITOR
-            Debug.Log("PRESSURE_QA: loading map definition");
-            var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
-            Debug.Log("PRESSURE_QA: loading two companion definitions");
-            var aquafin = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/aquafin.asset");
-            var flampio = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset");
-            var app = new GameObject("Cinematic battle fixture AppRoot").AddComponent<AppRoot>();
-            var session = app.World;
-            Assert.That(session.LastError, Is.Empty, "Fixture save must be valid before loading the battle.");
-            Assert.That(session.TryUpdateRecovery("flampio", new[] { aquafin, flampio }), Is.True, session.LastError);
-            Debug.Log("PRESSURE_QA: selecting map");
-            session.SelectMap(map);
-            var wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
-            CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
-            Debug.Log("PRESSURE_QA: moving to encounter");
-            MoveFixtureToNode(map, wild);
-            Assert.That(session.VisitNode(map, wild.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
-            Debug.Log("PRESSURE_QA: opening saved production Battle scene directly");
-            yield return LoadScene(BattlePath);
-#else
-            Assert.Ignore("This asset-bound integration fixture runs in the native Editor.");
-#endif
-            Debug.Log("PRESSURE_QA: battle ready");
-        }
+        private IEnumerator OpenPressureBattle() => OpenAuthoredSkillBattle("aquafin", "water-pressure-needle", 8);
 
         [UnityTest]
         public IEnumerator PressureNeedleCommitsAtContactCancelsAndReplaysInProductionBattle()
@@ -141,30 +112,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(caster.rectTransform.anchoredPosition, Is.EqualTo(casterHome));
         }
 
-        private static void CapturePressureFrame(BattleCinematicPlayer player, string directory, string phase)
-        {
-            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
-                Assert.Fail("Pressure Needle camera evidence requires a graphics-enabled batch Editor.");
-            directory = Path.GetFullPath(directory);
-            if (directory.StartsWith(Path.GetFullPath(Application.dataPath), StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Evidence must stay outside Assets.");
-            Directory.CreateDirectory(directory);
-            var canvas = player.GetComponentInParent<Canvas>().rootCanvas;
-            var camera = canvas.worldCamera;
-            var target = new RenderTexture(540, 960, 24);
-            var image = new Texture2D(540, 960, TextureFormat.RGBA32, false);
-            var original = camera.targetTexture; var active = RenderTexture.active;
-            try
-            {
-                target.Create();
-                CaptureBattleParticles(camera, target, image);
-                File.WriteAllBytes(Path.Combine(directory, "pressure-needle-" + phase + ".png"), image.EncodeToPNG());
-            }
-            finally
-            {
-                camera.targetTexture = original; RenderTexture.active = active;
-                UnityEngine.Object.Destroy(image); target.Release(); UnityEngine.Object.Destroy(target);
-            }
-        }
+        private static void CapturePressureFrame(BattleCinematicPlayer player, string directory, string phase) =>
+            CaptureSkillFrame(player, directory, "pressure-needle", phase);
     }
 }
