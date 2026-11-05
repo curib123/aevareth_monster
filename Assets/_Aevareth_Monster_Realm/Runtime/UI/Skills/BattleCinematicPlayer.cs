@@ -229,6 +229,7 @@ namespace Aevareth.UI
                     NormalizedTime = time;
                     ApplyVoiceEnvelopes(_active.CanonicalTime(time));
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
+                    ApplyContactCamera(attacking);
                     _active.Sample(from, to, time, _reducedMotion, blocked);
                     if (_feedback != null && contacted)
                     {
@@ -293,6 +294,28 @@ namespace Aevareth.UI
                 instance.gameObject.SetActive(false);
             }
             _active = null;
+        }
+
+        /// <summary>Shared arena motion is a brief contact accent, never a caster windup.</summary>
+        public static float ContactCameraWeight(float time, float contactTime, float duration, bool attacking)
+        {
+            if (!attacking || time <= contactTime || time >= 1f) return 0f;
+            float end = Mathf.Min(1f, contactTime + .24f / Mathf.Max(.01f, duration));
+            float progress = Mathf.InverseLerp(contactTime, end, time);
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, .18f, progress)) *
+                (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.3f, 1f, progress)));
+        }
+
+        private void ApplyContactCamera(bool attacking)
+        {
+            // Both actors inherit this transform. Keep it still during preparation,
+            // flight and self-effects so a caster jump cannot drag the waiting actor.
+            float weight = HasImpacted && !_reducedMotion ?
+                ContactCameraWeight(NormalizedTime, _active.ContactTime, _active.Duration, attacking) : 0f;
+            if (weight <= 0f) { _arenaPose.Restore(_arena); return; }
+            _arena.anchoredPosition = Vector2.Lerp(_arenaPose.Position, _arena.anchoredPosition, weight);
+            _arena.localScale = Vector3.Lerp(_arenaPose.Scale, _arena.localScale, weight);
+            _arena.localRotation = Quaternion.Slerp(_arenaPose.Rotation, _arena.localRotation, weight);
         }
 
         private void ApplyChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)

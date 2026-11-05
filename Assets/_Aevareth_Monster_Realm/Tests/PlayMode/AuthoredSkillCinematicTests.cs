@@ -67,6 +67,193 @@ namespace Aevareth.Tests.PlayMode
             return score;
         }
 
+        [UnityTest] public IEnumerator AuthoredAttacksKeepOpponentWorldPoseStillUntilContactInBothDirections()
+        {
+            ConfigureMotionScore(1);
+            ConfigureNonidentityStagePose();
+            foreach (bool enemy in new[] { false, true })
+            {
+                var source = enemy ? _target : _caster;
+                var receiver = enemy ? _caster : _target;
+                Vector2 sourceHome = source.rectTransform.anchoredPosition, receiverHome = receiver.rectTransform.anchoredPosition;
+                Vector2 arenaHome = _arena.anchoredPosition;
+                Vector3 arenaScale = _arena.localScale;
+                Quaternion arenaRotation = _arena.localRotation;
+                var sourceCorners = WorldCorners(source.rectTransform);
+                var receiverCorners = WorldCorners(receiver.rectTransform);
+                bool movedCaster = false, reactedTarget = false, accentedCamera = false;
+                int commits = 0;
+                var cast = _player.PlaySkill(_skill, source, receiver, null, enemy, 12, false,
+                    () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 12, false); });
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        if (!_player.HasImpacted)
+                        {
+                            AssertWorldCorners(receiver.rectTransform, receiverCorners, "The waiting opponent must not inherit the caster's windup or travel.");
+                            AssertPose(receiver.rectTransform, receiverHome, Vector3.one, Quaternion.identity);
+                            AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                            movedCaster |= Vector2.Distance(source.rectTransform.anchoredPosition, sourceHome) > .01f;
+                            Assert.That(commits, Is.Zero);
+                        }
+                        else
+                        {
+                            Assert.That(_player.NormalizedTime, Is.GreaterThanOrEqualTo(_catalog.Find(_skill.Id).ContactTime));
+                            reactedTarget |= Vector2.Distance(receiver.rectTransform.anchoredPosition, receiverHome) > 1f;
+                            accentedCamera |= Vector2.Distance(_arena.anchoredPosition, arenaHome) > .01f ||
+                                Vector3.Distance(_arena.localScale, arenaScale) > .001f || Quaternion.Angle(_arena.localRotation, arenaRotation) > .1f;
+                        }
+                        yield return cast.Current;
+                    }
+                    Assert.That(movedCaster, Is.True, "Removing the shared windup must preserve the caster's own animation.");
+                    Assert.That(reactedTarget, Is.True, "An attack still gives the receiver a local reaction after contact.");
+                    Assert.That(accentedCamera, Is.True, "The shared camera still accents the attack after contact.");
+                    Assert.That(commits, Is.EqualTo(1));
+                    AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                    AssertWorldCorners(source.rectTransform, sourceCorners, "The caster must return to its original world pose.");
+                    AssertWorldCorners(receiver.rectTransform, receiverCorners, "The receiver must return to its original world pose.");
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+            }
+        }
+
+        [UnityTest] public IEnumerator AuthoredBuffAndShieldKeepOpponentAndCameraStillThroughoutBothDirections()
+        {
+            var score = ConfigureMotionScore(1);
+            score.CasterLift = AnimationCurve.Linear(0, 0, 1, 16);
+            var prototype = _catalog.Find(_skill.Id);
+            ConfigureNonidentityStagePose();
+            foreach (int skillIndex in new[] { 2, 3 })
+            {
+                var selfSkill = BattleSkills.NativeLearnset(MapElement.Grass)[skillIndex];
+                Assert.That(selfSkill.Kind, Is.EqualTo(skillIndex == 2 ? SkillKind.Buff : SkillKind.Shield));
+                prototype.Configure(selfSkill, prototype.Graphic, null, null, null, null, null, 1f);
+                foreach (bool enemy in new[] { false, true })
+                {
+                    var source = enemy ? _target : _caster;
+                    var opponent = enemy ? _caster : _target;
+                    Vector2 sourceHome = source.rectTransform.anchoredPosition, opponentHome = opponent.rectTransform.anchoredPosition;
+                    Vector2 arenaHome = _arena.anchoredPosition;
+                    Vector3 arenaScale = _arena.localScale;
+                    Quaternion arenaRotation = _arena.localRotation;
+                    var sourceCorners = WorldCorners(source.rectTransform);
+                    var opponentCorners = WorldCorners(opponent.rectTransform);
+                    bool movedCaster = false;
+                    int commits = 0;
+                    var cast = _player.PlaySkill(selfSkill, source, opponent, null, enemy, 0, false,
+                        () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 0, false); });
+                    try
+                    {
+                        while (cast.MoveNext())
+                        {
+                            AssertWorldCorners(opponent.rectTransform, opponentCorners, selfSkill.Kind + " must never move the waiting opponent, including after its self-effect applies.");
+                            AssertPose(opponent.rectTransform, opponentHome, Vector3.one, Quaternion.identity);
+                            AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                            movedCaster |= Vector2.Distance(source.rectTransform.anchoredPosition, sourceHome) > .01f;
+                            yield return cast.Current;
+                        }
+                        Assert.That(movedCaster, Is.True, "A self-effect still animates its caster.");
+                        Assert.That(commits, Is.EqualTo(1));
+                        AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                        AssertWorldCorners(source.rectTransform, sourceCorners, "The self-effect caster must return to its original world pose.");
+                        AssertWorldCorners(opponent.rectTransform, opponentCorners, "The opponent must remain in its original world pose.");
+                    }
+                    finally { (cast as System.IDisposable)?.Dispose(); }
+                }
+            }
+        }
+
+        [UnityTest] public IEnumerator ProfileAttacksKeepOpponentWorldPoseStillBeforeContactAndCancelCleanly()
+        {
+            yield return AssertPrecontactIndependenceAndCancellation();
+        }
+
+        [UnityTest] public IEnumerator FallbackAttacksKeepOpponentWorldPoseStillBeforeContactAndCancelCleanly()
+        {
+            _catalog.Find(_skill.Id).ConfigureCinematic(null);
+            yield return AssertPrecontactIndependenceAndCancellation();
+        }
+
+        private IEnumerator AssertPrecontactIndependenceAndCancellation()
+        {
+            ConfigureNonidentityStagePose();
+            foreach (bool enemy in new[] { false, true })
+            {
+                var source = enemy ? _target : _caster;
+                var receiver = enemy ? _caster : _target;
+                Vector2 sourceHome = source.rectTransform.anchoredPosition, receiverHome = receiver.rectTransform.anchoredPosition;
+                Vector2 arenaHome = _arena.anchoredPosition;
+                Vector3 arenaScale = _arena.localScale;
+                Quaternion arenaRotation = _arena.localRotation;
+                var sourceCorners = WorldCorners(source.rectTransform);
+                var receiverCorners = WorldCorners(receiver.rectTransform);
+                bool movedCaster = false, cancelled = false;
+                int commits = 0;
+                var cast = _player.PlaySkill(_skill, source, receiver, null, enemy, 12, false,
+                    () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 12, false); });
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        Assert.That(_player.HasImpacted, Is.False);
+                        AssertWorldCorners(receiver.rectTransform, receiverCorners, "The waiting opponent must remain still during pre-contact choreography.");
+                        AssertPose(receiver.rectTransform, receiverHome, Vector3.one, Quaternion.identity);
+                        AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                        movedCaster |= Vector2.Distance(source.rectTransform.anchoredPosition, sourceHome) > .01f ||
+                            Vector3.Distance(source.rectTransform.localScale, Vector3.one) > .001f;
+                        if (_player.NormalizedTime >= _catalog.Find(_skill.Id).ReleaseTime)
+                        {
+                            _player.ResetPresentation();
+                            cancelled = true;
+                            AssertPose(_arena, arenaHome, arenaScale, arenaRotation);
+                            AssertWorldCorners(source.rectTransform, sourceCorners, "Cancelling before contact must restore the caster.");
+                            AssertWorldCorners(receiver.rectTransform, receiverCorners, "Cancelling before contact must preserve the opponent.");
+                            Assert.That(cast.MoveNext(), Is.False);
+                            break;
+                        }
+                        yield return cast.Current;
+                    }
+                    Assert.That(movedCaster, Is.True);
+                    Assert.That(cancelled, Is.True);
+                    Assert.That(commits, Is.Zero, "Pre-contact cancellation cannot apply the attack.");
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+            }
+        }
+
+        private void ConfigureNonidentityStagePose()
+        {
+            _root.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            _root.transform.localPosition = new Vector3(30, -20, 0);
+            _root.transform.localScale = new Vector3(.7f, .8f, 1);
+            _root.transform.localRotation = Quaternion.Euler(0, 0, -7);
+            _arena.anchoredPosition = new Vector2(17, -23);
+            _arena.localScale = new Vector3(.83f, .91f, 1);
+            _arena.localRotation = Quaternion.Euler(0, 0, 4);
+        }
+
+        private static Vector3[] WorldCorners(RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            return corners;
+        }
+
+        private static void AssertWorldCorners(RectTransform rect, Vector3[] expected, string message)
+        {
+            var actual = WorldCorners(rect);
+            for (int i = 0; i < actual.Length; i++)
+                Assert.That(Vector3.Distance(actual[i], expected[i]), Is.LessThan(.001f), message + " Corner " + i);
+        }
+
+        private static void AssertPose(RectTransform rect, Vector2 position, Vector3 scale, Quaternion rotation)
+        {
+            Assert.That(Vector2.Distance(rect.anchoredPosition, position), Is.LessThan(.001f), rect.name + " local position");
+            Assert.That(Vector3.Distance(rect.localScale, scale), Is.LessThan(.0001f), rect.name + " local scale");
+            Assert.That(Quaternion.Angle(rect.localRotation, rotation), Is.LessThan(.1f), rect.name + " local rotation");
+        }
+
         [UnityTest] public IEnumerator AuthoredCameraStrengthZeroSuppressesEveryCameraChannelWithoutSuppressingImpact()
         {
             ConfigureMotionScore(0);
@@ -152,7 +339,7 @@ namespace Aevareth.Tests.PlayMode
                 {
                     if (!toggled && _player.NormalizedTime >= .2f)
                     {
-                        Assert.That(_arena.localScale.x, Is.GreaterThan(1));
+                        Assert.That(Vector2.Distance(_caster.rectTransform.anchoredPosition, casterHome), Is.GreaterThan(.01f));
                         _player.ReducedMotion = true;
                         toggled = true;
                     }
@@ -193,7 +380,8 @@ namespace Aevareth.Tests.PlayMode
                         {
                             sawRibbon = true;
                             Assert.That(instance.CinematicCutIn.CasterPortrait.sprite, Is.SameAs(_sprite));
-                            Assert.That(_arena.anchoredPosition.x * (direction == 0 ? 1 : -1), Is.LessThan(0));
+                            AssertPose(_arena, Vector2.zero, Vector3.one, Quaternion.identity);
+                            Assert.That(Vector2.Distance(source.rectTransform.anchoredPosition, sourceHome), Is.GreaterThan(0));
                         }
                         if (_player.NormalizedTime < .64f) Assert.That(_player.HasImpacted, Is.False);
                         if (_player.HasImpacted)

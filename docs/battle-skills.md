@@ -73,6 +73,33 @@ evidence and a build-state file pointing to the receipt are in
 `Logs/SkillPolish/retry-20261106-053514/`. Production settings were restored and
 the working tree was checked after the build.
 
+## Independent monster movement, 2026-11-06
+
+The player and enemy had separate animation bindings, but skill windups also
+zoomed, panned and tilted their shared arena parent. Both monsters therefore
+moved on screen while the visible background stayed still. Local-position
+assertions did not detect this inherited motion.
+
+`BattleCinematicPlayer` now keeps the shared arena still before an attack
+connects and throughout self buffs and shields. The caster retains its authored
+jump, advance, lean and scale tracks; the target reacts only after contact.
+Existing camera tracks contribute a smooth contact accent lasting at most
+0.24 seconds, shortened when less cast time remains. The accent begins when the
+presentation clock resumes after its contact hold. Skill Prefab Studio uses
+the same camera envelope, and the Inspector explains this scope. No saved
+scene/prefab hierarchy, asset GUID, skill rule or save format changed.
+
+Five native regressions reproduced the unwanted world-space movement before
+the fix, including the production Pressure Needle jump. After the fix, all 34
+selected PlayMode cases and 32 EditMode cases pass. Coverage includes both cast
+directions, non-default parent transforms, self skills, contact reactions,
+reduced motion, cancellation, pooling and exactly-once transactions. Native
+camera captures cover all eight illustrated skills from both sides; inspection
+of Pressure Needle's jump and charge shows the waiting enemy staying in place.
+Results and captures are under
+`Logs/BattleIndependentMotion/20261106-061009/`. These checks use scoped batch
+Editors and do not constitute a physical-device combat playtest.
+
 ## Grass skill device playtest
 
 Leaf Dart (2.6 seconds), Verdant Surge (4.2 seconds), and Seed Lance (3.1 seconds)

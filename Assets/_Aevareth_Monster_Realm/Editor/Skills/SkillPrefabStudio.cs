@@ -129,6 +129,8 @@ namespace Aevareth.Editor
         private SkillCinematicFrame SamplePreviewChoreography(BattleSkill skill, SkillAuthoredSequence score, Vector2 strike)
         {
             // Scrubbing is stateless: each frame starts from both actors' base poses.
+            bool attacking = skill != null && (skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
+                skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0);
             var profile = _instance.CinematicProfile;
             var cameraFrame = profile == null ? SkillCinematicFrame.Neutral : profile.Sample(_instance.CanonicalTime(_time), _mirrored, false, _reduced, AevarethUiPreferences.ReducedFlash);
             if (score != null)
@@ -142,8 +144,6 @@ namespace Aevareth.Editor
                 cameraFrame.Zoom = Mathf.Clamp(score.CameraZoom.Evaluate(_time), .9f, 1.16f);
                 cameraFrame.Pan = new Vector2(score.CameraPanX.Evaluate(_time) * direction, score.CameraPanY.Evaluate(_time));
                 cameraFrame.Tilt = score.CameraTilt.Evaluate(_time) * direction;
-                bool attacking = skill != null && (skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
-                    skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0);
                 if (attacking && _time >= _instance.ContactTime && _time < 1)
                 {
                     float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_instance.ContactTime, _instance.ContactTime + .08f, _time));
@@ -167,7 +167,8 @@ namespace Aevareth.Editor
                         _receiver.color = Color.Lerp(_receiver.color, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
                 }
             }
-            float strength = _instance.CameraStrength;
+            float strength = _instance.CameraStrength * BattleCinematicPlayer.ContactCameraWeight(
+                _time, _instance.ContactTime, _instance.Duration, attacking);
             cameraFrame.Zoom = Mathf.Lerp(1, cameraFrame.Zoom, strength);
             cameraFrame.Pan *= strength;
             cameraFrame.Tilt *= strength;

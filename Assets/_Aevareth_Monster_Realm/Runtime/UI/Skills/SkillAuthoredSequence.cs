@@ -41,6 +41,7 @@ namespace Aevareth.UI
         public AnimationCurve CasterLean = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CasterScaleX = AnimationCurve.Linear(0, 1, 1, 1);
         public AnimationCurve CasterScaleY = AnimationCurve.Linear(0, 1, 1, 1);
+        [Tooltip("Camera tracks are applied only during the short attack-contact accent; preparation and self-effects keep the arena still.")]
         public AnimationCurve CameraZoom = AnimationCurve.Linear(0, 1, 1, 1);
         public AnimationCurve CameraPanX = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CameraPanY = AnimationCurve.Linear(0, 0, 1, 0);

@@ -31,12 +31,15 @@ namespace Aevareth.Tests.PlayMode
             var arena = NativeField<RectTransform>(cinematic, "_arena");
             Vector2 casterHome = caster.rectTransform.anchoredPosition, targetHome = receiver.rectTransform.anchoredPosition;
             Vector2 arenaHome = arena.anchoredPosition; Vector3 arenaScale = arena.localScale;
+            Vector3 receiverWorldHome = receiver.rectTransform.position;
             int uses = battle.GetSkillUses(slot), turn = battle.TurnNumber, hp = battle.EnemyHp;
 
             yield return Click(FindButton("BattleMoveButton" + slot));
             yield return new WaitForSecondsRealtime(.6f);
             Assert.That(cinematic.IsPlaying, Is.True);
             Assert.That(caster.rectTransform.anchoredPosition.y, Is.GreaterThan(casterHome.y + 80));
+            Assert.That(Vector3.Distance(receiver.rectTransform.position, receiverWorldHome), Is.LessThan(.001f),
+                "The enemy stays in place while the player jumps before contact.");
             var shadow = NativeField<RectTransform>(SceneComponent<BattleStageLayout>(), "_playerShadow");
             Assert.That(shadow.anchoredPosition.y, Is.EqualTo(casterHome.y).Within(.01f), "Jump shadow stays on the ground.");
             Assert.That(battle.EnemyHp, Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses));
@@ -62,6 +65,8 @@ namespace Aevareth.Tests.PlayMode
                 // The opponent's reply starts a new presentation clock after this turn has committed.
                 if (battle.TurnNumber == turn && time < contactTime)
                 {
+                    Assert.That(Vector3.Distance(receiver.rectTransform.position, receiverWorldHome), Is.LessThan(.001f),
+                        "Player windup and flight must not move the enemy through the shared arena.");
                     Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses), "No accepted use before the scheduled impact.");
                     Assert.That(battle.EnemyHp, Is.EqualTo(hp), "No speculative damage during the two-second charge.");
                 }
