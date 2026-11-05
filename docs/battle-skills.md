@@ -50,8 +50,28 @@ The first Android packaging attempt for commit `55aaa269` failed while writing
 player asset data, before producing an installable APK. Its receipt is
 `build/AndroidPlaytest/Aevareth-eight-skills-55aaa269-20261106-051435.json`.
 The reported Twilup stage-four back sprite decodes correctly and is unchanged
-from the previous successful build. This attempt provides no phone validation
-of the eight-skill polish; the previously installed app remains unchanged.
+from the previous successful build. The failure's cause remains unconfirmed.
+
+A normal build retry at commit `9e026bb8` succeeded without the proposed manual
+cache deletion. Unity reported zero errors and three TextMeshPro compilation
+warnings about large generated C++ methods. The ARM64 APK is
+`build/AndroidPlaytest/Aevareth-eight-skills-9e026bb8-20261106-053514.apk`
+(689,154,890 bytes, SHA-256
+`F05ADEFE532267B4D444C495D8CBB67F1796176FC5D6AF7EAEF0CFC4D58D3B86`).
+Its package remains `com.aevareth.monster.skilltest`, version 1.0 / code 1.
+
+The connected A015 accepted `adb install -r` on 2026-11-06 at 05:49:09
+Asia/Manila (device-reported update time). Its original install timestamp is
+unchanged. No app data was cleared and no exported fixture saves were copied.
+Android reported a successful launch, a live process and a resumed activity.
+No fatal crash was detected in the captured startup log; it includes an
+`AssetPackManager` class-lookup error and graphics-driver diagnostics. The
+secure lock screen covered the app, so this is installation/startup evidence,
+not a visual device review or a combat/audio/performance playtest. The build
+receipt is beside the APK with a `.json` extension. APK metadata, hash, device
+evidence and a build-state file pointing to the receipt are in
+`Logs/SkillPolish/retry-20261106-053514/`. Production settings were restored and
+the working tree was checked after the build.
 
 ## Grass skill device playtest
 
