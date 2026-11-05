@@ -14,6 +14,13 @@ namespace Aevareth.Tests.PlayMode
     {
         [UnityTest]
         public IEnumerator RepresentativeLiveSkillCastsRenderAndRestoreTheirBattlePoses()
+            => CaptureLiveSkillCasts(new[] { "grass-vine-lash", "fire-ember-shot", "ice-rime-guard", "water-aqua-wall", "psychic-reality-break" });
+
+        [UnityTest]
+        public IEnumerator GrassPlaytestSkillsRenderAndRestoreTheirBattlePoses()
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" });
+
+        private IEnumerator CaptureLiveSkillCasts(string[] skillIds)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -46,7 +53,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return null;
                 Canvas.ForceUpdateCanvases(); portrait?.ApplyLayout(); stage.ApplyResponsiveLayout(); Canvas.ForceUpdateCanvases();
                 var caster = FindImage("Player Back Art"); var receiver = FindImage("Enemy Front Art");
-                foreach (string id in new[] { "grass-vine-lash", "fire-ember-shot", "ice-rime-guard", "water-aqua-wall", "psychic-reality-break" })
+                foreach (string id in skillIds)
                 {
                     var skill = BattleSkills.Find(id); var prefab = catalog.Find(id);
                     Assert.That(skill, Is.Not.Null); Assert.That(prefab, Is.Not.Null);
@@ -59,7 +66,7 @@ namespace Aevareth.Tests.PlayMode
                         while (cast.MoveNext())
                         {
                             float time = player.NormalizedTime;
-                            bool[] ready = { time >= .12f, time >= prefab.ReleaseTime, player.HasImpacted, time >= .84f };
+                            bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f, player.HasImpacted, time >= prefab.RecoveryTime };
                             for (int i = 0; i < ready.Length; i++)
                             {
                                 if (captured[i] || !ready[i]) continue;
