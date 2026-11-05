@@ -6,6 +6,7 @@ import math
 import random
 import struct
 import wave
+from skill_cue_polish import polish
 
 RATE = 44100
 ROOT = Path(__file__).resolve().parents[2] / 'Assets/_Aevareth_Monster_Realm/Audio/Skills/VineLash'
@@ -46,6 +47,7 @@ def render(phase, duration, seed):
             v = grit*.08*math.exp(-t*4)*(1+.6*math.sin(math.tau*17*t))
             v += (mid-low)*.2*math.exp(-t*5)
         samples.append(v*min(1,t/.002,(duration-t)/.02))
+    samples = polish(samples, RATE, 'vine-lash', phase)
     ceiling = {'charge':.28,'release':.55,'impact':.62,'block':.5,'recovery':.18}[phase]
     gain = ceiling/max(abs(x) for x in samples)
     ROOT.mkdir(parents=True,exist_ok=True)

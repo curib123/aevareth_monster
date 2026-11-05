@@ -7,6 +7,7 @@ import math
 import random
 import struct
 import wave
+from skill_cue_polish import polish
 
 RATE = 44100
 ROOT = Path(__file__).resolve().parents[2] / 'Assets/_Aevareth_Monster_Realm/Audio/Skills/LeafDart'
@@ -58,6 +59,7 @@ def render(kind, duration, ceiling, seed):
             value = (.21 * air + .07 * paper) * flutter * math.exp(-t * 8)
         fade = max(0, min(1, t / .0015, (duration - t) / .018))
         samples.append(value * fade)
+    samples = polish(samples, RATE, 'leaf-dart', kind)
     peak = max(abs(x) for x in samples)
     assert peak > 0 and all(math.isfinite(x) for x in samples)
     gain = ceiling / peak

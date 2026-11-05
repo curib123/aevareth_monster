@@ -8,6 +8,7 @@ import math
 import random
 import struct
 import wave
+from skill_cue_polish import polish
 
 RATE = 44100
 ROOT = Path(__file__).resolve().parents[2] / 'Assets/_Aevareth_Monster_Realm/Audio/Skills/VerdantSurge'
@@ -72,6 +73,7 @@ def render(name, duration, peak, seed):
         left = (body * (.88 - pan) + reflected * .12) * terminal
         right = (body * (.88 + pan) - reflected * .11) * terminal
         samples.append((left, right))
+    samples = polish(samples, RATE, 'verdant-surge', name)
     gain = peak / max(abs(v) for pair in samples for v in pair)
     pcm = b''.join(struct.pack('<hh', *(round(v * gain * 32767) for v in pair)) for pair in samples)
     ROOT.mkdir(parents=True, exist_ok=True)

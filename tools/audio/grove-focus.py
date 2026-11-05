@@ -3,6 +3,7 @@ Seven offline synthesized cues; no recordings and no runtime synthesis.
 """
 from pathlib import Path
 import math, random, struct, wave
+from skill_cue_polish import polish
 
 RATE=44100
 ROOT=Path(__file__).resolve().parents[2]/'Assets/_Aevareth_Monster_Realm/Audio/Skills/GroveFocus'
@@ -27,6 +28,7 @@ def render(phase,duration,seed):
                 # Slightly inharmonic short wooden resonators, with a round sustained fundamental.
                 v+=(.17*math.sin(math.tau*f*a)*math.exp(-a*7)+.06*math.sin(math.tau*f*2.71*a)*math.exp(-a*24))*min(1,a/.003)
         samples.append(v*min(1,t/.004,(duration-t)/.035))
+    samples = polish(samples, RATE, 'grove-focus', phase)
     peak={'charge':.23,'release':.3,'impact':.4,'block':.3,'recovery':.16,'status-hit':.22,'status-exit':.18}[phase]
     gain=peak/max(abs(x) for x in samples)
     ROOT.mkdir(parents=True,exist_ok=True)

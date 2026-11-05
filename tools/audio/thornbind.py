@@ -3,6 +3,7 @@ Deterministic offline production without recorded samples.
 """
 from pathlib import Path
 import math,random,struct,wave
+from skill_cue_polish import polish
 
 RATE=44100
 ROOT=Path(__file__).resolve().parents[2]/'Assets/_Aevareth_Monster_Realm/Audio/Skills/Thornbind'
@@ -33,6 +34,7 @@ def render(phase,duration,seed):
             if 0<=a<length*3:
                 v+=.045*math.sin(math.tau*freq*a)*math.exp(-a/length)*(1-u)
         samples.append(v*min(1,t/.002,(duration-t)/.025))
+    samples = polish(samples, RATE, 'thornbind', phase)
     ceiling={'charge':.25,'release':.38,'impact':.52,'block':.4,'recovery':.18,'status-hit':.28,'status-exit':.2}[phase]
     gain=ceiling/max(abs(v) for v in samples);ROOT.mkdir(parents=True,exist_ok=True)
     with wave.open(str(ROOT/(phase+'.wav')),'wb') as out:

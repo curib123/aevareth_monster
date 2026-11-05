@@ -8,6 +8,7 @@ import math
 import random
 import struct
 import wave
+from skill_cue_polish import polish
 
 RATE = 44100
 ROOT = Path(__file__).resolve().parents[2] / 'Assets/_Aevareth_Monster_Realm/Audio/Skills/PressureNeedle'
@@ -51,6 +52,7 @@ def render(phase, duration, seed):
                 value += .09 * math.sin(math.tau * (frequency * age + 1300 * age * age)) * math.exp(-age / length)
         fade = min(1, t / .004, (duration - t) / .025)
         samples.append(math.tanh(value * 1.4) * fade)
+    samples = polish(samples, RATE, 'pressure-needle', phase)
     peak = max(abs(x) for x in samples)
     # Preserve deliberate dynamics between phases, with at least 4 dB headroom.
     ceiling = {'charge': .32, 'release': .5, 'impact': .62, 'block': .5, 'recovery': .23}[phase]

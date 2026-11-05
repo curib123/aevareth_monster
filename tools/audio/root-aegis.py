@@ -3,6 +3,7 @@ Offline synthesized assets only, no recorded samples.
 """
 from pathlib import Path
 import math,random,struct,wave
+from skill_cue_polish import polish
 
 RATE=44100
 ROOT=Path(__file__).resolve().parents[2]/'Assets/_Aevareth_Monster_Realm/Audio/Skills/RootAegis'
@@ -34,6 +35,7 @@ def render(phase,duration,seed):
         else:
             v=(low*.3+.04*math.sin(math.tau*126*t))*math.exp(-t*8)
         samples.append(v*min(1,t/.003,(duration-t)/.025))
+    samples = polish(samples, RATE, 'root-aegis', phase)
     ceiling={'charge':.27,'release':.45,'impact':.4,'block':.45,'recovery':.17,'status-hit':.3,'status-exit':.25}[phase]
     gain=ceiling/max(abs(v) for v in samples);ROOT.mkdir(parents=True,exist_ok=True)
     with wave.open(str(ROOT/(phase+'.wav')),'wb') as out:

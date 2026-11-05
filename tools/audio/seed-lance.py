@@ -7,6 +7,7 @@ import math
 import random
 import struct
 import wave
+from skill_cue_polish import polish
 
 RATE = 44100
 ROOT = Path(__file__).resolve().parents[2] / 'Assets/_Aevareth_Monster_Realm/Audio/Skills/SeedLance'
@@ -71,6 +72,7 @@ def render(name, duration, ceiling, seed):
             value += woody_tick(t-start, pitch, strength)
         fade = min(1, t/.0015, (duration-t)/.012)
         samples.append(value * fade)
+    samples = polish(samples, RATE, 'seed-lance', name)
     peak = max(abs(value) for value in samples)
     gain = ceiling / peak
     pcm = [round(value * gain * 32767) for value in samples]
