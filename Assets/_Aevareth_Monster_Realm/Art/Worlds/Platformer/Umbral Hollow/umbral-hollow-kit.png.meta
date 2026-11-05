@@ -1,0 +1,370 @@
+fileFormatVersion: 2
+guid: 6e5f5a49a29c3db45a97c1d6e303a299
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3451381440169377536
+    second: umbral-hollow-kit_0
+  - first:
+      213: -3481438173304474009
+    second: umbral-hollow-kit_1
+  - first:
+      213: 175487206907578352
+    second: umbral-hollow-kit_2
+  - first:
+      213: -7515609685493145804
+    second: umbral-hollow-kit_3
+  - first:
+      213: 2774684413117915607
+    second: umbral-hollow-kit_4
+  - first:
+      213: 1582888031530975442
+    second: umbral-hollow-kit_5
+  - first:
+      213: -7423329364395021295
+    second: umbral-hollow-kit_6
+  - first:
+      213: -8127335390866089808
+    second: umbral-hollow-kit_7
+  - first:
+      213: -140314400463339940
+    second: umbral-hollow-kit_8
+  - first:
+      213: -3634045435371035772
+    second: umbral-hollow-kit_9
+  - first:
+      213: 3315332649769290207
+    second: umbral-hollow-kit_10
+  - first:
+      213: -9075308977013381487
+    second: umbral-hollow-kit_11
+  - first:
+      213: 3247700598905708485
+    second: umbral-hollow-kit_12
+  - first:
+      213: 3537424271364071665
+    second: umbral-hollow-kit_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 644
+        width: 380
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6abc4584057fc6f42a164c7000239cc2
+      internalID: 1533349044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 579
+        width: 366
+        height: 372
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f4b4d398c715da4387e394a9f67a89f
+      internalID: -654677893
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 518
+        width: 364
+        height: 503
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2f34e46f1d57ea479760fb234cd3135
+      internalID: -1824303012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 584
+        width: 358
+        height: 350
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bc29e08674bfc84ca3fff352171ebfb
+      internalID: 335412387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 9
+        width: 305
+        height: 491
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9eacf2352a5e76419776b118eec550a
+      internalID: -1124571535
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 6
+        width: 339
+        height: 503
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21adfbe9b6fc63f49a12e2a4920878da
+      internalID: 1981089149
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 6
+        width: 384
+        height: 498
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a46c78d9def8d34e8f2992217d28438
+      internalID: 1967822895
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 6
+        width: 384
+        height: 505
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2712c06aeca68014f8e4beb755752edf
+      internalID: 1272112042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 953783e3545cd50468baa2fd2622f768
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: 335412387
+      Landmark: -1824303012
+      NpcChibi: -1124571535
+      NpcPortrait: 1967822895
+      Platform: 1533349044
+      Terrain: -654677893
+      TrainerChibi: 1981089149
+      TrainerPortrait: 1272112042
+      umbral-hollow-kit_0: -3451381440169377536
+      umbral-hollow-kit_1: -3481438173304474009
+      umbral-hollow-kit_10: 3315332649769290207
+      umbral-hollow-kit_11: -9075308977013381487
+      umbral-hollow-kit_12: 3247700598905708485
+      umbral-hollow-kit_13: 3537424271364071665
+      umbral-hollow-kit_2: 175487206907578352
+      umbral-hollow-kit_3: -7515609685493145804
+      umbral-hollow-kit_4: 2774684413117915607
+      umbral-hollow-kit_5: 1582888031530975442
+      umbral-hollow-kit_6: -7423329364395021295
+      umbral-hollow-kit_7: -8127335390866089808
+      umbral-hollow-kit_8: -140314400463339940
+      umbral-hollow-kit_9: -3634045435371035772
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

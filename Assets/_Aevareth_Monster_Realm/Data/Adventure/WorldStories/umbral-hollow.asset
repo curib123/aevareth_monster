@@ -75,7 +75,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-keeper-path-brook-1
     Title: 'Names for the Patient Watch: The Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'An old watch ledger records three duties: hear a name, carry its lantern,
       keep its place. Nyra finds a later register that lists only titles. The missing
       names were erased by the register, not taken by the darkness itself.'
@@ -100,7 +100,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-keeper-path-brook-2
     Title: 'Names for the Patient Watch: The First Road'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: One trail follows the forgotten choir, another the abandoned watch quarters.
       Choose whose testimony to recover first; each remembers a different part of
       the erased register.
@@ -135,7 +135,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'Names for the Patient Watch: The Mechanism'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Three crypt lanterns bear a blank nameplate, a flame and an empty seat.
       Which order follows the first watch''s duty?
 
@@ -186,7 +186,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-route-a
     Title: Follow the choir's echoes
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The choir teaches the lost names as a shared refrain. It can carry the
       names through the silent cathedral without choosing one voice above the others.
       Investigate the route's evidence here before returning to resolve the shared
@@ -213,7 +213,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-route-b
     Title: Search the watch quarters
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The watch quarters hold a civilian name-roll behind the rank ledger.
       It can restore names that the official register hid. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
@@ -238,7 +238,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'Names for the Patient Watch: The Shared Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: At the obsidian register, use the choir's refrain or civilian name-roll
       to restore the lost names. The watch must remember people, not demand obedience.
     QuestId: umbral-hollow-promise
@@ -277,7 +277,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'Names for the Patient Watch: The Last Promise'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The Dusk Reliquary offers a seat to an unfamiliar, feared creature.
       The watch can extinguish its lantern or keep its place while learning its name.
       What honors the oldest ledger?
@@ -335,7 +335,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -359,7 +359,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -383,7 +383,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -407,7 +407,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -431,7 +431,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -455,7 +455,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -479,7 +479,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-watchkeepers-name-evidence
     Title: 'The Watchkeeper Without a Name: Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A rank ledger calls its keeper only Ninth Watch. A child's drawing on
       the reverse thanks someone named Amren for keeping a lantern lit.
     QuestId: umbral-hollow-watchkeepers-name
@@ -503,7 +503,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-watchkeepers-name-mechanism
     Title: 'The Watchkeeper Without a Name: Test the Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which evidence can restore a person''s name beyond their rank?
 
 
@@ -552,7 +552,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-watchkeepers-name-resolution
     Title: 'The Watchkeeper Without a Name: Your Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -596,7 +596,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-village-fear-evidence
     Title: 'The Creature at the Threshold: Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: Villagers fear scratches near their door. Lantern soot reveals the same
       marks beside a repaired latch, while their missing food remains untouched.
     QuestId: umbral-hollow-village-fear
@@ -620,7 +620,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-village-fear-mechanism
     Title: 'The Creature at the Threshold: Test the Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which explanation fits the repaired latch and untouched food?
 
 
@@ -670,7 +670,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-village-fear-resolution
     Title: 'The Creature at the Threshold: Your Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -714,7 +714,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-lost-choir-evidence
     Title: 'A Rest Between the Notes: Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A choir score has three notes followed by an empty measure. A marginal
       instruction says the silence lets another voice answer.
     QuestId: umbral-hollow-lost-choir
@@ -738,7 +738,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-lost-choir-mechanism
     Title: 'A Rest Between the Notes: Test the Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'How should the lost refrain end?
 
 
@@ -787,7 +787,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-lost-choir-resolution
     Title: 'A Rest Between the Notes: Your Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -831,7 +831,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-buried-refuge-evidence
     Title: 'The Door Behind the Reliquary: Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A floor plan marks a refuge door behind a movable reliquary. Its counterweight
       is drawn open, while a chain beside it locks the emergency exit.
     QuestId: umbral-hollow-buried-refuge
@@ -855,7 +855,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-buried-refuge-mechanism
     Title: 'The Door Behind the Reliquary: Test the Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which action reveals the refuge without sealing its exit?
 
 
@@ -905,7 +905,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-buried-refuge-resolution
     Title: 'The Door Behind the Reliquary: Your Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -949,7 +949,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-patient-relic-evidence
     Title: 'The Lantern That Keeps a Place: Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A lantern relic holds one nameplate at a time. Its inscription says a
       new arrival's name may be welcomed without scraping the old name away.
     QuestId: umbral-hollow-patient-relic
@@ -973,7 +973,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-patient-relic-mechanism
     Title: 'The Lantern That Keeps a Place: Test the Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'How can the relic remember more than one traveler?
 
 
@@ -1022,7 +1022,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-patient-relic-resolution
     Title: 'The Lantern That Keeps a Place: Your Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1066,7 +1066,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-false-register-evidence
     Title: 'The Register''s Missing Ink: Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: Two copies of the same watch list differ only in civilian names. A clerk's
       note orders those names removed to make the watch appear self-sufficient.
     QuestId: umbral-hollow-false-register
@@ -1090,7 +1090,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-false-register-mechanism
     Title: 'The Register''s Missing Ink: Test the Evidence'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which contradiction exposes the altered register?
 
 
@@ -1139,7 +1139,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-false-register-resolution
     Title: 'The Register''s Missing Ink: Your Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1181,7 +1181,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-legendary-trace
     Title: A New Trace in Umbral Hollow
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
       of Names for the Patient Watch. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
@@ -1228,7 +1228,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The Dusk Reliquary offers a seat to an unfamiliar, feared creature.
       The watch can extinguish its lantern or keep its place while learning its name.
       What honors the oldest ledger?
@@ -1281,7 +1281,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The hidden guardian has accepted a bond. Record what its investigation
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
@@ -1310,7 +1310,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1335,7 +1335,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1360,7 +1360,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1385,7 +1385,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-concord-tower-08-camp
     Title: Tower 8 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1410,7 +1410,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-concord-tower-18-camp
     Title: Tower 18 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-witness
     Title: 'Act I: The Civilian Register: Hear the Witness'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The watch's public ledger lists ranks but leaves blank spaces beside
       the people who supplied its refuge. A civilian copy preserves those names beside
       the same dates and duties.
@@ -1462,7 +1462,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-record
     Title: 'Act I: The Civilian Register: Inspect the Independent Record'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The first register uses an open lantern for a person and a barred lantern
       for an unverified entry. Rank is written beneath the name, never in place of
       it, and corrections must keep the earlier mark visible.
@@ -1489,7 +1489,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-approach
     Title: 'Act I: The Civilian Register: Choose Your Investigation'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The watch''s public ledger lists ranks but leaves blank spaces beside
       the people who supplied its refuge. A civilian copy preserves those names beside
       the same dates and duties.
@@ -1528,7 +1528,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-mechanism
     Title: 'Act I: The Civilian Register: Restore the Working Mechanism'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The register desk offers a person''s open lantern, a barred unverified
       entry and a rank field. Use the original key to restore a verified civilian
       without making a title stand in for a name.
@@ -1581,7 +1581,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-dispute
     Title: 'Act I: The Civilian Register: Test the Contradiction'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A commander says the nameless public copy proves civilians never helped
       the watch. The matched dates and copying order explain why that absence was
       produced.
@@ -1636,7 +1636,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-action
     Title: 'Act I: The Civilian Register: Act on the Finding'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A commander says the nameless public copy proves civilians never helped
       the watch. The matched dates and copying order explain why that absence was
       produced.
@@ -1680,7 +1680,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-balance
     Title: 'Act I: The Civilian Register: Protect the Next Traveler'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The corrected register could hide its earlier blanks under clean ink.
       Which correction practice follows the first register''s rule?
 
@@ -1733,7 +1733,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-1
     Title: 'Act I: The Civilian Register: The Overlooked Margin'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A civilian letter records a watchkeeper admitting uncertainty rather
       than guessing a missing name. The open space was an invitation to find evidence,
       not permission to invent it. This independent margin changes how the act's
@@ -1762,7 +1762,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-2
     Title: 'Act I: The Civilian Register: Read the Margin''s Requirement'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A civilian letter records a watchkeeper admitting uncertainty rather
       than guessing a missing name. The open space was an invitation to find evidence,
       not permission to invent it. Which requirement follows from the margin you
@@ -1816,7 +1816,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-3
     Title: 'Act I: The Civilian Register: Who Can Verify the Correction?'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: Two civilians named Amren appear in the refuge records in different years.
       One entry supplies food and the other repairs lanterns; their family marks
       differ. Choose whether the affected witnesses or paired independent keepers
@@ -1852,7 +1852,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-4
     Title: 'Independent Inspection: civilian names'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which record avoids merging two people''s lives merely because their
       names match?
 
@@ -1904,7 +1904,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-5
     Title: 'Act I: The Civilian Register: Care During the Repair'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A register keeper preserves a doubtful civilian name with a barred lantern,
       then a later source verifies it. The correction key requires retaining the
       old doubt mark beside its new source. People still need care while this newly
@@ -1941,7 +1941,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-6
     Title: 'Independent Inspection: civilian names'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'How should the verified entry be corrected without inventing certainty
       about its earlier state?
 
@@ -1993,7 +1993,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-extension-7
     Title: 'Act I: The Civilian Register: Preserve an Honest Disagreement'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The public register can now be read, but fragile originals are kept behind
       a locked case without a way to request inspection. The preservation rule permits
       source-safe supervised viewing. The corrected hearing must preserve this additional
@@ -2030,7 +2030,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-conclusion
     Title: 'Act I: The Civilian Register: The Lasting Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The watch can remember its neighbors without losing the record of their
       erasure. Decide whether the matched registers should stay together in the cathedral
       or remain in paired public custody. The mechanism, witness, contradiction and
@@ -2067,7 +2067,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-trial-a-camp
     Title: 'Act I: The Civilian Register: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2092,7 +2092,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-trial-b-camp
     Title: 'Act I: The Civilian Register: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2117,7 +2117,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-witness
     Title: 'Act II: The Choir''s Unfinished Measure: Hear the Witness'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A cathedral choir repeats a perfect final note that drowns out voices
       in the lower hall. An older score leaves its last measure empty and labels
       it for the answer beyond the singers' circle.
@@ -2144,7 +2144,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-record
     Title: 'Act II: The Choir''s Unfinished Measure: Inspect the Independent Record'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The score's key separates a held note from an answering rest. The lower
       hall carries quiet voices through a hollow beam, which must remain open before
       the singers resume the refrain.
@@ -2171,7 +2171,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-approach
     Title: 'Act II: The Choir''s Unfinished Measure: Choose Your Investigation'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A cathedral choir repeats a perfect final note that drowns out voices
       in the lower hall. An older score leaves its last measure empty and labels
       it for the answer beyond the singers'' circle.
@@ -2210,7 +2210,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-mechanism
     Title: 'Act II: The Choir''s Unfinished Measure: Restore the Working Mechanism'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The choir stand offers a held ending or an answering rest. Use the score''s
       key and the lower hall''s hollow beam to give the unseen listeners an audible
       place.
@@ -2263,7 +2263,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-dispute
     Title: 'Act II: The Choir''s Unfinished Measure: Test the Contradiction'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The conductor calls the lower voices an interruption because they were
       absent from recent performances. The older score and functioning beam show
       that the performance removed their part.
@@ -2318,7 +2318,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-action
     Title: 'Act II: The Choir''s Unfinished Measure: Act on the Finding'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The conductor calls the lower voices an interruption because they were
       absent from recent performances. The older score and functioning beam show
       that the performance removed their part.
@@ -2363,7 +2363,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-balance
     Title: 'Act II: The Choir''s Unfinished Measure: Protect the Next Traveler'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The choir now pauses, but an ornamental curtain still covers the beam
       on festival days. Which condition must remain before an answering rest can
       work?
@@ -2416,7 +2416,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-1
     Title: 'Act II: The Choir''s Unfinished Measure: The Overlooked Margin'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A singer's letter credits a frightened visitor with first answering the
       old refrain. The choir's tradition grew through a voice that its newer rule
       would exclude. This independent margin changes how the act's first conclusion
@@ -2445,7 +2445,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-2
     Title: 'Act II: The Choir''s Unfinished Measure: Read the Margin''s Requirement'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A singer''s letter credits a frightened visitor with first answering
       the old refrain. The choir''s tradition grew through a voice that its newer
       rule would exclude. Which requirement follows from the margin you inspected
@@ -2499,7 +2499,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-3
     Title: 'Act II: The Choir''s Unfinished Measure: Who Can Verify the Correction?'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The lower hall returns the singers' final note as an echo, but the visitor's
       reply has different words. The old score marks repeated sound with a curved
       line and new words with an open bracket. Choose whether the affected witnesses
@@ -2535,7 +2535,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-4
     Title: 'Independent Inspection: answering choir'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'What should the choir count as the neighbor''s independent answer?
 
 
@@ -2587,7 +2587,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-5
     Title: 'Act II: The Choir''s Unfinished Measure: Care During the Repair'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A cloth curtain softens the lower hall's reply while a hard ornamental
       panel reflects the choir into it. A keeper's sketch records a clear opening
       between both materials. People still need care while this newly observed condition
@@ -2623,7 +2623,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-6
     Title: 'Independent Inspection: answering choir'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which acoustic route follows the inspection rather than simply making
       every singer louder?
 
@@ -2675,7 +2675,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-extension-7
     Title: 'Act II: The Choir''s Unfinished Measure: Preserve an Honest Disagreement'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The choir records an answered refrain but edits out the visitor's disagreement
       in the published performance. An uncut rehearsal preserves the different words.
       The corrected hearing must preserve this additional evidence without hiding
@@ -2711,7 +2711,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-conclusion
     Title: 'Act II: The Choir''s Unfinished Measure: The Lasting Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The cathedral can hear a neighbor answer again. Decide whether the renewed
       refrain should begin in the lower hall or with the singers inviting an unfamiliar
       voice into the answering measure. The mechanism, witness, contradiction and
@@ -2748,7 +2748,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-trial-a-camp
     Title: 'Act II: The Choir''s Unfinished Measure: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2773,7 +2773,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-trial-b-camp
     Title: 'Act II: The Choir''s Unfinished Measure: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2798,7 +2798,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-witness
     Title: 'Act III: The Door Behind the Crown: Hear the Witness'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A reliquary's crown plaque hides a refuge door whose map is still carved
       into the floor. Visitors are told the door was ceremonial, yet worn handrails
       lead from it toward an old public stair.
@@ -2826,7 +2826,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-record
     Title: 'Act III: The Door Behind the Crown: Inspect the Independent Record'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The refuge plan marks a lifting counterweight with an open hand and an
       exit lock with a closed fist. It requires the public stair and inside release
       to be verified before anyone enters the restored room.
@@ -2853,7 +2853,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-approach
     Title: 'Act III: The Door Behind the Crown: Choose Your Investigation'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A reliquary''s crown plaque hides a refuge door whose map is still carved
       into the floor. Visitors are told the door was ceremonial, yet worn handrails
       lead from it toward an old public stair.
@@ -2892,7 +2892,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-mechanism
     Title: 'Act III: The Door Behind the Crown: Restore the Working Mechanism'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The door mechanism offers an open hand and a closed fist. Follow the
       refuge plan to lift the crown cover while preserving the exit release.
 
@@ -2945,7 +2945,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-dispute
     Title: 'Act III: The Door Behind the Crown: Test the Contradiction'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A curator says opening the room would invent a public purpose for a
       sacred object. The floor plan and worn rails show that refuge use was hidden
       by the plaque, not invented now.
@@ -3000,7 +3000,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-action
     Title: 'Act III: The Door Behind the Crown: Act on the Finding'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'A curator says opening the room would invent a public purpose for a
       sacred object. The floor plan and worn rails show that refuge use was hidden
       by the plaque, not invented now.
@@ -3045,7 +3045,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-balance
     Title: 'Act III: The Door Behind the Crown: Protect the Next Traveler'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'The outer door opens, but the inside release has not been tested from
       the refuge. What remains before travelers can use the room safely?
 
@@ -3098,7 +3098,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-1
     Title: 'Act III: The Door Behind the Crown: The Overlooked Margin'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: An evacuation note records a keeper leaving the crown display to escort
       frightened creatures through this door. Their duty joined remembrance with
       practical refuge. This independent margin changes how the act's first conclusion
@@ -3127,7 +3127,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-2
     Title: 'Act III: The Door Behind the Crown: Read the Margin''s Requirement'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'An evacuation note records a keeper leaving the crown display to escort
       frightened creatures through this door. Their duty joined remembrance with
       practical refuge. Which requirement follows from the margin you inspected at
@@ -3181,7 +3181,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-3
     Title: 'Act III: The Door Behind the Crown: Who Can Verify the Correction?'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The inside release lifts its latch, but a new display pin stops the door
       after a hand's width. The refuge plan shows no pin in the escape arc. Choose
       whether the affected witnesses or paired independent keepers should present
@@ -3216,7 +3216,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-4
     Title: 'Independent Inspection: refuge exit'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which repair restores an actual inside exit rather than a working handle
       on a blocked door?
 
@@ -3268,7 +3268,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-5
     Title: 'Act III: The Door Behind the Crown: Care During the Repair'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: A rescue sign points toward the reopened refuge from the cathedral but
       not from the public stair. A traveler arriving from below reaches an unmarked
       fork. People still need care while this newly observed condition is corrected.
@@ -3304,7 +3304,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-6
     Title: 'Independent Inspection: refuge exit'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: 'Which sign arrangement makes the route discoverable from both entry
       directions?
 
@@ -3356,7 +3356,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-7
     Title: 'Act III: The Door Behind the Crown: Preserve an Honest Disagreement'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The refuge's first new resident reports that the inside release can be
       reached only while standing on a keeper's stool. The emergency plan places
       releases within the resident's own reach. The corrected hearing must preserve
@@ -3393,7 +3393,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-conclusion
     Title: 'Act III: The Door Behind the Crown: The Lasting Resolution'
-    Speaker: Nyra
+    Speaker: Nyra, Vigil Keeper
     Prompt: The hidden room can again shelter travelers with an independent exit.
       Decide whether its crown plaque should frame the reopened door or stand beside
       the full refuge plan in the public stair hall. The mechanism, witness, contradiction
@@ -3430,7 +3430,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-trial-a-camp
     Title: 'Act III: The Door Behind the Crown: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -3455,7 +3455,7 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-trial-b-camp
     Title: 'Act III: The Door Behind the Crown: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Veyra, Hollow Chronicler
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.

@@ -12639,8 +12639,8 @@ MonoBehaviour:
         the pearl chamber through a safe upper channel.
   - Key: activity/umbral-hollow-act-answering-choir-action/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The conductor calls the lower voices an interruption because they were
         absent from recent performances. The older score and functioning beam show
@@ -12653,8 +12653,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/umbral-hollow-act-answering-choir-action/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The lower witnesses sing into the hollow beam and hear the final note
         cover their reply. Their quiet voices provide a test of the score's missing
@@ -12662,8 +12662,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/umbral-hollow-act-answering-choir-action/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The oldest score marks the final empty measure deliberately. Its margin
         names listeners outside the choir as part of the song's intended company.
@@ -12671,8 +12671,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/umbral-hollow-act-answering-choir-approach/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A cathedral choir repeats a perfect final note that drowns out voices
         in the lower hall. An older score leaves its last measure empty and labels
@@ -12684,23 +12684,23 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/umbral-hollow-act-answering-choir-approach/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The lower witnesses sing into the hollow beam and hear the final note
         cover their reply. Their quiet voices provide a test of the score's missing
         rest.
   - Key: activity/umbral-hollow-act-answering-choir-approach/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The oldest score marks the final empty measure deliberately. Its margin
         names listeners outside the choir as part of the song's intended company.
   - Key: activity/umbral-hollow-act-answering-choir-balance/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The choir now pauses, but an ornamental curtain still covers the beam
         on festival days. Which condition must remain before an answering rest can
@@ -12711,15 +12711,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-answering-choir-balance/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/umbral-hollow-act-answering-choir-balance/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Silence alone cannot carry a voice through a blocked beam. The score
         and the building work together. Return to the independent record's full conditions.
@@ -12727,23 +12727,23 @@ MonoBehaviour:
         person who uses it.
   - Key: activity/umbral-hollow-act-answering-choir-balance/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Silence alone cannot carry a voice through a blocked beam. The score
         and the building work together.
   - Key: activity/umbral-hollow-act-answering-choir-balance/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep the listeners' sound path open as well as leaving silence. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/umbral-hollow-act-answering-choir-conclusion/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The cathedral can hear a neighbor answer again. Decide whether the renewed
         refrain should begin in the lower hall or with the singers inviting an unfamiliar
@@ -12752,24 +12752,24 @@ MonoBehaviour:
         your party leaves.
   - Key: activity/umbral-hollow-act-answering-choir-conclusion/response/paired
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Preserve the visitor's first answer as part of the choir's origin. Two
         independently held records preserve both the repair and the right to question
         how it is maintained.
   - Key: activity/umbral-hollow-act-answering-choir-conclusion/response/public
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The unanswered voices belong to the original arrangement. Keep the listeners'
         sound path open as well as leaving silence. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/umbral-hollow-act-answering-choir-dispute/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The conductor calls the lower voices an interruption because they were
         absent from recent performances. The older score and functioning beam show
@@ -12780,16 +12780,16 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-answering-choir-dispute/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/umbral-hollow-act-answering-choir-dispute/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Recent silence can be produced by a closed path. Compare the intended
         score with what the lower hall can actually hear. Compare the original witness
@@ -12797,23 +12797,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/umbral-hollow-act-answering-choir-dispute/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Recent silence can be produced by a closed path. Compare the intended
         score with what the lower hall can actually hear.
   - Key: activity/umbral-hollow-act-answering-choir-dispute/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The unanswered voices belong to the original arrangement. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/umbral-hollow-act-answering-choir-extension-1/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A singer's letter credits a frightened visitor with first answering the
         old refrain. The choir's tradition grew through a voice that its newer rule
@@ -12821,8 +12821,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/umbral-hollow-act-answering-choir-extension-1/response/inspect
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A singer''s letter credits a frightened visitor with first answering
         the old refrain. The choir''s tradition grew through a voice that its newer
@@ -12830,8 +12830,8 @@ MonoBehaviour:
         first answer as part of the choir''s origin.'
   - Key: activity/umbral-hollow-act-answering-choir-extension-2/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A singer''s letter credits a frightened visitor with first answering
         the old refrain. The choir''s tradition grew through a voice that its newer
@@ -12843,15 +12843,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-answering-choir-extension-2/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A louder ending cannot hear a quieter neighbor. The rest is a working
         part of the song, not damage to repair.
   - Key: activity/umbral-hollow-act-answering-choir-extension-2/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A louder ending cannot hear
@@ -12859,23 +12859,23 @@ MonoBehaviour:
         repair.
   - Key: activity/umbral-hollow-act-answering-choir-extension-2/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/umbral-hollow-act-answering-choir-extension-2/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Preserve the visitor's first answer as part of the choir's origin. The
         overlooked evidence now has a working place in the plan, rather than a decorative
         mention.
   - Key: activity/umbral-hollow-act-answering-choir-extension-3/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The lower hall returns the singers' final note as an echo, but the visitor's
         reply has different words. The old score marks repeated sound with a curved
@@ -12884,23 +12884,23 @@ MonoBehaviour:
         its specific result for the next mechanism.
   - Key: activity/umbral-hollow-act-answering-choir-extension-3/response/independent
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Preserve the visitor's first answer as part of the choir's origin. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/umbral-hollow-act-answering-choir-extension-3/response/witnesses
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The unanswered voices belong to the original arrangement. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/umbral-hollow-act-answering-choir-extension-4/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'What should the choir count as the neighbor''s independent answer?
 
@@ -12910,15 +12910,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-act-answering-choir-extension-4/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-answering-choir-extension-4/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: An echo repeats the choir's source. The distinct words and open bracket
         identify another voice. The specific inspection was recorded at the previous
@@ -12926,23 +12926,23 @@ MonoBehaviour:
         another arrangement.
   - Key: activity/umbral-hollow-act-answering-choir-extension-4/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: An echo repeats the choir's source. The distinct words and open bracket
         identify another voice.
   - Key: activity/umbral-hollow-act-answering-choir-extension-4/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The different words marked by an open bracket. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/umbral-hollow-act-answering-choir-extension-5/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A cloth curtain softens the lower hall's reply while a hard ornamental
         panel reflects the choir into it. A keeper's sketch records a clear opening
@@ -12951,23 +12951,23 @@ MonoBehaviour:
         marked alternate refuge, preserving the inspection result for the next test.
   - Key: activity/umbral-hollow-act-answering-choir-extension-5/response/alternate
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Preserve the visitor's first answer as part of the choir's origin. The
         alternate refuge keeps the affected people safe while independent keepers
         verify the final record.
   - Key: activity/umbral-hollow-act-answering-choir-extension-5/response/supervised
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep the listeners' sound path open as well as leaving silence. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/umbral-hollow-act-answering-choir-extension-6/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which acoustic route follows the inspection rather than simply making
         every singer louder?
@@ -12977,15 +12977,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-answering-choir-extension-6/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-answering-choir-extension-6/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The problem is the reply's path and the competing reflection. Loudness
         cannot replace an open route for the other voice. The specific inspection
@@ -12993,23 +12993,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-answering-choir-extension-6/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The problem is the reply's path and the competing reflection. Loudness
         cannot replace an open route for the other voice.
   - Key: activity/umbral-hollow-act-answering-choir-extension-6/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Restore the clear opening for the lower reply. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/umbral-hollow-act-answering-choir-extension-7/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The choir records an answered refrain but edits out the visitor's disagreement
         in the published performance. An uncut rehearsal preserves the different
@@ -13018,23 +13018,23 @@ MonoBehaviour:
         original and keep the new inspection result available for independent review.
   - Key: activity/umbral-hollow-act-answering-choir-extension-7/response/annotated
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Preserve the visitor's first answer as part of the choir's origin. The
         original survives with a traceable explanation of what its evidence did and
         did not establish.
   - Key: activity/umbral-hollow-act-answering-choir-extension-7/response/paired
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The unanswered voices belong to the original arrangement. Both positions
         remain visible, with the evidence that distinguishes them.
   - Key: activity/umbral-hollow-act-answering-choir-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The choir stand offers a held ending or an answering rest. Use the score''s
         key and the lower hall''s hollow beam to give the unseen listeners an audible
@@ -13045,15 +13045,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-answering-choir-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/umbral-hollow-act-answering-choir-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A louder ending cannot hear a quieter neighbor. The rest is a working
         part of the song, not damage to repair. The independent record remains available.
@@ -13061,31 +13061,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/umbral-hollow-act-answering-choir-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A louder ending cannot hear a quieter neighbor. The rest is a working
         part of the song, not damage to repair.
   - Key: activity/umbral-hollow-act-answering-choir-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Open the hollow beam and leave the answering rest. The mechanism now
         follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/umbral-hollow-act-answering-choir-record/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The score's key separates a held note from an answering rest. The lower
         hall carries quiet voices through a hollow beam, which must remain open before
         the singers resume the refrain.
   - Key: activity/umbral-hollow-act-answering-choir-record/response/inspect
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The score's key separates a held note from an answering rest. The lower
         hall carries quiet voices through a hollow beam, which must remain open before
@@ -13093,46 +13093,46 @@ MonoBehaviour:
         in your journal for the mechanisms ahead.
   - Key: activity/umbral-hollow-act-answering-choir-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-act-answering-choir-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-act-answering-choir-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-act-answering-choir-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-act-answering-choir-witness/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A cathedral choir repeats a perfect final note that drowns out voices
         in the lower hall. An older score leaves its last measure empty and labels
         it for the answer beyond the singers' circle.
   - Key: activity/umbral-hollow-act-answering-choir-witness/response/listen
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A cathedral choir repeats a perfect final note that drowns out voices
         in the lower hall. An older score leaves its last measure empty and labels
@@ -13140,8 +13140,8 @@ MonoBehaviour:
         its source; compare it with the independent record before deciding the case.
   - Key: activity/umbral-hollow-act-civilian-names-action/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A commander says the nameless public copy proves civilians never helped
         the watch. The matched dates and copying order explain why that absence was
@@ -13153,8 +13153,8 @@ MonoBehaviour:
         route; an unrelated title or a stronger companion cannot replace that evidence.'
   - Key: activity/umbral-hollow-act-civilian-names-action/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The civilian keepers preserve matching duty dates and family notes. Their
         record can restore names without inventing duties no one performed. You put
@@ -13162,8 +13162,8 @@ MonoBehaviour:
         heard.
   - Key: activity/umbral-hollow-act-civilian-names-action/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch clerk finds a copying order that replaced names with ranks.
         Its dated instruction explains the blanks more precisely than a story about
@@ -13171,8 +13171,8 @@ MonoBehaviour:
         the other community's right to be heard.
   - Key: activity/umbral-hollow-act-civilian-names-approach/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The watch''s public ledger lists ranks but leaves blank spaces beside
         the people who supplied its refuge. A civilian copy preserves those names
@@ -13184,23 +13184,23 @@ MonoBehaviour:
         the assistance you can later use.'
   - Key: activity/umbral-hollow-act-civilian-names-approach/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The civilian keepers preserve matching duty dates and family notes. Their
         record can restore names without inventing duties no one performed.
   - Key: activity/umbral-hollow-act-civilian-names-approach/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch clerk finds a copying order that replaced names with ranks.
         Its dated instruction explains the blanks more precisely than a story about
         creatures stealing memory.
   - Key: activity/umbral-hollow-act-civilian-names-balance/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The corrected register could hide its earlier blanks under clean ink.
         Which correction practice follows the first register''s rule?
@@ -13211,15 +13211,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-act-civilian-names-balance/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/umbral-hollow-act-civilian-names-balance/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A neat page is not the only goal. Future keepers need to understand how
         a verified name returned. Return to the independent record's full conditions.
@@ -13227,23 +13227,23 @@ MonoBehaviour:
         person who uses it.
   - Key: activity/umbral-hollow-act-civilian-names-balance/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A neat page is not the only goal. Future keepers need to understand how
         a verified name returned.
   - Key: activity/umbral-hollow-act-civilian-names-balance/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep the earlier mark and the source of each restored name visible. The
         practical protection remains in place after the first success; a second keeper
         can now test your response to a changed tactical pattern.
   - Key: activity/umbral-hollow-act-civilian-names-conclusion/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch can remember its neighbors without losing the record of their
         erasure. Decide whether the matched registers should stay together in the
@@ -13252,24 +13252,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/umbral-hollow-act-civilian-names-conclusion/response/paired
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave unverified names open for evidence instead of guessing. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/umbral-hollow-act-civilian-names-conclusion/response/public
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The missing names were removed by a copying rule. Keep the earlier mark
         and the source of each restored name visible. The community preserves the
         complete evidence and its chosen public resolution.
   - Key: activity/umbral-hollow-act-civilian-names-dispute/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A commander says the nameless public copy proves civilians never helped
         the watch. The matched dates and copying order explain why that absence was
@@ -13280,16 +13280,16 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-civilian-names-dispute/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/umbral-hollow-act-civilian-names-dispute/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: An altered register cannot independently prove the people it erased never
         existed. Compare the surviving source and the order together. Compare the
@@ -13297,23 +13297,23 @@ MonoBehaviour:
         accusation. Both are preserved in the act's earlier journal entries.
   - Key: activity/umbral-hollow-act-civilian-names-dispute/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: An altered register cannot independently prove the people it erased never
         existed. Compare the surviving source and the order together.
   - Key: activity/umbral-hollow-act-civilian-names-dispute/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The missing names were removed by a copying rule. The hearing must now
         respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/umbral-hollow-act-civilian-names-extension-1/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A civilian letter records a watchkeeper admitting uncertainty rather
         than guessing a missing name. The open space was an invitation to find evidence,
@@ -13321,8 +13321,8 @@ MonoBehaviour:
         first conclusion must be preserved; inspect it before the final hearing.
   - Key: activity/umbral-hollow-act-civilian-names-extension-1/response/inspect
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A civilian letter records a watchkeeper admitting uncertainty rather
         than guessing a missing name. The open space was an invitation to find evidence,
@@ -13330,8 +13330,8 @@ MonoBehaviour:
         unverified names open for evidence instead of guessing.'
   - Key: activity/umbral-hollow-act-civilian-names-extension-2/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A civilian letter records a watchkeeper admitting uncertainty rather
         than guessing a missing name. The open space was an invitation to find evidence,
@@ -13343,15 +13343,15 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-civilian-names-extension-2/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The barred symbol means evidence is missing, not that a civilian is unwelcome.
         The matched copies verify the name.
   - Key: activity/umbral-hollow-act-civilian-names-extension-2/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The barred symbol means evidence
@@ -13359,22 +13359,22 @@ MonoBehaviour:
         name.
   - Key: activity/umbral-hollow-act-civilian-names-extension-2/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/umbral-hollow-act-civilian-names-extension-2/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave unverified names open for evidence instead of guessing. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/umbral-hollow-act-civilian-names-extension-3/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Two civilians named Amren appear in the refuge records in different years.
         One entry supplies food and the other repairs lanterns; their family marks
@@ -13383,23 +13383,23 @@ MonoBehaviour:
         next mechanism.
   - Key: activity/umbral-hollow-act-civilian-names-extension-3/response/independent
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave unverified names open for evidence instead of guessing. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/umbral-hollow-act-civilian-names-extension-3/response/witnesses
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The missing names were removed by a copying rule. The original witnesses
         present the correction with the margin preserved beside their account.
   - Key: activity/umbral-hollow-act-civilian-names-extension-4/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which record avoids merging two people''s lives merely because their
         names match?
@@ -13409,15 +13409,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-civilian-names-extension-4/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-civilian-names-extension-4/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A name alone is not a unique identity. The dates and independent marks
         distinguish the two verified people. The specific inspection was recorded
@@ -13425,23 +13425,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/umbral-hollow-act-civilian-names-extension-4/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A name alone is not a unique identity. The dates and independent marks
         distinguish the two verified people.
   - Key: activity/umbral-hollow-act-civilian-names-extension-4/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep each name with its year, family mark and duty. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/umbral-hollow-act-civilian-names-extension-5/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A register keeper preserves a doubtful civilian name with a barred lantern,
         then a later source verifies it. The correction key requires retaining the
@@ -13451,23 +13451,23 @@ MonoBehaviour:
         the next test.
   - Key: activity/umbral-hollow-act-civilian-names-extension-5/response/alternate
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave unverified names open for evidence instead of guessing. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/umbral-hollow-act-civilian-names-extension-5/response/supervised
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep the earlier mark and the source of each restored name visible. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/umbral-hollow-act-civilian-names-extension-6/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'How should the verified entry be corrected without inventing certainty
         about its earlier state?
@@ -13477,15 +13477,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-civilian-names-extension-6/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-civilian-names-extension-6/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The new source changes the conclusion, not the past evidence. A traceable
         correction preserves both. The specific inspection was recorded at the previous
@@ -13493,23 +13493,23 @@ MonoBehaviour:
         another arrangement.
   - Key: activity/umbral-hollow-act-civilian-names-extension-6/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The new source changes the conclusion, not the past evidence. A traceable
         correction preserves both.
   - Key: activity/umbral-hollow-act-civilian-names-extension-6/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep the doubt mark with the verifying source and correction. The new
         inspection now has a tested consequence in the repair, and its result remains
         available for independent checking.
   - Key: activity/umbral-hollow-act-civilian-names-extension-7/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The public register can now be read, but fragile originals are kept behind
         a locked case without a way to request inspection. The preservation rule
@@ -13519,23 +13519,23 @@ MonoBehaviour:
         available for independent review.
   - Key: activity/umbral-hollow-act-civilian-names-extension-7/response/annotated
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave unverified names open for evidence instead of guessing. The original
         survives with a traceable explanation of what its evidence did and did not
         establish.
   - Key: activity/umbral-hollow-act-civilian-names-extension-7/response/paired
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The missing names were removed by a copying rule. Both positions remain
         visible, with the evidence that distinguishes them.
   - Key: activity/umbral-hollow-act-civilian-names-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The register desk offers a person''s open lantern, a barred unverified
         entry and a rank field. Use the original key to restore a verified civilian
@@ -13546,15 +13546,15 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-civilian-names-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/umbral-hollow-act-civilian-names-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The barred symbol means evidence is missing, not that a civilian is unwelcome.
         The matched copies verify the name. The independent record remains available.
@@ -13562,31 +13562,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/umbral-hollow-act-civilian-names-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The barred symbol means evidence is missing, not that a civilian is unwelcome.
         The matched copies verify the name.
   - Key: activity/umbral-hollow-act-civilian-names-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Write the verified name first and rank beneath it. The mechanism now
         follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/umbral-hollow-act-civilian-names-record/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The first register uses an open lantern for a person and a barred lantern
         for an unverified entry. Rank is written beneath the name, never in place
         of it, and corrections must keep the earlier mark visible.
   - Key: activity/umbral-hollow-act-civilian-names-record/response/inspect
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The first register uses an open lantern for a person and a barred lantern
         for an unverified entry. Rank is written beneath the name, never in place
@@ -13594,46 +13594,46 @@ MonoBehaviour:
         conditions remain available in your journal for the mechanisms ahead.
   - Key: activity/umbral-hollow-act-civilian-names-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-act-civilian-names-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-act-civilian-names-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-act-civilian-names-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-act-civilian-names-witness/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch's public ledger lists ranks but leaves blank spaces beside
         the people who supplied its refuge. A civilian copy preserves those names
         beside the same dates and duties.
   - Key: activity/umbral-hollow-act-civilian-names-witness/response/listen
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch's public ledger lists ranks but leaves blank spaces beside
         the people who supplied its refuge. A civilian copy preserves those names
@@ -13641,8 +13641,8 @@ MonoBehaviour:
         compare it with the independent record before deciding the case.
   - Key: activity/umbral-hollow-act-refuge-exit-action/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A curator says opening the room would invent a public purpose for a
         sacred object. The floor plan and worn rails show that refuge use was hidden
@@ -13655,8 +13655,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/umbral-hollow-act-refuge-exit-action/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The stair keeper clears a collapsed sign and preserves the worn rails.
         Their alignment proves that the hidden door served movement, not merely a
@@ -13664,16 +13664,16 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/umbral-hollow-act-refuge-exit-action/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The reliquary keeper exposes the open-hand counterweight beside the closed-fist
         lock. You record the symbols before moving either control. You put that evidence
         to work while preserving the other community's right to be heard.
   - Key: activity/umbral-hollow-act-refuge-exit-approach/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A reliquary''s crown plaque hides a refuge door whose map is still carved
         into the floor. Visitors are told the door was ceremonial, yet worn handrails
@@ -13685,23 +13685,23 @@ MonoBehaviour:
         the assistance you can later use.'
   - Key: activity/umbral-hollow-act-refuge-exit-approach/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The stair keeper clears a collapsed sign and preserves the worn rails.
         Their alignment proves that the hidden door served movement, not merely a
         ceremony.
   - Key: activity/umbral-hollow-act-refuge-exit-approach/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The reliquary keeper exposes the open-hand counterweight beside the closed-fist
         lock. You record the symbols before moving either control.
   - Key: activity/umbral-hollow-act-refuge-exit-balance/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The outer door opens, but the inside release has not been tested from
         the refuge. What remains before travelers can use the room safely?
@@ -13712,15 +13712,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-act-refuge-exit-balance/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/umbral-hollow-act-refuge-exit-balance/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A door that opens only for its keeper can still trap a visitor. The plan
         requires an independent way out. Return to the independent record's full
@@ -13728,23 +13728,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/umbral-hollow-act-refuge-exit-balance/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A door that opens only for its keeper can still trap a visitor. The plan
         requires an independent way out.
   - Key: activity/umbral-hollow-act-refuge-exit-balance/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Verify the inside release and public stair from the traveler's side.
         The practical protection remains in place after the first success; a second
         keeper can now test your response to a changed tactical pattern.
   - Key: activity/umbral-hollow-act-refuge-exit-conclusion/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The hidden room can again shelter travelers with an independent exit.
         Decide whether its crown plaque should frame the reopened door or stand beside
@@ -13753,24 +13753,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/umbral-hollow-act-refuge-exit-conclusion/response/paired
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep practical refuge and remembrance in the same duty record. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/umbral-hollow-act-refuge-exit-conclusion/response/public
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The reliquary covered an older working refuge entrance. Verify the inside
         release and public stair from the traveler's side. The community preserves
         the complete evidence and its chosen public resolution.
   - Key: activity/umbral-hollow-act-refuge-exit-dispute/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'A curator says opening the room would invent a public purpose for a
         sacred object. The floor plan and worn rails show that refuge use was hidden
@@ -13781,16 +13781,16 @@ MonoBehaviour:
         reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-refuge-exit-dispute/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/umbral-hollow-act-refuge-exit-dispute/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Inspect the physical route and the carved plan together. Sacred decoration
         does not erase the function beneath it. Compare the original witness with
@@ -13798,23 +13798,23 @@ MonoBehaviour:
         preserved in the act's earlier journal entries.
   - Key: activity/umbral-hollow-act-refuge-exit-dispute/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Inspect the physical route and the carved plan together. Sacred decoration
         does not erase the function beneath it.
   - Key: activity/umbral-hollow-act-refuge-exit-dispute/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The reliquary covered an older working refuge entrance. The hearing must
         now respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-1/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: An evacuation note records a keeper leaving the crown display to escort
         frightened creatures through this door. Their duty joined remembrance with
@@ -13822,8 +13822,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-1/response/inspect
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'An evacuation note records a keeper leaving the crown display to escort
         frightened creatures through this door. Their duty joined remembrance with
@@ -13831,8 +13831,8 @@ MonoBehaviour:
         and remembrance in the same duty record.'
   - Key: activity/umbral-hollow-act-refuge-exit-extension-2/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'An evacuation note records a keeper leaving the crown display to escort
         frightened creatures through this door. Their duty joined remembrance with
@@ -13844,15 +13844,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-refuge-exit-extension-2/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The closed fist is the lock. Pulling harder on it would secure the room
         instead of opening its refuge route.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-2/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The closed fist is the lock.
@@ -13860,22 +13860,22 @@ MonoBehaviour:
         route.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-2/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-2/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep practical refuge and remembrance in the same duty record. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-3/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The inside release lifts its latch, but a new display pin stops the door
         after a hand's width. The refuge plan shows no pin in the escape arc. Choose
@@ -13883,23 +13883,23 @@ MonoBehaviour:
         this new inspection; preserve its specific result for the next mechanism.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-3/response/independent
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep practical refuge and remembrance in the same duty record. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-3/response/witnesses
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The reliquary covered an older working refuge entrance. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-4/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which repair restores an actual inside exit rather than a working handle
         on a blocked door?
@@ -13909,15 +13909,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-refuge-exit-extension-4/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-4/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The whole exit must open. A handle's response cannot prove clearance
         beyond the latch. The specific inspection was recorded at the previous location.
@@ -13925,23 +13925,23 @@ MonoBehaviour:
         arrangement.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-4/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The whole exit must open. A handle's response cannot prove clearance
         beyond the latch.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-4/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Remove the display pin from the escape arc. The new inspection now has
         a tested consequence in the repair, and its result remains available for
         independent checking.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-5/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A rescue sign points toward the reopened refuge from the cathedral but
         not from the public stair. A traveler arriving from below reaches an unmarked
@@ -13950,23 +13950,23 @@ MonoBehaviour:
         preserving the inspection result for the next test.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-5/response/alternate
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep practical refuge and remembrance in the same duty record. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-5/response/supervised
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Verify the inside release and public stair from the traveler's side.
         Shared witnesses keep this condition available while the hearing is completed.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-6/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which sign arrangement makes the route discoverable from both entry
         directions?
@@ -13976,15 +13976,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-act-refuge-exit-extension-6/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-6/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The plan serves public travelers, not only guided visitors. Inspect the
         decision point from each approach. The specific inspection was recorded at
@@ -13992,23 +13992,23 @@ MonoBehaviour:
         choosing another arrangement.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-6/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The plan serves public travelers, not only guided visitors. Inspect the
         decision point from each approach.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-6/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Mark the fork from the public stair as well as the cathedral. The new
         inspection now has a tested consequence in the repair, and its result remains
         available for independent checking.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-7/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The refuge's first new resident reports that the inside release can be
         reached only while standing on a keeper's stool. The emergency plan places
@@ -14018,23 +14018,23 @@ MonoBehaviour:
         available for independent review.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-7/response/annotated
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep practical refuge and remembrance in the same duty record. The original
         survives with a traceable explanation of what its evidence did and did not
         establish.
   - Key: activity/umbral-hollow-act-refuge-exit-extension-7/response/paired
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The reliquary covered an older working refuge entrance. Both positions
         remain visible, with the evidence that distinguishes them.
   - Key: activity/umbral-hollow-act-refuge-exit-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The door mechanism offers an open hand and a closed fist. Follow the
         refuge plan to lift the crown cover while preserving the exit release.
@@ -14045,15 +14045,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-act-refuge-exit-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/umbral-hollow-act-refuge-exit-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The closed fist is the lock. Pulling harder on it would secure the room
         instead of opening its refuge route. The independent record remains available.
@@ -14061,31 +14061,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/umbral-hollow-act-refuge-exit-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The closed fist is the lock. Pulling harder on it would secure the room
         instead of opening its refuge route.
   - Key: activity/umbral-hollow-act-refuge-exit-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Lift with the open-hand counterweight and leave the exit unlocked. The
         mechanism now follows the recorded condition; a keeper's practical trial
         can test that it remains safe under pressure.
   - Key: activity/umbral-hollow-act-refuge-exit-record/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The refuge plan marks a lifting counterweight with an open hand and an
         exit lock with a closed fist. It requires the public stair and inside release
         to be verified before anyone enters the restored room.
   - Key: activity/umbral-hollow-act-refuge-exit-record/response/inspect
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The refuge plan marks a lifting counterweight with an open hand and an
         exit lock with a closed fist. It requires the public stair and inside release
@@ -14093,46 +14093,46 @@ MonoBehaviour:
         remain available in your journal for the mechanisms ahead.
   - Key: activity/umbral-hollow-act-refuge-exit-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-act-refuge-exit-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-act-refuge-exit-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-act-refuge-exit-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-act-refuge-exit-witness/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A reliquary's crown plaque hides a refuge door whose map is still carved
         into the floor. Visitors are told the door was ceremonial, yet worn handrails
         lead from it toward an old public stair.
   - Key: activity/umbral-hollow-act-refuge-exit-witness/response/listen
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A reliquary's crown plaque hides a refuge door whose map is still carved
         into the floor. Visitors are told the door was ceremonial, yet worn handrails
@@ -14140,23 +14140,23 @@ MonoBehaviour:
         source; compare it with the independent record before deciding the case.
   - Key: activity/umbral-hollow-buried-refuge-evidence/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A floor plan marks a refuge door behind a movable reliquary. Its counterweight
         is drawn open, while a chain beside it locks the emergency exit.
   - Key: activity/umbral-hollow-buried-refuge-evidence/response/preserve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A floor plan marks a refuge door behind a movable reliquary. Its counterweight
         is drawn open, while a chain beside it locks the emergency exit. This observation
         is now recorded for the investigation.
   - Key: activity/umbral-hollow-buried-refuge-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which action reveals the refuge without sealing its exit?
 
@@ -14166,37 +14166,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-buried-refuge-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/umbral-hollow-buried-refuge-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The chain is the lock, not the lifting mechanism. Follow the plan's open
         counterweight. Compare the recorded observation with the claim. You may review
         the evidence and try again without losing an item or reward.
   - Key: activity/umbral-hollow-buried-refuge-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The chain is the lock, not the lifting mechanism. Follow the plan's open
         counterweight.
   - Key: activity/umbral-hollow-buried-refuge-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Raise the open counterweight. The evidence supports this route; the investigation
         can reach a resolution.
   - Key: activity/umbral-hollow-buried-refuge-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -14211,157 +14211,157 @@ MonoBehaviour:
         them.'
   - Key: activity/umbral-hollow-buried-refuge-resolution/response/community
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Reopen the buried refuge for lost travelers and record its safe exit
         at every lantern post.
   - Key: activity/umbral-hollow-buried-refuge-resolution/response/custodians
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Keep it as an emergency shelter and move its memorials where the village
         can tend them.
   - Key: activity/umbral-hollow-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-false-register-evidence/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Two copies of the same watch list differ only in civilian names. A clerk's
         note orders those names removed to make the watch appear self-sufficient.
   - Key: activity/umbral-hollow-false-register-evidence/response/preserve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Two copies of the same watch list differ only in civilian names. A clerk's
         note orders those names removed to make the watch appear self-sufficient.
         This observation is now recorded for the investigation.
   - Key: activity/umbral-hollow-false-register-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which contradiction exposes the altered register?
 
@@ -14371,37 +14371,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/umbral-hollow-false-register-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/umbral-hollow-false-register-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The duties did not change. The erased helpers reveal the story someone
         wanted to control. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/umbral-hollow-false-register-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The duties did not change. The erased helpers reveal the story someone
         wanted to control.
   - Key: activity/umbral-hollow-false-register-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Identical duties but missing civilian names. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/umbral-hollow-false-register-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -14415,36 +14415,36 @@ MonoBehaviour:
         public hearing and let descendants record the names in a new shared register.'
   - Key: activity/umbral-hollow-false-register-resolution/response/community
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Restore the civilian names with the clerk's note preserved as evidence.
   - Key: activity/umbral-hollow-false-register-resolution/response/custodians
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Place both copies in a public hearing and let descendants record the
         names in a new shared register.
   - Key: activity/umbral-hollow-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/umbral-hollow-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/umbral-hollow-legendary-invitation/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The Dusk Reliquary offers a seat to an unfamiliar, feared creature.
         The watch can extinguish its lantern or keep its place while learning its
@@ -14455,53 +14455,53 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-legendary-invitation/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/umbral-hollow-legendary-invitation/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The first duty was to hear a name. Fear cannot tell you who belongs beside
         the watch. The guardian responds to the realm's promise, not possession of
         a rare object. Review the trace and try another invitation.
   - Key: activity/umbral-hollow-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The first duty was to hear a name. Fear cannot tell you who belongs beside
         the watch.
   - Key: activity/umbral-hollow-legendary-invitation/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/umbral-hollow-legendary-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/umbral-hollow-legendary-resolution/response/record
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Umbral Hollow adds a living witness to its restored promise. The guardian's
         refuge remains part of the realm, not a prize removed from its history.
   - Key: activity/umbral-hollow-legendary-trace/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of Names for the Patient Watch. Trace the promise your journey restored,
@@ -14509,8 +14509,8 @@ MonoBehaviour:
         journal.
   - Key: activity/umbral-hollow-legendary-trace/response/records
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'You preserve the watch''s order: name, lantern, place. Echoes in the
         crypt answer deliberate calls; you can listen again without spending an item.
@@ -14518,39 +14518,39 @@ MonoBehaviour:
         you never made.'
   - Key: activity/umbral-hollow-legendary-trace/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The choir teaches the lost names as a shared refrain. It can carry the
         names through the silent cathedral without choosing one voice above the others.
         The hidden guardian recognizes the care recorded on that road.
   - Key: activity/umbral-hollow-legendary-trace/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch quarters hold a civilian name-roll behind the rank ledger.
         It can restore names that the official register hid. The hidden guardian
         recognizes the care recorded on that road.
   - Key: activity/umbral-hollow-lost-choir-evidence/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A choir score has three notes followed by an empty measure. A marginal
         instruction says the silence lets another voice answer.
   - Key: activity/umbral-hollow-lost-choir-evidence/response/preserve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A choir score has three notes followed by an empty measure. A marginal
         instruction says the silence lets another voice answer. This observation
         is now recorded for the investigation.
   - Key: activity/umbral-hollow-lost-choir-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'How should the lost refrain end?
 
@@ -14559,37 +14559,37 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-lost-choir-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/umbral-hollow-lost-choir-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The empty measure is an invitation, not damaged music to fill with a
         louder final note. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/umbral-hollow-lost-choir-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The empty measure is an invitation, not damaged music to fill with a
         louder final note.
   - Key: activity/umbral-hollow-lost-choir-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave the answering measure silent. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/umbral-hollow-lost-choir-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -14603,59 +14603,59 @@ MonoBehaviour:
         the score in the cathedral and invite travelers to add their own answers.'
   - Key: activity/umbral-hollow-lost-choir-resolution/response/community
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Teach the answering refrain to the village and reserve the silence for
         new voices.
   - Key: activity/umbral-hollow-lost-choir-resolution/response/custodians
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Restore the score in the cathedral and invite travelers to add their
         own answers.
   - Key: activity/umbral-hollow-main-1/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'An old watch ledger records three duties: hear a name, carry its lantern,
         keep its place. Nyra finds a later register that lists only titles. The missing
         names were erased by the register, not taken by the darkness itself.'
   - Key: activity/umbral-hollow-main-1/response/record
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'You preserve the watch''s order: name, lantern, place. Echoes in the
         crypt answer deliberate calls; you can listen again without spending an item.'
   - Key: activity/umbral-hollow-main-2/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: One trail follows the forgotten choir, another the abandoned watch quarters.
         Choose whose testimony to recover first; each remembers a different part
         of the erased register.
   - Key: activity/umbral-hollow-main-2/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The choir teaches the lost names as a shared refrain. It can carry the
         names through the silent cathedral without choosing one voice above the others.
   - Key: activity/umbral-hollow-main-2/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch quarters hold a civilian name-roll behind the rank ledger.
         It can restore names that the official register hid.
   - Key: activity/umbral-hollow-main-3/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Three crypt lanterns bear a blank nameplate, a flame and an empty seat.
         Which order follows the first watch''s duty?
@@ -14665,60 +14665,60 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-main-3/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A seat is kept for someone whose name has been heard. Start with the
         nameplate.
   - Key: activity/umbral-hollow-main-3/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A flame without a name repeats the later register's mistake. Listen before
         lighting the watch. A seat is kept for someone whose name has been heard.
         Start with the nameplate.
   - Key: activity/umbral-hollow-main-3/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A flame without a name repeats the later register's mistake. Listen before
         lighting the watch.
   - Key: activity/umbral-hollow-main-3/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The lanterns answer with names instead of ranks. A forgotten cathedral
         passage opens without banishing its patient creatures.
   - Key: activity/umbral-hollow-main-4/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: At the obsidian register, use the choir's refrain or civilian name-roll
         to restore the lost names. The watch must remember people, not demand obedience.
   - Key: activity/umbral-hollow-main-4/response/route-a
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The choir teaches the lost names as a shared refrain. It can carry the
         names through the silent cathedral without choosing one voice above the others.
         The second community now receives the same care.
   - Key: activity/umbral-hollow-main-4/response/route-b
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch quarters hold a civilian name-roll behind the rank ledger.
         It can restore names that the official register hid. The first community
         now shares its aid with its neighbor.
   - Key: activity/umbral-hollow-main-5/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The Dusk Reliquary offers a seat to an unfamiliar, feared creature.
         The watch can extinguish its lantern or keep its place while learning its
@@ -14729,53 +14729,53 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/umbral-hollow-main-5/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/umbral-hollow-main-5/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The first duty was to hear a name. Fear cannot tell you who belongs beside
         the watch. The evidence remains in your journal. Review the first promise
         and try another arrangement; nothing has been spent.
   - Key: activity/umbral-hollow-main-5/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The first duty was to hear a name. Fear cannot tell you who belongs beside
         the watch.
   - Key: activity/umbral-hollow-main-5/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The cathedral remembers every recovered name. Nyra's vigil becomes a
         welcome in the dark, and the guardian hears the voices its register once
         concealed.
   - Key: activity/umbral-hollow-patient-relic-evidence/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A lantern relic holds one nameplate at a time. Its inscription says a
         new arrival's name may be welcomed without scraping the old name away.
   - Key: activity/umbral-hollow-patient-relic-evidence/response/preserve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A lantern relic holds one nameplate at a time. Its inscription says a
         new arrival's name may be welcomed without scraping the old name away. This
         observation is now recorded for the investigation.
   - Key: activity/umbral-hollow-patient-relic-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'How can the relic remember more than one traveler?
 
@@ -14785,37 +14785,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/umbral-hollow-patient-relic-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/umbral-hollow-patient-relic-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The promise concerns keeping places. Erasure would repeat the register's
         oldest failure. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/umbral-hollow-patient-relic-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The promise concerns keeping places. Erasure would repeat the register's
         oldest failure.
   - Key: activity/umbral-hollow-patient-relic-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Add a linked plate instead of erasing a name. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/umbral-hollow-patient-relic-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -14829,22 +14829,22 @@ MonoBehaviour:
         lantern to its family and begin a public linked memorial beside it.'
   - Key: activity/umbral-hollow-patient-relic-resolution/response/community
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Create a chain of named plates in the cathedral with space for future
         arrivals.
   - Key: activity/umbral-hollow-patient-relic-resolution/response/custodians
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Return the original lantern to its family and begin a public linked memorial
         beside it.
   - Key: activity/umbral-hollow-route-a/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The choir teaches the lost names as a shared refrain. It can carry the
         names through the silent cathedral without choosing one voice above the others.
@@ -14852,45 +14852,45 @@ MonoBehaviour:
         mechanism.
   - Key: activity/umbral-hollow-route-a/response/witness
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The choir teaches the lost names as a shared refrain. It can carry the
         names through the silent cathedral without choosing one voice above the others.
   - Key: activity/umbral-hollow-route-b/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch quarters hold a civilian name-roll behind the rank ledger.
         It can restore names that the official register hid. Investigate the route's
         evidence here before returning to resolve the shared mechanism.
   - Key: activity/umbral-hollow-route-b/response/witness
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The watch quarters hold a civilian name-roll behind the rank ledger.
         It can restore names that the official register hid.
   - Key: activity/umbral-hollow-village-fear-evidence/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Villagers fear scratches near their door. Lantern soot reveals the same
         marks beside a repaired latch, while their missing food remains untouched.
   - Key: activity/umbral-hollow-village-fear-evidence/response/preserve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Villagers fear scratches near their door. Lantern soot reveals the same
         marks beside a repaired latch, while their missing food remains untouched.
         This observation is now recorded for the investigation.
   - Key: activity/umbral-hollow-village-fear-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which explanation fits the repaired latch and untouched food?
 
@@ -14900,37 +14900,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-village-fear-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/umbral-hollow-village-fear-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Fear explains the accusation, not the repair. Compare what changed and
         what was left alone. Compare the recorded observation with the claim. You
         may review the evidence and try again without losing an item or reward.
   - Key: activity/umbral-hollow-village-fear-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Fear explains the accusation, not the repair. Compare what changed and
         what was left alone.
   - Key: activity/umbral-hollow-village-fear-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A visitor repaired the broken threshold. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/umbral-hollow-village-fear-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -14945,37 +14945,37 @@ MonoBehaviour:
         space.'
   - Key: activity/umbral-hollow-village-fear-resolution/response/community
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Invite the visitor to explain the repair and establish a shared lantern
         signal.
   - Key: activity/umbral-hollow-village-fear-resolution/response/custodians
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Leave a named welcome lantern and a thank-you at the threshold while
         giving the visitor space.
   - Key: activity/umbral-hollow-watchkeepers-name-evidence/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A rank ledger calls its keeper only Ninth Watch. A child's drawing on
         the reverse thanks someone named Amren for keeping a lantern lit.
   - Key: activity/umbral-hollow-watchkeepers-name-evidence/response/preserve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: A rank ledger calls its keeper only Ninth Watch. A child's drawing on
         the reverse thanks someone named Amren for keeping a lantern lit. This observation
         is now recorded for the investigation.
   - Key: activity/umbral-hollow-watchkeepers-name-mechanism/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'Which evidence can restore a person''s name beyond their rank?
 
@@ -14985,36 +14985,36 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/umbral-hollow-watchkeepers-name-mechanism/response/force
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/umbral-hollow-watchkeepers-name-mechanism/response/hint
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The rank records a duty, not the entire person. Turn the page over. Compare
         the recorded observation with the claim. You may review the evidence and
         try again without losing an item or reward.
   - Key: activity/umbral-hollow-watchkeepers-name-mechanism/response/reverse
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The rank records a duty, not the entire person. Turn the page over.
   - Key: activity/umbral-hollow-watchkeepers-name-mechanism/response/solve
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The child's thanks on the reverse. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/umbral-hollow-watchkeepers-name-resolution/prompt
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -15028,15 +15028,15 @@ MonoBehaviour:
         the drawing to Amren''s memorial and preserve a copy in the watch ledger.'
   - Key: activity/umbral-hollow-watchkeepers-name-resolution/response/community
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Restore Amren's name beside Ninth Watch and leave room for the names
         of future keepers.
   - Key: activity/umbral-hollow-watchkeepers-name-resolution/response/custodians
     Lines:
-    - Speaker: Nyra
-      Portrait: {fileID: 0}
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Return the drawing to Amren's memorial and preserve a copy in the watch
         ledger.
@@ -21821,8 +21821,8 @@ MonoBehaviour:
       Text: Return along the lantern road to Verdant Reach.
   - Key: node/umbral-hollow/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Sable, Dusk Trainer
+      Portrait: {fileID: -1682304298, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Nyra invites a stronger, fair rematch built around A low-health opponent
         still threatens a counter. Protect your remaining HP rather than assuming
@@ -21848,8 +21848,8 @@ MonoBehaviour:
         earned floor.
   - Key: node/umbral-hollow/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Shade, Nightgate Sentinel
+      Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of Names for the Patient Watch.
         A balanced opponent alternates pressure and recovery. Observe its first move
@@ -21866,48 +21866,48 @@ MonoBehaviour:
         without replacing its training.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Corvin, Night Duelist
+      Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-civilian-names-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Corvin, Night Duelist
+      Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-civilian-names-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-refuge-exit-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Corvin, Night Duelist
+      Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-refuge-exit-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
@@ -21922,7 +21922,7 @@ MonoBehaviour:
   - Key: node/umbral-hollow/keeper/base
     Lines:
     - Speaker: Nyra, Vigil Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: The hollow has kept watch over forgotten creatures for centuries. Now
         our lanterns lose their names, and the deep grows fearful. Follow the catacomb
@@ -21931,7 +21931,7 @@ MonoBehaviour:
   - Key: node/umbral-hollow/lorekeeper/base
     Lines:
     - Speaker: Nyra, Vigil Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Darkness need never mean abandonment. The first watch kept a place for
         those the daylight passed by. Carry their names through the obsidian gate;
@@ -21944,22 +21944,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/umbral-hollow/sentinel/base
     Lines:
-    - Speaker: Nightgate Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Shade, Nightgate Sentinel
+      Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/umbral-hollow/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Corvin, Night Duelist
+      Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/umbral-hollow/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Umbral Hollow
-      Portrait: {fileID: 0}
+    - Speaker: Veyra, Hollow Chronicler
+      Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22615,7 +22615,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Nyra, Vigil Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
     Expressions: []
   - Name: Reveriecrown Guardian
     Portrait: {fileID: 0}
@@ -22766,4 +22766,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Lux, Radiant Trainer
     Portrait: {fileID: -359307793, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Expressions: []
+  - Name: Corvin, Night Duelist
+    Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
+    Expressions: []
+  - Name: Veyra, Hollow Chronicler
+    Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Expressions: []
+  - Name: Lumi, Vigil Neighbor
+    Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Expressions: []
+  - Name: Shade, Nightgate Sentinel
+    Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Expressions: []
+  - Name: Sable, Dusk Trainer
+    Portrait: {fileID: -1682304298, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
     Expressions: []

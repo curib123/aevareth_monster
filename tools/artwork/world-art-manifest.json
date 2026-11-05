@@ -251,6 +251,38 @@
         313,
         696
       ]
+    },
+    {
+      "id": "umbral-hollow",
+      "theme": "moonlit enchanted hollow, layered gothic ruins, bioluminescent moonflowers, deep violet forest roots, silver waterfalls and luminous crescent lakes",
+      "guide": "Nyra, adult woman brown skin long dark violet hair, silver eyes, midnight vigil keeper cloak with crescent brooch and teal ribbon",
+      "trainer": "Corvin, adult man pale skin wavy raven black hair, amethyst eyes, violet night duelist coat with silver clasps and dark teal scarf",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Umbral Hollow/umbral-hollow-environment.png",
+          "sha256": "d3e1b0f7808cfe921ab545fa3325a5e407e0ae100b92e46c1c9fc7d37f7ffdf5",
+          "generator": "image_gen",
+          "source": "exec-3df147f4-31c6-442c-9270-bbd626375f21.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Umbral Hollow/umbral-hollow-far.png",
+          "sha256": "c5adfc70c2330b05ee6ba76b7dc4bc1b09400ffb3a64146691d9fff023dc569e",
+          "generator": "image_gen",
+          "source": "exec-c119f371-db13-42a3-99fb-c061b985e770.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Umbral Hollow/umbral-hollow-kit.png",
+          "sha256": "4c205bc99a8a0670d7639f997e26d80f166d7075ed22d2687ed552a446b696d6",
+          "generator": "image_gen",
+          "source": "exec-67462941-7d91-438f-bf1b-319199c93781.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Umbral Hollow/umbral-hollow-cast.png",
+          "sha256": "24b5464ad7d458048ddc7b7954694aca35477a12c8bdeaa0143277288f8ae9db",
+          "generator": "image_gen",
+          "source": "exec-e6243ce4-d1ca-4eb3-8ed5-0a08163597de.png"
+        }
+      ]
     }
   ],
   "far_layout": {
