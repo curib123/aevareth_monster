@@ -164,10 +164,12 @@ namespace Aevareth.Tests.PlayMode
                 Place(new Vector2(first.bounds.center.x, Top(ground) - _footOffset + .03f));
                 for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
                 Assert.That(_motor.Grounded, Is.True, branch.name + " starts on real course terrain.");
-                foreach (var ascent in ascents) yield return JumpTo(ascent);
+                var branchPlatforms = branch.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => !collider.isTrigger).ToArray();
+                foreach (var ascent in ascents) yield return JumpTo(ascent, branchPlatforms);
                 var shelf = branch.Find("Discovery Shelf").GetComponent<BoxCollider2D>();
-                yield return JumpTo(shelf);
+                yield return JumpTo(shelf, branchPlatforms, true);
                 Assert.That(_shape.bounds.min.y, Is.EqualTo(Top(shelf)).Within(.12f), branch.name);
+                Assert.That(_body.position.x, Is.InRange(shelf.bounds.min.x, shelf.bounds.max.x), branch.name);
             }
             string secretId = secret.name.Substring("Hidden Refuge - ".Length);
             var point = _course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, secretId));
@@ -207,9 +209,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(_body.position.x, Is.EqualTo(checkpoint.position.x).Within(.03f), point.name);
         }
 
-        private IEnumerator JumpTo(BoxCollider2D target)
+        private IEnumerator JumpTo(BoxCollider2D target, BoxCollider2D[] branchPlatforms, bool requireTarget = false)
         {
             Assert.That(_motor.Grounded, Is.True, target.name + " requires a grounded takeoff.");
+            // Overlapping ledges can catch a normal jump above its first intended landing.
+            bool Reached() => SupportedBy(target) || !requireTarget && branchPlatforms.Any(platform =>
+                Top(platform) >= Top(target) - .12f && SupportedBy(platform));
+            if (Reached()) { _motor.ClearInput();yield break; }
             _motor.RequestJump();
             bool airborne = false;
             float deadline = Time.realtimeSinceStartup + 2.5f;
@@ -219,8 +225,7 @@ namespace Aevareth.Tests.PlayMode
                 _motor.SetMove(Mathf.Abs(distance) < .07f ? 0f : Mathf.Sign(distance));
                 yield return new WaitForFixedUpdate();
                 airborne |= !_motor.Grounded;
-                if (airborne && _motor.Grounded && Mathf.Abs(_shape.bounds.min.y - Top(target)) < .12f &&
-                    _body.position.x > target.bounds.min.x && _body.position.x < target.bounds.max.x)
+                if (airborne && _motor.Grounded && Reached())
                 {
                     _motor.ClearInput();
                     yield break;
@@ -229,6 +234,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.Fail("A normal motor jump could not land on " + target.transform.parent.name + "/" + target.name +
                 "; player=" + _body.position + ", target=" + target.bounds.center + ", feet=" + _shape.bounds.min.y);
         }
+
+        private bool SupportedBy(BoxCollider2D platform) =>
+            Mathf.Abs(_shape.bounds.min.y - Top(platform)) < .12f &&
+            _body.position.x >= platform.bounds.min.x && _body.position.x <= platform.bounds.max.x;
 
         private void Place(Vector2 position)
         {
