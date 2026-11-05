@@ -122,8 +122,8 @@ namespace Aevareth.UI
             _title.text=skill?.DisplayName??"Empty slot";
             _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Type+(!compact?" · "+(skill.CooldownTurns==0?"No cooldown":"Cooldown "+skill.CooldownTurns+" turns"):string.Empty):string.Empty;
             _role.gameObject.SetActive(skill!=null);
-            if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null);if(skill!=null)_roleIcon.SetType(skill.Type);}
-            if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetType(skill.Type);}
+            if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null);if(skill!=null)_roleIcon.SetRole(skill.Role);}
+            if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetRole(skill.Role);}
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(_showLibraryLock&&locked&&skill!=null);
             _effect.text=skill?.Description??string.Empty;
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
