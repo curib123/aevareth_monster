@@ -312,6 +312,8 @@ namespace Aevareth.Adventure
         {
             PlayerHpAfterPlayerAction = PlayerHp;
             EnemyHpAfterPlayerAction = EnemyHp;
+            _playerStatusAfterPlayerAction=CaptureStatusFrame(_player);
+            _enemyStatusAfterPlayerAction=CaptureStatusFrame(_enemy);
         }
 
         private void ResolveMove(Fighter caster, Fighter target, BattleSkill skill, bool player)

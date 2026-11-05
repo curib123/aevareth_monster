@@ -23,6 +23,9 @@ namespace Aevareth.UI
         public Image Reaction;
         public Sprite[] ReactionFrames = Array.Empty<Sprite>();
         public Vector2 ReactionTravel = new Vector2(150,-100);
+        public Vector2 ReactionOrigin = new Vector2(0,400);
+        public Vector2 ExitTravel = new Vector2(0,-160);
+        public int ExitStartFrame;
         public float ReactionDuration = .55f;
         public AudioSource Voice;
         public AudioClip HitCue, ExitCue;
@@ -42,7 +45,7 @@ namespace Aevareth.UI
         {
             if(_hits<=0)return;
             _reactingHit=_hits; _hitAt=Time.unscaledTime;
-            _reactionOrigin=Vector2.up*ReferenceHeight;
+            _reactionOrigin=ReactionOrigin;
             foreach(var t in Loops) if(t.MinimumHits==_hits) _reactionOrigin=t.Position;
             Play(HitCue);
         }
@@ -51,7 +54,7 @@ namespace Aevareth.UI
             if(_exiting)return true;
             if(Reaction==null || ReactionFrames.Length==0)return false;
             _exiting=true; _hits=0; _hitAt=Time.unscaledTime;
-            _reactionOrigin=Vector2.up*ReferenceHeight; Play(ExitCue);
+            _reactionOrigin=ReactionOrigin; Play(ExitCue);
             return true;
         }
         public void Sample(float time,bool reducedMotion,bool reducedFlash)
@@ -85,8 +88,9 @@ namespace Aevareth.UI
                 if(Reaction.enabled)
                 {
                     float u=Mathf.Clamp01(age/ReactionDuration);
-                    Reaction.sprite=ReactionFrames[Mathf.Min(ReactionFrames.Length-1,(int)(u*ReactionFrames.Length))];
-                    Vector2 position=(_reactionOrigin+(reducedMotion?Vector2.zero:ReactionTravel*u))*_scale;
+                    int first=_exiting?Mathf.Clamp(ExitStartFrame,0,ReactionFrames.Length-1):0;
+                    Reaction.sprite=ReactionFrames[Mathf.Min(ReactionFrames.Length-1,first+(int)(u*(ReactionFrames.Length-first)))];
+                    Vector2 position=(_reactionOrigin+(reducedMotion?Vector2.zero:(_exiting?ExitTravel:ReactionTravel)*u))*_scale;
                     Reaction.rectTransform.anchoredPosition=new Vector2(position.x*_direction,position.y);
                     var tint=Reaction.color; tint.a=(1-u)*(reducedFlash?.5f:1); Reaction.color=tint;
                 }

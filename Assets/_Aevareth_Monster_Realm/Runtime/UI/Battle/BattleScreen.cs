@@ -400,7 +400,6 @@ namespace Aevareth.UI
                     skillIndex, transaction, expectedTurn);
                 if (accepted && _battle.IsOver) ResolveResult();
                 if (accepted && _skillPanel != null) _skillPanel.Refresh();
-                if (accepted && _statusPresentation != null) _statusPresentation.PresentActivation(_battle,skill,false);
                 return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
             });
             float feedbackStart = -1;
@@ -410,7 +409,12 @@ namespace Aevareth.UI
                 {
                     if (_cinematicPlayer.HasImpacted)
                     {
-                        if (feedbackStart < 0) { feedbackStart = Time.unscaledTime; ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter); }
+                        if (feedbackStart < 0)
+                        {
+                            feedbackStart = Time.unscaledTime;
+                            ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter);
+                            _statusPresentation?.PresentActivation(_battle,skill,false);
+                        }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                         SetInterpolatedHp(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend),
                             Mathf.Lerp(oldEnemyHp, _battle.EnemyHpAfterPlayerAction, blend));
@@ -497,7 +501,12 @@ namespace Aevareth.UI
                     {
                         if (_cinematicPlayer.HasImpacted)
                         {
-                            if (feedbackStart < 0) { feedbackStart = Time.unscaledTime; ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter); }
+                            if (feedbackStart < 0)
+                            {
+                                feedbackStart = Time.unscaledTime;
+                                ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
+                                _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
+                            }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                             SetInterpolatedHp(Mathf.Lerp(oldPlayer, playerHp, blend), Mathf.Lerp(oldEnemy, enemyHp, blend));
                         }

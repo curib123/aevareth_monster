@@ -289,6 +289,7 @@ namespace Aevareth.Adventure
             LastPlayerDamage=source.LastPlayerDamage;LastEnemyDamage=source.LastEnemyDamage;LastPlayerShieldAbsorbed=source.LastPlayerShieldAbsorbed;LastEnemyShieldAbsorbed=source.LastEnemyShieldAbsorbed;
             LastPlayerHealing=source.LastPlayerHealing;LastEnemyHealing=source.LastEnemyHealing;LastPlayerPoisonDamage=source.LastPlayerPoisonDamage;LastEnemyPoisonDamage=source.LastEnemyPoisonDamage;
             PlayerHpAfterPlayerAction=source.PlayerHpAfterPlayerAction;EnemyHpAfterPlayerAction=source.EnemyHpAfterPlayerAction;
+            _playerStatusAfterPlayerAction=source._playerStatusAfterPlayerAction;_enemyStatusAfterPlayerAction=source._enemyStatusAfterPlayerAction;
         }
         internal BattleSnapshot CaptureSnapshot()
         {

@@ -61,6 +61,25 @@ namespace Aevareth.Tests.EditMode
             battle.Attack(false);
             Assert.That(battle.GetStatusHits(true, StatusKind.Sunder), Is.Zero);
         }
+        [Test] public void PresentationFramesKeepTheAppliedDebuffBeforeTheEnemyConsumesItsFirstHit()
+        {
+            var battle=Battle("grass-thornbind");
+            Assert.That(battle.TryUseSkill(0),Is.True);
+            var applied=battle.StatusAfterPlayerAction(true);
+            Assert.That(applied.Hits(StatusKind.Weaken),Is.EqualTo(3));
+            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(2));
+            battle.Attack(false);
+            Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(1));
+            Assert.That(applied.Hits(StatusKind.Weaken),Is.EqualTo(3),"A captured frame must not share mutable fighter arrays.");
+        }
+        [Test] public void PresentationFrameKeepsTheAppliedShieldBeforeEnemyAbsorption()
+        {
+            var battle=Battle("grass-root-aegis");
+            Assert.That(battle.TryUseSkill(0),Is.True);
+            var applied=battle.StatusAfterPlayerAction(false);
+            Assert.That(applied.ShieldHits,Is.EqualTo(3)); Assert.That(battle.PlayerShieldHits,Is.EqualTo(2));
+            Assert.That(applied.Shield-battle.PlayerShield,Is.EqualTo(battle.LastEnemyShieldAbsorbed));
+        }
         [Test] public void PoisonWaitsForALaterIncomingHitAndNeverTicksOnSupportTurns()
         {
             var battle = Battle("poison-virulent-bloom", "grass-root-aegis");

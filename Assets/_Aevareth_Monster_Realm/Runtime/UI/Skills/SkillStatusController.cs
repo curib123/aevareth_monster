@@ -84,17 +84,17 @@ namespace Aevareth.UI
             _sources[(receiver ? SlotsPerFighter : 0) + slot] = skill;
         }
 
-        private void SynchronizeFighter(BattleState battle, bool enemy, Image art, int onlySlot = -1)
+        private void SynchronizeFighter(BattleState battle, bool enemy, Image art, int onlySlot = -1, bool playerPhase = false)
         {
             int start = enemy ? SlotsPerFighter : 0;
             int count = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
-                if (Turns(battle, enemy, slot) > 0) count++;
+                if (Turns(battle, enemy, slot, playerPhase) > 0) count++;
             int badge = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
             {
                 if(onlySlot>=0 && slot!=onlySlot)continue;
-                int index = start + slot, turns = Turns(battle, enemy, slot);
+                int index = start + slot, turns = Turns(battle, enemy, slot, playerPhase);
                 if (turns <= 0 || art == null)
                 {
                     Hide(index, true);
@@ -127,8 +127,8 @@ namespace Aevareth.UI
                 rect.position = art.rectTransform.position;
                 FitArtwork(view,art);
                 float radius = Mathf.Clamp(art.rectTransform.rect.width * .3f, 90, enemy ? 140 : 180);
-                view.SetStatus(turns, slot == 0 ? (enemy ? battle.EnemyShield : battle.PlayerShield) : 0, badge++, count, radius,
-                    Hits(battle, enemy, slot) > 0);
+                int shield=playerPhase?battle.StatusAfterPlayerAction(enemy).Shield:enemy?battle.EnemyShield:battle.PlayerShield;
+                view.SetStatus(turns, slot == 0 ? shield : 0, badge++, count, radius, Hits(battle, enemy, slot, playerPhase) > 0);
             }
         }
 
@@ -138,7 +138,7 @@ namespace Aevareth.UI
             if(battle==null || !SkillStatusPresentation.Supports(skill) || _battle!=battle)return;
             ObserveCast(skill,enemyCaster);
             bool receiver=skill.Kind==SkillKind.Debuff?!enemyCaster:enemyCaster;
-            SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status);
+            SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status,!enemyCaster);
         }
 
         private void FitArtwork(SkillStatusPresentation view,Image art)
@@ -148,8 +148,15 @@ namespace Aevareth.UI
             view.Artwork.Fit(height,art==_enemy);
         }
 
-        private static int Turns(BattleState battle, bool enemy, int slot)
+        private static int Turns(BattleState battle, bool enemy, int slot, bool playerPhase = false)
         {
+            if(playerPhase)
+            {
+                if((enemy?battle.EnemyHpAfterPlayerAction:battle.PlayerHpAfterPlayerAction)<=0)return 0;
+                var frame=battle.StatusAfterPlayerAction(enemy);
+                int remaining=Hits(battle,enemy,slot,true);
+                return remaining>0?remaining:slot==0?(frame.Shield>0?frame.ShieldTurns:0):frame.Turns((StatusKind)slot);
+            }
             if ((enemy ? battle.EnemyHp : battle.PlayerHp) <= 0) return 0;
             int hits=Hits(battle,enemy,slot);
             if(hits>0)return hits;
@@ -157,7 +164,8 @@ namespace Aevareth.UI
             return (enemy ? battle.EnemyShield : battle.PlayerShield) > 0 ? (enemy ? battle.EnemyShieldTurns : battle.PlayerShieldTurns) : 0;
         }
 
-        private static int Hits(BattleState battle, bool enemy, int slot) => slot == 0 ?
+        private static int Hits(BattleState battle, bool enemy, int slot, bool playerPhase = false) => playerPhase ?
+            (slot==0?battle.StatusAfterPlayerAction(enemy).ShieldHits:battle.StatusAfterPlayerAction(enemy).Hits((StatusKind)slot)) : slot == 0 ?
             (enemy ? battle.EnemyShieldHits : battle.PlayerShieldHits) : battle.GetStatusHits(enemy, (StatusKind)slot);
 
         /// <summary>React at contact without revealing the already-resolved next combat snapshot early.</summary>
