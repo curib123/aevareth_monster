@@ -1,0 +1,661 @@
+fileFormatVersion: 2
+guid: 8000f10ff633a534a828cbd01305b3be
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1018891173145564318
+    second: thornbind-atlas_0
+  - first:
+      213: 5423137373538958367
+    second: thornbind-atlas_1
+  - first:
+      213: -5699131459898261510
+    second: thornbind-atlas_2
+  - first:
+      213: -2512024257237370666
+    second: thornbind-atlas_3
+  - first:
+      213: -1418777496690704153
+    second: thornbind-atlas_4
+  - first:
+      213: 4185180982917926272
+    second: thornbind-atlas_5
+  - first:
+      213: 6627861571577404863
+    second: thornbind-atlas_6
+  - first:
+      213: 6405932336354022941
+    second: thornbind-atlas_7
+  - first:
+      213: 8797206087684818116
+    second: thornbind-atlas_8
+  - first:
+      213: 7361318110203267325
+    second: thornbind-atlas_9
+  - first:
+      213: -1001035452512943787
+    second: thornbind-atlas_10
+  - first:
+      213: 5133339987248417802
+    second: thornbind-atlas_11
+  - first:
+      213: -3932909088038448522
+    second: thornbind-atlas_12
+  - first:
+      213: 912808784896042918
+    second: thornbind-atlas_13
+  - first:
+      213: 8828452795292211149
+    second: thornbind-atlas_14
+  - first:
+      213: -4189501176444370790
+    second: thornbind-atlas_15
+  - first:
+      213: 2150770115267540652
+    second: thornbind-atlas_16
+  - first:
+      213: 8044040753871229603
+    second: thornbind-atlas_17
+  - first:
+      213: -5930999105940390436
+    second: thornbind-atlas_18
+  - first:
+      213: 8750530542171022000
+    second: thornbind-atlas_19
+  - first:
+      213: 1755764589421302187
+    second: thornbind-atlas_20
+  - first:
+      213: 7104580548050104749
+    second: thornbind-atlas_21
+  - first:
+      213: -1149661656249812414
+    second: thornbind-atlas_22
+  - first:
+      213: -5614535386459772534
+    second: thornbind-atlas_23
+  - first:
+      213: 5278372230452632015
+    second: thornbind-atlas_24
+  - first:
+      213: -3306274259017129923
+    second: thornbind-atlas_25
+  - first:
+      213: -6198597861625074150
+    second: thornbind-atlas_26
+  - first:
+      213: 8248050024748594411
+    second: thornbind-atlas_27
+  - first:
+      213: 6442488439568871292
+    second: thornbind-atlas_28
+  - first:
+      213: 4507739226487163332
+    second: thornbind-atlas_29
+  - first:
+      213: 2812765573693174522
+    second: thornbind-atlas_30
+  - first:
+      213: -1634663660306206819
+    second: thornbind-atlas_31
+  - first:
+      213: 6919670491205225762
+    second: thornbind-atlas_32
+  - first:
+      213: 8278306692602356977
+    second: thornbind-atlas_33
+  - first:
+      213: 2679727189928553248
+    second: thornbind-atlas_34
+  - first:
+      213: 444703075342100061
+    second: thornbind-atlas_35
+  - first:
+      213: 7627817503968510889
+    second: thornbind-atlas_36
+  - first:
+      213: -8395178242340500236
+    second: thornbind-atlas_37
+  - first:
+      213: -4643360245870576028
+    second: thornbind-atlas_38
+  - first:
+      213: -4493030686548440297
+    second: thornbind-atlas_39
+  - first:
+      213: -3686062327036500597
+    second: thornbind-atlas_40
+  - first:
+      213: 7072641757628182060
+    second: thornbind-atlas_41
+  - first:
+      213: 790591709416158254
+    second: thornbind-atlas_42
+  - first:
+      213: 3326382007659961481
+    second: thornbind-atlas_43
+  - first:
+      213: -3559134441516962016
+    second: thornbind-atlas_44
+  - first:
+      213: -5997001786123783861
+    second: thornbind-atlas_45
+  - first:
+      213: 4287901585218113592
+    second: thornbind-atlas_46
+  - first:
+      213: 7184126641022596815
+    second: thornbind-atlas_47
+  - first:
+      213: 8364478425080582437
+    second: thornbind-atlas_48
+  - first:
+      213: -666520062110908173
+    second: thornbind-atlas_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thorn-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 969
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 736ec7ffabd3dd649a4ea8743d1dfa84
+      internalID: 220185559
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-01
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 969
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88e51a5f8647a664a9126fb81134c36f
+      internalID: -869700541
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-02
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 969
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f384380a5aa21c439369977fdf2bbda
+      internalID: -323329950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-03
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 969
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12237f409dd37f34c9d060dfa9fef984
+      internalID: 371418114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 646
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5bedc1b5cf2d3049a5e60a1ac7485f4
+      internalID: -2111907275
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-05
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 646
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf620841a828c1749887f3f9a4104212
+      internalID: -2130338158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-06
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 646
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 189ef7cd66d0f1644985e9882cf4f7fd
+      internalID: 1454426237
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-07
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 646
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 576af349cc589294e9321d3204c9bd43
+      internalID: 1411341595
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 323
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c753280dfb99c6e4e8673179bfaaf291
+      internalID: 2000184062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-09
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 323
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e20e33fa9526464dbb3cf478604b145
+      internalID: 224930477
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-10
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 323
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49aa4e310016fab478a90c67ecebcac8
+      internalID: 206246361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-11
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 323
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a840589de27bc74cb56f08101e32256
+      internalID: -782913925
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a5dc26dcaacefe41aff7d0ace67aa32
+      internalID: -1191076582
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ad14cea12bd374f90e85b6c96f76ad
+      internalID: -1098149387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-14
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 0
+        width: 305
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c9fad71bd196114d9135f7d88276c8c
+      internalID: -586405394
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thorn-15
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 0
+        width: 304
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc371f13ea3c6854bb95cd238f41cf8a
+      internalID: -1367741224
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 791eb7e5f374a82499d6bbb4b66c41ff
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thorn-00: 220185559
+      thorn-01: -869700541
+      thorn-02: -323329950
+      thorn-03: 371418114
+      thorn-04: -2111907275
+      thorn-05: -2130338158
+      thorn-06: 1454426237
+      thorn-07: 1411341595
+      thorn-08: 2000184062
+      thorn-09: 224930477
+      thorn-10: 206246361
+      thorn-11: -782913925
+      thorn-12: -1191076582
+      thorn-13: -1098149387
+      thorn-14: -586405394
+      thorn-15: -1367741224
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
