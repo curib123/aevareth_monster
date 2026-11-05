@@ -62,6 +62,7 @@ namespace Aevareth.Editor
                 CalibrateElementalDepths(course.transform.Find(ElementalPresentationRoot), course.GetComponent<PlatformerAdventureView>().CourseCamera,
                     course.GetComponent<PlatformerParallax>(), existingSprites);
                 AuthorElementalTerrain(course, existingSprites);
+                RepairIncompleteDiscoveryBranches(course, map, existingSprites, index);
                 VerifyElementalPresentation(course, map);
                 return;
             }
@@ -252,7 +253,7 @@ namespace Aevareth.Editor
             var branches = new GameObject(ExplorationMotifs[index]).transform;branches.SetParent(root, false);
             var mandatory = new HashSet<string>(CampaignMainRoute(map).Select(node => node.Id));
             var optional = map.Nodes.Where(node => !mandatory.Contains(node.Id) && !node.Legendary &&
-                (node.Trigger == NodeTrigger.Treasure || node.Trigger == NodeTrigger.Npc || node.Trigger == NodeTrigger.Trainer)).ToArray();
+                (node.Trigger == NodeTrigger.Treasure || node.Trigger == NodeTrigger.Npc || node.Trigger == NodeTrigger.Trainer || !string.IsNullOrWhiteSpace(node.AdventureId))).ToArray();
             int count = Mathf.Min(optional.Length, 4 + index * 2);
             for (int n = 0; n < count; n++)
             {
@@ -263,6 +264,38 @@ namespace Aevareth.Editor
             }
             foreach (var node in map.Nodes.Where(node => node.Legendary && node.Id.StartsWith("secret-", StringComparison.Ordinal)))
                 AuthorDiscoveryAlcove(course, map, branches, sprites, node, 2.6f + index * .16f, index, index);
+        }
+
+        private static void RepairIncompleteDiscoveryBranches(GameObject course, MapDefinition map, Dictionary<string, Sprite> sprites, int index)
+        {
+            var root = course.transform.Find(ElementalPresentationRoot);
+            var branches = root.Find(ExplorationMotifs[index]);
+            if (branches == null) throw new InvalidOperationException("Preserve a missing or renamed discovery container for review.");
+            var discoveries = branches.Cast<Transform>().Where(child => child.name.StartsWith("Discovery - ", StringComparison.Ordinal)).ToArray();
+            if (discoveries.Length >= 4 + index * 2) return;
+            var generated = branches.Cast<Transform>().ToArray();
+            if (generated.Any(child => !child.name.StartsWith("Discovery - ", StringComparison.Ordinal) && !child.name.StartsWith("Hidden Refuge - ", StringComparison.Ordinal)))
+                throw new InvalidOperationException("Preserve designer additions instead of rebuilding the generated discovery container.");
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+            foreach (var branch in generated)
+            {
+                string location = branch.name.Substring(branch.name.IndexOf(" - ", StringComparison.Ordinal) + 3);
+                var point = points.Single(item => item.Matches(map.Id, location));
+                var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                var position = checkpoint.localPosition;position.y = .03f;checkpoint.localPosition = position;
+                position = point.transform.localPosition;position.y = 1f;point.transform.localPosition = position;
+                for (int i = 0; i < actors.arraySize; i++)
+                {
+                    var actor = actors.GetArrayElementAtIndex(i);
+                    if (actor.FindPropertyRelative("WorldId").stringValue != map.Id || actor.FindPropertyRelative("LocationId").stringValue != location) continue;
+                    var visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
+                    if (visual == null) throw new InvalidOperationException("Preserve the discovery actor binding before relocating it.");
+                    position = visual.transform.localPosition;position.y = 0f;visual.transform.localPosition = position;
+                }
+            }
+            Object.DestroyImmediate(branches.gameObject);
+            AuthorExplorationBranches(course, map, root, sprites, index);
         }
 
         private static void AuthorDiscoveryAlcove(GameObject course, MapDefinition map, Transform parent, Dictionary<string, Sprite> sprites, MapNodeDefinition node, float height, int pattern, int biome)
