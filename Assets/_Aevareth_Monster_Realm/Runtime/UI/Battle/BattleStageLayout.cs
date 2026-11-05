@@ -474,6 +474,18 @@ namespace Aevareth.UI
         public void SyncAirborneGrounding(Image actor, float lift)
         {
             SyncGrounding();
+            AdjustAirborneGrounding(actor, lift);
+        }
+
+        public void SyncAirborneGrounding(Image actor, float lift, Image other, float otherLift)
+        {
+            SyncGrounding();
+            AdjustAirborneGrounding(actor, lift);
+            if (other != actor) AdjustAirborneGrounding(other, otherLift);
+        }
+
+        private void AdjustAirborneGrounding(Image actor, float lift)
+        {
             RectTransform shadow = actor == _playerArt ? _playerShadow : actor == _enemyArt ? _enemyShadow : null;
             RectTransform halo = actor == _playerArt ? _playerHalo : actor == _enemyArt ? _enemyHalo : null;
             if (shadow != null)

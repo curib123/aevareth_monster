@@ -83,33 +83,95 @@ namespace Aevareth.Editor
             bool self = skill != null && (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield);
             _caster.sprite = _casterSprite != null ? _casterSprite : _prefab.Artwork;
             _receiver.sprite = _receiverSprite != null ? _receiverSprite : _prefab.Artwork;
-            _caster.rectTransform.anchoredPosition = from - new Vector2(540, 960);
-            _receiver.rectTransform.anchoredPosition = to - new Vector2(540, 960);
+            ResetActor(_caster, from);
+            ResetActor(_receiver, to);
+            Vector2 strike = PreviewStrikeDisplacement(from, to);
+            var score = _instance.AuthoredSequence;
+            // Preview actors pivot at their centers. Their reference-space positions
+            // include the canvas origin, which is not an offset inside the actor.
+            if (score != null) score.ConfigureCasterMotion(strike, Vector2.zero, _mirrored);
             _instance.BeginCinematicCaster(_caster, _mirrored);
             _instance.Sample(from, self ? from : to, _time, _reduced, _blocked);
-            // Sample the prefab's own camera curve; the preview has no battle HUD or rules.
-            var profile = _instance.CinematicProfile;
-            var cameraFrame = profile == null ? SkillCinematicFrame.Neutral : profile.Sample(_instance.CanonicalTime(_time), _mirrored, false, _reduced, AevarethUiPreferences.ReducedFlash);
-            var score = _instance.AuthoredSequence;
-            if (score != null && !_reduced)
-            {
-                float direction = _mirrored ? -1 : 1;
-                _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(_time) + (to - from) * .7f * score.CasterAdvance.Evaluate(_time);
-                _caster.rectTransform.localRotation = Quaternion.Euler(0, 0, score.CasterLean.Evaluate(_time) * direction);
-                _caster.rectTransform.localScale = new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(_time),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(_time),.85f,1.15f),1);
-                cameraFrame.Zoom = score.CameraZoom.Evaluate(_time);
-                cameraFrame.Pan = new Vector2(score.CameraPanX.Evaluate(_time) * direction, score.CameraPanY.Evaluate(_time));
-                cameraFrame.Tilt = score.CameraTilt.Evaluate(_time) * direction;
-            }
-            else { _caster.rectTransform.localRotation = Quaternion.identity; if(score!=null)_caster.rectTransform.localScale=Vector3.one; }
-            _preview.camera.orthographicSize = .96f / cameraFrame.Zoom;
-            _preview.camera.transform.position = new Vector3(-cameraFrame.Pan.x * .001f, -cameraFrame.Pan.y * .001f, -10f);
-            _preview.camera.transform.rotation = Quaternion.Euler(0, 0, -cameraFrame.Tilt);
+            var cameraFrame = SamplePreviewChoreography(skill, score, strike);
+            float zoom = Mathf.Max(.01f, cameraFrame.Zoom);
+            _preview.camera.orthographicSize = .96f / zoom;
+            Quaternion inverseTilt = Quaternion.Euler(0, 0, -cameraFrame.Tilt);
+            Vector3 cameraPosition = inverseTilt * new Vector3(-cameraFrame.Pan.x, -cameraFrame.Pan.y, 0) * (.001f / zoom);
+            cameraPosition.z = -10f;
+            _preview.camera.transform.position = cameraPosition;
+            _preview.camera.transform.rotation = inverseTilt;
             Canvas.ForceUpdateCanvases();
             _preview.BeginPreview(frame, GUIStyle.none);
             _preview.Render(true);
             Texture result = _preview.EndPreview();
             GUI.DrawTexture(frame, result, ScaleMode.StretchToFill, false);
+        }
+
+        private static void ResetActor(Image actor, Vector2 position)
+        {
+            actor.rectTransform.anchoredPosition = position - new Vector2(540, 960);
+            actor.rectTransform.localRotation = Quaternion.identity;
+            actor.rectTransform.localScale = Vector3.one;
+            actor.color = new Color(1, 1, 1, .65f);
+        }
+
+        private Vector2 PreviewStrikeDisplacement(Vector2 from, Vector2 to)
+        {
+            Vector2 separation = to - from;
+            float horizontal = Mathf.Abs(separation.x);
+            if (horizontal < .001f) return Vector2.zero;
+            // The isolated studio uses fixed actor rectangles rather than a production
+            // BattleStageLayout; keep those rectangles apart with the same 16px gap.
+            float clearance = (_caster.rectTransform.rect.width + _receiver.rectTransform.rect.width) * .5f + 16;
+            return separation * Mathf.Min(.78f, Mathf.Max(0, horizontal - clearance) / horizontal);
+        }
+
+        private SkillCinematicFrame SamplePreviewChoreography(BattleSkill skill, SkillAuthoredSequence score, Vector2 strike)
+        {
+            // Scrubbing is stateless: each frame starts from both actors' base poses.
+            var profile = _instance.CinematicProfile;
+            var cameraFrame = profile == null ? SkillCinematicFrame.Neutral : profile.Sample(_instance.CanonicalTime(_time), _mirrored, false, _reduced, AevarethUiPreferences.ReducedFlash);
+            if (score != null)
+            {
+                cameraFrame = SkillCinematicFrame.Neutral;
+                if (_reduced) return cameraFrame;
+                float direction = _mirrored ? -1 : 1;
+                _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(_time) + strike * score.CasterAdvance.Evaluate(_time);
+                _caster.rectTransform.localRotation = Quaternion.Euler(0, 0, score.CasterLean.Evaluate(_time) * direction);
+                _caster.rectTransform.localScale = new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(_time),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(_time),.85f,1.15f),1);
+                cameraFrame.Zoom = Mathf.Clamp(score.CameraZoom.Evaluate(_time), .9f, 1.16f);
+                cameraFrame.Pan = new Vector2(score.CameraPanX.Evaluate(_time) * direction, score.CameraPanY.Evaluate(_time));
+                cameraFrame.Tilt = score.CameraTilt.Evaluate(_time) * direction;
+                bool attacking = skill != null && (skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
+                    skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0);
+                if (attacking && _time >= _instance.ContactTime && _time < 1)
+                {
+                    float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_instance.ContactTime, _instance.ContactTime + .08f, _time));
+                    if (score.AuthoredTargetReaction)
+                    {
+                        float weight = _blocked ? .18f : 1;
+                        _receiver.rectTransform.anchoredPosition += new Vector2(
+                            direction * Mathf.Clamp(score.TargetRecoil.Evaluate(_time) * weight, -64, 64),
+                            Mathf.Clamp(score.TargetLift.Evaluate(_time) * weight, 0, 48));
+                        _receiver.rectTransform.localRotation = Quaternion.Euler(0, 0,
+                            Mathf.Clamp(score.TargetLean.Evaluate(_time) * weight, -12, 12) * direction);
+                        _receiver.rectTransform.localScale = new Vector3(
+                            Mathf.Clamp(1 + (score.TargetScaleX.Evaluate(_time) - 1) * weight, .85f, 1.15f),
+                            Mathf.Clamp(1 + (score.TargetScaleY.Evaluate(_time) - 1) * weight, .85f, 1.15f), 1);
+                    }
+                    else _receiver.rectTransform.anchoredPosition += new Vector2(direction * (_blocked ? 5 : 18), 4) * kick;
+                    float shake = Mathf.Clamp(score.CameraShake.Evaluate(_time), 0, 12) * (_blocked ? .25f : 1);
+                    float phase = (_time - _instance.ContactTime) * _instance.Duration * 80;
+                    cameraFrame.Pan += new Vector2(Mathf.Cos(phase) * direction, Mathf.Sin(phase * .73f) * .6f) * shake;
+                    if (!AevarethUiPreferences.ReducedFlash)
+                        _receiver.color = Color.Lerp(_receiver.color, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
+                }
+            }
+            float strength = _instance.CameraStrength;
+            cameraFrame.Zoom = Mathf.Lerp(1, cameraFrame.Zoom, strength);
+            cameraFrame.Pan *= strength;
+            cameraFrame.Tilt *= strength;
+            return cameraFrame;
         }
 
         private void SetPrefab(BattleSkillPresentation prefab) { _prefab = prefab; _time = 0; Rebuild(); }

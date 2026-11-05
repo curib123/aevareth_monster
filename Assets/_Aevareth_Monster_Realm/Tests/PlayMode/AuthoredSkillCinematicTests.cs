@@ -46,6 +46,134 @@ namespace Aevareth.Tests.PlayMode
             Object.DestroyImmediate(_root); Object.DestroyImmediate(_catalog); Object.DestroyImmediate(_sprite); Object.DestroyImmediate(_texture);
         }
 
+        private SkillAuthoredSequence ConfigureMotionScore(float cameraStrength)
+        {
+            var prototype = _catalog.Find(_skill.Id);
+            var score = prototype.gameObject.AddComponent<SkillAuthoredSequence>();
+            score.CameraZoom = AnimationCurve.Linear(0, 1.12f, 1, 1.12f);
+            score.CameraPanX = AnimationCurve.Linear(0, 24, 1, 24);
+            score.CameraPanY = AnimationCurve.Linear(0, 12, 1, 12);
+            score.CameraTilt = AnimationCurve.Linear(0, 2, 1, 2);
+            score.CameraShake = AnimationCurve.Linear(0, 7, 1, 7);
+            score.CasterAdvance = AnimationCurve.Linear(0, 0, 1, .3f);
+            score.AuthoredTargetReaction = true;
+            score.TargetRecoil = AnimationCurve.Linear(0, 30, 1, 30);
+            score.TargetLift = AnimationCurve.Linear(0, 12, 1, 12);
+            score.TargetLean = AnimationCurve.Linear(0, -6, 1, -6);
+            score.TargetScaleX = AnimationCurve.Linear(0, 1.06f, 1, 1.06f);
+            score.TargetScaleY = AnimationCurve.Linear(0, .94f, 1, .94f);
+            prototype.ConfigureAuthoredSequence(score);
+            prototype.ConfigureSequence(null, .09f, .35f, .64f, .84f, cameraStrength, .08f);
+            return score;
+        }
+
+        [UnityTest] public IEnumerator AuthoredCameraStrengthZeroSuppressesEveryCameraChannelWithoutSuppressingImpact()
+        {
+            ConfigureMotionScore(0);
+            int commits = 0;
+            bool reacted = false;
+            Vector2 home = _target.rectTransform.anchoredPosition;
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, true,
+                () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 12, true); });
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    Assert.That(_arena.localScale, Is.EqualTo(Vector3.one));
+                    Assert.That(_arena.anchoredPosition, Is.EqualTo(Vector2.zero));
+                    Assert.That(_arena.localRotation, Is.EqualTo(Quaternion.identity));
+                    if (_player.HasImpacted) reacted |= _target.rectTransform.anchoredPosition.x > home.x + 20;
+                    else Assert.That(_target.rectTransform.anchoredPosition, Is.EqualTo(home));
+                    yield return cast.Current;
+                }
+                Assert.That(commits, Is.EqualTo(1));
+                Assert.That(reacted, Is.True);
+                Assert.That(_target.rectTransform.anchoredPosition, Is.EqualTo(home));
+                Assert.That(_target.rectTransform.localScale, Is.EqualTo(Vector3.one));
+                Assert.That(_target.rectTransform.localRotation, Is.EqualTo(Quaternion.identity));
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
+        [UnityTest] public IEnumerator AuthoredRecoilMirrorsAndBlockedHitsStaySmallWhileCancellationRestoresPoses()
+        {
+            ConfigureMotionScore(1);
+            foreach (bool enemy in new[] { false, true })
+            foreach (bool blocked in new[] { false, true })
+            {
+                var source = enemy ? _target : _caster;
+                var receiver = enemy ? _caster : _target;
+                Vector2 sourceHome = source.rectTransform.anchoredPosition, receiverHome = receiver.rectTransform.anchoredPosition;
+                int commits = 0;
+                var cast = _player.PlaySkill(_skill, source, receiver, null, enemy, blocked ? 0 : 12, false,
+                    () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, blocked ? 0 : 12, false); });
+                bool impacted = false;
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        if (_player.HasImpacted)
+                        {
+                            impacted = true;
+                            float recoil = (receiver.rectTransform.anchoredPosition.x - receiverHome.x) * (enemy ? -1 : 1);
+                            Assert.That(recoil, Is.EqualTo(blocked ? 5.4f : 30).Within(.01f));
+                            Assert.That(receiver.rectTransform.localScale.y, Is.LessThan(1));
+                            _player.ResetPresentation();
+                            Assert.That(receiver.rectTransform.anchoredPosition, Is.EqualTo(receiverHome));
+                            Assert.That(source.rectTransform.anchoredPosition, Is.EqualTo(sourceHome));
+                            Assert.That(receiver.rectTransform.localScale, Is.EqualTo(Vector3.one));
+                            Assert.That(receiver.rectTransform.localRotation, Is.EqualTo(Quaternion.identity));
+                            Assert.That(_arena.localScale, Is.EqualTo(Vector3.one));
+                            Assert.That(_arena.anchoredPosition, Is.EqualTo(Vector2.zero));
+                            Assert.That(cast.MoveNext(), Is.False);
+                            break;
+                        }
+                        Assert.That(receiver.rectTransform.anchoredPosition, Is.EqualTo(receiverHome));
+                        yield return cast.Current;
+                    }
+                    Assert.That(impacted, Is.True);
+                    Assert.That(commits, Is.EqualTo(1));
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+            }
+        }
+
+        [UnityTest] public IEnumerator EnablingReducedMotionDuringAuthoredCastRestoresAllPosesAndStillCommitsOnce()
+        {
+            ConfigureMotionScore(1);
+            Vector2 casterHome = _caster.rectTransform.anchoredPosition, targetHome = _target.rectTransform.anchoredPosition;
+            int commits = 0;
+            bool toggled = false;
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 12, true,
+                () => { commits++; return new BattleCinematicPlayer.ImpactResult(true, 12, true); });
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    if (!toggled && _player.NormalizedTime >= .2f)
+                    {
+                        Assert.That(_arena.localScale.x, Is.GreaterThan(1));
+                        _player.ReducedMotion = true;
+                        toggled = true;
+                    }
+                    if (toggled)
+                    {
+                        Assert.That(_arena.localScale, Is.EqualTo(Vector3.one));
+                        Assert.That(_arena.anchoredPosition, Is.EqualTo(Vector2.zero));
+                        Assert.That(_arena.localRotation, Is.EqualTo(Quaternion.identity));
+                        Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(casterHome));
+                        Assert.That(_target.rectTransform.anchoredPosition, Is.EqualTo(targetHome));
+                        Assert.That(_target.rectTransform.localScale, Is.EqualTo(Vector3.one));
+                        Assert.That(_target.rectTransform.localRotation, Is.EqualTo(Quaternion.identity));
+                    }
+                    yield return cast.Current;
+                }
+                Assert.That(toggled, Is.True);
+                Assert.That(commits, Is.EqualTo(1));
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
         [UnityTest] public IEnumerator ProfileMovesInBothDirectionsButImpactKeepsAuthoredTimingAndInterruptionRestoresEverything()
         {
             float timeScale = Time.timeScale;

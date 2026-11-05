@@ -45,22 +45,63 @@ namespace Aevareth.UI
         public AnimationCurve CameraPanX = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CameraPanY = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CameraTilt = AnimationCurve.Linear(0, 0, 1, 0);
+        [Tooltip("Camera displacement in reference pixels, sampled at contact and recovery.")]
+        public AnimationCurve CameraShake = AnimationCurve.Linear(0, 0, 1, 0);
+        [Tooltip("Progress between release and contact; endpoints are pinned to the caster and target.")]
+        public AnimationCurve ProjectileProgress = AnimationCurve.Linear(0, 0, 1, 1);
+        [Tooltip("Vertical arc height in reference pixels; positive values arch upwards.")]
+        public float ProjectileArc;
+        public bool AuthoredTargetReaction;
+        public AnimationCurve TargetRecoil = AnimationCurve.Linear(0, 0, 1, 0);
+        public AnimationCurve TargetLift = AnimationCurve.Linear(0, 0, 1, 0);
+        public AnimationCurve TargetLean = AnimationCurve.Linear(0, 0, 1, 0);
+        public AnimationCurve TargetScaleX = AnimationCurve.Linear(0, 1, 1, 1);
+        public AnimationCurve TargetScaleY = AnimationCurve.Linear(0, 1, 1, 1);
         public Vector2 EmissionOffset;
         public SpriteTrack[] Sprites = Array.Empty<SpriteTrack>();
         public ParticleTrack[] Particles = Array.Empty<ParticleTrack>();
         private RectTransform _rect;
         private float _previousTime = -1;
+        private Vector2 _strikeDelta, _pivotToCenter;
+        private float _facing;
 
-        public Vector2 ProjectilePoint(Vector2 from, Vector2 to, float time, float release, float contact) =>
-            Vector2.Lerp(from, to, Mathf.InverseLerp(release, contact, time));
+        public void ConfigureCasterMotion(Vector2 strikeDelta, Vector2 pivotToCenter, bool enemyCaster)
+        {
+            _strikeDelta = strikeDelta;
+            _pivotToCenter = pivotToCenter;
+            _facing = enemyCaster ? -1 : 1;
+        }
+
+        public Vector2 ProjectilePoint(Vector2 from, Vector2 to, float time, float release, float contact)
+        {
+            float flight = Mathf.InverseLerp(release, contact, time);
+            if (flight <= 0) return from;
+            if (flight >= 1) return to;
+            float progress = Mathf.Clamp01(ProjectileProgress.Evaluate(flight));
+            return Vector2.Lerp(from, to, progress) + Vector2.up * (4 * progress * (1 - progress) * ProjectileArc);
+        }
+
+        private Vector2 EmissionPoint(Vector2 origin, float time, float direction, bool reduced)
+        {
+            var offset = new Vector2(EmissionOffset.x * direction, EmissionOffset.y);
+            if (reduced) return origin + offset;
+            Vector2 scale = new Vector2(Mathf.Clamp(CasterScaleX.Evaluate(time), .85f, 1.15f),
+                Mathf.Clamp(CasterScaleY.Evaluate(time), .85f, 1.15f));
+            Vector2 rotated = Quaternion.Euler(0, 0, CasterLean.Evaluate(time) * direction) *
+                Vector2.Scale(_pivotToCenter + offset, scale);
+            return origin - _pivotToCenter + rotated + Vector2.up * CasterLift.Evaluate(time) +
+                _strikeDelta * CasterAdvance.Evaluate(time);
+        }
 
         public void Sample(Vector2 from, Vector2 to, float time, float duration, float release, float contact, bool reduced, bool softFlash)
         {
             if (_rect == null) _rect = (RectTransform)transform;
-            float direction = to.x < from.x ? -1 : 1;
-            if (!reduced) from.y += CasterLift.Evaluate(time);
-            from += new Vector2(EmissionOffset.x * direction, EmissionOffset.y);
-            Vector2 projectile = ProjectilePoint(from, to, time, release, contact);
+            float direction = _facing == 0 ? to.x < from.x ? -1 : 1 : _facing;
+            // Reconstruct the release pose analytically so slow frames and caster recovery
+            // cannot drag an airborne projectile's launch point across the arena.
+            Vector2 launch = EmissionPoint(from, release, direction, reduced);
+            from = EmissionPoint(from, time, direction, reduced);
+            Vector2 projectile = time < release ? from : ProjectilePoint(launch, to, time, release, contact);
             foreach (var track in Sprites)
             {
                 if (track.Image == null) continue;
@@ -78,7 +119,14 @@ namespace Aevareth.UI
                 rect.sizeDelta = Vector2.Scale(track.Size, _rect.rect.size / new Vector2(1080, 1920));
                 rect.localScale = Vector3.one * Mathf.Max(0, track.Scale.Evaluate(age));
                 if (!track.Aim) rect.localScale = Vector3.Scale(rect.localScale, new Vector3(direction, 1, 1));
-                float angle = track.Aim ? Mathf.Atan2(to.y - from.y, to.x - from.x) * Mathf.Rad2Deg : 0;
+                Vector2 aim = to - from;
+                if (track.Aim && track.Anchor == Anchor.Projectile && time >= release)
+                {
+                    aim = ProjectilePoint(launch, to, time + .001f, release, contact) -
+                        ProjectilePoint(launch, to, time - .001f, release, contact);
+                    if (aim.sqrMagnitude < .000001f) aim = to - launch;
+                }
+                float angle = track.Aim ? Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg : 0;
                 rect.localRotation = Quaternion.Euler(0, 0, angle);
                 var tint = track.Image.color;
                 tint.a = Mathf.Clamp01(track.Opacity.Evaluate(age)) * (softFlash ? .45f : 1);
@@ -105,6 +153,8 @@ namespace Aevareth.UI
         public void ResetEffect()
         {
             _previousTime = -1;
+            _strikeDelta = _pivotToCenter = Vector2.zero;
+            _facing = 0;
             foreach (var track in Sprites) if (track.Image != null) track.Image.enabled = false;
             foreach (var track in Particles) if (track.System != null) track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }

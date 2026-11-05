@@ -168,6 +168,9 @@ namespace Aevareth.UI
             _active.gameObject.SetActive(true);
             _active.BeginCast(_generation,critical);
             _active.BeginCinematicCaster(caster, enemyCaster);
+            if (_active.AuthoredSequence != null)
+                _active.AuthoredSequence.ConfigureCasterMotion(_strikeDelta,
+                    from - caster.rectTransform.anchoredPosition, enemyCaster);
             IsPlaying = true;
             int generation = _generation;
             float elapsed = 0f;
@@ -374,9 +377,10 @@ namespace Aevareth.UI
         {
             var score = _active.AuthoredSequence;
             float t = NormalizedTime, direction = enemyCaster ? -1 : 1;
-            _arena.localScale = _arenaPose.Scale * Mathf.Clamp(score.CameraZoom.Evaluate(t), .9f, 1.16f);
-            _arena.anchoredPosition = _arenaPose.Position + new Vector2(score.CameraPanX.Evaluate(t) * direction, score.CameraPanY.Evaluate(t));
-            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, score.CameraTilt.Evaluate(t) * direction);
+            float strength = _active.CameraStrength;
+            _arena.localScale = _arenaPose.Scale * Mathf.Lerp(1, Mathf.Clamp(score.CameraZoom.Evaluate(t), .9f, 1.16f), strength);
+            _arena.anchoredPosition = _arenaPose.Position + new Vector2(score.CameraPanX.Evaluate(t) * direction, score.CameraPanY.Evaluate(t)) * strength;
+            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, score.CameraTilt.Evaluate(t) * direction * strength);
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
             _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,
@@ -384,10 +388,30 @@ namespace Aevareth.UI
             if (HasImpacted && attacking)
             {
                 float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_active.ContactTime, _active.ContactTime + .08f, t));
-                _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5 : critical ? 26 : 18), 4) * kick;
+                if (score.AuthoredTargetReaction)
+                {
+                    float weight = blocked ? .18f : critical ? 1.2f : 1f;
+                    _target.rectTransform.anchoredPosition += new Vector2(
+                        direction * Mathf.Clamp(score.TargetRecoil.Evaluate(t) * weight, -64, 64),
+                        Mathf.Clamp(score.TargetLift.Evaluate(t) * weight, 0, 48));
+                    _target.rectTransform.localRotation = _targetPose.Rotation * Quaternion.Euler(0, 0,
+                        Mathf.Clamp(score.TargetLean.Evaluate(t) * weight, -12, 12) * direction);
+                    _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale, new Vector3(
+                        Mathf.Clamp(1 + (score.TargetScaleX.Evaluate(t) - 1) * weight, .85f, 1.15f),
+                        Mathf.Clamp(1 + (score.TargetScaleY.Evaluate(t) - 1) * weight, .85f, 1.15f), 1));
+                }
+                else _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5 : critical ? 26 : 18), 4) * kick;
+                float shake = Mathf.Clamp(score.CameraShake.Evaluate(t), 0, 12) * strength * (blocked ? .25f : critical ? 1.2f : 1);
+                float phase = (t - _active.ContactTime) * _active.Duration * 80;
+                _arena.anchoredPosition += new Vector2(Mathf.Cos(phase) * direction, Mathf.Sin(phase * .73f) * .6f) * shake;
                 if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
             }
-            if (_layout != null) _layout.SyncAirborneGrounding(_caster, score.CasterLift.Evaluate(t));
+            if (_layout != null)
+            {
+                float targetLift = score.AuthoredTargetReaction && HasImpacted && attacking ?
+                    Mathf.Clamp(score.TargetLift.Evaluate(t) * (blocked ? .18f : critical ? 1.2f : 1), 0, 48) : 0;
+                _layout.SyncAirborneGrounding(_caster, score.CasterLift.Evaluate(t), _target, targetLift);
+            }
         }
 
         private void ApplyAuthoredChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)

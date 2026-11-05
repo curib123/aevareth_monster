@@ -13,6 +13,125 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillSequenceTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AuthoredProjectileArcPinsBothEndpointsAndMirrorsWithoutChangingHeight(bool reversed)
+        {
+            var root = new GameObject("Trajectory", typeof(RectTransform), typeof(SkillAuthoredSequence));
+            try
+            {
+                var score = root.GetComponent<SkillAuthoredSequence>();
+                score.ProjectileArc = 80;
+                // Even an artist curve whose endpoints are not exactly zero and one
+                // must launch at the emission socket and meet the target at contact.
+                score.ProjectileProgress = AnimationCurve.Linear(0, .1f, 1, .9f);
+                Vector2 from = new Vector2(reversed ? 800 : 200, 900);
+                Vector2 to = new Vector2(reversed ? 200 : 800, 900);
+                Assert.That(score.ProjectilePoint(from, to, .3f, .3f, .7f), Is.EqualTo(from));
+                Assert.That(score.ProjectilePoint(from, to, .7f, .3f, .7f), Is.EqualTo(to));
+                Vector2 crest = score.ProjectilePoint(from, to, .5f, .3f, .7f);
+                Assert.That(crest.x, Is.EqualTo(500).Within(.001f));
+                Assert.That(crest.y, Is.EqualTo(980).Within(.001f));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void EmissionFollowsCasterAdvanceWhileFlightKeepsItsReleaseOrigin(bool reversed)
+        {
+            var root = new GameObject("Moving emission", typeof(RectTransform), typeof(SkillAuthoredSequence));
+            var texture = new Texture2D(8, 8);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 8, 8), Vector2.one * .5f);
+            try
+            {
+                var rect = (RectTransform)root.transform;
+                rect.sizeDelta = new Vector2(1080, 1920);
+                var score = root.GetComponent<SkillAuthoredSequence>();
+                score.CasterAdvance = AnimationCurve.Linear(0, 0, 1, 1);
+                score.CasterLift = AnimationCurve.Linear(0, 0, 1, 100);
+                score.EmissionOffset = new Vector2(20, 0);
+                var caster = new GameObject("Caster track", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                var flight = new GameObject("Flight track", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                caster.transform.SetParent(root.transform, false); flight.transform.SetParent(root.transform, false);
+                score.Sprites = new[]
+                {
+                    new SkillAuthoredSequence.SpriteTrack { Image = caster, Frames = new[] { sprite }, Anchor = SkillAuthoredSequence.Anchor.Caster },
+                    new SkillAuthoredSequence.SpriteTrack { Image = flight, Frames = new[] { sprite }, Anchor = SkillAuthoredSequence.Anchor.Projectile, Aim = true }
+                };
+                float direction = reversed ? -1 : 1;
+                Vector2 from = new Vector2(reversed ? 800 : 200, 800), to = new Vector2(reversed ? 200 : 800, 1200);
+                Vector2 displacement = new Vector2(200 * direction, 100);
+                score.ConfigureCasterMotion(displacement, new Vector2(0, 50), reversed);
+                Vector2 release = from + displacement * .4f + new Vector2(20 * direction, 40);
+                foreach (float time in new[] { .2f, .6f, .7f, .9f })
+                {
+                    score.Sample(from, to, time, 2, .4f, .8f, false, false);
+                    Vector2 emission = from + displacement * time + new Vector2(20 * direction, 100 * time);
+                    Assert.That(Vector2.Distance(caster.rectTransform.anchoredPosition - rect.rect.min, emission), Is.LessThan(.001f));
+                    Vector2 expectedFlight = time < .4f ? emission : Vector2.Lerp(release, to, Mathf.InverseLerp(.4f, .8f, time));
+                    Assert.That(Vector2.Distance(flight.rectTransform.anchoredPosition - rect.rect.min, expectedFlight), Is.LessThan(.001f));
+                    Vector2 aim = to - (time < .4f ? emission : release);
+                    var expectedRotation = Quaternion.Euler(0, 0, Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg);
+                    Assert.That(Quaternion.Angle(flight.rectTransform.localRotation, expectedRotation), Is.LessThan(.1f),
+                        "Held and lingering projectiles keep their aim outside the flight interval.");
+                }
+                score.ResetEffect();
+                Assert.That(caster.enabled || flight.enabled, Is.False);
+                score.Sample(from, to, .6f, 2, .4f, .8f, true, true);
+                Assert.That(Vector2.Distance(caster.rectTransform.anchoredPosition - rect.rect.min,
+                    from + new Vector2(20 * direction, 0)), Is.LessThan(.001f), "Quiet presentation does not apply caster motion.");
+            }
+            finally { Object.DestroyImmediate(root); Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture); }
+        }
+
+        [Test] public void SimultaneousCasterAndTargetLiftKeepBothShadowsGroundedAndResetWithoutDrift()
+        {
+            var root = new GameObject("Two lifted monsters", typeof(RectTransform), typeof(BattleStageLayout));
+            try
+            {
+                RectTransform Child(string name)
+                {
+                    var child = new GameObject(name, typeof(RectTransform));
+                    child.transform.SetParent(root.transform, false);
+                    return (RectTransform)child.transform;
+                }
+                var caster = Child("Caster").gameObject.AddComponent<Image>();
+                var target = Child("Target").gameObject.AddComponent<Image>();
+                var casterShadow = Child("Caster shadow"); var targetShadow = Child("Target shadow");
+                var casterHalo = Child("Caster halo"); var targetHalo = Child("Target halo");
+                var layout = root.GetComponent<BattleStageLayout>();
+                var serialized = new SerializedObject(layout);
+                serialized.FindProperty("_playerArt").objectReferenceValue = caster;
+                serialized.FindProperty("_enemyArt").objectReferenceValue = target;
+                serialized.FindProperty("_playerShadow").objectReferenceValue = casterShadow;
+                serialized.FindProperty("_enemyShadow").objectReferenceValue = targetShadow;
+                serialized.FindProperty("_playerHalo").objectReferenceValue = casterHalo;
+                serialized.FindProperty("_enemyHalo").objectReferenceValue = targetHalo;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                caster.rectTransform.anchoredPosition = new Vector2(300, 920);
+                target.rectTransform.anchoredPosition = new Vector2(800, 1312);
+                for (int sample = 0; sample < 2; sample++)
+                {
+                    layout.SyncAirborneGrounding(caster, 20, target, 12);
+                    Assert.That(casterShadow.anchoredPosition, Is.EqualTo(new Vector2(300, 900)));
+                    Assert.That(targetShadow.anchoredPosition, Is.EqualTo(new Vector2(800, 1300)));
+                    Assert.That(casterHalo.anchoredPosition, Is.EqualTo(casterShadow.anchoredPosition));
+                    Assert.That(targetHalo.anchoredPosition, Is.EqualTo(targetShadow.anchoredPosition));
+                    Assert.That(casterShadow.localScale.x, Is.LessThan(1));
+                    Assert.That(targetShadow.localScale.x, Is.LessThan(1));
+                }
+                caster.rectTransform.anchoredPosition -= Vector2.up * 20;
+                target.rectTransform.anchoredPosition -= Vector2.up * 12;
+                layout.SyncGrounding();
+                Assert.That(casterShadow.anchoredPosition, Is.EqualTo(caster.rectTransform.anchoredPosition));
+                Assert.That(targetShadow.anchoredPosition, Is.EqualTo(target.rectTransform.anchoredPosition));
+                Assert.That(casterShadow.localScale, Is.EqualTo(Vector3.one));
+                Assert.That(targetShadow.localScale, Is.EqualTo(Vector3.one));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         [Test] public void EverySkillReferencesASeparateRecoveryCueAndTheLightweightRuneLibrary()
         {
             var recovery = typeof(BattleSkillPresentation).GetProperty("RecoveryCue");
