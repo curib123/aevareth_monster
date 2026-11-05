@@ -32,13 +32,14 @@ namespace Aevareth.Editor
         {
             if (map == null) throw new ArgumentNullException(nameof(map));
             string directory = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/" + map.DisplayName + "/";
-            ImportAtlas(directory + map.Id + "-environment.png", EnvironmentNames, 1, 3, false);
+            ImportAtlas(directory + map.Id + "-environment.png", EnvironmentNames, 1, 3, false,
+                map.Id == "dawnspire-sanctuary" ? 313 : 0, map.Id == "dawnspire-sanctuary" ? 696 : 0);
             ImportAtlas(directory + map.Id + "-far.png", new[] { "Far" }, 1, 1, false);
             ImportAtlas(directory + map.Id + "-kit.png", KitNames, 4, 2, true, map.Id == "frostveil-expanse" ? 460 : 0);
             ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true);
         }
 
-        private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0)
+        private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0, int secondRowEnd = 0)
         {
             if (!File.Exists(path)) throw new InvalidOperationException("Generate the selected world's original artwork first: " + path);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
@@ -99,9 +100,13 @@ namespace Aevareth.Editor
                     int bottom = source.height - Mathf.RoundToInt((float)source.height * (row + 1) / rows);
                     if (firstRowHeight > 0)
                     {
-                        if (rows != 2 || firstRowHeight >= source.height) throw new InvalidOperationException("Invalid authored atlas row divider: " + path);
-                        top = row == 0 ? source.height : source.height - firstRowHeight;
-                        bottom = row == 0 ? source.height - firstRowHeight : 0;
+                        if (firstRowHeight >= source.height || (rows != 2 && rows != 3) ||
+                            (rows == 3 && (secondRowEnd <= firstRowHeight || secondRowEnd >= source.height)))
+                            throw new InvalidOperationException("Invalid authored atlas row divider: " + path);
+                        var boundaries = rows == 2 ? new[] { 0, firstRowHeight, source.height } :
+                            new[] { 0, firstRowHeight, secondRowEnd, source.height };
+                        top = source.height - boundaries[row];
+                        bottom = source.height - boundaries[row + 1];
                     }
                     Rect rect = new Rect(left, bottom, right - left, top - bottom);
                     // Keep antialiased atlas dividers outside the transparent scenery layers.

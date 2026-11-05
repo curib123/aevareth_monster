@@ -3064,8 +3064,8 @@ MonoBehaviour:
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-action/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'A council member argues that a rule''s public display makes it permanent.
         The temporary order and copied board show how visibility can preserve a mistake
@@ -3078,8 +3078,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-action/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers preserve the open-door seal beside a record of earlier
         welcome. They ask for the hearing the charter promises, not a place above
@@ -3087,8 +3087,8 @@ MonoBehaviour:
         other community's right to be heard.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-action/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The guard's order describes a temporary maintenance closure with no change
         to the founding refuge vow. Its expiry was lost when the rule was copied
@@ -3096,8 +3096,8 @@ MonoBehaviour:
         the other community's right to be heard.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-approach/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'At the sanctuary gate a family crest is demanded from travelers carrying
         the founders'' older open-door seal. A guard shows a newer rule that was
@@ -3109,24 +3109,24 @@ MonoBehaviour:
         the assistance you can later use.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-approach/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers preserve the open-door seal beside a record of earlier
         welcome. They ask for the hearing the charter promises, not a place above
         the garden's residents.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-approach/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The guard's order describes a temporary maintenance closure with no change
         to the founding refuge vow. Its expiry was lost when the rule was copied
         onto the permanent board.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-balance/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The travelers receive water, but the hearing is scheduled in a locked
         residents-only room. Which condition still prevents the charter''s promised
@@ -3137,15 +3137,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-balance/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-balance/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: An invitation to an unreachable room repeats the gate's exclusion. The
         founding care must work in practice. Return to the independent record's full
@@ -3153,23 +3153,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-balance/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: An invitation to an unreachable room repeats the gate's exclusion. The
         founding care must work in practice.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-balance/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The hearing room must be accessible to the people being heard. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-conclusion/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The gate can follow its founding promise again. Decide whether the corrected
         rule should be read jointly by guards and travelers or displayed with the
@@ -3178,24 +3178,24 @@ MonoBehaviour:
         your party leaves.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-conclusion/response/paired
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve refuge as care rather than a debt of service. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-conclusion/response/public
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A copied temporary closure did not rewrite the founding charter. The
         hearing room must be accessible to the people being heard. The community
         preserves the complete evidence and its chosen public resolution.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-dispute/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'A council member argues that a rule''s public display makes it permanent.
         The temporary order and copied board show how visibility can preserve a mistake
@@ -3206,16 +3206,16 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-dispute/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-dispute/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Inspect the order's purpose and duration. A larger board cannot supply
         authority missing from the original instruction. Compare the original witness
@@ -3223,23 +3223,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-dispute/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Inspect the order's purpose and duration. A larger board cannot supply
         authority missing from the original instruction.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-dispute/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A copied temporary closure did not rewrite the founding charter. The
         hearing must now respond to what the evidence establishes instead of repeating
         the original accusation.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-1/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The first steward's record includes travelers becoming gardeners after
         refuge was given freely. It does not require future service as the price
@@ -3247,8 +3247,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-1/response/inspect
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The first steward''s record includes travelers becoming gardeners after
         refuge was given freely. It does not require future service as the price
@@ -3256,8 +3256,8 @@ MonoBehaviour:
         as care rather than a debt of service.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-2/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The first steward''s record includes travelers becoming gardeners after
         refuge was given freely. It does not require future service as the price
@@ -3269,37 +3269,37 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-2/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The family crest identifies an office. It does not replace the older
         care promised to a traveler.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-2/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The family crest identifies
         an office. It does not replace the older care promised to a traveler.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-2/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-2/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve refuge as care rather than a debt of service. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-3/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A hearing notice is posted inside the residents-only gate that the petition
         challenges. The petitioners can see its back but cannot read its time or
@@ -3308,24 +3308,24 @@ MonoBehaviour:
         next mechanism.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-3/response/independent
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve refuge as care rather than a debt of service. Independent keepers
         compare the old claim, witness and repaired condition without erasing their
         differences.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-3/response/witnesses
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A copied temporary closure did not rewrite the founding charter. The
         original witnesses present the correction with the margin preserved beside
         their account.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-4/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which placement makes the promised hearing accessible to its petitioners?
 
@@ -3335,15 +3335,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-4/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-4/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A hearing notice must reach people before the hearing. The disputed threshold
         cannot be its only access route. The specific inspection was recorded at
@@ -3351,23 +3351,23 @@ MonoBehaviour:
         choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-4/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A hearing notice must reach people before the hearing. The disputed threshold
         cannot be its only access route.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-4/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Post the full notice outside the disputed gate as well. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-5/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A traveler can enter the hearing room but cannot understand its steward-only
         symbols. The founding seal's public key still names those symbols in ordinary
@@ -3376,23 +3376,23 @@ MonoBehaviour:
         preserving the inspection result for the next test.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-5/response/alternate
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve refuge as care rather than a debt of service. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-5/response/supervised
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The hearing room must be accessible to the people being heard. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-6/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which addition makes the hearing''s procedure usable without requiring
         steward status?
@@ -3402,15 +3402,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-6/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-6/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Physical entry is one part of access. The public key gives the procedure's
         meaning to the people asked to use it. The specific inspection was recorded
@@ -3418,23 +3418,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-6/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Physical entry is one part of access. The public key gives the procedure's
         meaning to the people asked to use it.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-extension-6/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Provide the public symbol key in ordinary words. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The gate board confuses a steward''s crest with a traveler''s refuge
         seal. Apply the founding charter to provide care and a hearing before deciding
@@ -3445,15 +3445,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-founders-gate-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The family crest identifies an office. It does not replace the older
         care promised to a traveler. The independent record remains available. Its
@@ -3461,31 +3461,31 @@ MonoBehaviour:
         supply missing evidence.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The family crest identifies an office. It does not replace the older
         care promised to a traveler.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Honor the open-door seal and provide water, rest and hearing. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-record/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The founding charter promises water, rest and a hearing before exclusion.
         Its open-door seal belongs to the traveler, while the later family crest
         records a garden steward's office rather than a right to refuge.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-record/response/inspect
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The founding charter promises water, rest and a hearing before exclusion.
         Its open-door seal belongs to the traveler, while the later family crest
@@ -3493,46 +3493,46 @@ MonoBehaviour:
         and conditions remain available in your journal for the mechanisms ahead.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-witness/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: At the sanctuary gate a family crest is demanded from travelers carrying
         the founders' older open-door seal. A guard shows a newer rule that was added
         during a temporary garden closure.
   - Key: activity/dawnspire-sanctuary-act-founders-gate-witness/response/listen
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: At the sanctuary gate a family crest is demanded from travelers carrying
         the founders' older open-door seal. A guard shows a newer rule that was added
@@ -3540,8 +3540,8 @@ MonoBehaviour:
         compare it with the independent record before deciding the case.
   - Key: activity/dawnspire-sanctuary-act-open-council-action/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The council argues that restoring the bench would erase the founders''
         history. The dated rubbing and preserved gold layer allow the alteration
@@ -3554,8 +3554,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/dawnspire-sanctuary-act-open-council-action/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The painter preserves the gold layer with its date instead of simply
         scraping it away. The rubbing and overpaint can now be compared by anyone
@@ -3563,8 +3563,8 @@ MonoBehaviour:
         community's right to be heard.
   - Key: activity/dawnspire-sanctuary-act-open-council-action/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The petition's margin contains the traveler's reply under a later pasted
         summary. You recover the reply with its provenance intact rather than replacing
@@ -3572,8 +3572,8 @@ MonoBehaviour:
         other community's right to be heard.
   - Key: activity/dawnspire-sanctuary-act-open-council-approach/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The garden council cites a mural that shows only its founders seated.
         A painter''s rubbing preserves an empty bench under fresh gold paint, and
@@ -3585,24 +3585,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/dawnspire-sanctuary-act-open-council-approach/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The painter preserves the gold layer with its date instead of simply
         scraping it away. The rubbing and overpaint can now be compared by anyone
         at the hearing.
   - Key: activity/dawnspire-sanctuary-act-open-council-approach/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The petition's margin contains the traveler's reply under a later pasted
         summary. You recover the reply with its provenance intact rather than replacing
         the entire old minute.
   - Key: activity/dawnspire-sanctuary-act-open-council-balance/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The petition is answered, but the council proposes keeping the full
         minute private and publishing only its favorable summary. Which part of the
@@ -3613,15 +3613,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-open-council-balance/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/dawnspire-sanctuary-act-open-council-balance/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A favorable conclusion cannot substitute for evidence people may inspect.
         The rule protects future disagreements too. Return to the independent record's
@@ -3629,23 +3629,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/dawnspire-sanctuary-act-open-council-balance/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A favorable conclusion cannot substitute for evidence people may inspect.
         The rule protects future disagreements too.
   - Key: activity/dawnspire-sanctuary-act-open-council-balance/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The inspectable record of claim, reply and decision. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/dawnspire-sanctuary-act-open-council-conclusion/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The empty bench can return to the hearing. Decide whether the next session
         should invite the old petitioners first or ask travelers to choose an independent
@@ -3654,24 +3654,24 @@ MonoBehaviour:
         your party leaves.
   - Key: activity/dawnspire-sanctuary-act-open-council-conclusion/response/paired
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve correction as part of the council's legitimate work. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/dawnspire-sanctuary-act-open-council-conclusion/response/public
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserving both layers makes the altered history inspectable. The inspectable
         record of claim, reply and decision. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/dawnspire-sanctuary-act-open-council-dispute/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The council argues that restoring the bench would erase the founders''
         history. The dated rubbing and preserved gold layer allow the alteration
@@ -3682,16 +3682,16 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-open-council-dispute/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/dawnspire-sanctuary-act-open-council-dispute/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A restoration need not pretend an alteration never occurred. The evidence
         is stronger when its layers remain visible. Compare the original witness
@@ -3699,23 +3699,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/dawnspire-sanctuary-act-open-council-dispute/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A restoration need not pretend an alteration never occurred. The evidence
         is stronger when its layers remain visible.
   - Key: activity/dawnspire-sanctuary-act-open-council-dispute/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserving both layers makes the altered history inspectable. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-1/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: An older minute shows a founder changing their decision after a visitor
         replied. The council's authority once included the ability to be corrected.
@@ -3723,8 +3723,8 @@ MonoBehaviour:
         inspect it before the final hearing.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-1/response/inspect
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'An older minute shows a founder changing their decision after a visitor
         replied. The council''s authority once included the ability to be corrected.
@@ -3732,8 +3732,8 @@ MonoBehaviour:
         council''s legitimate work.'
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-2/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'An older minute shows a founder changing their decision after a visitor
         replied. The council''s authority once included the ability to be corrected.
@@ -3745,15 +3745,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-2/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A summary written before the reply is not the full hearing. The empty
         bench is waiting for the person still unheard.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-2/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A summary written before
@@ -3761,22 +3761,22 @@ MonoBehaviour:
         still unheard.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-2/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-2/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve correction as part of the council's legitimate work. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-3/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The restored minute contains the traveler's reply, but the council's
         published copy still replaces it with a blank ruled space. Both copies carry
@@ -3785,23 +3785,23 @@ MonoBehaviour:
         for the next mechanism.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-3/response/independent
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve correction as part of the council's legitimate work. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-3/response/witnesses
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserving both layers makes the altered history inspectable. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-4/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which source should a public correction preserve to establish the omitted
         reply?
@@ -3811,15 +3811,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-4/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-4/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Matching dates do not prove matching content. Preserving both copies
         shows precisely what the publication omitted. The specific inspection was
@@ -3827,23 +3827,23 @@ MonoBehaviour:
         conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-4/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Matching dates do not prove matching content. Preserving both copies
         shows precisely what the publication omitted.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-4/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Keep the full reply and compare both same-date copies. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-5/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The council archive preserves a correction but files it under a private
         family name absent from the original claim. Its public index still points
@@ -3852,23 +3852,23 @@ MonoBehaviour:
         marked alternate refuge, preserving the inspection result for the next test.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-5/response/alternate
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve correction as part of the council's legitimate work. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-5/response/supervised
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The inspectable record of claim, reply and decision. Shared witnesses
         keep this condition available while the hearing is completed.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-6/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'How can a future traveler find the correction from the original disputed
         claim?
@@ -3878,15 +3878,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-6/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-6/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A preserved record can remain practically hidden. The index must connect
         the original question to its corrected evidence. The specific inspection
@@ -3894,23 +3894,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-6/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A preserved record can remain practically hidden. The index must connect
         the original question to its corrected evidence.
   - Key: activity/dawnspire-sanctuary-act-open-council-extension-6/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Link the public index to the claim and its correction. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/dawnspire-sanctuary-act-open-council-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The hearing desk has room for a claim, a reply and a final record. Use
         the rule to arrange a hearing that does not decide the petition before its
@@ -3921,15 +3921,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-open-council-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/dawnspire-sanctuary-act-open-council-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A summary written before the reply is not the full hearing. The empty
         bench is waiting for the person still unheard. The independent record remains
@@ -3937,31 +3937,31 @@ MonoBehaviour:
         mechanism cannot supply missing evidence.
   - Key: activity/dawnspire-sanctuary-act-open-council-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A summary written before the reply is not the full hearing. The empty
         bench is waiting for the person still unheard.
   - Key: activity/dawnspire-sanctuary-act-open-council-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Hear claim and reply before making the inspectable record. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/dawnspire-sanctuary-act-open-council-record/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The hearing rule requires a claim, the affected person's reply and an
         inspectable record of the decision. The empty bench represents the next unheard
         traveler, not a missing founder's throne.
   - Key: activity/dawnspire-sanctuary-act-open-council-record/response/inspect
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The hearing rule requires a claim, the affected person's reply and an
         inspectable record of the decision. The empty bench represents the next unheard
@@ -3969,46 +3969,46 @@ MonoBehaviour:
         available in your journal for the mechanisms ahead.
   - Key: activity/dawnspire-sanctuary-act-open-council-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-act-open-council-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-open-council-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-act-open-council-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-open-council-witness/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The garden council cites a mural that shows only its founders seated.
         A painter's rubbing preserves an empty bench under fresh gold paint, and
         an old minute records a traveler's unanswered petition.
   - Key: activity/dawnspire-sanctuary-act-open-council-witness/response/listen
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The garden council cites a mural that shows only its founders seated.
         A painter's rubbing preserves an empty bench under fresh gold paint, and
@@ -4017,8 +4017,8 @@ MonoBehaviour:
         the case.
   - Key: activity/dawnspire-sanctuary-act-public-water-action/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'A steward calls the outer beds wasteful because they receive less water
         yet grow poorly. The sealed branch and unused overflow show that low supply
@@ -4031,8 +4031,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/dawnspire-sanctuary-act-public-water-action/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The fountain keeper records water leaving the overflow unused. The measurement
         separates a claim of shortage from the actual distribution of the spring.
@@ -4040,8 +4040,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/dawnspire-sanctuary-act-public-water-action/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer gardeners uncover a public measure behind the crest. Its intact
         scale shows that a controlled shared branch was part of the original plan.
@@ -4049,8 +4049,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/dawnspire-sanctuary-act-public-water-approach/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The outer garden is told its spring cannot support another refuge. The
         central fountain overflows while an old aqueduct branch ends behind a decorative
@@ -4062,22 +4062,22 @@ MonoBehaviour:
         you can later use.'
   - Key: activity/dawnspire-sanctuary-act-public-water-approach/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The fountain keeper records water leaving the overflow unused. The measurement
         separates a claim of shortage from the actual distribution of the spring.
   - Key: activity/dawnspire-sanctuary-act-public-water-approach/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer gardeners uncover a public measure behind the crest. Its intact
         scale shows that a controlled shared branch was part of the original plan.
   - Key: activity/dawnspire-sanctuary-act-public-water-balance/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The restored public measure is visible only to the fountain keeper.
         Which inspection arrangement follows the plan''s two-sided mark?
@@ -4088,15 +4088,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-public-water-balance/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/dawnspire-sanctuary-act-public-water-balance/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A shared channel needs shared evidence of its distribution. One-sided
         access can conceal another closure. Return to the independent record's full
@@ -4104,23 +4104,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/dawnspire-sanctuary-act-public-water-balance/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A shared channel needs shared evidence of its distribution. One-sided
         access can conceal another closure.
   - Key: activity/dawnspire-sanctuary-act-public-water-balance/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Let both inner and outer gardeners inspect the same measure. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/dawnspire-sanctuary-act-public-water-conclusion/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The spring can serve its gardens and the people arriving beyond them.
         Decide whether its public measure should be maintained by one mixed crew
@@ -4129,24 +4129,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/dawnspire-sanctuary-act-public-water-conclusion/response/paired
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the outer gardeners' repair work to the aqueduct history. Two
         independently held records preserve both the repair and the right to question
         how it is maintained.
   - Key: activity/dawnspire-sanctuary-act-public-water-conclusion/response/public
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer beds were denied their measured supply. Let both inner and
         outer gardeners inspect the same measure. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/dawnspire-sanctuary-act-public-water-dispute/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'A steward calls the outer beds wasteful because they receive less water
         yet grow poorly. The sealed branch and unused overflow show that low supply
@@ -4157,16 +4157,16 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-public-water-dispute/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/dawnspire-sanctuary-act-public-water-dispute/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: An outcome caused by exclusion cannot justify the same exclusion. Compare
         the sealed measure with the unused water above it. Compare the original witness
@@ -4174,23 +4174,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/dawnspire-sanctuary-act-public-water-dispute/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: An outcome caused by exclusion cannot justify the same exclusion. Compare
         the sealed measure with the unused water above it.
   - Key: activity/dawnspire-sanctuary-act-public-water-dispute/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer beds were denied their measured supply. The hearing must now
         respond to what the evidence establishes instead of repeating the original
         accusation.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-1/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A repair log records outer gardeners rescuing the fountain during a drought.
         The public branch was reciprocal refuge infrastructure rather than an ornamental
@@ -4198,8 +4198,8 @@ MonoBehaviour:
         be preserved; inspect it before the final hearing.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-1/response/inspect
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'A repair log records outer gardeners rescuing the fountain during a
         drought. The public branch was reciprocal refuge infrastructure rather than
@@ -4207,8 +4207,8 @@ MonoBehaviour:
         gardeners'' repair work to the aqueduct history.'
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-2/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'A repair log records outer gardeners rescuing the fountain during a
         drought. The public branch was reciprocal refuge infrastructure rather than
@@ -4220,15 +4220,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-2/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The display's abundance cannot prove the refuge's need is impossible.
         The original plan gives the public measure first place.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-2/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. The display's abundance cannot
@@ -4236,23 +4236,23 @@ MonoBehaviour:
         measure first place.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-2/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-2/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the outer gardeners' repair work to the aqueduct history. The
         overlooked evidence now has a working place in the plan, rather than a decorative
         mention.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-3/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The inner aqueduct scale uses deep marks and the outer copy uses half-depth
         marks with twice the spacing. Comparing their raw numbers makes the same
@@ -4261,23 +4261,23 @@ MonoBehaviour:
         for the next mechanism.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-3/response/independent
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the outer gardeners' repair work to the aqueduct history. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-3/response/witnesses
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer beds were denied their measured supply. The original witnesses
         present the correction with the margin preserved beside their account.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-4/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'What must the joint inspectors compare before judging distribution from
         the two scales?
@@ -4287,15 +4287,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-4/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-4/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Numbers require compatible units. The inspection identifies different
         scale spacing before a claim about distribution is valid. The specific inspection
@@ -4303,23 +4303,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-4/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Numbers require compatible units. The inspection identifies different
         scale spacing before a claim about distribution is valid.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-4/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Convert both readings to the same flow measure. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-5/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A garden trial compares a shaded outer bed with a sunlit inner bed and
         blames their difference entirely on water. The maintenance book requires
@@ -4329,23 +4329,23 @@ MonoBehaviour:
         inspection result for the next test.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-5/response/alternate
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the outer gardeners' repair work to the aqueduct history. The
         alternate refuge keeps the affected people safe while independent keepers
         verify the final record.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-5/response/supervised
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Let both inner and outer gardeners inspect the same measure. Shared witnesses
         keep this condition available while the hearing is completed.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-6/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which comparison can test the repaired water distribution fairly?
 
@@ -4355,15 +4355,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-6/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-6/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The inspection identifies a second changing condition. Similar light
         allows the water measure to be meaningfully compared. The specific inspection
@@ -4371,23 +4371,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-6/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The inspection identifies a second changing condition. Similar light
         allows the water measure to be meaningfully compared.
   - Key: activity/dawnspire-sanctuary-act-public-water-extension-6/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare beds with similar light and measured water. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/dawnspire-sanctuary-act-public-water-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The aqueduct controls offer the measured public branch and the ornamental
         overflow. Use the plan to supply the outer refuge before filling the display
@@ -4398,15 +4398,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-act-public-water-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/dawnspire-sanctuary-act-public-water-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The display's abundance cannot prove the refuge's need is impossible.
         The original plan gives the public measure first place. The independent record
@@ -4414,31 +4414,31 @@ MonoBehaviour:
         the mechanism cannot supply missing evidence.
   - Key: activity/dawnspire-sanctuary-act-public-water-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The display's abundance cannot prove the refuge's need is impossible.
         The original plan gives the public measure first place.
   - Key: activity/dawnspire-sanctuary-act-public-water-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Set the public branch measure before the ornamental overflow. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/dawnspire-sanctuary-act-public-water-record/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The aqueduct plan distinguishes a measured public branch from an ornamental
         overflow. It requires the public measure to be set before the ornament fills,
         and its inspection mark belongs on both sides of the wall.
   - Key: activity/dawnspire-sanctuary-act-public-water-record/response/inspect
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The aqueduct plan distinguishes a measured public branch from an ornamental
         overflow. It requires the public measure to be set before the ornament fills,
@@ -4446,46 +4446,46 @@ MonoBehaviour:
         conditions remain available in your journal for the mechanisms ahead.
   - Key: activity/dawnspire-sanctuary-act-public-water-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-act-public-water-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-public-water-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-act-public-water-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-act-public-water-witness/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer garden is told its spring cannot support another refuge. The
         central fountain overflows while an old aqueduct branch ends behind a decorative
         crest above the outer beds.
   - Key: activity/dawnspire-sanctuary-act-public-water-witness/response/listen
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer garden is told its spring cannot support another refuge. The
         central fountain overflows while an old aqueduct branch ends behind a decorative
@@ -4493,23 +4493,23 @@ MonoBehaviour:
         it with the independent record before deciding the case.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-evidence/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer garden withers while the fountain overflows. An aqueduct plan
         marks a public branch sealed by a decorative crest.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-evidence/response/preserve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The outer garden withers while the fountain overflows. An aqueduct plan
         marks a public branch sealed by a decorative crest. This observation is now
         recorded for the investigation.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which change shares water without emptying the spring?
 
@@ -4519,37 +4519,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The overflow proves capacity; the sealed branch explains exclusion rather
         than scarcity. Compare the recorded observation with the claim. You may review
         the evidence and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The overflow proves capacity; the sealed branch explains exclusion rather
         than scarcity.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Open the measured public branch. The evidence supports this route; the
         investigation can reach a resolution.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-resolution/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -4564,156 +4564,156 @@ MonoBehaviour:
         memorial.'
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-resolution/response/community
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the outer beds as a shared garden tended by residents and travelers.
   - Key: activity/dawnspire-sanctuary-aqueduct-garden-resolution/response/custodians
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Use the public branch for a new refuge nursery while preserving the old
         outer beds as a memorial.
   - Key: activity/dawnspire-sanctuary-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-evidence/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Three council minutes repeat the same objection, but only the oldest
         minute records the affected travelers' reply in the margin.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-evidence/response/preserve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Three council minutes repeat the same objection, but only the oldest
         minute records the affected travelers' reply in the margin. This observation
         is now recorded for the investigation.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which record allows a fair new hearing?
 
@@ -4722,37 +4722,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-hearing-keeper-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Repeated accusation is not additional evidence. The missing reply changes
         what the council can judge. Compare the recorded observation with the claim.
         You may review the evidence and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Repeated accusation is not additional evidence. The missing reply changes
         what the council can judge.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The minute containing both objection and reply. The evidence supports
         this route; the investigation can reach a resolution.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-resolution/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -4767,37 +4767,37 @@ MonoBehaviour:
         originals.'
   - Key: activity/dawnspire-sanctuary-hearing-keeper-resolution/response/community
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the reply to every public copy and reopen the hearing with the
         travelers present.
   - Key: activity/dawnspire-sanctuary-hearing-keeper-resolution/response/custodians
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Ask an independent garden mediator to record a new hearing beside the
         unaltered originals.
   - Key: activity/dawnspire-sanctuary-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/dawnspire-sanctuary-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/dawnspire-sanctuary-legendary-invitation/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The Lumen Fountain asks whose reflection belongs in the garden: only
         its founders, only its keepers or every traveler offered a place. Which restores
@@ -4808,15 +4808,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-legendary-invitation/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/dawnspire-sanctuary-legendary-invitation/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The empty bench waits for someone who has not arrived yet. It is not
         reserved for the people already inside. The guardian responds to the realm's
@@ -4824,47 +4824,47 @@ MonoBehaviour:
         invitation.
   - Key: activity/dawnspire-sanctuary-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The empty bench waits for someone who has not arrived yet. It is not
         reserved for the people already inside.
   - Key: activity/dawnspire-sanctuary-legendary-invitation/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/dawnspire-sanctuary-legendary-resolution/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/dawnspire-sanctuary-legendary-resolution/response/record
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Dawnspire Sanctuary adds a living witness to its restored promise. The
         guardian's refuge remains part of the realm, not a prize removed from its
         history.
   - Key: activity/dawnspire-sanctuary-legendary-trace/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of The Garden Without Walls. Trace the promise your journey restored, or
         inspect the keeper's surviving records if this road predates your new journal.
   - Key: activity/dawnspire-sanctuary-legendary-trace/response/records
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'You sketch bench, spring, open gate: a place to rest, water to recover,
         then free passage. The newer wall is an alteration, not the first vow. The
@@ -4872,24 +4872,24 @@ MonoBehaviour:
         you never made.'
   - Key: activity/dawnspire-sanctuary-legendary-trace/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers show the older entry seal, which promised refuge without
         a crest. Their testimony can open the joint hearing. The hidden guardian
         recognizes the care recorded on that road.
   - Key: activity/dawnspire-sanctuary-legendary-trace/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The orchard residents reveal an abandoned public channel. Their survey
         proves that welcoming travelers need not empty the garden's spring. The hidden
         guardian recognizes the care recorded on that road.
   - Key: activity/dawnspire-sanctuary-main-1/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The sanctuary's founding mural places an empty bench beside a spring
         and an unbarred gate. Avel asks you to compare it with the newer crest that
@@ -4897,37 +4897,37 @@ MonoBehaviour:
         judging their origin.
   - Key: activity/dawnspire-sanctuary-main-1/response/record
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'You sketch bench, spring, open gate: a place to rest, water to recover,
         then free passage. The newer wall is an alteration, not the first vow.'
   - Key: activity/dawnspire-sanctuary-main-2/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The gate wardens fear an unlit caravan; the orchard residents fear losing
         their water. Choose which community to hear first, then bring its evidence
         to a joint hearing.
   - Key: activity/dawnspire-sanctuary-main-2/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers show the older entry seal, which promised refuge without
         a crest. Their testimony can open the joint hearing.
   - Key: activity/dawnspire-sanctuary-main-2/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The orchard residents reveal an abandoned public channel. Their survey
         proves that welcoming travelers need not empty the garden's spring.
   - Key: activity/dawnspire-sanctuary-main-3/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The mirror pool offers bench, spring and gate reflections. Arrange them
         according to the older mural rather than the newer wall crest.
@@ -4938,61 +4938,61 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/dawnspire-sanctuary-main-3/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A gate without rest or water is only a road past the refuge. The founders
         provided care before departure.
   - Key: activity/dawnspire-sanctuary-main-3/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The newer crest makes a wall look ancient. Check the mural's empty bench
         before deciding who belongs. A gate without rest or water is only a road
         past the refuge. The founders provided care before departure.
   - Key: activity/dawnspire-sanctuary-main-3/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The newer crest makes a wall look ancient. Check the mural's empty bench
         before deciding who belongs.
   - Key: activity/dawnspire-sanctuary-main-3/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Reflected light reaches the public channel. The garden's closed districts
         now share a visible source of water.
   - Key: activity/dawnspire-sanctuary-main-4/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: At the joint hearing, present either the travelers' entry seal or the
         orchard's public-channel survey. Your chosen evidence must protect both welcome
         and water.
   - Key: activity/dawnspire-sanctuary-main-4/response/route-a
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers show the older entry seal, which promised refuge without
         a crest. Their testimony can open the joint hearing. The second community
         now receives the same care.
   - Key: activity/dawnspire-sanctuary-main-4/response/route-b
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The orchard residents reveal an abandoned public channel. Their survey
         proves that welcoming travelers need not empty the garden's spring. The first
         community now shares its aid with its neighbor.
   - Key: activity/dawnspire-sanctuary-main-5/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The Lumen Fountain asks whose reflection belongs in the garden: only
         its founders, only its keepers or every traveler offered a place. Which restores
@@ -5003,52 +5003,52 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/dawnspire-sanctuary-main-5/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/dawnspire-sanctuary-main-5/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The empty bench waits for someone who has not arrived yet. It is not
         reserved for the people already inside. The evidence remains in your journal.
         Review the first promise and try another arrangement; nothing has been spent.
   - Key: activity/dawnspire-sanctuary-main-5/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The empty bench waits for someone who has not arrived yet. It is not
         reserved for the people already inside.
   - Key: activity/dawnspire-sanctuary-main-5/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The public channel fills and the garden gate opens. Avel invites the
         unlit caravan into the same refuge the orchard residents have restored.
   - Key: activity/dawnspire-sanctuary-mural-forgery-evidence/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Fresh gold hides an empty seat in the founding mural. A painter's invoice
         dates the covering to the year the gates closed.
   - Key: activity/dawnspire-sanctuary-mural-forgery-evidence/response/preserve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Fresh gold hides an empty seat in the founding mural. A painter's invoice
         dates the covering to the year the gates closed. This observation is now
         recorded for the investigation.
   - Key: activity/dawnspire-sanctuary-mural-forgery-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'What should the council see before trusting the newer mural?
 
@@ -5058,37 +5058,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/dawnspire-sanctuary-mural-forgery-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-mural-forgery-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Gold does not make an image ancient. The covered feature and its date
         reveal the change. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-mural-forgery-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Gold does not make an image ancient. The covered feature and its date
         reveal the change.
   - Key: activity/dawnspire-sanctuary-mural-forgery-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The covered seat and dated invoice. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/dawnspire-sanctuary-mural-forgery-resolution/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -5102,67 +5102,67 @@ MonoBehaviour:
         behind a clear panel so visitors can inspect how the vow was changed.'
   - Key: activity/dawnspire-sanctuary-mural-forgery-resolution/response/community
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the empty seat with the painter explaining the alteration publicly.
   - Key: activity/dawnspire-sanctuary-mural-forgery-resolution/response/custodians
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve both layers behind a clear panel so visitors can inspect how
         the vow was changed.
   - Key: activity/dawnspire-sanctuary-route-a/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers show the older entry seal, which promised refuge without
         a crest. Their testimony can open the joint hearing. Investigate the route's
         evidence here before returning to resolve the shared mechanism.
   - Key: activity/dawnspire-sanctuary-route-a/response/witness
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The travelers show the older entry seal, which promised refuge without
         a crest. Their testimony can open the joint hearing.
   - Key: activity/dawnspire-sanctuary-route-b/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The orchard residents reveal an abandoned public channel. Their survey
         proves that welcoming travelers need not empty the garden's spring. Investigate
         the route's evidence here before returning to resolve the shared mechanism.
   - Key: activity/dawnspire-sanctuary-route-b/response/witness
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The orchard residents reveal an abandoned public channel. Their survey
         proves that welcoming travelers need not empty the garden's spring.
   - Key: activity/dawnspire-sanctuary-shadow-archive-evidence/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A sealed sanctuary letter thanks a dark-realm watchkeeper for sheltering
         lost children. Its return address points toward the garden's oldest open
         gate.
   - Key: activity/dawnspire-sanctuary-shadow-archive-evidence/response/preserve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A sealed sanctuary letter thanks a dark-realm watchkeeper for sheltering
         lost children. Its return address points toward the garden's oldest open
         gate. This observation is now recorded for the investigation.
   - Key: activity/dawnspire-sanctuary-shadow-archive-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'What does the letter establish about the two realms?
 
@@ -5172,15 +5172,15 @@ MonoBehaviour:
         then try again.'
   - Key: activity/dawnspire-sanctuary-shadow-archive-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-shadow-archive-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Fearful rumors omit the actual rescue named in the letter. Read the gratitude
         before choosing an accusation. Compare the recorded observation with the
@@ -5188,22 +5188,22 @@ MonoBehaviour:
         reward.
   - Key: activity/dawnspire-sanctuary-shadow-archive-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Fearful rumors omit the actual rescue named in the letter. Read the gratitude
         before choosing an accusation.
   - Key: activity/dawnspire-sanctuary-shadow-archive-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The sanctuary once relied on the hollow's care. The evidence supports
         this route; the investigation can reach a resolution.
   - Key: activity/dawnspire-sanctuary-shadow-archive-resolution/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -5218,37 +5218,37 @@ MonoBehaviour:
         testimony.'
   - Key: activity/dawnspire-sanctuary-shadow-archive-resolution/response/community
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Display a copy beside the gate and send the original to the watchkeeper's
         descendants.
   - Key: activity/dawnspire-sanctuary-shadow-archive-resolution/response/custodians
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Preserve the original in a joint Light-Dark archive and invite both keepers
         to add testimony.
   - Key: activity/dawnspire-sanctuary-travelers-petition-evidence/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A refused traveler's seal matches the founders' unbarred gate, while
         the modern gate rule demands a later family crest.
   - Key: activity/dawnspire-sanctuary-travelers-petition-evidence/response/preserve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A refused traveler's seal matches the founders' unbarred gate, while
         the modern gate rule demands a later family crest. This observation is now
         recorded for the investigation.
   - Key: activity/dawnspire-sanctuary-travelers-petition-mechanism/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'Which rule has the oldest claim in the sanctuary?
 
@@ -5258,37 +5258,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/dawnspire-sanctuary-travelers-petition-mechanism/response/force
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-travelers-petition-mechanism/response/hint
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A newer rule can be familiar without being the original vow. Compare
         the seals' dates. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/dawnspire-sanctuary-travelers-petition-mechanism/response/reverse
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: A newer rule can be familiar without being the original vow. Compare
         the seals' dates.
   - Key: activity/dawnspire-sanctuary-travelers-petition-mechanism/response/solve
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The founders' unbarred-gate promise. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/dawnspire-sanctuary-travelers-petition-resolution/prompt
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -5303,15 +5303,15 @@ MonoBehaviour:
         disputed rule.'
   - Key: activity/dawnspire-sanctuary-travelers-petition-resolution/response/community
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Restore the founding entry promise and give the petitioners a voice in
         the garden council.
   - Key: activity/dawnspire-sanctuary-travelers-petition-resolution/response/custodians
     Lines:
-    - Speaker: Avel
-      Portrait: {fileID: 0}
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Create an independent refuge entrance while the council records and corrects
         the disputed rule.
@@ -21014,8 +21014,8 @@ MonoBehaviour:
         your companions home to Lanternroot Farm.
   - Key: node/dawnspire-sanctuary/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Lux, Radiant Trainer
+      Portrait: {fileID: -359307793, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Avel invites a stronger, fair rematch built around A fast pressure pattern
         leaves a short recovery opening. Read the visible turn state and prepare
@@ -21040,56 +21040,56 @@ MonoBehaviour:
         floor.
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Ciela, Dawn Duelist
+      Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Ciela, Dawn Duelist
+      Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Ciela, Dawn Duelist
+      Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/dawnspire-sanctuary/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Sol, Ivorygate Sentinel
+      Portrait: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of The Garden Without Walls. The
         floor combines recovery, pressure and disruption. Every prepared option has
@@ -21114,7 +21114,7 @@ MonoBehaviour:
   - Key: node/dawnspire-sanctuary/keeper/base
     Lines:
     - Speaker: Avel, Garden Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: The dawn mirrors still shine, but their garden gates no longer open.
         The Lumen Sigil was meant to welcome every traveler. Walk the aqueduct cloisters,
@@ -21123,7 +21123,7 @@ MonoBehaviour:
   - Key: node/dawnspire-sanctuary/lorekeeper/base
     Lines:
     - Speaker: Avel, Garden Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Light reaches farther when no wall claims it. These gardens were planted
         as a refuge, never a prize. Carry that invitation through the marble gate
@@ -21136,22 +21136,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/dawnspire-sanctuary/sentinel/base
     Lines:
-    - Speaker: Ivorygate Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Sol, Ivorygate Sentinel
+      Portrait: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/dawnspire-sanctuary/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Ciela, Dawn Duelist
+      Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/dawnspire-sanctuary/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Dawnspire Sanctuary
-      Portrait: {fileID: 0}
+    - Speaker: Elian, Solar Scribe
+      Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22543,7 +22543,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Avel, Garden Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
     Expressions: []
   - Name: Caldera Crown Guardian
     Portrait: {fileID: 0}
@@ -22751,4 +22751,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Runa, Glacier Trainer
     Portrait: {fileID: 1341035195, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Expressions: []
+  - Name: Ciela, Dawn Duelist
+    Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
+    Expressions: []
+  - Name: Elian, Solar Scribe
+    Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Expressions: []
+  - Name: Oriel, Garden Neighbor
+    Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Expressions: []
+  - Name: Sol, Ivorygate Sentinel
+    Portrait: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Expressions: []
+  - Name: Lux, Radiant Trainer
+    Portrait: {fileID: -359307793, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
     Expressions: []

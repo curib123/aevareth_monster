@@ -1,0 +1,406 @@
+fileFormatVersion: 2
+guid: b79d9f97ba47a6e4ba1a6d94c7c88c02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4111391362209596411
+    second: dawnspire-sanctuary-cast_0
+  - first:
+      213: 8521373718665424545
+    second: dawnspire-sanctuary-cast_1
+  - first:
+      213: 585630468506298227
+    second: dawnspire-sanctuary-cast_2
+  - first:
+      213: -7174576756971646077
+    second: dawnspire-sanctuary-cast_3
+  - first:
+      213: 1444088942098454278
+    second: dawnspire-sanctuary-cast_4
+  - first:
+      213: -355552225931864688
+    second: dawnspire-sanctuary-cast_5
+  - first:
+      213: 7975488755417882642
+    second: dawnspire-sanctuary-cast_6
+  - first:
+      213: -5161948642641239363
+    second: dawnspire-sanctuary-cast_7
+  - first:
+      213: -107027599247614465
+    second: dawnspire-sanctuary-cast_8
+  - first:
+      213: -428725128738183584
+    second: dawnspire-sanctuary-cast_9
+  - first:
+      213: -8046736538596339935
+    second: dawnspire-sanctuary-cast_10
+  - first:
+      213: 7562949441460944973
+    second: dawnspire-sanctuary-cast_11
+  - first:
+      213: 3520500419479839133
+    second: dawnspire-sanctuary-cast_12
+  - first:
+      213: 4318679847747512501
+    second: dawnspire-sanctuary-cast_13
+  - first:
+      213: -4379450735753716787
+    second: dawnspire-sanctuary-cast_14
+  - first:
+      213: 6711986800832705587
+    second: dawnspire-sanctuary-cast_15
+  - first:
+      213: 7238013792916942927
+    second: dawnspire-sanctuary-cast_16
+  - first:
+      213: -3362952159921758647
+    second: dawnspire-sanctuary-cast_17
+  - first:
+      213: -1018890634728493375
+    second: dawnspire-sanctuary-cast_18
+  - first:
+      213: 4256596711831057840
+    second: dawnspire-sanctuary-cast_19
+  - first:
+      213: 1220223561934838675
+    second: dawnspire-sanctuary-cast_20
+  - first:
+      213: 3447313526266937804
+    second: dawnspire-sanctuary-cast_21
+  - first:
+      213: -5567181568128300374
+    second: dawnspire-sanctuary-cast_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 543
+        width: 243
+        height: 469
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 161a9a3b3b5d36e4f9a43ff85fdc0e68
+      internalID: 841093488
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 542
+        width: 285
+        height: 471
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd9978f6be0656449f6b7a0a52e8b31
+      internalID: 1458464799
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 542
+        width: 331
+        height: 481
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27295b1ae6aae5f4cbae386f134ab1d6
+      internalID: 713834489
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 542
+        width: 265
+        height: 470
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 412b693220eebf54d8c0987bd4ea7c7b
+      internalID: 396498986
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3
+        width: 378
+        height: 509
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccbd337350754854db1d177f2a87e026
+      internalID: 1760350458
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 3
+        width: 380
+        height: 504
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b400fabf95fd4c54c945e4559a8e8e48
+      internalID: -2078121421
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 3
+        width: 380
+        height: 509
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b498265dd9e4d5489cc8bd8fb2e34f9
+      internalID: -915388506
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 3
+        width: 382
+        height: 509
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d01776e2ec5f79845a8e77c29ea76fa1
+      internalID: -359307793
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a47ff416395966c4b9981a8bd001db16
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: 841093488
+      SupportChibi2: 1458464799
+      SupportChibi3: 713834489
+      SupportChibi4: 396498986
+      SupportPortrait1: 1760350458
+      SupportPortrait2: -2078121421
+      SupportPortrait3: -915388506
+      SupportPortrait4: -359307793
+      dawnspire-sanctuary-cast_0: -4111391362209596411
+      dawnspire-sanctuary-cast_1: 8521373718665424545
+      dawnspire-sanctuary-cast_10: -8046736538596339935
+      dawnspire-sanctuary-cast_11: 7562949441460944973
+      dawnspire-sanctuary-cast_12: 3520500419479839133
+      dawnspire-sanctuary-cast_13: 4318679847747512501
+      dawnspire-sanctuary-cast_14: -4379450735753716787
+      dawnspire-sanctuary-cast_15: 6711986800832705587
+      dawnspire-sanctuary-cast_16: 7238013792916942927
+      dawnspire-sanctuary-cast_17: -3362952159921758647
+      dawnspire-sanctuary-cast_18: -1018890634728493375
+      dawnspire-sanctuary-cast_19: 4256596711831057840
+      dawnspire-sanctuary-cast_2: 585630468506298227
+      dawnspire-sanctuary-cast_20: 1220223561934838675
+      dawnspire-sanctuary-cast_21: 3447313526266937804
+      dawnspire-sanctuary-cast_22: -5567181568128300374
+      dawnspire-sanctuary-cast_3: -7174576756971646077
+      dawnspire-sanctuary-cast_4: 1444088942098454278
+      dawnspire-sanctuary-cast_5: -355552225931864688
+      dawnspire-sanctuary-cast_6: 7975488755417882642
+      dawnspire-sanctuary-cast_7: -5161948642641239363
+      dawnspire-sanctuary-cast_8: -107027599247614465
+      dawnspire-sanctuary-cast_9: -428725128738183584
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -215,6 +215,42 @@
         }
       ],
       "kit_row_divider_from_top": 460
+    },
+    {
+      "id": "dawnspire-sanctuary",
+      "theme": "golden sunrise gardens, radiant ivory towers, sunlit terraced waterfalls, white flowering trees, floating stained glass prisms and sacred solar courtyards",
+      "guide": "Avel, adult man warm tan skin long honey blond hair, amber eyes, ivory gardenkeeper robes with gold trim and white rose brooch",
+      "trainer": "Ciela, adult woman pale skin long peach-pink hair tied high, gold eyes, ivory dawn duelist jacket with rose sash and golden gloves",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Dawnspire Sanctuary/dawnspire-sanctuary-environment.png",
+          "sha256": "2d0e1f15b2bc1533bbeac07944c33bb427de7423f7573c76b0df39d227b45019",
+          "generator": "image_gen",
+          "source": "exec-76d65567-e649-4557-bced-94e056d66f97.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Dawnspire Sanctuary/dawnspire-sanctuary-far.png",
+          "sha256": "8f2badc7f710f3f80761b062ca80c98c27e3829a55a169150f5da52100380725",
+          "generator": "image_gen",
+          "source": "exec-926b809f-e545-4e50-8e52-b9eed64ceeca.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Dawnspire Sanctuary/dawnspire-sanctuary-kit.png",
+          "sha256": "281f5f5b195303e196ad77cd4ddeed33b518047a8804d055b97e02573da606c9",
+          "generator": "image_gen",
+          "source": "exec-51341664-19a0-405f-a631-8851f72aded1.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Dawnspire Sanctuary/dawnspire-sanctuary-cast.png",
+          "sha256": "db21b4add985a2702a08a572d174eab8d5f5db5fe7f8b1d4a132a561895019e7",
+          "generator": "image_gen",
+          "source": "exec-02cc498e-5a31-4b07-84e8-9102104edf8d.png"
+        }
+      ],
+      "environment_row_boundaries_from_top": [
+        313,
+        696
+      ]
     }
   ],
   "far_layout": {
