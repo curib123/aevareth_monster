@@ -66,7 +66,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-keeper-path-brook-1
     Title: 'The Current We Share: The Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: Iona's workshop ledger marks return wires with circles and supply wires
       with arrows. An old fuse sketch shows why a circuit must close its return before
       taking storm power. A third symbol marks the homes the forge once served.
@@ -91,7 +91,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-keeper-path-brook-2
     Title: 'The Current We Share: The First Road'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The darkened commons needs safe light, while the stalled tram carries
       stranded workers. Choose which circuit to repair first; its crew will help
       finish the central relay.
@@ -125,7 +125,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'The Current We Share: The Mechanism'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The relay has return, homes and supply switches. The fuse sketch warns
       that an ungrounded supply burns out the useful route. Set the safe connection.
 
@@ -177,7 +177,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-route-a
     Title: Light the commons first
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: Commons electricians give you a measured grounding braid. It can shield
       the central relay while every district reconnects. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
@@ -202,7 +202,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-route-b
     Title: Restore the workers' tram first
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The tram crew recovers a spare return coil. It can complete the central
       relay without drawing power away from the commons. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
@@ -227,7 +227,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'The Current We Share: The Shared Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The old central coil has a gap. Fit the grounding braid or spare return
       coil from your chosen district, then send power to both neighborhoods.
     QuestId: stormforge-reach-promise
@@ -266,7 +266,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'The Current We Share: The Last Promise'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The dynamo''s last switch can feed only the crown or split its current
       through the already grounded homes. Which completes the first smiths'' design?
 
@@ -323,7 +323,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -347,7 +347,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -371,7 +371,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -395,7 +395,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -419,7 +419,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -443,7 +443,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -467,7 +467,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-power-theft-evidence
     Title: 'The Missing Light: Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A workshop meter records a surge while the commons lamp records a loss
       at exactly the same relay position. A fused return wire bridges both readings.
     QuestId: stormforge-reach-power-theft
@@ -491,7 +491,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-power-theft-mechanism
     Title: 'The Missing Light: Test the Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'What should be repaired before accusing the workshop?
 
 
@@ -541,7 +541,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-power-theft-resolution
     Title: 'The Missing Light: Your Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -586,7 +586,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-automaton-name-evidence
     Title: 'A Name Beyond the Serial: Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A maintenance automaton repeats an old worker's greeting. Its memory
       strip distinguishes voluntary messages from factory instructions by a small
       open circle.
@@ -611,7 +611,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-automaton-name-mechanism
     Title: 'A Name Beyond the Serial: Test the Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'Which strip contains the greeting it chose to keep?
 
 
@@ -661,7 +661,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-automaton-name-resolution
     Title: 'A Name Beyond the Serial: Your Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -705,7 +705,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-storm-observatory-evidence
     Title: 'The Grounded Observatory: Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: An observatory chart shows its telescope cable bypassing a grounding
       ring. The stars remain visible through a detached manual eyepiece.
     QuestId: stormforge-reach-storm-observatory
@@ -729,7 +729,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-storm-observatory-mechanism
     Title: 'The Grounded Observatory: Test the Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'How can the observatory reopen safely without waiting for calm weather?
 
 
@@ -779,7 +779,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-storm-observatory-resolution
     Title: 'The Grounded Observatory: Your Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -823,7 +823,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-underforge-evidence
     Title: 'The Door Below the Tram: Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A tram service diagram labels a square as a service latch and a triangle
       as the brake release. The square matches a door beneath the station.
     QuestId: stormforge-reach-underforge
@@ -847,7 +847,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-underforge-mechanism
     Title: 'The Door Below the Tram: Test the Evidence'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'Which control opens the underforge without releasing the tram?
 
 
@@ -897,7 +897,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-underforge-resolution
     Title: 'The Door Below the Tram: Your Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -941,7 +941,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-legendary-trace
     Title: A New Trace in Stormforge Reach
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
       of The Current We Share. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
@@ -988,7 +988,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The dynamo''s last switch can feed only the crown or split its current
       through the already grounded homes. Which completes the first smiths'' design?
 
@@ -1042,7 +1042,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The hidden guardian has accepted a bond. Record what its investigation
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
@@ -1071,7 +1071,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1096,7 +1096,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1121,7 +1121,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1146,7 +1146,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-concord-tower-05-camp
     Title: Tower 5 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1171,7 +1171,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-concord-tower-15-camp
     Title: Tower 15 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1196,7 +1196,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-witness
     Title: 'Act I: The Commons'' Missing Return: Hear the Witness'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The commons pays for current but its lamps dim whenever the upper forge
       brightens. Two meter books agree on the amount supplied, while scorch marks
       join their separate return terminals.
@@ -1223,7 +1223,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-record
     Title: 'Act I: The Commons'' Missing Return: Inspect the Independent Record'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The circuit maker's sheet requires a dedicated safe return for each occupied
       district before their supply branches meet. A shared fuse may protect the junction,
       but it cannot replace the missing return wire.
@@ -1250,7 +1250,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-approach
     Title: 'Act I: The Commons'' Missing Return: Choose Your Investigation'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The commons pays for current but its lamps dim whenever the upper forge
       brightens. Two meter books agree on the amount supplied, while scorch marks
       join their separate return terminals.
@@ -1289,7 +1289,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-mechanism
     Title: 'Act I: The Commons'' Missing Return: Restore the Working Mechanism'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The junction offers two district returns, one shared fuse and the supply.
       Follow the maker''s sheet to establish independent safe paths before admitting
       the shared current.
@@ -1342,7 +1342,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-dispute
     Title: 'Act I: The Commons'' Missing Return: Test the Contradiction'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'A bill collector claims matching supply readings prove the commons received
       equal light. The scorched joined terminals explain why supplied current and
       useful service are different.
@@ -1397,7 +1397,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-action
     Title: 'Act I: The Commons'' Missing Return: Act on the Finding'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'A bill collector claims matching supply readings prove the commons received
       equal light. The scorched joined terminals explain why supplied current and
       useful service are different.
@@ -1442,7 +1442,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-balance
     Title: 'Act I: The Commons'' Missing Return: Protect the Next Traveler'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The two returns work, but the collector proposes sealing their inspection
       cover to prevent tampering. Which protection preserves the maker''s safety
       rule?
@@ -1495,7 +1495,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-extension-1
     Title: 'Act I: The Commons'' Missing Return: The Overlooked Margin'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: An apprentice's correction uses an open circle to mark an inspected return
       and an unfilled square for work still pending. A copied diagram had colored
       both shapes alike. This independent margin changes how the act's first conclusion
@@ -1524,7 +1524,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-extension-2
     Title: 'Act I: The Commons'' Missing Return: Read the Margin''s Requirement'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'An apprentice''s correction uses an open circle to mark an inspected
       return and an unfilled square for work still pending. A copied diagram had
       colored both shapes alike. Which requirement follows from the margin you inspected
@@ -1577,7 +1577,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-extension-3
     Title: 'Act I: The Commons'' Missing Return: Who Can Verify the Correction?'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: An electrician compares both meters against an unpowered reference and
       finds one needle above zero. The difference is present even when both supply
       switches are open. Choose whether the affected witnesses or paired independent
@@ -1613,7 +1613,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-extension-4
     Title: 'Independent Inspection: commons return'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'One commons meter records current while disconnected. What must be corrected
       before its number can establish unequal service?
 
@@ -1665,7 +1665,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-conclusion
     Title: 'Act I: The Commons'' Missing Return: The Lasting Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The commons can receive the service its meter promised. Decide whether
       its corrected circuit should be taught at the public relay or held in paired
       commons-and-forge maintenance books. The mechanism, witness, contradiction
@@ -1702,7 +1702,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
     Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1727,7 +1727,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
     Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1752,7 +1752,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-witness
     Title: 'Act II: The Workers'' Stalled Tram: Hear the Witness'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A tram carrying repair workers is stalled below a ceremonial forge lift.
       Both requests bear a priority stamp, but only the tram's request is tied to
       an occupied carriage without a safe foot exit.
@@ -1780,7 +1780,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-record
     Title: 'Act II: The Workers'' Stalled Tram: Inspect the Independent Record'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The transport charter gives safe evacuation priority over ceremonial
       scheduling. Its switch plan requires the empty bypass to be confirmed before
       power moves, and a visible brake mark must remain beside every occupied carriage.
@@ -1808,7 +1808,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-approach
     Title: 'Act II: The Workers'' Stalled Tram: Choose Your Investigation'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'A tram carrying repair workers is stalled below a ceremonial forge lift.
       Both requests bear a priority stamp, but only the tram''s request is tied to
       an occupied carriage without a safe foot exit.
@@ -1848,7 +1848,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-mechanism
     Title: 'Act II: The Workers'' Stalled Tram: Restore the Working Mechanism'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The station switch can feed the bypass, tram or ceremonial lift. Use
       the charter to establish a safe route for the occupied carriage before moving
       power between the requests.
@@ -1901,7 +1901,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-dispute
     Title: 'Act II: The Workers'' Stalled Tram: Test the Contradiction'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The lift steward says a delay proves favoritism toward the tram workers.
       The blocked foot landing and evacuation charter show a condition that the empty
       ceremonial lift does not share.
@@ -1956,7 +1956,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-action
     Title: 'Act II: The Workers'' Stalled Tram: Act on the Finding'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The lift steward says a delay proves favoritism toward the tram workers.
       The blocked foot landing and evacuation charter show a condition that the empty
       ceremonial lift does not share.
@@ -2001,7 +2001,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-balance
     Title: 'Act II: The Workers'' Stalled Tram: Protect the Next Traveler'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The tram moves again, but its brake legend would be hidden under the
       new festival banner. What must stay visible before passengers return?
 
@@ -2054,7 +2054,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-extension-1
     Title: 'Act II: The Workers'' Stalled Tram: The Overlooked Margin'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A station record shows that workers previously used the tram to rescue
       the forge lift crew. Their mutual-aid route predates the current priority dispute.
       This independent margin changes how the act's first conclusion must be preserved;
@@ -2083,7 +2083,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-extension-2
     Title: 'Act II: The Workers'' Stalled Tram: Read the Margin''s Requirement'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'A station record shows that workers previously used the tram to rescue
       the forge lift crew. Their mutual-aid route predates the current priority dispute.
       Which requirement follows from the margin you inspected at the previous location?
@@ -2136,7 +2136,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-extension-3
     Title: 'Act II: The Workers'' Stalled Tram: Who Can Verify the Correction?'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The station's occupancy lamp is wired to the motor switch, not the carriage-door
       sensor. It goes dark when the stalled tram still contains passengers. Choose
       whether the affected witnesses or paired independent keepers should present
@@ -2171,7 +2171,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-extension-4
     Title: 'Independent Inspection: tram priority'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The evacuation board treats a dark occupancy lamp as proof that the
       carriage is empty. Which connection should provide that information?
 
@@ -2224,7 +2224,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-conclusion
     Title: 'Act II: The Workers'' Stalled Tram: The Lasting Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The station can serve work and celebration with a visible safety rule.
       Decide whether to adopt a shared scheduling board or paired schedules linked
       by one evacuation record. The mechanism, witness, contradiction and ongoing
@@ -2261,7 +2261,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2286,7 +2286,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2311,7 +2311,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-witness
     Title: 'Act III: The Witness in the Workshop: Hear the Witness'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A maintenance automaton repeats a warning that its owner calls a faulty
       command. The workshop's incident book records the same warning in a worker's
       handwriting before that worker disappeared from the payroll.
@@ -2339,7 +2339,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-record
     Title: 'Act III: The Witness in the Workshop: Inspect the Independent Record'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The memory-strip key marks imposed instructions with a solid gear and
       retained messages with an open circle. The key also requires a copied witness
       record before a repair may erase a damaged strip.
@@ -2366,7 +2366,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-approach
     Title: 'Act III: The Witness in the Workshop: Choose Your Investigation'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'A maintenance automaton repeats a warning that its owner calls a faulty
       command. The workshop''s incident book records the same warning in a worker''s
       handwriting before that worker disappeared from the payroll.
@@ -2406,7 +2406,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-mechanism
     Title: 'Act III: The Witness in the Workshop: Restore the Working Mechanism'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The repair panel offers a solid-gear command reset and an open-circle
       memory copy. Use the strip key to preserve the witness before attempting any
       destructive repair.
@@ -2459,7 +2459,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-dispute
     Title: 'Act III: The Witness in the Workshop: Test the Contradiction'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The owner treats the message''s repetition as proof that it cannot be
       testimony. The strip key and earlier handwritten incident record provide independent
       evidence for what it preserves.
@@ -2514,7 +2514,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-action
     Title: 'Act III: The Witness in the Workshop: Act on the Finding'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The owner treats the message''s repetition as proof that it cannot be
       testimony. The strip key and earlier handwritten incident record provide independent
       evidence for what it preserves.
@@ -2559,7 +2559,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-balance
     Title: 'Act III: The Witness in the Workshop: Protect the Next Traveler'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The automaton''s damaged strip can now be repaired, but the worker''s
       name is absent from the public warning. Which record must accompany the repaired
       message?
@@ -2612,7 +2612,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-extension-1
     Title: 'Act III: The Witness in the Workshop: The Overlooked Margin'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A workshop letter records the worker teaching the automaton to choose
       which useful messages to keep. The open circle represented that choice rather
       than an owner's certification. This independent margin changes how the act's
@@ -2641,7 +2641,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-extension-2
     Title: 'Act III: The Witness in the Workshop: Read the Margin''s Requirement'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'A workshop letter records the worker teaching the automaton to choose
       which useful messages to keep. The open circle represented that choice rather
       than an owner''s certification. Which requirement follows from the margin you
@@ -2694,7 +2694,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-extension-3
     Title: 'Act III: The Witness in the Workshop: Who Can Verify the Correction?'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: A memory copy shares the original worker's message but not its source
       identifier. The repair console warns that two identical messages can belong
       to separate incidents. Choose whether the affected witnesses or paired independent
@@ -2731,7 +2731,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-extension-4
     Title: 'Independent Inspection: machine testimony'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: 'The automaton''s copied warning needs a source identity before it can
       corroborate a particular event. Which record preserves that distinction?
 
@@ -2784,7 +2784,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-conclusion
     Title: 'Act III: The Witness in the Workshop: The Lasting Resolution'
-    Speaker: Iona
+    Speaker: Iona, Circuit Keeper
     Prompt: The workshop can repair its equipment without erasing its witnesses.
       Decide whether the warning belongs in a public safety lesson or a joint worker-and-automaton
       testimony archive. The mechanism, witness, contradiction and ongoing protection
@@ -2820,7 +2820,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     Title: 'Act III: The Witness in the Workshop: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2845,7 +2845,7 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     Title: 'Act III: The Witness in the Workshop: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Petra, Relay Historian
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.

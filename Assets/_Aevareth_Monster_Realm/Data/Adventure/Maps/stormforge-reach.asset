@@ -45,6 +45,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/arrival
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -56,6 +58,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -79,6 +82,8 @@ MonoBehaviour:
     - return-passage
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/keeper
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -87,11 +92,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Iona, Circuit Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
     Dialogue: Our storm towers once shared their power with every home. One broken
       relay now traps the lightning above the forge. Follow the copper channels,
       restore the old circuit's promise and seek the Storm Sigil.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -116,6 +122,8 @@ MonoBehaviour:
     - adv-power-theft-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/path-brook
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -127,6 +135,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -150,6 +159,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/wild-meadow
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -161,6 +172,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
     - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
@@ -187,6 +199,8 @@ MonoBehaviour:
     - adv-automaton-name-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/path-bridge
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -198,6 +212,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -221,6 +236,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/wild-canopy
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -232,6 +249,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
@@ -261,6 +279,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/lorekeeper
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -269,11 +289,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Iona, Circuit Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
     Dialogue: Power that is hoarded becomes a storm. The first smiths built this
       circuit to give light away. Carry their charge through the conductor gate and
       let the guardian judge your bond.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -297,6 +318,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/wild-ruins
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -308,6 +331,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
@@ -334,6 +358,8 @@ MonoBehaviour:
     - adv-underforge-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/path-rise
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -345,6 +371,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -367,6 +394,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/sentinel
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: stormforge-reach-oath
@@ -374,11 +403,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: Stormgate Sentinel
-    Portrait: {fileID: 0}
+    Speaker: Rook, Stormgate Sentinel
+    Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 51
     AdventureId: 
@@ -402,6 +432,8 @@ MonoBehaviour:
     - adv-underforge-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/shrine
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: stormforge-reach-sentinel
@@ -413,6 +445,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -442,6 +475,8 @@ MonoBehaviour:
     - adv-concord-tower-15-camp
     AllowReplay: 0
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/guardian
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: stormforge-reach-shrine
@@ -453,7 +488,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Hold your course through thunder. Show that the storm's strength can
       become a light for others.
-    TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 52
     AdventureId: 
@@ -517,6 +553,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-keeper-path-brook-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -528,6 +566,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-main-1
@@ -553,6 +592,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-keeper-path-brook-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -564,6 +605,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-main-2
@@ -585,6 +627,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-path-brook-wild-meadow-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -596,6 +640,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-camp-wild-meadow
@@ -619,6 +664,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-meadow-path-bridge-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -630,6 +677,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-main-3
@@ -651,6 +699,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-meadow-path-bridge-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -662,6 +712,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -683,6 +734,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-path-bridge-wild-canopy-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -694,6 +747,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-camp-wild-canopy
@@ -716,6 +770,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -727,6 +783,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-main-4
@@ -748,6 +805,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -759,6 +818,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -780,6 +840,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -791,6 +853,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -812,6 +875,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -823,6 +888,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -844,6 +910,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -855,6 +923,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -876,6 +945,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -887,6 +958,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -908,6 +980,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -919,6 +993,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -940,6 +1015,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -951,6 +1028,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-camp-wild-ruins
@@ -972,6 +1050,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-ruins-path-rise-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -983,6 +1063,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-main-5
@@ -1004,6 +1085,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-ruins-path-rise-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1015,6 +1098,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1036,6 +1120,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-path-rise-sentinel-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1047,6 +1133,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-camp-sentinel
@@ -1068,6 +1155,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-sentinel-shrine-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1079,6 +1168,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1100,6 +1190,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-sentinel-shrine-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1111,6 +1203,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1132,6 +1225,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-shrine-guardian-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1143,6 +1238,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-camp-guardian
@@ -1165,6 +1261,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/traveler
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1172,11 +1270,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Wayfarer of Stormforge Reach
-    Portrait: {fileID: 0}
+    Speaker: Petra, Relay Historian
+    Portrait: {fileID: 1021794376, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: The roads are safer when we travel together. Weaken a wild companion
       before offering an orb; the guardians and trainers already have partners.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 28
     AdventureId: 
@@ -1198,6 +1297,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-meadow-traveler-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1209,6 +1310,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1230,6 +1332,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-meadow-traveler-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1241,6 +1345,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1262,6 +1367,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-meadow-traveler-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1273,6 +1380,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1294,6 +1402,8 @@ MonoBehaviour:
     - traveler
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-meadow-traveler-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1305,6 +1415,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1326,6 +1437,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/treasure-cache
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1337,6 +1450,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 28
     AdventureId: 
@@ -1358,6 +1472,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1369,6 +1485,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1390,6 +1507,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1401,6 +1520,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1422,6 +1542,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1433,6 +1555,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1454,6 +1577,8 @@ MonoBehaviour:
     - treasure-cache
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1465,6 +1590,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1488,6 +1614,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/sparring
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1495,11 +1623,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Fellow Sigil Seeker
-    Portrait: {fileID: 0}
+    Speaker: Voss, Relay Striker
+    Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 46
     AdventureId: 
@@ -1521,6 +1650,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-sparring-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1532,6 +1663,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1553,6 +1685,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-sparring-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1564,6 +1698,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1585,6 +1720,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-sparring-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1596,6 +1733,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1617,6 +1755,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-lorekeeper-sparring-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1628,6 +1768,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1649,6 +1790,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-traveler-path-brook-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1660,6 +1803,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1681,6 +1825,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-traveler-path-brook-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1692,6 +1838,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1713,6 +1860,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-traveler-path-brook-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1724,6 +1873,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1745,6 +1895,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-traveler-path-brook-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1756,6 +1908,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1777,6 +1930,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-sparring-wild-ruins-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1788,6 +1943,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1809,6 +1965,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-sparring-wild-ruins-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1820,6 +1978,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1841,6 +2000,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-sparring-wild-ruins-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1852,6 +2013,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1873,6 +2035,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/trail-sparring-wild-ruins-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1884,6 +2048,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1904,6 +2069,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/return-passage
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1915,6 +2082,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1936,6 +2104,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/world-passage
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1947,6 +2117,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: The sigil answers your bond. Follow its light toward the next realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1968,6 +2139,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1979,6 +2152,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-camp-sparring
@@ -1999,6 +2173,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2010,6 +2186,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-route-a
@@ -2031,6 +2208,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2042,6 +2221,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-route-b
@@ -2064,6 +2244,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2075,6 +2257,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-witness
@@ -2097,6 +2280,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2108,6 +2293,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-record
@@ -2130,6 +2316,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2141,6 +2329,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-approach
@@ -2164,6 +2353,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2175,6 +2366,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-mechanism
@@ -2198,6 +2390,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2209,6 +2403,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-dispute
@@ -2232,6 +2427,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2243,6 +2440,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-action
@@ -2266,6 +2464,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2277,6 +2477,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-balance
@@ -2300,6 +2501,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2311,6 +2514,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-extension-1
@@ -2334,6 +2538,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2345,6 +2551,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-extension-2
@@ -2367,6 +2574,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2378,6 +2587,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-extension-3
@@ -2400,6 +2610,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2411,6 +2623,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-extension-4
@@ -2433,6 +2646,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2444,6 +2659,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-conclusion
@@ -2466,6 +2682,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2477,6 +2695,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-trial-a-camp
@@ -2499,6 +2718,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-dispute
     AllowReplay: 0
     RewardCoins: 81
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2506,12 +2727,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Voss, Relay Striker
+    Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 44
     AdventureId: 
@@ -2534,6 +2756,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2545,6 +2769,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-commons-return-trial-b-camp
@@ -2567,6 +2792,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-1
     AllowReplay: 0
     RewardCoins: 81
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2574,12 +2801,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Tessa, Tram Neighbor
+    Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 45
     AdventureId: 
@@ -2602,6 +2830,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2613,6 +2843,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-witness
@@ -2635,6 +2866,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2646,6 +2879,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-record
@@ -2668,6 +2902,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2679,6 +2915,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-approach
@@ -2702,6 +2939,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2713,6 +2952,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-mechanism
@@ -2736,6 +2976,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2747,6 +2989,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-dispute
@@ -2770,6 +3013,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2781,6 +3026,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-action
@@ -2804,6 +3050,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2815,6 +3063,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-balance
@@ -2838,6 +3087,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2849,6 +3100,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-extension-1
@@ -2872,6 +3124,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2883,6 +3137,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-extension-2
@@ -2905,6 +3160,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2916,6 +3173,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-extension-3
@@ -2938,6 +3196,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2949,6 +3209,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-extension-4
@@ -2971,6 +3232,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2982,6 +3245,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-conclusion
@@ -3004,6 +3268,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3015,6 +3281,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-trial-a-camp
@@ -3037,6 +3304,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-dispute
     AllowReplay: 0
     RewardCoins: 91
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3044,12 +3313,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Voss, Relay Striker
+    Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 46
     AdventureId: 
@@ -3072,6 +3342,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3083,6 +3355,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-tram-priority-trial-b-camp
@@ -3105,6 +3378,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-1
     AllowReplay: 0
     RewardCoins: 91
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3112,12 +3387,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Tessa, Tram Neighbor
+    Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 47
     AdventureId: 
@@ -3140,6 +3416,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3151,6 +3429,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-witness
@@ -3173,6 +3452,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3184,6 +3465,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-record
@@ -3206,6 +3488,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3217,6 +3501,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-approach
@@ -3240,6 +3525,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3251,6 +3538,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-mechanism
@@ -3274,6 +3562,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3285,6 +3575,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-dispute
@@ -3308,6 +3599,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3319,6 +3612,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-action
@@ -3342,6 +3636,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3353,6 +3649,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-balance
@@ -3376,6 +3673,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3387,6 +3686,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-extension-1
@@ -3410,6 +3710,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3421,6 +3723,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-extension-2
@@ -3443,6 +3746,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3454,6 +3759,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-extension-3
@@ -3476,6 +3782,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3487,6 +3795,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-extension-4
@@ -3509,6 +3818,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3520,6 +3831,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-conclusion
@@ -3542,6 +3854,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3553,6 +3867,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-trial-a-camp
@@ -3575,6 +3890,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-dispute
     AllowReplay: 0
     RewardCoins: 101
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3582,12 +3899,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Voss, Relay Striker
+    Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 49
     AdventureId: 
@@ -3610,6 +3928,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3621,6 +3941,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-act-machine-testimony-trial-b-camp
@@ -3643,6 +3964,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-1
     AllowReplay: 0
     RewardCoins: 101
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3650,12 +3973,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Tessa, Tram Neighbor
+    Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 50
     AdventureId: 
@@ -3678,6 +4002,8 @@ MonoBehaviour:
     - adv-power-theft-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-power-theft-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3689,6 +4015,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-power-theft-evidence
@@ -3710,6 +4037,8 @@ MonoBehaviour:
     - adv-power-theft-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-power-theft-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3721,6 +4050,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-power-theft-mechanism
@@ -3743,6 +4073,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-power-theft-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3754,6 +4086,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-power-theft-resolution
@@ -3776,6 +4109,8 @@ MonoBehaviour:
     - adv-automaton-name-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-automaton-name-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3787,6 +4122,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-automaton-name-evidence
@@ -3808,6 +4144,8 @@ MonoBehaviour:
     - adv-automaton-name-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-automaton-name-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3819,6 +4157,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-automaton-name-mechanism
@@ -3841,6 +4180,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-automaton-name-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3852,6 +4193,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-automaton-name-resolution
@@ -3874,6 +4216,8 @@ MonoBehaviour:
     - adv-storm-observatory-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-storm-observatory-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3885,6 +4229,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-storm-observatory-evidence
@@ -3906,6 +4251,8 @@ MonoBehaviour:
     - adv-storm-observatory-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-storm-observatory-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3917,6 +4264,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-storm-observatory-mechanism
@@ -3939,6 +4287,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-storm-observatory-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3950,6 +4300,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-storm-observatory-resolution
@@ -3972,6 +4323,8 @@ MonoBehaviour:
     - adv-underforge-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-underforge-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3983,6 +4336,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-underforge-evidence
@@ -4004,6 +4358,8 @@ MonoBehaviour:
     - adv-underforge-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-underforge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4015,6 +4371,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-underforge-mechanism
@@ -4037,6 +4394,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-underforge-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4048,6 +4407,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-underforge-resolution
@@ -4069,6 +4429,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4080,6 +4442,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-legendary-trace
@@ -4101,6 +4464,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4112,6 +4477,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-legendary-invitation
@@ -4134,6 +4500,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4145,6 +4513,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-legendary-resolution
@@ -4168,6 +4537,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4179,6 +4550,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-champion-camp
@@ -4200,6 +4572,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4207,12 +4581,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Realm Champion
-    Portrait: {fileID: 0}
+    Speaker: Jett, Circuit Trainer
+    Portrait: {fileID: -47625762, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: Iona invites a stronger, fair rematch built around An adaptive opponent
       notices your most repeated tactic. Change the sequence instead of relying on
       a single move. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 89
     AdventureId: 
@@ -4235,6 +4610,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4246,6 +4623,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-elite-camp
@@ -4267,6 +4645,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4274,13 +4654,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Guardian of the Concord
-    Portrait: {fileID: 0}
+    Speaker: Rook, Stormgate Sentinel
+    Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Dialogue: An optional enclave tests the lesson of The Current We Share. A low-health
       opponent still threatens a counter. Protect your remaining HP rather than assuming
       the last hit is free. This encounter is never required to finish the regional
       story.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 89
     AdventureId: 
@@ -4304,6 +4685,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4315,6 +4698,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-legendary-camp
@@ -4336,6 +4720,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4350,6 +4736,7 @@ MonoBehaviour:
       if this species is already owned, a successful capture still completes the
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 89
@@ -4375,6 +4762,8 @@ MonoBehaviour:
     - adv-concord-tower-05
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-concord-tower-05-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4386,6 +4775,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-05-camp
@@ -4407,6 +4797,8 @@ MonoBehaviour:
     - adv-concord-tower-05-camp
     AllowReplay: 1
     RewardCoins: 140
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-concord-tower-05
     QuestId: 
     RequiredStoryFlag: 
@@ -4420,6 +4812,7 @@ MonoBehaviour:
       Change the sequence instead of relying on a single move. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 86
     AdventureId: 
@@ -4443,6 +4836,8 @@ MonoBehaviour:
     - adv-concord-tower-15
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-concord-tower-15-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4454,6 +4849,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-15-camp
@@ -4475,6 +4871,8 @@ MonoBehaviour:
     - adv-concord-tower-15-camp
     AllowReplay: 1
     RewardCoins: 240
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: stormforge-reach/adv-concord-tower-15
     QuestId: 
     RequiredStoryFlag: 
@@ -4488,6 +4886,7 @@ MonoBehaviour:
       Change the sequence instead of relying on a single move. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 91
     AdventureId: 
@@ -4498,6 +4897,41 @@ MonoBehaviour:
     DifficultyTier: 4
     CaptureResistance: 1
     Legendary: 0
+  - Id: secret-raijun-refuge
+    Title: Silent Coil Sanctuary
+    Position: {x: 0.5201606, y: 0.61739916}
+    FieldPosition: {x: 0.5201606, y: 0.61739916}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds: []
+    AllowReplay: 1
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    EventId: stormforge-reach/secret-raijun-refuge
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Level: 1
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1.65
+    Legendary: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper

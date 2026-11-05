@@ -1,0 +1,414 @@
+fileFormatVersion: 2
+guid: 5ca3908008e2923419f603a75e07693c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7325271170006749764
+    second: stormforge-reach-kit_0
+  - first:
+      213: 1091738630641333377
+    second: stormforge-reach-kit_1
+  - first:
+      213: -8343776027572347931
+    second: stormforge-reach-kit_2
+  - first:
+      213: -1512758277562107114
+    second: stormforge-reach-kit_3
+  - first:
+      213: -3605751755412129494
+    second: stormforge-reach-kit_4
+  - first:
+      213: 172980436733785155
+    second: stormforge-reach-kit_5
+  - first:
+      213: -612127528282822519
+    second: stormforge-reach-kit_6
+  - first:
+      213: -9147646157332171576
+    second: stormforge-reach-kit_7
+  - first:
+      213: 3964073045944809077
+    second: stormforge-reach-kit_8
+  - first:
+      213: -5583281609396083662
+    second: stormforge-reach-kit_9
+  - first:
+      213: 3113451288114076670
+    second: stormforge-reach-kit_10
+  - first:
+      213: 2921381094320478321
+    second: stormforge-reach-kit_11
+  - first:
+      213: 1823635911128126160
+    second: stormforge-reach-kit_12
+  - first:
+      213: -1273821574367710074
+    second: stormforge-reach-kit_13
+  - first:
+      213: -7248558769604285674
+    second: stormforge-reach-kit_14
+  - first:
+      213: -3351947590471151428
+    second: stormforge-reach-kit_15
+  - first:
+      213: 9162230695649784192
+    second: stormforge-reach-kit_16
+  - first:
+      213: 8770191884539820782
+    second: stormforge-reach-kit_17
+  - first:
+      213: 4771128014262183396
+    second: stormforge-reach-kit_18
+  - first:
+      213: -5040977496000080219
+    second: stormforge-reach-kit_19
+  - first:
+      213: 7971848235658817896
+    second: stormforge-reach-kit_20
+  - first:
+      213: 485737825158580178
+    second: stormforge-reach-kit_21
+  - first:
+      213: -7544510902352525699
+    second: stormforge-reach-kit_22
+  - first:
+      213: 4883064617041299404
+    second: stormforge-reach-kit_23
+  - first:
+      213: 8660651758625661895
+    second: stormforge-reach-kit_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 625
+        width: 377
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d061f310c9ca6fa48968ecfdd3b96d6f
+      internalID: 1259629736
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 568
+        width: 359
+        height: 369
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddf8f2fd80f508b478d054626512fbb1
+      internalID: 1310256612
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 535
+        width: 303
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d87a6de6256919e44863475ac69351df
+      internalID: 1367378579
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 576
+        width: 351
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81be96fcd643ff24aa525b68f40006cd
+      internalID: 1696566512
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 11
+        width: 281
+        height: 481
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01590067a51f6ce49b8e09dd78b92875
+      internalID: -994405256
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 11
+        width: 324
+        height: 491
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75b23439cfe9d084891ce30f7bbc4846
+      internalID: 1037208992
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 11
+        width: 364
+        height: 482
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95f07c866b162794aa47326ea7f89e3e
+      internalID: 1646375139
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 11
+        width: 378
+        height: 491
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec4d9c58121fba46b2dd533dcd9346b
+      internalID: 888004140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: a6529bbf228ac9c48bc4782849f07d0c
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: 1696566512
+      Landmark: 1367378579
+      NpcChibi: -994405256
+      NpcPortrait: 1646375139
+      Platform: 1259629736
+      Terrain: 1310256612
+      TrainerChibi: 1037208992
+      TrainerPortrait: 888004140
+      stormforge-reach-kit_0: 7325271170006749764
+      stormforge-reach-kit_1: 1091738630641333377
+      stormforge-reach-kit_10: 3113451288114076670
+      stormforge-reach-kit_11: 2921381094320478321
+      stormforge-reach-kit_12: 1823635911128126160
+      stormforge-reach-kit_13: -1273821574367710074
+      stormforge-reach-kit_14: -7248558769604285674
+      stormforge-reach-kit_15: -3351947590471151428
+      stormforge-reach-kit_16: 9162230695649784192
+      stormforge-reach-kit_17: 8770191884539820782
+      stormforge-reach-kit_18: 4771128014262183396
+      stormforge-reach-kit_19: -5040977496000080219
+      stormforge-reach-kit_2: -8343776027572347931
+      stormforge-reach-kit_20: 7971848235658817896
+      stormforge-reach-kit_21: 485737825158580178
+      stormforge-reach-kit_22: -7544510902352525699
+      stormforge-reach-kit_23: 4883064617041299404
+      stormforge-reach-kit_24: 8660651758625661895
+      stormforge-reach-kit_3: -1512758277562107114
+      stormforge-reach-kit_4: -3605751755412129494
+      stormforge-reach-kit_5: 172980436733785155
+      stormforge-reach-kit_6: -612127528282822519
+      stormforge-reach-kit_7: -9147646157332171576
+      stormforge-reach-kit_8: 3964073045944809077
+      stormforge-reach-kit_9: -5583281609396083662
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -150,6 +150,38 @@
           "source": "exec-bf4666a0-682e-4e4f-8bb1-248566868213.png"
         }
       ]
+    },
+    {
+      "id": "stormforge-reach",
+      "theme": "fantasy thunder citadel, indigo storm clouds, copper lightning pylons, rain-slick slate mountains, electric blue crystal conductors and suspended bronze tram bridges",
+      "guide": "Iona, adult woman warm brown skin violet long braid, amber eyes, navy engineer coat, copper goggles and cyan scarf",
+      "trainer": "Voss, adult man pale skin black undercut with cobalt streak, indigo relay striker jacket, copper shoulder guards and cyan belt",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Stormforge Reach/stormforge-reach-environment.png",
+          "sha256": "4e34686c2d98f626a41fb18a55f1458624a8abfea3b3b7f712ccf1a6c26a979c",
+          "generator": "image_gen",
+          "source": "exec-42494ffb-c4ad-4f32-b55e-71186f9397ad.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Stormforge Reach/stormforge-reach-far.png",
+          "sha256": "c8cb3040395c4143c7661614309cbba0e6282ff4df0eb4840af240f15e53d984",
+          "generator": "image_gen",
+          "source": "exec-231491eb-47a4-44c3-bf2f-1331a8f2fdfb.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Stormforge Reach/stormforge-reach-kit.png",
+          "sha256": "063ae547dfc7fa6f3177f29adde3471c840182b7555e9dff4a6b3b6905c9f9da",
+          "generator": "image_gen",
+          "source": "exec-71263696-b6ae-4110-a07e-a626eeed1c4f.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Stormforge Reach/stormforge-reach-cast.png",
+          "sha256": "662cc85881914e36d84577ebecaa45daeb6175b9a10d6d30e32d03c33d6a8488",
+          "generator": "image_gen",
+          "source": "exec-33612d05-9097-4b55-bbb2-13e662bd4c89.png"
+        }
+      ]
     }
   ],
   "far_layout": {
