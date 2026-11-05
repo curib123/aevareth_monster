@@ -43,6 +43,10 @@ MonoBehaviour:
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - keeper
+    - exploration-cache-2
+    - exploration-cache-3
+    - exploration-cache-4
+    - roaming-wild-1
     AllowReplay: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
@@ -163,6 +167,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - adv-keepers-history-resolution
     - adv-companion-memory-evidence
+    - roaming-wild-2
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -328,6 +333,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     - adv-dream-sequence-resolution
     - adv-unwritten-letter-evidence
+    - roaming-wild-3
+    - roaming-wild-4
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -1507,7 +1514,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
-    RandomTreasureRewards: {fileID: 0}
+    RandomTreasureRewards: {fileID: 11400000, guid: f817c6ccc74fe9f4e8b21884e1d0488a, type: 2}
     EventId: astral-reverie/treasure-cache
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -6167,7 +6174,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: 
     Portrait: {fileID: 0}
-    Dialogue: 
+    Dialogue: A missing star completes the highest constellation.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
@@ -6177,8 +6184,264 @@ MonoBehaviour:
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
-    CaptureResistance: 1.65
+    CaptureResistance: 3
     Legendary: 1
+  - Id: exploration-cache-2
+    Title: Astral Reverie Cache 2
+    Position: {x: 0.2603613, y: 0.13516746}
+    FieldPosition: {x: 0.2603613, y: 0.13516746}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: f817c6ccc74fe9f4e8b21884e1d0488a, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-3
+    Title: Astral Reverie Cache 3
+    Position: {x: 0.2603613, y: 0.13516746}
+    FieldPosition: {x: 0.2603613, y: 0.13516746}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: f817c6ccc74fe9f4e8b21884e1d0488a, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: exploration-cache-4
+    Title: Astral Reverie Cache 4
+    Position: {x: 0.2603613, y: 0.13516746}
+    FieldPosition: {x: 0.2603613, y: 0.13516746}
+    Trigger: 5
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 1
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 11400000, guid: f817c6ccc74fe9f4e8b21884e1d0488a, type: 2}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-1
+    Title: Lunabun Habitat
+    Position: {x: 0.2603613, y: 0.13516746}
+    FieldPosition: {x: 0.2603613, y: 0.13516746}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - arrival
+    NeighborNodeIds:
+    - arrival
+    AllowReplay: 1
+    RewardCoins: 39
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-2
+    Title: Mistfoal Habitat
+    Position: {x: 0.5017848, y: 0.3143343}
+    FieldPosition: {x: 0.5017848, y: 0.3143343}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-meadow
+    NeighborNodeIds:
+    - wild-meadow
+    AllowReplay: 1
+    RewardCoins: 39
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Level: 93
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-3
+    Title: Orblet Habitat
+    Position: {x: 0.2824218, y: 0.60669965}
+    FieldPosition: {x: 0.2824218, y: 0.60669965}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 39
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Level: 97
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-4
+    Title: Riddlekit Habitat
+    Position: {x: 0.2824218, y: 0.60669965}
+    FieldPosition: {x: 0.2824218, y: 0.60669965}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 39
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Level: 97
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper
