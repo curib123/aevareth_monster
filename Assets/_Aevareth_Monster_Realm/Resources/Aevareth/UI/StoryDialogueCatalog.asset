@@ -15042,8 +15042,8 @@ MonoBehaviour:
         ledger.
   - Key: activity/venomfen-marsh-act-clinic-samples-action/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A witness calls the healer''s clear source proof that the clinic imagined
         the harm. The corroded rinse ring shows how the remedy could change after
@@ -15056,8 +15056,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/venomfen-marsh-act-clinic-samples-action/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The healer opens the reference with an independent witness and preserves
         its seal. Its clear measured sample becomes evidence rather than a demand
@@ -15065,8 +15065,8 @@ MonoBehaviour:
         the other community's right to be heard.
   - Key: activity/venomfen-marsh-act-clinic-samples-action/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic attendant finds the same ring in bottles rinsed at the tap.
         Their transfer record identifies a shared step after the remedy left the
@@ -15074,8 +15074,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/venomfen-marsh-act-clinic-samples-approach/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A healer is accused after a prepared remedy turns bitter at the clinic.
         The healer''s sealed reference sample is clear, while the clinic''s bottle
@@ -15087,24 +15087,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/venomfen-marsh-act-clinic-samples-approach/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The healer opens the reference with an independent witness and preserves
         its seal. Its clear measured sample becomes evidence rather than a demand
         to trust a professional title.
   - Key: activity/venomfen-marsh-act-clinic-samples-approach/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic attendant finds the same ring in bottles rinsed at the tap.
         Their transfer record identifies a shared step after the remedy left the
         healer.
   - Key: activity/venomfen-marsh-act-clinic-samples-balance/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The tap is repaired, but the clinic wants to discard its earlier receiving
         samples to protect its reputation. What must remain for a fair finding?
@@ -15115,15 +15115,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-balance/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/venomfen-marsh-act-clinic-samples-balance/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A corrected system still has a history people must be able to inspect.
         Destroying the samples would erase how the conclusion was reached. Return
@@ -15131,23 +15131,23 @@ MonoBehaviour:
         if its protection disappears for the next person who uses it.
   - Key: activity/venomfen-marsh-act-clinic-samples-balance/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A corrected system still has a history people must be able to inspect.
         Destroying the samples would erase how the conclusion was reached.
   - Key: activity/venomfen-marsh-act-clinic-samples-balance/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Preserve the damaged samples with the repair and comparison record. The
         practical protection remains in place after the first success; a second keeper
         can now test your response to a changed tactical pattern.
   - Key: activity/venomfen-marsh-act-clinic-samples-conclusion/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The remedy can reach patients through a repaired chain. Decide whether
         the healer and clinic should teach the case publicly or preserve a shared
@@ -15156,24 +15156,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/venomfen-marsh-act-clinic-samples-conclusion/response/paired
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use an independent witness for the equal-dilution comparison. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/venomfen-marsh-act-clinic-samples-conclusion/response/public
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clean source and a contaminated receiving bottle can both be real.
         Preserve the damaged samples with the repair and comparison record. The community
         preserves the complete evidence and its chosen public resolution.
   - Key: activity/venomfen-marsh-act-clinic-samples-dispute/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A witness calls the healer''s clear source proof that the clinic imagined
         the harm. The corroded rinse ring shows how the remedy could change after
@@ -15184,16 +15184,16 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-dispute/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/venomfen-marsh-act-clinic-samples-dispute/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The transfer step connects the two observations. Neither endpoint cancels
         the need to inspect the chain. Compare the original witness with the independent
@@ -15201,23 +15201,23 @@ MonoBehaviour:
         act's earlier journal entries.
   - Key: activity/venomfen-marsh-act-clinic-samples-dispute/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The transfer step connects the two observations. Neither endpoint cancels
         the need to inspect the chain.
   - Key: activity/venomfen-marsh-act-clinic-samples-dispute/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clean source and a contaminated receiving bottle can both be real.
         The hearing must now respond to what the evidence establishes instead of
         repeating the original accusation.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-1/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An older clinic note requires an attendant from outside the disputed
         batch to witness comparisons. Independence was part of the procedure, not
@@ -15225,8 +15225,8 @@ MonoBehaviour:
         act's first conclusion must be preserved; inspect it before the final hearing.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-1/response/inspect
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'An older clinic note requires an attendant from outside the disputed
         batch to witness comparisons. Independence was part of the procedure, not
@@ -15234,8 +15234,8 @@ MonoBehaviour:
         Use an independent witness for the equal-dilution comparison.'
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-2/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'An older clinic note requires an attendant from outside the disputed
         batch to witness comparisons. Independence was part of the procedure, not
@@ -15247,15 +15247,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-2/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Unequal dilution can create a misleading difference. The book follows
         the chain rather than trusting only the first or last bottle.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-2/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. Unequal dilution can create
@@ -15263,22 +15263,22 @@ MonoBehaviour:
         only the first or last bottle.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-2/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-2/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use an independent witness for the equal-dilution comparison. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-3/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A comparison uses one clean glass and one glass rinsed at the suspect
         tap. The sample book specifies identical clean containers before equal dilution
@@ -15287,24 +15287,24 @@ MonoBehaviour:
         specific result for the next mechanism.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-3/response/independent
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use an independent witness for the equal-dilution comparison. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-3/response/witnesses
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clean source and a contaminated receiving bottle can both be real.
         The original witnesses present the correction with the margin preserved beside
         their account.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-4/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which preparation makes the sample comparison test the remedy rather
         than the container?
@@ -15314,15 +15314,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-4/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-4/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Equal dilution does not remove a second differing condition. Identical
         clean containers isolate the comparison. The specific inspection was recorded
@@ -15330,23 +15330,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-4/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Equal dilution does not remove a second differing condition. Identical
         clean containers isolate the comparison.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-4/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use identical clean containers for both samples. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-5/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clinic reference label records the preparation date, but its copy omits
         the receiving container and dilution. Two different receiving tests now appear
@@ -15355,23 +15355,23 @@ MonoBehaviour:
         alternate refuge, preserving the inspection result for the next test.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-5/response/alternate
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use an independent witness for the equal-dilution comparison. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-5/response/supervised
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Preserve the damaged samples with the repair and comparison record. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-6/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which information should remain with each sample''s result?
 
@@ -15381,15 +15381,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-6/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-6/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A result belongs to a complete tested chain. Omitting container and dilution
         hides differences the case already established. The specific inspection was
@@ -15397,23 +15397,23 @@ MonoBehaviour:
         conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-6/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A result belongs to a complete tested chain. Omitting container and dilution
         hides differences the case already established.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-6/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Keep source, container, dilution and receiving date together. The new
         inspection now has a tested consequence in the repair, and its result remains
         available for independent checking.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-7/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A healed patient reports a bad reaction to one prepared leaf despite
         the corrected water chain. Tavi's notes distinguish individual response from
@@ -15423,23 +15423,23 @@ MonoBehaviour:
         available for independent review.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-7/response/annotated
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use an independent witness for the equal-dilution comparison. The original
         survives with a traceable explanation of what its evidence did and did not
         establish.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-7/response/paired
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clean source and a contaminated receiving bottle can both be real.
         Both positions remain visible, with the evidence that distinguishes them.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-8/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which conclusion fits a single differing response after shared-chain
         tests are clear?
@@ -15449,15 +15449,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-8/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-8/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A shared test and an individual experience have different scopes. Neither
         should be used to erase the other. The specific inspection was recorded at
@@ -15465,23 +15465,23 @@ MonoBehaviour:
         choosing another arrangement.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-8/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A shared test and an individual experience have different scopes. Neither
         should be used to erase the other.
   - Key: activity/venomfen-marsh-act-clinic-samples-extension-8/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Investigate the individual's response without dismissing it or blaming
         every bottle. The new inspection now has a tested consequence in the repair,
         and its result remains available for independent checking.
   - Key: activity/venomfen-marsh-act-clinic-samples-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The test bench has source, transfer and receiving samples. Use the sample
         book to compare equal dilutions before deciding where the remedy changed.
@@ -15492,15 +15492,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-clinic-samples-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/venomfen-marsh-act-clinic-samples-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Unequal dilution can create a misleading difference. The book follows
         the chain rather than trusting only the first or last bottle. The independent
@@ -15508,31 +15508,31 @@ MonoBehaviour:
         forcing the mechanism cannot supply missing evidence.
   - Key: activity/venomfen-marsh-act-clinic-samples-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Unequal dilution can create a misleading difference. The book follows
         the chain rather than trusting only the first or last bottle.
   - Key: activity/venomfen-marsh-act-clinic-samples-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare equally measured source, transfer and receiving samples. The
         mechanism now follows the recorded condition; a keeper's practical trial
         can test that it remains safe under pressure.
   - Key: activity/venomfen-marsh-act-clinic-samples-record/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The sample book requires a source sample, a transfer record and a receiving
         sample. A clean sealed source does not establish that every later container
         stayed clean, and every comparison must use the same measured dilution.
   - Key: activity/venomfen-marsh-act-clinic-samples-record/response/inspect
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The sample book requires a source sample, a transfer record and a receiving
         sample. A clean sealed source does not establish that every later container
@@ -15541,46 +15541,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/venomfen-marsh-act-clinic-samples-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-act-clinic-samples-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-act-clinic-samples-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-act-clinic-samples-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-act-clinic-samples-witness/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A healer is accused after a prepared remedy turns bitter at the clinic.
         The healer's sealed reference sample is clear, while the clinic's bottle
         carries a faint ring matching its corroded rinse tap.
   - Key: activity/venomfen-marsh-act-clinic-samples-witness/response/listen
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A healer is accused after a prepared remedy turns bitter at the clinic.
         The healer's sealed reference sample is clear, while the clinic's bottle
@@ -15589,8 +15589,8 @@ MonoBehaviour:
         case.
   - Key: activity/venomfen-marsh-act-research-drain-action/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A village speaker wants every station channel sealed because one pocket
         is stagnant. The clear upstream sample and collapsed gate identify a repairable
@@ -15603,8 +15603,8 @@ MonoBehaviour:
         title or a stronger companion cannot replace that evidence.'
   - Key: activity/venomfen-marsh-act-research-drain-action/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The board keeper preserves the tested circle beside the abandoned broken
         line. The two routes can be compared without reviving an unsafe experiment.
@@ -15612,8 +15612,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/venomfen-marsh-act-research-drain-action/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The upstream survey finds clear water before a collapsed return gate.
         Its result narrows the cause to the shared drain rather than every plant
@@ -15621,8 +15621,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/venomfen-marsh-act-research-drain-approach/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The fen''s research station is blamed for every bitter pool, but its
         closed drain points toward a single stagnant pocket. A surviving channel
@@ -15634,23 +15634,23 @@ MonoBehaviour:
         their evidence determines the assistance you can later use.'
   - Key: activity/venomfen-marsh-act-research-drain-approach/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The board keeper preserves the tested circle beside the abandoned broken
         line. The two routes can be compared without reviving an unsafe experiment.
   - Key: activity/venomfen-marsh-act-research-drain-approach/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The upstream survey finds clear water before a collapsed return gate.
         Its result narrows the cause to the shared drain rather than every plant
         below it.
   - Key: activity/venomfen-marsh-act-research-drain-balance/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The reed filter clears the return, but its easy outlet points toward
         a drinking pool. Which original restriction must determine the final connection?
@@ -15661,15 +15661,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-balance/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/venomfen-marsh-act-research-drain-balance/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Filtering is one protection, not permission to ignore where a research
         return ends. The station key preserves both conditions. Return to the independent
@@ -15677,23 +15677,23 @@ MonoBehaviour:
         disappears for the next person who uses it.
   - Key: activity/venomfen-marsh-act-research-drain-balance/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Filtering is one protection, not permission to ignore where a research
         return ends. The station key preserves both conditions.
   - Key: activity/venomfen-marsh-act-research-drain-balance/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Route the return away from the occupied drinking pool. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/venomfen-marsh-act-research-drain-conclusion/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The research channel can serve the fen with a visible distinction between
         test and evidence. Decide whether its board should be staffed by station
@@ -15702,24 +15702,24 @@ MonoBehaviour:
         are all recorded; choose who will carry that work after your party leaves.
   - Key: activity/venomfen-marsh-act-research-drain-conclusion/response/paired
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Credit the villagers' refusal in the tested return's history. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/venomfen-marsh-act-research-drain-conclusion/response/public
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The collapsed tested return explains the stagnant pocket. Route the return
         away from the occupied drinking pool. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/venomfen-marsh-act-research-drain-dispute/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A village speaker wants every station channel sealed because one pocket
         is stagnant. The clear upstream sample and collapsed gate identify a repairable
@@ -15730,16 +15730,16 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-dispute/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/venomfen-marsh-act-research-drain-dispute/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A broad accusation cannot replace the measured upstream and downstream
         difference. Repair the identified route and test again. Compare the original
@@ -15747,23 +15747,23 @@ MonoBehaviour:
         Both are preserved in the act's earlier journal entries.
   - Key: activity/venomfen-marsh-act-research-drain-dispute/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A broad accusation cannot replace the measured upstream and downstream
         difference. Repair the identified route and test again.
   - Key: activity/venomfen-marsh-act-research-drain-dispute/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The collapsed tested return explains the stagnant pocket. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/venomfen-marsh-act-research-drain-extension-1/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A station letter records villagers rejecting an unsafe trial while preserving
         the successful return. Their refusal helped create the tested route now needed
@@ -15771,8 +15771,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/venomfen-marsh-act-research-drain-extension-1/response/inspect
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A station letter records villagers rejecting an unsafe trial while preserving
         the successful return. Their refusal helped create the tested route now needed
@@ -15780,8 +15780,8 @@ MonoBehaviour:
         refusal in the tested return''s history.'
   - Key: activity/venomfen-marsh-act-research-drain-extension-2/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A station letter records villagers rejecting an unsafe trial while preserving
         the successful return. Their refusal helped create the tested route now needed
@@ -15793,15 +15793,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-extension-2/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An abandoned trial is not a tested shortcut. The key separates recorded
         failure from a verified return route.
   - Key: activity/venomfen-marsh-act-research-drain-extension-2/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. An abandoned trial is not
@@ -15809,22 +15809,22 @@ MonoBehaviour:
         route.
   - Key: activity/venomfen-marsh-act-research-drain-extension-2/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/venomfen-marsh-act-research-drain-extension-2/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Credit the villagers' refusal in the tested return's history. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/venomfen-marsh-act-research-drain-extension-3/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A harmless colored tracer placed upstream reaches the reed return but
         not the sealed experimental drain. The test key says a tracer records connection,
@@ -15833,23 +15833,23 @@ MonoBehaviour:
         its specific result for the next mechanism.
   - Key: activity/venomfen-marsh-act-research-drain-extension-3/response/independent
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Credit the villagers' refusal in the tested return's history. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/venomfen-marsh-act-research-drain-extension-3/response/witnesses
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The collapsed tested return explains the stagnant pocket. The original
         witnesses present the correction with the margin preserved beside their account.
   - Key: activity/venomfen-marsh-act-research-drain-extension-4/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'What does this tracer test establish about the reopened route?
 
@@ -15859,15 +15859,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-extension-4/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-research-drain-extension-4/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A test has a scope. Visible connection alone does not establish a remedy's
         preparation or safety. The specific inspection was recorded at the previous
@@ -15875,23 +15875,23 @@ MonoBehaviour:
         another arrangement.
   - Key: activity/venomfen-marsh-act-research-drain-extension-4/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A test has a scope. Visible connection alone does not establish a remedy's
         preparation or safety.
   - Key: activity/venomfen-marsh-act-research-drain-extension-4/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: It establishes the connected return path, not medicinal safety. The new
         inspection now has a tested consequence in the repair, and its result remains
         available for independent checking.
   - Key: activity/venomfen-marsh-act-research-drain-extension-5/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The tested return drains cleanly, but a maintenance map reverses its
         upstream and downstream arrows. Its observation posts are labeled by fixed
@@ -15900,23 +15900,23 @@ MonoBehaviour:
         marked alternate refuge, preserving the inspection result for the next test.
   - Key: activity/venomfen-marsh-act-research-drain-extension-5/response/alternate
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Credit the villagers' refusal in the tested return's history. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/venomfen-marsh-act-research-drain-extension-5/response/supervised
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Route the return away from the occupied drinking pool. Shared witnesses
         keep this condition available while the hearing is completed.
   - Key: activity/venomfen-marsh-act-research-drain-extension-6/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'How should the map be corrected so future inspectors compare the same
         locations?
@@ -15926,15 +15926,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-extension-6/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-research-drain-extension-6/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Fixed landmarks and actual flow test the drawing. Changing names to protect
         a copied error would conceal the route. The specific inspection was recorded
@@ -15942,23 +15942,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-research-drain-extension-6/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Fixed landmarks and actual flow test the drawing. Changing names to protect
         a copied error would conceal the route.
   - Key: activity/venomfen-marsh-act-research-drain-extension-6/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Align arrows with the fixed named docks and observed flow. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/venomfen-marsh-act-research-drain-extension-7/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The repaired return improves one pool while a separate spring remains
         bitter. Its sample lacks the tracer that reached the return pool, showing
@@ -15968,23 +15968,23 @@ MonoBehaviour:
         independent review.
   - Key: activity/venomfen-marsh-act-research-drain-extension-7/response/annotated
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Credit the villagers' refusal in the tested return's history. The original
         survives with a traceable explanation of what its evidence did and did not
         establish.
   - Key: activity/venomfen-marsh-act-research-drain-extension-7/response/paired
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The collapsed tested return explains the stagnant pocket. Both positions
         remain visible, with the evidence that distinguishes them.
   - Key: activity/venomfen-marsh-act-research-drain-extension-8/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'What should the investigators do before claiming the whole fen is repaired?
 
@@ -15994,15 +15994,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-extension-8/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-research-drain-extension-8/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The absent tracer distinguishes systems. A successful local repair does
         not establish the condition of an unconnected route. The specific inspection
@@ -16010,23 +16010,23 @@ MonoBehaviour:
         and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-research-drain-extension-8/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The absent tracer distinguishes systems. A successful local repair does
         not establish the condition of an unconnected route.
   - Key: activity/venomfen-marsh-act-research-drain-extension-8/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Trace and test the separate spring's own route. The new inspection now
         has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/venomfen-marsh-act-research-drain-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The station offers an intact-circle return and a broken-line experimental
         drain. Use the key to reopen the tested route through its reed filter before
@@ -16037,15 +16037,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-research-drain-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/venomfen-marsh-act-research-drain-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An abandoned trial is not a tested shortcut. The key separates recorded
         failure from a verified return route. The independent record remains available.
@@ -16053,31 +16053,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/venomfen-marsh-act-research-drain-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An abandoned trial is not a tested shortcut. The key separates recorded
         failure from a verified return route.
   - Key: activity/venomfen-marsh-act-research-drain-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use the intact-circle return and filter before the medicine bed. The
         mechanism now follows the recorded condition; a keeper's practical trial
         can test that it remains safe under pressure.
   - Key: activity/venomfen-marsh-act-research-drain-record/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The station key marks tested routes with an intact circle and abandoned
         trials with a broken line. The clean return requires a reed filter before
         the medicine bed, and neither route may empty into an occupied drinking pool.
   - Key: activity/venomfen-marsh-act-research-drain-record/response/inspect
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The station key marks tested routes with an intact circle and abandoned
         trials with a broken line. The clean return requires a reed filter before
@@ -16086,46 +16086,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/venomfen-marsh-act-research-drain-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-act-research-drain-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-act-research-drain-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-act-research-drain-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-act-research-drain-witness/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The fen's research station is blamed for every bitter pool, but its closed
         drain points toward a single stagnant pocket. A surviving channel board distinguishes
         experiments from a tested clean-water return.
   - Key: activity/venomfen-marsh-act-research-drain-witness/response/listen
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The fen's research station is blamed for every bitter pool, but its closed
         drain points toward a single stagnant pocket. A surviving channel board distinguishes
@@ -16133,8 +16133,8 @@ MonoBehaviour:
         its source; compare it with the independent record before deciding the case.
   - Key: activity/venomfen-marsh-act-spore-foundation-action/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The village wants to cut every glowcap root because some damaged supports
         carry fungi. The healthy rooted channel shows why association alone does
@@ -16147,8 +16147,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/venomfen-marsh-act-spore-foundation-action/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The rooted supports reveal healthy glowcaps sharing the clear channel.
         Their condition separates a living partnership from the pressure introduced
@@ -16156,8 +16156,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/venomfen-marsh-act-spore-foundation-action/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The builders preserve their fill plan and admit the channel was treated
         as unused space. Their account gives the repair a traceable cause without
@@ -16165,8 +16165,8 @@ MonoBehaviour:
         the other community's right to be heard.
   - Key: activity/venomfen-marsh-act-spore-foundation-approach/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'A reed village leans after stone was packed beneath its flexible platforms.
         A builder blames glowcap roots, but the oldest rooted supports remain straight
@@ -16178,24 +16178,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/venomfen-marsh-act-spore-foundation-approach/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The rooted supports reveal healthy glowcaps sharing the clear channel.
         Their condition separates a living partnership from the pressure introduced
         beside it.
   - Key: activity/venomfen-marsh-act-spore-foundation-approach/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The builders preserve their fill plan and admit the channel was treated
         as unused space. Their account gives the repair a traceable cause without
         making a person the only lesson.
   - Key: activity/venomfen-marsh-act-spore-foundation-balance/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The channel is open, but a new storage rack would again narrow it under
         the platform. Which maintenance rule preserves the repaired foundation?
@@ -16206,15 +16206,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-balance/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/venomfen-marsh-act-spore-foundation-balance/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A temporary use can recreate the same pressure. The foundation's movement
         path is not spare space to fill later. Return to the independent record's
@@ -16222,23 +16222,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/venomfen-marsh-act-spore-foundation-balance/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A temporary use can recreate the same pressure. The foundation's movement
         path is not spare space to fill later.
   - Key: activity/venomfen-marsh-act-spore-foundation-balance/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Keep the relief channel clear under occupied and storage platforms. The
         practical protection remains in place after the first success; a second keeper
         can now test your response to a changed tactical pattern.
   - Key: activity/venomfen-marsh-act-spore-foundation-conclusion/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The village can stand by moving with its wetland again. Decide whether
         its foundation lesson should be taught by elders and builders together or
@@ -16247,24 +16247,24 @@ MonoBehaviour:
         that work after your party leaves.
   - Key: activity/venomfen-marsh-act-spore-foundation-conclusion/response/paired
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use the bending model to test changes before loading homes. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/venomfen-marsh-act-spore-foundation-conclusion/response/public
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Pressure from blocked relief paths explains the tilted supports. Keep
         the relief channel clear under occupied and storage platforms. The community
         preserves the complete evidence and its chosen public resolution.
   - Key: activity/venomfen-marsh-act-spore-foundation-dispute/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The village wants to cut every glowcap root because some damaged supports
         carry fungi. The healthy rooted channel shows why association alone does
@@ -16275,16 +16275,16 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-dispute/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/venomfen-marsh-act-spore-foundation-dispute/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare healthy and damaged sites, not merely which life is present.
         The blocked channel changes the pressure both sites receive. Compare the
@@ -16292,23 +16292,23 @@ MonoBehaviour:
         accusation. Both are preserved in the act's earlier journal entries.
   - Key: activity/venomfen-marsh-act-spore-foundation-dispute/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare healthy and damaged sites, not merely which life is present.
         The blocked channel changes the pressure both sites receive.
   - Key: activity/venomfen-marsh-act-spore-foundation-dispute/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Pressure from blocked relief paths explains the tilted supports. The
         hearing must now respond to what the evidence establishes instead of repeating
         the original accusation.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-1/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An elder's model allows a small platform to bend while a rigid copy cracks.
         It was used to teach why care for the wetland belongs inside the village's
@@ -16316,8 +16316,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-1/response/inspect
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'An elder''s model allows a small platform to bend while a rigid copy
         cracks. It was used to teach why care for the wetland belongs inside the
@@ -16325,8 +16325,8 @@ MonoBehaviour:
         model to test changes before loading homes.'
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-2/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'An elder''s model allows a small platform to bend while a rigid copy
         cracks. It was used to teach why care for the wetland belongs inside the
@@ -16338,37 +16338,37 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-2/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: More stone can transfer more pressure into the homes. The plan makes
         controlled movement part of stability.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-2/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. More stone can transfer more
         pressure into the homes. The plan makes controlled movement part of stability.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-2/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-2/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use the bending model to test changes before loading homes. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-3/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The elder's small flexible model bends safely, but a builder scales up
         its platform without scaling its reed bundles. The original plan relates
@@ -16377,24 +16377,24 @@ MonoBehaviour:
         result for the next mechanism.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-3/response/independent
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use the bending model to test changes before loading homes. Independent
         keepers compare the old claim, witness and repaired condition without erasing
         their differences.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-3/response/witnesses
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Pressure from blocked relief paths explains the tilted supports. The
         original witnesses present the correction with the margin preserved beside
         their account.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-4/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which check is needed before treating the small model as proof the larger
         home is supported?
@@ -16404,15 +16404,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-4/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-4/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A model's behavior depends on scale and load. The plan links support
         capacity to the actual occupied platform. The specific inspection was recorded
@@ -16420,23 +16420,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-4/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A model's behavior depends on scale and load. The plan links support
         capacity to the actual occupied platform.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-4/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Match the support capacity to the larger occupied load. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-5/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A repaired channel carries water under the homes, but stored medicine
         crates narrow its inspection opening. The foundation rule requires both free
@@ -16446,23 +16446,23 @@ MonoBehaviour:
         the next test.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-5/response/alternate
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use the bending model to test changes before loading homes. The alternate
         refuge keeps the affected people safe while independent keepers verify the
         final record.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-5/response/supervised
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Keep the relief channel clear under occupied and storage platforms. Shared
         witnesses keep this condition available while the hearing is completed.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-6/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'What must change before the village can call the foundation maintainable?
 
@@ -16472,15 +16472,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-6/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-6/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Present flow is not the only condition. Future blockage must remain inspectable
         before it pressures occupied homes. The specific inspection was recorded
@@ -16488,23 +16488,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-6/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Present flow is not the only condition. Future blockage must remain inspectable
         before it pressures occupied homes.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-6/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Clear an inspection opening as well as the flowing channel. The new inspection
         now has a tested consequence in the repair, and its result remains available
         for independent checking.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-7/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An independent villager finds the reed channel narrowed again after storage
         moved overnight. The new maintenance rule names a role but not anyone who
@@ -16514,23 +16514,23 @@ MonoBehaviour:
         independent review.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-7/response/annotated
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Use the bending model to test changes before loading homes. The original
         survives with a traceable explanation of what its evidence did and did not
         establish.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-7/response/paired
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Pressure from blocked relief paths explains the tilted supports. Both
         positions remain visible, with the evidence that distinguishes them.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-8/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which addition makes the warning actionable without waiting for another
         damaged platform?
@@ -16540,15 +16540,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-8/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The specific inspection was recorded at the previous location. Compare
         its symbols, measurements and conditions before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-8/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A duty needs someone who can receive and act on evidence. The report
         should reach a named responder immediately. The specific inspection was recorded
@@ -16556,23 +16556,23 @@ MonoBehaviour:
         before choosing another arrangement.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-8/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A duty needs someone who can receive and act on evidence. The report
         should reach a named responder immediately.
   - Key: activity/venomfen-marsh-act-spore-foundation-extension-8/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Name reachable responders and preserve the inspection report. The new
         inspection now has a tested consequence in the repair, and its result remains
         available for independent checking.
   - Key: activity/venomfen-marsh-act-spore-foundation-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The foundation board offers rigid fill or flexible reeds with relief
         channels. Use the original plan to restore movement beneath the occupied
@@ -16583,15 +16583,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-act-spore-foundation-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/venomfen-marsh-act-spore-foundation-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: More stone can transfer more pressure into the homes. The plan makes
         controlled movement part of stability. The independent record remains available.
@@ -16599,31 +16599,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/venomfen-marsh-act-spore-foundation-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: More stone can transfer more pressure into the homes. The plan makes
         controlled movement part of stability.
   - Key: activity/venomfen-marsh-act-spore-foundation-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Remove the rigid fill and restore flexible reeds and open channels. The
         mechanism now follows the recorded condition; a keeper's practical trial
         can test that it remains safe under pressure.
   - Key: activity/venomfen-marsh-act-spore-foundation-record/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The foundation plan marks bending reed bundles as supports and open channels
         as relief paths. It warns that rigid fill moves water pressure into the occupied
         platform rather than making a flexible village stronger.
   - Key: activity/venomfen-marsh-act-spore-foundation-record/response/inspect
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The foundation plan marks bending reed bundles as supports and open channels
         as relief paths. It warns that rigid fill moves water pressure into the occupied
@@ -16631,46 +16631,46 @@ MonoBehaviour:
         conditions remain available in your journal for the mechanisms ahead.
   - Key: activity/venomfen-marsh-act-spore-foundation-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-act-spore-foundation-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-act-spore-foundation-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-act-spore-foundation-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-act-spore-foundation-witness/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A reed village leans after stone was packed beneath its flexible platforms.
         A builder blames glowcap roots, but the oldest rooted supports remain straight
         beside channels where water still passes freely.
   - Key: activity/venomfen-marsh-act-spore-foundation-witness/response/listen
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A reed village leans after stone was packed beneath its flexible platforms.
         A builder blames glowcap roots, but the oldest rooted supports remain straight
@@ -16679,23 +16679,23 @@ MonoBehaviour:
         case.
   - Key: activity/venomfen-marsh-apex-evidence-evidence/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A hunter blames an apex creature for missing fish, but an unbroken net
         blocks the spawning channel. The creature's tracks stop before the blockage.
   - Key: activity/venomfen-marsh-apex-evidence-evidence/response/preserve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A hunter blames an apex creature for missing fish, but an unbroken net
         blocks the spawning channel. The creature's tracks stop before the blockage.
         This observation is now recorded for the investigation.
   - Key: activity/venomfen-marsh-apex-evidence-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which change addresses the demonstrated cause of the missing fish?
 
@@ -16705,37 +16705,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-apex-evidence-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-apex-evidence-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The tracks show a visitor, while the net physically prevents the fish
         from returning. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-apex-evidence-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The tracks show a visitor, while the net physically prevents the fish
         from returning.
   - Key: activity/venomfen-marsh-apex-evidence-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Open the blocked spawning channel. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/venomfen-marsh-apex-evidence-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -16749,36 +16749,36 @@ MonoBehaviour:
         a shared observation station and teach the hunter a sustainable route.'
   - Key: activity/venomfen-marsh-apex-evidence-resolution/response/community
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Move the net to an open-water site and preserve the apex's quiet passage.
   - Key: activity/venomfen-marsh-apex-evidence-resolution/response/custodians
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Replace the net with a shared observation station and teach the hunter
         a sustainable route.
   - Key: activity/venomfen-marsh-apothecary-case-evidence/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clinic bottle contains residue absent from the apothecary's sealed
         batch. A supply note shows both passed through a corroded public tap.
   - Key: activity/venomfen-marsh-apothecary-case-evidence/response/preserve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A clinic bottle contains residue absent from the apothecary's sealed
         batch. A supply note shows both passed through a corroded public tap. This
         observation is now recorded for the investigation.
   - Key: activity/venomfen-marsh-apothecary-case-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which source should be tested before assigning blame?
 
@@ -16788,36 +16788,36 @@ MonoBehaviour:
         then try again.'
   - Key: activity/venomfen-marsh-apothecary-case-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-apothecary-case-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A sealed batch and altered bottle point to a shared step after preparation.
         Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-apothecary-case-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A sealed batch and altered bottle point to a shared step after preparation.
   - Key: activity/venomfen-marsh-apothecary-case-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The corroded public tap. The evidence supports this route; the investigation
         can reach a resolution.
   - Key: activity/venomfen-marsh-apothecary-case-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -16831,157 +16831,157 @@ MonoBehaviour:
         joint water-testing lesson and preserve the sealed sample as a reference.'
   - Key: activity/venomfen-marsh-apothecary-case-resolution/response/community
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Clear the apothecary publicly and repair the tap with the clinic and
         farmers together.
   - Key: activity/venomfen-marsh-apothecary-case-resolution/response/custodians
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Hold a joint water-testing lesson and preserve the sealed sample as a
         reference.
   - Key: activity/venomfen-marsh-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-fungal-partners-evidence/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Glowcaps flourish where old roots touch clean water, but die in the channel's
         stagnant pocket. The roots remain healthy beside surviving caps.
   - Key: activity/venomfen-marsh-fungal-partners-evidence/response/preserve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Glowcaps flourish where old roots touch clean water, but die in the channel's
         stagnant pocket. The roots remain healthy beside surviving caps. This observation
         is now recorded for the investigation.
   - Key: activity/venomfen-marsh-fungal-partners-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'What relationship fits the paired surviving roots and caps?
 
@@ -16991,37 +16991,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-fungal-partners-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-fungal-partners-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Removing all fungi would destroy the healthy pair. Compare the water
         around both sites. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-fungal-partners-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Removing all fungi would destroy the healthy pair. Compare the water
         around both sites.
   - Key: activity/venomfen-marsh-fungal-partners-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A partnership harmed by stagnant water. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/venomfen-marsh-fungal-partners-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -17035,36 +17035,36 @@ MonoBehaviour:
         small paired nursery while the original pocket recovers.'
   - Key: activity/venomfen-marsh-fungal-partners-resolution/response/community
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Restore the shared water pocket and mark a protected symbiosis plot.
   - Key: activity/venomfen-marsh-fungal-partners-resolution/response/custodians
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Help farmers transplant a small paired nursery while the original pocket
         recovers.
   - Key: activity/venomfen-marsh-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/venomfen-marsh-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/venomfen-marsh-legendary-invitation/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The Mire Spring offers a bitter leaf as poison or medicine. The field
         notes insist that its effect depends on understanding, preparation and balance.
@@ -17075,15 +17075,15 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-legendary-invitation/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/venomfen-marsh-legendary-invitation/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Destroying every bitter plant would remove part of the wetland's medicine.
         Follow the tested balance, not its frightening name. The guardian responds
@@ -17091,46 +17091,46 @@ MonoBehaviour:
         and try another invitation.
   - Key: activity/venomfen-marsh-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Destroying every bitter plant would remove part of the wetland's medicine.
         Follow the tested balance, not its frightening name.
   - Key: activity/venomfen-marsh-legendary-invitation/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/venomfen-marsh-legendary-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/venomfen-marsh-legendary-resolution/response/record
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Venomfen Marsh adds a living witness to its restored promise. The guardian's
         refuge remains part of the realm, not a prize removed from its history.
   - Key: activity/venomfen-marsh-legendary-trace/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of Medicine in the Living Fen. Trace the promise your journey restored, or
         inspect the keeper's surviving records if this road predates your new journal.
   - Key: activity/venomfen-marsh-legendary-trace/response/records
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: You record reed-filter, measured leaf, clean water. Tavi provides a reusable
         test tray; failed mixtures return their samples and reveal a clue. The keeper
@@ -17138,61 +17138,61 @@ MonoBehaviour:
         made.
   - Key: activity/venomfen-marsh-legendary-trace/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic records reveal the first day the water changed. Its marked
         sample proves that the remedy must remove residue before soothing symptoms.
         The hidden guardian recognizes the care recorded on that road.
   - Key: activity/venomfen-marsh-legendary-trace/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The channel survey exposes a blocked research drain. Its clean upstream
         sample proves that the farms are part of the remedy, not the source of blame.
         The hidden guardian recognizes the care recorded on that road.
   - Key: activity/venomfen-marsh-main-1/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: At a silent pool, Tavi's field notes compare a bitter leaf, a cleansing
         reed and clear water. The leaves soothe only after the reed removes stagnant
         residue. None of the notes ask for a rare drop or repeated harvest.
   - Key: activity/venomfen-marsh-main-1/response/record
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: You record reed-filter, measured leaf, clean water. Tavi provides a reusable
         test tray; failed mixtures return their samples and reveal a clue.
   - Key: activity/venomfen-marsh-main-2/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A village clinic blames the mushroom farmers, while the farmers point
         toward an abandoned research channel. Choose which evidence route to inspect
         first before asking either group to change its practice.
   - Key: activity/venomfen-marsh-main-2/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic records reveal the first day the water changed. Its marked
         sample proves that the remedy must remove residue before soothing symptoms.
   - Key: activity/venomfen-marsh-main-2/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The channel survey exposes a blocked research drain. Its clean upstream
         sample proves that the farms are part of the remedy, not the source of blame.
   - Key: activity/venomfen-marsh-main-3/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The test tray holds a cleansing reed, bitter leaf and clean water. What
         sequence follows Tavi''s notes without sealing contamination beneath medicine?
@@ -17203,60 +17203,60 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-main-3/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Adding water first spreads the residue. Clear the filter before balancing
         the remedy.
   - Key: activity/venomfen-marsh-main-3/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: More bitter leaf cannot remove trapped residue. The reed is the first
         step, not an optional garnish. Adding water first spreads the residue. Clear
         the filter before balancing the remedy.
   - Key: activity/venomfen-marsh-main-3/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: More bitter leaf cannot remove trapped residue. The reed is the first
         step, not an optional garnish.
   - Key: activity/venomfen-marsh-main-3/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The test pool clears and tiny wetland creatures return. You keep a proven
         recipe rather than consuming a unique quest ingredient.
   - Key: activity/venomfen-marsh-main-4/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Present the clinic's dated sample or the research channel survey. Use
         it to repair the drain and let farmers and healers share the restored pools.
   - Key: activity/venomfen-marsh-main-4/response/route-a
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic records reveal the first day the water changed. Its marked
         sample proves that the remedy must remove residue before soothing symptoms.
         The second community now receives the same care.
   - Key: activity/venomfen-marsh-main-4/response/route-b
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The channel survey exposes a blocked research drain. Its clean upstream
         sample proves that the farms are part of the remedy, not the source of blame.
         The first community now shares its aid with its neighbor.
   - Key: activity/venomfen-marsh-main-5/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The Mire Spring offers a bitter leaf as poison or medicine. The field
         notes insist that its effect depends on understanding, preparation and balance.
@@ -17267,15 +17267,15 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/venomfen-marsh-main-5/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/venomfen-marsh-main-5/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Destroying every bitter plant would remove part of the wetland's medicine.
         Follow the tested balance, not its frightening name. The evidence remains
@@ -17283,38 +17283,38 @@ MonoBehaviour:
         has been spent.
   - Key: activity/venomfen-marsh-main-5/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Destroying every bitter plant would remove part of the wetland's medicine.
         Follow the tested balance, not its frightening name.
   - Key: activity/venomfen-marsh-main-5/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The apothecaries and sporekeepers tend the same clear spring. Tavi names
         the restored drain in the journal so future suspicion can be tested against
         evidence.
   - Key: activity/venomfen-marsh-medicine-caravan-evidence/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A medicine crate bears a leaf symbol and a measured cup. A warning marks
         raw samples with a crossed cup; the road inspectors confused the two labels.
   - Key: activity/venomfen-marsh-medicine-caravan-evidence/response/preserve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A medicine crate bears a leaf symbol and a measured cup. A warning marks
         raw samples with a crossed cup; the road inspectors confused the two labels.
         This observation is now recorded for the investigation.
   - Key: activity/venomfen-marsh-medicine-caravan-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which label identifies prepared medicine rather than raw poison?
 
@@ -17324,36 +17324,36 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-medicine-caravan-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-medicine-caravan-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The crossed cup warns against use; the measured cup records preparation.
         Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-medicine-caravan-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The crossed cup warns against use; the measured cup records preparation.
   - Key: activity/venomfen-marsh-medicine-caravan-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The leaf beside the measured cup. The evidence supports this route; the
         investigation can reach a resolution.
   - Key: activity/venomfen-marsh-medicine-caravan-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -17368,38 +17368,38 @@ MonoBehaviour:
         escort.'
   - Key: activity/venomfen-marsh-medicine-caravan-resolution/response/community
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Escort the prepared medicine to the clinic and correct the inspectors'
         reference labels.
   - Key: activity/venomfen-marsh-medicine-caravan-resolution/response/custodians
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Train the inspectors beside the caravan so later shipments can pass without
         another escort.
   - Key: activity/venomfen-marsh-reed-village-evidence/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A stilt village tilts toward a sealed reed channel. Old plans show flexible
         reeds carrying water beneath it, while recent stone fill pushes against the
         supports.
   - Key: activity/venomfen-marsh-reed-village-evidence/response/preserve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A stilt village tilts toward a sealed reed channel. Old plans show flexible
         reeds carrying water beneath it, while recent stone fill pushes against the
         supports. This observation is now recorded for the investigation.
   - Key: activity/venomfen-marsh-reed-village-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which repair follows the original flexible foundation?
 
@@ -17409,37 +17409,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/venomfen-marsh-reed-village-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-reed-village-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Heavier stone adds pressure. The old design allowed water to pass rather
         than holding it back. Compare the recorded observation with the claim. You
         may review the evidence and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-reed-village-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Heavier stone adds pressure. The old design allowed water to pass rather
         than holding it back.
   - Key: activity/venomfen-marsh-reed-village-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Remove the fill and reopen the reed channel. The evidence supports this
         route; the investigation can reach a resolution.
   - Key: activity/venomfen-marsh-reed-village-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -17454,37 +17454,37 @@ MonoBehaviour:
         channel.'
   - Key: activity/venomfen-marsh-reed-village-resolution/response/community
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Restore the reed foundation with the village and leave the old plan at
         its public dock.
   - Key: activity/venomfen-marsh-reed-village-resolution/response/custodians
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Move the most fragile rooms to a new flexible platform while preserving
         the recovered channel.
   - Key: activity/venomfen-marsh-research-station-evidence/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A research ledger separates tested remedies with a circle from abandoned
         mixtures with a broken line. A warning page was filed under the wrong symbol.
   - Key: activity/venomfen-marsh-research-station-evidence/response/preserve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: A research ledger separates tested remedies with a circle from abandoned
         mixtures with a broken line. A warning page was filed under the wrong symbol.
         This observation is now recorded for the investigation.
   - Key: activity/venomfen-marsh-research-station-mechanism/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'Which record can be used to repair the old drain safely?
 
@@ -17494,37 +17494,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/venomfen-marsh-research-station-mechanism/response/force
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-research-station-mechanism/response/hint
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An abandoned mixture may have an impressive name; its broken-line symbol
         records that it failed. Compare the recorded observation with the claim.
         You may review the evidence and try again without losing an item or reward.
   - Key: activity/venomfen-marsh-research-station-mechanism/response/reverse
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: An abandoned mixture may have an impressive name; its broken-line symbol
         records that it failed.
   - Key: activity/venomfen-marsh-research-station-mechanism/response/solve
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The circled tested drain remedy. The evidence supports this route; the
         investigation can reach a resolution.
   - Key: activity/venomfen-marsh-research-station-resolution/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -17538,21 +17538,21 @@ MonoBehaviour:
         a staffed research archive and teach a safe public version.'
   - Key: activity/venomfen-marsh-research-station-resolution/response/community
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Publish the tested remedy with the abandoned recipes clearly annotated.
   - Key: activity/venomfen-marsh-research-station-resolution/response/custodians
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Keep the originals in a staffed research archive and teach a safe public
         version.
   - Key: activity/venomfen-marsh-route-a/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic records reveal the first day the water changed. Its marked
         sample proves that the remedy must remove residue before soothing symptoms.
@@ -17560,15 +17560,15 @@ MonoBehaviour:
         mechanism.
   - Key: activity/venomfen-marsh-route-a/response/witness
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The clinic records reveal the first day the water changed. Its marked
         sample proves that the remedy must remove residue before soothing symptoms.
   - Key: activity/venomfen-marsh-route-b/prompt
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The channel survey exposes a blocked research drain. Its clean upstream
         sample proves that the farms are part of the remedy, not the source of blame.
@@ -17576,8 +17576,8 @@ MonoBehaviour:
         mechanism.
   - Key: activity/venomfen-marsh-route-b/response/witness
     Lines:
-    - Speaker: Tavi
-      Portrait: {fileID: 0}
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: The channel survey exposes a blocked research drain. Its clean upstream
         sample proves that the farms are part of the remedy, not the source of blame.
@@ -21971,8 +21971,8 @@ MonoBehaviour:
       Text: The sigil answers your bond. Follow its light toward the next realm.
   - Key: node/venomfen-marsh/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Reed, Spore Trainer
+      Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Tavi invites a stronger, fair rematch built around A mixed tactical pattern
         changes priorities after healing. Reassess the enemy state instead of repeating
@@ -21998,8 +21998,8 @@ MonoBehaviour:
         every earned floor.
   - Key: node/venomfen-marsh/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Briar, Fenward Sentinel
+      Portrait: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of Medicine in the Living Fen. A
         guardian protects a heal with a defensive setup. Decide whether to interrupt
@@ -22016,48 +22016,48 @@ MonoBehaviour:
         without replacing its training.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Vela, Mire Tracker
+      Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Vela, Mire Tracker
+      Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Vela, Mire Tracker
+      Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
@@ -22072,7 +22072,7 @@ MonoBehaviour:
   - Key: node/venomfen-marsh/keeper/base
     Lines:
     - Speaker: Tavi, Fen Apothecary
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Our marsh gives both medicine and venom, but its healing pools have fallen
         silent. Follow the stilt paths, learn the sporekeepers' balance and seek
@@ -22080,7 +22080,7 @@ MonoBehaviour:
   - Key: node/venomfen-marsh/lorekeeper/base
     Lines:
     - Speaker: Tavi, Fen Apothecary
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Every bitter leaf can shelter another life when it is understood. The
         sporekeepers tended this balance together. Carry their remedy past the reed
@@ -22093,22 +22093,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/venomfen-marsh/sentinel/base
     Lines:
-    - Speaker: Fenward Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Briar, Fenward Sentinel
+      Portrait: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/venomfen-marsh/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Vela, Mire Tracker
+      Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/venomfen-marsh/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Venomfen Marsh
-      Portrait: {fileID: 0}
+    - Speaker: Moss, Fen Naturalist
+      Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22651,7 +22651,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Tavi, Fen Apothecary
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
     Expressions: []
   - Name: The Crown Guardian
     Portrait: {fileID: 0}
@@ -22781,4 +22781,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Sable, Dusk Trainer
     Portrait: {fileID: -1682304298, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Expressions: []
+  - Name: Vela, Mire Tracker
+    Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
+    Expressions: []
+  - Name: Moss, Fen Naturalist
+    Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
+  - Name: Fern, Clinic Neighbor
+    Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
+  - Name: Briar, Fenward Sentinel
+    Portrait: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
+  - Name: Reed, Spore Trainer
+    Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
     Expressions: []

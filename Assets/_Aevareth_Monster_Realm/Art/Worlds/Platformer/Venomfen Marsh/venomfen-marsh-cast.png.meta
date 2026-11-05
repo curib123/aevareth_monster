@@ -1,0 +1,402 @@
+fileFormatVersion: 2
+guid: 5a4b01b45fa17bf40a993519a4eb111d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2014380345401967218
+    second: venomfen-marsh-cast_0
+  - first:
+      213: 4663380304828607569
+    second: venomfen-marsh-cast_1
+  - first:
+      213: -7433527894542600265
+    second: venomfen-marsh-cast_2
+  - first:
+      213: -3013663165458625148
+    second: venomfen-marsh-cast_3
+  - first:
+      213: -5022894389645344469
+    second: venomfen-marsh-cast_4
+  - first:
+      213: 1435121130641763773
+    second: venomfen-marsh-cast_5
+  - first:
+      213: 6106235944975232380
+    second: venomfen-marsh-cast_6
+  - first:
+      213: 2157939876261839360
+    second: venomfen-marsh-cast_7
+  - first:
+      213: 6266486453975705974
+    second: venomfen-marsh-cast_8
+  - first:
+      213: -6487887671540301822
+    second: venomfen-marsh-cast_9
+  - first:
+      213: -466478966714264749
+    second: venomfen-marsh-cast_10
+  - first:
+      213: 4206313780886359382
+    second: venomfen-marsh-cast_11
+  - first:
+      213: -3827810162681242166
+    second: venomfen-marsh-cast_12
+  - first:
+      213: -8697019949649081357
+    second: venomfen-marsh-cast_13
+  - first:
+      213: -1337411515700081877
+    second: venomfen-marsh-cast_14
+  - first:
+      213: -4028654711462185587
+    second: venomfen-marsh-cast_15
+  - first:
+      213: 344392852909463376
+    second: venomfen-marsh-cast_16
+  - first:
+      213: -4960880512569841039
+    second: venomfen-marsh-cast_17
+  - first:
+      213: 242606928040658309
+    second: venomfen-marsh-cast_18
+  - first:
+      213: -2841198150690822837
+    second: venomfen-marsh-cast_19
+  - first:
+      213: 6717404187949923341
+    second: venomfen-marsh-cast_20
+  - first:
+      213: 1638822357130654878
+    second: venomfen-marsh-cast_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 565
+        width: 302
+        height: 448
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2946a3466305514f9d694c25ed0c006
+      internalID: 423776419
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 564
+        width: 281
+        height: 444
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dc57fc64a4ec704ea61e9ed6388a643
+      internalID: 1679657908
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 563
+        width: 311
+        height: 458
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0bc9bfe2e886e24196358a01707049c
+      internalID: 2049704480
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 564
+        width: 222
+        height: 458
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2aff3271ed249c4da59c9bd5161fb0f
+      internalID: -902203845
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 519
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2ac79fab5ab0404090b7b08eb3ef368
+      internalID: -95773093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 514
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93549e167b5e55940b5ea34275a51d45
+      internalID: 1044551173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 521
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad69eb5e2ccd785468f89f7dbf3d0bae
+      internalID: 386469093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 518
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83475bbfea56c9f44bd5d52b32c555bb
+      internalID: 1313073889
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: e05df941bed72fb4e9db328ddbe86be0
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: 423776419
+      SupportChibi2: 1679657908
+      SupportChibi3: 2049704480
+      SupportChibi4: -902203845
+      SupportPortrait1: -95773093
+      SupportPortrait2: 1044551173
+      SupportPortrait3: 386469093
+      SupportPortrait4: 1313073889
+      venomfen-marsh-cast_0: 2014380345401967218
+      venomfen-marsh-cast_1: 4663380304828607569
+      venomfen-marsh-cast_10: -466478966714264749
+      venomfen-marsh-cast_11: 4206313780886359382
+      venomfen-marsh-cast_12: -3827810162681242166
+      venomfen-marsh-cast_13: -8697019949649081357
+      venomfen-marsh-cast_14: -1337411515700081877
+      venomfen-marsh-cast_15: -4028654711462185587
+      venomfen-marsh-cast_16: 344392852909463376
+      venomfen-marsh-cast_17: -4960880512569841039
+      venomfen-marsh-cast_18: 242606928040658309
+      venomfen-marsh-cast_19: -2841198150690822837
+      venomfen-marsh-cast_2: -7433527894542600265
+      venomfen-marsh-cast_20: 6717404187949923341
+      venomfen-marsh-cast_21: 1638822357130654878
+      venomfen-marsh-cast_3: -3013663165458625148
+      venomfen-marsh-cast_4: -5022894389645344469
+      venomfen-marsh-cast_5: 1435121130641763773
+      venomfen-marsh-cast_6: 6106235944975232380
+      venomfen-marsh-cast_7: 2157939876261839360
+      venomfen-marsh-cast_8: 6266486453975705974
+      venomfen-marsh-cast_9: -6487887671540301822
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

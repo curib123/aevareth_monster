@@ -78,7 +78,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-keeper-path-brook-1
     Title: 'Medicine in the Living Fen: The Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: At a silent pool, Tavi's field notes compare a bitter leaf, a cleansing
       reed and clear water. The leaves soothe only after the reed removes stagnant
       residue. None of the notes ask for a rare drop or repeated harvest.
@@ -102,7 +102,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-keeper-path-brook-2
     Title: 'Medicine in the Living Fen: The First Road'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A village clinic blames the mushroom farmers, while the farmers point
       toward an abandoned research channel. Choose which evidence route to inspect
       first before asking either group to change its practice.
@@ -136,7 +136,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'Medicine in the Living Fen: The Mechanism'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The test tray holds a cleansing reed, bitter leaf and clean water. What
       sequence follows Tavi''s notes without sealing contamination beneath medicine?
 
@@ -188,7 +188,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-route-a
     Title: Inspect the clinic's water records
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The clinic records reveal the first day the water changed. Its marked
       sample proves that the remedy must remove residue before soothing symptoms.
       Investigate the route's evidence here before returning to resolve the shared
@@ -214,7 +214,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-route-b
     Title: Trace the farmers' research channel
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The channel survey exposes a blocked research drain. Its clean upstream
       sample proves that the farms are part of the remedy, not the source of blame.
       Investigate the route's evidence here before returning to resolve the shared
@@ -240,7 +240,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'Medicine in the Living Fen: The Shared Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: Present the clinic's dated sample or the research channel survey. Use
       it to repair the drain and let farmers and healers share the restored pools.
     QuestId: venomfen-marsh-promise
@@ -279,7 +279,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'Medicine in the Living Fen: The Last Promise'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The Mire Spring offers a bitter leaf as poison or medicine. The field
       notes insist that its effect depends on understanding, preparation and balance.
       Which response restores the spring?
@@ -338,7 +338,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -362,7 +362,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -386,7 +386,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -410,7 +410,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -434,7 +434,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -458,7 +458,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -482,7 +482,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-apothecary-case-evidence
     Title: 'The Accused Apothecary: Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A clinic bottle contains residue absent from the apothecary's sealed
       batch. A supply note shows both passed through a corroded public tap.
     QuestId: venomfen-marsh-apothecary-case
@@ -506,7 +506,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-apothecary-case-mechanism
     Title: 'The Accused Apothecary: Test the Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which source should be tested before assigning blame?
 
 
@@ -555,7 +555,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-apothecary-case-resolution
     Title: 'The Accused Apothecary: Your Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -599,7 +599,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-medicine-caravan-evidence
     Title: 'The Caravan''s Bitter Cargo: Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A medicine crate bears a leaf symbol and a measured cup. A warning marks
       raw samples with a crossed cup; the road inspectors confused the two labels.
     QuestId: venomfen-marsh-medicine-caravan
@@ -623,7 +623,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-medicine-caravan-mechanism
     Title: 'The Caravan''s Bitter Cargo: Test the Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which label identifies prepared medicine rather than raw poison?
 
 
@@ -672,7 +672,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-medicine-caravan-resolution
     Title: 'The Caravan''s Bitter Cargo: Your Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -716,7 +716,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-fungal-partners-evidence
     Title: 'The Root and the Glowcap: Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: Glowcaps flourish where old roots touch clean water, but die in the channel's
       stagnant pocket. The roots remain healthy beside surviving caps.
     QuestId: venomfen-marsh-fungal-partners
@@ -740,7 +740,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-fungal-partners-mechanism
     Title: 'The Root and the Glowcap: Test the Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'What relationship fits the paired surviving roots and caps?
 
 
@@ -790,7 +790,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-fungal-partners-resolution
     Title: 'The Root and the Glowcap: Your Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -832,7 +832,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-research-station-evidence
     Title: 'The Closed Research Ledger: Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A research ledger separates tested remedies with a circle from abandoned
       mixtures with a broken line. A warning page was filed under the wrong symbol.
     QuestId: venomfen-marsh-research-station
@@ -856,7 +856,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-research-station-mechanism
     Title: 'The Closed Research Ledger: Test the Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which record can be used to repair the old drain safely?
 
 
@@ -907,7 +907,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-research-station-resolution
     Title: 'The Closed Research Ledger: Your Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -949,7 +949,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-apex-evidence-evidence
     Title: 'The Hunter''s Empty Net: Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A hunter blames an apex creature for missing fish, but an unbroken net
       blocks the spawning channel. The creature's tracks stop before the blockage.
     QuestId: venomfen-marsh-apex-evidence
@@ -973,7 +973,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-apex-evidence-mechanism
     Title: 'The Hunter''s Empty Net: Test the Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which change addresses the demonstrated cause of the missing fish?
 
 
@@ -1023,7 +1023,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-apex-evidence-resolution
     Title: 'The Hunter''s Empty Net: Your Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1066,7 +1066,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-reed-village-evidence
     Title: 'The Village Above the Water: Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A stilt village tilts toward a sealed reed channel. Old plans show flexible
       reeds carrying water beneath it, while recent stone fill pushes against the
       supports.
@@ -1091,7 +1091,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-reed-village-mechanism
     Title: 'The Village Above the Water: Test the Evidence'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which repair follows the original flexible foundation?
 
 
@@ -1141,7 +1141,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-reed-village-resolution
     Title: 'The Village Above the Water: Your Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The investigation has established what happened. Choose how the people
       involved will preserve its result.
 
@@ -1185,7 +1185,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-legendary-trace
     Title: A New Trace in Venomfen Marsh
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
       of Medicine in the Living Fen. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
@@ -1232,7 +1232,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-legendary-invitation
     Title: An Invitation, Not a Claim
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The Mire Spring offers a bitter leaf as poison or medicine. The field
       notes insist that its effect depends on understanding, preparation and balance.
       Which response restores the spring?
@@ -1286,7 +1286,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-legendary-resolution
     Title: A Place for the Hidden Guardian
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The hidden guardian has accepted a bond. Record what its investigation
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
@@ -1315,7 +1315,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1340,7 +1340,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1365,7 +1365,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1390,7 +1390,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-concord-tower-09-camp
     Title: Tower 9 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1415,7 +1415,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-concord-tower-19-camp
     Title: Tower 19 Rest Landing
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -1440,7 +1440,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-witness
     Title: 'Act I: The Clinic''s Broken Chain: Hear the Witness'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A healer is accused after a prepared remedy turns bitter at the clinic.
       The healer's sealed reference sample is clear, while the clinic's bottle carries
       a faint ring matching its corroded rinse tap.
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-record
     Title: 'Act I: The Clinic''s Broken Chain: Inspect the Independent Record'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The sample book requires a source sample, a transfer record and a receiving
       sample. A clean sealed source does not establish that every later container
       stayed clean, and every comparison must use the same measured dilution.
@@ -1496,7 +1496,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-approach
     Title: 'Act I: The Clinic''s Broken Chain: Choose Your Investigation'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A healer is accused after a prepared remedy turns bitter at the clinic.
       The healer''s sealed reference sample is clear, while the clinic''s bottle
       carries a faint ring matching its corroded rinse tap.
@@ -1536,7 +1536,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
     Title: 'Act I: The Clinic''s Broken Chain: Restore the Working Mechanism'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The test bench has source, transfer and receiving samples. Use the sample
       book to compare equal dilutions before deciding where the remedy changed.
 
@@ -1589,7 +1589,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-dispute
     Title: 'Act I: The Clinic''s Broken Chain: Test the Contradiction'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A witness calls the healer''s clear source proof that the clinic imagined
       the harm. The corroded rinse ring shows how the remedy could change after leaving
       a valid source.
@@ -1644,7 +1644,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-action
     Title: 'Act I: The Clinic''s Broken Chain: Act on the Finding'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A witness calls the healer''s clear source proof that the clinic imagined
       the harm. The corroded rinse ring shows how the remedy could change after leaving
       a valid source.
@@ -1689,7 +1689,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-balance
     Title: 'Act I: The Clinic''s Broken Chain: Protect the Next Traveler'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The tap is repaired, but the clinic wants to discard its earlier receiving
       samples to protect its reputation. What must remain for a fair finding?
 
@@ -1742,7 +1742,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
     Title: 'Act I: The Clinic''s Broken Chain: The Overlooked Margin'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: An older clinic note requires an attendant from outside the disputed
       batch to witness comparisons. Independence was part of the procedure, not an
       insult to either professional. This independent margin changes how the act's
@@ -1771,7 +1771,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-2
     Title: 'Act I: The Clinic''s Broken Chain: Read the Margin''s Requirement'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'An older clinic note requires an attendant from outside the disputed
       batch to witness comparisons. Independence was part of the procedure, not an
       insult to either professional. Which requirement follows from the margin you
@@ -1825,7 +1825,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-3
     Title: 'Act I: The Clinic''s Broken Chain: Who Can Verify the Correction?'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A comparison uses one clean glass and one glass rinsed at the suspect
       tap. The sample book specifies identical clean containers before equal dilution
       can isolate the remedy's effect. Choose whether the affected witnesses or paired
@@ -1862,7 +1862,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-4
     Title: 'Independent Inspection: clinic samples'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which preparation makes the sample comparison test the remedy rather
       than the container?
 
@@ -1914,7 +1914,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-5
     Title: 'Act I: The Clinic''s Broken Chain: Care During the Repair'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A clinic reference label records the preparation date, but its copy omits
       the receiving container and dilution. Two different receiving tests now appear
       to be the same sample. People still need care while this newly observed condition
@@ -1950,7 +1950,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
     Title: 'Independent Inspection: clinic samples'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which information should remain with each sample''s result?
 
 
@@ -2002,7 +2002,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-7
     Title: 'Act I: The Clinic''s Broken Chain: Preserve an Honest Disagreement'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A healed patient reports a bad reaction to one prepared leaf despite
       the corrected water chain. Tavi's notes distinguish individual response from
       contamination shared by every bottle. The corrected hearing must preserve this
@@ -2039,7 +2039,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-8
     Title: 'Independent Inspection: clinic samples'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which conclusion fits a single differing response after shared-chain
       tests are clear?
 
@@ -2092,7 +2092,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-conclusion
     Title: 'Act I: The Clinic''s Broken Chain: The Lasting Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The remedy can reach patients through a repaired chain. Decide whether
       the healer and clinic should teach the case publicly or preserve a shared reference
       kit for future independent tests. The mechanism, witness, contradiction and
@@ -2129,7 +2129,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2154,7 +2154,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2179,7 +2179,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-witness
     Title: 'Act II: The Research Channel''s Return: Hear the Witness'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The fen's research station is blamed for every bitter pool, but its closed
       drain points toward a single stagnant pocket. A surviving channel board distinguishes
       experiments from a tested clean-water return.
@@ -2207,7 +2207,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-record
     Title: 'Act II: The Research Channel''s Return: Inspect the Independent Record'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The station key marks tested routes with an intact circle and abandoned
       trials with a broken line. The clean return requires a reed filter before the
       medicine bed, and neither route may empty into an occupied drinking pool.
@@ -2235,7 +2235,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-approach
     Title: 'Act II: The Research Channel''s Return: Choose Your Investigation'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The fen''s research station is blamed for every bitter pool, but its
       closed drain points toward a single stagnant pocket. A surviving channel board
       distinguishes experiments from a tested clean-water return.
@@ -2274,7 +2274,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-mechanism
     Title: 'Act II: The Research Channel''s Return: Restore the Working Mechanism'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The station offers an intact-circle return and a broken-line experimental
       drain. Use the key to reopen the tested route through its reed filter before
       the medicine bed.
@@ -2327,7 +2327,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-dispute
     Title: 'Act II: The Research Channel''s Return: Test the Contradiction'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A village speaker wants every station channel sealed because one pocket
       is stagnant. The clear upstream sample and collapsed gate identify a repairable
       return, not proof that all water movement is harmful.
@@ -2382,7 +2382,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-action
     Title: 'Act II: The Research Channel''s Return: Act on the Finding'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A village speaker wants every station channel sealed because one pocket
       is stagnant. The clear upstream sample and collapsed gate identify a repairable
       return, not proof that all water movement is harmful.
@@ -2427,7 +2427,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-balance
     Title: 'Act II: The Research Channel''s Return: Protect the Next Traveler'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The reed filter clears the return, but its easy outlet points toward
       a drinking pool. Which original restriction must determine the final connection?
 
@@ -2480,7 +2480,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-1
     Title: 'Act II: The Research Channel''s Return: The Overlooked Margin'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A station letter records villagers rejecting an unsafe trial while preserving
       the successful return. Their refusal helped create the tested route now needed
       to heal the fen. This independent margin changes how the act's first conclusion
@@ -2509,7 +2509,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-2
     Title: 'Act II: The Research Channel''s Return: Read the Margin''s Requirement'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A station letter records villagers rejecting an unsafe trial while preserving
       the successful return. Their refusal helped create the tested route now needed
       to heal the fen. Which requirement follows from the margin you inspected at
@@ -2563,7 +2563,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-3
     Title: 'Act II: The Research Channel''s Return: Who Can Verify the Correction?'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A harmless colored tracer placed upstream reaches the reed return but
       not the sealed experimental drain. The test key says a tracer records connection,
       not whether a mixture is medicinal. Choose whether the affected witnesses or
@@ -2599,7 +2599,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-4
     Title: 'Independent Inspection: research drain'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'What does this tracer test establish about the reopened route?
 
 
@@ -2651,7 +2651,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-5
     Title: 'Act II: The Research Channel''s Return: Care During the Repair'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The tested return drains cleanly, but a maintenance map reverses its
       upstream and downstream arrows. Its observation posts are labeled by fixed
       dock names that do not reverse. People still need care while this newly observed
@@ -2687,7 +2687,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-6
     Title: 'Independent Inspection: research drain'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'How should the map be corrected so future inspectors compare the same
       locations?
 
@@ -2739,7 +2739,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-7
     Title: 'Act II: The Research Channel''s Return: Preserve an Honest Disagreement'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The repaired return improves one pool while a separate spring remains
       bitter. Its sample lacks the tracer that reached the return pool, showing a
       different water route. The corrected hearing must preserve this additional
@@ -2776,7 +2776,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-extension-8
     Title: 'Independent Inspection: research drain'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'What should the investigators do before claiming the whole fen is repaired?
 
 
@@ -2828,7 +2828,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-conclusion
     Title: 'Act II: The Research Channel''s Return: The Lasting Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The research channel can serve the fen with a visible distinction between
       test and evidence. Decide whether its board should be staffed by station keepers
       and villagers together or placed at paired upstream and downstream inspection
@@ -2865,7 +2865,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
     Title: 'Act II: The Research Channel''s Return: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2890,7 +2890,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
     Title: 'Act II: The Research Channel''s Return: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -2915,7 +2915,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-witness
     Title: 'Act III: The Village That Bends: Hear the Witness'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A reed village leans after stone was packed beneath its flexible platforms.
       A builder blames glowcap roots, but the oldest rooted supports remain straight
       beside channels where water still passes freely.
@@ -2943,7 +2943,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-record
     Title: 'Act III: The Village That Bends: Inspect the Independent Record'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The foundation plan marks bending reed bundles as supports and open channels
       as relief paths. It warns that rigid fill moves water pressure into the occupied
       platform rather than making a flexible village stronger.
@@ -2971,7 +2971,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-approach
     Title: 'Act III: The Village That Bends: Choose Your Investigation'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'A reed village leans after stone was packed beneath its flexible platforms.
       A builder blames glowcap roots, but the oldest rooted supports remain straight
       beside channels where water still passes freely.
@@ -3011,7 +3011,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
     Title: 'Act III: The Village That Bends: Restore the Working Mechanism'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The foundation board offers rigid fill or flexible reeds with relief
       channels. Use the original plan to restore movement beneath the occupied platform.
 
@@ -3064,7 +3064,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-dispute
     Title: 'Act III: The Village That Bends: Test the Contradiction'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The village wants to cut every glowcap root because some damaged supports
       carry fungi. The healthy rooted channel shows why association alone does not
       establish the cause of the tilt.
@@ -3119,7 +3119,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-action
     Title: 'Act III: The Village That Bends: Act on the Finding'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The village wants to cut every glowcap root because some damaged supports
       carry fungi. The healthy rooted channel shows why association alone does not
       establish the cause of the tilt.
@@ -3164,7 +3164,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-balance
     Title: 'Act III: The Village That Bends: Protect the Next Traveler'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'The channel is open, but a new storage rack would again narrow it under
       the platform. Which maintenance rule preserves the repaired foundation?
 
@@ -3217,7 +3217,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
     Title: 'Act III: The Village That Bends: The Overlooked Margin'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: An elder's model allows a small platform to bend while a rigid copy cracks.
       It was used to teach why care for the wetland belongs inside the village's
       engineering. This independent margin changes how the act's first conclusion
@@ -3246,7 +3246,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-2
     Title: 'Act III: The Village That Bends: Read the Margin''s Requirement'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'An elder''s model allows a small platform to bend while a rigid copy
       cracks. It was used to teach why care for the wetland belongs inside the village''s
       engineering. Which requirement follows from the margin you inspected at the
@@ -3299,7 +3299,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-3
     Title: 'Act III: The Village That Bends: Who Can Verify the Correction?'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The elder's small flexible model bends safely, but a builder scales up
       its platform without scaling its reed bundles. The original plan relates support
       to the occupied load. Choose whether the affected witnesses or paired independent
@@ -3336,7 +3336,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-4
     Title: 'Independent Inspection: spore foundation'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which check is needed before treating the small model as proof the larger
       home is supported?
 
@@ -3388,7 +3388,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-5
     Title: 'Act III: The Village That Bends: Care During the Repair'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: A repaired channel carries water under the homes, but stored medicine
       crates narrow its inspection opening. The foundation rule requires both free
       flow and a way to inspect the relief path. People still need care while this
@@ -3425,7 +3425,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-6
     Title: 'Independent Inspection: spore foundation'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'What must change before the village can call the foundation maintainable?
 
 
@@ -3477,7 +3477,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-7
     Title: 'Act III: The Village That Bends: Preserve an Honest Disagreement'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: An independent villager finds the reed channel narrowed again after storage
       moved overnight. The new maintenance rule names a role but not anyone who can
       answer its warning. The corrected hearing must preserve this additional evidence
@@ -3513,7 +3513,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-8
     Title: 'Independent Inspection: spore foundation'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: 'Which addition makes the warning actionable without waiting for another
       damaged platform?
 
@@ -3565,7 +3565,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-conclusion
     Title: 'Act III: The Village That Bends: The Lasting Resolution'
-    Speaker: Tavi
+    Speaker: Tavi, Fen Apothecary
     Prompt: The village can stand by moving with its wetland again. Decide whether
       its foundation lesson should be taught by elders and builders together or kept
       as a public pair of flexible and rigid models. The mechanism, witness, contradiction
@@ -3602,7 +3602,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     Title: 'Act III: The Village That Bends: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.
@@ -3627,7 +3627,7 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     Title: 'Act III: The Village That Bends: Trial Shelter'
-    Speaker: A Lantern Road Tender
+    Speaker: Moss, Fen Naturalist
     Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
       every owned companion's HP and actual configured skill uses. You may return
       whenever you need; no clock, currency or purchase controls this shelter.

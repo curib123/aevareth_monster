@@ -283,6 +283,41 @@
           "source": "exec-e6243ce4-d1ca-4eb3-8ed5-0a08163597de.png"
         }
       ]
+    },
+    {
+      "id": "venomfen-marsh",
+      "theme": "lush luminous orchid swamp, giant umbrella mushrooms, twisted mangrove roots, jade healing pools, purple bioluminescent spores and ancient apothecary huts",
+      "guide": "Tavi, adult woman medium brown skin green-black braided hair with orchid pin, amber eyes, jade apothecary tunic with purple sash and herb satchel",
+      "trainer": "Vela, adult woman tan skin short violet hair, green eyes, dark moss mire tracker cloak with orchid scarf and vine wristbands",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Venomfen Marsh/venomfen-marsh-environment.png",
+          "sha256": "3f13822a15a3906f9b01d06dd03399d0a10aa0225987bdbf0c7b821c1372e79f",
+          "generator": "image_gen",
+          "source": "exec-4bba8639-adfd-45b9-b75c-9d18f7a6dad2.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Venomfen Marsh/venomfen-marsh-far.png",
+          "sha256": "34ca4fbe2c41bf00d2ecc9697eb71f65f7509623883fd7301a5443a9958529d4",
+          "generator": "image_gen",
+          "source": "exec-f6d05158-ef74-4d98-b9ba-12da85b92144.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Venomfen Marsh/venomfen-marsh-kit.png",
+          "sha256": "cc1900d1a70f4ddd01dc44737ba244f0e4d3c7bafa334270d55f89e7c7af4b27",
+          "generator": "image_gen",
+          "source": "exec-b2fc0b33-1689-4bda-a6d1-6feb03108261.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Venomfen Marsh/venomfen-marsh-cast.png",
+          "sha256": "b06900c50cf764bdf669cf40f19e8912709a7cd62ed9efd031e5839b494ec8f7",
+          "generator": "image_gen",
+          "source": "exec-ef1804bb-9f91-4bc9-8cc7-f524b28e2eb2.png"
+        }
+      ],
+      "kit_row_divider_from_top": 470,
+      "cast_row_divider_from_top": 480,
+      "platform_surface_offset": 0.18
     }
   ],
   "far_layout": {
