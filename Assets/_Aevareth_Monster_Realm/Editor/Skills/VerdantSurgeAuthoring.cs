@@ -107,8 +107,9 @@ namespace Aevareth.Editor
 
         private static void Validate(BattleSkillPresentation owner)
         {
+            SkillPresentationPolishAuthoring.RequireOriginalTrackBindings(owner);
             var score = owner == null ? null : owner.AuthoredSequence;
-            if (score == null || score.Sprites.Length != 5 || score.Particles.Length != 3 ||
+            if (score == null || score.Particles.Length != 3 ||
                 score.Sprites.Any(t => t.Image == null || t.Frames.Length == 0 || t.Frames.Any(f => f == null)) ||
                 score.Particles.Any(t => t.System == null || t.System.main.playOnAwake || t.System.GetComponent<ParticleSystemRenderer>().sharedMaterial == null) ||
                 owner.Cues.Any(c => c == null) || owner.RecoveryCue == null)

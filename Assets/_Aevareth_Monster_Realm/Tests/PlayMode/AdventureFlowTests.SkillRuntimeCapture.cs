@@ -124,6 +124,10 @@ namespace Aevareth.Tests.PlayMode
                     Vector3 casterHome = caster.rectTransform.localPosition, receiverHome = receiver.rectTransform.localPosition;
                     Vector3 destinationWorldHome = destination.rectTransform.position;
                     bool selfCast = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
+                    // Inspect the developed contact artwork, after the exact hit marker.
+                    // Transaction timing is asserted by the dedicated battle-flow tests.
+                    float impactSample = Mathf.Min(prefab.ContactTime + .06f / prefab.Duration,
+                        Mathf.Lerp(prefab.ContactTime, prefab.RecoveryTime, .5f));
                     var cast = player.PlaySkill(skill, source, destination, stage, side == 1, 20, true);
                     bool[] captured = new bool[4];
                     string[] phases = { "anticipation", "release", "impact", "recovery" };
@@ -136,7 +140,8 @@ namespace Aevareth.Tests.PlayMode
                                     id + " must not move the waiting monster before a hit (side " + side + ").");
                             AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver);
                             float time = player.NormalizedTime;
-                            bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f, player.HasImpacted, time >= prefab.RecoveryTime };
+                            bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f,
+                                player.HasImpacted && time >= impactSample, time >= prefab.RecoveryTime };
                             for (int i = 0; i < ready.Length; i++)
                             {
                                 if (captured[i] || !ready[i]) continue;

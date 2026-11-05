@@ -76,6 +76,7 @@ namespace Aevareth.Editor
         }
         private static void Validate(BattleSkillPresentation owner)
         {
+            SkillPresentationPolishAuthoring.RequireOriginalTrackBindings(owner);
             var status=owner.GetComponentInChildren<SkillStatusPresentation>(true);
             if(owner.AuthoredSequence==null || status?.Artwork==null || status.Artwork.Loops.Length!=6 ||
                 status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Any(f=>f==null)) || status.Artwork.HitCue==null || status.Artwork.ExitCue==null)

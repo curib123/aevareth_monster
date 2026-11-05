@@ -88,7 +88,8 @@ namespace Aevareth.Editor
 
         private static void Validate(BattleSkillPresentation owner)
         {
-            if(owner.AuthoredSequence == null || owner.AuthoredSequence.Sprites.Length != 4 ||
+            SkillPresentationPolishAuthoring.RequireOriginalTrackBindings(owner);
+            if(owner.AuthoredSequence == null ||
                 owner.AuthoredSequence.Sprites.Any(t=>t.Image==null || t.Frames.Any(f=>f==null)) ||
                 owner.AuthoredSequence.Particles.Any(t=>t.System==null) || owner.Cues.Any(c=>c==null) || owner.RecoveryCue==null)
                 throw new InvalidOperationException("Vine Lash bindings incomplete.");

@@ -10,7 +10,7 @@ using static Aevareth.Editor.CinematicAssetAuthoring;
 namespace Aevareth.Editor
 {
     /// <summary>Explicit additive polish of the eight existing illustrated skill scores.</summary>
-    public static class SkillPresentationPolishAuthoring
+    public static partial class SkillPresentationPolishAuthoring
     {
         public const string Label = "aevareth-authored-skill-polish";
         public static readonly string[] SkillIds =
