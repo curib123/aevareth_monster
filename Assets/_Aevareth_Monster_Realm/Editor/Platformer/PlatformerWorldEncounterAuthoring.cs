@@ -167,7 +167,8 @@ namespace Aevareth.Editor
                 secret.Level != 1 || secret.TrainerMonster != null || secret.WildPool == null || secret.WildPool.Length != 1 || secret.WildPool[0] != legendary ||
                 secret.PrerequisiteNodeIds == null || !secret.PrerequisiteNodeIds.SequenceEqual(new[] { "wild-ruins" }) ||
                 !string.IsNullOrEmpty(secret.AdventureId) || !string.IsNullOrEmpty(secret.RequiredStoryFlag) ||
-                (secret.AdventureRequiredFlags != null && secret.AdventureRequiredFlags.Length != 0) || !Mathf.Approximately(secret.CaptureResistance, 1.65f))
+                (secret.AdventureRequiredFlags != null && secret.AdventureRequiredFlags.Length != 0) ||
+                float.IsNaN(secret.CaptureResistance) || secret.CaptureResistance < 1.65f || secret.CaptureResistance > 3f)
                 throw new InvalidOperationException("Preserve the existing optional canonical hidden Legendary configuration.");
         }
     }

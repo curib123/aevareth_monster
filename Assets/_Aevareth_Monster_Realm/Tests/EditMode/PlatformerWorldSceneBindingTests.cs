@@ -46,7 +46,10 @@ namespace Aevareth.Tests.EditMode
                     foreach (var node in map.Nodes)
                     {
                         string context = worldId + "/" + node.Id;
-                        Assert.That(template.SupportsLocation(worldId, node.Id), Is.True, context + " is absent from the saved template.");
+                        // Verdant owns its story presenter and additive discoveries in the saved scene.
+                        // Generated worlds own the same content in their registered course prefab.
+                        if (worldId != "verdant-reach")
+                            Assert.That(template.SupportsLocation(worldId, node.Id), Is.True, context + " is absent from the saved template.");
                         Assert.That(view.SupportsLocation(worldId, node.Id), Is.True, context + " is absent from the saved scene.");
                         var matching = points.Where(point => point.Matches(worldId, node.Id)).ToArray();
                         Assert.That(matching.Length, Is.EqualTo(1), context + " needs one unambiguous checkpoint.");
