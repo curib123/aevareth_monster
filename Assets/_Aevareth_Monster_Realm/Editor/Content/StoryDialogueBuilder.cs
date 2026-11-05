@@ -16,7 +16,7 @@ using static Aevareth.Editor.StartupSceneBuilder;
 namespace Aevareth.Editor
 {
     /// <summary>Explicit dialogue authoring and narrow catalog updates; never runs during import.</summary>
-    public static class StoryDialogueBuilder
+    public static partial class StoryDialogueBuilder
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Ui = Root + "Resources/Aevareth/UI/";
