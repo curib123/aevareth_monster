@@ -120,9 +120,9 @@
       "assets": [
         {
           "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Zephyr Heights/zephyr-heights-environment.png",
-          "sha256": "bf5a64dc6c93aa91e5a6a2f4bd676fd786a2fe31fda36896da44fa5e91c352d3",
+          "sha256": "84fe8f72cf8caede5db11d053fe1849cce62626ee602332a171825321de47ec6",
           "generator": "image_gen",
-          "source": "exec-3560c06c-b831-40e7-a653-d8647da978da.png",
+          "source": "exec-2ceafd6c-cded-4a5b-b003-ad4fe3382545.png",
           "retained_sources": [
             {
               "path": "tools/artwork/world-sources/zephyr-heights-environment-initial.png",
