@@ -19,6 +19,22 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void PreviewDimensionsAndOutputPreserveDefaultsAndValidateOverrides()
+        {
+            Assert.That(Invoke<Vector2Int>("SelectDimensions", new object[] { null }), Is.EqualTo(new Vector2Int(540, 960)));
+            Assert.That(Invoke<Vector2Int>("SelectDimensions", "540x1200"), Is.EqualTo(new Vector2Int(540, 1200)));
+            Assert.That(Invoke<Vector2Int>("SelectDimensions", "660X880"), Is.EqualTo(new Vector2Int(660, 880)));
+            foreach (string invalid in new[] { "0x1200", "540x2200", "540", "540x960x2" })
+                Assert.Throws<InvalidOperationException>(() => Invoke<Vector2Int>("SelectDimensions", invalid));
+            string standard = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Logs/CampaignCompletion/Previews/tideglass-coast"));
+            Assert.That(Invoke<string>("SelectOutput", null, "tideglass-coast"), Is.EqualTo(standard));
+            string requested = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Logs/MonsterSizing/Previews/World-tall"));
+            Assert.That(Invoke<string>("SelectOutput", "Logs/MonsterSizing/Previews/World-tall", "tideglass-coast"), Is.EqualTo(requested));
+            Assert.Throws<InvalidOperationException>(() => Invoke<string>("SelectOutput", "Assets/Art", ""));
+            Assert.Throws<InvalidOperationException>(() => Invoke<string>("SelectOutput", "Logs/../Assets/Art", ""));
+        }
+
+        [Test]
         public void SelectedWorldCannotAccidentallyCaptureAnotherWorld()
         {
             Assert.That(Invoke<string[]>("SelectWorlds", " tideglass-coast "), Is.EqualTo(new[] { "tideglass-coast" }));

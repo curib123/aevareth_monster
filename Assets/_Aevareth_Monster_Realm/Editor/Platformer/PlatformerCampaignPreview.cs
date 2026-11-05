@@ -45,8 +45,8 @@ namespace Aevareth.Editor
             string[] worlds = SelectWorlds(Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD"));
             string[] labels = SelectLabels(Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_LOCATIONS"));
             string selectedWorld = worlds.Length == 1 ? worlds[0] : string.Empty;
-            string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs/CampaignCompletion/Previews"));
-            if (!string.IsNullOrEmpty(selectedWorld)) output = Path.Combine(output, selectedWorld);
+            Vector2Int dimensions = SelectDimensions(Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_SIZE"));
+            string output = SelectOutput(Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_OUTPUT"), selectedWorld);
             Directory.CreateDirectory(output);
             var shots = new List<Shot>();
             var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
@@ -67,19 +67,44 @@ namespace Aevareth.Editor
                     if (!EditorBuildSettings.scenes.Any(scene => scene.enabled && scene.path == scenePath))
                         throw new InvalidOperationException("The registered course must be enabled in Build Settings: " + scenePath);
                     foreach (string label in labels)
-                        shots.Add(CaptureShot(map, scenePath, ResolveLocation(map, catalog, label), label, output));
+                        shots.Add(CaptureShot(map, scenePath, ResolveLocation(map, catalog, label), label, output, dimensions));
                 }
                 // Repeat the first entry after the other renders so the receipt uses a warmed renderer.
                 var firstMap = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worlds[0] + ".asset");
-                shots[0] = CaptureShot(firstMap, shots[0].ScenePath, shots[0].LocationId, labels[0], output);
+                shots[0] = CaptureShot(firstMap, shots[0].ScenePath, shots[0].LocationId, labels[0], output, dimensions);
             }
             finally { EditorSceneManager.ClosePreviewScene(atlas); }
             File.WriteAllText(Path.Combine(output, "receipt.json"), JsonUtility.ToJson(new Receipt
             {
                 UnityVersion = Application.unityVersion, TestSession = session,
-                CapturedUtc = DateTime.UtcNow.ToString("O"), SelectedWorld = selectedWorld, Shots = shots.ToArray()
+                CapturedUtc = DateTime.UtcNow.ToString("O"), SelectedWorld = selectedWorld, Width = dimensions.x, Height = dimensions.y, Shots = shots.ToArray()
             }, true));
             Debug.Log("CAMPAIGN_PREVIEWS_CAPTURED: " + shots.Count + " native camera images at " + output);
+        }
+
+        private static Vector2Int SelectDimensions(string requested)
+        {
+            if (string.IsNullOrWhiteSpace(requested)) return new Vector2Int(Width, Height);
+            string[] parts = requested.Trim().Split('x', 'X');
+            if (parts.Length != 2 || !int.TryParse(parts[0], out int width) || !int.TryParse(parts[1], out int height) ||
+                width < 256 || width > 2160 || height < 256 || height > 2160)
+                throw new InvalidOperationException("AEVARETH_PREVIEW_SIZE must be WIDTHxHEIGHT, each between 256 and 2160 pixels.");
+            return new Vector2Int(width, height);
+        }
+
+        private static string SelectOutput(string requested, string selectedWorld)
+        {
+            string project = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+            string logs = Path.Combine(project, "Logs");
+            if (string.IsNullOrWhiteSpace(requested))
+            {
+                string standard = Path.Combine(logs, "CampaignCompletion", "Previews");
+                return string.IsNullOrEmpty(selectedWorld) ? standard : Path.Combine(standard, selectedWorld);
+            }
+            string output = Path.GetFullPath(Path.IsPathRooted(requested) ? requested : Path.Combine(project, requested));
+            if (!output.StartsWith(logs + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("AEVARETH_PREVIEW_OUTPUT must be a folder below this project's ignored Logs directory.");
+            return output;
         }
 
         private static string[] SelectWorlds(string requested)
@@ -126,7 +151,7 @@ namespace Aevareth.Editor
             return id;
         }
 
-        private static Shot CaptureShot(MapDefinition map, string scenePath, string locationId, string label, string output)
+        private static Shot CaptureShot(MapDefinition map, string scenePath, string locationId, string label, string output, Vector2Int dimensions)
         {
             var scene = EditorSceneManager.OpenPreviewScene(scenePath);
             try
@@ -168,7 +193,7 @@ namespace Aevareth.Editor
                     }
                 }
                 string imagePath = Path.Combine(output, map.Id + "-" + label + ".png");
-                StartupSceneBuilder.RenderPreview(canvas, camera, Width, Height, imagePath, () =>
+                StartupSceneBuilder.RenderPreview(canvas, camera, dimensions.x, dimensions.y, imagePath, () =>
                 {
                     follow.SnapToTarget();
                     foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("LateUpdate", PrivateInstance).Invoke(layer, null);
