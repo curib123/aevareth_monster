@@ -18,6 +18,7 @@ namespace Aevareth.UI
             public float FramesPerSecond = 5, Phase, Bob = 7, Sway = 3;
             public Vector2 Drift;
             public float CycleSeconds = 2;
+            [Range(0,1)] public float Opacity = 1;
         }
         public LoopTrack[] Loops = Array.Empty<LoopTrack>();
         public Image Reaction;
@@ -80,7 +81,7 @@ namespace Aevareth.UI
                 rect.anchoredPosition=new Vector2(position.x*_direction,position.y);
                 rect.sizeDelta=t.Size*_scale;
                 rect.localRotation=Quaternion.Euler(0,0,wave*t.Sway);
-                var tint=t.Image.color; tint.a=reducedFlash?.5f:1; t.Image.color=tint;
+                var tint=t.Image.color; tint.a=t.Opacity*(reducedFlash?.5f:1); t.Image.color=tint;
             }
             if(Reaction!=null)
             {

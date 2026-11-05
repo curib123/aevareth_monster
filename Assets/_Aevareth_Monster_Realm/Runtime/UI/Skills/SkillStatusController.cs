@@ -139,6 +139,9 @@ namespace Aevareth.UI
             ObserveCast(skill,enemyCaster);
             bool receiver=skill.Kind==SkillKind.Debuff?!enemyCaster:enemyCaster;
             SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status,!enemyCaster);
+            int start=receiver?SlotsPerFighter:0,count=0,badge=0;
+            for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)count++;
+            for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)_views[i].SetBadgeLayout(badge++,count);
         }
 
         private void FitArtwork(SkillStatusPresentation view,Image art)

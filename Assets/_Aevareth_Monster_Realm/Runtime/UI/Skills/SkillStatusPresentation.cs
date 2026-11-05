@@ -90,17 +90,23 @@ namespace Aevareth.UI
             _turns = Mathf.Max(0, turns); _shieldHp = _shield ? Mathf.Max(0, shieldHp) : 0;
             _hitBased = hitBased;
             _radius = Mathf.Clamp(radius, 80f, 180f);
-            int row = badgeIndex / 4;
-            int rowCount = Mathf.Min(4, badgeCount - row * 4);
-            _badge = new Vector2((badgeIndex % 4 - (rowCount - 1) * .5f) * 98f, -42f - row * 38f);
+            SetBadgeLayout(badgeIndex,badgeCount);
             if (_counter != null)
             {
-                _counter.rectTransform.anchoredPosition = _badge;
                 string remaining = _turns + (_hitBased ? "h" : "t");
                 _counter.text = _shield ? _shieldHp + " HP / " + remaining : Name(_status) + " " + remaining;
             }
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
             if(_artwork!=null)_artwork.SetCounter(_turns);
+            SetVerticesDirty();
+        }
+
+        public void SetBadgeLayout(int badgeIndex,int badgeCount)
+        {
+            int row = badgeIndex / 4;
+            int rowCount = Mathf.Min(4, badgeCount - row * 4);
+            _badge = new Vector2((badgeIndex % 4 - (rowCount - 1) * .5f) * 98f, -42f - row * 38f);
+            if (_counter != null) _counter.rectTransform.anchoredPosition = _badge;
             SetVerticesDirty();
         }
 

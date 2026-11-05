@@ -15,13 +15,15 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false)
+        private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false,
+            string[] additionalSkills = null, string encounterNodeId = null)
         {
             string companion=withCompanion?",\"flampio\"":string.Empty;
+            string extraSkills=string.Join(",",Enumerable.Range(0,3).Select(i=>"\""+(additionalSkills!=null && i<additionalSkills.Length?additionalSkills[i]:string.Empty)+"\""));
             File.WriteAllText(WorldPath, "{\"version\":14,\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"" + monsterId + "\"," +
                 "\"capturedMonsterIds\":[\"" + monsterId + "\""+companion+"],\"equippedMonsterIds\":[\"" + monsterId + "\""+companion+"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
-                "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\",\"\",\"\",\"\"]}]," +
+                "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\","+extraSkills+"]}]," +
                 "\"skillUses\":[{\"monsterId\":\""+monsterId+"\",\"skillId\":\""+skillId+"\",\"spent\":"+spent+"}]}");
 #if UNITY_EDITOR
             Debug.Log("CINEMATIC_QA: loading map definition");
@@ -35,7 +37,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.TryUpdateRecovery("flampio", new[] { aquafin, flampio }), Is.True, session.LastError);
             Debug.Log("CINEMATIC_QA: selecting map");
             session.SelectMap(map);
-            var wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild);
+            var wild = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild && (encounterNodeId==null || node.Id==encounterNodeId));
             CompleteRequirements(map, wild, new System.Collections.Generic.HashSet<string>());
             Debug.Log("CINEMATIC_QA: moving to encounter");
             MoveFixtureToNode(map, wild);

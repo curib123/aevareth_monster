@@ -96,11 +96,12 @@ namespace Aevareth.Editor
                 float direction = _mirrored ? -1 : 1;
                 _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(_time) + (to - from) * .7f * score.CasterAdvance.Evaluate(_time);
                 _caster.rectTransform.localRotation = Quaternion.Euler(0, 0, score.CasterLean.Evaluate(_time) * direction);
+                _caster.rectTransform.localScale = new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(_time),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(_time),.85f,1.15f),1);
                 cameraFrame.Zoom = score.CameraZoom.Evaluate(_time);
                 cameraFrame.Pan = new Vector2(score.CameraPanX.Evaluate(_time) * direction, score.CameraPanY.Evaluate(_time));
                 cameraFrame.Tilt = score.CameraTilt.Evaluate(_time) * direction;
             }
-            else _caster.rectTransform.localRotation = Quaternion.identity;
+            else { _caster.rectTransform.localRotation = Quaternion.identity; if(score!=null)_caster.rectTransform.localScale=Vector3.one; }
             _preview.camera.orthographicSize = .96f / cameraFrame.Zoom;
             _preview.camera.transform.position = new Vector3(-cameraFrame.Pan.x * .001f, -cameraFrame.Pan.y * .001f, -10f);
             _preview.camera.transform.rotation = Quaternion.Euler(0, 0, -cameraFrame.Tilt);

@@ -379,6 +379,8 @@ namespace Aevareth.UI
             _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, score.CameraTilt.Evaluate(t) * direction);
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
+            _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,
+                new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(t),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(t),.85f,1.15f),1));
             if (HasImpacted && attacking)
             {
                 float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_active.ContactTime, _active.ContactTime + .08f, t));

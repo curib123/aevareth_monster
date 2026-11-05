@@ -39,6 +39,8 @@ namespace Aevareth.UI
         [Tooltip("Fraction of the layout's safe direct-strike displacement; 0 is home, 1 is contact.")]
         public AnimationCurve CasterAdvance = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CasterLean = AnimationCurve.Linear(0, 0, 1, 0);
+        public AnimationCurve CasterScaleX = AnimationCurve.Linear(0, 1, 1, 1);
+        public AnimationCurve CasterScaleY = AnimationCurve.Linear(0, 1, 1, 1);
         public AnimationCurve CameraZoom = AnimationCurve.Linear(0, 1, 1, 1);
         public AnimationCurve CameraPanX = AnimationCurve.Linear(0, 0, 1, 0);
         public AnimationCurve CameraPanY = AnimationCurve.Linear(0, 0, 1, 0);
