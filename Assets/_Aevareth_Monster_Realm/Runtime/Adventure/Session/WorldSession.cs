@@ -438,6 +438,7 @@ namespace Aevareth.Adventure
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
             // A previously completed guardian can be challenged once for its newly authored reward.
             if (HasUnclaimedGuardianReward(node)) return true;
             // An expansion investigation can reuse a landing credited by an older save.
@@ -457,6 +458,7 @@ namespace Aevareth.Adventure
         public bool IsNodeVisible(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
             return !node.HideUntilUnlocked || Progress.HasCompleted(map.Id, node.Id) || IsUnlocked(map, node);
         }
 
@@ -724,7 +726,10 @@ namespace Aevareth.Adventure
                     Encounter = new EncounterContext(map, node, trainerTeam[0].Monster, trainerTeam[0].Level);
                     return NodeVisitResult.Battle;
                 case NodeTrigger.Wild:
-                    Encounter = new EncounterContext(map, node, GetWildPreview(map, node, seed));
+                    var wildEncounter = new EncounterContext(map, node, GetWildPreview(map, node, seed));
+                    if (HiddenLegendary(node) != null && !RecordHiddenLegendaryDiscovery(wildEncounter.Enemy))
+                        return NodeVisitResult.Locked;
+                    Encounter = wildEncounter;
                     return NodeVisitResult.Battle;
                 default:
                     throw new InvalidOperationException("The location trigger is unsupported.");
@@ -791,6 +796,11 @@ namespace Aevareth.Adventure
                 LastError = "A Legendary capture requires an authoritative battle at exactly 1 HP.";
                 return false;
             }
+            // An older save may already contain a repeat battle for a now-unique secret.
+            // Finish that checkpoint without recreating its acquisition or repeat rewards.
+            var hiddenLegendary = HiddenLegendary(Encounter.Node);
+            bool previouslyResolvedLegendary = hiddenLegendary != null && !IsHiddenLegendaryAvailable(Encounter.Map, Encounter.Node);
+            if (previouslyResolvedLegendary) { victory = false; captured = false; }
             if (captured)
             {
                 string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);
@@ -802,6 +812,11 @@ namespace Aevareth.Adventure
             updated.PendingItemBattle = null;
             updated.SetCurrentNode(Encounter.Map.Id, Encounter.Node.Id);
             updated.SeeMonster(Encounter.Enemy.Id);
+            if (hiddenLegendary != null)
+            {
+                updated.GrantStoryFlag(LegendaryDiscoveredFlag(hiddenLegendary.Id));
+                if (victory) updated.GrantStoryFlag(captured ? LegendaryCapturedFlag(hiddenLegendary.Id) : LegendaryDefeatedFlag(hiddenLegendary.Id));
+            }
             if (victory)
             {
                 if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
@@ -903,6 +918,7 @@ namespace Aevareth.Adventure
                 LastError = "There is no valid pending encounter to discover.";
                 return false;
             }
+            if (HiddenLegendary(Encounter.Node) != null) return RecordHiddenLegendaryDiscovery(Encounter.Enemy);
             if (Progress.HasSeenMonster(Encounter.Enemy.Id))
             {
                 LastError = _loadError ?? string.Empty;
