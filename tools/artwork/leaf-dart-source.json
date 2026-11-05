@@ -1,0 +1,25 @@
+{
+  "skill_id": "grass-leaf-dart",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "original_generated_path": "C:/Users/studi/.codex/generated_images/01a1abd8-ebd8-74f2-857c-47d5d91d05af/exec-0f664e9c-11ea-4124-a859-25e8eb4f22f0.png",
+  "project_asset": "Assets/_Aevareth_Monster_Realm/Art/VFX/LeafDart/leaf-dart-atlas.png",
+  "prompt": "Use case: stylized-concept. Asset type: production Unity VFX sprite atlas. Create an ORIGINAL transparent RGBA 4x4 grid of exactly sixteen equally sized square frames, no gaps, no labels or drawn grid. Each effect centered inside its own cell with clear transparent margins. Hand-painted elegant fantasy Leaf Dart spell, botanical anatomical veined leaves, sharp silhouette, cel shaded luminous grass green, pale jade translucent edges, tiny warm yellow veins, crisp high readability. TRUE TRANSPARENT BACKGROUND across whole sheet. Row-major frames top left to bottom right: 01 six separate small translucent pointed leaves arranged as a loose clockwise spiral, 02 same six leaves a tighter spiral with subtle thin curved lime wind lines, 03 six spiral leaves closing into an almond shape, 04 leaves converging into a single sharpened lanceolate leaf with luminous midrib and six faint afterimages. Row two frames05-08: single sharpened leaf dart points horizontally RIGHT with short slender curving green wind trail extending LEFT, four progressive roll/vein glint phases, no large orb. Its leaf tip sits near x65% in each cell; full trail fits inside cell. Row three frames09-12: crisp small right-side impact leaf-starburst, first pinpoint pale yellow snap and 3 narrow triangular leaf splinters, then a six-point botanical starburst of jagged veined leaf slivers, then six slivers separate radially, then open scattering six leaves and sparse tiny pollen. Row four frames13-16: continued gentle decay, five narrow scattered leaf chips and fading wind arcs; three falling leaf chips; one small veined leaf fragment; one tiny isolated translucent leaf fleck in center. No monster, no landscape, no UI, no text, no numbers, no watermark, no black rectangle, no opaque backdrops. Each frame physically isolated without any mark spilling over boundaries. All original artwork, not a recolor of another skill. Square sprite sheet.",
+  "frame_layout": "4x4 row-major top-left; 0-2 spiral, 3 condensed leaf, 4-7 dart roll, 8-15 botanical contact and decay",
+  "original_retained": true,
+  "editing_prompt": "Edit the provided Leaf Dart 4x4 sprite atlas. Preserve exactly its sixteen cell positions, leaf forms, six-leaf spirals, right-facing leaf darts and botanical impact frames. Remove ALL milky white, gray, cloudy, checkerboard and paper-like background and shadow so every empty region becomes completely transparent RGBA alpha ZERO. Especially remove the gray cloud in bottom right and pale wash behind each tile. Keep crisp leaf edges, internal veins, and very localized green wind-line glows only. It must be a clean game sprite atlas floating over actual transparent pixels; no backplate, no floor, no opaque white veil. Do not add or rearrange artwork, no grid lines, no labels.",
+  "final_generated_path": "C:/Users/studi/.codex/generated_images/01a1abd8-ebd8-74f2-857c-47d5d91d05af/exec-0bd060cb-799a-4823-8b6f-16a4b7a38217.png",
+  "project_sha256": "bb07dba4882a0d02bf23ba59fa86703d60f0eedae613e938c9e288ebf72bc958",
+  "alpha_validation": {
+    "mode": "RGBA",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 967913
+  }
+}

@@ -1,0 +1,811 @@
+fileFormatVersion: 2
+guid: 5ae137772bbbfe34ca59e18349ad1973
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1788428066284670862
+    second: verdant-surge-atlas_0
+  - first:
+      213: -4648434745820662526
+    second: verdant-surge-atlas_1
+  - first:
+      213: -4768864467947709224
+    second: verdant-surge-atlas_2
+  - first:
+      213: -1510707526865878949
+    second: verdant-surge-atlas_3
+  - first:
+      213: 6668662543720268638
+    second: verdant-surge-atlas_4
+  - first:
+      213: 7111633447983840217
+    second: verdant-surge-atlas_5
+  - first:
+      213: 3135955072894288036
+    second: verdant-surge-atlas_6
+  - first:
+      213: 3102744243606331563
+    second: verdant-surge-atlas_7
+  - first:
+      213: 2856560845686125154
+    second: verdant-surge-atlas_8
+  - first:
+      213: -3441002634992417724
+    second: verdant-surge-atlas_9
+  - first:
+      213: 2957355521986802420
+    second: verdant-surge-atlas_10
+  - first:
+      213: 3546868496098454527
+    second: verdant-surge-atlas_11
+  - first:
+      213: 4348142221501344038
+    second: verdant-surge-atlas_12
+  - first:
+      213: 1430537814549140682
+    second: verdant-surge-atlas_13
+  - first:
+      213: -8275149534180754705
+    second: verdant-surge-atlas_14
+  - first:
+      213: -5468382651246109262
+    second: verdant-surge-atlas_15
+  - first:
+      213: -6682946545627274529
+    second: verdant-surge-atlas_16
+  - first:
+      213: -583745075050580263
+    second: verdant-surge-atlas_17
+  - first:
+      213: -367904482722034901
+    second: verdant-surge-atlas_18
+  - first:
+      213: 1140908462983671489
+    second: verdant-surge-atlas_19
+  - first:
+      213: -253194818064220855
+    second: verdant-surge-atlas_20
+  - first:
+      213: 199133683938172086
+    second: verdant-surge-atlas_21
+  - first:
+      213: -7664472964812258066
+    second: verdant-surge-atlas_22
+  - first:
+      213: 3570277555079076023
+    second: verdant-surge-atlas_23
+  - first:
+      213: -7370893136289763108
+    second: verdant-surge-atlas_24
+  - first:
+      213: 7947955111306266164
+    second: verdant-surge-atlas_25
+  - first:
+      213: 8851797522735024792
+    second: verdant-surge-atlas_26
+  - first:
+      213: -2708553119553702381
+    second: verdant-surge-atlas_27
+  - first:
+      213: 2958628444037275296
+    second: verdant-surge-atlas_28
+  - first:
+      213: 7833748786835470008
+    second: verdant-surge-atlas_29
+  - first:
+      213: 6331688735697765891
+    second: verdant-surge-atlas_30
+  - first:
+      213: 4988235147411677260
+    second: verdant-surge-atlas_31
+  - first:
+      213: -5775437877394868731
+    second: verdant-surge-atlas_32
+  - first:
+      213: 6791313274391624640
+    second: verdant-surge-atlas_33
+  - first:
+      213: 5739989517683231505
+    second: verdant-surge-atlas_34
+  - first:
+      213: 5796912786496427763
+    second: verdant-surge-atlas_35
+  - first:
+      213: 1171551715881667003
+    second: verdant-surge-atlas_36
+  - first:
+      213: 5428693530562297595
+    second: verdant-surge-atlas_37
+  - first:
+      213: 7070682451300789673
+    second: verdant-surge-atlas_38
+  - first:
+      213: -6691011060389333409
+    second: verdant-surge-atlas_39
+  - first:
+      213: -7770524924970648182
+    second: verdant-surge-atlas_40
+  - first:
+      213: -5094830083077390485
+    second: verdant-surge-atlas_41
+  - first:
+      213: -4241485324525442777
+    second: verdant-surge-atlas_42
+  - first:
+      213: -1289199250500056074
+    second: verdant-surge-atlas_43
+  - first:
+      213: -7131979766886757691
+    second: verdant-surge-atlas_44
+  - first:
+      213: -8524542931075421209
+    second: verdant-surge-atlas_45
+  - first:
+      213: 1533097900920748682
+    second: verdant-surge-atlas_46
+  - first:
+      213: -7128287620831295574
+    second: verdant-surge-atlas_47
+  - first:
+      213: -7382904780647437318
+    second: verdant-surge-atlas_48
+  - first:
+      213: 5752378481953976573
+    second: verdant-surge-atlas_49
+  - first:
+      213: 2636523209671152886
+    second: verdant-surge-atlas_50
+  - first:
+      213: 8627458698457436749
+    second: verdant-surge-atlas_51
+  - first:
+      213: 4000486041195443948
+    second: verdant-surge-atlas_52
+  - first:
+      213: 1222147110324971707
+    second: verdant-surge-atlas_53
+  - first:
+      213: 6792274258929459609
+    second: verdant-surge-atlas_54
+  - first:
+      213: 6022750701356717010
+    second: verdant-surge-atlas_55
+  - first:
+      213: 3369844876503652828
+    second: verdant-surge-atlas_56
+  - first:
+      213: -5101201377951505913
+    second: verdant-surge-atlas_57
+  - first:
+      213: -8888804358573625031
+    second: verdant-surge-atlas_58
+  - first:
+      213: 61037928868763895
+    second: verdant-surge-atlas_59
+  - first:
+      213: -3446017230995981310
+    second: verdant-surge-atlas_60
+  - first:
+      213: 6392272403270071354
+    second: verdant-surge-atlas_61
+  - first:
+      213: -508274354255142226
+    second: verdant-surge-atlas_62
+  - first:
+      213: -1599011503677310616
+    second: verdant-surge-atlas_63
+  - first:
+      213: -4043810091370545701
+    second: verdant-surge-atlas_64
+  - first:
+      213: -5990583374531401996
+    second: verdant-surge-atlas_65
+  - first:
+      213: -6134551701026071344
+    second: verdant-surge-atlas_66
+  - first:
+      213: -6590204928633146352
+    second: verdant-surge-atlas_67
+  - first:
+      213: 295011921834164838
+    second: verdant-surge-atlas_68
+  - first:
+      213: 8633378236281082856
+    second: verdant-surge-atlas_69
+  - first:
+      213: -6303434907498562790
+    second: verdant-surge-atlas_70
+  - first:
+      213: 3390682806360898806
+    second: verdant-surge-atlas_71
+  - first:
+      213: -4150539344770008225
+    second: verdant-surge-atlas_72
+  - first:
+      213: -1978075299487890229
+    second: verdant-surge-atlas_73
+  - first:
+      213: 6255144666254534634
+    second: verdant-surge-atlas_74
+  - first:
+      213: -7184400491001871408
+    second: verdant-surge-atlas_75
+  - first:
+      213: -853047114371382205
+    second: verdant-surge-atlas_76
+  - first:
+      213: -5425018949998926206
+    second: verdant-surge-atlas_77
+  - first:
+      213: -6474960146978127465
+    second: verdant-surge-atlas_78
+  - first:
+      213: -5874600992219897079
+    second: verdant-surge-atlas_79
+  - first:
+      213: 7889652344057216176
+    second: verdant-surge-atlas_80
+  - first:
+      213: -4179784051158591449
+    second: verdant-surge-atlas_81
+  - first:
+      213: 488781124203796699
+    second: verdant-surge-atlas_82
+  - first:
+      213: -8678837223938167621
+    second: verdant-surge-atlas_83
+  - first:
+      213: -7802032539518079388
+    second: verdant-surge-atlas_84
+  - first:
+      213: -918131132058763615
+    second: verdant-surge-atlas_85
+  - first:
+      213: 6583166525783806303
+    second: verdant-surge-atlas_86
+  - first:
+      213: 8079009296134997643
+    second: verdant-surge-atlas_87
+  - first:
+      213: -8986826819682456785
+    second: verdant-surge-atlas_88
+  - first:
+      213: 6183318566362841210
+    second: verdant-surge-atlas_89
+  - first:
+      213: -6430661721188662404
+    second: verdant-surge-atlas_90
+  - first:
+      213: 6123559211636242180
+    second: verdant-surge-atlas_91
+  - first:
+      213: -5172540101078906607
+    second: verdant-surge-atlas_92
+  - first:
+      213: -8235456364097335774
+    second: verdant-surge-atlas_93
+  - first:
+      213: 6341383478396144843
+    second: verdant-surge-atlas_94
+  - first:
+      213: 6909283443142126845
+    second: verdant-surge-atlas_95
+  - first:
+      213: 1819352958654078615
+    second: verdant-surge-atlas_96
+  - first:
+      213: 2489403310557427972
+    second: verdant-surge-atlas_97
+  - first:
+      213: 2619378964910164588
+    second: verdant-surge-atlas_98
+  - first:
+      213: -1771601118833216418
+    second: verdant-surge-atlas_99
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: verdant-surge-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 940
+        width: 314
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc7f69dc1e4b27a49a5402b33201d99e
+      internalID: -598553068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-01
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 940
+        width: 313
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f282cbd1d5f3740b34a2e0b16f39cd
+      internalID: -1580591991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-02
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 940
+        width: 313
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04ea87ba4abced4439a532f66b6f3f92
+      internalID: -1300287123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-03
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 940
+        width: 314
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41a73fd0eb9cabb4ebaf3872af91d972
+      internalID: -1172312154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 627
+        width: 314
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63cce708857cbaa4088e88c04e952bc5
+      internalID: 80667314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-05
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 627
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9551841309b744d429eb4b66a5bae992
+      internalID: 1159781245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-06
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 627
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29fc5892d78d57646b60228b4bb363ff
+      internalID: 2103027021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-07
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 627
+        width: 314
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 483c34f4818cc6e48aea0c865e21667c
+      internalID: -870823711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 314
+        width: 314
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3edbc578e4ea4de4d875f3fbb562f03a
+      internalID: 1327729155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-09
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 314
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0628bea84272c754d81f68cf434b2d95
+      internalID: 2134620305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-10
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 314
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a57f0c451fe36946b21029e946697d5
+      internalID: 1352809112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-11
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 314
+        width: 314
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b356c7a7dca81094fb81d76342be7da0
+      internalID: 169308565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 314
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e2299acbf9695640937d7087382eed1
+      internalID: 371715124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-13
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 0
+        width: 313
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d98f9e6f195330a49ad6f69e50e25201
+      internalID: -1902749592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-14
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 0
+        width: 313
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a36eb1e86cc25c4db36281f7e9743cd
+      internalID: 964200240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: verdant-surge-15
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 314
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 032f5429f8895754ab9ee9259a5d5526
+      internalID: 1632794652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9e44a576b5a732b4db9f915264a7dba7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      verdant-surge-00: -598553068
+      verdant-surge-01: -1580591991
+      verdant-surge-02: -1300287123
+      verdant-surge-03: -1172312154
+      verdant-surge-04: 80667314
+      verdant-surge-05: 1159781245
+      verdant-surge-06: 2103027021
+      verdant-surge-07: -870823711
+      verdant-surge-08: 1327729155
+      verdant-surge-09: 2134620305
+      verdant-surge-10: 1352809112
+      verdant-surge-11: 169308565
+      verdant-surge-12: 371715124
+      verdant-surge-13: -1902749592
+      verdant-surge-14: 964200240
+      verdant-surge-15: 1632794652
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

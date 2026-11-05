@@ -1,0 +1,36 @@
+{
+  "skill_id": "grass-verdant-surge",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "original_generated_path": "C:/Users/studi/.codex/generated_images/01a1abda-16e4-79c3-bdf9-f3d11305f785/exec-f0173d76-d9c2-4f5f-b881-9b8a041720be.png",
+  "project_path": "Assets/_Aevareth_Monster_Realm/Art/VFX/VerdantSurge/verdant-surge-atlas.png",
+  "prompt": "Use case: stylized-concept. Asset type: original Unity portrait battle cinematic VFX sprite atlas for Verdant Surge, a forest ultimate attack. Create ONE genuinely transparent RGBA PNG, square 4 columns by 4 rows, exactly sixteen separate equal-size cells, row-major, with generous transparent margins around every isolated effect so effects NEVER touch adjacent cells. No border, no grid lines, no labels, no text, no background, no checkerboard. Hand-painted premium 2D fantasy game VFX, crisp lively leaf silhouettes, emerald jade vegetation and warm chartreuse energy veins with restrained pale mint highlights. Visible individual broad leaves and delicate illuminated branches, transparent negative space between the leaves. NOT a green fireball, NOT a shield, NOT a circular rune, NOT a recolored water effect. All sixteen cells contain distinct authored stages. Each subject fits fully inside its own cell.\nFrames row 1, cells 1-4: leaf vortex charging behind a rising creature (NO creature drawn). Frame1 small open elliptical upward spiral of six sharp fresh leaves; frame2 wider helical leaf funnel with curling stems; frame3 tall double-helix vortex with many distinct broad leaves orbiting central empty space; frame4 enormous open-topped leaf tornado with luminous vein filaments, silhouette taller than wide.\nFrames row 2, cells 5-8: vegetation becomes a towering emerald energy column, still taller than wide. Frame5 young bright stems corkscrew upward inside leaf funnel; frame6 two curved branch trunks rise like living lightning, surrounded by upward leaf ribbons; frame7 towering fully expanded jade column, gnarled arcing stems and luminous chartreuse core with many leaf tips; frame8 column bows distinctly toward the RIGHT as its top breaks into a rushing foliage crest. Use beautiful organic structure and transparent empty spaces, no ground, no scenery.\nFrames row 3, cells 9-12: a horizontal wave of leaves traveling to the RIGHT; each frame is a broad horizontal crest, tail on left and heavy pointed curling leaf crest on right. Frame9 compact rolled leaf crest, frame10 surging elongated wave with three interweaving branch ribs, frame11 largest forward flood with layered leaf sheets and luminous seeds in its wake, frame12 forward leaf fan beginning to unfurl at its right-hand tip. None are simple missiles or arrows; it must look like an entire living canopy in motion.\nFrames row 4, cells 13-16: centered target-side branch shockwave expanding outward. Frame13 dense bright seed of branching growth, frame14 dramatic five-armed irregular angular branch bloom tipped with leaves, frame15 widest branching shockwave with separated leaf shards thrown outward and dark emerald twigs visibly silhouetted, frame16 sparse falling leaves and tiny golden seed glints fading into full transparency. No opaque color rectangles or atmospheric backdrop. Consistent centered cell registration and consistent painterly style; dramatic readable silhouettes.",
+  "frames": {
+    "layout": "4x4, row-major top-left",
+    "vortex": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "column": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "wave": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "branch_shockwave": [
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "retention": "Original generated file retained; PNG copied byte-for-byte with original alpha."
+}

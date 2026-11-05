@@ -1,0 +1,41 @@
+{
+  "skill_id": "grass-seed-lance",
+  "skill_name": "Seed Lance",
+  "generator": "built-in image_gen.imagegen",
+  "generated_on": "2026-11-05",
+  "original_generated_path": "C:/Users/studi/.codex/generated_images/01a1abdb-5a97-7642-9f91-d6205eecbf22/exec-f0a81300-c4d1-4b9a-a415-a2986f001835.png",
+  "project_path": "Assets/_Aevareth_Monster_Realm/Art/VFX/SeedLance/seed-lance-atlas.png",
+  "transparent_background_requested": true,
+  "layout": "4 columns by 4 rows, row-major top-left; original atlas preserved without pixel edits",
+  "prompt": "Use case: stylized-concept. Asset type: original game VFX sixteen-frame sprite atlas for Seed Lance, magical botanical piercing attack. Create ONE square transparent PNG with exactly 4 columns x 4 rows, sixteen equal square cells, no gutters/grid/labels/text, each isolated effect centered inside its own cell with generous transparent margins, no cell crossing. All projectiles point horizontally RIGHT. Premium hand-painted 2D fantasy game effects, crisp wood grain, rich chestnut seed husks, golden ivory living heartwood, thin amber light and tiny fresh chartreuse leaf filaments. This is NOT a water projectile, vine whip, rune circle, or monster. A lance constructed of distinct interlocking golden seeds aligned tip-to-tail, sharpened wooden spear point with diagonal facets. Read frames row-major: frame 1 three loose angular acorn-like seeds suspended in shallow arc; frame 2 five seeds beginning to align tip-to-tail horizontally; frame 3 seven husks locking to a tapered segmented narrow spindle; frame 4 completed short heartwood spear with seed segments glowing at joints. Frame 5 seed spear tightly braced with delicate taut green threads; frame 6 elongated launch spear with intense ivory tip and separate seed-shell collar; frame 7 airborne thin wood lance with fine parallel amber velocity streaks behind left end; frame 8 airborne lance slightly narrower, sharp right tip, short leaf filament wake. Frame 9 initial puncture: narrow brilliant right-facing wooden spike crossing a tiny elliptical amber shock ring; frame 10 thin elliptical golden pressure ring behind rightward puncture core, small wood splinters; frame 11 expanding narrow oblique ring with angular splinters streaming right; frame 12 ring opening into two fading elliptical arcs and scattered splinters. Frame 13 small broken seed-husk cluster and a few amber dust motes; frame 14 tiny detached leaf fragments and faint short gold motes; frame 15 single small luminous seed shell with short tapering glint; frame 16 a single tiny golden wood splinter (particle sprite). Strong readable silhouettes, fine texture, believable organic material and restrained glow. Absolutely genuine transparent alpha background, not checkerboard, no scenery, no weapons held by hands, no character, no UI. Keep all sixteen effects visually distinct and fully contained in cells.",
+  "frame_roles": {
+    "0-3": "one-shot seed alignment at caster",
+    "4-5": "taut heartwood launch",
+    "6-7": "piercing flight loop",
+    "8-11": "target puncture and narrow shock-ring bloom",
+    "12-14": "husk, leaf and mote recovery",
+    "14": "seed particle",
+    "15": "wood splinter particle"
+  },
+  "audio": {
+    "source": "tools/audio/seed-lance.py",
+    "method": "Original deterministic stdlib offline synthesis, seed-husk inharmonic modes, accelerating ticks, taut whistle, timber crack and falling husks. No external recordings or samples.",
+    "sample_rate": 44100,
+    "format": "mono PCM16 WAV",
+    "subjective_audition": false
+  },
+  "offline_validation": {
+    "atlas_size": [1254, 1254],
+    "atlas_mode": "RGBA",
+    "alpha_range": [0, 255],
+    "fully_transparent_pixels": 1039985,
+    "atlas_sha256": "510606be7b46f6e625df9c331f6d208b1ec4a086cbdb8bd97ea360446608e69c",
+    "all_sixteen_cells_occupied": true,
+    "visible_art_with_alpha_above_16_is_contained_in_each_cell": true,
+    "original_generated_bytes_preserved": true,
+    "audio_generator_pcm_header_and_clipping_assertions_passed": true,
+    "audio_peak_dbfs": {"charge": -9.90, "release": -5.68, "impact": -4.01, "block": -6.38, "recovery": -13.98},
+    "particle_budget": 60
+  },
+  "native_validation": "Pending root integration; worker does not run Unity or edit prefab YAML."
+}
