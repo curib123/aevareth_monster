@@ -2,6 +2,57 @@
 
 The 120 skills retain their original rules and icons. Skill presentation is authored in saved prefabs. Energy, cooldown and maximum uses are per skill; the monster's authored progression controls learning.
 
+## Eight-skill presentation polish, 2026-11-06
+
+The current illustrated casts are Leaf Dart, Vine Lash, Grove Focus, Root Aegis,
+Thornbind, Verdant Surge, Seed Lance and Pressure Needle. These eight now have
+distinct windups, stronger illustrated contact beats, bounded camera accents,
+and authored recoil/settling. Leaf Dart has a continuous curved flight; Vine
+Lash advances into its strike; the two needles retain a piercing delivery.
+Root Aegis keeps its planted guard and Pressure Needle keeps its vertical jump.
+The other 112 skills retain their existing presentation.
+
+`SkillAuthoredSequence` exposes projectile progress/arc, target recoil/lift/lean/
+scale, and contact camera shake. Caster effects follow its actual advance,
+rotation and scale. Projectiles follow the caster while forming, then retain
+their release origin throughout flight. `BattleCinematicPlayer` remains the
+single presentation clock, honors camera strength and reduced motion, limits
+blocked reactions, and restores poses/ground shadows on completion or cancel.
+The existing Skill Prefab Studio samples the same authored controls for preview.
+
+`Aevareth.Editor.SkillPresentationPolishAuthoring.Author` is the explicit scoped
+batch operation for these eight existing prefabs. It preflights every target,
+preserves all original asset GUID references, and labels completed assets
+`aevareth-authored-skill-polish`. Repeating it validates the bindings without
+overwriting later Inspector tuning. It does not run at import or startup.
+
+The eight original audio generators now finish 32 release, impact, block and
+recovery cues with distinct launch transients and resonant contact accents.
+Cue paths, metadata, lengths, rates, channels and peak ceilings are preserved;
+charge and persistent-status cues remain byte-identical. Repeated generation is
+deterministic. Waveform checks found no clipping, exact zero endpoints and
+negligible DC offset. This is signal validation, not a listening assessment of
+the reference videos or phone speaker output.
+
+Unity 6000.5.6f1 validation used fresh `AEVARETH_TEST_SESSION` tokens in closed
+batch Editors in the current checkout. All 32 selected EditMode cases pass.
+There are passing latest results for 39 distinct PlayMode cases across the
+focused runs, including impact transactions, interruption, pooled reuse,
+reduced motion, camera strength, mirrored attacks, guard/jump poses and evolved
+monster framing. Two older pre-impact assertions were corrected to distinguish
+the player's uncommitted turn from the opponent's restarted animation clock.
+The native camera fixture captures all eight casts from both sides; it is
+split by side to keep image readback within each test's time limit. Source and
+native evidence is under `Logs/SkillPolish/20261106-final/`; the first test run
+and retained failure evidence are under `Logs/SkillPolish/`.
+
+The first Android packaging attempt for commit `55aaa269` failed while writing
+player asset data, before producing an installable APK. Its receipt is
+`build/AndroidPlaytest/Aevareth-eight-skills-55aaa269-20261106-051435.json`.
+The reported Twilup stage-four back sprite decodes correctly and is unchanged
+from the previous successful build. This attempt provides no phone validation
+of the eight-skill polish; the previously installed app remains unchanged.
+
 ## Grass skill device playtest
 
 Leaf Dart (2.6 seconds), Verdant Surge (4.2 seconds), and Seed Lance (3.1 seconds)
