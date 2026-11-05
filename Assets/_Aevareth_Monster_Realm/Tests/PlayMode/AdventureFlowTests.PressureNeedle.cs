@@ -25,6 +25,7 @@ namespace Aevareth.Tests.PlayMode
             var battle = screen.State;
             int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "water-pressure-needle");
             var cinematic = SceneComponent<BattleCinematicPlayer>();
+            float contactTime = cinematic.Catalog.Find("water-pressure-needle").ContactTime;
             var caster = FindImage("Player Back Art");
             var receiver = FindImage("Enemy Front Art");
             var arena = NativeField<RectTransform>(cinematic, "_arena");
@@ -58,7 +59,8 @@ namespace Aevareth.Tests.PlayMode
             while (cinematic.IsPlaying && Time.realtimeSinceStartupAsDouble < deadline)
             {
                 float time = cinematic.NormalizedTime;
-                if (time < .725f)
+                // The opponent's reply starts a new presentation clock after this turn has committed.
+                if (battle.TurnNumber == turn && time < contactTime)
                 {
                     Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses), "No accepted use before the scheduled impact.");
                     Assert.That(battle.EnemyHp, Is.EqualTo(hp), "No speculative damage during the two-second charge.");

@@ -17,6 +17,7 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentBattleScreen(); var battle = screen.State;
             int slot = Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-vine-lash");
             var player = SceneComponent<BattleCinematicPlayer>();
+            float contact = player.Catalog.Find("grass-vine-lash").ContactTime;
             var arena = NativeField<RectTransform>(player,"_arena");
             var caster = FindImage("Player Back Art").rectTransform;
             var target = FindImage("Enemy Front Art").rectTransform;
@@ -41,7 +42,9 @@ namespace Aevareth.Tests.PlayMode
             while(player.IsPlaying && Time.realtimeSinceStartupAsDouble<deadline)
             {
                 float t=player.NormalizedTime;
-                if(t<1.84f/2.7f) { Assert.That(battle.EnemyHp,Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses)); }
+                // The same presentation clock restarts for the opponent's reply after
+                // this turn commits; only the player's uncommitted cast still owns hp/uses.
+                if(battle.TurnNumber==turn && t<contact) { Assert.That(battle.EnemyHp,Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses)); }
                 if(battle.TurnNumber!=previous) { commits++; previous=battle.TurnNumber; }
                 advanced |= caster.anchoredPosition.x>origin.x+40;
                 for(int i=0;i<5;i++) if(!seen[i] && t>=marks[i])
