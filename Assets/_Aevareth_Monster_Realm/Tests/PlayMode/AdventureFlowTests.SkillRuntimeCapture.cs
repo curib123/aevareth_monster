@@ -22,6 +22,16 @@ namespace Aevareth.Tests.PlayMode
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" });
 
         [UnityTest]
+        public IEnumerator EightPolishedPlayerSkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+                "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0);
+
+        [UnityTest]
+        public IEnumerator EightPolishedEnemySkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+                "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 1);
+
+        [UnityTest]
         public IEnumerator EvolvedGrassMonstersGrowInBattleAndTheirSkillsStayFramed()
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" }, true);
 
@@ -44,7 +54,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private IEnumerator CaptureLiveSkillCasts(string[] skillIds, bool captureEvolution = false,
-            MapElement element = MapElement.Grass, bool bothSides = false)
+            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -104,7 +114,7 @@ namespace Aevareth.Tests.PlayMode
                 }
                 // These are real production cinematics in a live encounter. Form substitution
                 // above exercises presentation only; battle rules and encounter levels stay intact.
-                for (int side = 0; side < (bothSides ? 2 : 1); side++)
+                for (int side = captureSide ?? 0; side < (captureSide.HasValue ? captureSide.Value + 1 : bothSides ? 2 : 1); side++)
                 foreach (string id in skillIds)
                 {
                     var skill = BattleSkills.Find(id); var prefab = catalog.Find(id);

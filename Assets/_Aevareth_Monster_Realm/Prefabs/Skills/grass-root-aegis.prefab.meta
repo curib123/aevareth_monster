@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 3b222e46075d98745b26da4db91b1ddd
+labels:
+- aevareth-authored-skill-polish
 PrefabImporter:
   externalObjects: {}
   userData: 
