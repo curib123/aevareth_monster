@@ -45,6 +45,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/arrival
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -56,6 +58,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -79,6 +82,8 @@ MonoBehaviour:
     - return-passage
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/keeper
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -101,11 +106,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Dialogue: Root and tide are singing again, but our caldera hearth has gone cold.
       The Ember Sigil warms every refuge on this mountain. Carry a coal from the
       old kiln, hear the firekeepers' vow and earn the crown guardian's trust.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -130,6 +136,8 @@ MonoBehaviour:
     - adv-kiln-crew-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/path-brook
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -141,6 +149,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -164,6 +173,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/wild-meadow
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -175,6 +186,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
@@ -199,6 +211,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/path-bridge
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -210,6 +224,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -235,6 +250,8 @@ MonoBehaviour:
     - adv-shared-furnace-evidence
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/wild-canopy
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -246,6 +263,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
@@ -273,6 +291,8 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/lorekeeper
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -281,11 +301,12 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Dialogue: Fire is a shelter before it is a weapon. Our hearthkeepers once shared
       its warmth freely. Carry that promise through the basalt gate; the Ember Sigil
       must belong to every creature who needs a home.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -309,6 +330,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 1
     RewardCoins: 40
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/wild-ruins
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -320,6 +343,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
@@ -346,6 +370,8 @@ MonoBehaviour:
     - adv-ash-relic-evidence
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/path-rise
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -357,6 +383,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -379,6 +406,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/sentinel
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: emberfall-peaks-oath
@@ -386,11 +415,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: Flameward Sentinel
-    Portrait: {fileID: 0}
+    Speaker: Ignis, Flameward Sentinel
+    Portrait: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 31
     AdventureId: 
@@ -414,6 +444,8 @@ MonoBehaviour:
     - adv-ash-relic-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/shrine
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: emberfall-peaks-sentinel
@@ -425,6 +457,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
@@ -454,6 +487,8 @@ MonoBehaviour:
     - adv-concord-tower-13-camp
     AllowReplay: 0
     RewardCoins: 250
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/guardian
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: emberfall-peaks-shrine
@@ -465,7 +500,8 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Let your strength shelter the small. Show the caldera that its living
       flame can travel with a patient heart.
-    TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 32
     AdventureId: 
@@ -523,6 +559,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-keeper-path-brook-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -534,6 +572,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-main-1
@@ -559,6 +598,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-keeper-path-brook-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -570,6 +611,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-main-2
@@ -591,6 +633,8 @@ MonoBehaviour:
     - wild-meadow
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-path-brook-wild-meadow-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -602,6 +646,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-camp-wild-meadow
@@ -625,6 +670,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-witness
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-meadow-path-bridge-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -636,6 +683,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-main-3
@@ -657,6 +705,8 @@ MonoBehaviour:
     - path-bridge
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-meadow-path-bridge-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -668,6 +718,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -689,6 +740,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-path-bridge-wild-canopy-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -700,6 +753,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-camp-wild-canopy
@@ -722,6 +776,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -733,6 +789,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-main-4
@@ -754,6 +811,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -765,6 +824,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -786,6 +846,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -797,6 +859,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -818,6 +881,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -829,6 +894,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -850,6 +916,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -861,6 +929,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -882,6 +951,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -893,6 +964,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -914,6 +986,8 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -925,6 +999,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -946,6 +1021,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -957,6 +1034,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-camp-wild-ruins
@@ -978,6 +1056,8 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-ruins-path-rise-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -989,6 +1069,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-main-5
@@ -1010,6 +1091,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-ruins-path-rise-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1021,6 +1104,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1042,6 +1126,8 @@ MonoBehaviour:
     - sentinel
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-path-rise-sentinel-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1053,6 +1139,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-camp-sentinel
@@ -1074,6 +1161,8 @@ MonoBehaviour:
     - trail-sentinel-shrine-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-sentinel-shrine-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1085,6 +1174,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1106,6 +1196,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-sentinel-shrine-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1117,6 +1209,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1138,6 +1231,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-shrine-guardian-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1149,6 +1244,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-camp-guardian
@@ -1171,6 +1267,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     AllowReplay: 1
     RewardCoins: 20
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/traveler
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1178,11 +1276,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Wayfarer of Emberfall Peaks
-    Portrait: {fileID: 0}
+    Speaker: Doran, Caldera Surveyor
+    Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: The roads are safer when we travel together. Weaken a wild companion
       before offering an orb; the guardians and trainers already have partners.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 13
     AdventureId: 
@@ -1204,6 +1303,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-meadow-traveler-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1215,6 +1316,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1236,6 +1338,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-meadow-traveler-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1247,6 +1351,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1268,6 +1373,8 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-meadow-traveler-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1279,6 +1386,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1300,6 +1408,8 @@ MonoBehaviour:
     - traveler
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-meadow-traveler-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1311,6 +1421,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1332,6 +1443,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/treasure-cache
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1343,6 +1456,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 13
     AdventureId: 
@@ -1364,6 +1478,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1375,6 +1491,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1396,6 +1513,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1407,6 +1526,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1428,6 +1548,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1439,6 +1561,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1460,6 +1583,8 @@ MonoBehaviour:
     - treasure-cache
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1471,6 +1596,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1494,6 +1620,8 @@ MonoBehaviour:
     - adv-camp-sparring
     AllowReplay: 0
     RewardCoins: 75
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/sparring
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1501,11 +1629,12 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Fellow Sigil Seeker
-    Portrait: {fileID: 0}
+    Speaker: Rhea, Cinder Duelist
+    Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 26
     AdventureId: 
@@ -1527,6 +1656,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-sparring-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1538,6 +1669,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1559,6 +1691,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-sparring-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1570,6 +1704,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1591,6 +1726,8 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-sparring-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1602,6 +1739,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1623,6 +1761,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-lorekeeper-sparring-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1634,6 +1774,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1655,6 +1796,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-traveler-path-brook-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1666,6 +1809,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1687,6 +1831,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-traveler-path-brook-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1698,6 +1844,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1719,6 +1866,8 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-traveler-path-brook-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1730,6 +1879,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1751,6 +1901,8 @@ MonoBehaviour:
     - path-brook
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-traveler-path-brook-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1762,6 +1914,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1783,6 +1936,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-sparring-wild-ruins-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1794,6 +1949,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1815,6 +1971,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-sparring-wild-ruins-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1826,6 +1984,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1847,6 +2006,8 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-sparring-wild-ruins-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1858,6 +2019,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1879,6 +2041,8 @@ MonoBehaviour:
     - wild-ruins
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/trail-sparring-wild-ruins-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1890,6 +2054,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1910,6 +2075,8 @@ MonoBehaviour:
     - keeper
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/return-passage
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1921,6 +2088,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1942,6 +2110,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/world-passage
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1953,6 +2123,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: The sigil answers your bond. Follow its light toward the next realm.
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: 
@@ -1974,6 +2145,8 @@ MonoBehaviour:
     - sparring
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1985,6 +2158,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-camp-sparring
@@ -2005,6 +2179,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2016,6 +2192,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-route-a
@@ -2037,6 +2214,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2048,6 +2227,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-route-b
@@ -2070,6 +2250,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2081,6 +2263,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-witness
@@ -2103,6 +2286,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2114,6 +2299,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-record
@@ -2136,6 +2322,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2147,6 +2335,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-approach
@@ -2170,6 +2359,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2181,6 +2372,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-mechanism
@@ -2204,6 +2396,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2215,6 +2409,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-dispute
@@ -2238,6 +2433,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2249,6 +2446,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-action
@@ -2272,6 +2470,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2283,6 +2483,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-balance
@@ -2306,6 +2507,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2317,6 +2520,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-extension-1
@@ -2340,6 +2544,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2351,6 +2557,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-extension-2
@@ -2373,6 +2580,8 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2384,6 +2593,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-conclusion
@@ -2406,6 +2616,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2417,6 +2629,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-trial-a-camp
@@ -2439,6 +2652,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-dispute
     AllowReplay: 0
     RewardCoins: 63
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2446,12 +2661,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Rhea, Cinder Duelist
+    Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 24
     AdventureId: 
@@ -2474,6 +2690,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2485,6 +2703,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-mine-breath-trial-b-camp
@@ -2507,6 +2726,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-1
     AllowReplay: 0
     RewardCoins: 63
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2514,12 +2735,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Anya, Hearth Neighbor
+    Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
@@ -2542,6 +2764,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2553,6 +2777,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-witness
@@ -2575,6 +2800,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2586,6 +2813,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-record
@@ -2608,6 +2836,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2619,6 +2849,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-approach
@@ -2642,6 +2873,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2653,6 +2886,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-mechanism
@@ -2676,6 +2910,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2687,6 +2923,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-dispute
@@ -2710,6 +2947,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2721,6 +2960,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-action
@@ -2744,6 +2984,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2755,6 +2997,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-balance
@@ -2778,6 +3021,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2789,6 +3034,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-extension-1
@@ -2812,6 +3058,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2823,6 +3071,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-extension-2
@@ -2845,6 +3094,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2856,6 +3107,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-conclusion
@@ -2878,6 +3130,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2889,6 +3143,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-trial-a-camp
@@ -2911,6 +3166,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-dispute
     AllowReplay: 0
     RewardCoins: 73
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2918,12 +3175,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Rhea, Cinder Duelist
+    Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 26
     AdventureId: 
@@ -2946,6 +3204,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2957,6 +3217,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-nursery-cradle-trial-b-camp
@@ -2979,6 +3240,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-extension-1
     AllowReplay: 0
     RewardCoins: 73
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2986,12 +3249,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Anya, Hearth Neighbor
+    Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 27
     AdventureId: 
@@ -3014,6 +3278,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-record
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3025,6 +3291,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-witness
@@ -3047,6 +3314,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-approach
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3058,6 +3327,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-record
@@ -3080,6 +3350,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3091,6 +3363,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-approach
@@ -3114,6 +3387,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3125,6 +3400,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-mechanism
@@ -3148,6 +3424,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3159,6 +3437,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-dispute
@@ -3182,6 +3461,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-balance
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3193,6 +3474,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-action
@@ -3216,6 +3498,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b-camp
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3227,6 +3511,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-balance
@@ -3250,6 +3535,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3261,6 +3548,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-extension-1
@@ -3284,6 +3572,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3295,6 +3585,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-extension-2
@@ -3317,6 +3608,8 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3328,6 +3621,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-conclusion
@@ -3350,6 +3644,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3361,6 +3657,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-trial-a-camp
@@ -3383,6 +3680,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-dispute
     AllowReplay: 0
     RewardCoins: 83
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3390,12 +3689,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Practical Keeper
-    Portrait: {fileID: 0}
+    Speaker: Rhea, Cinder Duelist
+    Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 29
     AdventureId: 
@@ -3418,6 +3718,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3429,6 +3731,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-act-public-flue-trial-b-camp
@@ -3451,6 +3754,8 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-extension-1
     AllowReplay: 0
     RewardCoins: 83
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3458,12 +3763,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Neighbor's Witness
-    Portrait: {fileID: 0}
+    Speaker: Anya, Hearth Neighbor
+    Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 30
     AdventureId: 
@@ -3486,6 +3792,8 @@ MonoBehaviour:
     - adv-kiln-crew-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-kiln-crew-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3497,6 +3805,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-kiln-crew-evidence
@@ -3518,6 +3827,8 @@ MonoBehaviour:
     - adv-kiln-crew-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-kiln-crew-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3529,6 +3840,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-kiln-crew-mechanism
@@ -3551,6 +3863,8 @@ MonoBehaviour:
     - wild-canopy
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-kiln-crew-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3562,6 +3876,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-kiln-crew-resolution
@@ -3584,6 +3899,8 @@ MonoBehaviour:
     - adv-shared-furnace-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-shared-furnace-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3595,6 +3912,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-shared-furnace-evidence
@@ -3616,6 +3934,8 @@ MonoBehaviour:
     - adv-shared-furnace-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-shared-furnace-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3627,6 +3947,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-shared-furnace-mechanism
@@ -3649,6 +3970,8 @@ MonoBehaviour:
     - path-rise
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-shared-furnace-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3660,6 +3983,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-shared-furnace-resolution
@@ -3682,6 +4006,8 @@ MonoBehaviour:
     - adv-ash-relic-mechanism
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-ash-relic-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3693,6 +4019,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-ash-relic-evidence
@@ -3714,6 +4041,8 @@ MonoBehaviour:
     - adv-ash-relic-resolution
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-ash-relic-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3725,6 +4054,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-ash-relic-mechanism
@@ -3747,6 +4077,8 @@ MonoBehaviour:
     - shrine
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-ash-relic-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3758,6 +4090,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-ash-relic-resolution
@@ -3779,6 +4112,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -3790,6 +4125,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-legendary-trace
@@ -3811,6 +4147,8 @@ MonoBehaviour:
     - lorekeeper
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -3822,6 +4160,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-legendary-invitation
@@ -3844,6 +4183,8 @@ MonoBehaviour:
     - guardian
     AllowReplay: 0
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3855,6 +4196,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-legendary-resolution
@@ -3878,6 +4220,8 @@ MonoBehaviour:
     - adv-champion
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3889,6 +4233,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-champion-camp
@@ -3910,6 +4255,8 @@ MonoBehaviour:
     - adv-champion-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -3917,12 +4264,13 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: The Realm Champion
-    Portrait: {fileID: 0}
+    Speaker: Kova, Forge Trainer
+    Portrait: {fileID: -1532323296, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: Kael invites a stronger, fair rematch built around An aggressive challenger
       commits damage early. Survive its opening and answer while its strongest option
       cools down. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 87
     AdventureId: 
@@ -3945,6 +4293,8 @@ MonoBehaviour:
     - adv-elite
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3956,6 +4306,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-elite-camp
@@ -3977,6 +4328,8 @@ MonoBehaviour:
     - adv-elite-camp
     AllowReplay: 1
     RewardCoins: 300
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -3984,13 +4337,14 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: A Guardian of the Concord
-    Portrait: {fileID: 0}
+    Speaker: Ignis, Flameward Sentinel
+    Portrait: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Dialogue: An optional enclave tests the lesson of A Hearth for Every Refuge.
       A durable challenger invites overcommitment. Let its defensive window pass
       before using your largest attack. This encounter is never required to finish
       the regional story.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 87
     AdventureId: 
@@ -4014,6 +4368,8 @@ MonoBehaviour:
     - adv-legendary
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4025,6 +4381,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-legendary-camp
@@ -4046,6 +4403,8 @@ MonoBehaviour:
     - adv-legendary-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4060,6 +4419,7 @@ MonoBehaviour:
       if this species is already owned, a successful capture still completes the
       investigation without replacing its training.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     Level: 87
@@ -4085,6 +4445,8 @@ MonoBehaviour:
     - adv-concord-tower-03
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-concord-tower-03-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4096,6 +4458,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-03-camp
@@ -4117,6 +4480,8 @@ MonoBehaviour:
     - adv-concord-tower-03-camp
     AllowReplay: 1
     RewardCoins: 120
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-concord-tower-03
     QuestId: 
     RequiredStoryFlag: 
@@ -4131,6 +4496,7 @@ MonoBehaviour:
       available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 85
     AdventureId: 
@@ -4154,6 +4520,8 @@ MonoBehaviour:
     - adv-concord-tower-13
     AllowReplay: 1
     RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-concord-tower-13-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4165,6 +4533,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
+    TrainerTeam: []
     WildPool: []
     Level: 1
     AdventureId: concord-tower-13-camp
@@ -4186,6 +4555,8 @@ MonoBehaviour:
     - adv-concord-tower-13-camp
     AllowReplay: 1
     RewardCoins: 220
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
     EventId: emberfall-peaks/adv-concord-tower-13
     QuestId: 
     RequiredStoryFlag: 
@@ -4200,6 +4571,7 @@ MonoBehaviour:
       available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    TrainerTeam: []
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4210,6 +4582,41 @@ MonoBehaviour:
     DifficultyTier: 4
     CaptureResistance: 1
     Legendary: 0
+  - Id: secret-fengyra-refuge
+    Title: Ashen Phoenix Roost
+    Position: {x: 0.32783654, y: 0.6175783}
+    FieldPosition: {x: 0.32783654, y: 0.6175783}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds: []
+    AllowReplay: 1
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    EventId: emberfall-peaks/secret-fengyra-refuge
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Level: 1
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1.65
+    Legendary: 1
   Routes:
   - FromNodeId: arrival
     ToNodeId: keeper

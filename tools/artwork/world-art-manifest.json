@@ -79,6 +79,38 @@
           "source": "exec-5d7e376c-adff-47e6-bf00-ffff884804c2.png"
         }
       ]
+    },
+    {
+      "id": "emberfall-peaks",
+      "theme": "volcanic caldera, obsidian cliffs, crimson maple groves, lava falls, bronze forge shrines and floating embers",
+      "guide": "Kael, adult man bronze skin long auburn ponytail, gold eyes, dark charcoal smith coat, copper gauntlets and crimson waist sash",
+      "trainer": "Rhea, adult woman dark brown skin short swept crimson hair, orange scarf, black and bronze duelist jacket, red boots",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Emberfall Peaks/emberfall-peaks-environment.png",
+          "sha256": "94485b9ab13aa78f3ca9a64dce98a9eef1e0d47261da91ff0476783c63f1bbad",
+          "generator": "image_gen",
+          "source": "exec-8ea424e2-45b9-48a3-b4fa-782c87e09716.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Emberfall Peaks/emberfall-peaks-far.png",
+          "sha256": "6da189f0cb3d19a35201412e5a8fd7f62b3f89eaa6e1b5c8bdc12704444e9a2c",
+          "generator": "image_gen",
+          "source": "exec-96df377c-3b54-4df1-8f23-6c8ccd90fdf2.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Emberfall Peaks/emberfall-peaks-kit.png",
+          "sha256": "fe4c4f194e30fa8a31c774c6983e5032a57e3928675968680969abc2100779d2",
+          "generator": "image_gen",
+          "source": "exec-5f019f79-e3ab-4b5f-af35-c4acab29dd02.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Emberfall Peaks/emberfall-peaks-cast.png",
+          "sha256": "7efdde3a3beec1cb732f727e39b974942d990ccf57c44778d39ae05e7111209b",
+          "generator": "image_gen",
+          "source": "exec-cb53e8fe-bdc0-4b99-8240-399eae76d4ab.png"
+        }
+      ]
     }
   ],
   "far_layout": {

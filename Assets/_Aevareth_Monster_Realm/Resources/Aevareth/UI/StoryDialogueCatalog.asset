@@ -5317,8 +5317,8 @@ MonoBehaviour:
         the disputed rule.
   - Key: activity/emberfall-peaks-act-mine-breath-action/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The foreman claims the oldest practice was to keep every vent shut.
         The two safety marks and the engineer''s independent-exit sketch show a different
@@ -5331,8 +5331,8 @@ MonoBehaviour:
         that evidence.'
   - Key: activity/emberfall-peaks-act-mine-breath-action/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners remove a fallen grate from the intake and preserve the foreman's
         chalk beside the older safety mark. Their refuge can receive fresh air without
@@ -5340,8 +5340,8 @@ MonoBehaviour:
         other community's right to be heard.
   - Key: activity/emberfall-peaks-act-mine-breath-action/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: You open the upper exhaust with a rescue keeper watching from below.
         The rising draft proves why a vent cannot be judged only by how much heat
@@ -5349,8 +5349,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/emberfall-peaks-act-mine-breath-approach/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'Miners report that their old refuge is warmer but harder to breathe
         in. A foreman''s chalk mark labels the sealed upper vent as lost heat, while
@@ -5362,24 +5362,24 @@ MonoBehaviour:
         the assistance you can later use.'
   - Key: activity/emberfall-peaks-act-mine-breath-approach/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners remove a fallen grate from the intake and preserve the foreman's
         chalk beside the older safety mark. Their refuge can receive fresh air without
         abandoning its warmth.
   - Key: activity/emberfall-peaks-act-mine-breath-approach/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: You open the upper exhaust with a rescue keeper watching from below.
         The rising draft proves why a vent cannot be judged only by how much heat
         escapes it.
   - Key: activity/emberfall-peaks-act-mine-breath-balance/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The refuge is warm and breathing again, but a repaired door could also
         become its only exit. What must remain beside the new door under the engineer''s
@@ -5390,15 +5390,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-mine-breath-balance/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/emberfall-peaks-act-mine-breath-balance/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A refuge is not safe merely because its usual entrance works. The plan
         explicitly requires another way out. Return to the independent record's full
@@ -5406,23 +5406,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/emberfall-peaks-act-mine-breath-balance/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A refuge is not safe merely because its usual entrance works. The plan
         explicitly requires another way out.
   - Key: activity/emberfall-peaks-act-mine-breath-balance/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A separate marked escape route. The practical protection remains in place
         after the first success; a second keeper can now test your response to a
         changed tactical pattern.
   - Key: activity/emberfall-peaks-act-mine-breath-conclusion/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The mine can reopen under a breathing and escape rule. Decide whether
         its safety record should be held by the miners' refuge or jointly by the
@@ -5431,24 +5431,24 @@ MonoBehaviour:
         leaves.
   - Key: activity/emberfall-peaks-act-mine-breath-conclusion/response/paired
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Test the rising draft with the preserved light thread. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/emberfall-peaks-act-mine-breath-conclusion/response/public
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The sealed-vent rule replaced an older shared-air design. A separate
         marked escape route. The community preserves the complete evidence and its
         chosen public resolution.
   - Key: activity/emberfall-peaks-act-mine-breath-dispute/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The foreman claims the oldest practice was to keep every vent shut.
         The two safety marks and the engineer''s independent-exit sketch show a different
@@ -5459,16 +5459,16 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-mine-breath-dispute/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/emberfall-peaks-act-mine-breath-dispute/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the marks' purposes rather than how confidently a rule is repeated.
         The independent exit supports the open draft. Compare the original witness
@@ -5476,23 +5476,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/emberfall-peaks-act-mine-breath-dispute/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the marks' purposes rather than how confidently a rule is repeated.
         The independent exit supports the open draft.
   - Key: activity/emberfall-peaks-act-mine-breath-dispute/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The sealed-vent rule replaced an older shared-air design. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/emberfall-peaks-act-mine-breath-extension-1/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A rescued apprentice preserved a draft test made with a light thread,
         not a flame. It allows the air route to be inspected without risking the
@@ -5500,8 +5500,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/emberfall-peaks-act-mine-breath-extension-1/response/inspect
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'A rescued apprentice preserved a draft test made with a light thread,
         not a flame. It allows the air route to be inspected without risking the
@@ -5509,8 +5509,8 @@ MonoBehaviour:
         draft with the preserved light thread.'
   - Key: activity/emberfall-peaks-act-mine-breath-extension-2/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'A rescued apprentice preserved a draft test made with a light thread,
         not a flame. It allows the air route to be inspected without risking the
@@ -5522,15 +5522,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-mine-breath-extension-2/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Heat is the third step. A sealed exhaust traps the conditions the refuge
         was meant to protect people from.
   - Key: activity/emberfall-peaks-act-mine-breath-extension-2/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. Heat is the third step. A
@@ -5538,22 +5538,22 @@ MonoBehaviour:
         from.
   - Key: activity/emberfall-peaks-act-mine-breath-extension-2/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/emberfall-peaks-act-mine-breath-extension-2/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Test the rising draft with the preserved light thread. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/emberfall-peaks-act-mine-breath-mechanism/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The mine''s controls offer intake, exhaust and kiln feed. Use the engineer''s
         slate to establish a breathing route before warming the occupied refuge.
@@ -5564,15 +5564,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/emberfall-peaks-act-mine-breath-mechanism/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/emberfall-peaks-act-mine-breath-mechanism/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Heat is the third step. A sealed exhaust traps the conditions the refuge
         was meant to protect people from. The independent record remains available.
@@ -5580,31 +5580,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/emberfall-peaks-act-mine-breath-mechanism/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Heat is the third step. A sealed exhaust traps the conditions the refuge
         was meant to protect people from.
   - Key: activity/emberfall-peaks-act-mine-breath-mechanism/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Open low intake and high exhaust before the kiln feed. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/emberfall-peaks-act-mine-breath-record/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A mine engineer's slate pairs a low fresh-air intake with an open high
         exhaust. The kiln may add heat only after that rising path is established,
         and every refuge needs an independent exit.
   - Key: activity/emberfall-peaks-act-mine-breath-record/response/inspect
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A mine engineer's slate pairs a low fresh-air intake with an open high
         exhaust. The kiln may add heat only after that rising path is established,
@@ -5612,46 +5612,46 @@ MonoBehaviour:
         available in your journal for the mechanisms ahead.
   - Key: activity/emberfall-peaks-act-mine-breath-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-act-mine-breath-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-act-mine-breath-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-act-mine-breath-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-act-mine-breath-witness/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Miners report that their old refuge is warmer but harder to breathe in.
         A foreman's chalk mark labels the sealed upper vent as lost heat, while an
         older safety mark labels it shared air.
   - Key: activity/emberfall-peaks-act-mine-breath-witness/response/listen
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Miners report that their old refuge is warmer but harder to breathe in.
         A foreman's chalk mark labels the sealed upper vent as lost heat, while an
@@ -5659,8 +5659,8 @@ MonoBehaviour:
         source; compare it with the independent record before deciding the case.
   - Key: activity/emberfall-peaks-act-nursery-cradle-action/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'A trader blames weak rope and offers a heavier replacement. The scorch
         pattern lies directly beneath the sealed cup, while the surviving rope away
@@ -5673,8 +5673,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-action/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The tenders preserve the original porous clay rather than replacing it
         with a shiny sealed cup. Its breathing cuts can be restored without throwing
@@ -5682,8 +5682,8 @@ MonoBehaviour:
         the other community's right to be heard.
   - Key: activity/emberfall-peaks-act-nursery-cradle-action/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The carriers show how a raised stone foot kept the coal away from the
         frame. Their repair restores a load path as well as a safe carrying distance.
@@ -5691,8 +5691,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/emberfall-peaks-act-nursery-cradle-approach/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The nursery''s carrying cradle keeps its inner stone warm but scorches
         the bridge rope around it. A tender finds that a ceremonial metal band was
@@ -5704,23 +5704,23 @@ MonoBehaviour:
         the assistance you can later use.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-approach/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The tenders preserve the original porous clay rather than replacing it
         with a shiny sealed cup. Its breathing cuts can be restored without throwing
         away the nursery's history.
   - Key: activity/emberfall-peaks-act-nursery-cradle-approach/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The carriers show how a raised stone foot kept the coal away from the
         frame. Their repair restores a load path as well as a safe carrying distance.
   - Key: activity/emberfall-peaks-act-nursery-cradle-balance/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The nursery needs the repaired cradle and the bridge crew needs a safe
         return. Which test should happen before a living coal is carried across?
@@ -5731,15 +5731,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-balance/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/emberfall-peaks-act-nursery-cradle-balance/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The geometry and breathing path can be checked without putting a living
         gift at risk. The maker's design gives the conditions to inspect. Return
@@ -5747,23 +5747,23 @@ MonoBehaviour:
         if its protection disappears for the next person who uses it.
   - Key: activity/emberfall-peaks-act-nursery-cradle-balance/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The geometry and breathing path can be checked without putting a living
         gift at risk. The maker's design gives the conditions to inspect.
   - Key: activity/emberfall-peaks-act-nursery-cradle-balance/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Test the open frame with a harmless warm stone. The practical protection
         remains in place after the first success; a second keeper can now test your
         response to a changed tactical pattern.
   - Key: activity/emberfall-peaks-act-nursery-cradle-conclusion/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The cradle can carry warmth safely between communities. Decide whether
         its pattern should be shared as a teaching model or entrusted to a joint
@@ -5772,24 +5772,24 @@ MonoBehaviour:
         leaves.
   - Key: activity/emberfall-peaks-act-nursery-cradle-conclusion/response/paired
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Restore both clay tenders and bridge carriers to the design record. Two
         independently held records preserve both the repair and the right to question
         how it is maintained.
   - Key: activity/emberfall-peaks-act-nursery-cradle-conclusion/response/public
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The altered cradle, not the rope's strength, caused the scorch. Test
         the open frame with a harmless warm stone. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/emberfall-peaks-act-nursery-cradle-dispute/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'A trader blames weak rope and offers a heavier replacement. The scorch
         pattern lies directly beneath the sealed cup, while the surviving rope away
@@ -5800,16 +5800,16 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-dispute/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/emberfall-peaks-act-nursery-cradle-dispute/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Follow the location of damage. More weight on a rope does not correct
         trapped heat touching it. Compare the original witness with the independent
@@ -5817,23 +5817,23 @@ MonoBehaviour:
         act's earlier journal entries.
   - Key: activity/emberfall-peaks-act-nursery-cradle-dispute/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Follow the location of damage. More weight on a rope does not correct
         trapped heat touching it.
   - Key: activity/emberfall-peaks-act-nursery-cradle-dispute/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The altered cradle, not the rope's strength, caused the scorch. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-1/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The maker's margin credits the first bridge carriers for the raised feet.
         A nursery-only copy erased their contribution when the metal band was installed.
@@ -5841,8 +5841,8 @@ MonoBehaviour:
         inspect it before the final hearing.
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-1/response/inspect
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The maker''s margin credits the first bridge carriers for the raised
         feet. A nursery-only copy erased their contribution when the metal band was
@@ -5850,8 +5850,8 @@ MonoBehaviour:
         and bridge carriers to the design record.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-2/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The maker''s margin credits the first bridge carriers for the raised
         feet. A nursery-only copy erased their contribution when the metal band was
@@ -5863,15 +5863,15 @@ MonoBehaviour:
         the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-2/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A sealed band may look stronger while defeating the cup's purpose. The
         maker separated heat from the carrying frame.
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-2/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A sealed band may look stronger
@@ -5879,23 +5879,23 @@ MonoBehaviour:
         frame.
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-2/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/emberfall-peaks-act-nursery-cradle-extension-2/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Restore both clay tenders and bridge carriers to the design record. The
         overlooked evidence now has a working place in the plan, rather than a decorative
         mention.
   - Key: activity/emberfall-peaks-act-nursery-cradle-mechanism/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The cradle offers a sealed metal band and an open clay frame. Follow
         the maker''s separated cup-and-frame design to carry the coal without scorching
@@ -5906,15 +5906,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-nursery-cradle-mechanism/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/emberfall-peaks-act-nursery-cradle-mechanism/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A sealed band may look stronger while defeating the cup's purpose. The
         maker separated heat from the carrying frame. The independent record remains
@@ -5922,31 +5922,31 @@ MonoBehaviour:
         mechanism cannot supply missing evidence.
   - Key: activity/emberfall-peaks-act-nursery-cradle-mechanism/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A sealed band may look stronger while defeating the cup's purpose. The
         maker separated heat from the carrying frame.
   - Key: activity/emberfall-peaks-act-nursery-cradle-mechanism/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Open the clay cuts and raise the coal above the rope frame. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/emberfall-peaks-act-nursery-cradle-record/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The cradle maker's design separates a porous inner cup from a cool outer
         frame. Air must cross the cuts while the living coal sits above, never directly
         against, the rope supports.
   - Key: activity/emberfall-peaks-act-nursery-cradle-record/response/inspect
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The cradle maker's design separates a porous inner cup from a cool outer
         frame. Air must cross the cuts while the living coal sits above, never directly
@@ -5954,46 +5954,46 @@ MonoBehaviour:
         your journal for the mechanisms ahead.
   - Key: activity/emberfall-peaks-act-nursery-cradle-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-act-nursery-cradle-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-act-nursery-cradle-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-act-nursery-cradle-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-act-nursery-cradle-witness/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery's carrying cradle keeps its inner stone warm but scorches
         the bridge rope around it. A tender finds that a ceremonial metal band was
         added over the old clay's breathing cuts.
   - Key: activity/emberfall-peaks-act-nursery-cradle-witness/response/listen
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery's carrying cradle keeps its inner stone warm but scorches
         the bridge rope around it. A tender finds that a ceremonial metal band was
@@ -6001,8 +6001,8 @@ MonoBehaviour:
         its source; compare it with the independent record before deciding the case.
   - Key: activity/emberfall-peaks-act-public-flue-action/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'An upper steward argues that the strongest hearth proves the public
         flue works. Matching lower soot lines show that strength at one outlet can
@@ -6015,8 +6015,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/emberfall-peaks-act-public-flue-action/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The lower tenders show matching soot from several separate shelters.
         Their evidence identifies a shared cause rather than a series of failed private
@@ -6024,8 +6024,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/emberfall-peaks-act-public-flue-action/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The upper keeper preserves the hidden damper's original handle. Its paired
         arrows reveal that the crown crest covered a public control, not a private
@@ -6033,8 +6033,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/emberfall-peaks-act-public-flue-approach/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The upper caldera keeps a private hearth while lower refuges lose their
         draft. Old soot marks join both to a flue whose shared damper has been hidden
@@ -6046,24 +6046,24 @@ MonoBehaviour:
         you can later use.'
   - Key: activity/emberfall-peaks-act-public-flue-approach/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The lower tenders show matching soot from several separate shelters.
         Their evidence identifies a shared cause rather than a series of failed private
         fires.
   - Key: activity/emberfall-peaks-act-public-flue-approach/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The upper keeper preserves the hidden damper's original handle. Its paired
         arrows reveal that the crown crest covered a public control, not a private
         ornament.
   - Key: activity/emberfall-peaks-act-public-flue-balance/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The reopened damper can again be hidden by its decorative crest. Which
         arrangement allows the mountain to inspect the promise it now shares?
@@ -6074,15 +6074,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/emberfall-peaks-act-public-flue-balance/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/emberfall-peaks-act-public-flue-balance/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A public control that no one can inspect can be narrowed again without
         a witness. The plan and the handle should stay together. Return to the independent
@@ -6090,23 +6090,23 @@ MonoBehaviour:
         disappears for the next person who uses it.
   - Key: activity/emberfall-peaks-act-public-flue-balance/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A public control that no one can inspect can be narrowed again without
         a witness. The plan and the handle should stay together.
   - Key: activity/emberfall-peaks-act-public-flue-balance/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Keep the paired-arrow control visible and jointly inspectable. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/emberfall-peaks-act-public-flue-conclusion/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The caldera's heat can reach its refuges without a hidden claim. Decide
         whether the crest should frame the visible public handle or move to the archive
@@ -6114,24 +6114,24 @@ MonoBehaviour:
         are all recorded; choose who will carry that work after your party leaves.
   - Key: activity/emberfall-peaks-act-public-flue-conclusion/response/paired
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Restore the rotating upper-and-lower inspection duty. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/emberfall-peaks-act-public-flue-conclusion/response/public
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: One strong outlet does not prove a shared system is healthy. Keep the
         paired-arrow control visible and jointly inspectable. The community preserves
         the complete evidence and its chosen public resolution.
   - Key: activity/emberfall-peaks-act-public-flue-dispute/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'An upper steward argues that the strongest hearth proves the public
         flue works. Matching lower soot lines show that strength at one outlet can
@@ -6142,16 +6142,16 @@ MonoBehaviour:
         reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-public-flue-dispute/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/emberfall-peaks-act-public-flue-dispute/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The lower refuges are part of the flue's purpose. Their matching evidence
         must be checked alongside the upper flame. Compare the original witness with
@@ -6159,23 +6159,23 @@ MonoBehaviour:
         preserved in the act's earlier journal entries.
   - Key: activity/emberfall-peaks-act-public-flue-dispute/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The lower refuges are part of the flue's purpose. Their matching evidence
         must be checked alongside the upper flame.
   - Key: activity/emberfall-peaks-act-public-flue-dispute/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: One strong outlet does not prove a shared system is healthy. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/emberfall-peaks-act-public-flue-extension-1/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The first flue keeper's duty record rotates inspection between upper
         and lower shelters. Shared access was designed into maintenance as well as
@@ -6183,8 +6183,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/emberfall-peaks-act-public-flue-extension-1/response/inspect
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The first flue keeper''s duty record rotates inspection between upper
         and lower shelters. Shared access was designed into maintenance as well as
@@ -6192,8 +6192,8 @@ MonoBehaviour:
         upper-and-lower inspection duty.'
   - Key: activity/emberfall-peaks-act-public-flue-extension-2/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The first flue keeper''s duty record rotates inspection between upper
         and lower shelters. Shared access was designed into maintenance as well as
@@ -6205,15 +6205,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-public-flue-extension-2/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A larger flame above can coexist with cold shelters below. Follow the
         paired arrows that serve the shared flue.
   - Key: activity/emberfall-peaks-act-public-flue-extension-2/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness. A larger flame above can
@@ -6221,22 +6221,22 @@ MonoBehaviour:
         shared flue.
   - Key: activity/emberfall-peaks-act-public-flue-extension-2/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The margin concerns a condition missing from the public account. Compare
         its exact subject with the act's first witness.
   - Key: activity/emberfall-peaks-act-public-flue-extension-2/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Restore the rotating upper-and-lower inspection duty. The overlooked
         evidence now has a working place in the plan, rather than a decorative mention.
   - Key: activity/emberfall-peaks-act-public-flue-mechanism/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'At the crest-covered damper a single and a paired channel compete for
         draft. Use the original plan to reopen the mountain''s shelter route before
@@ -6247,15 +6247,15 @@ MonoBehaviour:
         Review the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-act-public-flue-mechanism/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/emberfall-peaks-act-public-flue-mechanism/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A larger flame above can coexist with cold shelters below. Follow the
         paired arrows that serve the shared flue. The independent record remains
@@ -6263,31 +6263,31 @@ MonoBehaviour:
         mechanism cannot supply missing evidence.
   - Key: activity/emberfall-peaks-act-public-flue-mechanism/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A larger flame above can coexist with cold shelters below. Follow the
         paired arrows that serve the shared flue.
   - Key: activity/emberfall-peaks-act-public-flue-mechanism/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Restore the paired public draft before the private feed. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/emberfall-peaks-act-public-flue-record/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The flue plan marks the public draft with paired arrows and a private
         kiln feed with a single arrow. It warns that narrowing the paired channel
         can make a stronger private flame while starving every shelter below.
   - Key: activity/emberfall-peaks-act-public-flue-record/response/inspect
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The flue plan marks the public draft with paired arrows and a private
         kiln feed with a single arrow. It warns that narrowing the paired channel
@@ -6296,46 +6296,46 @@ MonoBehaviour:
         ahead.
   - Key: activity/emberfall-peaks-act-public-flue-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-act-public-flue-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-act-public-flue-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-act-public-flue-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-act-public-flue-witness/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The upper caldera keeps a private hearth while lower refuges lose their
         draft. Old soot marks join both to a flue whose shared damper has been hidden
         behind a crown crest.
   - Key: activity/emberfall-peaks-act-public-flue-witness/response/listen
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The upper caldera keeps a private hearth while lower refuges lose their
         draft. Old soot marks join both to a flue whose shared damper has been hidden
@@ -6343,23 +6343,23 @@ MonoBehaviour:
         it with the independent record before deciding the case.
   - Key: activity/emberfall-peaks-ash-relic-evidence/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: An ashflower pot is cool outside but warm within. Its maker's note warns
         against glazing the breathing holes shut.
   - Key: activity/emberfall-peaks-ash-relic-evidence/response/preserve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: An ashflower pot is cool outside but warm within. Its maker's note warns
         against glazing the breathing holes shut. This observation is now recorded
         for the investigation.
   - Key: activity/emberfall-peaks-ash-relic-mechanism/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'How can the relic carry a safe living ember?
 
@@ -6368,37 +6368,37 @@ MonoBehaviour:
         is safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-ash-relic-mechanism/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/emberfall-peaks-ash-relic-mechanism/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A sealed vessel traps pressure. The cool outer clay and open vents work
         together. Compare the recorded observation with the claim. You may review
         the evidence and try again without losing an item or reward.
   - Key: activity/emberfall-peaks-ash-relic-mechanism/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A sealed vessel traps pressure. The cool outer clay and open vents work
         together.
   - Key: activity/emberfall-peaks-ash-relic-mechanism/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Keep the breathing holes open. The evidence supports this route; the
         investigation can reach a resolution.
   - Key: activity/emberfall-peaks-ash-relic-resolution/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -6412,157 +6412,157 @@ MonoBehaviour:
         the relic to the kiln refuge; a copied design lets the nursery make its own.'
   - Key: activity/emberfall-peaks-ash-relic-resolution/response/community
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Place the restored relic in the nursery; its maker's note becomes a lesson
         for new tenders.
   - Key: activity/emberfall-peaks-ash-relic-resolution/response/custodians
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Donate the relic to the kiln refuge; a copied design lets the nursery
         make its own.
   - Key: activity/emberfall-peaks-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-kiln-crew-evidence/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Three sets of kiln boots stop at a vent marked with a shelter sign. The
         dangerous vent is marked by scorched feathers, not footprints.
   - Key: activity/emberfall-peaks-kiln-crew-evidence/response/preserve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Three sets of kiln boots stop at a vent marked with a shelter sign. The
         dangerous vent is marked by scorched feathers, not footprints. This observation
         is now recorded for the investigation.
   - Key: activity/emberfall-peaks-kiln-crew-mechanism/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'Which vent leads toward the missing crew''s shelter?
 
@@ -6572,37 +6572,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/emberfall-peaks-kiln-crew-mechanism/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/emberfall-peaks-kiln-crew-mechanism/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Scorched feathers mark the draft to avoid. The boot trail ends where
         the crew chose safety. Compare the recorded observation with the claim. You
         may review the evidence and try again without losing an item or reward.
   - Key: activity/emberfall-peaks-kiln-crew-mechanism/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Scorched feathers mark the draft to avoid. The boot trail ends where
         the crew chose safety.
   - Key: activity/emberfall-peaks-kiln-crew-mechanism/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The shelter-marked warm vent. The evidence supports this route; the investigation
         can reach a resolution.
   - Key: activity/emberfall-peaks-kiln-crew-resolution/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -6617,37 +6617,37 @@ MonoBehaviour:
         bell.'
   - Key: activity/emberfall-peaks-kiln-crew-resolution/response/community
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Open a low rescue passage; the crew restores the shelter map for future
         miners.
   - Key: activity/emberfall-peaks-kiln-crew-resolution/response/custodians
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Signal through the shared flue and guide the crew out above; the flue
         receives a rescue bell.
   - Key: activity/emberfall-peaks-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/emberfall-peaks-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/emberfall-peaks-legendary-invitation/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The altar asks whether the last ember belongs to its crown, its keeper
         or every cold refuge. The kiln maker''s wall shows the answer.
@@ -6658,61 +6658,61 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/emberfall-peaks-legendary-invitation/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/emberfall-peaks-legendary-invitation/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The oldest soot marks the shelter. A crown can witness the promise without
         owning its warmth. The guardian responds to the realm's promise, not possession
         of a rare object. Review the trace and try another invitation.
   - Key: activity/emberfall-peaks-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The oldest soot marks the shelter. A crown can witness the promise without
         owning its warmth.
   - Key: activity/emberfall-peaks-legendary-invitation/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/emberfall-peaks-legendary-resolution/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/emberfall-peaks-legendary-resolution/response/record
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Emberfall Peaks adds a living witness to its restored promise. The guardian's
         refuge remains part of the realm, not a prize removed from its history.
   - Key: activity/emberfall-peaks-legendary-trace/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of A Hearth for Every Refuge. Trace the promise your journey restored, or
         inspect the keeper's surviving records if this road predates your new journal.
   - Key: activity/emberfall-peaks-legendary-trace/response/records
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'You recover the kiln maker''s rule: shelter heat first, excess through
         the shared flue, crown chimney last. A carrying cradle protects the living
@@ -6720,62 +6720,62 @@ MonoBehaviour:
         choices you never made.'
   - Key: activity/emberfall-peaks-legendary-trace/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners repair the cradle's stone feet. You can carry the coal across
         the basalt gate without drawing heat from living roots. The hidden guardian
         recognizes the care recorded on that road.
   - Key: activity/emberfall-peaks-legendary-trace/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery tenders line the cradle with ashflower clay. Its gentle heat
         can cross the basalt gate without burning the refuge bridge. The hidden guardian
         recognizes the care recorded on that road.
   - Key: activity/emberfall-peaks-main-1/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The first kiln''s wall depicts three vents: a low shelter, a broad shared
         flue and a narrow crown chimney. The oldest soot lies at the shelter, showing
         that the mountain once warmed its people before its monuments.'
   - Key: activity/emberfall-peaks-main-1/response/record
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'You recover the kiln maker''s rule: shelter heat first, excess through
         the shared flue, crown chimney last. A carrying cradle protects the living
         coal.'
   - Key: activity/emberfall-peaks-main-2/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A cold miners' refuge and the upper nursery both need the first coal.
         Choose a safe route to warm one first; their residents will then help carry
         warmth to the other.
   - Key: activity/emberfall-peaks-main-2/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners repair the cradle's stone feet. You can carry the coal across
         the basalt gate without drawing heat from living roots.
   - Key: activity/emberfall-peaks-main-2/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery tenders line the cradle with ashflower clay. Its gentle heat
         can cross the basalt gate without burning the refuge bridge.
   - Key: activity/emberfall-peaks-main-3/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'A shelter vent, shared flue and crown chimney compete for the kiln''s
         first heat. Which configuration follows the oldest soot and preserves the
@@ -6786,61 +6786,61 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/emberfall-peaks-main-3/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Closing the shared flue traps heat. The kiln needs a balanced outlet
         after the shelter receives warmth.
   - Key: activity/emberfall-peaks-main-3/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The crown chimney draws the strongest draft and can consume the coal
         before the refuges warm. Closing the shared flue traps heat. The kiln needs
         a balanced outlet after the shelter receives warmth.
   - Key: activity/emberfall-peaks-main-3/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The crown chimney draws the strongest draft and can consume the coal
         before the refuges warm.
   - Key: activity/emberfall-peaks-main-3/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The kiln burns steadily instead of flaring. You take a living coal in
         the protected cradle, not a resource that must be farmed again.
   - Key: activity/emberfall-peaks-main-4/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: At the basalt gate the hearth's draft pulls toward the shrine. Use the
         cradle prepared by the people you warmed first and restore the second refuge
         before approaching the crown.
   - Key: activity/emberfall-peaks-main-4/response/route-a
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners repair the cradle's stone feet. You can carry the coal across
         the basalt gate without drawing heat from living roots. The second community
         now receives the same care.
   - Key: activity/emberfall-peaks-main-4/response/route-b
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery tenders line the cradle with ashflower clay. Its gentle heat
         can cross the basalt gate without burning the refuge bridge. The first community
         now shares its aid with its neighbor.
   - Key: activity/emberfall-peaks-main-5/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The altar asks whether the last ember belongs to its crown, its keeper
         or every cold refuge. The kiln maker''s wall shows the answer.
@@ -6851,83 +6851,83 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/emberfall-peaks-main-5/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/emberfall-peaks-main-5/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The oldest soot marks the shelter. A crown can witness the promise without
         owning its warmth. The evidence remains in your journal. Review the first
         promise and try another arrangement; nothing has been spent.
   - Key: activity/emberfall-peaks-main-5/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The oldest soot marks the shelter. A crown can witness the promise without
         owning its warmth.
   - Key: activity/emberfall-peaks-main-5/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Both refuges answer with a steady light. Kael carries the renewed hearth's
         promise to the guardian rather than claiming that a battle alone repaired
         the mountain.
   - Key: activity/emberfall-peaks-route-a/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners repair the cradle's stone feet. You can carry the coal across
         the basalt gate without drawing heat from living roots. Investigate the route's
         evidence here before returning to resolve the shared mechanism.
   - Key: activity/emberfall-peaks-route-a/response/witness
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The miners repair the cradle's stone feet. You can carry the coal across
         the basalt gate without drawing heat from living roots.
   - Key: activity/emberfall-peaks-route-b/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery tenders line the cradle with ashflower clay. Its gentle heat
         can cross the basalt gate without burning the refuge bridge. Investigate
         the route's evidence here before returning to resolve the shared mechanism.
   - Key: activity/emberfall-peaks-route-b/response/witness
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The nursery tenders line the cradle with ashflower clay. Its gentle heat
         can cross the basalt gate without burning the refuge bridge.
   - Key: activity/emberfall-peaks-shared-furnace-evidence/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Two hearthkeepers accuse one another of stealing heat. A soot line joins
         both furnaces to a cracked common chimney.
   - Key: activity/emberfall-peaks-shared-furnace-evidence/response/preserve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Two hearthkeepers accuse one another of stealing heat. A soot line joins
         both furnaces to a cracked common chimney. This observation is now recorded
         for the investigation.
   - Key: activity/emberfall-peaks-shared-furnace-mechanism/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'What explains why both furnaces cooled at the same time?
 
@@ -6937,37 +6937,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/emberfall-peaks-shared-furnace-mechanism/response/force
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/emberfall-peaks-shared-furnace-mechanism/response/hint
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A shared failure leaves matching soot on both sides; neither keeper's
         door explains both traces. Compare the recorded observation with the claim.
         You may review the evidence and try again without losing an item or reward.
   - Key: activity/emberfall-peaks-shared-furnace-mechanism/response/reverse
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: A shared failure leaves matching soot on both sides; neither keeper's
         door explains both traces.
   - Key: activity/emberfall-peaks-shared-furnace-mechanism/response/solve
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: The cracked common chimney. The evidence supports this route; the investigation
         can reach a resolution.
   - Key: activity/emberfall-peaks-shared-furnace-resolution/prompt
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -6981,15 +6981,15 @@ MonoBehaviour:
         hearth its own safe outlet while keeping a shared emergency flue.'
   - Key: activity/emberfall-peaks-shared-furnace-resolution/response/community
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Repair the chimney as a shared workshop; both keepers sign a common maintenance
         ledger.
   - Key: activity/emberfall-peaks-shared-furnace-resolution/response/custodians
     Lines:
-    - Speaker: Kael
-      Portrait: {fileID: 0}
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Give each hearth its own safe outlet while keeping a shared emergency
         flue.
@@ -21163,8 +21163,8 @@ MonoBehaviour:
       Text: The sigil answers your bond. Follow its light toward the next realm.
   - Key: node/emberfall-peaks/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Kova, Forge Trainer
+      Portrait: {fileID: -1532323296, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Kael invites a stronger, fair rematch built around An aggressive challenger
         commits damage early. Survive its opening and answer while its strongest
@@ -21190,8 +21190,8 @@ MonoBehaviour:
         earned floor.
   - Key: node/emberfall-peaks/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Ignis, Flameward Sentinel
+      Portrait: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of A Hearth for Every Refuge. A
         durable challenger invites overcommitment. Let its defensive window pass
@@ -21199,48 +21199,48 @@ MonoBehaviour:
         the regional story.
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Rhea, Cinder Duelist
+      Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Rhea, Cinder Duelist
+      Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Rhea, Cinder Duelist
+      Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
@@ -21264,7 +21264,7 @@ MonoBehaviour:
   - Key: node/emberfall-peaks/keeper/base
     Lines:
     - Speaker: Kael, Hearth Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Root and tide are singing again, but our caldera hearth has gone cold.
         The Ember Sigil warms every refuge on this mountain. Carry a coal from the
@@ -21272,7 +21272,7 @@ MonoBehaviour:
   - Key: node/emberfall-peaks/keeper/older-road
     Lines:
     - Speaker: Kael, Hearth Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Welcome back to the mountain road. Our caldera's refuges need a shared
         hearth. Lira and Mira still keep their lantern promises along the road behind
@@ -21281,7 +21281,7 @@ MonoBehaviour:
   - Key: node/emberfall-peaks/keeper/restored-road
     Lines:
     - Speaker: Kael, Hearth Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Root and tide are singing again. Our caldera's refuges still need a shared
         hearth. Study the kiln maker's evidence, choose whom to warm first, and carry
@@ -21289,7 +21289,7 @@ MonoBehaviour:
   - Key: node/emberfall-peaks/lorekeeper/base
     Lines:
     - Speaker: Kael, Hearth Keeper
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Fire is a shelter before it is a weapon. Our hearthkeepers once shared
         its warmth freely. Carry that promise through the basalt gate; the Ember
@@ -21302,22 +21302,22 @@ MonoBehaviour:
       Text: Return along the lantern road to the previous realm.
   - Key: node/emberfall-peaks/sentinel/base
     Lines:
-    - Speaker: Flameward Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Ignis, Flameward Sentinel
+      Portrait: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Carry our promise with courage. Show me your bond, and the sigil shrine
         will open.
   - Key: node/emberfall-peaks/sparring/base
     Lines:
-    - Speaker: A Fellow Sigil Seeker
-      Portrait: {fileID: 0}
+    - Speaker: Rhea, Cinder Duelist
+      Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
       Text: Our companions grow stronger through patient practice. Shall we test
         what this road has taught us?
   - Key: node/emberfall-peaks/traveler/base
     Lines:
-    - Speaker: A Wayfarer of Emberfall Peaks
-      Portrait: {fileID: 0}
+    - Speaker: Doran, Caldera Surveyor
+      Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: The roads are safer when we travel together. Weaken a wild companion
         before offering an orb; the guardians and trainers already have partners.
@@ -22588,7 +22588,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Kael, Hearth Keeper
-    Portrait: {fileID: 0}
+    Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
     Expressions: []
   - Name: Lira
     Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
@@ -22691,4 +22691,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Finn, Surf Trainer
     Portrait: {fileID: 1987019125, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Expressions: []
+  - Name: Rhea, Cinder Duelist
+    Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
+    Expressions: []
+  - Name: Doran, Caldera Surveyor
+    Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Expressions: []
+  - Name: Anya, Hearth Neighbor
+    Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Expressions: []
+  - Name: Ignis, Flameward Sentinel
+    Portrait: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Expressions: []
+  - Name: Kova, Forge Trainer
+    Portrait: {fileID: -1532323296, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Expressions: []
