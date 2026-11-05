@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/arrival
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/keeper
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -124,6 +126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/path-brook
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -161,6 +164,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/wild-meadow
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -201,6 +205,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/path-bridge
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -238,6 +243,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/wild-canopy
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -281,6 +287,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/lorekeeper
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -320,6 +327,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/wild-ruins
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -360,6 +368,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/path-rise
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -396,6 +405,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/sentinel
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: stormforge-reach-oath
@@ -408,7 +418,13 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 33
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 33
     WildPool: []
     Level: 51
     AdventureId: 
@@ -434,6 +450,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/shrine
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: stormforge-reach-sentinel
@@ -477,6 +494,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/guardian
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: stormforge-reach-shrine
@@ -555,6 +573,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-keeper-path-brook-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -594,6 +613,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-keeper-path-brook-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -629,6 +649,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-path-brook-wild-meadow-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -666,6 +687,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-meadow-path-bridge-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -701,6 +723,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-meadow-path-bridge-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -736,6 +759,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-path-bridge-wild-canopy-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -772,6 +796,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -807,6 +832,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -842,6 +868,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -877,6 +904,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-lorekeeper-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -912,6 +940,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -947,6 +976,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -982,6 +1012,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1017,6 +1048,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-wild-ruins-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1052,6 +1084,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-ruins-path-rise-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1087,6 +1120,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-ruins-path-rise-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1122,6 +1156,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-path-rise-sentinel-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1157,6 +1192,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-sentinel-shrine-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1192,6 +1228,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-sentinel-shrine-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1227,6 +1264,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-shrine-guardian-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1263,6 +1301,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/traveler
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1299,6 +1338,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-meadow-traveler-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1334,6 +1374,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-meadow-traveler-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1369,6 +1410,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-meadow-traveler-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1404,6 +1446,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-meadow-traveler-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1439,6 +1482,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/treasure-cache
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1474,6 +1518,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1509,6 +1554,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1544,6 +1590,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1579,6 +1626,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-wild-canopy-treasure-cache-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1616,6 +1664,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/sparring
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1628,7 +1677,13 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 29
+    - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+      Level: 29
     WildPool: []
     Level: 46
     AdventureId: 
@@ -1652,6 +1707,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-sparring-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1687,6 +1743,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-sparring-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1722,6 +1779,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-sparring-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1757,6 +1815,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-lorekeeper-sparring-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1792,6 +1851,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-traveler-path-brook-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1827,6 +1887,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-traveler-path-brook-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1862,6 +1923,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-traveler-path-brook-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1897,6 +1959,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-traveler-path-brook-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1932,6 +1995,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-sparring-wild-ruins-1
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -1967,6 +2031,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-sparring-wild-ruins-2
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -2002,6 +2067,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-sparring-wild-ruins-3
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -2037,6 +2103,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/trail-sparring-wild-ruins-4
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -2071,6 +2138,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/return-passage
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -2106,6 +2174,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/world-passage
     QuestId: stormforge-reach-sigil
     RequiredStoryFlag: 
@@ -2141,6 +2210,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2175,6 +2245,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2210,6 +2281,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2246,6 +2318,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2282,6 +2355,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2318,6 +2392,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2355,6 +2430,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2392,6 +2468,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2429,6 +2506,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2466,6 +2544,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2503,6 +2582,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2540,6 +2620,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2576,6 +2657,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2612,6 +2694,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2648,6 +2731,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2684,6 +2768,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2720,6 +2805,7 @@ MonoBehaviour:
     RewardCoins: 81
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2733,7 +2819,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 44
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 28
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 28
     WildPool: []
     Level: 44
     AdventureId: 
@@ -2758,6 +2850,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2794,6 +2887,7 @@ MonoBehaviour:
     RewardCoins: 81
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-commons-return-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2807,7 +2901,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+      Level: 29
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 29
     WildPool: []
     Level: 45
     AdventureId: 
@@ -2832,6 +2932,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2868,6 +2969,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2904,6 +3006,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2941,6 +3044,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2978,6 +3082,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3015,6 +3120,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3052,6 +3158,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3089,6 +3196,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3126,6 +3234,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3162,6 +3271,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3198,6 +3308,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3234,6 +3345,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3270,6 +3382,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3306,6 +3419,7 @@ MonoBehaviour:
     RewardCoins: 91
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3319,7 +3433,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 29
+    - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+      Level: 29
     WildPool: []
     Level: 46
     AdventureId: 
@@ -3344,6 +3464,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3380,6 +3501,7 @@ MonoBehaviour:
     RewardCoins: 91
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3393,7 +3515,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+      Level: 47
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 30
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 30
     WildPool: []
     Level: 47
     AdventureId: 
@@ -3418,6 +3546,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3454,6 +3583,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3490,6 +3620,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3527,6 +3658,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3564,6 +3696,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3601,6 +3734,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3638,6 +3772,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3675,6 +3810,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3712,6 +3848,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3748,6 +3885,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3784,6 +3922,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3820,6 +3959,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3856,6 +3996,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3892,6 +4033,7 @@ MonoBehaviour:
     RewardCoins: 101
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3905,7 +4047,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 49
+    - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+      Level: 31
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 31
     WildPool: []
     Level: 49
     AdventureId: 
@@ -3930,6 +4078,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3966,6 +4115,7 @@ MonoBehaviour:
     RewardCoins: 101
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-stormforge-reach-act-machine-testimony-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3979,7 +4129,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 50
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 32
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 32
     WildPool: []
     Level: 50
     AdventureId: 
@@ -4004,6 +4160,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-power-theft-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4039,6 +4196,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-power-theft-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4075,6 +4233,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-power-theft-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4111,6 +4270,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-automaton-name-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4146,6 +4306,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-automaton-name-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4182,6 +4343,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-automaton-name-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4218,6 +4380,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-storm-observatory-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4253,6 +4416,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-storm-observatory-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4289,6 +4453,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-storm-observatory-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4325,6 +4490,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-underforge-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4360,6 +4526,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-underforge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4396,6 +4563,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-underforge-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4431,6 +4599,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4466,6 +4635,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4502,6 +4672,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4539,6 +4710,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4574,6 +4746,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4587,7 +4760,15 @@ MonoBehaviour:
       notices your most repeated tactic. Change the sequence instead of relying on
       a single move. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 89
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 53
     WildPool: []
     Level: 89
     AdventureId: 
@@ -4612,6 +4793,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4647,6 +4829,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4661,7 +4844,15 @@ MonoBehaviour:
       the last hit is free. This encounter is never required to finish the regional
       story.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 89
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 53
     WildPool: []
     Level: 89
     AdventureId: 
@@ -4687,6 +4878,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4722,6 +4914,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4764,6 +4957,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-concord-tower-05-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4799,6 +4993,7 @@ MonoBehaviour:
     RewardCoins: 140
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-concord-tower-05
     QuestId: 
     RequiredStoryFlag: 
@@ -4812,7 +5007,15 @@ MonoBehaviour:
       Change the sequence instead of relying on a single move. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 51
     WildPool: []
     Level: 86
     AdventureId: 
@@ -4838,6 +5041,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-concord-tower-15-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4873,6 +5077,7 @@ MonoBehaviour:
     RewardCoins: 240
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/adv-concord-tower-15
     QuestId: 
     RequiredStoryFlag: 
@@ -4886,7 +5091,15 @@ MonoBehaviour:
       Change the sequence instead of relying on a single move. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+      Level: 91
+    - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+      Level: 54
     WildPool: []
     Level: 91
     AdventureId: 
@@ -4911,22 +5124,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/secret-raijun-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

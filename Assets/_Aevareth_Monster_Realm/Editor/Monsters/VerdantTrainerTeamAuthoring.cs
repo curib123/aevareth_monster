@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Aevareth.Editor
 {
     /// <summary>Adds explicit teams to existing Verdant trainers without changing story nodes or rewards.</summary>
-    public static class VerdantTrainerTeamAuthoring
+    public static partial class VerdantTrainerTeamAuthoring
     {
         private const string MapPath="Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset";
         private sealed class Assignment

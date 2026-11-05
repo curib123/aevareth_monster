@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/arrival
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/keeper
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -124,6 +126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/path-brook
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -163,6 +166,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/wild-meadow
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -201,6 +205,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/path-bridge
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -240,6 +245,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/wild-canopy
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -283,6 +289,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/lorekeeper
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -322,6 +329,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/wild-ruins
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -362,6 +370,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/path-rise
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -400,6 +409,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/sentinel
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: venomfen-marsh-oath
@@ -412,7 +422,15 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 91
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 54
     WildPool: []
     Level: 91
     AdventureId: 
@@ -438,6 +456,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/shrine
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: venomfen-marsh-sentinel
@@ -481,6 +500,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/guardian
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: venomfen-marsh-shrine
@@ -571,6 +591,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-keeper-path-brook-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -610,6 +631,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-keeper-path-brook-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -645,6 +667,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-path-brook-wild-meadow-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -682,6 +705,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-meadow-path-bridge-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -717,6 +741,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-meadow-path-bridge-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -752,6 +777,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-path-bridge-wild-canopy-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -788,6 +814,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -823,6 +850,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -858,6 +886,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -893,6 +922,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-lorekeeper-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -928,6 +958,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -963,6 +994,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -998,6 +1030,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1033,6 +1066,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-wild-ruins-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1068,6 +1102,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-ruins-path-rise-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1103,6 +1138,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-ruins-path-rise-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1138,6 +1174,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-path-rise-sentinel-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1173,6 +1210,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-sentinel-shrine-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1208,6 +1246,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-sentinel-shrine-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1243,6 +1282,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-shrine-guardian-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1279,6 +1319,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/traveler
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1315,6 +1356,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-meadow-traveler-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1350,6 +1392,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-meadow-traveler-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1385,6 +1428,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-meadow-traveler-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1420,6 +1464,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-meadow-traveler-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1455,6 +1500,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/treasure-cache
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1490,6 +1536,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1525,6 +1572,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1560,6 +1608,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1595,6 +1644,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-wild-canopy-treasure-cache-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1632,6 +1682,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/sparring
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1644,7 +1695,15 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 51
     WildPool: []
     Level: 86
     AdventureId: 
@@ -1668,6 +1727,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-sparring-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1703,6 +1763,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-sparring-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1738,6 +1799,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-sparring-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1773,6 +1835,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-lorekeeper-sparring-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1808,6 +1871,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-traveler-path-brook-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1843,6 +1907,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-traveler-path-brook-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1878,6 +1943,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-traveler-path-brook-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1913,6 +1979,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-traveler-path-brook-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1948,6 +2015,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-sparring-wild-ruins-1
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -1983,6 +2051,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-sparring-wild-ruins-2
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -2018,6 +2087,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-sparring-wild-ruins-3
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -2053,6 +2123,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/trail-sparring-wild-ruins-4
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -2087,6 +2158,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/return-passage
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -2122,6 +2194,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/world-passage
     QuestId: venomfen-marsh-sigil
     RequiredStoryFlag: 
@@ -2157,6 +2230,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2191,6 +2265,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2226,6 +2301,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2262,6 +2338,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2298,6 +2375,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2334,6 +2412,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2371,6 +2450,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2408,6 +2488,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2445,6 +2526,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2482,6 +2564,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2519,6 +2602,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2556,6 +2640,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2592,6 +2677,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2628,6 +2714,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2664,6 +2751,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2700,6 +2788,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -2736,6 +2825,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -2772,6 +2862,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -2808,6 +2899,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2844,6 +2936,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2880,6 +2973,7 @@ MonoBehaviour:
     RewardCoins: 117
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2893,7 +2987,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 50
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 50
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 50
     WildPool: []
     Level: 84
     AdventureId: 
@@ -2918,6 +3020,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2954,6 +3057,7 @@ MonoBehaviour:
     RewardCoins: 117
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-clinic-samples-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2967,7 +3071,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 51
     WildPool: []
     Level: 85
     AdventureId: 
@@ -2992,6 +3104,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3028,6 +3141,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3064,6 +3178,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3101,6 +3216,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3138,6 +3254,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3175,6 +3292,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3212,6 +3330,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3249,6 +3368,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3286,6 +3406,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3322,6 +3443,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3358,6 +3480,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3394,6 +3517,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3430,6 +3554,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -3466,6 +3591,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -3502,6 +3628,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -3538,6 +3665,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3574,6 +3702,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3610,6 +3739,7 @@ MonoBehaviour:
     RewardCoins: 127
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3623,7 +3753,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 51
     WildPool: []
     Level: 86
     AdventureId: 
@@ -3648,6 +3786,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3684,6 +3823,7 @@ MonoBehaviour:
     RewardCoins: 127
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3697,7 +3837,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 52
     WildPool: []
     Level: 87
     AdventureId: 
@@ -3722,6 +3870,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3758,6 +3907,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3794,6 +3944,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3831,6 +3982,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3868,6 +4020,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3905,6 +4058,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3942,6 +4096,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3979,6 +4134,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -4016,6 +4172,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -4052,6 +4209,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -4088,6 +4246,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -4124,6 +4283,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -4160,6 +4320,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -4196,6 +4357,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -4232,6 +4394,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -4268,6 +4431,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -4304,6 +4468,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4340,6 +4505,7 @@ MonoBehaviour:
     RewardCoins: 137
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -4353,7 +4519,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 89
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 53
     WildPool: []
     Level: 89
     AdventureId: 
@@ -4378,6 +4552,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4414,6 +4589,7 @@ MonoBehaviour:
     RewardCoins: 137
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-venomfen-marsh-act-spore-foundation-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -4427,7 +4603,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 90
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 54
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4452,6 +4636,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-apothecary-case-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4487,6 +4672,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-apothecary-case-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4523,6 +4709,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-apothecary-case-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4559,6 +4746,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-medicine-caravan-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4594,6 +4782,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-medicine-caravan-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4630,6 +4819,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-medicine-caravan-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4666,6 +4856,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-fungal-partners-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4701,6 +4892,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-fungal-partners-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4737,6 +4929,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-fungal-partners-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4773,6 +4966,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-research-station-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4808,6 +5002,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-research-station-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4844,6 +5039,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-research-station-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4880,6 +5076,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-apex-evidence-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4915,6 +5112,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-apex-evidence-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4951,6 +5149,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-apex-evidence-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4987,6 +5186,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-reed-village-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -5022,6 +5222,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-reed-village-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -5058,6 +5259,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-reed-village-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5093,6 +5295,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -5128,6 +5331,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -5164,6 +5368,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5201,6 +5406,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5236,6 +5442,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -5250,7 +5457,15 @@ MonoBehaviour:
       of repeating an opening script. The original guardian blessing and its first
       reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 93
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 55
     WildPool: []
     Level: 93
     AdventureId: 
@@ -5275,6 +5490,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5310,6 +5526,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -5324,7 +5541,15 @@ MonoBehaviour:
       the setup or prepare your own recovery. This encounter is never required to
       finish the regional story.
     TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 93
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+      Level: 55
     WildPool: []
     Level: 93
     AdventureId: 
@@ -5350,6 +5575,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5385,6 +5611,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -5427,6 +5654,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-concord-tower-09-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5462,6 +5690,7 @@ MonoBehaviour:
     RewardCoins: 180
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-concord-tower-09
     QuestId: 
     RequiredStoryFlag: 
@@ -5476,7 +5705,15 @@ MonoBehaviour:
       rest is available before this floor. A clear is saved once; leaving preserves
       every earned floor.
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 88
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 52
     WildPool: []
     Level: 88
     AdventureId: 
@@ -5502,6 +5739,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-concord-tower-19-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5537,6 +5775,7 @@ MonoBehaviour:
     RewardCoins: 280
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/adv-concord-tower-19
     QuestId: 
     RequiredStoryFlag: 
@@ -5551,7 +5790,15 @@ MonoBehaviour:
       is available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+      Level: 93
+    - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+      Level: 55
     WildPool: []
     Level: 93
     AdventureId: 
@@ -5576,22 +5823,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/secret-naginara-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

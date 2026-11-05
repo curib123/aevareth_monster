@@ -95,6 +95,101 @@ namespace Aevareth.Tests.EditMode
             Assert.That(map.Nodes.Single(n=>n.Id=="rival").PrerequisiteNodeIds,Does.Contain("sentinel"));
         }
 
+        [Test]
+        public void AllWorldTrainerTeamsAdvanceFromSingleBeginnersToFourMemberVeterans()
+        {
+            const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps";
+            var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { folder })
+                .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+            Assert.That(maps, Has.Length.EqualTo(10));
+            var sizes = new HashSet<int>();
+            int trainers = 0;
+            foreach (var map in maps)
+            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
+            {
+                Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+                string context = map.Id + "/" + node.Id;
+                int count = node.Level <= 5 ? 1 : node.Level <= 24 ? 2 : node.Level <= 59 ? 3 : 4;
+                // Retain the earlier individually balanced route teams.
+                bool original = map.Id == "verdant-reach" && new[] { "sentinel", "rival", "root-warden" }.Contains(node.Id);
+                if (!original) Assert.That(team, Has.Length.EqualTo(count), context);
+                Assert.That(team.Select(member => member.Monster.Id).Distinct().Count(), Is.EqualTo(team.Length), context);
+                Assert.That(team[0].Monster, Is.SameAs(node.TrainerMonster), context);
+                Assert.That(team[0].Level, Is.EqualTo(node.Level), context);
+                foreach (var reserve in team.Skip(1))
+                {
+                    Assert.That(reserve.Monster.Type, Is.EqualTo(MonsterType.Common), context);
+                    Assert.That(map.EncounterPool, Does.Contain(reserve.Monster), context);
+                    Assert.That(reserve.Monster.Element, Is.EqualTo(map.Element), context);
+                    Assert.That(reserve.Level, Is.InRange(1, node.Level), context);
+                    if (!original)
+                    {
+                        int percent = count == 2 ? 75 : count == 3 ? 65 : 60;
+                        Assert.That(reserve.Level, Is.EqualTo(System.Math.Max(1, node.Level * percent / 100)), context);
+                    }
+                }
+                sizes.Add(team.Length); trainers++;
+            }
+            Assert.That(trainers, Is.EqualTo(124));
+            Assert.That(sizes, Is.EquivalentTo(new[] { 1, 2, 3, 4 }));
+        }
+
+        [TestCase("verdant-reach")] [TestCase("tideglass-coast")] [TestCase("emberfall-peaks")]
+        [TestCase("zephyr-heights")] [TestCase("stormforge-reach")] [TestCase("frostveil-expanse")]
+        [TestCase("dawnspire-sanctuary")] [TestCase("umbral-hollow")] [TestCase("venomfen-marsh")]
+        [TestCase("astral-reverie")]
+        public void CampaignAuthoringChangesOnlyMissingTrainerTeamsAndPreservesDesignerOverrides(string worldId)
+        {
+            var map = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worldId + ".asset"));
+            try
+            {
+                foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
+                    node.TrainerTeam = System.Array.Empty<TrainerTeamMember>();
+                var custom = map.Nodes.Single(node => node.Id == "adv-elite");
+                custom.TrainerTeam = new[] { new TrainerTeamMember { Monster = custom.TrainerMonster, Level = custom.Level } };
+                var originalTeams = map.Nodes.Select(node => node.TrainerTeam).ToArray();
+                string before = EditorJsonUtility.ToJson(map);
+                Assert.That(Aevareth.Editor.VerdantTrainerTeamAuthoring.ConfigureCampaignMap(map), Is.GreaterThan(0));
+                Assert.That(custom.TrainerTeam, Is.SameAs(originalTeams[System.Array.IndexOf(map.Nodes, custom)]),
+                    "An explicitly authored single-member team remains a designer override.");
+                foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
+                {
+                    Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
+                    Assert.That(team, Has.Length.InRange(1, 4));
+                    Assert.That(team[0].Monster, Is.SameAs(node.TrainerMonster));
+                    Assert.That(team[0].Level, Is.EqualTo(node.Level));
+                }
+                string authored = EditorJsonUtility.ToJson(map);
+                Assert.That(Aevareth.Editor.VerdantTrainerTeamAuthoring.ConfigureCampaignMap(map), Is.Zero);
+                Assert.That(EditorJsonUtility.ToJson(map), Is.EqualTo(authored), "Repeat authoring must make no changes.");
+                for (int index = 0; index < map.Nodes.Length; index++) map.Nodes[index].TrainerTeam = originalTeams[index];
+                Assert.That(EditorJsonUtility.ToJson(map), Is.EqualTo(before),
+                    "Node identifiers, leads, levels, rewards, story gates, map fields and guardian encounters must remain unchanged.");
+            }
+            finally { Object.DestroyImmediate(map); }
+        }
+
+        [Test]
+        public void InsufficientCommonReservesRejectsTheWholeMapBeforeChangingAnyTeam()
+        {
+            var map = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset"));
+            try
+            {
+                foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
+                    node.TrainerTeam = System.Array.Empty<TrainerTeamMember>();
+                var rare = Monster("rare-reserve"); rare.Type = MonsterType.Rare;
+                var legendary = Monster("legendary-reserve"); legendary.Type = MonsterType.Legendary;
+                var guardian = Monster("guardian-reserve"); guardian.Type = MonsterType.AncientGuardian;
+                map.EncounterPool = new[] { map.EncounterPool[0], rare, legendary, guardian };
+                string before = EditorJsonUtility.ToJson(map);
+                Assert.Throws<System.InvalidOperationException>(() => Aevareth.Editor.VerdantTrainerTeamAuthoring.ConfigureCampaignMap(map));
+                Assert.That(EditorJsonUtility.ToJson(map), Is.EqualTo(before));
+            }
+            finally { Object.DestroyImmediate(map); }
+        }
+
         private static void AssertTrainer(MapDefinition map,string nodeId,string[] ids,int[] levels)
         {
             var node=map.Nodes.Single(n=>n.Id==nodeId);

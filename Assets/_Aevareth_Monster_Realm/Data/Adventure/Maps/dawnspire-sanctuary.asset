@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/arrival
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/keeper
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -125,6 +127,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/path-brook
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -164,6 +167,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/wild-meadow
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -202,6 +206,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/path-bridge
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -241,6 +246,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/wild-canopy
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -282,6 +288,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/lorekeeper
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -323,6 +330,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/wild-ruins
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -361,6 +369,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/path-rise
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -399,6 +408,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/sentinel
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: dawnspire-sanctuary-oath
@@ -411,7 +421,15 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 71
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 42
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 42
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 42
     WildPool: []
     Level: 71
     AdventureId: 
@@ -437,6 +455,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/shrine
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: dawnspire-sanctuary-sentinel
@@ -480,6 +499,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/guardian
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: dawnspire-sanctuary-shrine
@@ -564,6 +584,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-keeper-path-brook-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -603,6 +624,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-keeper-path-brook-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -638,6 +660,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-path-brook-wild-meadow-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -675,6 +698,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-meadow-path-bridge-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -710,6 +734,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-meadow-path-bridge-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -745,6 +770,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-path-bridge-wild-canopy-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -781,6 +807,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -816,6 +843,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -851,6 +879,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -886,6 +915,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-lorekeeper-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -921,6 +951,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -956,6 +987,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -991,6 +1023,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1026,6 +1059,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-wild-ruins-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1061,6 +1095,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-ruins-path-rise-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1096,6 +1131,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-ruins-path-rise-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1131,6 +1167,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-path-rise-sentinel-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1166,6 +1203,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-sentinel-shrine-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1201,6 +1239,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-sentinel-shrine-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1236,6 +1275,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-shrine-guardian-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1272,6 +1312,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/traveler
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1308,6 +1349,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1343,6 +1385,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1378,6 +1421,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1413,6 +1457,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-meadow-traveler-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1448,6 +1493,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/treasure-cache
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1483,6 +1529,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1518,6 +1565,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1553,6 +1601,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1588,6 +1637,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-wild-canopy-treasure-cache-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1625,6 +1675,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/sparring
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1637,7 +1688,15 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 66
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 39
     WildPool: []
     Level: 66
     AdventureId: 
@@ -1661,6 +1720,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1696,6 +1756,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1731,6 +1792,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1766,6 +1828,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-lorekeeper-sparring-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1801,6 +1864,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-traveler-path-brook-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1836,6 +1900,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-traveler-path-brook-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1871,6 +1936,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-traveler-path-brook-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1906,6 +1972,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-traveler-path-brook-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1941,6 +2008,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-1
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -1976,6 +2044,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-2
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -2011,6 +2080,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-3
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -2046,6 +2116,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/trail-sparring-wild-ruins-4
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -2080,6 +2151,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/return-passage
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -2115,6 +2187,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/world-passage
     QuestId: dawnspire-sanctuary-sigil
     RequiredStoryFlag: 
@@ -2150,6 +2223,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2184,6 +2258,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2219,6 +2294,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2255,6 +2331,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2291,6 +2368,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2327,6 +2405,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2364,6 +2443,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2401,6 +2481,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2438,6 +2519,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2475,6 +2557,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2512,6 +2595,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2549,6 +2633,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2585,6 +2670,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2621,6 +2707,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2657,6 +2744,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2693,6 +2781,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -2729,6 +2818,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2765,6 +2855,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2801,6 +2892,7 @@ MonoBehaviour:
     RewardCoins: 99
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2814,7 +2906,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 64
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 38
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 38
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 38
     WildPool: []
     Level: 64
     AdventureId: 
@@ -2839,6 +2939,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2875,6 +2976,7 @@ MonoBehaviour:
     RewardCoins: 99
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-founders-gate-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2888,7 +2990,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 65
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 39
     WildPool: []
     Level: 65
     AdventureId: 
@@ -2913,6 +3023,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2949,6 +3060,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2985,6 +3097,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3022,6 +3135,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3059,6 +3173,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3096,6 +3211,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3133,6 +3249,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3170,6 +3287,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3207,6 +3325,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3243,6 +3362,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3279,6 +3399,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3315,6 +3436,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3351,6 +3473,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -3387,6 +3510,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3423,6 +3547,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3459,6 +3584,7 @@ MonoBehaviour:
     RewardCoins: 109
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3472,7 +3598,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 66
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 39
     WildPool: []
     Level: 66
     AdventureId: 
@@ -3497,6 +3631,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3533,6 +3668,7 @@ MonoBehaviour:
     RewardCoins: 109
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3546,7 +3682,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 67
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 40
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 40
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 40
     WildPool: []
     Level: 67
     AdventureId: 
@@ -3571,6 +3715,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3607,6 +3752,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3643,6 +3789,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3680,6 +3827,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3717,6 +3865,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3754,6 +3903,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3791,6 +3941,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3828,6 +3979,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3865,6 +4017,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3901,6 +4054,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3937,6 +4091,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3973,6 +4128,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -4009,6 +4165,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -4045,6 +4202,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -4081,6 +4239,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4117,6 +4276,7 @@ MonoBehaviour:
     RewardCoins: 119
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -4130,7 +4290,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 69
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 41
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 41
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 41
     WildPool: []
     Level: 69
     AdventureId: 
@@ -4155,6 +4323,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4191,6 +4360,7 @@ MonoBehaviour:
     RewardCoins: 119
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-dawnspire-sanctuary-act-open-council-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -4204,7 +4374,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 70
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 42
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 42
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 42
     WildPool: []
     Level: 70
     AdventureId: 
@@ -4229,6 +4407,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-travelers-petition-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4264,6 +4443,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-travelers-petition-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4300,6 +4480,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-travelers-petition-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4336,6 +4517,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-mural-forgery-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4371,6 +4553,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-mural-forgery-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4407,6 +4590,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-mural-forgery-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4443,6 +4627,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-aqueduct-garden-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4478,6 +4663,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-aqueduct-garden-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4514,6 +4700,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-aqueduct-garden-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4550,6 +4737,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-shadow-archive-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4585,6 +4773,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-shadow-archive-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4621,6 +4810,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-shadow-archive-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4657,6 +4847,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-hearing-keeper-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4692,6 +4883,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-hearing-keeper-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4728,6 +4920,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-hearing-keeper-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4763,6 +4956,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4798,6 +4992,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4834,6 +5029,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4871,6 +5067,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4906,6 +5103,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4919,7 +5117,15 @@ MonoBehaviour:
       pattern leaves a short recovery opening. Read the visible turn state and prepare
       an answer. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 91
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 54
     WildPool: []
     Level: 91
     AdventureId: 
@@ -4944,6 +5150,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4979,6 +5186,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4993,7 +5201,15 @@ MonoBehaviour:
       a use; no capture or inventory purchase is required. This encounter is never
       required to finish the regional story.
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 91
+    - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 54
     WildPool: []
     Level: 91
     AdventureId: 
@@ -5019,6 +5235,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5054,6 +5271,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -5096,6 +5314,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-concord-tower-07-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5131,6 +5350,7 @@ MonoBehaviour:
     RewardCoins: 160
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-concord-tower-07
     QuestId: 
     RequiredStoryFlag: 
@@ -5144,7 +5364,15 @@ MonoBehaviour:
       Read the visible turn state and prepare an answer. Free rest is available before
       this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 52
     WildPool: []
     Level: 87
     AdventureId: 
@@ -5170,6 +5398,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-concord-tower-17-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5205,6 +5434,7 @@ MonoBehaviour:
     RewardCoins: 260
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/adv-concord-tower-17
     QuestId: 
     RequiredStoryFlag: 
@@ -5218,7 +5448,15 @@ MonoBehaviour:
       Read the visible turn state and prepare an answer. Free rest is available before
       this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+      Level: 92
+    - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+      Level: 55
     WildPool: []
     Level: 92
     AdventureId: 
@@ -5243,22 +5481,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/secret-simuriel-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

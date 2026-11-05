@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/arrival
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/keeper
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -125,6 +127,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/path-brook
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -164,6 +167,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/wild-meadow
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -202,6 +206,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/path-bridge
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -241,6 +246,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/wild-canopy
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -284,6 +290,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/lorekeeper
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -323,6 +330,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/wild-ruins
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -363,6 +371,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/path-rise
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -401,6 +410,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/sentinel
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: umbral-hollow-oath
@@ -413,7 +423,15 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 81
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 48
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 48
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 48
     WildPool: []
     Level: 81
     AdventureId: 
@@ -439,6 +457,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/shrine
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: umbral-hollow-sentinel
@@ -482,6 +501,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/guardian
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: umbral-hollow-shrine
@@ -569,6 +589,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-keeper-path-brook-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -608,6 +629,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-keeper-path-brook-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -643,6 +665,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-path-brook-wild-meadow-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -680,6 +703,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-meadow-path-bridge-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -715,6 +739,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-meadow-path-bridge-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -750,6 +775,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-path-bridge-wild-canopy-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -786,6 +812,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-lorekeeper-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -821,6 +848,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-lorekeeper-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -856,6 +884,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-lorekeeper-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -891,6 +920,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-lorekeeper-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -926,6 +956,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-wild-ruins-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -961,6 +992,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-wild-ruins-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -996,6 +1028,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-wild-ruins-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1031,6 +1064,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-wild-ruins-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1066,6 +1100,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-ruins-path-rise-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1101,6 +1136,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-ruins-path-rise-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1136,6 +1172,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-path-rise-sentinel-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1171,6 +1208,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-sentinel-shrine-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1206,6 +1244,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-sentinel-shrine-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1241,6 +1280,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-shrine-guardian-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1277,6 +1317,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/traveler
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1313,6 +1354,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-meadow-traveler-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1348,6 +1390,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-meadow-traveler-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1383,6 +1426,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-meadow-traveler-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1418,6 +1462,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-meadow-traveler-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1453,6 +1498,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/treasure-cache
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1488,6 +1534,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-treasure-cache-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1523,6 +1570,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-treasure-cache-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1558,6 +1606,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-treasure-cache-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1593,6 +1642,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-wild-canopy-treasure-cache-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1630,6 +1680,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/sparring
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1642,7 +1693,15 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 76
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 45
     WildPool: []
     Level: 76
     AdventureId: 
@@ -1666,6 +1725,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-sparring-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1701,6 +1761,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-sparring-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1736,6 +1797,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-sparring-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1771,6 +1833,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-lorekeeper-sparring-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1806,6 +1869,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-traveler-path-brook-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1841,6 +1905,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-traveler-path-brook-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1876,6 +1941,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-traveler-path-brook-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1911,6 +1977,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-traveler-path-brook-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1946,6 +2013,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-sparring-wild-ruins-1
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -1981,6 +2049,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-sparring-wild-ruins-2
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -2016,6 +2085,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-sparring-wild-ruins-3
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -2051,6 +2121,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/trail-sparring-wild-ruins-4
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -2085,6 +2156,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/return-passage
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -2120,6 +2192,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/world-passage
     QuestId: umbral-hollow-sigil
     RequiredStoryFlag: 
@@ -2155,6 +2228,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2189,6 +2263,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2224,6 +2299,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2260,6 +2336,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2296,6 +2373,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2332,6 +2410,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2369,6 +2448,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2406,6 +2486,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2443,6 +2524,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2480,6 +2562,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2517,6 +2600,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2554,6 +2638,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2590,6 +2675,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2626,6 +2712,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2662,6 +2749,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2698,6 +2786,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -2734,6 +2823,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -2770,6 +2860,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2806,6 +2897,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2842,6 +2934,7 @@ MonoBehaviour:
     RewardCoins: 108
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2855,7 +2948,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 74
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 44
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 44
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 44
     WildPool: []
     Level: 74
     AdventureId: 
@@ -2880,6 +2981,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2916,6 +3018,7 @@ MonoBehaviour:
     RewardCoins: 108
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-civilian-names-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2929,7 +3032,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 75
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 45
     WildPool: []
     Level: 75
     AdventureId: 
@@ -2954,6 +3065,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2990,6 +3102,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3026,6 +3139,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3063,6 +3177,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3100,6 +3215,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3137,6 +3253,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3174,6 +3291,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3211,6 +3329,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3248,6 +3367,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3284,6 +3404,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3320,6 +3441,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3356,6 +3478,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3392,6 +3515,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -3428,6 +3552,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -3464,6 +3589,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3500,6 +3626,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3536,6 +3663,7 @@ MonoBehaviour:
     RewardCoins: 118
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3549,7 +3677,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 76
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 45
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 45
     WildPool: []
     Level: 76
     AdventureId: 
@@ -3574,6 +3710,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3610,6 +3747,7 @@ MonoBehaviour:
     RewardCoins: 118
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3623,7 +3761,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 77
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 46
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 46
     WildPool: []
     Level: 77
     AdventureId: 
@@ -3648,6 +3794,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3684,6 +3831,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3720,6 +3868,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3757,6 +3906,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3794,6 +3944,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3831,6 +3982,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3868,6 +4020,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3905,6 +4058,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3942,6 +4096,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3978,6 +4133,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -4014,6 +4170,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -4050,6 +4207,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -4086,6 +4244,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -4122,6 +4281,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -4158,6 +4318,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -4194,6 +4355,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4230,6 +4392,7 @@ MonoBehaviour:
     RewardCoins: 128
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -4243,7 +4406,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 79
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 47
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 47
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 47
     WildPool: []
     Level: 79
     AdventureId: 
@@ -4268,6 +4439,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4304,6 +4476,7 @@ MonoBehaviour:
     RewardCoins: 128
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-umbral-hollow-act-refuge-exit-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -4317,7 +4490,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 80
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 48
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 48
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 48
     WildPool: []
     Level: 80
     AdventureId: 
@@ -4342,6 +4523,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-watchkeepers-name-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4377,6 +4559,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-watchkeepers-name-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4413,6 +4596,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-watchkeepers-name-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4449,6 +4633,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-village-fear-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4484,6 +4669,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-village-fear-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4520,6 +4706,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-village-fear-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4556,6 +4743,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-lost-choir-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4591,6 +4779,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-lost-choir-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4627,6 +4816,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-lost-choir-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4663,6 +4853,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-buried-refuge-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4698,6 +4889,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-buried-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4734,6 +4926,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-buried-refuge-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4770,6 +4963,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-patient-relic-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4805,6 +4999,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-patient-relic-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4841,6 +5036,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-patient-relic-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4877,6 +5073,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-false-register-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4912,6 +5109,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-false-register-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4948,6 +5146,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-false-register-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4983,6 +5182,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -5018,6 +5218,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -5054,6 +5255,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5091,6 +5293,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5126,6 +5329,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -5140,7 +5344,15 @@ MonoBehaviour:
       last hit is free. The original guardian blessing and its first reward remain
       unchanged.
     TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 92
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 55
     WildPool: []
     Level: 92
     AdventureId: 
@@ -5165,6 +5377,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5200,6 +5413,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -5214,7 +5428,15 @@ MonoBehaviour:
       before spending a scarce skill use. This encounter is never required to finish
       the regional story.
     TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 92
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 55
     WildPool: []
     Level: 92
     AdventureId: 
@@ -5240,6 +5462,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5275,6 +5498,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -5317,6 +5541,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-concord-tower-08-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5352,6 +5577,7 @@ MonoBehaviour:
     RewardCoins: 170
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-concord-tower-08
     QuestId: 
     RequiredStoryFlag: 
@@ -5366,7 +5592,15 @@ MonoBehaviour:
       is available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 88
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 52
     WildPool: []
     Level: 88
     AdventureId: 
@@ -5392,6 +5626,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-concord-tower-18-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5427,6 +5662,7 @@ MonoBehaviour:
     RewardCoins: 270
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/adv-concord-tower-18
     QuestId: 
     RequiredStoryFlag: 
@@ -5440,7 +5676,15 @@ MonoBehaviour:
       your remaining HP rather than assuming the last hit is free. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+      Level: 93
+    - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+      Level: 55
     WildPool: []
     Level: 93
     AdventureId: 
@@ -5465,22 +5709,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/secret-sphyris-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

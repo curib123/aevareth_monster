@@ -503,6 +503,63 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(before), "Changed authored teams must not overwrite checkpoints.");
         }
 
+        [TestCase(2)] [TestCase(4)]
+        public void ExistingSingleTrainerCheckpointFinishesItsOriginalBattleAfterReservesAreAuthored(int teamSize)
+        {
+            var session = Load(Array.Empty<string>());
+            var node = _map.Nodes[0]; node.Trigger = NodeTrigger.Trainer;
+            node.TrainerMonster = _catalog[5]; node.Level = 1; node.RewardCoins = 19;
+            _catalog[5].MaxHp = 60; _catalog[5].Attack = 1;
+            session.SelectMap(_map);
+            Assert.That(session.VisitNode(_map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
+            var original = session.CreateBattle("m0", _catalog, 42);
+            Assert.That(session.TryBattleAttack(original), Is.True, session.LastError);
+            Assert.That(original.IsOver, Is.False);
+            string before = File.ReadAllText(_path);
+            node.TrainerTeam = Enumerable.Range(0, teamSize).Select(index =>
+                new TrainerTeamMember { Monster = _catalog[5 + index], Level = 1 }).ToArray();
+
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[] { _map }, _catalog, "m0"), Is.True, reopened.LastError);
+            var resumed = reopened.CreateBattle("m0", _catalog, 999);
+            Assert.That(resumed.EnemyTeamCount, Is.EqualTo(1), "An already-started battle keeps its original roster.");
+            Assert.That(resumed.EnemyHp, Is.EqualTo(original.EnemyHp));
+            Assert.That(resumed.PlayerHp, Is.EqualTo(original.PlayerHp));
+            Assert.That(resumed.TurnNumber, Is.EqualTo(original.TurnNumber));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before), "Resuming does not rewrite the existing checkpoint.");
+            int coins = reopened.Progress.Coins;
+            for (int turn = 0; turn < 40 && !resumed.IsOver; turn++)
+                Assert.That(reopened.TryBattleAttack(resumed), Is.True, reopened.LastError);
+            Assert.That(resumed.IsOver && resumed.Victory, Is.True);
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(coins + node.RewardCoins));
+            Assert.That(reopened.Progress.HasCompleted(_map.Id, node.Id), Is.True);
+            Assert.That(reopened.VisitNode(_map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), reopened.LastError);
+            Assert.That(reopened.CreateBattle("m0", _catalog, 42).EnemyTeamCount, Is.EqualTo(teamSize),
+                "Only the next encounter receives the newly authored reserves.");
+        }
+
+        [TestCase("species")] [TestCase("level")] [TestCase("strategy")] [TestCase("difficulty")]
+        public void ExpandedTrainerStillRejectsChangesToTheCheckpointedLead(string change)
+        {
+            var session = Load(Array.Empty<string>());
+            var node = _map.Nodes[0]; node.Trigger = NodeTrigger.Trainer;
+            node.TrainerMonster = _catalog[5]; node.Level = 1;
+            session.SelectMap(_map);
+            Assert.That(session.VisitNode(_map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
+            session.CreateBattle("m0", _catalog, 42);
+            node.TrainerTeam = new[] {
+                new TrainerTeamMember { Monster = _catalog[5], Level = 1 },
+                new TrainerTeamMember { Monster = _catalog[6], Level = 1 } };
+            if (change == "species") node.TrainerTeam[0].Monster = _catalog[7];
+            if (change == "level") node.TrainerTeam[0].Level = 2;
+            if (change == "strategy") node.Strategy = EnemyStrategy.Aggressive;
+            if (change == "difficulty") node.DifficultyTier = 1;
+            string before = File.ReadAllText(_path);
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[] { _map }, _catalog, "m0"), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+        }
+
         [TestCase(1,1)] [TestCase(2,2)] [TestCase(3,3)] [TestCase(4,4)]
         [TestCase(4,1)] [TestCase(1,4)]
         public void CompleteCheckpointedTrainerTeamAwardsOnlyAfterTheLastOpponent(int playerCount,int enemyCount)

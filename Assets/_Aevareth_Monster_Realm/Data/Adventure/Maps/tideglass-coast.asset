@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/arrival
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -85,6 +86,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/keeper
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -142,6 +144,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/wild-meadow
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -180,6 +183,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/traveler
     QuestId: 
     RequiredStoryFlag: 
@@ -218,6 +222,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -229,7 +234,11 @@ MonoBehaviour:
     Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
     Dialogue: Care for a friendly match? Let's see what your companion can do.
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 16
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 12
     WildPool: []
     Level: 16
     AdventureId: 
@@ -256,6 +265,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/wild-ruins
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -296,6 +306,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/sentinel
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: tideglass-coast-welcomed
@@ -308,7 +319,11 @@ MonoBehaviour:
     Dialogue: A patient heart and a brave companion. Show me your bond, and the shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 21
+    - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+      Level: 15
     WildPool: []
     Level: 21
     AdventureId: 
@@ -335,6 +350,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/shrine
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: tideglass-coast-sentinel
@@ -378,6 +394,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/guardian
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: tideglass-coast-shrine
@@ -449,6 +466,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/path-brook
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -486,6 +504,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/path-bridge
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -524,6 +543,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/wild-canopy
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -564,6 +584,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/lorekeeper
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -604,6 +625,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/path-rise
     QuestId: tideglass-coast-awakening
     RequiredStoryFlag: 
@@ -640,6 +662,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/villager
     QuestId: 
     RequiredStoryFlag: 
@@ -678,6 +701,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/rival
     QuestId: 
     RequiredStoryFlag: 
@@ -690,7 +714,11 @@ MonoBehaviour:
     Dialogue: I train here for the view and the challenge. Shall our companions practice
       together?
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 18
+    - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+      Level: 13
     WildPool: []
     Level: 18
     AdventureId: 
@@ -716,6 +744,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/crossroads
     QuestId: 
     RequiredStoryFlag: 
@@ -750,6 +779,7 @@ MonoBehaviour:
     RewardCoins: 90
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/treasure-cove
     QuestId: 
     RequiredStoryFlag: 
@@ -787,6 +817,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/beacon
     QuestId: 
     RequiredStoryFlag: lanterns-sea-beacon
@@ -823,6 +854,7 @@ MonoBehaviour:
     RewardCoins: 150
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/echo-pearl
     QuestId: lanterns-beneath-the-tide
     RequiredStoryFlag: lanterns-sea-beacon
@@ -859,6 +891,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/beacon-vault
     QuestId: 
     RequiredStoryFlag: lanterns-beacon-restored
@@ -895,6 +928,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/world-passage
     QuestId: 
     RequiredStoryFlag: 
@@ -931,6 +965,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-keeper-path-brook-1
     QuestId: 
     RequiredStoryFlag: 
@@ -970,6 +1005,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-keeper-path-brook-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1005,6 +1041,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-meadow-path-brook-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1042,6 +1079,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-meadow-path-bridge-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1077,6 +1115,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-meadow-path-bridge-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1112,6 +1151,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-ruins-lorekeeper-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1147,6 +1187,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-ruins-lorekeeper-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1182,6 +1223,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-ruins-lorekeeper-3
     QuestId: 
     RequiredStoryFlag: 
@@ -1217,6 +1259,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-ruins-lorekeeper-4
     QuestId: 
     RequiredStoryFlag: 
@@ -1252,6 +1295,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-ruins-path-rise-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1287,6 +1331,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-ruins-path-rise-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1322,6 +1367,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-sentinel-path-rise-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1357,6 +1403,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-sentinel-shrine-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1392,6 +1439,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-sentinel-shrine-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1427,6 +1475,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-shrine-guardian-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1462,6 +1511,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-path-bridge-wild-canopy-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1498,6 +1548,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-canopy-lorekeeper-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1533,6 +1584,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-canopy-lorekeeper-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1568,6 +1620,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-canopy-lorekeeper-3
     QuestId: 
     RequiredStoryFlag: 
@@ -1603,6 +1656,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/trail-wild-canopy-lorekeeper-4
     QuestId: 
     RequiredStoryFlag: 
@@ -1638,6 +1692,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/sigil-passage
     QuestId: concord-of-ten
     RequiredStoryFlag: 
@@ -1677,6 +1732,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1712,6 +1768,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-camp-rival
     QuestId: 
     RequiredStoryFlag: 
@@ -1746,6 +1803,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -1781,6 +1839,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -1817,6 +1876,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -1853,6 +1913,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-record
     QuestId: 
     RequiredStoryFlag: 
@@ -1889,6 +1950,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -1926,6 +1988,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -1963,6 +2026,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2000,6 +2064,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2037,6 +2102,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2074,6 +2140,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2111,6 +2178,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2147,6 +2215,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2183,6 +2252,7 @@ MonoBehaviour:
     RewardCoins: 54
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2196,7 +2266,11 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 14
+    - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+      Level: 10
     WildPool: []
     Level: 14
     AdventureId: 
@@ -2221,6 +2295,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2257,6 +2332,7 @@ MonoBehaviour:
     RewardCoins: 54
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2270,7 +2346,11 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 15
+    - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+      Level: 11
     WildPool: []
     Level: 15
     AdventureId: 
@@ -2295,6 +2375,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2331,6 +2412,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2367,6 +2449,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2404,6 +2487,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2441,6 +2525,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2478,6 +2563,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2515,6 +2601,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2552,6 +2639,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2589,6 +2677,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2625,6 +2714,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2661,6 +2751,7 @@ MonoBehaviour:
     RewardCoins: 64
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2674,7 +2765,11 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+      Level: 16
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 12
     WildPool: []
     Level: 16
     AdventureId: 
@@ -2699,6 +2794,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2735,6 +2831,7 @@ MonoBehaviour:
     RewardCoins: 64
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-reef-air-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2748,7 +2845,11 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+      Level: 17
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 12
     WildPool: []
     Level: 17
     AdventureId: 
@@ -2773,6 +2874,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2809,6 +2911,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2845,6 +2948,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2882,6 +2986,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2919,6 +3024,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2956,6 +3062,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2993,6 +3100,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3030,6 +3138,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3067,6 +3176,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3103,6 +3213,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3139,6 +3250,7 @@ MonoBehaviour:
     RewardCoins: 74
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3152,7 +3264,11 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 19
+    - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+      Level: 14
     WildPool: []
     Level: 19
     AdventureId: 
@@ -3177,6 +3293,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3213,6 +3330,7 @@ MonoBehaviour:
     RewardCoins: 74
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3226,7 +3344,11 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 20
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 15
     WildPool: []
     Level: 20
     AdventureId: 
@@ -3251,6 +3373,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-diver-salvage-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3286,6 +3409,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-diver-salvage-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3322,6 +3446,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-diver-salvage-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3358,6 +3483,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-lens-keeper-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3393,6 +3519,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-lens-keeper-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3429,6 +3556,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-lens-keeper-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3465,6 +3593,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-convoy-current-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3500,6 +3629,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-convoy-current-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3536,6 +3666,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-convoy-current-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3571,6 +3702,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -3606,6 +3738,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -3642,6 +3775,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3679,6 +3813,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3714,6 +3849,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -3728,7 +3864,15 @@ MonoBehaviour:
       your own recovery. The original guardian blessing and its first reward remain
       unchanged.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 51
     WildPool: []
     Level: 86
     AdventureId: 
@@ -3753,6 +3897,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3788,6 +3933,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -3802,7 +3948,15 @@ MonoBehaviour:
       instead of relying on a single move. This encounter is never required to finish
       the regional story.
     TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 51
     WildPool: []
     Level: 86
     AdventureId: 
@@ -3828,6 +3982,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3863,6 +4018,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -3905,6 +4061,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-concord-tower-02-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3940,6 +4097,7 @@ MonoBehaviour:
     RewardCoins: 110
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-concord-tower-02
     QuestId: 
     RequiredStoryFlag: 
@@ -3954,7 +4112,15 @@ MonoBehaviour:
       is available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 51
     WildPool: []
     Level: 85
     AdventureId: 
@@ -3980,6 +4146,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-concord-tower-12-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4015,6 +4182,7 @@ MonoBehaviour:
     RewardCoins: 210
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/adv-concord-tower-12
     QuestId: 
     RequiredStoryFlag: 
@@ -4028,7 +4196,15 @@ MonoBehaviour:
       whether to interrupt the setup or prepare your own recovery. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+      Level: 90
+    - Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+      Level: 54
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4053,22 +4229,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: tideglass-coast/secret-selendra-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

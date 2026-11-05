@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/arrival
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -85,6 +86,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/keeper
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -151,6 +153,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/wild-meadow
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -189,6 +192,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/traveler
     QuestId: 
     RequiredStoryFlag: 
@@ -227,6 +231,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -265,6 +270,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/wild-ruins
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -305,6 +311,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/sentinel
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: verdant-reach-welcomed
@@ -348,6 +355,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/shrine
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: verdant-reach-sentinel
@@ -391,6 +399,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/guardian
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: verdant-reach-shrine
@@ -459,6 +468,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/path-brook
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -496,6 +506,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/path-bridge
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -532,6 +543,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/wild-canopy
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -574,6 +586,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/lorekeeper
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -612,6 +625,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/path-rise
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
@@ -648,6 +662,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/villager
     QuestId: 
     RequiredStoryFlag: 
@@ -686,6 +701,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/rival
     QuestId: 
     RequiredStoryFlag: 
@@ -729,6 +745,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/crossroads
     QuestId: 
     RequiredStoryFlag: 
@@ -767,6 +784,7 @@ MonoBehaviour:
       Count: 1
     - ItemId: greater-vital-draught
       Count: 1
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/treasure-hollow
     QuestId: 
     RequiredStoryFlag: 
@@ -803,6 +821,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/heart-tree
     QuestId: 
     RequiredStoryFlag: 
@@ -840,6 +859,7 @@ MonoBehaviour:
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/root-warden
     QuestId: lanterns-beneath-the-tide
     RequiredStoryFlag: lanterns-hidden-root-open
@@ -884,6 +904,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/hidden-root
     QuestId: lanterns-beneath-the-tide
     RequiredStoryFlag: lanterns-hidden-root-open
@@ -920,6 +941,7 @@ MonoBehaviour:
     RewardCoins: 10
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/world-passage
     QuestId: 
     RequiredStoryFlag: 
@@ -956,6 +978,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-keeper-path-brook-1
     QuestId: 
     RequiredStoryFlag: 
@@ -995,6 +1018,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-keeper-path-brook-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1030,6 +1054,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-meadow-path-brook-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1067,6 +1092,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-meadow-path-bridge-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1102,6 +1128,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-meadow-path-bridge-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1137,6 +1164,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1172,6 +1200,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1207,6 +1236,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-3
     QuestId: 
     RequiredStoryFlag: 
@@ -1242,6 +1272,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-ruins-lorekeeper-4
     QuestId: 
     RequiredStoryFlag: 
@@ -1277,6 +1308,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-ruins-path-rise-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1312,6 +1344,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-ruins-path-rise-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1347,6 +1380,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-sentinel-path-rise-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1382,6 +1416,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-sentinel-shrine-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1417,6 +1452,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-sentinel-shrine-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1452,6 +1488,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-shrine-guardian-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1487,6 +1524,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-path-bridge-wild-canopy-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1523,6 +1561,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-1
     QuestId: 
     RequiredStoryFlag: 
@@ -1558,6 +1597,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-2
     QuestId: 
     RequiredStoryFlag: 
@@ -1593,6 +1633,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-3
     QuestId: 
     RequiredStoryFlag: 
@@ -1628,6 +1669,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/trail-wild-canopy-lorekeeper-4
     QuestId: 
     RequiredStoryFlag: 
@@ -1663,6 +1705,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -1698,6 +1741,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-camp-rival
     QuestId: 
     RequiredStoryFlag: 
@@ -1733,6 +1777,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-camp-root-warden
     QuestId: 
     RequiredStoryFlag: 
@@ -1767,6 +1812,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -1802,6 +1848,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -1838,6 +1885,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -1874,6 +1922,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-record
     QuestId: 
     RequiredStoryFlag: 
@@ -1910,6 +1959,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -1947,6 +1997,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -1984,6 +2035,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2021,6 +2073,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2058,6 +2111,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2095,6 +2149,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2132,6 +2187,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2168,6 +2224,7 @@ MonoBehaviour:
     RewardCoins: 45
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2206,6 +2263,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2242,6 +2300,7 @@ MonoBehaviour:
     RewardCoins: 45
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-ranger-network-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2280,6 +2339,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2316,6 +2376,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2352,6 +2413,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2389,6 +2451,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2426,6 +2489,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2463,6 +2527,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2500,6 +2565,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2537,6 +2603,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2574,6 +2641,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2610,6 +2678,7 @@ MonoBehaviour:
     RewardCoins: 55
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2648,6 +2717,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2684,6 +2754,7 @@ MonoBehaviour:
     RewardCoins: 55
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-willow-refuge-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2697,7 +2768,11 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 7
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 5
     WildPool: []
     Level: 7
     AdventureId: 
@@ -2722,6 +2797,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2758,6 +2834,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2794,6 +2871,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2831,6 +2909,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2868,6 +2947,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2905,6 +2985,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2942,6 +3023,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2979,6 +3061,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3016,6 +3099,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3052,6 +3136,7 @@ MonoBehaviour:
     RewardCoins: 65
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3065,7 +3150,11 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+      Level: 8
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 6
     WildPool: []
     Level: 8
     AdventureId: 
@@ -3090,6 +3179,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3126,6 +3216,7 @@ MonoBehaviour:
     RewardCoins: 65
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-verdant-reach-act-hollow-witness-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3139,7 +3230,11 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 9
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 6
     WildPool: []
     Level: 9
     AdventureId: 
@@ -3164,6 +3259,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-lost-cartographer-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3199,6 +3295,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-lost-cartographer-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3235,6 +3332,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-lost-cartographer-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3271,6 +3369,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-grove-boundary-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3306,6 +3405,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-grove-boundary-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3342,6 +3442,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-grove-boundary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3377,6 +3478,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -3412,6 +3514,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -3448,6 +3551,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3485,6 +3589,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3520,6 +3625,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -3534,7 +3640,15 @@ MonoBehaviour:
       scarce skill use. The original guardian blessing and its first reward remain
       unchanged.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+      Level: 51
     WildPool: []
     Level: 85
     AdventureId: 
@@ -3559,6 +3673,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3594,6 +3709,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -3608,7 +3724,15 @@ MonoBehaviour:
       uses to finish after the disruption. This encounter is never required to finish
       the regional story.
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+      Level: 51
     WildPool: []
     Level: 85
     AdventureId: 
@@ -3634,6 +3758,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3669,6 +3794,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -3711,6 +3837,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-concord-tower-01-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3746,6 +3873,7 @@ MonoBehaviour:
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-concord-tower-01
     QuestId: 
     RequiredStoryFlag: 
@@ -3759,7 +3887,15 @@ MonoBehaviour:
       Observe its first move before spending a scarce skill use. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 84
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 50
+    - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+      Level: 50
+    - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+      Level: 50
     WildPool: []
     Level: 84
     AdventureId: 
@@ -3784,6 +3920,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-concord-tower-11-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3819,6 +3956,7 @@ MonoBehaviour:
     RewardCoins: 200
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-concord-tower-11
     QuestId: 
     RequiredStoryFlag: 
@@ -3832,7 +3970,15 @@ MonoBehaviour:
       Observe its first move before spending a scarce skill use. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+      Level: 89
+    - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+      Level: 53
     WildPool: []
     Level: 89
     AdventureId: 
@@ -3857,6 +4003,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/adv-concord-epilogue
     QuestId: 
     RequiredStoryFlag: 
@@ -3894,22 +4041,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/secret-kodorei-canopy
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

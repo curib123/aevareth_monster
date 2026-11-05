@@ -159,7 +159,10 @@ namespace Aevareth.Adventure
             firstLevel=team[0].Level;
             var saved=checkpoint.state.enemyTeam;
             if(saved==null||saved.Length==0)return team.Length==1&&checkpoint.state.enemyLevel==firstLevel;
-            if(saved.Length!=team.Length)return false;
+            // A trainer that gained reserves keeps an already-started single-opponent battle intact.
+            // RestorePartySnapshot retains that accepted roster; later encounters use the authored team.
+            bool expandedSingle = node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
+            if(saved.Length!=team.Length&&!expandedSingle)return false;
             int difficulty=Math.Max(0,Math.Min(5,node.DifficultyTier));
             for(int i=0;i<saved.Length;i++)
             {

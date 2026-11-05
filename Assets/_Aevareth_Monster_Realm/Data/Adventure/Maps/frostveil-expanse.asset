@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/arrival
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/keeper
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -124,6 +126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/path-brook
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -163,6 +166,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/wild-meadow
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -201,6 +205,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/path-bridge
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -240,6 +245,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/wild-canopy
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -281,6 +287,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/lorekeeper
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -322,6 +329,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/wild-ruins
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -360,6 +368,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/path-rise
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -398,6 +407,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/sentinel
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: frostveil-expanse-oath
@@ -410,7 +420,15 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 61
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 36
     WildPool: []
     Level: 61
     AdventureId: 
@@ -436,6 +454,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/shrine
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: frostveil-expanse-sentinel
@@ -479,6 +498,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/guardian
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: frostveil-expanse-shrine
@@ -560,6 +580,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-keeper-path-brook-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -599,6 +620,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-keeper-path-brook-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -634,6 +656,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-path-brook-wild-meadow-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -671,6 +694,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-meadow-path-bridge-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -706,6 +730,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-meadow-path-bridge-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -741,6 +766,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-path-bridge-wild-canopy-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -777,6 +803,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -812,6 +839,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -847,6 +875,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -882,6 +911,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-lorekeeper-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -917,6 +947,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -952,6 +983,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -987,6 +1019,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1022,6 +1055,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-wild-ruins-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1057,6 +1091,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-ruins-path-rise-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1092,6 +1127,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-ruins-path-rise-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1127,6 +1163,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-path-rise-sentinel-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1162,6 +1199,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-sentinel-shrine-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1197,6 +1235,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-sentinel-shrine-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1232,6 +1271,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-shrine-guardian-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1268,6 +1308,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/traveler
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1304,6 +1345,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-meadow-traveler-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1339,6 +1381,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-meadow-traveler-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1374,6 +1417,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-meadow-traveler-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1409,6 +1453,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-meadow-traveler-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1444,6 +1489,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/treasure-cache
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1479,6 +1525,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1514,6 +1561,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1549,6 +1597,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1584,6 +1633,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-wild-canopy-treasure-cache-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1621,6 +1671,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/sparring
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1633,7 +1684,13 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 36
     WildPool: []
     Level: 56
     AdventureId: 
@@ -1657,6 +1714,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-sparring-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1692,6 +1750,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-sparring-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1727,6 +1786,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-sparring-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1762,6 +1822,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-lorekeeper-sparring-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1797,6 +1858,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-traveler-path-brook-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1832,6 +1894,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-traveler-path-brook-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1867,6 +1930,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-traveler-path-brook-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1902,6 +1966,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-traveler-path-brook-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1937,6 +2002,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-sparring-wild-ruins-1
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -1972,6 +2038,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-sparring-wild-ruins-2
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -2007,6 +2074,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-sparring-wild-ruins-3
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -2042,6 +2110,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/trail-sparring-wild-ruins-4
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -2076,6 +2145,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/return-passage
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -2111,6 +2181,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/world-passage
     QuestId: frostveil-expanse-sigil
     RequiredStoryFlag: 
@@ -2146,6 +2217,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2180,6 +2252,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2215,6 +2288,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2251,6 +2325,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2287,6 +2362,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2323,6 +2399,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2360,6 +2437,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2397,6 +2475,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2434,6 +2513,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2471,6 +2551,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2508,6 +2589,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2545,6 +2627,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2581,6 +2664,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2617,6 +2701,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2653,6 +2738,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2689,6 +2775,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2725,6 +2812,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2761,6 +2849,7 @@ MonoBehaviour:
     RewardCoins: 90
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2774,7 +2863,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 35
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 35
     WildPool: []
     Level: 54
     AdventureId: 
@@ -2799,6 +2894,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2835,6 +2931,7 @@ MonoBehaviour:
     RewardCoins: 90
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-shelter-line-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2848,7 +2945,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 35
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 35
     WildPool: []
     Level: 55
     AdventureId: 
@@ -2873,6 +2976,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2909,6 +3013,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2945,6 +3050,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2982,6 +3088,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3019,6 +3126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3056,6 +3164,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3093,6 +3202,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3130,6 +3240,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3167,6 +3278,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3203,6 +3315,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3239,6 +3352,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3275,6 +3389,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3311,6 +3426,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3347,6 +3463,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3383,6 +3500,7 @@ MonoBehaviour:
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3396,7 +3514,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 36
     WildPool: []
     Level: 56
     AdventureId: 
@@ -3421,6 +3545,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3457,6 +3582,7 @@ MonoBehaviour:
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3470,7 +3596,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 57
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 37
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 37
     WildPool: []
     Level: 57
     AdventureId: 
@@ -3495,6 +3627,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3531,6 +3664,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3567,6 +3701,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3604,6 +3739,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3641,6 +3777,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3678,6 +3815,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3715,6 +3853,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3752,6 +3891,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3789,6 +3929,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3825,6 +3966,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3861,6 +4003,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3897,6 +4040,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3933,6 +4077,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3969,6 +4114,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4005,6 +4151,7 @@ MonoBehaviour:
     RewardCoins: 110
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -4018,7 +4165,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 59
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 38
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 38
     WildPool: []
     Level: 59
     AdventureId: 
@@ -4043,6 +4196,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4079,6 +4233,7 @@ MonoBehaviour:
     RewardCoins: 110
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frostveil-expanse-act-glacier-exit-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -4092,7 +4247,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 60
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 36
     WildPool: []
     Level: 60
     AdventureId: 
@@ -4117,6 +4280,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-lost-expedition-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4152,6 +4316,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-lost-expedition-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4188,6 +4353,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-lost-expedition-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4224,6 +4390,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-food-route-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4259,6 +4426,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-food-route-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4295,6 +4463,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-food-route-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4331,6 +4500,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-aurora-cipher-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4366,6 +4536,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-aurora-cipher-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4402,6 +4573,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-aurora-cipher-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4438,6 +4610,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-migration-refuge-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4473,6 +4646,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-migration-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4509,6 +4683,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-migration-refuge-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4545,6 +4720,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frozen-song-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4580,6 +4756,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frozen-song-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4616,6 +4793,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-frozen-song-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4651,6 +4829,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4686,6 +4865,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4722,6 +4902,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4759,6 +4940,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4794,6 +4976,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4807,7 +4990,15 @@ MonoBehaviour:
       invites overcommitment. Let its defensive window pass before using your largest
       attack. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 90
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 54
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4832,6 +5023,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4867,6 +5059,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4881,7 +5074,15 @@ MonoBehaviour:
       state instead of repeating an opening script. This encounter is never required
       to finish the regional story.
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+      Level: 90
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 54
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4907,6 +5108,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4942,6 +5144,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4984,6 +5187,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-concord-tower-06-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5019,6 +5223,7 @@ MonoBehaviour:
     RewardCoins: 150
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-concord-tower-06
     QuestId: 
     RequiredStoryFlag: 
@@ -5032,7 +5237,15 @@ MonoBehaviour:
       its defensive window pass before using your largest attack. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 52
     WildPool: []
     Level: 87
     AdventureId: 
@@ -5058,6 +5271,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-concord-tower-16-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5093,6 +5307,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/adv-concord-tower-16
     QuestId: 
     RequiredStoryFlag: 
@@ -5106,7 +5321,15 @@ MonoBehaviour:
       defensive window pass before using your largest attack. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+      Level: 92
+    - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+      Level: 55
     WildPool: []
     Level: 92
     AdventureId: 
@@ -5131,22 +5354,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/secret-skadyr-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

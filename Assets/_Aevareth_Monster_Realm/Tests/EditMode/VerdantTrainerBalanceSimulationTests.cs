@@ -113,6 +113,51 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void AllWorldTrainerTeamsResolveWithSeededSoloAndFourCompanionStrategies()
+        {
+            var audit = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit");
+            var choose = audit?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(choose, Is.Not.Null);
+            const int seeds = 3;
+            int encounters = 0;
+            TestContext.WriteLine("All 124 saved trainers: 3 deterministic seeds per roster, solo/four native Common companions, " +
+                "full HP/uses, balanced allocated stats, trainer-level lead and reserves two levels lower, existing tactical policy, no items. " +
+                "This is diagnostic comparison; native roster ownership and human balance are not certified.");
+            TestContext.WriteLine("world,party,battles,wins,losses,stalls,win_percent,mean_winning_turns,max_turns");
+            foreach (string worldId in RealmAdventureContent.WorldIds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worldId + ".asset");
+                Assert.That(map, Is.Not.Null);
+                var trainers = map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer).ToArray();
+                encounters += trainers.Length;
+                var players = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common).Take(4).ToArray();
+                Assert.That(players, Has.Length.EqualTo(4));
+                foreach (int count in new[] { 1, 4 })
+                {
+                    var outcomes = new List<Outcome>();
+                    foreach (var node in trainers)
+                    {
+                        Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
+                        for (int seed = 1; seed <= seeds; seed++)
+                        {
+                            var outcome = Simulate(node, opponents, players, count, seed, true, choose);
+                            Assert.That(outcome.Stalled, Is.False, worldId + "/" + node.Id + ", party " + count + ", seed " + seed);
+                            outcomes.Add(outcome);
+                        }
+                    }
+                    var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
+                    int stalls = outcomes.Count(outcome => outcome.Stalled);
+                    TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                        "{0},{1},{2},{3},{4},{5},{6:F1},{7:F1},{8}", worldId, count, outcomes.Count,
+                        wins.Length, outcomes.Count - wins.Length - stalls, stalls, 100d * wins.Length / outcomes.Count,
+                        wins.Length == 0 ? 0 : wins.Average(outcome => outcome.Turns), outcomes.Max(outcome => outcome.Turns)));
+                    if (count == 4) Assert.That(wins.Length, Is.GreaterThan(0), worldId + " needs achievable trained-party encounters.");
+                }
+            }
+            Assert.That(encounters, Is.EqualTo(124));
+        }
+
         private static Outcome Simulate(MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
             int count, int seed, bool tactical, MethodInfo choose)
         {

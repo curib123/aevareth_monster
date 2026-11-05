@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/arrival
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/keeper
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -124,6 +126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/path-brook
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -161,6 +164,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/wild-meadow
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -201,6 +205,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/path-bridge
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -238,6 +243,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/wild-canopy
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -281,6 +287,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/lorekeeper
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -320,6 +327,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/wild-ruins
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -360,6 +368,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/path-rise
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -396,6 +405,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/sentinel
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: zephyr-heights-oath
@@ -408,7 +418,13 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 41
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 26
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 26
     WildPool: []
     Level: 41
     AdventureId: 
@@ -434,6 +450,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/shrine
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: zephyr-heights-sentinel
@@ -477,6 +494,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/guardian
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: zephyr-heights-shrine
@@ -552,6 +570,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-keeper-path-brook-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -591,6 +610,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-keeper-path-brook-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -626,6 +646,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-path-brook-wild-meadow-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -663,6 +684,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-meadow-path-bridge-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -698,6 +720,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-meadow-path-bridge-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -733,6 +756,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-path-bridge-wild-canopy-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -769,6 +793,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -804,6 +829,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -839,6 +865,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -874,6 +901,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-lorekeeper-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -909,6 +937,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -944,6 +973,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -979,6 +1009,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1014,6 +1045,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-wild-ruins-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1049,6 +1081,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-ruins-path-rise-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1084,6 +1117,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-ruins-path-rise-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1119,6 +1153,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-path-rise-sentinel-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1154,6 +1189,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-sentinel-shrine-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1189,6 +1225,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-sentinel-shrine-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1224,6 +1261,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-shrine-guardian-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1260,6 +1298,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/traveler
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1296,6 +1335,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-meadow-traveler-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1331,6 +1371,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-meadow-traveler-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1366,6 +1407,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-meadow-traveler-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1401,6 +1443,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-meadow-traveler-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1436,6 +1479,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/treasure-cache
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1471,6 +1515,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1506,6 +1551,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1541,6 +1587,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1576,6 +1623,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-wild-canopy-treasure-cache-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1613,6 +1661,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/sparring
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1625,7 +1674,13 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 23
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 23
     WildPool: []
     Level: 36
     AdventureId: 
@@ -1649,6 +1704,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-sparring-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1684,6 +1740,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-sparring-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1719,6 +1776,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-sparring-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1754,6 +1812,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-lorekeeper-sparring-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1789,6 +1848,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-traveler-path-brook-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1824,6 +1884,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-traveler-path-brook-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1859,6 +1920,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-traveler-path-brook-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1894,6 +1956,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-traveler-path-brook-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1929,6 +1992,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-sparring-wild-ruins-1
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1964,6 +2028,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-sparring-wild-ruins-2
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -1999,6 +2064,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-sparring-wild-ruins-3
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -2034,6 +2100,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/trail-sparring-wild-ruins-4
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -2068,6 +2135,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/return-passage
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -2103,6 +2171,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/world-passage
     QuestId: zephyr-heights-sigil
     RequiredStoryFlag: 
@@ -2138,6 +2207,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2172,6 +2242,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2207,6 +2278,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2243,6 +2315,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2279,6 +2352,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2315,6 +2389,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2352,6 +2427,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2389,6 +2465,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2426,6 +2503,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2463,6 +2541,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2500,6 +2579,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2537,6 +2617,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2573,6 +2654,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2609,6 +2691,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2645,6 +2728,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2681,6 +2765,7 @@ MonoBehaviour:
     RewardCoins: 72
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2694,7 +2779,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 34
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 22
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 22
     WildPool: []
     Level: 34
     AdventureId: 
@@ -2719,6 +2810,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2755,6 +2847,7 @@ MonoBehaviour:
     RewardCoins: 72
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-anchor-rights-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2768,7 +2861,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 35
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 22
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 22
     WildPool: []
     Level: 35
     AdventureId: 
@@ -2793,6 +2892,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2829,6 +2929,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2865,6 +2966,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2902,6 +3004,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2939,6 +3042,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2976,6 +3080,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3013,6 +3118,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3050,6 +3156,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3087,6 +3194,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3123,6 +3231,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3159,6 +3268,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3195,6 +3305,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3231,6 +3342,7 @@ MonoBehaviour:
     RewardCoins: 82
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3244,7 +3356,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 36
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 23
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 23
     WildPool: []
     Level: 36
     AdventureId: 
@@ -3269,6 +3387,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3305,6 +3424,7 @@ MonoBehaviour:
     RewardCoins: 82
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3318,7 +3438,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 37
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 24
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 24
     WildPool: []
     Level: 37
     AdventureId: 
@@ -3343,6 +3469,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3379,6 +3506,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3415,6 +3543,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3452,6 +3581,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3489,6 +3619,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3526,6 +3657,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3563,6 +3695,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3600,6 +3733,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3637,6 +3771,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3673,6 +3808,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3709,6 +3845,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3745,6 +3882,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3781,6 +3919,7 @@ MonoBehaviour:
     RewardCoins: 92
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3794,7 +3933,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 39
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 25
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 25
     WildPool: []
     Level: 39
     AdventureId: 
@@ -3819,6 +3964,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3855,6 +4001,7 @@ MonoBehaviour:
     RewardCoins: 92
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-zephyr-heights-act-garden-access-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3868,7 +4015,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 40
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 26
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 26
     WildPool: []
     Level: 40
     AdventureId: 
@@ -3893,6 +4046,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-courier-testimony-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3928,6 +4082,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-courier-testimony-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3964,6 +4119,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-courier-testimony-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4000,6 +4156,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-bell-history-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4035,6 +4192,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-bell-history-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4071,6 +4229,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-bell-history-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4107,6 +4266,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-lower-gardens-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4142,6 +4302,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-lower-gardens-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4178,6 +4339,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-lower-gardens-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4214,6 +4376,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-wind-sails-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4249,6 +4412,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-wind-sails-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4285,6 +4449,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-wind-sails-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4320,6 +4485,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4355,6 +4521,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4391,6 +4558,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4428,6 +4596,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4463,6 +4632,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4477,7 +4647,15 @@ MonoBehaviour:
       the disruption. The original guardian blessing and its first reward remain
       unchanged.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 88
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 52
     WildPool: []
     Level: 88
     AdventureId: 
@@ -4502,6 +4680,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4537,6 +4716,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4551,7 +4731,15 @@ MonoBehaviour:
       state and prepare an answer. This encounter is never required to finish the
       regional story.
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 88
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+      Level: 52
     WildPool: []
     Level: 88
     AdventureId: 
@@ -4577,6 +4765,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4612,6 +4801,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4654,6 +4844,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-concord-tower-04-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4689,6 +4880,7 @@ MonoBehaviour:
     RewardCoins: 130
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-concord-tower-04
     QuestId: 
     RequiredStoryFlag: 
@@ -4702,7 +4894,15 @@ MonoBehaviour:
       and preserve enough uses to finish after the disruption. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 86
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 51
     WildPool: []
     Level: 86
     AdventureId: 
@@ -4728,6 +4928,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-concord-tower-14-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4763,6 +4964,7 @@ MonoBehaviour:
     RewardCoins: 230
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/adv-concord-tower-14
     QuestId: 
     RequiredStoryFlag: 
@@ -4776,7 +4978,15 @@ MonoBehaviour:
       and preserve enough uses to finish after the disruption. Free rest is available
       before this floor. A clear is saved once; leaving preserves every earned floor.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+      Level: 91
+    - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+      Level: 54
     WildPool: []
     Level: 91
     AdventureId: 
@@ -4801,22 +5011,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/secret-garuvia-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

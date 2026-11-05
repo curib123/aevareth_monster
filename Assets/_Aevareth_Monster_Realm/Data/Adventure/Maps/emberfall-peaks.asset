@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/arrival
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/keeper
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -138,6 +140,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/path-brook
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -175,6 +178,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/wild-meadow
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -213,6 +217,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/path-bridge
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -252,6 +257,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/wild-canopy
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -293,6 +299,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/lorekeeper
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -332,6 +339,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/wild-ruins
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -372,6 +380,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/path-rise
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -408,6 +417,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/sentinel
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: emberfall-peaks-oath
@@ -420,7 +430,13 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 31
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 20
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 20
     WildPool: []
     Level: 31
     AdventureId: 
@@ -446,6 +462,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/shrine
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: emberfall-peaks-sentinel
@@ -489,6 +506,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/guardian
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: emberfall-peaks-shrine
@@ -561,6 +579,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-keeper-path-brook-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -600,6 +619,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-keeper-path-brook-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -635,6 +655,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-path-brook-wild-meadow-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -672,6 +693,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-meadow-path-bridge-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -707,6 +729,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-meadow-path-bridge-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -742,6 +765,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-path-bridge-wild-canopy-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -778,6 +802,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -813,6 +838,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -848,6 +874,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -883,6 +910,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-lorekeeper-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -918,6 +946,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -953,6 +982,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -988,6 +1018,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1023,6 +1054,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-wild-ruins-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1058,6 +1090,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-ruins-path-rise-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1093,6 +1126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-ruins-path-rise-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1128,6 +1162,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-path-rise-sentinel-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1163,6 +1198,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-sentinel-shrine-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1198,6 +1234,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-sentinel-shrine-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1233,6 +1270,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-shrine-guardian-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1269,6 +1307,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/traveler
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1305,6 +1344,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-meadow-traveler-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1340,6 +1380,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-meadow-traveler-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1375,6 +1416,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-meadow-traveler-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1410,6 +1452,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-meadow-traveler-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1445,6 +1488,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/treasure-cache
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1480,6 +1524,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1515,6 +1560,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1550,6 +1596,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1585,6 +1632,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-wild-canopy-treasure-cache-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1622,6 +1670,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/sparring
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1634,7 +1683,13 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 26
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 16
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 16
     WildPool: []
     Level: 26
     AdventureId: 
@@ -1658,6 +1713,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-sparring-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1693,6 +1749,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-sparring-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1728,6 +1785,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-sparring-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1763,6 +1821,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-lorekeeper-sparring-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1798,6 +1857,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-traveler-path-brook-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1833,6 +1893,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-traveler-path-brook-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1868,6 +1929,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-traveler-path-brook-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1903,6 +1965,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-traveler-path-brook-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1938,6 +2001,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-sparring-wild-ruins-1
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -1973,6 +2037,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-sparring-wild-ruins-2
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -2008,6 +2073,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-sparring-wild-ruins-3
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -2043,6 +2109,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/trail-sparring-wild-ruins-4
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -2077,6 +2144,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/return-passage
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -2112,6 +2180,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/world-passage
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
@@ -2147,6 +2216,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2181,6 +2251,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2216,6 +2287,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2252,6 +2324,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2288,6 +2361,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2324,6 +2398,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2361,6 +2436,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2398,6 +2474,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2435,6 +2512,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2472,6 +2550,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2509,6 +2588,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2546,6 +2626,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2582,6 +2663,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2618,6 +2700,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2654,6 +2737,7 @@ MonoBehaviour:
     RewardCoins: 63
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2667,7 +2751,11 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 24
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 18
     WildPool: []
     Level: 24
     AdventureId: 
@@ -2692,6 +2780,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2728,6 +2817,7 @@ MonoBehaviour:
     RewardCoins: 63
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-mine-breath-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2741,7 +2831,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 25
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 16
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 16
     WildPool: []
     Level: 25
     AdventureId: 
@@ -2766,6 +2862,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2802,6 +2899,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2838,6 +2936,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2875,6 +2974,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2912,6 +3012,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2949,6 +3050,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2986,6 +3088,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3023,6 +3126,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3060,6 +3164,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3096,6 +3201,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3132,6 +3238,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3168,6 +3275,7 @@ MonoBehaviour:
     RewardCoins: 73
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3181,7 +3289,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 26
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 16
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 16
     WildPool: []
     Level: 26
     AdventureId: 
@@ -3206,6 +3320,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3242,6 +3357,7 @@ MonoBehaviour:
     RewardCoins: 73
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3255,7 +3371,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 27
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 17
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 17
     WildPool: []
     Level: 27
     AdventureId: 
@@ -3280,6 +3402,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3316,6 +3439,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3352,6 +3476,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3389,6 +3514,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3426,6 +3552,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3463,6 +3590,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3500,6 +3628,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3537,6 +3666,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3574,6 +3704,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3610,6 +3741,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3646,6 +3778,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3682,6 +3815,7 @@ MonoBehaviour:
     RewardCoins: 83
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3695,7 +3829,13 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 29
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 18
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 18
     WildPool: []
     Level: 29
     AdventureId: 
@@ -3720,6 +3860,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3756,6 +3897,7 @@ MonoBehaviour:
     RewardCoins: 83
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-emberfall-peaks-act-public-flue-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3769,7 +3911,13 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 30
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 19
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 19
     WildPool: []
     Level: 30
     AdventureId: 
@@ -3794,6 +3942,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-kiln-crew-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3829,6 +3978,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-kiln-crew-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3865,6 +4015,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-kiln-crew-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -3901,6 +4052,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-shared-furnace-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -3936,6 +4088,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-shared-furnace-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3972,6 +4125,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-shared-furnace-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4008,6 +4162,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-ash-relic-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4043,6 +4198,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-ash-relic-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4079,6 +4235,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-ash-relic-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4114,6 +4271,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -4149,6 +4307,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -4185,6 +4344,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4222,6 +4382,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4257,6 +4418,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -4270,7 +4432,15 @@ MonoBehaviour:
       commits damage early. Survive its opening and answer while its strongest option
       cools down. The original guardian blessing and its first reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 52
     WildPool: []
     Level: 87
     AdventureId: 
@@ -4295,6 +4465,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4330,6 +4501,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -4344,7 +4516,15 @@ MonoBehaviour:
       before using your largest attack. This encounter is never required to finish
       the regional story.
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 87
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+      Level: 52
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 52
     WildPool: []
     Level: 87
     AdventureId: 
@@ -4370,6 +4550,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4405,6 +4586,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -4447,6 +4629,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-concord-tower-03-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4482,6 +4665,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-concord-tower-03
     QuestId: 
     RequiredStoryFlag: 
@@ -4496,7 +4680,15 @@ MonoBehaviour:
       available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 85
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 51
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 51
     WildPool: []
     Level: 85
     AdventureId: 
@@ -4522,6 +4714,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-concord-tower-13-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4557,6 +4750,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/adv-concord-tower-13
     QuestId: 
     RequiredStoryFlag: 
@@ -4571,7 +4765,15 @@ MonoBehaviour:
       available before this floor. A clear is saved once; leaving preserves every
       earned floor.
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+      Level: 90
+    - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+      Level: 54
+    - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+      Level: 54
     WildPool: []
     Level: 90
     AdventureId: 
@@ -4596,22 +4798,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/secret-fengyra-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0

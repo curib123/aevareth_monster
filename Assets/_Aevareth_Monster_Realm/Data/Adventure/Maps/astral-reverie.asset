@@ -47,6 +47,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/arrival
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -84,6 +85,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/keeper
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -125,6 +127,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/path-brook
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -164,6 +167,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/wild-meadow
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -204,6 +208,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/path-bridge
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -243,6 +248,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/wild-canopy
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -284,6 +290,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/lorekeeper
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -325,6 +332,7 @@ MonoBehaviour:
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/wild-ruins
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -365,6 +373,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/path-rise
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -403,6 +412,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/sentinel
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: astral-reverie-oath
@@ -415,7 +425,15 @@ MonoBehaviour:
     Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 98
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 58
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 58
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 58
     WildPool: []
     Level: 98
     AdventureId: 
@@ -441,6 +459,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/shrine
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: astral-reverie-sentinel
@@ -485,6 +504,7 @@ MonoBehaviour:
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/guardian
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: astral-reverie-shrine
@@ -578,6 +598,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-keeper-path-brook-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -617,6 +638,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-keeper-path-brook-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -652,6 +674,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-path-brook-wild-meadow-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -689,6 +712,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-meadow-path-bridge-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -724,6 +748,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-meadow-path-bridge-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -759,6 +784,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-path-bridge-wild-canopy-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -795,6 +821,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -830,6 +857,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -865,6 +893,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -900,6 +929,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-lorekeeper-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -935,6 +965,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -970,6 +1001,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1005,6 +1037,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1040,6 +1073,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-wild-ruins-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1075,6 +1109,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-ruins-path-rise-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1110,6 +1145,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-ruins-path-rise-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1145,6 +1181,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-path-rise-sentinel-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1180,6 +1217,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-sentinel-shrine-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1215,6 +1253,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-sentinel-shrine-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1250,6 +1289,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-shrine-guardian-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1286,6 +1326,7 @@ MonoBehaviour:
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/traveler
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1322,6 +1363,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-meadow-traveler-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1357,6 +1399,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-meadow-traveler-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1392,6 +1435,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-meadow-traveler-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1427,6 +1471,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-meadow-traveler-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1462,6 +1507,7 @@ MonoBehaviour:
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/treasure-cache
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1497,6 +1543,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1532,6 +1579,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1567,6 +1615,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1602,6 +1651,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-wild-canopy-treasure-cache-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1639,6 +1689,7 @@ MonoBehaviour:
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/sparring
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1651,7 +1702,15 @@ MonoBehaviour:
     Dialogue: Our companions grow stronger through patient practice. Shall we test
       what this road has taught us?
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 94
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 56
     WildPool: []
     Level: 94
     AdventureId: 
@@ -1675,6 +1734,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-sparring-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1710,6 +1770,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-sparring-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1745,6 +1806,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-sparring-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1780,6 +1842,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-lorekeeper-sparring-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1815,6 +1878,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-traveler-path-brook-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1850,6 +1914,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-traveler-path-brook-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1885,6 +1950,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-traveler-path-brook-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1920,6 +1986,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-traveler-path-brook-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1955,6 +2022,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-sparring-wild-ruins-1
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -1990,6 +2058,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-sparring-wild-ruins-2
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -2025,6 +2094,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-sparring-wild-ruins-3
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -2060,6 +2130,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/trail-sparring-wild-ruins-4
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -2094,6 +2165,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/return-passage
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -2129,6 +2201,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/world-passage
     QuestId: astral-reverie-sigil
     RequiredStoryFlag: 
@@ -2165,6 +2238,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-camp-sparring
     QuestId: 
     RequiredStoryFlag: 
@@ -2199,6 +2273,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-route-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2234,6 +2309,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-route-b
     QuestId: 
     RequiredStoryFlag: 
@@ -2270,6 +2346,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -2306,6 +2383,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-record
     QuestId: 
     RequiredStoryFlag: 
@@ -2342,6 +2420,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -2379,6 +2458,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -2416,6 +2496,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -2453,6 +2534,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-action
     QuestId: 
     RequiredStoryFlag: 
@@ -2490,6 +2572,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -2527,6 +2610,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -2564,6 +2648,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -2600,6 +2685,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -2636,6 +2722,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -2672,6 +2759,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -2708,6 +2796,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -2744,6 +2833,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -2780,6 +2870,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -2816,6 +2907,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-extension-9
     QuestId: 
     RequiredStoryFlag: 
@@ -2852,6 +2944,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -2888,6 +2981,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2924,6 +3018,7 @@ MonoBehaviour:
     RewardCoins: 126
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -2937,7 +3032,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 93
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 55
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 55
     WildPool: []
     Level: 93
     AdventureId: 
@@ -2962,6 +3065,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -2998,6 +3102,7 @@ MonoBehaviour:
     RewardCoins: 126
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-vow-provenance-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3011,7 +3116,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 94
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 56
     WildPool: []
     Level: 94
     AdventureId: 
@@ -3036,6 +3149,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3072,6 +3186,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3108,6 +3223,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3145,6 +3261,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3182,6 +3299,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3219,6 +3337,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-action
     QuestId: 
     RequiredStoryFlag: 
@@ -3256,6 +3375,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -3293,6 +3413,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -3330,6 +3451,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -3366,6 +3488,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -3402,6 +3525,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -3438,6 +3562,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -3474,6 +3599,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -3510,6 +3636,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -3546,6 +3673,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -3582,6 +3710,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-extension-9
     QuestId: 
     RequiredStoryFlag: 
@@ -3618,6 +3747,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -3654,6 +3784,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3690,6 +3821,7 @@ MonoBehaviour:
     RewardCoins: 136
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -3703,7 +3835,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 95
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 57
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 57
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 57
     WildPool: []
     Level: 95
     AdventureId: 
@@ -3728,6 +3868,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -3764,6 +3905,7 @@ MonoBehaviour:
     RewardCoins: 136
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-memory-refuge-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -3777,7 +3919,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 96
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 57
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 57
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 57
     WildPool: []
     Level: 96
     AdventureId: 
@@ -3802,6 +3952,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-witness
     QuestId: 
     RequiredStoryFlag: 
@@ -3838,6 +3989,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-record
     QuestId: 
     RequiredStoryFlag: 
@@ -3874,6 +4026,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-approach
     QuestId: 
     RequiredStoryFlag: 
@@ -3911,6 +4064,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -3948,6 +4102,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-dispute
     QuestId: 
     RequiredStoryFlag: 
@@ -3985,6 +4140,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-action
     QuestId: 
     RequiredStoryFlag: 
@@ -4022,6 +4178,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-balance
     QuestId: 
     RequiredStoryFlag: 
@@ -4059,6 +4216,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-1
     QuestId: 
     RequiredStoryFlag: 
@@ -4096,6 +4254,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-2
     QuestId: 
     RequiredStoryFlag: 
@@ -4132,6 +4291,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-3
     QuestId: 
     RequiredStoryFlag: 
@@ -4168,6 +4328,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-4
     QuestId: 
     RequiredStoryFlag: 
@@ -4204,6 +4365,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-5
     QuestId: 
     RequiredStoryFlag: 
@@ -4240,6 +4402,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-6
     QuestId: 
     RequiredStoryFlag: 
@@ -4276,6 +4439,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-7
     QuestId: 
     RequiredStoryFlag: 
@@ -4312,6 +4476,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-8
     QuestId: 
     RequiredStoryFlag: 
@@ -4348,6 +4513,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-extension-9
     QuestId: 
     RequiredStoryFlag: 
@@ -4384,6 +4550,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-conclusion
     QuestId: 
     RequiredStoryFlag: 
@@ -4420,6 +4587,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4456,6 +4624,7 @@ MonoBehaviour:
     RewardCoins: 146
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-a
     QuestId: 
     RequiredStoryFlag: 
@@ -4469,7 +4638,15 @@ MonoBehaviour:
       a patient battle plan while the keeper tests that care under pressure; recovery
       remains free at the adjacent shelter.
     TrainerMonster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 97
+    - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+      Level: 58
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 58
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 58
     WildPool: []
     Level: 97
     AdventureId: 
@@ -4494,6 +4671,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-b-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -4530,6 +4708,7 @@ MonoBehaviour:
     RewardCoins: 146
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-astral-reverie-act-assembly-neighbor-trial-b
     QuestId: 
     RequiredStoryFlag: 
@@ -4543,7 +4722,15 @@ MonoBehaviour:
       preparation, protect your recovery and vary your response; this is a finite
       story trial, never a repeat-win requirement.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 97
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 58
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 58
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 58
     WildPool: []
     Level: 97
     AdventureId: 
@@ -4568,6 +4755,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-keepers-history-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4603,6 +4791,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-keepers-history-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4639,6 +4828,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-keepers-history-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4675,6 +4865,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-companion-memory-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4710,6 +4901,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-companion-memory-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4746,6 +4938,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-companion-memory-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4782,6 +4975,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-contradictory-archive-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4817,6 +5011,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-contradictory-archive-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4853,6 +5048,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-contradictory-archive-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4889,6 +5085,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-dream-sequence-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -4924,6 +5121,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-dream-sequence-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -4960,6 +5158,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-dream-sequence-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -4996,6 +5195,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-unwritten-letter-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -5031,6 +5231,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-unwritten-letter-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -5067,6 +5268,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-unwritten-letter-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5103,6 +5305,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-star-cartographer-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -5138,6 +5341,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-star-cartographer-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -5174,6 +5378,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-star-cartographer-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5210,6 +5415,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-assembly-seat-evidence
     QuestId: 
     RequiredStoryFlag: 
@@ -5245,6 +5451,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-assembly-seat-mechanism
     QuestId: 
     RequiredStoryFlag: 
@@ -5281,6 +5488,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-assembly-seat-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5316,6 +5524,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-legendary-trace
     QuestId: 
     RequiredStoryFlag: 
@@ -5351,6 +5560,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-legendary-invitation
     QuestId: 
     RequiredStoryFlag: 
@@ -5387,6 +5597,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-legendary-resolution
     QuestId: 
     RequiredStoryFlag: 
@@ -5424,6 +5635,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-champion-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5459,6 +5671,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-champion
     QuestId: 
     RequiredStoryFlag: 
@@ -5473,7 +5686,15 @@ MonoBehaviour:
       or inventory purchase is required. The original guardian blessing and its first
       reward remain unchanged.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 94
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 56
     WildPool: []
     Level: 94
     AdventureId: 
@@ -5498,6 +5719,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-elite-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5533,6 +5755,7 @@ MonoBehaviour:
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-elite
     QuestId: 
     RequiredStoryFlag: 
@@ -5547,7 +5770,15 @@ MonoBehaviour:
       while its strongest option cools down. This encounter is never required to
       finish the regional story.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 94
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 56
     WildPool: []
     Level: 94
     AdventureId: 
@@ -5573,6 +5804,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-legendary-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5608,6 +5840,7 @@ MonoBehaviour:
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-legendary
     QuestId: 
     RequiredStoryFlag: 
@@ -5650,6 +5883,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-concord-tower-10-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5685,6 +5919,7 @@ MonoBehaviour:
     RewardCoins: 190
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-concord-tower-10
     QuestId: 
     RequiredStoryFlag: 
@@ -5699,7 +5934,15 @@ MonoBehaviour:
       Free rest is available before this floor. A clear is saved once; leaving preserves
       every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 89
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 53
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 53
     WildPool: []
     Level: 89
     AdventureId: 
@@ -5725,6 +5968,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-concord-tower-20-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5760,6 +6004,7 @@ MonoBehaviour:
     RewardCoins: 290
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-concord-tower-20
     QuestId: 
     RequiredStoryFlag: 
@@ -5774,7 +6019,15 @@ MonoBehaviour:
       Free rest is available before this floor. A clear is saved once; leaving preserves
       every earned floor.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 94
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 56
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 56
     WildPool: []
     Level: 94
     AdventureId: 
@@ -5800,6 +6053,7 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-concord-superboss-camp
     QuestId: 
     RequiredStoryFlag: 
@@ -5835,6 +6089,7 @@ MonoBehaviour:
     RewardCoins: 1000
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/adv-concord-superboss
     QuestId: 
     RequiredStoryFlag: 
@@ -5849,7 +6104,15 @@ MonoBehaviour:
       its setup before committing your strongest move. Defeat permits a free-rest
       retry; victory preserves the concord's open eleventh seat.
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
-    TrainerTeam: []
+    TrainerTeam:
+    - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+      Level: 100
+    - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+      Level: 60
+    - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+      Level: 60
+    - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+      Level: 60
     WildPool: []
     Level: 100
     AdventureId: 
@@ -5894,22 +6157,23 @@ MonoBehaviour:
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/secret-quetzelle-refuge
-    QuestId:
-    RequiredStoryFlag:
-    GrantedStoryFlag:
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId:
-    TargetNodeId:
-    Speaker:
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
     Portrait: {fileID: 0}
-    Dialogue:
+    Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
     Level: 1
-    AdventureId:
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
