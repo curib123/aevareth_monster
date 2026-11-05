@@ -51,7 +51,7 @@ namespace Aevareth.Tests.EditMode
                 var secondSave=(BattleSnapshot)capture.Invoke(resumed,null);Assert.That(secondSave.rules.version,Is.EqualTo(1));
                 var second=(BattleState)restore.Invoke(null,new object[]{secondSave,player,enemy,stats});
                 Assert.That(second.EnemyIntentSkill.Kind,Is.EqualTo(SkillKind.Buff),"The original round1 buff score500 remains above capped attacks across another checkpoint.");
-                resumed.Attack(false);second.Attack(false);Assert.That(second.PlayerHp,Is.EqualTo(1));Assert.That(second.GetStatusTurns(true,StatusKind.Empower),Is.EqualTo(2));
+                resumed.Attack(false);second.Attack(false);Assert.That(second.PlayerHp,Is.EqualTo(1));Assert.That(second.GetStatusHits(true,StatusKind.Empower),Is.EqualTo(3));
                 Assert.That(second.LastMessage,Is.EqualTo(resumed.LastMessage));Assert.That(second.EnemyHp,Is.EqualTo(resumed.EnemyHp));Assert.That(second.EnemyShield,Is.EqualTo(resumed.EnemyShield));Assert.That(second.IsOver,Is.False);
             }
             finally{Object.DestroyImmediate(player);Object.DestroyImmediate(enemy);}

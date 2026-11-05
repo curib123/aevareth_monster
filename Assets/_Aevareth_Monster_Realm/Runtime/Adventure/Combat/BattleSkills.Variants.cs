@@ -29,7 +29,7 @@ namespace Aevareth.Adventure
                 SkillKind kind = skills[i].Kind;
                 StatusKind status = i == 2 ? skills[2].Status == StatusKind.Focus ? StatusKind.Guard : StatusKind.Focus :
                     i == 4 ? StatusKind.Sunder : StatusKind.None;
-                // These tactical variants use explicit hit budgets; all other moves retain their turn clock.
+                // Preserve the three authored exceptions; other statuses inherit their original count as hits.
                 int hitDuration = element == MapElement.Grass && i == 2 ? 2 :
                     element == MapElement.Electric && i == 4 ? 3 : element == MapElement.Fire && i == 3 ? 6 : 0;
                 skills[i + 6] = new BattleSkill(element.ToString().ToLowerInvariant() + "-" + name.ToLowerInvariant().Replace(' ', '-'),

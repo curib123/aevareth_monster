@@ -51,7 +51,8 @@ namespace Aevareth.UI
         public static string EffectHint(BattleSkill skill, int normalHitDamage, int maximumHp)
         {
             if (skill == null) return "Unavailable";
-            string turns = skill.DurationTurns + (skill.DurationTurns == 1 ? " turn" : " turns");
+            string turns = skill.DurationHits > 0 ? skill.DurationHits + (skill.Kind == SkillKind.Shield ? " absorbed hits" : " qualifying hits") :
+                skill.DurationTurns + (skill.DurationTurns == 1 ? " turn" : " turns");
             if (skill.Kind == SkillKind.Shield)
             {
                 bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
@@ -75,7 +76,7 @@ namespace Aevareth.UI
                     skill.Behavior == SkillBehavior.Shatter ? "Shatter: breaks shields" : string.Empty;
                 return trait.Length == 0 ? damage : damage + "\n" + trait;
             }
-            string status = skill.Status == StatusKind.Poison ? "Poison: 5% HP/turn" :
+            string status = skill.Status == StatusKind.Poison ? "Poison: 5% HP/later incoming hit" :
                 skill.Status == StatusKind.Sunder ? "Sunder: −25% defence" : "Weaken: −25% offence";
             return damage + "\n" + status + " · " + turns;
         }

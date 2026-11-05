@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using NUnit.Framework;
@@ -62,10 +62,10 @@ namespace Aevareth.Tests.EditMode
                 enemy.SkillProgression = new[] { BattleSkills.NativeLearnset(MapElement.Poison)[4].Id };
                 var cleanse = new BattleState(player, enemy, false, 1, 10, 10, null,
                     new MonsterStats(5000, 8, 20, 0), new[] { BattleSkills.Find("grass-cleansing-grove") });
-                for (int i = 0; i < 10 && cleanse.GetStatusTurns(false, StatusKind.Poison) == 0; i++) cleanse.Attack(false);
-                Assert.That(cleanse.GetStatusTurns(false, StatusKind.Poison), Is.GreaterThan(0));
+                for (int i = 0; i < 10 && cleanse.GetStatusHits(false, StatusKind.Poison) == 0; i++) cleanse.Attack(false);
+                Assert.That(cleanse.GetStatusHits(false, StatusKind.Poison), Is.GreaterThan(0));
                 Assert.That(cleanse.TryUseSkill(0), Is.True);
-                Assert.That(cleanse.GetStatusTurns(false, StatusKind.Poison), Is.Zero);
+                Assert.That(cleanse.GetStatusHits(false, StatusKind.Poison), Is.Zero);
                 Assert.That(cleanse.LastEnemyPoisonDamage, Is.Zero);
                 Assert.That(cleanse.PlayerShield, Is.InRange(1, 1000));
             }

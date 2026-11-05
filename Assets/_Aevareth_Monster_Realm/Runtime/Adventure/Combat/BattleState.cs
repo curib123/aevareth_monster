@@ -282,7 +282,6 @@ namespace Aevareth.Adventure
 
         private void CompleteTurn()
         {
-            if (_enemy.Hp > 0) { _lastEnemyPoisonOwnerIndex = _enemyPoisonOwnerIndex; LastPlayerPoisonDamage = ApplyPoison(_enemy); }
             SnapshotPlayerPhase();
             if (CheckKnockout()) return;
             LastEnemyActed = true;
@@ -301,8 +300,6 @@ namespace Aevareth.Adventure
                 LastMessage += " " + _enemy.Name + " attacked.";
             }
             ResolveMove(_enemy, _player, move, false);
-            if (CheckKnockout()) return;
-            LastEnemyPoisonDamage = ApplyPoison(_player);
             if (CheckKnockout()) return;
             Decay(_player);
             Decay(_enemy);
@@ -327,7 +324,18 @@ namespace Aevareth.Adventure
                 int damage = AbsorbAndHurt(target, Damage(caster, target, skill, critical), out int absorbed);
                 // A hit applies its existing modifiers first. Statuses installed by this
                 // same move are applied below, so they never spend a hit immediately.
-                if (damage > 0 || absorbed > 0) ConsumeHitDurations(caster, target, absorbed);
+                if (damage > 0 || absorbed > 0)
+                {
+                    // Only a later resolved attack triggers poison; its extra damage is not another hit.
+                    int poison = ApplyPoison(target);
+                    if (player)
+                    {
+                        LastPlayerPoisonDamage = poison;
+                        _lastEnemyPoisonOwnerIndex = _enemyPoisonOwnerIndex;
+                    }
+                    else LastEnemyPoisonDamage = poison;
+                    ConsumeHitDurations(caster, target, absorbed);
+                }
                 int healing = ApplyHitPassive(caster, damage);
                 if (skill != null && skill.Behavior == SkillBehavior.Drain)
                 {

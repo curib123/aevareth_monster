@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
@@ -34,51 +34,51 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void BuffReflectsRealTurnsAndExpiresWithoutPresentationAdvancingCombat()
+        public void BuffReflectsOutgoingHitsAndExpiresWithoutPresentationAdvancingCombat()
         {
             BattleState battle = Battle(); battle.TryUseSkill(2);
             int hp = battle.PlayerHp, turn = battle.TurnNumber, uses = battle.GetSkillUses(2);
             _view.Synchronize(battle);
             var marker = _view.Find(false, StatusKind.Empower);
             Assert.That(marker, Is.Not.Null);
-            Assert.That(marker.RemainingTurns, Is.EqualTo(battle.Skills[2].DurationTurns - 1),
-                "The cast turn already decays one real turn; original and variant durations differ.");
-            Assert.That(marker.RemainingTurns, Is.EqualTo(battle.GetStatusTurns(false, StatusKind.Empower)));
+            Assert.That(marker.RemainingHits, Is.EqualTo(battle.Skills[2].DurationHits),
+                "Casting support does not spend an outgoing attack hit.");
+            Assert.That(marker.RemainingHits, Is.EqualTo(battle.GetStatusHits(false, StatusKind.Empower)));
             Assert.That(marker.SourceSkillId, Is.EqualTo(battle.LastPlayerSkill.Id));
             _view.Synchronize(battle); _view.Sample(1000f, true, true);
             Assert.That(battle.PlayerHp, Is.EqualTo(hp)); Assert.That(battle.TurnNumber, Is.EqualTo(turn));
             Assert.That(battle.GetSkillUses(2), Is.EqualTo(uses));
-            int remaining = marker.RemainingTurns;
+            int remaining = marker.RemainingHits;
             for (int expected = remaining - 1; expected >= 0; expected--)
             {
                 battle.Attack(false); _view.Synchronize(battle);
                 Assert.That(battle.IsOver, Is.False);
-                Assert.That(battle.GetStatusTurns(false, StatusKind.Empower), Is.EqualTo(expected));
+                Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(expected));
                 if (expected > 0)
-                    Assert.That(_view.Find(false, StatusKind.Empower).RemainingTurns, Is.EqualTo(expected));
+                    Assert.That(_view.Find(false, StatusKind.Empower).RemainingHits, Is.EqualTo(expected));
             }
             Assert.That(_view.Find(false, StatusKind.Empower), Is.Null);
         }
 
         [Test]
-        public void ShieldShowsAbsorbableHpAndTurnsThenClearsOnBreakOrExpiry()
+        public void ShieldShowsAbsorbableHpAndHitsThenClearsOnBreakOrExpiry()
         {
             BattleState battle = Battle(); battle.TryUseSkill(3); _view.Synchronize(battle);
             var shield = _view.Find(false, StatusKind.None);
             Assert.That(shield, Is.Not.Null);
             Assert.That(shield.ShieldHp, Is.EqualTo(battle.PlayerShield));
-            Assert.That(shield.RemainingTurns, Is.EqualTo(battle.PlayerShieldTurns));
-            Assert.That(shield.RemainingTurns, Is.EqualTo(battle.Skills[3].DurationTurns - 1));
+            Assert.That(shield.RemainingHits, Is.EqualTo(battle.PlayerShieldHits));
+            Assert.That(shield.RemainingHits, Is.EqualTo(battle.Skills[3].DurationHits - 1));
             Assert.That(shield.CounterText, Does.Contain("HP"));
-            int remaining = shield.RemainingTurns;
+            int remaining = shield.RemainingHits;
             for (int expected = remaining - 1; expected >= 0; expected--)
             {
                 battle.Attack(false); _view.Synchronize(battle);
                 Assert.That(battle.IsOver, Is.False);
-                Assert.That(battle.PlayerShieldTurns, Is.EqualTo(expected));
+                Assert.That(battle.PlayerShieldHits, Is.EqualTo(expected));
                 if (expected > 0)
                 {
-                    Assert.That(_view.Find(false, StatusKind.None).RemainingTurns, Is.EqualTo(expected));
+                    Assert.That(_view.Find(false, StatusKind.None).RemainingHits, Is.EqualTo(expected));
                     Assert.That(_view.Find(false, StatusKind.None).ShieldHp, Is.EqualTo(battle.PlayerShield));
                     Assert.That(battle.PlayerShield, Is.GreaterThan(0), "This fixture verifies expiry rather than shield consumption.");
                 }
@@ -97,7 +97,7 @@ namespace Aevareth.Tests.EditMode
             var marker = _view.Find(false, StatusKind.Poison);
             Assert.That(marker, Is.Not.Null);
             Assert.That(marker.SourceSkillId, Is.EqualTo(debuff.Id));
-            Assert.That(marker.RemainingTurns, Is.EqualTo(battle.GetStatusTurns(false, StatusKind.Poison)));
+            Assert.That(marker.RemainingHits, Is.EqualTo(battle.GetStatusHits(false, StatusKind.Poison)));
             Assert.That(_view.Find(true, StatusKind.Poison), Is.Null);
         }
 
@@ -123,7 +123,7 @@ namespace Aevareth.Tests.EditMode
             battle.Attack(false); battle.Attack(false); battle.Attack(false); _view.Synchronize(battle);
             Assert.That(_view.Find(false, StatusKind.Poison), Is.Not.Null);
             battle.TryUseSkill(0); _view.Synchronize(battle);
-            Assert.That(battle.GetStatusTurns(false, StatusKind.Poison), Is.Zero);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Poison), Is.Zero);
             Assert.That(_view.Find(false, StatusKind.Poison), Is.Null);
             Assert.That(_view.Find(false, StatusKind.None).ShieldHp, Is.EqualTo(battle.PlayerShield));
             Assert.That(_view.ActiveCount, Is.EqualTo(1));
@@ -140,7 +140,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SimultaneousPlayerAndEnemyBuffsKeepSeparateSourceAndTurnValues()
+        public void SimultaneousPlayerAndEnemyBuffsKeepSeparateSourceAndHitValues()
         {
             BattleSkill enemyBuff = BattleSkills.ForElement(MapElement.Water)[2];
             BattleState battle = Battle(enemySkill: enemyBuff);
@@ -149,7 +149,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastEnemySkill, Is.SameAs(enemyBuff));
             Assert.That(_view.Find(false, StatusKind.Empower).SourceSkillId, Is.EqualTo(battle.LastPlayerSkill.Id));
             Assert.That(_view.Find(true, StatusKind.Focus).SourceSkillId, Is.EqualTo(enemyBuff.Id));
-            Assert.That(_view.Find(true, StatusKind.Focus).RemainingTurns, Is.EqualTo(battle.GetStatusTurns(true, StatusKind.Focus)));
+            Assert.That(_view.Find(true, StatusKind.Focus).RemainingHits, Is.EqualTo(battle.GetStatusHits(true, StatusKind.Focus)));
         }
 
         [Test]

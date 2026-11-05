@@ -109,12 +109,21 @@ namespace Aevareth.Tests.EditMode
         public void PoisonCanKnockOutBeforeTheEnemyRetaliatesAndClearsAtBattleEnd()
         {
             BattleSkill poison = BattleSkills.All.First(skill => skill.Status == StatusKind.Poison);
-            var battle = new BattleState(MonsterWithSkill(MapElement.Grass, 1000, 8, poison), Monster(MapElement.Poison, 7, 500),
+            MonsterDefinition player = MonsterWithSkill(MapElement.Grass, 1000, 8, poison);
+            MonsterDefinition enemy = Monster(MapElement.Poison, 100, 500);
+            var battle = new BattleState(player, enemy,
                 false, 0, 10, 1, null, new MonsterStats(1000, 8, 0, 0f), new[] { poison });
             Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.LastPlayerPoisonDamage, Is.Zero);
+            BattleSnapshot saved = Snapshot(battle);
+            saved.enemy.hp = 9; // The later 8-damage hit leaves 1 HP for poison to finish.
+            battle = Restore(saved, player, enemy);
+            int playerHp = battle.PlayerHp;
+            battle.Attack(false);
             Assert.That(battle.Victory, Is.True);
+            Assert.That(battle.LastPlayerPoisonDamage, Is.EqualTo(1));
             Assert.That(battle.LastEnemyActed, Is.False);
-            Assert.That(battle.PlayerHp, Is.EqualTo(1000));
+            Assert.That(battle.PlayerHp, Is.EqualTo(playerHp));
             Assert.That(battle.EnemyStatusSummary, Is.Empty);
             Assert.That(battle.PlayerStatusSummary, Is.Empty);
         }
@@ -211,8 +220,8 @@ namespace Aevareth.Tests.EditMode
             var battle = new BattleState(player, Monster(MapElement.Poison, 5000, 1), false, 0, 10, 1, 500,
                 new MonsterStats(5000, 8, 0, 0f), new[] { poison });
             battle.TryUseSkill(0);
-            Assert.That(battle.LastPlayerPoisonDamage, Is.EqualTo(250));
-            for (int i = 1; i < poison.DurationTurns; i++)
+            Assert.That(battle.LastPlayerPoisonDamage, Is.Zero);
+            for (int i = 0; i < poison.DurationHits; i++)
             {
                 battle.Attack(false);
                 Assert.That(battle.LastPlayerPoisonDamage, Is.EqualTo(250));
@@ -221,6 +230,7 @@ namespace Aevareth.Tests.EditMode
             battle.Attack(false);
             Assert.That(battle.LastPlayerPoisonDamage, Is.Zero);
             Assert.That(battle.GetStatusTurns(true, StatusKind.Poison), Is.Zero);
+            Assert.That(battle.GetStatusHits(true, StatusKind.Poison), Is.Zero);
         }
 
         [Test]
@@ -311,6 +321,8 @@ namespace Aevareth.Tests.EditMode
             var battle = new BattleState(MonsterWithSkill(MapElement.Poison, 1000, 8, poison), enemy, false, 0,
                 10, 1, null, new MonsterStats(1000, 8, 0, 0f), new[] { poison });
             battle.TryUseSkill(0);
+            Assert.That(battle.LastPlayerPoisonDamage, Is.Zero);
+            battle.Attack(false);
             Assert.That(battle.LastPlayerPoisonDamage, Is.EqualTo((int)(((long)int.MaxValue / 20L * 90L + 50L) / 100L)));
             Assert.That(battle.EnemyHp, Is.GreaterThan(0));
         }

@@ -161,7 +161,7 @@ namespace Aevareth.Tests.EditMode
             foreach(var label in card.GetComponentsInChildren<Text>())if(!string.IsNullOrEmpty(label.text))Assert.That(label.resizeTextMinSize,Is.GreaterThanOrEqualTo(22),label.name);
             BattleSkill buff = BattleSkills.All.First(skill => skill.Kind == SkillKind.Buff);
             Assert.That(Button("TrainSkill_" + buff.Id).GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text,
-                Does.Contain(buff.DurationTurns + " turns"));
+                Does.Contain(buff.DurationHits + " attacks made by the affected monster"));
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1920, 1080);
             Canvas.ForceUpdateCanvases(); _view.ApplyLayout(); Canvas.ForceUpdateCanvases();
             Assert.That(scroll.viewport.rect.height, Is.GreaterThan(height), "Wide aspect ratios retain a usable scrolling library.");

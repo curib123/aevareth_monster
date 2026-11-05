@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -142,7 +142,7 @@ namespace Aevareth.Tests.EditMode
                     new MonsterStats(1000, 32, 0, 0), new[] { BattleSkills.Find("grass-eroding-roots") });
                 sunder.TryUseSkill(0);
                 Assert.That(sunder.EnemyDefence, Is.EqualTo(75));
-                Assert.That(sunder.GetStatusTurns(true, StatusKind.Sunder), Is.GreaterThan(0));
+                Assert.That(sunder.GetStatusHits(true, StatusKind.Sunder), Is.GreaterThan(0));
                 for (int i = 0; i < 3; i++) sunder.Attack(false);
                 Assert.That(sunder.EnemyDefence, Is.EqualTo(100));
                 Assert.Throws<ArgumentException>(() => new BattleState(_monster, enemy, false, 1, 1, 1, null,
