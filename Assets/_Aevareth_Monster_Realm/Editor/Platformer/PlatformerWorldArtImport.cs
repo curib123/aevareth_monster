@@ -34,11 +34,11 @@ namespace Aevareth.Editor
             string directory = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/" + map.DisplayName + "/";
             ImportAtlas(directory + map.Id + "-environment.png", EnvironmentNames, 1, 3, false);
             ImportAtlas(directory + map.Id + "-far.png", new[] { "Far" }, 1, 1, false);
-            ImportAtlas(directory + map.Id + "-kit.png", KitNames, 4, 2, true);
+            ImportAtlas(directory + map.Id + "-kit.png", KitNames, 4, 2, true, map.Id == "frostveil-expanse" ? 460 : 0);
             ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true);
         }
 
-        private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop)
+        private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0)
         {
             if (!File.Exists(path)) throw new InvalidOperationException("Generate the selected world's original artwork first: " + path);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
@@ -97,6 +97,12 @@ namespace Aevareth.Editor
                     int right = Mathf.RoundToInt((float)source.width * (col + 1) / columns);
                     int top = source.height - Mathf.RoundToInt((float)source.height * row / rows);
                     int bottom = source.height - Mathf.RoundToInt((float)source.height * (row + 1) / rows);
+                    if (firstRowHeight > 0)
+                    {
+                        if (rows != 2 || firstRowHeight >= source.height) throw new InvalidOperationException("Invalid authored atlas row divider: " + path);
+                        top = row == 0 ? source.height : source.height - firstRowHeight;
+                        bottom = row == 0 ? source.height - firstRowHeight : 0;
+                    }
                     Rect rect = new Rect(left, bottom, right - left, top - bottom);
                     // Keep antialiased atlas dividers outside the transparent scenery layers.
                     if (!crop && rows == 3 && i > 0) rect.height -= 3;

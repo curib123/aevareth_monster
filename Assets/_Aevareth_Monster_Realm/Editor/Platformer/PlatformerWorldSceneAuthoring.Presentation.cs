@@ -63,6 +63,8 @@ namespace Aevareth.Editor
                     course.GetComponent<PlatformerParallax>(), existingSprites);
                 AuthorElementalTerrain(course, existingSprites);
                 RepairIncompleteDiscoveryBranches(course, map, existingSprites, index);
+                foreach (var platform in course.transform.Find(ElementalPresentationRoot).GetComponentsInChildren<BoxCollider2D>(true))
+                    if (platform.transform.Find("Platform Artwork") != null) FitDiscoveryArtwork(platform, existingSprites["Platform"]);
                 VerifyElementalPresentation(course, map);
                 return;
             }
@@ -363,7 +365,15 @@ namespace Aevareth.Editor
             var effector = go.GetComponent<PlatformEffector2D>();effector.useOneWay = true;effector.surfaceArc = 30f;
             var art = new GameObject("Platform Artwork", typeof(SpriteRenderer));art.transform.SetParent(go.transform, false);
             art.GetComponent<SpriteRenderer>().sprite = sprite;art.GetComponent<SpriteRenderer>().sortingOrder = 2;
-            FitPresentationArtwork(art.transform, sprite, go.transform.position.x, go.transform.position.y - .35f, width + .08f, .6f, false);
+            FitDiscoveryArtwork(collider, sprite);
+        }
+
+        private static void FitDiscoveryArtwork(BoxCollider2D platform, Sprite sprite)
+        {
+            var art = platform.transform.Find("Platform Artwork");
+            art.GetComponent<SpriteRenderer>().sprite = sprite;
+            float width = Mathf.Abs(platform.size.x * platform.transform.lossyScale.x);
+            FitPresentationArtwork(art, sprite, platform.transform.position.x, PresentationTop(platform) - .5f, width + .08f, .6f, false);
         }
 
         private static void AuthorElementalLandmarks(GameObject course, MapDefinition map, Transform root, Dictionary<string, Sprite> sprites, int index)
