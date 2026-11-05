@@ -63,6 +63,11 @@ namespace Aevareth.Editor
                 if (course.transform.Find(ExplorationRoot) != null)
                 {
                     bool changed = false;
+                    foreach (var clue in course.transform.Find(ExplorationRoot).GetComponentsInChildren<TextMesh>(true))
+                    {
+                        if (clue.name != "Refuge Clue" || !Mathf.Approximately(clue.characterSize, .035f)) continue;
+                        clue.characterSize = .065f; changed = true;
+                    }
                     foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>(true))
                     {
                         string location = new SerializedObject(point).FindProperty("_locationId").stringValue;
@@ -318,7 +323,7 @@ namespace Aevareth.Editor
             var sign = new GameObject("Refuge Clue", typeof(TextMesh)); sign.transform.SetParent(sanctuary, false);
             sign.transform.position = new Vector3(x - 3.8f, ground + 1.5f, 0f);
             var text = sign.GetComponent<TextMesh>(); text.text = WrapRefugeClue(RefugeClues[index]);
-            text.font = CommerceUiTheme.Load().Body; text.fontSize = 32; text.characterSize = .035f;
+            text.font = CommerceUiTheme.Load().Body; text.fontSize = 32; text.characterSize = .065f;
             text.anchor = TextAnchor.LowerCenter; text.alignment = TextAlignment.Center; text.color = new Color(.98f, .91f, .7f);
             sign.GetComponent<MeshRenderer>().sharedMaterial = text.font.material; sign.GetComponent<MeshRenderer>().sortingOrder = 5;
             var reveal = sanctuary.gameObject.AddComponent<PlatformerLegendaryReveal>();

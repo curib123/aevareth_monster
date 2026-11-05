@@ -128092,7 +128092,7 @@ TextMesh:
 
     beyond the hollow.'
   m_OffsetZ: 0
-  m_CharacterSize: 0.035
+  m_CharacterSize: 0.065
   m_LineSpacing: 1
   m_Anchor: 7
   m_Alignment: 1
