@@ -1,0 +1,75 @@
+using System;
+using System.Collections;
+using System.Linq;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest]
+        public IEnumerator VineLashCancelsThenCommitsAtContactAndRestoresProductionBattle()
+        {
+            yield return OpenAuthoredSkillBattle("bramblekin", "grass-vine-lash", 25);
+            var screen = CurrentBattleScreen(); var battle = screen.State;
+            int slot = Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-vine-lash");
+            var player = SceneComponent<BattleCinematicPlayer>();
+            var arena = NativeField<RectTransform>(player,"_arena");
+            var caster = FindImage("Player Back Art").rectTransform;
+            var target = FindImage("Enemy Front Art").rectTransform;
+            Vector2 origin = caster.anchoredPosition, targetOrigin = target.anchoredPosition, cameraOrigin = arena.anchoredPosition;
+            Vector3 cameraScale = arena.localScale;
+            int turn = battle.TurnNumber, uses = battle.GetSkillUses(slot), hp = battle.EnemyHp;
+            yield return Click(FindButton("BattleMoveButton"+slot));
+            yield return new WaitForSecondsRealtime(.65f);
+            Assert.That(player.IsPlaying,Is.True);
+            Assert.That(battle.TurnNumber,Is.EqualTo(turn)); Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses));
+            screen.enabled=false; yield return null; screen.enabled=true; yield return null;
+            Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
+            Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
+            Assert.That(player.IsPlaying,Is.False);
+
+            yield return Click(FindButton("BattleMoveButton"+slot));
+            string directory=Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
+            string[] phases={"windup","coil","sweep","impact","recoil"};
+            float[] marks={.13f,.32f,.57f,.73f,.86f}; bool[] seen=new bool[5];
+            bool advanced=false; int commits=0, previous=turn;
+            double deadline=Time.realtimeSinceStartupAsDouble+10;
+            while(player.IsPlaying && Time.realtimeSinceStartupAsDouble<deadline)
+            {
+                float t=player.NormalizedTime;
+                if(t<1.84f/2.7f) { Assert.That(battle.EnemyHp,Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses)); }
+                if(battle.TurnNumber!=previous) { commits++; previous=battle.TurnNumber; }
+                advanced |= caster.anchoredPosition.x>origin.x+40;
+                for(int i=0;i<5;i++) if(!seen[i] && t>=marks[i])
+                {
+                    seen[i]=true;
+                    if(!string.IsNullOrEmpty(directory)) CaptureSkillFrame(player,directory,"vine-lash",phases[i]);
+                }
+                yield return null;
+            }
+            yield return WaitForBattleAction();
+            Assert.That(commits,Is.EqualTo(1)); Assert.That(advanced,Is.True,"Caster advances for the direct strike.");
+            Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses-1)); Assert.That(battle.LastPlayerDamage,Is.GreaterThan(0));
+            Assert.That(seen.All(x=>x),Is.True);
+            Assert.That(caster.anchoredPosition,Is.EqualTo(origin)); Assert.That(target.anchoredPosition,Is.EqualTo(targetOrigin));
+            Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin)); Assert.That(arena.localScale,Is.EqualTo(cameraScale));
+            foreach(var track in arena.GetComponentsInChildren<SkillAuthoredSequence>(true).SelectMany(s=>s.Particles))
+                Assert.That(track.System.particleCount,Is.Zero);
+
+            Assert.That(battle.IsOver,Is.False,"The fixture survives one lash for consecutive-cast coverage.");
+            yield return Click(FindButton("BattleMoveButton"+slot));
+            yield return WaitForBattleAction();
+            Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses-2));
+            Assert.That(battle.TurnNumber,Is.EqualTo(turn+2));
+            Assert.That(battle.IsOver,Is.True,"The second authored lash completes this encounter.");
+            Assert.That(player.IsPlaying,Is.False);
+            Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
+            Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
+            Assert.That(arena.localScale,Is.EqualTo(cameraScale));
+        }
+    }
+}
