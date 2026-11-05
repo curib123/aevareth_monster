@@ -49,7 +49,18 @@ namespace Aevareth.Editor
             {
                 if (!ImageConversion.LoadImage(source, File.ReadAllBytes(path), false)) throw new InvalidOperationException("Unreadable atlas: " + path);
                 if (source.width < 1024 || source.height < 1024) throw new InvalidOperationException("World atlases need at least 1024 pixels on each axis: " + path);
-                Color32[] pixels = crop ? source.GetPixels32() : null;
+                Color32[] pixels = source.GetPixels32();
+                if (!crop && rows == 3)
+                    for (int layer = 1; layer < 3; layer++)
+                    {
+                        int top = source.height - Mathf.RoundToInt(source.height * layer / 3f);
+                        int transparent = 0, sampled = 0;
+                        for (int y = top - source.height / 18; y < top - 6; y++)
+                            for (int x = 0; x < source.width; x += 3)
+                            { sampled++; if (pixels[y * source.width + x].a < 32) transparent++; }
+                        if (sampled == 0 || transparent < sampled * .7f)
+                            throw new InvalidOperationException("Middle and foreground upper bands must be transparent: " + path + " layer " + layer);
+                    }
                 importer.textureType = TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Multiple;
                 importer.spritePixelsPerUnit = 100f;
