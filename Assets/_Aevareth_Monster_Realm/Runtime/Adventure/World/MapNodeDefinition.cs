@@ -40,6 +40,8 @@ namespace Aevareth.Adventure
         [Tooltip("Override the default chest items. The reward panel supports up to two distinct inventory items.")]
         public bool UseCustomTreasureRewards;
         public ItemGrant[] TreasureRewards = Array.Empty<ItemGrant>();
+        [Tooltip("Optional weighted rewards for new discovery chests. Empty retains the existing fixed rewards.")]
+        public TreasureRewardTable RandomTreasureRewards;
 
         public ItemGrant[] ChestItems => UseCustomTreasureRewards ? TreasureRewards : new[]
         {
@@ -49,6 +51,7 @@ namespace Aevareth.Adventure
 
         public bool HasValidTreasureRewards(CommerceCatalog catalog)
         {
+            if (RandomTreasureRewards != null) return RandomTreasureRewards.IsValid(catalog);
             if (!UseCustomTreasureRewards) return true;
             if (TreasureRewards == null || TreasureRewards.Length > 2 || catalog == null || !catalog.IsValid) return false;
             var seen = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);

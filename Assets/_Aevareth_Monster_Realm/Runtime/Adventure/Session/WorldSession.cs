@@ -756,7 +756,7 @@ namespace Aevareth.Adventure
             WorldProgress updated = Progress.Copy();
             updated.CurrentMapId = map.Id;
             NodeStoryPhase phase = GetActiveStoryPhase(map, node);
-            updated.Complete(map, node);
+            CompleteConfiguredNode(updated, map, node);
             if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
             if (!TrySave(updated))
                 return false;

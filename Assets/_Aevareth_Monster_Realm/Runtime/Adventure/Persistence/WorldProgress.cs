@@ -178,15 +178,15 @@ namespace Aevareth.Adventure
                 _monsterExperience.Add(monsterId, MonsterGrowth.ExperienceForLevel(level));
         }
 
-        internal void Complete(MapDefinition map, MapNodeDefinition node)
+        internal void Complete(MapDefinition map, MapNodeDefinition node, int? rewardCoins = null, ItemGrant[] treasureItems = null)
         {
             string key = NodeKey(map.Id, node.Id);
             if (!_completedNodes.Contains(key))
             {
                 _completedNodes.Add(key);
                 if(node.Trigger!=NodeTrigger.None)
-                    Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, node.RewardCoins));
-                GrantNodeCommerceReward(map,node);
+                    Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, rewardCoins ?? node.RewardCoins));
+                GrantNodeCommerceReward(map,node,treasureItems);
             }
             if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))
                 GrantStoryFlag(node.GrantedStoryFlag);
