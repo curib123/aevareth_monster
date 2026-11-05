@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
@@ -17,6 +20,57 @@ namespace Aevareth.Editor
         private const string SelectionVariable = "AEVARETH_BATTLE_GROUND_ELEMENTS";
         private static readonly Vector2 PlayerContact = new Vector2(315f, 835f);
         private static readonly Vector2 EnemyContact = new Vector2(805f, 1205f);
+
+        [MenuItem("Tools/Aevareth/Project/Author Comfortable Battle Spacing")]
+        public static void AuthorComfortableSpacing()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string original = File.ReadAllText(ScenePath);
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var serialized = new SerializedObject(stage);
+                var anchors = serialized.FindProperty("_elementGroundAnchors");
+                for (int i = 0; i < anchors.arraySize; i++)
+                {
+                    var item = anchors.GetArrayElementAtIndex(i);
+                    var player = item.FindPropertyRelative("Player");
+                    var enemy = item.FindPropertyRelative("Enemy");
+                    // Only migrate the previous shared placement; keep subsequent Inspector edits.
+                    if (player.vector2Value == PlayerContact && enemy.vector2Value == EnemyContact)
+                    {
+                        player.vector2Value = new Vector2(285f, 805f);
+                        enemy.vector2Value = new Vector2(835f, 1265f);
+                    }
+                }
+                AdjustSize("_nearCompanionSize", new Vector2(480f, 455f), new Vector2(455f, 430f));
+                AdjustSize("_farCompanionSize", new Vector2(380f, 340f), new Vector2(365f, 325f));
+                AdjustSize("_waterFarCompanionSize", new Vector2(365f, 335f), new Vector2(350f, 320f));
+                if (!serialized.ApplyModifiedPropertiesWithoutUndo()) return;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save battle spacing.");
+                // Keep Unity's unrelated object ordering and whitespace normalizations out of this narrow edit.
+                string saved = File.ReadAllText(ScenePath);
+                const string blockPattern = @"(?ms)^--- !u!114 &-?\d+\r?\n.*?(?=^--- !u!|\z)";
+                string stageBlock = Regex.Matches(saved, blockPattern).Cast<Match>()
+                    .Single(match => match.Value.Contains("  _elementGroundAnchors:")).Value;
+                string retained = Regex.Replace(original, blockPattern, match =>
+                    match.Value.Contains("  _elementGroundAnchors:") ? stageBlock : match.Value);
+                File.WriteAllText(ScenePath, retained, new UTF8Encoding(false));
+                AssetDatabase.ImportAsset(ScenePath);
+                Debug.Log("Saved wider battle spacing with normalized near/far silhouette sizes.");
+
+                void AdjustSize(string name, Vector2 previous, Vector2 next)
+                {
+                    var property = serialized.FindProperty(name);
+                    if (property.vector2Value == previous) property.vector2Value = next;
+                }
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
 
         [MenuItem("Tools/Aevareth/Project/Author Battle Ground Perspective")]
         public static void AuthorSelected()
