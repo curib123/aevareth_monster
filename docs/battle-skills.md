@@ -1,6 +1,56 @@
 # Battle skills
 
-The 120 skills retain their original rules and icons. Cast animations and visual effects have been removed. Energy, cooldown and maximum uses are per skill; level and other requirements control learning.
+The 120 skills retain their original rules and icons. Skill presentation is authored in saved prefabs. Energy, cooldown and maximum uses are per skill; the monster's authored progression controls learning.
+
+## Grass skill device playtest
+
+Leaf Dart (2.6 seconds), Verdant Surge (4.2 seconds), and Seed Lance (3.1 seconds)
+now have original sprite sequences, bounded particles, caster/camera motion,
+and separate charge, release, impact, block and recovery cues. Their existing
+prefabs, icons, skill IDs and combat outcomes are preserved. Inspector tracks
+own presentation timing; the battle resolver owns damage and skill uses.
+Explicit authoring is available under `Tools/Aevareth/Skills/Author Grass Playtest Cinematics`.
+Repeat runs validate completed tracks without replacing Inspector tuning.
+
+The Battle scene uses wider ground contacts for all ten elements: player
+`(285, 805)` and opponent `(835, 1265)` in its 1080 by 1920 reference space.
+Near and far visible-silhouette bounds are `455 × 430` and `365 × 325`
+(`350 × 320` for Water). The existing sprite-bound normalization and responsive
+framing keep different monster forms proportional and grounded. The explicit
+`Author Comfortable Battle Spacing` command migrates only the previous defaults.
+
+`Aevareth.Editor.GrassSkillPlaytestData.Build` exports disposable saves and builds
+the separate `com.aevareth.monster.skilltest` app, named **Aevareth Skill Test**.
+Use a closed batch Editor with a fresh `AEVARETH_TEST_SESSION`, Android target,
+and new paths in `AEVARETH_PLAYTEST_DATA`, `AEVARETH_PLAYTEST_APK`, and
+`AEVARETH_PLAYTEST_RECEIPT`. The exporter validates the current save format
+through the existing game readers/writers. Production settings are restored
+after building. This is an explicit developer operation, with no runtime grant
+or startup reset.
+
+The test profile contains 1,000,000 coins and level-100 Leafkit, Barkskip and
+Bramblekin. Each has Leaf Dart, Verdant Surge and Seed Lance in its first three
+slots, plus a support move. Arrival checkpoints unlock all ten worlds while
+retaining the authored-course availability checks and normal story progression.
+Back up any existing Skill Test save before copying the two exported JSON files
+into that app's Android `files` directory. Installing the APK alone does not
+replace an existing save.
+
+Verification on 2026-11-05: 177 relevant EditMode and 25 PlayMode cases have
+passing latest results, including saved references, all ten arena layouts,
+camera captures, interruption, single-result timing and skill-use consumption.
+The ARM64 IL2CPP APK built successfully with zero errors and three existing
+TextMeshPro code-generation notices. It was installed and launched on the
+connected A015 device; Home displayed 1,000,000 coins and the level-100 party,
+and Atlas entry opened Tideglass Coast. This is a device launch/navigation
+smoke check, not exhaustive device combat or performance certification.
+The wider battle framing was inspected in native PlayMode camera captures.
+
+Local evidence is under `Logs/GrassPlaytest/`. The APK, build receipt and
+exported data are under `build/AndroidPlaytest/`, using the
+`Aevareth-skill-test-spacing-20261105` and `GrassSkillData-spacing-20261105`
+names. APK SHA-256:
+`4344300afc7b0346c9daee298f412109b8b8e901fcf9c0d112ed6851f00dfa41`.
 
 ## Land
 
