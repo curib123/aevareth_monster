@@ -21,7 +21,7 @@ or revisiting a notice cannot grant them again.
 
 ## Worlds, scale and exploration
 
-The campaign contains 1,347 map locations and retains 785 activities, 95 quests,
+The campaign contains 1,414 map locations and retains 785 activities, 95 quests,
 51 challenges and 425 main activities. Each successor adds one optional canonical
 Legendary location. Existing quest, activity, monster, world and location IDs
 remain stable. Width means the saved following-camera bounds in Unity units;
@@ -29,16 +29,16 @@ these course widths already increased through the campaign and are preserved.
 
 | Order | World | Locations | Main activities | Course width | Raised discoveries |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Verdant Reach | 104 | 29 | 578.1 | Existing paths retained |
-| 2 | Tideglass Coast | 109 | 32 | 880 | 4 |
-| 3 | Emberfall Peaks | 125 | 35 | 1008 | 6 |
-| 4 | Zephyr Heights | 131 | 38 | 1056 | 8 |
-| 5 | Stormforge Reach | 134 | 41 | 1080 | 10 |
-| 6 | Frostveil Expanse | 140 | 44 | 1128 | 12 |
-| 7 | Dawnspire Sanctuary | 143 | 47 | 1152 | 14 |
-| 8 | Umbral Hollow | 149 | 50 | 1200 | 16 |
-| 9 | Venomfen Marsh | 152 | 53 | 1224 | 18 |
-| 10 | Astral Reverie | 160 | 56 | 1288 | 20 |
+| 1 | Verdant Reach | 110 | 29 | 578.1 | Existing paths + 5 |
+| 2 | Tideglass Coast | 114 | 32 | 880 | 8 |
+| 3 | Emberfall Peaks | 132 | 35 | 1008 | 12 |
+| 4 | Zephyr Heights | 138 | 38 | 1056 | 14 |
+| 5 | Stormforge Reach | 141 | 41 | 1080 | 16 |
+| 6 | Frostveil Expanse | 147 | 44 | 1128 | 18 |
+| 7 | Dawnspire Sanctuary | 150 | 47 | 1152 | 20 |
+| 8 | Umbral Hollow | 156 | 50 | 1200 | 22 |
+| 9 | Venomfen Marsh | 159 | 53 | 1224 | 24 |
+| 10 | Astral Reverie | 167 | 56 | 1288 | 26 |
 
 Raised-discovery counts exclude each successor's additional hidden Legendary
 refuge. Existing optional NPC, trainer and treasure interactions occupy these
@@ -54,6 +54,46 @@ historical `TideglassPlaceholder.prefab` filename and presenter identity remain
 stable. Successor main-story routes extend east and regional optional paths
 extend west, with boundary walls and bounded cameras. Shared player and HUD
 prefabs retain movement, touch, portrait safe-area and pause behavior.
+
+The exploration extension adds 27 boxes and 40 visible native Common habitats
+to the 13 retained treasure locations. Each world has four boxes and four new
+habitats: one near arrival and three on optional raised branches. Existing wild
+encounters remain. Saved `Exploration Adventure` branches use each world's
+platform artwork, short ascents, supported shelves and low route obstacles.
+Verdant's saved scene owns its additive discoveries and character overrides;
+the nine successor prefabs own theirs. The base Verdant prefab alone is not
+the complete saved Verdant story course.
+
+The shared player walks at 3 units/second, runs at 1.2 times walking speed and
+jumps at 8.3 units/second. Inspector tuning exposes acceleration (32), braking
+(48), coyote time (0.1 seconds), jump buffering (0.12 seconds) and maximum fall
+speed (12). Disabled input clears buffered jumps; modal/focus interruption
+requires held keyboard inputs to be released. Existing animator parameters,
+checkpoints and fall recovery remain authoritative.
+
+## Trainers, boxes and concise dialogue
+
+The 124 trainer locations contain four singles, 14 pairs, 30 triples and 76
+four-member teams. Existing explicit rosters remain; progression-scaled native
+Common reserves fill previously implicit teams. Battle party authority deploys
+the next opponent and awards victory only after the full team falls. Legacy
+single-opponent battle checkpoints still resume their original saved battle.
+
+Each world's four boxes reference its editable `TreasureRewardTable` under
+`Data/Adventure/Treasure/`. Inclusive coin ranges progress from 35–65 to 80–119;
+the first six worlds roll one item and the last four roll two. Weighted entries
+use existing healing items and the world's elemental Prism, with quantities,
+weights and coin limits exposed in the Inspector. The saved journey seed and
+world/node identity give stable rolls across retries and reloads. Existing
+completion and commerce claims commit coins, inventory, overflow and story
+bonuses atomically. Already collected legacy boxes cannot claim again.
+
+Saved chest artwork/animation and the shared `StoryDialogueView` show the
+committed reward with icons and one acknowledgement. Larger story-bonus receipts
+retain their complete text. The open chest remains visible and its trigger
+becomes inactive. Routine template dialogue was shortened in 480 conversations
+(7,743 words removed); custom conversations, story response evidence and Journal
+records remain intact.
 
 ## Elemental artwork and characters
 
@@ -115,6 +155,16 @@ existing Kodorei canopy. Legendary encounter and acquisition levels remain one.
 Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 
+Every canonical refuge has authored elemental clues, a short scale reveal,
+particle burst and original synchronized three-note sound. Discovery commits
+before presentation. Losing or retreating allows another attempt; defeat or
+capture permanently closes the encounter. Existing ownership and retained
+experience also prevent reacquisition after release. Discovery, defeat and
+capture use existing story-flag storage without changing the save format.
+Capture resistance is 3 for new encounters; interrupted saved battles retain
+their saved combat parameters. The exactly-1-HP requirement, native Prism,
+level-one acquisition, Ancient rewards and Rare Shop rules remain intact.
+
 Modern world completion requires its Guardian, chapter main activities and all
 mandatory world quests. The successor checks its predecessor's Guardian and
 story completion. Emberfall also retains the restored beacon, Lanterns
@@ -139,6 +189,13 @@ import, authoring and preview. `AuthorCampaignWorld` registers course scenes;
 it does not rebuild an already completed hierarchy. Preserve asset GUIDs,
 serialized identities, unsaved scenes and real player saves throughout.
 
+`PrepareExplorationPresentation` tunes the saved player/course motors and adds
+the reward sockets to the existing dialogue prefab. `AuthorSelectedExploration`
+adds a selected world's boxes, habitats, routes and Legendary presentation.
+`RefineCampaignExploration` validates all ten and narrowly corrects the known
+old raised-trigger height and undersized clue text. Existing authored extensions are preserved on rerun;
+these tools never rebuild them on import, startup or Play Mode entry.
+
 `PlatformerCampaignPreview.Capture` renders disposable 540x960 saved-scene/HUD
 previews, including requested NPC, trainer, Guardian and secret locations, under
 ignored `Logs/CampaignCompletion/Previews/<world>/`. It uses authored visibility
@@ -150,7 +207,8 @@ Historical coverage: the 2026-11-03 graphics-enabled batch EditMode suite passed
 and 41 distinct PlayMode cases, plus 20 arrival/midpoint previews, before these
 bespoke successor environments. See [storyline verification](storyline-verification.md#ten-course-integration-2026-11-05).
 
-Final elemental-upgrade checks (Unity 6000.5.6f1, 2026-11-05):
+Historical elemental-upgrade checks, before the exploration extension
+(Unity 6000.5.6f1, 2026-11-05):
 
 - Verdant's preserved baseline passed 47/47 EditMode cases. Its course, scene,
   artwork, map and story remain unchanged from commit `155a77ab`. All 2,083
@@ -187,3 +245,46 @@ Authority journeys supply battle victories and verify progression/persistence;
 selected PlayMode cases exercise actual input, physics, battles and returns.
 These checks do not certify a full human campaign, measured 30-hour pacing,
 exhaustive combat balance, Android/APK builds or physical-device performance.
+
+## Exploration extension verification — 2026-11-05
+
+Unity 6000.5.6f1 ran in closed batch Editors with fresh `AEVARETH_TEST_SESSION`
+tokens. Receipts are under ignored `Logs/ExplorationOverhaul/`:
+
+- `final-edit.xml`: 222 passed, zero failed. Includes saved content/bindings,
+  trainer parties and legacy checkpoints, rewards and overflow, Legendary
+  discovery/capture/defeat/rollback, story evidence and both campaign routes.
+  Each route reloaded 1,806 committed steps and completed all ten Guardians,
+  425 main activities and the Home epilogue. These authority journeys supply
+  battle victories; they are progression/persistence evidence.
+- `movement-play2.xml`: 21 passed. Real authored motor physics reached every
+  one of the 1,414 saved checkpoints, all 40 boxes and ten canonical refuges
+  without position writes or respawns during traversal. The harness drives
+  isolated physics scenes and checks physical trigger overlap; it does not
+  claim a human campaign or combat at every destination. Movement, buffered
+  jumping, ledge forgiveness, touch, modal/focus release, pause and reveal audio
+  controls also passed.
+- `final-integration.xml`: 18 passed, zero failed, one skipped. Exercises all
+  ten course loads/resumes, live trainer replacement, wild capture and collection
+  reload, battle return, physical chest claim/reload and shared dialogue UI.
+  Backdrop screen-orientation capture is explicitly skipped by its batch-mode
+  guard and still requires a graphical player.
+- Six `PlatformerAvatarTests` passed in `movement-play.xml`, including both
+  playable characters, grounded NPC animation and persisted chest appearance.
+  That initial diagnostic batch had five other failures; those were corrected
+  and superseded by `movement-play2.xml`, not counted as passes.
+- `final-references.xml`: both project-wide saved-reference and missing-script
+  checks passed in a separate nonvisual Editor. Original serialized record IDs
+  are retained across all ten prefabs and Verdant's scene. All 23 pre-existing
+  modified/untracked files were preserved separately from these commits.
+- Thirty saved-scene portrait previews (wild habitat, box and refuge in every
+  world) were inspected at 540×960. Small clue text found in the first preview
+  pass was enlarged through the guarded author. `clue-bindings.xml` repeats
+  saved content/binding checks after this visual adjustment; `clue-previews.log`
+  and `Logs/CampaignCompletion/Previews/receipt.json` identify the final images.
+
+The trainer diagnostic additionally ran 744 seeded fights (solo and native
+four-member parties across 124 trainer locations) without stalls. This supports
+mechanical completion, not exhaustive combat balance or measured campaign pacing.
+There is no Android build, physical-device, subjective audio audition or full
+human-playthrough claim for this extension.
