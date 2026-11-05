@@ -10,6 +10,13 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class BattleCinematicPlayer : MonoBehaviour
     {
+        public readonly struct ImpactResult
+        {
+            public readonly bool Accepted, Critical;
+            public readonly int Damage;
+            public ImpactResult(bool accepted, int damage, bool critical)
+            { Accepted = accepted; Damage = damage; Critical = critical; }
+        }
         private static string MutedPreference => AevarethUiPreferences.MutedKey;
         private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
         public const float ReleaseTime = 0.27f;
@@ -91,7 +98,8 @@ namespace Aevareth.UI
         }
 
         public IEnumerator PlaySkill(BattleSkill skill, Image caster, Image target,
-            BattleStageLayout layout, bool enemyCaster, int damage, bool critical)
+            BattleStageLayout layout, bool enemyCaster, int damage, bool critical,
+            System.Func<ImpactResult> resolveAtImpact = null)
         {
             ResetPresentation();
             if (!isActiveAndEnabled || skill == null || caster == null || target == null ||
@@ -190,6 +198,17 @@ namespace Aevareth.UI
                     if (!contacted && time >= contactTime - .000001f)
                     {
                         contacted = true;
+                        // The screen invokes its existing transactional gameplay owner exactly
+                        // once here. Cancel before this marker spends nothing; cancel after it
+                        // cannot roll back or repeat the saved result.
+                        if (resolveAtImpact != null)
+                        {
+                            ImpactResult result = resolveAtImpact();
+                            if (!result.Accepted || generation != _generation || !isActiveAndEnabled) yield break;
+                            damage = result.Damage;
+                            critical = result.Critical;
+                            blocked = attacking && damage <= 0;
+                        }
                         HasImpacted = true;
                         // Hold only this presentation clock. Combat, input and the rest of the game keep ticking.
                         elapsed = duration * contactTime;
@@ -277,6 +296,11 @@ namespace Aevareth.UI
         {
             RestorePoses();
             if (_reducedMotion) return;
+            if (_active.AuthoredSequence != null)
+            {
+                ApplySequenceChoreography(skill, enemyCaster, attacking, critical, blocked);
+                return;
+            }
             if (_active.CinematicProfile != null)
             {
                 ApplyAuthoredChoreography(skill, time, enemyCaster, attacking, critical, blocked);
@@ -344,6 +368,24 @@ namespace Aevareth.UI
                 }
             }
             if (_layout != null) _layout.SyncGrounding();
+        }
+
+        private void ApplySequenceChoreography(BattleSkill skill, bool enemyCaster, bool attacking, bool critical, bool blocked)
+        {
+            var score = _active.AuthoredSequence;
+            float t = NormalizedTime, direction = enemyCaster ? -1 : 1;
+            _arena.localScale = _arenaPose.Scale * Mathf.Clamp(score.CameraZoom.Evaluate(t), .9f, 1.16f);
+            _arena.anchoredPosition = _arenaPose.Position + new Vector2(score.CameraPanX.Evaluate(t) * direction, score.CameraPanY.Evaluate(t));
+            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, score.CameraTilt.Evaluate(t) * direction);
+            _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
+            _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
+            if (HasImpacted && attacking)
+            {
+                float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_active.ContactTime, _active.ContactTime + .08f, t));
+                _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5 : critical ? 26 : 18), 4) * kick;
+                if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
+            }
+            if (_layout != null) _layout.SyncAirborneGrounding(_caster, score.CasterLift.Evaluate(t));
         }
 
         private void ApplyAuthoredChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)

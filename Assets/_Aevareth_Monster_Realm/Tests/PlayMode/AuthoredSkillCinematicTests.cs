@@ -404,6 +404,51 @@ namespace Aevareth.Tests.PlayMode
         }
 #endif
 
+        [UnityTest] public IEnumerator ImpactCommandRunsOnceAndCancellationBeforeContactSpendsNothing()
+        {
+            int commits = 0;
+            System.Func<BattleCinematicPlayer.ImpactResult> resolve = () =>
+            {
+                commits++;
+                return new BattleCinematicPlayer.ImpactResult(true, 17, false);
+            };
+            var cancelled = _player.PlaySkill(_skill, _caster, _target, null, false, 0, false, resolve);
+            Assert.That(cancelled.MoveNext(), Is.True);
+            _player.ResetPresentation();
+            Assert.That(cancelled.MoveNext(), Is.False);
+            Assert.That(commits, Is.Zero);
+            (cancelled as System.IDisposable)?.Dispose();
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 0, false, resolve);
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    Assert.That(commits, Is.EqualTo(_player.HasImpacted ? 1 : 0));
+                    yield return cast.Current;
+                }
+                Assert.That(commits, Is.EqualTo(1));
+                Assert.That(_player.IsPlaying, Is.False);
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+        }
+
+        [UnityTest] public IEnumerator RejectedImpactCommandRestoresPosesWithoutFeedbackOrRetry()
+        {
+            int attempts = 0;
+            Vector2 home = _caster.rectTransform.anchoredPosition;
+            var cast = _player.PlaySkill(_skill, _caster, _target, null, false, 0, false, () =>
+            {
+                attempts++;
+                return new BattleCinematicPlayer.ImpactResult(false, 0, false);
+            });
+            try { while (cast.MoveNext()) { Assert.That(_player.HasImpacted, Is.False); yield return cast.Current; } }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+            Assert.That(attempts, Is.EqualTo(1));
+            Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(home));
+            Assert.That(_arena.localScale, Is.EqualTo(Vector3.one));
+            Assert.That(_player.IsPlaying, Is.False);
+        }
+
         private static RectTransform Rect(string name, Transform parent)
         {
             var child = new GameObject(name, typeof(RectTransform)); var rect = (RectTransform)child.transform;

@@ -14,7 +14,10 @@ namespace Aevareth.UI
         [SerializeField] private MapElement _element;
         [SerializeField] private SkillKind _kind;
         [SerializeField] private int _powerPercent;
-        [SerializeField, Range(1f, 1.6f)] private float _duration = 1.3f;
+        [SerializeField, Range(1f, 8f)] private float _duration = 1.3f;
+        [SerializeField] private SkillAuthoredSequence _authoredSequence;
+        public SkillAuthoredSequence AuthoredSequence => _authoredSequence;
+        public void ConfigureAuthoredSequence(SkillAuthoredSequence sequence) => _authoredSequence = sequence;
         [SerializeField] private BattleSkillGraphic _graphic;
         [SerializeField] private Image _sigil;
         [SerializeField] private Sprite _artwork;
@@ -45,8 +48,8 @@ namespace Aevareth.UI
         [SerializeField] private SkillBehavior _behavior;
         [SerializeField] private ArenaAnticipationGraphic _anticipation;
         [SerializeField, Range(.04f, .15f)] private float _preparationTime = .08f;
-        [SerializeField, Range(.18f, .42f)] private float _releaseTime = .27f;
-        [SerializeField, Range(.45f, .72f)] private float _contactTime = .53f;
+        [SerializeField, Range(.18f, .8f)] private float _releaseTime = .27f;
+        [SerializeField, Range(.45f, .88f)] private float _contactTime = .53f;
         [SerializeField, Range(.72f, .9f)] private float _recoveryTime = .72f;
         [SerializeField, Range(0f, 1f)] private float _cameraStrength = 1f;
         [SerializeField, Range(0f, .18f)] private float _screenIntensity = .08f;
@@ -58,7 +61,7 @@ namespace Aevareth.UI
         public float CameraStrength => Mathf.Clamp01(_cameraStrength);
         public ArenaAnticipationGraphic Anticipation => _anticipation;
         public string SkillId => _skillId;
-        public float Duration => Mathf.Clamp(_duration, 1f, 1.6f);
+        public float Duration => Mathf.Clamp(_duration, 1f, 8f);
         public Sprite Artwork => _artwork;
         public IReadOnlyList<AudioClip> Cues => _cues;
         public BattleSkillGraphic Graphic => _graphic;
@@ -72,7 +75,8 @@ namespace Aevareth.UI
             _kind = skill.Kind;
             _powerPercent = skill.PowerPercent;
             _behavior = skill.Behavior;
-            _duration = Mathf.Clamp(duration, 1f, 1.6f);
+            if (float.IsNaN(duration) || float.IsInfinity(duration)) throw new ArgumentOutOfRangeException(nameof(duration));
+            _duration = Mathf.Clamp(duration, 1f, 8f);
             _graphic = graphic;
             _sigil = sigil;
             _artwork = artwork;
@@ -92,8 +96,8 @@ namespace Aevareth.UI
             if (float.IsNaN(cameraStrength) || float.IsInfinity(cameraStrength) ||
                 float.IsNaN(screenIntensity) || float.IsInfinity(screenIntensity))
                 throw new ArgumentOutOfRangeException(nameof(cameraStrength), "Presentation strengths must be finite.");
-            if (!(preparation >= .04f && preparation < release && release >= .18f && release <= .42f &&
-                release < contact && contact >= .45f && contact <= .72f && contact < recovery && recovery <= .9f))
+            if (!(preparation >= .04f && preparation < release && release >= .18f && release <= .8f &&
+                release < contact && contact >= .45f && contact <= .88f && contact < recovery && recovery <= .95f))
                 throw new ArgumentOutOfRangeException(nameof(release), "Cast phases must be ordered and leave recovery time.");
             _anticipation = anticipation;
             _preparationTime = preparation; _releaseTime = release;
@@ -128,6 +132,8 @@ namespace Aevareth.UI
 
         public void Sample(Vector2 from, Vector2 to, float normalizedTime, bool reducedMotion, bool blocked)
         {
+            if (_authoredSequence != null)
+                _authoredSequence.Sample(from, to, normalizedTime, Duration, ReleaseTime, ContactTime, reducedMotion, AevarethUiPreferences.ReducedFlash);
             float time = CanonicalTime(normalizedTime);
             if (_cinematicCutIn != null) _cinematicCutIn.Sample(time, reducedMotion, AevarethUiPreferences.ReducedFlash, _cinematicCritical);
             if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked,AevarethUiPreferences.ReducedFlash);
@@ -195,6 +201,7 @@ namespace Aevareth.UI
 
         public void ResetEffect()
         {
+            if (_authoredSequence != null) _authoredSequence.ResetEffect();
             _cinematicCritical = false;
             if (_impactFrameImage != null) { _impactFrameImage.color = Color.clear; _impactFrameImage.rectTransform.localScale = Vector3.one; }
             if (_cinematicCutIn != null) _cinematicCutIn.ResetEffect();

@@ -362,6 +362,11 @@ namespace Aevareth.UI
         {
             _busy = true;
             if (_message != null) _message.gameObject.SetActive(GetComponent<GildedBattleView>() != null);
+            if (action == BattleAction.Skill && HasAuthoredSequence(_battle.Skills[skillIndex]))
+            {
+                yield return PerformCinematicSkill(skillIndex);
+                yield break;
+            }
             bool accepted = _world != null;
             if (accepted)
             {
@@ -377,7 +382,46 @@ namespace Aevareth.UI
             yield return PresentResolvedAction(action, skillIndex);
         }
 
-        private IEnumerator PresentResolvedAction(BattleAction action, int skillIndex = -1, ItemDefinition item = null)
+        private bool HasAuthoredSequence(BattleSkill skill) => _cinematicPlayer != null &&
+            _cinematicPlayer.Catalog != null && _cinematicPlayer.Catalog.Find(skill.Id)?.AuthoredSequence != null;
+
+        private IEnumerator PerformCinematicSkill(int skillIndex)
+        {
+            SetControls(false);
+            var skill = _battle.Skills[skillIndex];
+            SetText(_message, skill.DisplayName);
+            int oldPlayerHp = _battle.PlayerHp, oldEnemyHp = _battle.EnemyHp;
+            int expectedTurn = _battle.TurnNumber;
+            string transaction = System.Guid.NewGuid().ToString("N");
+            bool accepted = false;
+            var cast = _cinematicPlayer.PlaySkill(skill, _playerArt, _enemyArt, _stageLayout, false, 0, false, () =>
+            {
+                accepted = _world != null && _world.TryExecuteBattleCommand(_battle, BattleCommandKind.Skill,
+                    skillIndex, transaction, expectedTurn);
+                if (accepted && _battle.IsOver) ResolveResult();
+                return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
+            });
+            float feedbackStart = -1;
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    if (_cinematicPlayer.HasImpacted)
+                    {
+                        if (feedbackStart < 0) { feedbackStart = Time.unscaledTime; ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter); }
+                        float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
+                        SetDisplayedHp(Mathf.RoundToInt(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend)),
+                            Mathf.RoundToInt(Mathf.Lerp(oldEnemyHp, _battle.EnemyHpAfterPlayerAction, blend)));
+                    }
+                    yield return cast.Current;
+                }
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); }
+            if (!accepted) { RejectItemOrAction(); yield break; }
+            yield return PresentResolvedAction(BattleAction.Skill, skillIndex, skipPlayerCinematic: true);
+        }
+
+        private IEnumerator PresentResolvedAction(BattleAction action, int skillIndex = -1, ItemDefinition item = null, bool skipPlayerCinematic = false)
         {
             bool captureAttempt = action == BattleAction.Capture || (action == BattleAction.Item && item?.Effect == ItemEffect.Capture);
             if (captureAttempt)
@@ -398,7 +442,7 @@ namespace Aevareth.UI
                 _capturePresentationPending = false;
                 if (_skillPanel != null) _skillPanel.SetCapturePending(false);
             }
-            else if (action == BattleAction.Skill)
+            else if (action == BattleAction.Skill && !skipPlayerCinematic)
             {
                 SetText(_message, _battle.Skills[skillIndex].DisplayName);
                 yield return AnimateResolvedSkill(_battle.Skills[skillIndex], _playerArt, _enemyArt,
@@ -409,7 +453,7 @@ namespace Aevareth.UI
             {
                 yield return AnimateItem(item);
             }
-            else if (action != BattleAction.Retreat && action != BattleAction.Switch)
+            else if (action != BattleAction.Retreat && action != BattleAction.Switch && !skipPlayerCinematic)
             {
                 yield return AnimateStrike(_playerArt, _playerOrigin, new Vector2(65f, 65f),
                     _enemyArt, _battle.LastPlayerDamage, _battle.LastPlayerCritical, false);
@@ -439,6 +483,29 @@ namespace Aevareth.UI
         private IEnumerator AnimateResolvedSkill(BattleSkill skill, Image caster, Image target,
             bool enemyCaster, int damage, bool critical, int playerHp, int enemyHp)
         {
+            if (HasAuthoredSequence(skill))
+            {
+                int oldPlayer = enemyCaster ? _battle.PlayerHpAfterPlayerAction : _battle.PlayerHp;
+                int oldEnemy = enemyCaster ? _battle.EnemyHpAfterPlayerAction : _battle.EnemyHp;
+                float feedbackStart = -1;
+                var cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout, enemyCaster, damage, critical);
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        if (_cinematicPlayer.HasImpacted)
+                        {
+                            if (feedbackStart < 0) { feedbackStart = Time.unscaledTime; ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter); }
+                            float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
+                            SetDisplayedHp(Mathf.RoundToInt(Mathf.Lerp(oldPlayer, playerHp, blend)), Mathf.RoundToInt(Mathf.Lerp(oldEnemy, enemyHp, blend)));
+                        }
+                        yield return cast.Current;
+                    }
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+                SetDisplayedHp(playerHp, enemyHp);
+                yield break;
+            }
             // Preserve a readable turn cadence while combat resolves without cast effects.
             _cinematicPlayer?.PlaySkillCue(skill, 0);
             yield return new WaitForSecondsRealtime(.2f);

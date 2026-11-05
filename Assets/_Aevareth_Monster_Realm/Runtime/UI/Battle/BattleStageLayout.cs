@@ -442,6 +442,19 @@ namespace Aevareth.UI
             SyncShadow(_playerArt, _playerShadow, _playerHalo);
         }
 
+        public void SyncAirborneGrounding(Image actor, float lift)
+        {
+            SyncGrounding();
+            RectTransform shadow = actor == _playerArt ? _playerShadow : actor == _enemyArt ? _enemyShadow : null;
+            RectTransform halo = actor == _playerArt ? _playerHalo : actor == _enemyArt ? _enemyHalo : null;
+            if (shadow != null)
+            {
+                shadow.anchoredPosition -= Vector2.up * lift;
+                shadow.localScale *= Mathf.Lerp(1, .78f, Mathf.Clamp01(lift / 150f));
+            }
+            if (halo != null) halo.anchoredPosition -= Vector2.up * lift;
+        }
+
         private static void SyncShadow(Image art, RectTransform shadow, RectTransform halo)
         {
             if (art == null) return;
