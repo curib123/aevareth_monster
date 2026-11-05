@@ -288,3 +288,12 @@ four-member parties across 124 trainer locations) without stalls. This supports
 mechanical completion, not exhaustive combat balance or measured campaign pacing.
 There is no Android build, physical-device, subjective audio audition or full
 human-playthrough claim for this extension.
+
+## Monster presentation
+
+All courses now use the shared visible-body evolution policy described in
+[monster-sizing.md](monster-sizing.md). Explicit authoring fits the 108 saved
+monster sockets, clears their captions, and frames large encounters at their
+actual checkpoints across portrait ratios. The camera and distant scenery
+adjustments preserve terrain, interaction triggers, saved checkpoints and the
+platformer motor. The sizing guide records its separate native validation.
