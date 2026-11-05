@@ -13,6 +13,7 @@ namespace Aevareth.UI
         [SerializeField] private bool _shield;
         [SerializeField] private Color _accent = new Color(.62f, .86f, .72f);
         [SerializeField] private Text _counter;
+        [SerializeField] private SkillPersistentArtwork _artwork;
         private int _turns, _shieldHp;
         private bool _hitBased;
         private Vector2 _badge;
@@ -27,6 +28,9 @@ namespace Aevareth.UI
         public string CounterText => _counter != null ? _counter.text : string.Empty;
         public StatusKind Status => _status;
         public bool IsShield => _shield;
+        public SkillPersistentArtwork Artwork => _artwork;
+        public bool HasStatus => _turns > 0 && (!_shield || _shieldHp > 0);
+        public void ConfigureArtwork(SkillPersistentArtwork artwork) => _artwork=artwork;
 
         public static bool Supports(BattleSkill skill) => skill != null &&
             (skill.Kind == SkillKind.Shield || ((skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Debuff) && skill.Status != StatusKind.None));
@@ -96,26 +100,43 @@ namespace Aevareth.UI
                 _counter.text = _shield ? _shieldHp + " HP / " + remaining : Name(_status) + " " + remaining;
             }
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
+            if(_artwork!=null)_artwork.SetCounter(_turns);
             SetVerticesDirty();
         }
 
         /// <summary>Animate an already visible hit-limited marker without reading a future combat snapshot.</summary>
         public void ReactToHit()
         {
-            if (_hitBased && _turns > 0 && gameObject.activeSelf) _lastHitTime = Time.unscaledTime;
+            if (_hitBased && _turns > 0 && gameObject.activeSelf)
+            {
+                _lastHitTime = Time.unscaledTime;
+                if(_artwork!=null)_artwork.React();
+            }
         }
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
+            if(_artwork!=null)_artwork.Sample(time,reducedMotion,reducedFlash);
             if (_phase == 0f && _quiet == reducedFlash) return;
             _phase = 0f; _quiet = reducedFlash; SetVerticesDirty();
         }
 
         public void ClearStatus()
         {
+            if(_artwork!=null)_artwork.Stop();
             _turns = _shieldHp = 0; _phase = 0; _hitBased = false; _lastHitTime = float.NegativeInfinity;
             if (_counter != null) _counter.text = string.Empty;
             SetVerticesDirty();
+        }
+
+        public bool EndStatus()
+        {
+            if(_artwork==null)return false;
+            if(_artwork.IsExiting)return true;
+            _turns=_shieldHp=0;
+            if(_counter!=null)_counter.text=string.Empty;
+            SetVerticesDirty();
+            return _artwork.BeginExit();
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)

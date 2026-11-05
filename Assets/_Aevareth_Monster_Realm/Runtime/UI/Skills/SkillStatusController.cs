@@ -4,35 +4,38 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>Fourteen reusable markers, driven only by the completed combat snapshot.</summary>
+    /// <summary>Fourteen reusable status views driven by confirmed combat and presentation boundaries.</summary>
     [DisallowMultipleComponent]
     public sealed class SkillStatusController : MonoBehaviour
     {
         private const int SlotsPerFighter = 7;
         private readonly SkillStatusPresentation[] _views = new SkillStatusPresentation[14];
         private readonly BattleSkill[] _sources = new BattleSkill[14];
+        private readonly SkillStatusPresentation[] _templates = new SkillStatusPresentation[14];
+        private readonly System.Collections.Generic.Dictionary<int,BattleSkill[]> _fighterSources = new System.Collections.Generic.Dictionary<int,BattleSkill[]>();
         private BattleSkillPresentationCatalog _catalog;
         private Image _player, _enemy;
+        private BattleStageLayout _layout;
         private BattleState _battle;
         private int _observedTurn = -1;
         private int _observedPlayer = -1, _observedEnemy = -1;
         public int ActiveCount
         {
-            get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null && _views[i].gameObject.activeSelf) count++; return count; }
+            get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null && _views[i].gameObject.activeSelf && _views[i].HasStatus) count++; return count; }
         }
         public int PooledCount
         {
             get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null) count++; return count; }
         }
 
-        public void Configure(BattleSkillPresentationCatalog catalog, Image player, Image enemy)
-        { _catalog = catalog; _player = player; _enemy = enemy; }
+        public void Configure(BattleSkillPresentationCatalog catalog, Image player, Image enemy, BattleStageLayout layout = null)
+        { _catalog = catalog; _player = player; _enemy = enemy; _layout=layout; }
 
         public SkillStatusPresentation Find(bool enemy, StatusKind status)
         {
             int index = (enemy ? SlotsPerFighter : 0) + (int)status;
             if ((int)status < 0 || (int)status >= SlotsPerFighter) return null;
-            var view = _views[index]; return view != null && view.gameObject.activeSelf ? view : null;
+            var view = _views[index]; return view != null && view.gameObject.activeSelf && view.HasStatus ? view : null;
         }
 
         public void Synchronize(BattleState battle)
@@ -41,13 +44,14 @@ namespace Aevareth.UI
             {
                 Clear(); _battle = battle; _observedTurn = -1;
                 _observedPlayer = _observedEnemy = -1;
+                _fighterSources.Clear();
                 for (int i = 0; i < _sources.Length; i++) _sources[i] = null;
             }
             if (battle == null || battle.IsOver || !isActiveAndEnabled) { Clear(); return; }
             if (_observedPlayer != battle.ActivePlayerIndex)
-            { System.Array.Clear(_sources, 0, SlotsPerFighter); _observedPlayer = battle.ActivePlayerIndex; }
+            { ChangeFighter(false,_observedPlayer,battle.ActivePlayerIndex); _observedPlayer = battle.ActivePlayerIndex; }
             if (_observedEnemy != battle.ActiveEnemyIndex)
-            { System.Array.Clear(_sources, SlotsPerFighter, SlotsPerFighter); _observedEnemy = battle.ActiveEnemyIndex; }
+            { ChangeFighter(true,_observedEnemy,battle.ActiveEnemyIndex); _observedEnemy = battle.ActiveEnemyIndex; }
             if (_observedTurn != battle.TurnNumber)
             {
                 ObserveCast(battle.LastPlayerSkill, false);
@@ -58,6 +62,20 @@ namespace Aevareth.UI
             SynchronizeFighter(battle, true, _enemy);
         }
 
+        private void ChangeFighter(bool enemy,int previous,int next)
+        {
+            int start=enemy?SlotsPerFighter:0,side=enemy?1:0;
+            for(int i=0;i<SlotsPerFighter;i++)Hide(start+i);
+            if(previous>=0)
+            {
+                int key=previous*2+side;
+                if(!_fighterSources.TryGetValue(key,out var remembered))_fighterSources[key]=remembered=new BattleSkill[SlotsPerFighter];
+                System.Array.Copy(_sources,start,remembered,0,SlotsPerFighter);
+            }
+            System.Array.Clear(_sources,start,SlotsPerFighter);
+            if(_fighterSources.TryGetValue(next*2+side,out var restored))System.Array.Copy(restored,0,_sources,start,SlotsPerFighter);
+        }
+
         private void ObserveCast(BattleSkill skill, bool enemyCaster)
         {
             if (!SkillStatusPresentation.Supports(skill)) return;
@@ -66,7 +84,7 @@ namespace Aevareth.UI
             _sources[(receiver ? SlotsPerFighter : 0) + slot] = skill;
         }
 
-        private void SynchronizeFighter(BattleState battle, bool enemy, Image art)
+        private void SynchronizeFighter(BattleState battle, bool enemy, Image art, int onlySlot = -1)
         {
             int start = enemy ? SlotsPerFighter : 0;
             int count = 0;
@@ -75,21 +93,30 @@ namespace Aevareth.UI
             int badge = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
             {
+                if(onlySlot>=0 && slot!=onlySlot)continue;
                 int index = start + slot, turns = Turns(battle, enemy, slot);
                 if (turns <= 0 || art == null)
                 {
-                    Hide(index);
+                    Hide(index, true);
                     if (turns <= 0) _sources[index] = null;
                     continue;
                 }
                 BattleSkill source = _sources[index];
                 var prefab = source != null && _catalog != null ? _catalog.Find(source.Id) : null;
                 var template = prefab != null ? prefab.GetComponentInChildren<SkillStatusPresentation>(true) : null;
+                // A new source can have a different authored hierarchy. Instantiate that template,
+                // rather than retaining another skill's art or creating fixed visual children at runtime.
+                if(_views[index]!=null && _templates[index]!=template)
+                {
+                    _views[index].ClearStatus(); _views[index].gameObject.SetActive(false);
+                    Destroy(_views[index].gameObject); _views[index]=null;
+                }
                 if (_views[index] == null)
                 {
                     _views[index] = template != null ? Instantiate(template, art.transform.parent, false) :
                         SkillStatusPresentation.Create(art.transform.parent, source, Color.white);
                     if (_views[index] == null) continue;
+                    _templates[index]=template;
                     _views[index].name = (enemy ? "Enemy " : "Player ") + (slot == 0 ? "Shield" : ((StatusKind)slot).ToString()) + " Status";
                 }
                 var view = _views[index];
@@ -98,10 +125,27 @@ namespace Aevareth.UI
                 var rect = view.rectTransform; rect.anchorMin = rect.anchorMax = Vector2.one * .5f;
                 rect.pivot = Vector2.one * .5f; rect.localScale = Vector3.one; rect.localRotation = Quaternion.identity;
                 rect.position = art.rectTransform.position;
+                FitArtwork(view,art);
                 float radius = Mathf.Clamp(art.rectTransform.rect.width * .3f, 90, enemy ? 140 : 180);
                 view.SetStatus(turns, slot == 0 ? (enemy ? battle.EnemyShield : battle.PlayerShield) : 0, badge++, count, radius,
                     Hits(battle, enemy, slot) > 0);
             }
+        }
+
+        /// <summary>Reveal only this confirmed activation at its marker; other effects await their own presentation.</summary>
+        public void PresentActivation(BattleState battle,BattleSkill skill,bool enemyCaster)
+        {
+            if(battle==null || !SkillStatusPresentation.Supports(skill) || _battle!=battle)return;
+            ObserveCast(skill,enemyCaster);
+            bool receiver=skill.Kind==SkillKind.Debuff?!enemyCaster:enemyCaster;
+            SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status);
+        }
+
+        private void FitArtwork(SkillStatusPresentation view,Image art)
+        {
+            if(view.Artwork==null)return;
+            float height=_layout!=null?(_layout.VisualCenter(art).y-art.rectTransform.anchoredPosition.y)*2:art.rectTransform.rect.height;
+            view.Artwork.Fit(height,art==_enemy);
         }
 
         private static int Turns(BattleState battle, bool enemy, int slot)
@@ -144,14 +188,16 @@ namespace Aevareth.UI
                 Image art = i >= SlotsPerFighter ? _enemy : _player;
                 if (art == null || !art.isActiveAndEnabled) { Hide(i); continue; }
                 view.rectTransform.position = art.rectTransform.position;
+                FitArtwork(view,art);
                 view.Sample(time, reducedMotion, reducedFlash);
             }
         }
 
         public void Clear() { for (int i = 0; i < _views.Length; i++) Hide(i); }
-        private void Hide(int index)
+        private void Hide(int index, bool animateExit = false)
         {
             var view = _views[index]; if (view == null || !view.gameObject.activeSelf) return;
+            if(animateExit && view.EndStatus())return;
             view.ClearStatus(); view.gameObject.SetActive(false);
         }
         private void OnDisable() => Clear();

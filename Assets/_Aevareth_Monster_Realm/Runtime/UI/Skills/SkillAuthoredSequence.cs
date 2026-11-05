@@ -17,6 +17,7 @@ namespace Aevareth.UI
             public Sprite[] Frames = Array.Empty<Sprite>();
             public Anchor Anchor;
             public Vector2 Offset;
+            public Vector2 Travel;
             public Vector2 Size = new Vector2(240, 240);
             [Range(0, 1)] public float Start, End = 1;
             public float FramesPerSecond = 12;
@@ -68,7 +69,8 @@ namespace Aevareth.UI
                 int frame = Mathf.FloorToInt((time - track.Start) * duration * track.FramesPerSecond);
                 frame = track.Loop ? frame % track.Frames.Length : Mathf.Min(frame, track.Frames.Length - 1);
                 track.Image.sprite = track.Frames[frame];
-                Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(track.Offset.x * direction, track.Offset.y);
+                Vector2 offset = track.Offset + track.Travel * age;
+                Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(offset.x * direction, offset.y);
                 var rect = track.Image.rectTransform;
                 rect.anchoredPosition = Local(point);
                 rect.sizeDelta = Vector2.Scale(track.Size, _rect.rect.size / new Vector2(1080, 1920));

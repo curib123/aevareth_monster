@@ -400,6 +400,7 @@ namespace Aevareth.UI
                     skillIndex, transaction, expectedTurn);
                 if (accepted && _battle.IsOver) ResolveResult();
                 if (accepted && _skillPanel != null) _skillPanel.Refresh();
+                if (accepted && _statusPresentation != null) _statusPresentation.PresentActivation(_battle,skill,false);
                 return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
             });
             float feedbackStart = -1;
@@ -970,9 +971,9 @@ namespace Aevareth.UI
                 if (_statusPresentation == null)
                     _statusPresentation = GetComponent<SkillStatusController>();
                 if(_statusPresentation==null){Debug.LogError("Battle requires its authored skill status controller.",this);return;}
-                _statusPresentation.Configure(_cinematicPlayer != null ? _cinematicPlayer.Catalog : null, _playerArt, _enemyArt);
-                // Atomic combat has already resolved both moves. Admit persistent effects only
-                // at the completed action boundary, together with the final health/status HUD.
+                _statusPresentation.Configure(_cinematicPlayer != null ? _cinematicPlayer.Catalog : null, _playerArt, _enemyArt, _stageLayout);
+                // Reconcile the completed atomic turn with the final HUD. Authored activations
+                // can already have revealed their own view at the confirmed activation marker.
                 _statusPresentation.Synchronize(_battle);
             }
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");

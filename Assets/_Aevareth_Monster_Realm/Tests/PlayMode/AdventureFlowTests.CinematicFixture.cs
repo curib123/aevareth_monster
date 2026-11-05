@@ -15,12 +15,14 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level)
+        private IEnumerator OpenAuthoredSkillBattle(string monsterId, string skillId, int level, int spent = 0, bool withCompanion = false)
         {
+            string companion=withCompanion?",\"flampio\"":string.Empty;
             File.WriteAllText(WorldPath, "{\"version\":14,\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"" + monsterId + "\"," +
-                "\"capturedMonsterIds\":[\"" + monsterId + "\"],\"equippedMonsterIds\":[\"" + monsterId + "\"]," +
+                "\"capturedMonsterIds\":[\"" + monsterId + "\""+companion+"],\"equippedMonsterIds\":[\"" + monsterId + "\""+companion+"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
-                "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\",\"\",\"\",\"\"]}]}");
+                "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\",\"\",\"\",\"\"]}]," +
+                "\"skillUses\":[{\"monsterId\":\""+monsterId+"\",\"skillId\":\""+skillId+"\",\"spent\":"+spent+"}]}");
 #if UNITY_EDITOR
             Debug.Log("CINEMATIC_QA: loading map definition");
             var map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
