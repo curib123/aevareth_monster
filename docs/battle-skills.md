@@ -108,6 +108,55 @@ eight-skill APK remains installed. Build logs and the stop record are retained
 with the native evidence above. Production settings were restored; a new
 build needs additional disk space.
 
+## Illustrated skill layers, 2026-11-06
+
+The same eight illustrated skills have three additional saved Image tracks per
+prefab. Dark, restrained contours separate their original artwork from the
+meadow; ivory, amber and cyan accents emphasize flight, contact and recovery.
+Grove Focus uses a quiet wreath and rising glint, Root Aegis a low earth ring
+and sap sparkle, and Thornbind a muted clasp accent. Offensive skills retain
+their distinct leaf, vine, seed and water silhouettes. Existing particle counts
+are unchanged; projectile emitters use the cast root as their custom simulation
+space so emitted particles remain behind as the projectile advances.
+
+`SkillAuthoredSequence.SpriteTrack` exposes independent stretch, rotation and
+colour gradients in the Inspector. Neutral defaults retain old tracks. Tint is
+sampled from the authored Image colour, rather than accumulated from the previous
+frame, and is restored on reset or disable. Reduced motion holds the new stretch
+and rotation channels at their starting values. Actor motion, the contact-only
+camera envelope, gameplay timing, audio and save authority remain unchanged.
+
+`Aevareth.Editor.SkillPresentationPolishAuthoring.EnhanceIllustratedLayers` is
+the explicit scoped batch operation. It preflights all eight prefabs before
+mutation and labels completed assets `aevareth-illustrated-skill-layers`.
+Labelled reruns preserve Inspector edits. All original tracks and sprite
+references remain. The retained shared `elemental-shapes.png` now uses Sprite
+import; its pixel data, GUID, fifteen slice identities, rectangles, sampling and
+compression settings are unchanged. No new texture or shader was added.
+
+`RepairIllustratedAccentPeaks` corrects the first generated contact envelopes
+that peaked too late. It changes only exact generated curves and records
+`aevareth-illustrated-accent-peak`, preserving custom expansion curves and later
+Inspector edits. Pre-contact buildup keeps its original timing.
+
+Fresh scoped Unity 6000.5.6f1 runs pass all 51 selected EditMode cases and all
+35 selected PlayMode cases. Coverage includes sprite tint restoration through
+real disable/re-enable callbacks, a deterministic particle-wake simulation,
+saved bindings, particle budgets, byte-identical authoring reruns, independent
+monster motion, cancellation and exactly-once combat transactions. The initial
+EditMode run exposed a slow Verdant Surge accent and an invalid EditMode
+expectation for a PlayMode-only disable callback; both are corrected, with the
+initial results retained. Native camera captures cover all eight skills from
+both sides. Evidence is under `Logs/SkillGraphicsPolish/20261106-065634/`, with
+the serialized preservation audit at
+`Logs/SkillGraphicsPolish/prefab-preservation-review.json`.
+
+This visual pass and the independent-movement fix are not installed on the
+phone. Android packaging remains blocked by low C: space (about 1.2 GiB after
+validation). Automatic approval rejected deletion of the three previously
+authorized generated cache/build folders, so manual cleanup is still pending.
+No further APK build was attempted and no app data or player saves were cleared.
+
 ## Grass skill device playtest
 
 Leaf Dart (2.6 seconds), Verdant Surge (4.2 seconds), and Seed Lance (3.1 seconds)
