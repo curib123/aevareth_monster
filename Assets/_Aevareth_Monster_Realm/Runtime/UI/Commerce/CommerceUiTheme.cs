@@ -10,7 +10,13 @@ namespace Aevareth.UI
         public Sprite[] MonsterSprites = new Sprite[0];
         public Rect[] MonsterVisibleRects = new Rect[0];
         public Rect VisibleBounds(Sprite sprite)
-        { for(int i=0;i<Mathf.Min(MonsterSprites.Length,MonsterVisibleRects.Length);i++)if(MonsterSprites[i]==sprite)return MonsterVisibleRects[i];return new Rect(0,0,1,1); }
+        { return TryVisibleBounds(sprite, out Rect rect) ? rect : new Rect(0,0,1,1); }
+        public bool TryVisibleBounds(Sprite sprite, out Rect rect)
+        {
+            for (int i = 0; i < Mathf.Min(MonsterSprites?.Length ?? 0, MonsterVisibleRects?.Length ?? 0); i++)
+                if (MonsterSprites[i] == sprite) { rect = MonsterVisibleRects[i]; return true; }
+            rect = default; return false;
+        }
         public Sprite[] Elements = new Sprite[10];
         public Sprite[] SkillRoles = new Sprite[0];
         public Sprite[] Dock = new Sprite[3];

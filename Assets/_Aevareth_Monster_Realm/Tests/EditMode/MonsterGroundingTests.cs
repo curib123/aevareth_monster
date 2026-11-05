@@ -23,7 +23,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(fit, Is.Not.Null);
                 var image = go.GetComponent<Image>();
                 Rect visible = new Rect(x,y,w,h); Vector2 ground = new Vector2(170,90);
-                fit.Invoke(null, new object[] { image, sprite, visible, ground, new Vector2(200,180) });
+                fit.Invoke(null, new object[] { image, sprite, visible, ground, new Vector2(200,180), MonsterSizeContext.Interface });
                 RectTransform rect = image.rectTransform;
                 rect.localScale = new Vector3(.98f,1.02f,1);
                 Vector2 feet = rect.TransformPoint(new Vector2((visible.center.x-rect.pivot.x)*rect.rect.width,

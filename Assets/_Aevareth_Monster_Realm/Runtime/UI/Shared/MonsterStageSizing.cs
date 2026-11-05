@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using Aevareth.Adventure;
+using UnityEngine;
+
+namespace Aevareth.UI
+{
+    public enum MonsterSizeContext { Interface, Card, Home, Detail, Sanctuary, Shop, Dialogue, Progression, Result, Identity, SkillCutIn, Battle, World }
+
+    /// <summary>Shared visual growth, independent of combat stats and texture padding.</summary>
+    [CreateAssetMenu(menuName = "Aevareth/UI/Monster Stage Sizing")]
+    public sealed class MonsterStageSizing : ScriptableObject
+    {
+        [Tooltip("Visible silhouette multipliers for stages one through five.")]
+        public float[] StageScales = { .5f, .67f, .85f, 1.1f, 1.4f };
+        [Tooltip("Reference bounds in course world units, before the stage multiplier.")]
+        public Vector2 WorldReferenceSize = new Vector2(2.5f, 2.5f);
+
+        [Serializable] public struct SpriteForm { public Sprite Sprite; public MonsterDefinition Monster; public int Stage; }
+        [Serializable] public struct FamilyAdjustment
+        {
+            public MonsterDefinition Monster;
+            [Range(.25f, 2f)] public float Scale;
+        }
+        [Serializable] public struct SpriteAdjustment
+        {
+            public Sprite Sprite;
+            public bool OverrideVisibleBounds;
+            public Rect VisibleBounds;
+            public bool OverrideGroundContact;
+            public Vector2 GroundContact;
+        }
+        [Serializable] public struct ContextSetting { public MonsterSizeContext Context; [Range(.1f, 1f)] public float Fill; }
+
+        [Tooltip("Explicitly baked by the monster author; no texture reads or catalog searches at runtime.")]
+        public SpriteForm[] Forms = Array.Empty<SpriteForm>();
+        [Tooltip("Whole-family tuning. Applied before the common stage ratio, so large forms never plateau at the slot limit.")]
+        public FamilyAdjustment[] FamilyAdjustments = Array.Empty<FamilyAdjustment>();
+        [Tooltip("Optional artist body bounds and natural ground contacts in normalized sprite coordinates. Original artwork stays unchanged.")]
+        public SpriteAdjustment[] SpriteAdjustments = Array.Empty<SpriteAdjustment>();
+        public ContextSetting[] Contexts = {
+            new ContextSetting { Context = MonsterSizeContext.Interface, Fill = .9f },
+            new ContextSetting { Context = MonsterSizeContext.Battle, Fill = .9f },
+            new ContextSetting { Context = MonsterSizeContext.World, Fill = .8f }
+        };
+        private Dictionary<Sprite, SpriteForm> _forms;
+        private Dictionary<MonsterDefinition, Vector2> _envelopes;
+        private CommerceUiTheme _theme;
+
+        public float ForStage(int stage) => StageScales != null && StageScales.Length > 0
+            && Positive(StageScales[Mathf.Clamp(stage - 1, 0, StageScales.Length - 1)])
+            ? Mathf.Clamp(StageScales[Mathf.Clamp(stage - 1, 0, StageScales.Length - 1)], .1f, 2f) : 1f;
+        public float MaximumScale
+        {
+            get
+            {
+                float largest = .1f;
+                for (int stage = 1; stage <= Mathf.Max(5, StageScales?.Length ?? 0); stage++) largest = Mathf.Max(largest, ForStage(stage));
+                return largest;
+            }
+        }
+        public Vector2 WorldSize(int stage) => WorldSize(null, stage);
+        public Vector2 WorldSize(MonsterDefinition monster, int stage) => WorldReferenceSize * ForStage(stage) * FamilyFill(monster, MonsterSizeContext.World);
+
+        public bool TryGetForm(Sprite sprite, out SpriteForm form)
+        {
+            EnsureLookup();
+            if (sprite != null && _forms.TryGetValue(sprite, out form)) return true;
+            form = default; return false;
+        }
+        public bool TryGetForm(Sprite sprite, out MonsterDefinition monster, out int stage)
+        {
+            bool found = TryGetForm(sprite, out SpriteForm form);
+            monster = form.Monster; stage = found ? form.Stage : 1; return found;
+        }
+
+        public Rect VisibleBounds(Sprite sprite, Rect fallback)
+        {
+            if (SpriteAdjustments != null)
+                foreach (var adjustment in SpriteAdjustments)
+                    if (adjustment.Sprite == sprite && adjustment.OverrideVisibleBounds && ValidRect(adjustment.VisibleBounds)) return adjustment.VisibleBounds;
+            if (_theme == null) _theme = CommerceUiTheme.Load();
+            if (sprite != null && TryGetForm(sprite, out _) && _theme != null && _theme.TryVisibleBounds(sprite, out Rect authored)) fallback = authored;
+            return ValidRect(fallback) ? fallback : new Rect(0, 0, 1, 1);
+        }
+
+        public Vector2 GroundContact(Sprite sprite, Rect visible)
+        {
+            if (SpriteAdjustments != null)
+                foreach (var adjustment in SpriteAdjustments)
+                    if (adjustment.Sprite == sprite && adjustment.OverrideGroundContact && UnitPoint(adjustment.GroundContact)) return adjustment.GroundContact;
+            return new Vector2(visible.center.x, visible.yMin);
+        }
+
+        /// <summary>Full image size in its authored slot. A family shares one framing envelope across every stage and facing.</summary>
+        public Vector2 FitSpriteSize(Sprite sprite, Rect fallback, Vector2 maximum, MonsterSizeContext context = MonsterSizeContext.Interface)
+        {
+            if (sprite == null || !Positive(maximum.x) || !Positive(maximum.y)) return Vector2.zero;
+            Rect visible = VisibleBounds(sprite, fallback);
+            Vector2 pixels = sprite.rect.size, body = Vector2.Scale(pixels, visible.size);
+            if (!TryGetForm(sprite, out SpriteForm form))
+                return pixels * Mathf.Min(maximum.x / body.x, maximum.y / body.y);
+            Vector2 envelope = Envelope(form.Monster);
+            float extent = Mathf.Min(maximum.x / envelope.x, maximum.y / envelope.y);
+            float stage = ForStage(form.Stage) / MaximumScale;
+            return pixels * (extent * stage * FamilyFill(form.Monster, context) / Mathf.Max(body.x, body.y));
+        }
+
+        private Vector2 Envelope(MonsterDefinition monster)
+        {
+            EnsureLookup();
+            if (_envelopes.TryGetValue(monster, out Vector2 cached)) return cached;
+            Vector2 size = Vector2.zero;
+            foreach (var form in _forms.Values)
+            {
+                if (form.Monster != monster) continue;
+                bool knownBounds = _theme != null && _theme.TryVisibleBounds(form.Sprite, out _);
+                if (SpriteAdjustments != null)
+                    foreach (var adjustment in SpriteAdjustments)
+                        if (adjustment.Sprite == form.Sprite && adjustment.OverrideVisibleBounds && ValidRect(adjustment.VisibleBounds)) knownBounds = true;
+                // New forms can supply caller bounds before the explicit bounds bake. Reserve
+                // both axes until those bounds are known for every form in the family.
+                if (!knownBounds) { size = Vector2.one; break; }
+                Vector2 body = Vector2.Scale(form.Sprite.rect.size, VisibleBounds(form.Sprite, new Rect(0, 0, 1, 1)).size);
+                size = Vector2.Max(size, body / Mathf.Max(body.x, body.y));
+            }
+            if (size.x <= 0 || size.y <= 0) size = Vector2.one;
+            _envelopes.Add(monster, size); return size;
+        }
+
+        private float FamilyFill(MonsterDefinition monster, MonsterSizeContext context)
+        {
+            float fill = context == MonsterSizeContext.World ? .8f : .9f;
+            if (Contexts != null)
+                foreach (var setting in Contexts) if (setting.Context == context && Positive(setting.Fill)) { fill = setting.Fill; break; }
+            float adjustment = 1f;
+            if (FamilyAdjustments != null)
+                foreach (var setting in FamilyAdjustments) if (setting.Monster == monster && Positive(setting.Scale)) { adjustment = setting.Scale; break; }
+            return Mathf.Clamp(fill * adjustment, .025f, 1f);
+        }
+
+        private void EnsureLookup()
+        {
+            if (_forms != null) return;
+            _forms = new Dictionary<Sprite, SpriteForm>(); _envelopes = new Dictionary<MonsterDefinition, Vector2>();
+            if (Forms == null) return;
+            foreach (var form in Forms)
+                if (form.Sprite != null && form.Monster != null && form.Stage > 0 && !_forms.ContainsKey(form.Sprite)) _forms.Add(form.Sprite, form);
+        }
+        public void InvalidateCache() { _forms = null; _envelopes = null; _theme = null; }
+        private void OnEnable() => InvalidateCache();
+        private void OnValidate() => InvalidateCache();
+
+        public bool IsValid(out string error)
+        {
+            error = null;
+            if (StageScales == null || StageScales.Length < 5) error = "Author at least five increasing stage sizes.";
+            else for (int i = 0; i < StageScales.Length; i++)
+                if (!Positive(StageScales[i]) || StageScales[i] < .1f || StageScales[i] > 2f || i > 0 && StageScales[i] <= StageScales[i - 1])
+                { error = "Stage sizes must be finite, increasing and between 0.1 and 2."; break; }
+            if (error != null) return false;
+            if (!Positive(WorldReferenceSize.x) || !Positive(WorldReferenceSize.y)) error = "World reference dimensions must be positive and finite.";
+            var sprites = new HashSet<Sprite>();
+            if (Forms == null || FamilyAdjustments == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
+            if (error != null) return false;
+            foreach (var form in Forms)
+                if (form.Sprite == null || form.Monster == null || form.Stage < 1 || form.Stage > StageScales.Length || !sprites.Add(form.Sprite))
+                { error = "Each sprite needs one valid family and stage."; return false; }
+            var families = new HashSet<MonsterDefinition>();
+            foreach (var adjustment in FamilyAdjustments)
+                if (adjustment.Monster == null || !Positive(adjustment.Scale) || !families.Add(adjustment.Monster))
+                { error = "Family adjustments need a unique family and positive finite scale."; return false; }
+            sprites.Clear();
+            foreach (var adjustment in SpriteAdjustments)
+                if (adjustment.Sprite == null || !sprites.Add(adjustment.Sprite) ||
+                    adjustment.OverrideVisibleBounds && !ValidRect(adjustment.VisibleBounds) ||
+                    adjustment.OverrideGroundContact && !UnitPoint(adjustment.GroundContact))
+                { error = "Body and ground overrides must use finite normalized sprite coordinates."; return false; }
+            var contexts = new HashSet<MonsterSizeContext>();
+            foreach (var setting in Contexts)
+                if (!Enum.IsDefined(typeof(MonsterSizeContext), setting.Context) || !Positive(setting.Fill) || setting.Fill > 1f || !contexts.Add(setting.Context))
+                { error = "Context fills must be unique, positive and no greater than one."; return false; }
+            return true;
+        }
+        private static bool Positive(float value) => value > 0f && !float.IsNaN(value) && !float.IsInfinity(value);
+        private static bool UnitPoint(Vector2 point) => !float.IsNaN(point.x) && !float.IsNaN(point.y) && point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
+        private static bool ValidRect(Rect rect) => Positive(rect.width) && Positive(rect.height) && UnitPoint(rect.min) && UnitPoint(rect.max);
+        public static MonsterStageSizing Load() => Resources.Load<MonsterStageSizing>("Aevareth/UI/MonsterStageSizing");
+    }
+}
