@@ -41,7 +41,13 @@ namespace Aevareth.UI
         private bool _battleRecoveryRequired;
         private int _lastNodeCommandFrame = -1;
         private bool _courseSetupPending;
-        private readonly Queue<DialogueLine> _platformerNotices = new Queue<DialogueLine>();
+        private sealed class PlatformerNotice
+        {
+            public DialogueLine Line;
+            public Sprite[] Icons;
+            public string[] Labels;
+        }
+        private readonly Queue<PlatformerNotice> _platformerNotices = new Queue<PlatformerNotice>();
         private Coroutine _platformerNoticeRoutine;
 
         public MapDefinition CurrentMap => _currentMap;
@@ -701,10 +707,15 @@ namespace Aevareth.UI
                 }
                 if (_storyDialogue.IsOpen) return;
                 _battleRecoveryRequired = false;
+                bool hiddenLegendary = WorldSession.HiddenLegendary(encounter.Node) != null;
+                string introduction = hiddenLegendary
+                    ? (string.IsNullOrWhiteSpace(encounter.Node.Dialogue) ? encounter.Enemy.DisplayName + " emerges from its hidden refuge." : encounter.Node.Dialogue) +
+                        "\nLower it to exactly 1 HP, then use a " + Elements.DisplayName(encounter.Enemy.Element) + " Prism to attempt capture. Defeat or capture ends this discovery."
+                    : "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
+                        ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,
                     Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
-                    Text = "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
-                        ". Prepare for battle or try to capture this companion." } },
+                    Text = introduction } },
                     () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
                 _session.RecordEncounterSeen();
                 return;
@@ -842,9 +853,15 @@ namespace Aevareth.UI
         }
 
         internal void QueuePlatformerNotice(string speaker, string text)
+            => EnqueuePlatformerNotice(new PlatformerNotice { Line = new DialogueLine { Speaker = speaker, Text = text } });
+
+        private void QueuePlatformerRewardNotice(string speaker, string text, Sprite[] icons, string[] labels)
+            => EnqueuePlatformerNotice(new PlatformerNotice { Line = new DialogueLine { Speaker = speaker, Text = text }, Icons = icons, Labels = labels });
+
+        private void EnqueuePlatformerNotice(PlatformerNotice notice)
         {
-            if (!IsPlatformerOpen || _storyDialogue == null || string.IsNullOrWhiteSpace(text)) return;
-            _platformerNotices.Enqueue(new DialogueLine { Speaker = speaker, Text = text });
+            if (!IsPlatformerOpen || _storyDialogue == null || string.IsNullOrWhiteSpace(notice.Line.Text)) return;
+            _platformerNotices.Enqueue(notice);
             if (_platformerNoticeRoutine == null && isActiveAndEnabled)
                 _platformerNoticeRoutine = StartCoroutine(PresentPlatformerNotices());
         }
@@ -855,7 +872,10 @@ namespace Aevareth.UI
             {
                 while (!IsPlatformerOpen || _storyDialogue == null || IsModalOpen || _trainerDialogueRoutine != null || _isLoading || IsTravelling)
                     yield return null;
-                _storyDialogue.Open(new[] { _platformerNotices.Dequeue() }, null);
+                var notice = _platformerNotices.Dequeue();
+                if (notice.Icons != null && notice.Icons.Length > 0)
+                    _storyDialogue.OpenRewards(notice.Line.Speaker, notice.Line.Text, notice.Icons, notice.Labels);
+                else _storyDialogue.Open(new[] { notice.Line }, null);
                 yield return null;
             }
             _platformerNoticeRoutine = null;

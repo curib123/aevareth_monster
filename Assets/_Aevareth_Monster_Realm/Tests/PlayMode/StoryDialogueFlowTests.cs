@@ -32,6 +32,23 @@ namespace Aevareth.Tests.PlayMode
         private static DialogueLine Line(string speaker, string text) => new DialogueLine { Speaker = speaker, Text = text };
         private static IEnumerator Ready() { yield return new WaitForSecondsRealtime(.14f); }
 
+        [UnityTest] public IEnumerator CompactRewardsShowAuthoredIconsAndCloseWithOneAcknowledgement()
+        {
+            var icon = Aevareth.Adventure.CommerceCatalog.Load().FindItem(Aevareth.Adventure.ItemIds.VitalDraught).Icon;
+            _view.OpenRewards("Hidden Cache", string.Join(" ", Enumerable.Repeat("Long receipt summary.", 90)), new[] { icon }, new[] { "×1\nVital Draught" });
+            yield return Ready();
+            Assert.That(_view.IsOpen, Is.True); Assert.That(_view.IsTyping, Is.False);
+            var field = typeof(StoryDialogueView).GetField("_rewardRoot", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var root = field.GetValue(_view) as GameObject;
+            Assert.That(root.activeInHierarchy, Is.True);
+            Assert.That(root.GetComponentsInChildren<Image>().Single().sprite, Is.SameAs(icon));
+            Assert.That(root.GetComponentsInChildren<Text>().Single().text, Is.EqualTo("×1\nVital Draught"));
+            _view.Advance(); Assert.That(_view.IsOpen, Is.False);
+            _view.Open(new[] { Line("Lira", "The journey continues.") }, null);
+            Assert.That(root.activeSelf, Is.False);
+            Assert.That(_view.CurrentText, Is.EqualTo("The journey continues."));
+        }
+
         [UnityTest] public IEnumerator ChangingSpeakersShowsEachCharactersOwnNameAndPortrait()
         {
             var catalog = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);

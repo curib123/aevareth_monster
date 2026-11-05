@@ -14,6 +14,7 @@ namespace Aevareth.UI
         [SerializeField] private string _locationId;
         [SerializeField] private string _alternativeLocationId;
         [SerializeField] private PlatformerTreasureChest _chest;
+        [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
         [SerializeField] private bool _onlyWhenAvailable;
         private bool _handled;
 
@@ -74,6 +75,8 @@ namespace Aevareth.UI
             if (entered)
             {
                 if (interaction) _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
+                if (interaction && _legendaryReveal != null &&
+                    _owner.HasCommittedPlatformerLegendaryEncounter(_worldId, _locationId)) _legendaryReveal.PlayDiscovery();
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
             else if (_chest == null && _respawn != null) _respawn.ReturnToCheckpoint();

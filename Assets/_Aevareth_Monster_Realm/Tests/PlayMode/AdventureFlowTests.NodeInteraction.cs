@@ -28,19 +28,26 @@ namespace Aevareth.Tests.PlayMode
             yield return ReachCourseLocation(chest);
             Assert.That(world.Progress.HasCompleted(map.Id, chest.Id), Is.True);
             int earned = world.Progress.Coins;
-            Assert.That(earned, Is.EqualTo(coins + chest.RewardCoins));
+            Assert.That(chest.RandomTreasureRewards, Is.Not.Null);
+            Assert.That(earned - coins, Is.InRange(chest.RandomTreasureRewards.MinimumCoins, chest.RandomTreasureRewards.MaximumCoins));
+            var claimedItems = world.Progress.Inventory.ToDictionary(item => item.Key, item => item.Value);
             var dialogue = SceneComponent<StoryDialogueView>();
             for (int i = 0; i < 10 && !dialogue.IsOpen; i++) yield return null;
             Assert.That(dialogue.IsOpen, Is.True);
-            Assert.That(dialogue.CurrentText, Does.Contain(chest.RewardCoins.ToString()));
+            Assert.That(dialogue.CurrentText, Does.Contain((earned - coins).ToString()));
+            var rewardRoot = typeof(StoryDialogueView).GetField("_rewardRoot", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(dialogue) as GameObject;
+            Assert.That(rewardRoot, Is.Not.Null); Assert.That(rewardRoot.activeInHierarchy, Is.True);
+            Assert.That(rewardRoot.GetComponentsInChildren<Image>().All(icon => icon.sprite != null), Is.True);
             dialogue.Close();
             yield return null;
             Assert.That(CurrentMapScreen().TryCollectPlatformerTreasure(chest.Id, out bool collected, out _, out _), Is.True);
             Assert.That(collected, Is.False);
             Assert.That(world.Progress.Coins, Is.EqualTo(earned));
+            CollectionAssert.AreEquivalent(claimedItems, world.Progress.Inventory);
             var restored = new Aevareth.Adventure.WorldSession(WorldPath);
             Assert.That(restored.Progress.HasCompleted(map.Id, chest.Id), Is.True);
             Assert.That(restored.Progress.Coins, Is.EqualTo(earned));
+            CollectionAssert.AreEquivalent(claimedItems, restored.Progress.Inventory);
         }
 
         [UnityTest] public IEnumerator AuthoredOptionalNodeRestoresItsCheckpointAndRetainsItsOneTimeReward()

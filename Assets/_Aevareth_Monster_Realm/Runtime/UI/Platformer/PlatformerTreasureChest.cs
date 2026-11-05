@@ -28,15 +28,19 @@ namespace Aevareth.UI
 
         internal bool TryOpen()
         {
-            if (_owner == null || !_owner.TryCollectPlatformerTreasure(_locationId, out bool collected,
-                    out string title, out string rewards))
+            if (_owner == null || !_owner.TryCollectPlatformerTreasureIcons(_locationId, out bool collected,
+                    out string title, out string rewards, out Sprite[] icons, out string[] labels))
                 return false;
             if (_animator != null)
             {
                 _animator.SetBool(Open, true);
                 if (!collected) _animator.Play("Opened", 0, 0f);
             }
-            if (collected) _owner.ShowPlatformerTreasureDialogue(title, rewards);
+            if (collected)
+            {
+                AevarethUiRuntime.PlayCue("sfx_world_treasure_open");
+                _owner.ShowPlatformerTreasureDialogue(title, rewards, icons, labels);
+            }
             return true;
         }
     }

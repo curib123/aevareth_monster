@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using System.Collections.Generic;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -347,8 +348,12 @@ namespace Aevareth.Tests.PlayMode
                         right.OnPointerUp(pointer);
                         Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True, character + " should open the chest on contact");
                         Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True);
-                        Assert.That(session.Progress.Coins, Is.EqualTo(75));
-                        Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
+                        var rewardTable = map.Nodes.Single(node => node.Id == "treasure-hollow").RandomTreasureRewards;
+                        Assert.That(rewardTable, Is.Not.Null);
+                        Assert.That(session.Progress.Coins, Is.InRange(rewardTable.MinimumCoins, rewardTable.MaximumCoins));
+                        int earnedCoins = session.Progress.Coins;
+                        var earnedInventory = session.Progress.Inventory.ToDictionary(item => item.Key, item => item.Value);
+                        Assert.That(earnedInventory.Values.Sum(), Is.EqualTo(rewardTable.ItemRolls));
                         yield return new WaitForSeconds(.8f);
                         var chestState = animator.GetCurrentAnimatorStateInfo(0);
                         Assert.That(chestState.IsName("Opened"), Is.True,
@@ -356,8 +361,8 @@ namespace Aevareth.Tests.PlayMode
                         course.SetActive(false); course.SetActive(true);
                         yield return null;
                         Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), Is.True);
-                        Assert.That(session.Progress.Coins, Is.EqualTo(75));
-                        Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1));
+                        Assert.That(session.Progress.Coins, Is.EqualTo(earnedCoins));
+                        CollectionAssert.AreEquivalent(earnedInventory, session.Progress.Inventory);
                     }
                     finally { Object.Destroy(course); Object.Destroy(ownerObject); }
                     yield return null;

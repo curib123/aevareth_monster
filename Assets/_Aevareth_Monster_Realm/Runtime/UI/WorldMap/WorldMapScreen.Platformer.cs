@@ -195,6 +195,17 @@ namespace Aevareth.UI
 
         public WorldProgress PlatformerProgress => _session?.Progress;
 
+        public bool HasCommittedPlatformerLegendaryEncounter(string worldId, string locationId)
+        {
+            var encounter = _session?.Encounter;
+            var legendary = WorldSession.HiddenLegendary(encounter?.Node);
+            return legendary != null && _currentMap != null && _currentMap.Id == worldId &&
+                ReferenceEquals(encounter.Map, _currentMap) && encounter.Node.Id == locationId &&
+                encounter.Enemy != null && encounter.Enemy.Id == legendary.Id &&
+                _session.Progress.HasSeenMonster(legendary.Id) &&
+                _session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(legendary.Id));
+        }
+
         public bool TryGetPlatformerActorState(string worldId, string locationId, out bool visible, out bool triggerNeeded)
         {
             visible = triggerNeeded = false;
@@ -203,12 +214,14 @@ namespace Aevareth.UI
             if (node == null) return false;
             var activity = _session.GetAdventureActivity(_currentMap, node);
             bool camp = activity?.Kind == AdventureKind.Camp;
+            bool treasure = node.Trigger == NodeTrigger.Treasure;
             bool available = _session.Progress.HasCompleted(worldId, node.Id) || _session.IsUnlocked(_currentMap, node);
-            visible = available && (camp || (node.Trigger == NodeTrigger.Wild
+            bool unfinished = ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node);
+            visible = available && (treasure || camp || (node.Trigger == NodeTrigger.Wild
                 ? _session.HasNodeEvent(_currentMap, node)
-                : ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node)));
+                : unfinished));
             triggerNeeded = camp || node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Portal ||
-                !_session.Progress.HasCompleted(worldId, node.Id) || visible;
+                !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
             return true;
         }
 
@@ -225,19 +238,20 @@ namespace Aevareth.UI
 
         /// <summary>Opens the existing treasure event and reports only rewards committed by its save transaction.</summary>
         public bool TryCollectPlatformerTreasure(string locationId, out bool collected, out string title, out string rewards)
+            => TryCollectPlatformerTreasureIcons(locationId, out collected, out title, out rewards, out _, out _);
+
+        internal bool TryCollectPlatformerTreasureIcons(string locationId, out bool collected, out string title,
+            out string rewards, out Sprite[] icons, out string[] labels)
         {
             collected = false;
             title = rewards = string.Empty;
+            icons = Array.Empty<Sprite>(); labels = Array.Empty<string>();
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null || node.Trigger != NodeTrigger.Treasure) return false;
             var before = _session.Progress;
             bool wasComplete = before.HasCompleted(_currentMap.Id, node.Id);
             int coins = before.Coins;
-            var grants = node.ChestItems ?? Array.Empty<ItemGrant>();
-            var previous = new int[grants.Length];
-            for (int i = 0; i < grants.Length; i++)
-                if (grants[i] != null) previous[i] = before.GetItemCount(grants[i].ItemId);
             if (!TryEnterPlatformerLocation(locationId) || !_session.Progress.HasCompleted(_currentMap.Id, node.Id))
                 return false;
             title = node.Title;
@@ -246,23 +260,32 @@ namespace Aevareth.UI
             var after = _session.Progress;
             var catalog = CommerceCatalog.Load();
             var lines = new List<string>();
+            var rewardIcons = new List<Sprite>(3);
+            var rewardLabels = new List<string>(3);
             int coinDelta = Math.Max(0, after.Coins - coins);
-            if (coinDelta > 0) lines.Add("+" + coinDelta + " coins");
-            for (int i = 0; i < grants.Length; i++)
+            if (coinDelta > 0)
             {
-                var grant = grants[i];
-                if (grant == null) continue;
-                int count = Math.Max(0, after.GetItemCount(grant.ItemId) - previous[i]);
-                if (count <= 0) continue;
-                lines.Add((catalog?.FindItem(grant.ItemId)?.DisplayName ?? grant.ItemId) + " \u00d7" + count);
+                lines.Add("+" + coinDelta + " coins");
+                rewardIcons.Add(CommerceUiTheme.Load()?.Coin); rewardLabels.Add("+" + coinDelta + "\nCoins");
             }
+            // The saved inventory delta is authoritative even when a random roll overflows into coins.
+            foreach (var inventory in after.Inventory)
+            {
+                int count = Math.Max(0, inventory.Value - before.GetItemCount(inventory.Key));
+                if (count <= 0) continue;
+                var item = catalog?.FindItem(inventory.Key);
+                string name = item?.DisplayName ?? inventory.Key;
+                lines.Add(name + " \u00d7" + count);
+                rewardIcons.Add(item?.Icon); rewardLabels.Add("\u00d7" + count + "\n" + name);
+            }
+            icons = rewardIcons.ToArray(); labels = rewardLabels.ToArray();
             rewards = lines.Count > 0 ? string.Join("\n", lines) : "Treasure collected.";
             return true;
         }
 
-        internal void ShowPlatformerTreasureDialogue(string title, string rewards)
+        internal void ShowPlatformerTreasureDialogue(string title, string rewards, Sprite[] icons, string[] labels)
         {
-            QueuePlatformerNotice(title, rewards);
+            QueuePlatformerRewardNotice(title, rewards, icons, labels);
         }
 
         /// <summary>Commits a reached platformer location and dispatches its existing adventure interaction.</summary>
@@ -307,6 +330,8 @@ namespace Aevareth.UI
                     ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node))
                 {
                     DispatchNode(node, arrived && node.Trigger != NodeTrigger.Portal && !wildEncounter);
+                    if (WorldSession.HiddenLegendary(node) != null &&
+                        !HasCommittedPlatformerLegendaryEncounter(_currentMap.Id, node.Id)) return false;
                     interaction = node.Trigger != NodeTrigger.None || activity != null;
                 }
                 return true;

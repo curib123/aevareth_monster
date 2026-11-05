@@ -18,6 +18,12 @@ namespace Aevareth.UI
         [SerializeField] private RawImage _backdrop;
         [SerializeField] private Text _speaker, _indicator, _error;
         [SerializeField] private TextMeshProUGUI _body;
+        [Header("Treasure rewards")]
+        [SerializeField] private GameObject _rewardRoot;
+        [SerializeField] private Image[] _rewardIcons = Array.Empty<Image>();
+        [SerializeField] private Text[] _rewardLabels = Array.Empty<Text>();
+        [SerializeField] private Vector2 _rewardPanelSize = new Vector2(780, 310);
+        private bool _showingRewards;
         [SerializeField, Min(1)] private float _charactersPerSecond = 42;
         [SerializeField, Min(0)] private float _transitionSeconds = .16f;
         [SerializeField, Min(0)] private float _inputInterval = .12f;
@@ -39,7 +45,7 @@ namespace Aevareth.UI
         private float _captureFadeAlpha;
         public bool IsOpen => _lines != null && isActiveAndEnabled;
         public bool CoversInput => IsOpen || Application.isPlaying && _closedFrame == Time.frameCount;
-        public bool IsTyping => IsOpen && _body.maxVisibleCharacters < _pageEnd;
+        public bool IsTyping => IsOpen && !_showingRewards && _body.maxVisibleCharacters < _pageEnd;
         public int LineIndex => _line;
         public int PageIndex => _page;
         public int PageCount => _body.textInfo.pageCount;
@@ -51,6 +57,7 @@ namespace Aevareth.UI
         public void Open(DialogueLine[] lines, Func<bool> completed, string player = "Traveler", string starter = "your first monster", Action cancelled = null)
         {
             if (lines == null || lines.Length == 0) throw new ArgumentException("A conversation requires at least one line.", nameof(lines));
+            SetRewardMode(false);
             if (_lines == null && EventSystem.current != null) _returnFocus = EventSystem.current.currentSelectedGameObject;
             CancelBackdropCapture();
             _version++; _closedFrame = -1; _lines = lines; _completed = completed; _cancelled = cancelled; _player = player; _starter = starter;
@@ -61,6 +68,51 @@ namespace Aevareth.UI
             ApplyLayout(); ShowLine();
             StartBackdropCapture(_version);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
+        }
+
+        /// <summary>Uses the existing modal and authored slots; rewards have already been saved by the caller.</summary>
+        public void OpenRewards(string title, string summary, Sprite[] icons, string[] labels)
+        {
+            // The receipt describes an already committed transaction. Preserve its complete text if
+            // a story bonus exceeds the compact layout or an older/customized prefab lacks sockets.
+            Open(new[] { new DialogueLine { Speaker = title, Text = summary } }, null);
+            if (!CanShowRewardIcons(icons, labels)) return;
+            for (int i = 0; i < _rewardIcons.Length; i++)
+            {
+                bool used = i < icons.Length;
+                _rewardIcons[i].transform.parent.gameObject.SetActive(used);
+                _rewardIcons[i].sprite = used ? icons[i] : null;
+                _rewardIcons[i].enabled = used && icons[i] != null;
+                if (i < _rewardLabels.Length) _rewardLabels[i].text = used ? labels[i] : string.Empty;
+            }
+            SetRewardMode(true); _portrait.enabled = false;
+            // Keep the authored chest opening visible behind this compact receipt.
+            CancelBackdropCapture();
+            _body.maxVisibleCharacters = int.MaxValue; _indicator.enabled = true;
+            ApplyLayout();
+        }
+
+        private bool CanShowRewardIcons(Sprite[] icons, string[] labels)
+        {
+            if (icons == null || labels == null || icons.Length == 0 || icons.Length != labels.Length ||
+                _rewardRoot == null || _rewardIcons == null || _rewardLabels == null ||
+                _rewardIcons.Length != _rewardLabels.Length || icons.Length > _rewardIcons.Length) return false;
+            for (int i = 0; i < _rewardIcons.Length; i++)
+            {
+                var icon = _rewardIcons[i]; var label = _rewardLabels[i];
+                if (icon == null || label == null || icon.transform.parent == null ||
+                    icon.transform.parent == _rewardRoot.transform || icon.transform.parent != label.transform.parent ||
+                    !icon.transform.IsChildOf(_rewardRoot.transform) || !label.transform.IsChildOf(_rewardRoot.transform)) return false;
+                if (i < icons.Length && (icons[i] == null || string.IsNullOrWhiteSpace(labels[i]))) return false;
+            }
+            return true;
+        }
+
+        private void SetRewardMode(bool show)
+        {
+            _showingRewards = show;
+            if (_rewardRoot != null) _rewardRoot.SetActive(show);
+            if (_body != null) _body.gameObject.SetActive(!show);
         }
 
         private void ShowLine()
@@ -93,7 +145,7 @@ namespace Aevareth.UI
             _lastFrame = Time.frameCount; _lastInput = Time.unscaledTime;
             if (IsTyping) { _body.maxVisibleCharacters = _pageEnd; _revealed = _pageEnd; return; }
             AevarethUiRuntime.PlayCue("sfx_world_dialogue_advance");
-            if (_page + 1 < _body.textInfo.pageCount) { _page++; BeginPage(); return; }
+            if (!_showingRewards && _page + 1 < _body.textInfo.pageCount) { _page++; BeginPage(); return; }
             if (_line + 1 < _lines.Length) { _line++; ShowLine(); return; }
             int version = _version; _finishing = true;
             try
@@ -113,7 +165,7 @@ namespace Aevareth.UI
         {
             if (_lines != null) _closedFrame = Time.frameCount;
             _version++; CancelBackdropCapture(); _lines = null; _completed = null; _cancelled = null; _pointer = int.MinValue;
-            gameObject.SetActive(false);
+            SetRewardMode(false); gameObject.SetActive(false);
             if (EventSystem.current != null && _returnFocus != null && _returnFocus.activeInHierarchy)
                 EventSystem.current.SetSelectedGameObject(_returnFocus);
             else if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject)
@@ -188,7 +240,9 @@ namespace Aevareth.UI
             bool wide = width > height;
             _panel.anchorMin = _panel.anchorMax = new Vector2(.5f, 0);
             _panel.pivot = new Vector2(.5f, 0);
-            _panel.sizeDelta = new Vector2(Mathf.Min(1500 * scale, width - 48 * scale), Mathf.Clamp(height * (wide ? .31f : .23f), 260 * scale, 410 * scale));
+            _panel.sizeDelta = _showingRewards
+                ? new Vector2(Mathf.Min(_rewardPanelSize.x * scale, width - 48 * scale), Mathf.Min(_rewardPanelSize.y * scale, height - 48 * scale))
+                : new Vector2(Mathf.Min(1500 * scale, width - 48 * scale), Mathf.Clamp(height * (wide ? .31f : .23f), 260 * scale, 410 * scale));
             _panelPosition = new Vector2(0, 24 * scale); _panel.anchoredPosition = _panelPosition;
             _portrait.rectTransform.anchorMin = _portrait.rectTransform.anchorMax = new Vector2(.5f, 0);
             _portrait.rectTransform.pivot = new Vector2(.5f, 0);
@@ -314,12 +368,13 @@ namespace Aevareth.UI
 
         private void ResumeBackdropCapture()
         {
-            if (IsOpen && !_paused && _focused && (_backdropFade == null || !_backdropFade.gameObject.activeSelf))
+            if (IsOpen && !_showingRewards && !_paused && _focused && (_backdropFade == null || !_backdropFade.gameObject.activeSelf))
                 StartBackdropCapture(_version);
         }
         protected override void OnDisable()
         {
             base.OnDisable(); _pointer = int.MinValue;
+            SetRewardMode(false);
             CancelBackdropCapture();
             if (_lines == null) return;
             // Interruption releases presentation without acknowledging story or save callbacks.
