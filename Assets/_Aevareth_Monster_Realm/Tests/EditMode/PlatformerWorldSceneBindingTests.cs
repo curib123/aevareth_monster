@@ -88,8 +88,11 @@ namespace Aevareth.Tests.EditMode
                     camera.aspect = 480f / 900f;
                     typeof(PlatformerCamera).GetField("_camera", flags).SetValue(follow, camera);
                     follow.SnapToTarget();
-                    var scenery = course.GetComponentsInChildren<SpriteRenderer>(true).Single(renderer => renderer.name == "World Distant Scenery");
-                    Assert.That(scenery.gameObject.scene, Is.EqualTo(scene), worldId + " must bind scenery in its own saved scene.");
+                    var scenery = course.GetComponentsInChildren<SpriteRenderer>(true).Where(renderer => renderer.name == "World Distant Scenery" ||
+                        renderer.transform.parent != null && renderer.transform.parent.name == "Far Parallax").ToArray();
+                    Assert.That(scenery, Is.Not.Empty, worldId + " must have its saved far scenery.");
+                    foreach (var tile in scenery)
+                        Assert.That(tile.gameObject.scene, Is.EqualTo(scene), worldId + " must bind scenery in its own saved scene.");
                     var parallax = course.GetComponent<PlatformerParallax>();
                     var parallaxFields = new SerializedObject(parallax);
                     Assert.That(parallaxFields.FindProperty("_camera").objectReferenceValue, Is.SameAs(camera.transform), worldId);
@@ -112,7 +115,8 @@ namespace Aevareth.Tests.EditMode
                     typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
                     Assert.That(camera.transform.position.x - startX, Is.GreaterThan(50f), worldId + " must exercise a distant saved checkpoint.");
                     float halfHeight = camera.orthographicSize, halfWidth = halfHeight * camera.aspect;
-                    var bounds = scenery.bounds;
+                    var bounds = scenery[0].bounds;
+                    foreach (var tile in scenery.Skip(1)) bounds.Encapsulate(tile.bounds);
                     Assert.That(bounds.min.x, Is.LessThanOrEqualTo(camera.transform.position.x - halfWidth + .01f), worldId + " background misses the left edge.");
                     Assert.That(bounds.max.x, Is.GreaterThanOrEqualTo(camera.transform.position.x + halfWidth - .01f), worldId + " background misses the right edge.");
                     Assert.That(bounds.min.y, Is.LessThanOrEqualTo(camera.transform.position.y - halfHeight + .01f), worldId + " background misses the lower edge.");

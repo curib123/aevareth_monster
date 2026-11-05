@@ -150,10 +150,10 @@ namespace Aevareth.Adventure
         {
             firstLevel=checkpoint.state.enemyLevel;
             if(node==null||!node.TryGetTrainerTeam(out var team,out _)||team.Length==0)return false;
-            // Preserve the already-checkpointed Verdant boss from before Oakwarden was authored.
-            if(team[0].Monster.Id!=checkpoint.enemyId && map!=null && map.Id=="verdant-reach" && node.Id=="guardian" &&
-                team.Length==1 && team[0].Monster.Id=="oakwarden" && checkpoint.enemyId=="tuskroot" &&
-                savedEnemy!=null && savedEnemy.Id=="tuskroot" && savedEnemy.Type==MonsterType.Common)
+            // Finish an already-checkpointed regional boss using its original species. Its canonical
+            // Ancient Guardian reward remains available on the next challenge; no save migration is needed.
+            if(team[0].Monster.Id!=checkpoint.enemyId && node.Id=="guardian" && team.Length==1 &&
+                savedEnemy!=null && savedEnemy.Id==checkpoint.enemyId && IsKnownLegacyGuardian(map,node,team[0].Monster,savedEnemy))
                 team=new[]{new TrainerTeamMember{Monster=savedEnemy,Level=MonsterGrowth.ClampLevel(node.Level)}};
             if(team[0].Monster.Id!=checkpoint.enemyId)return false;
             firstLevel=team[0].Level;
@@ -169,6 +169,26 @@ namespace Aevareth.Adventure
                     member.strategy!=(int)node.Strategy||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
             }
             return true;
+        }
+
+        private static bool IsKnownLegacyGuardian(MapDefinition map,MapNodeDefinition node,MonsterDefinition current,MonsterDefinition original)
+        {
+            if(map==null || node.Trigger!=NodeTrigger.Boss || current==null || original==null ||
+                current.Type!=MonsterType.AncientGuardian || original.Type!=MonsterType.Common)return false;
+            switch(map.Id)
+            {
+                case "verdant-reach":return current.Id=="oakwarden" && original.Id=="tuskroot";
+                case "tideglass-coast":return current.Id=="abysswarden" && original.Id=="tideclaw";
+                case "emberfall-peaks":return current.Id=="emberwarden" && original.Id=="pyrekit";
+                case "zephyr-heights":return current.Id=="galewarden" && original.Id=="zephmoth";
+                case "stormforge-reach":return current.Id=="stormwarden" && original.Id=="voltalet";
+                case "frostveil-expanse":return current.Id=="glacierwarden" && original.Id=="snowlet";
+                case "dawnspire-sanctuary":return current.Id=="dawnwarden" && original.Id=="prismwyr";
+                case "umbral-hollow":return current.Id=="duskwarden" && original.Id=="vesperbat";
+                case "venomfen-marsh":return current.Id=="thornwarden" && original.Id=="venslug";
+                case "astral-reverie":return current.Id=="mindwarden" && original.Id=="somni";
+                default:return false;
+            }
         }
     }
 }

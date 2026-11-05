@@ -17,7 +17,7 @@ namespace Aevareth.Editor
     public static class PlatformerCampaignPreview
     {
         private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
-        private const int Width = 480, Height = 900;
+        private const int Width = 540, Height = 960;
         private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
 
         [Serializable] private sealed class Shot
@@ -30,7 +30,7 @@ namespace Aevareth.Editor
         [Serializable] private sealed class Receipt
         {
             public string Evidence = "Native EditMode camera previews of saved course scenes and HUD; authored visibility, no gameplay progression, PlayMode, device or save verification.";
-            public string UnityVersion, TestSession, CapturedUtc;
+            public string UnityVersion, TestSession, CapturedUtc, SelectedWorld;
             public int Width = PlatformerCampaignPreview.Width, Height = PlatformerCampaignPreview.Height;
             public Shot[] Shots;
         }
@@ -42,7 +42,11 @@ namespace Aevareth.Editor
             string session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION");
             JourneySavePaths.ResolveDirectory(session);
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string[] worlds = SelectWorlds(Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD"));
+            string[] labels = SelectLabels(Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_LOCATIONS"));
+            string selectedWorld = worlds.Length == 1 ? worlds[0] : string.Empty;
             string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs/CampaignCompletion/Previews"));
+            if (!string.IsNullOrEmpty(selectedWorld)) output = Path.Combine(output, selectedWorld);
             Directory.CreateDirectory(output);
             var shots = new List<Shot>();
             var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
@@ -53,7 +57,7 @@ namespace Aevareth.Editor
                 var catalog = RealmAdventureCatalog.Load();
                 if (catalog == null || entries.arraySize != RealmAdventureContent.WorldIds.Length)
                     throw new InvalidOperationException("All ten authored campaign courses and their canonical story catalog are required.");
-                foreach (string worldId in RealmAdventureContent.WorldIds)
+                foreach (string worldId in worlds)
                 {
                     var matches = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex)
                         .Where(entry => (entry.FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id == worldId).ToArray();
@@ -62,22 +66,58 @@ namespace Aevareth.Editor
                     string scenePath = matches[0].FindPropertyRelative("ScenePath").stringValue;
                     if (!EditorBuildSettings.scenes.Any(scene => scene.enabled && scene.path == scenePath))
                         throw new InvalidOperationException("The registered course must be enabled in Build Settings: " + scenePath);
-                    var chapter = catalog.Chapters.Single(item => item.MapId == worldId);
-                    string middle = catalog.FindActivity(chapter.MainActivityIds[chapter.MainActivityIds.Length / 2]).NodeId;
-                    shots.Add(CaptureShot(map, scenePath, "arrival", "arrival", output));
-                    shots.Add(CaptureShot(map, scenePath, middle, "main", output));
+                    foreach (string label in labels)
+                        shots.Add(CaptureShot(map, scenePath, ResolveLocation(map, catalog, label), label, output));
                 }
                 // Repeat the first entry after the other renders so the receipt uses a warmed renderer.
-                var firstMap = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + RealmAdventureContent.WorldIds[0] + ".asset");
-                shots[0] = CaptureShot(firstMap, shots[0].ScenePath, "arrival", "arrival", output);
+                var firstMap = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worlds[0] + ".asset");
+                shots[0] = CaptureShot(firstMap, shots[0].ScenePath, shots[0].LocationId, labels[0], output);
             }
             finally { EditorSceneManager.ClosePreviewScene(atlas); }
             File.WriteAllText(Path.Combine(output, "receipt.json"), JsonUtility.ToJson(new Receipt
             {
                 UnityVersion = Application.unityVersion, TestSession = session,
-                CapturedUtc = DateTime.UtcNow.ToString("O"), Shots = shots.ToArray()
+                CapturedUtc = DateTime.UtcNow.ToString("O"), SelectedWorld = selectedWorld, Shots = shots.ToArray()
             }, true));
             Debug.Log("CAMPAIGN_PREVIEWS_CAPTURED: " + shots.Count + " native camera images at " + output);
+        }
+
+        private static string[] SelectWorlds(string requested)
+        {
+            if (string.IsNullOrWhiteSpace(requested)) return RealmAdventureContent.WorldIds;
+            string world = requested.Trim();
+            if (!RealmAdventureContent.WorldIds.Contains(world))
+                throw new InvalidOperationException("Select a canonical campaign world for preview capture: " + world);
+            return new[] { world };
+        }
+
+        private static string[] SelectLabels(string requested)
+        {
+            if (string.IsNullOrWhiteSpace(requested)) return new[] { "arrival", "main" };
+            var labels = requested.Split(new[] { ',', ';', ' ', '\r', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries)
+                .Distinct(StringComparer.Ordinal).ToArray();
+            if (labels.Length == 0 || labels.Any(label => label.Any(character =>
+                !(character >= 'a' && character <= 'z') && !(character >= '0' && character <= '9') && character != '-')))
+                throw new InvalidOperationException("Preview locations must be arrival, main, secret, guardian or authored location IDs.");
+            return labels;
+        }
+
+        private static string ResolveLocation(MapDefinition map, RealmAdventureCatalog catalog, string label)
+        {
+            string id = label;
+            if (label == "main")
+            {
+                var chapter = catalog.Chapters.Single(item => item.MapId == map.Id);
+                id = catalog.FindActivity(chapter.MainActivityIds[chapter.MainActivityIds.Length / 2])?.NodeId;
+            }
+            else if (label == "secret")
+                id = map.Nodes.FirstOrDefault(node => node.Trigger == NodeTrigger.Wild && node.Legendary &&
+                    (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.Legendary))?.Id;
+            else if (label == "guardian")
+                id = map.Nodes.SingleOrDefault(node => node.Trigger == NodeTrigger.Boss)?.Id;
+            if (string.IsNullOrEmpty(id) || !map.Nodes.Any(node => node.Id == id))
+                throw new InvalidOperationException("The requested preview location is not authored: " + map.Id + "/" + label);
+            return id;
         }
 
         private static Shot CaptureShot(MapDefinition map, string scenePath, string locationId, string label, string output)
@@ -108,6 +148,19 @@ namespace Aevareth.Editor
                 foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("OnEnable", PrivateInstance).Invoke(layer, null);
                 var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, locationId));
                 if (!point.RestoreCheckpoint()) throw new InvalidOperationException("The saved checkpoint could not restore: " + map.Id + "/" + locationId);
+                var presentation = course.GetComponent<PlatformerStoryPresentation>();
+                if (presentation != null)
+                {
+                    var actors = new SerializedObject(presentation).FindProperty("_actors");
+                    for (int i = 0; i < actors.arraySize; i++)
+                    {
+                        var actor = actors.GetArrayElementAtIndex(i);
+                        if (actor.FindPropertyRelative("WorldId").stringValue == map.Id &&
+                            (actor.FindPropertyRelative("LocationId").stringValue == locationId ||
+                             actor.FindPropertyRelative("AlternativeLocationId").stringValue == locationId))
+                            (actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject)?.SetActive(true);
+                    }
+                }
                 string imagePath = Path.Combine(output, map.Id + "-" + label + ".png");
                 StartupSceneBuilder.RenderPreview(canvas, camera, Width, Height, imagePath, () =>
                 {

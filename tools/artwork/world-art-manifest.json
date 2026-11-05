@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "style": "Aevareth painted fantasy anime; chibi course actors and matching detailed dialogue portraits",
+  "source_policy": "Original generated PNG bytes retained; Unity sprite regions extract the atlas without rewriting source images.",
+  "environment_layout": {
+    "columns": 1,
+    "rows": 3,
+    "names_top_to_bottom": [
+      "Far",
+      "Middle",
+      "Foreground"
+    ]
+  },
+  "kit_layout": {
+    "columns": 4,
+    "rows": 2,
+    "names_row_major": [
+      "Platform",
+      "Terrain",
+      "Landmark",
+      "Decoration",
+      "NpcChibi",
+      "TrainerChibi",
+      "NpcPortrait",
+      "TrainerPortrait"
+    ]
+  },
+  "cast_layout": {
+    "columns": 4,
+    "rows": 2,
+    "names_row_major": [
+      "SupportChibi1",
+      "SupportChibi2",
+      "SupportChibi3",
+      "SupportChibi4",
+      "SupportPortrait1",
+      "SupportPortrait2",
+      "SupportPortrait3",
+      "SupportPortrait4"
+    ]
+  },
+  "import": {
+    "max_size": 2048,
+    "pixels_per_unit": 100,
+    "android": "ASTC_6x6",
+    "mipmaps": false,
+    "readable": false,
+    "preserve_named_sprite_guids": true
+  },
+  "worlds": [
+    {
+      "id": "tideglass-coast",
+      "theme": "Pearl coast, coral grottoes, seashell lighthouses and tide pools",
+      "guide": "Mira, Tide Keeper",
+      "trainer": "Captain Neris",
+      "assets": [
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-environment.png",
+          "sha256": "ba54ad76e55fb5d644ff49055daaaaeafe9901664f2ca33250cbff01f3f7690d",
+          "generator": "image_gen",
+          "source": "exec-fd0ab02d-cf84-48de-a2a7-6fca445f4345.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-kit.png",
+          "sha256": "c3b438a871ced873ffa9212528b35ca40f835900b5af0524df46cc93c1ab574a",
+          "generator": "image_gen",
+          "source": "exec-a06ce64a-b749-439a-9e87-729c1310543b.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-cast.png",
+          "sha256": "9e8311f4c64789a198868439dcfb1ae4b50ca191360b26e8d768571b7c36d751",
+          "generator": "image_gen",
+          "source": "exec-cc0af8ec-96a1-430f-80ac-9e92e3e40c41.png"
+        },
+        {
+          "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-far.png",
+          "sha256": "dfbcf366425330d087c127ff569909e2cb38ebe84306fb3a0c9f1f5cd22d5b8d",
+          "generator": "image_gen",
+          "source": "exec-5d7e376c-adff-47e6-bf00-ffff884804c2.png"
+        }
+      ]
+    }
+  ],
+  "far_layout": {
+    "columns": 1,
+    "rows": 1,
+    "names": [
+      "Far"
+    ],
+    "purpose": "Full resolution portrait far layer; original atlas Far retained as source art"
+  }
+}

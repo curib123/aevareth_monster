@@ -11082,8 +11082,8 @@ MonoBehaviour:
         entrance diagram.
   - Key: activity/tideglass-coast-act-harbor-ledger-action/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A merchant argues that matching delivery and storage dates prove a theft
         happened in between. The two ledgers instead describe the same crates on
@@ -11096,8 +11096,8 @@ MonoBehaviour:
         cannot replace that evidence.'
   - Key: activity/tideglass-coast-act-harbor-ledger-action/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The customs clerk admits that a replacement stamp used a square for every
         crate. You preserve the mismatched seal so the error can be corrected without
@@ -11105,8 +11105,8 @@ MonoBehaviour:
         other community's right to be heard.
   - Key: activity/tideglass-coast-act-harbor-ledger-action/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The rescue crew shows an intact open-ring label under a later square
         stamp. Their supplies arrived, but an overwritten category kept them from
@@ -11114,8 +11114,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/tideglass-coast-act-harbor-ledger-approach/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'Harbor workers are blamed for an empty rescue store. A cargo ledger
         records every crate delivered, while the rescue keeper''s ledger records
@@ -11127,24 +11127,24 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/tideglass-coast-act-harbor-ledger-approach/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The customs clerk admits that a replacement stamp used a square for every
         crate. You preserve the mismatched seal so the error can be corrected without
         accusing the carriers.
   - Key: activity/tideglass-coast-act-harbor-ledger-approach/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The rescue crew shows an intact open-ring label under a later square
         stamp. Their supplies arrived, but an overwritten category kept them from
         being used.
   - Key: activity/tideglass-coast-act-harbor-ledger-balance/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The rescue store is open, but its new rule would exempt every merchant
         cart. How can the charter preserve emergency access without erasing the ordinary
@@ -11155,15 +11155,15 @@ MonoBehaviour:
         recorded clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-harbor-ledger-balance/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/tideglass-coast-act-harbor-ledger-balance/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The original seal belongs to the crate. Neither a whole-cart exemption
         nor a whole-cart tax follows that distinction. Return to the independent
@@ -11171,23 +11171,23 @@ MonoBehaviour:
         disappears for the next person who uses it.
   - Key: activity/tideglass-coast-act-harbor-ledger-balance/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The original seal belongs to the crate. Neither a whole-cart exemption
         nor a whole-cart tax follows that distinction.
   - Key: activity/tideglass-coast-act-harbor-ledger-balance/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Classify each crate by its purpose, not its shared cart. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/tideglass-coast-act-harbor-ledger-conclusion/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The rescue store can serve the harbor again. Decide whether customs and
         rescuers should sign one corrected ledger or keep paired ledgers with an
@@ -11196,24 +11196,24 @@ MonoBehaviour:
         leaves.
   - Key: activity/tideglass-coast-act-harbor-ledger-conclusion/response/paired
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Preserve an accessible appeal beside the release board. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/tideglass-coast-act-harbor-ledger-conclusion/response/public
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The supplies were delayed by classification, not stolen. Classify each
         crate by its purpose, not its shared cart. The community preserves the complete
         evidence and its chosen public resolution.
   - Key: activity/tideglass-coast-act-harbor-ledger-dispute/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A merchant argues that matching delivery and storage dates prove a theft
         happened in between. The two ledgers instead describe the same crates on
@@ -11224,16 +11224,16 @@ MonoBehaviour:
         to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-harbor-ledger-dispute/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/tideglass-coast-act-harbor-ledger-dispute/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Find the physical crates and compare their seals. A gap in access is
         not evidence that a carrier removed them. Compare the original witness with
@@ -11241,23 +11241,23 @@ MonoBehaviour:
         preserved in the act's earlier journal entries.
   - Key: activity/tideglass-coast-act-harbor-ledger-dispute/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Find the physical crates and compare their seals. A gap in access is
         not evidence that a carrier removed them.
   - Key: activity/tideglass-coast-act-harbor-ledger-dispute/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The supplies were delayed by classification, not stolen. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/tideglass-coast-act-harbor-ledger-extension-1/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: An older clerk's annotation records an appeal route for wrongly stamped
         goods. Its existence means the charter expected mistakes to be corrected
@@ -11265,8 +11265,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/tideglass-coast-act-harbor-ledger-extension-1/response/inspect
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'An older clerk''s annotation records an appeal route for wrongly stamped
         goods. Its existence means the charter expected mistakes to be corrected
@@ -11274,8 +11274,8 @@ MonoBehaviour:
         beside the release board.'
   - Key: activity/tideglass-coast-act-harbor-ledger-mechanism/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The store''s release board asks which seal controls emergency supplies.
         Apply the original harbor charter rather than the most recent stamp layered
@@ -11286,15 +11286,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-harbor-ledger-mechanism/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/tideglass-coast-act-harbor-ledger-mechanism/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The square classifies ordinary cargo. A later stamp cannot remove the
         emergency purpose recorded underneath. The independent record remains available.
@@ -11302,31 +11302,31 @@ MonoBehaviour:
         cannot supply missing evidence.
   - Key: activity/tideglass-coast-act-harbor-ledger-mechanism/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The square classifies ordinary cargo. A later stamp cannot remove the
         emergency purpose recorded underneath.
   - Key: activity/tideglass-coast-act-harbor-ledger-mechanism/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Honor the open-ring emergency passage. The mechanism now follows the
         recorded condition; a keeper's practical trial can test that it remains safe
         under pressure.
   - Key: activity/tideglass-coast-act-harbor-ledger-record/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The old harbor charter uses an open ring for emergency passage and a
         square for taxable cargo. A rescue crate bears the ring even when it travels
         on the same cart as ordinary goods.
   - Key: activity/tideglass-coast-act-harbor-ledger-record/response/inspect
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The old harbor charter uses an open ring for emergency passage and a
         square for taxable cargo. A rescue crate bears the ring even when it travels
@@ -11334,46 +11334,46 @@ MonoBehaviour:
         in your journal for the mechanisms ahead.
   - Key: activity/tideglass-coast-act-harbor-ledger-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-act-harbor-ledger-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-act-harbor-ledger-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-act-harbor-ledger-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-act-harbor-ledger-witness/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Harbor workers are blamed for an empty rescue store. A cargo ledger records
         every crate delivered, while the rescue keeper's ledger records the same
         crates waiting behind a locked customs door.
   - Key: activity/tideglass-coast-act-harbor-ledger-witness/response/listen
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Harbor workers are blamed for an empty rescue store. A cargo ledger records
         every crate delivered, while the rescue keeper's ledger records the same
@@ -11381,8 +11381,8 @@ MonoBehaviour:
         its source; compare it with the independent record before deciding the case.
   - Key: activity/tideglass-coast-act-reef-air-action/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A ceremonial caretaker says uncovering the vent insults the harbor''s
         history. The original builder''s sketch shows that the vent, not its later
@@ -11395,8 +11395,8 @@ MonoBehaviour:
         companion cannot replace that evidence.'
   - Key: activity/tideglass-coast-act-reef-air-action/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Beneath the shell you find a working vent covered for a ceremony. Its
         keeper agrees to preserve the ceremony elsewhere so the stair can breathe.
@@ -11404,8 +11404,8 @@ MonoBehaviour:
         to be heard.
   - Key: activity/tideglass-coast-act-reef-air-action/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The drain's pressure marks match the diver's sketch. Its shore keeper
         offers a removable guide that prevents the dotted control being mistaken
@@ -11413,8 +11413,8 @@ MonoBehaviour:
         community's right to be heard.
   - Key: activity/tideglass-coast-act-reef-air-approach/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A reef stair is called cursed because travelers hear it gasp. A diver
         points out that its air chambers were built to breathe through two vents,
@@ -11426,23 +11426,23 @@ MonoBehaviour:
         determines the assistance you can later use.'
   - Key: activity/tideglass-coast-act-reef-air-approach/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Beneath the shell you find a working vent covered for a ceremony. Its
         keeper agrees to preserve the ceremony elsewhere so the stair can breathe.
   - Key: activity/tideglass-coast-act-reef-air-approach/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The drain's pressure marks match the diver's sketch. Its shore keeper
         offers a removable guide that prevents the dotted control being mistaken
         for the air vent.
   - Key: activity/tideglass-coast-act-reef-air-balance/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The stair now breathes safely, but saltwater still reaches one step.
         Which route should remain open while the drain is inspected from the shore?
@@ -11453,15 +11453,15 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/tideglass-coast-act-reef-air-balance/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/tideglass-coast-act-reef-air-balance/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The sketch's pressure rule remains true after the first release. Closing
         the vent would recreate the hidden danger. Return to the independent record's
@@ -11469,23 +11469,23 @@ MonoBehaviour:
         for the next person who uses it.
   - Key: activity/tideglass-coast-act-reef-air-balance/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The sketch's pressure rule remains true after the first release. Closing
         the vent would recreate the hidden danger.
   - Key: activity/tideglass-coast-act-reef-air-balance/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Keep the upper air vent open throughout the inspection. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/tideglass-coast-act-reef-air-conclusion/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The breathing stair becomes a safe reef route. Decide whether its maintenance
         lesson should be taught by divers or jointly by divers and ceremonial caretakers.
@@ -11493,23 +11493,23 @@ MonoBehaviour:
         choose who will carry that work after your party leaves.
   - Key: activity/tideglass-coast-act-reef-air-conclusion/response/paired
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Use a shore observer and a vent keeper together. Two independently held
         records preserve both the repair and the right to question how it is maintained.
   - Key: activity/tideglass-coast-act-reef-air-conclusion/response/public
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Preserving the stair requires preserving its breathing function. Keep
         the upper air vent open throughout the inspection. The community preserves
         the complete evidence and its chosen public resolution.
   - Key: activity/tideglass-coast-act-reef-air-dispute/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A ceremonial caretaker says uncovering the vent insults the harbor''s
         history. The original builder''s sketch shows that the vent, not its later
@@ -11520,16 +11520,16 @@ MonoBehaviour:
         reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-reef-air-dispute/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/tideglass-coast-act-reef-air-dispute/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: History includes a structure's working purpose. The decorative shell
         can be respected without sealing the air passage. Compare the original witness
@@ -11537,23 +11537,23 @@ MonoBehaviour:
         are preserved in the act's earlier journal entries.
   - Key: activity/tideglass-coast-act-reef-air-dispute/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: History includes a structure's working purpose. The decorative shell
         can be respected without sealing the air passage.
   - Key: activity/tideglass-coast-act-reef-air-dispute/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Preserving the stair requires preserving its breathing function. The
         hearing must now respond to what the evidence establishes instead of repeating
         the original accusation.
   - Key: activity/tideglass-coast-act-reef-air-extension-1/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A tidekeeper's maintenance note pairs each vent inspection with a shore
         observer. One person must see the water while the other operates the controls.
@@ -11561,8 +11561,8 @@ MonoBehaviour:
         inspect it before the final hearing.
   - Key: activity/tideglass-coast-act-reef-air-extension-1/response/inspect
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A tidekeeper''s maintenance note pairs each vent inspection with a shore
         observer. One person must see the water while the other operates the controls.
@@ -11570,8 +11570,8 @@ MonoBehaviour:
         together.'
   - Key: activity/tideglass-coast-act-reef-air-mechanism/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The reef board exposes a hollow-circle control and a dotted control.
         Use the diver''s pressure sketch to release the trapped air before draining
@@ -11582,15 +11582,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-reef-air-mechanism/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/tideglass-coast-act-reef-air-mechanism/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A filled dot means water drainage. Starting there creates the pressure
         change the breathing vent was built to prevent. The independent record remains
@@ -11598,31 +11598,31 @@ MonoBehaviour:
         mechanism cannot supply missing evidence.
   - Key: activity/tideglass-coast-act-reef-air-mechanism/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A filled dot means water drainage. Starting there creates the pressure
         change the breathing vent was built to prevent.
   - Key: activity/tideglass-coast-act-reef-air-mechanism/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Open the hollow-circle air vent before the dotted drain. The mechanism
         now follows the recorded condition; a keeper's practical trial can test that
         it remains safe under pressure.
   - Key: activity/tideglass-coast-act-reef-air-record/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver's sketch marks the upper vent with a hollow circle and the
         drain with a filled dot. Opening the hollow-circle vent before the dotted
         drain releases trapped air without pulling water onto the stair.
   - Key: activity/tideglass-coast-act-reef-air-record/response/inspect
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver's sketch marks the upper vent with a hollow circle and the
         drain with a filled dot. Opening the hollow-circle vent before the dotted
@@ -11630,46 +11630,46 @@ MonoBehaviour:
         and conditions remain available in your journal for the mechanisms ahead.
   - Key: activity/tideglass-coast-act-reef-air-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-act-reef-air-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-act-reef-air-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-act-reef-air-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-act-reef-air-witness/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A reef stair is called cursed because travelers hear it gasp. A diver
         points out that its air chambers were built to breathe through two vents,
         and one vent is now hidden under a decorative shell.
   - Key: activity/tideglass-coast-act-reef-air-witness/response/listen
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A reef stair is called cursed because travelers hear it gasp. A diver
         points out that its air chambers were built to breathe through two vents,
@@ -11678,8 +11678,8 @@ MonoBehaviour:
         case.
   - Key: activity/tideglass-coast-act-wreck-voices-action/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The monument treats a high lamp as proof that help was sent. The crew''s
         repeated slate request and the fixed balcony bracket contradict that account.
@@ -11691,8 +11691,8 @@ MonoBehaviour:
         title or a stronger companion cannot replace that evidence.'
   - Key: activity/tideglass-coast-act-wreck-voices-action/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The crew slates repeat the rescue request with three different hands.
         Their agreement gives the lower hold a voice the monument omitted. You put
@@ -11700,8 +11700,8 @@ MonoBehaviour:
         heard.
   - Key: activity/tideglass-coast-act-wreck-voices-action/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The balcony mechanism was fixed at trading height during a public festival.
         Its bracket explains why an answered signal could still be invisible to the
@@ -11709,8 +11709,8 @@ MonoBehaviour:
         right to be heard.
   - Key: activity/tideglass-coast-act-wreck-voices-approach/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A captain''s monument says the wreck''s crew ignored orders. In the
         lower hold you find a signal slate asking the harbor to keep its rescue light
@@ -11722,23 +11722,23 @@ MonoBehaviour:
         the assistance you can later use.'
   - Key: activity/tideglass-coast-act-wreck-voices-approach/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The crew slates repeat the rescue request with three different hands.
         Their agreement gives the lower hold a voice the monument omitted.
   - Key: activity/tideglass-coast-act-wreck-voices-approach/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The balcony mechanism was fixed at trading height during a public festival.
         Its bracket explains why an answered signal could still be invisible to the
         crew.
   - Key: activity/tideglass-coast-act-wreck-voices-balance/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The harbor can preserve the captain''s monument or record the crew without
         erasing the ship''s history. Which evidence must remain visible in either
@@ -11749,15 +11749,15 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-wreck-voices-balance/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Return to the independent record's full conditions. A repaired opening
         is incomplete if its protection disappears for the next person who uses it.
   - Key: activity/tideglass-coast-act-wreck-voices-balance/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A fair account can preserve the monument while making its missing evidence
         inspectable. Silence would repeat the original omission. Return to the independent
@@ -11765,23 +11765,23 @@ MonoBehaviour:
         disappears for the next person who uses it.
   - Key: activity/tideglass-coast-act-wreck-voices-balance/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A fair account can preserve the monument while making its missing evidence
         inspectable. Silence would repeat the original omission.
   - Key: activity/tideglass-coast-act-wreck-voices-balance/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Keep the crew's request beside the signal mechanism's failure. The practical
         protection remains in place after the first success; a second keeper can
         now test your response to a changed tactical pattern.
   - Key: activity/tideglass-coast-act-wreck-voices-conclusion/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The wreck now carries a fuller history toward the beacon. Decide whether
         its recovered crew names belong on the harbor monument or on a new crew-led
@@ -11790,24 +11790,24 @@ MonoBehaviour:
         after your party leaves.
   - Key: activity/tideglass-coast-act-wreck-voices-conclusion/response/paired
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Treat the repair note as a witness to the failed rescue. Two independently
         held records preserve both the repair and the right to question how it is
         maintained.
   - Key: activity/tideglass-coast-act-wreck-voices-conclusion/response/public
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: An answer can fail if it cannot reach the people calling. Keep the crew's
         request beside the signal mechanism's failure. The community preserves the
         complete evidence and its chosen public resolution.
   - Key: activity/tideglass-coast-act-wreck-voices-dispute/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The monument treats a high lamp as proof that help was sent. The crew''s
         repeated slate request and the fixed balcony bracket contradict that account.
@@ -11818,16 +11818,16 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/tideglass-coast-act-wreck-voices-dispute/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Compare the original witness with the independent record, not merely
         the most confident accusation. Both are preserved in the act's earlier journal
         entries.
   - Key: activity/tideglass-coast-act-wreck-voices-dispute/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The existence of light does not establish a visible rescue signal. Compare
         its height with the crew's request. Compare the original witness with the
@@ -11835,23 +11835,23 @@ MonoBehaviour:
         in the act's earlier journal entries.
   - Key: activity/tideglass-coast-act-wreck-voices-dispute/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The existence of light does not establish a visible rescue signal. Compare
         its height with the crew's request.
   - Key: activity/tideglass-coast-act-wreck-voices-dispute/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: An answer can fail if it cannot reach the people calling. The hearing
         must now respond to what the evidence establishes instead of repeating the
         original accusation.
   - Key: activity/tideglass-coast-act-wreck-voices-extension-1/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A final slate records a shore apprentice who tried to move the fixed
         bracket. The apprentice's testimony was filed as a repair note rather than
@@ -11859,8 +11859,8 @@ MonoBehaviour:
         must be preserved; inspect it before the final hearing.
   - Key: activity/tideglass-coast-act-wreck-voices-extension-1/response/inspect
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'A final slate records a shore apprentice who tried to move the fixed
         bracket. The apprentice''s testimony was filed as a repair note rather than
@@ -11868,8 +11868,8 @@ MonoBehaviour:
         note as a witness to the failed rescue.'
   - Key: activity/tideglass-coast-act-wreck-voices-mechanism/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The wreck''s surviving lamp mechanism offers trading height and rescue
         height. Use the signal book to restore the answer the crew needed rather
@@ -11880,15 +11880,15 @@ MonoBehaviour:
         safe to reset. Review the recorded clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-act-wreck-voices-mechanism/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The independent record remains available. Its rule must fit the witness's
         actual conditions; forcing the mechanism cannot supply missing evidence.
   - Key: activity/tideglass-coast-act-wreck-voices-mechanism/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Height is a function, not a measure of importance. The rescue instruction
         explicitly keeps its light below the fog. The independent record remains
@@ -11896,31 +11896,31 @@ MonoBehaviour:
         mechanism cannot supply missing evidence.
   - Key: activity/tideglass-coast-act-wreck-voices-mechanism/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Height is a function, not a measure of importance. The rescue instruction
         explicitly keeps its light below the fog.
   - Key: activity/tideglass-coast-act-wreck-voices-mechanism/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Lower the lamp to the rescue position and clear the return channel. The
         mechanism now follows the recorded condition; a keeper's practical trial
         can test that it remains safe under pressure.
   - Key: activity/tideglass-coast-act-wreck-voices-record/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The ship's signal book distinguishes a high trading lamp from a low rescue
         lamp. Its final intact instruction says to answer a rescue call with the
         low lamp and leave the return channel clear.
   - Key: activity/tideglass-coast-act-wreck-voices-record/response/inspect
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The ship's signal book distinguishes a high trading lamp from a low rescue
         lamp. Its final intact instruction says to answer a rescue call with the
@@ -11928,46 +11928,46 @@ MonoBehaviour:
         available in your journal for the mechanisms ahead.
   - Key: activity/tideglass-coast-act-wreck-voices-trial-a-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-act-wreck-voices-trial-a-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-act-wreck-voices-trial-b-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-act-wreck-voices-trial-b-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-act-wreck-voices-witness/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A captain's monument says the wreck's crew ignored orders. In the lower
         hold you find a signal slate asking the harbor to keep its rescue light low,
         where the fog could not hide it.
   - Key: activity/tideglass-coast-act-wreck-voices-witness/response/listen
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A captain's monument says the wreck's crew ignored orders. In the lower
         hold you find a signal slate asking the harbor to keep its rescue light low,
@@ -11975,143 +11975,143 @@ MonoBehaviour:
         compare it with the independent record before deciding the case.
   - Key: activity/tideglass-coast-camp-guardian/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-guardian/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-camp-rival/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-rival/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-camp-sentinel/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-sentinel/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-camp-sparring/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-sparring/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-camp-wild-canopy/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-wild-canopy/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-camp-wild-meadow/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-wild-meadow/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-camp-wild-ruins/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-camp-wild-ruins/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-champion-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-champion-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-convoy-current-evidence/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A stranded convoy's chart shows ribbonweed bending inland and foam circling
         the exposed rocks. The sheltered channel runs beside the ribbonweed.
   - Key: activity/tideglass-coast-convoy-current-evidence/response/preserve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A stranded convoy's chart shows ribbonweed bending inland and foam circling
         the exposed rocks. The sheltered channel runs beside the ribbonweed. This
         observation is now recorded for the investigation.
   - Key: activity/tideglass-coast-convoy-current-mechanism/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'Which route shelters the convoy from the circular current?
 
@@ -12121,37 +12121,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/tideglass-coast-convoy-current-mechanism/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/tideglass-coast-convoy-current-mechanism/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The foam circles the hazard. Follow the weed's direction rather than
         the brightest water. Compare the recorded observation with the claim. You
         may review the evidence and try again without losing an item or reward.
   - Key: activity/tideglass-coast-convoy-current-mechanism/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The foam circles the hazard. Follow the weed's direction rather than
         the brightest water.
   - Key: activity/tideglass-coast-convoy-current-mechanism/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Take the ribbonweed channel. The evidence supports this route; the investigation
         can reach a resolution.
   - Key: activity/tideglass-coast-convoy-current-resolution/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -12166,37 +12166,37 @@ MonoBehaviour:
         route.'
   - Key: activity/tideglass-coast-convoy-current-resolution/response/community
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Guide the convoy personally; the harbor names the channel for its rescued
         crew.
   - Key: activity/tideglass-coast-convoy-current-resolution/response/custodians
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Give the pilot the chart and organize shore signals; the convoy records
         a repeatable safe route.
   - Key: activity/tideglass-coast-diver-salvage-evidence/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A wreck bell carries a family seal on its rim and a harbor rescue mark
         inside. Its salvage record lists the diver as finder, not owner.
   - Key: activity/tideglass-coast-diver-salvage-evidence/response/preserve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A wreck bell carries a family seal on its rim and a harbor rescue mark
         inside. Its salvage record lists the diver as finder, not owner. This observation
         is now recorded for the investigation.
   - Key: activity/tideglass-coast-diver-salvage-mechanism/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'Who must be heard before deciding where the recovered bell belongs?
 
@@ -12206,37 +12206,37 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/tideglass-coast-diver-salvage-mechanism/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/tideglass-coast-diver-salvage-mechanism/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Finding an object and remembering its purpose are different kinds of
         claim. Compare the recorded observation with the claim. You may review the
         evidence and try again without losing an item or reward.
   - Key: activity/tideglass-coast-diver-salvage-mechanism/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Finding an object and remembering its purpose are different kinds of
         claim.
   - Key: activity/tideglass-coast-diver-salvage-mechanism/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Hear the sealed family and rescue crew. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/tideglass-coast-diver-salvage-resolution/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -12250,52 +12250,52 @@ MonoBehaviour:
         at the public rescue pier with the family''s name and consent recorded.'
   - Key: activity/tideglass-coast-diver-salvage-resolution/response/community
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Return the bell to the family with a copy of its rescue history for the
         harbor.
   - Key: activity/tideglass-coast-diver-salvage-resolution/response/custodians
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Place the bell at the public rescue pier with the family's name and consent
         recorded.
   - Key: activity/tideglass-coast-elite-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-elite-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-legendary-camp/prompt
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A sheltered camp is open beside the next challenge. Rest freely to restore
         every owned companion's HP and actual configured skill uses. You may return
         whenever you need; no clock, currency or purchase controls this shelter.
   - Key: activity/tideglass-coast-legendary-camp/response/rest
     Lines:
-    - Speaker: A Lantern Road Tender
-      Portrait: {fileID: 0}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every owned companion can recover here. Continue when you choose; the
         road asks for no waiting.
   - Key: activity/tideglass-coast-legendary-invitation/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'Two beacon lenses face sea and forest, while a third faces the empty
         sky. The pearl''s song answers root and wave. Which pair must face one another?
@@ -12306,60 +12306,60 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/tideglass-coast-legendary-invitation/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The guardian responds to the realm's promise, not possession of a rare
         object. Review the trace and try another invitation.
   - Key: activity/tideglass-coast-legendary-invitation/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The sky lens records weather. The restored bond is between root and wave.
         The guardian responds to the realm's promise, not possession of a rare object.
         Review the trace and try another invitation.
   - Key: activity/tideglass-coast-legendary-invitation/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The sky lens records weather. The restored bond is between root and wave.
   - Key: activity/tideglass-coast-legendary-invitation/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The hidden guardian accepts the invitation. Its refuge is now discoverable.
         Any Prism can succeed; lowering HP and choosing an effective element improve
         the visible chance.
   - Key: activity/tideglass-coast-legendary-resolution/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The hidden guardian has accepted a bond. Record what its investigation
         taught the realm; its existing species identity and every previously trained
         companion remain intact.
   - Key: activity/tideglass-coast-legendary-resolution/response/record
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Tideglass Coast adds a living witness to its restored promise. The guardian's
         refuge remains part of the realm, not a prize removed from its history.
   - Key: activity/tideglass-coast-legendary-trace/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: After the Concord Homecoming, unfamiliar tracks appear beside the evidence
         of The Harbor That Remembers. Trace the promise your journey restored, or
         inspect the keeper's surviving records if this road predates your new journal.
   - Key: activity/tideglass-coast-legendary-trace/response/records
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The ledger records a safe order: open the harbor inlet, isolate the
         wreck channel, then feed the beacon stair. You may reset the lock freely.
@@ -12367,39 +12367,39 @@ MonoBehaviour:
         you never made.'
   - Key: activity/tideglass-coast-legendary-trace/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver lends a pressure chart. It reveals which lower valve can release
         water without flooding the pearl chamber. The hidden guardian recognizes
         the care recorded on that road.
   - Key: activity/tideglass-coast-legendary-trace/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The pilot's causeway survey uncovers an emergency bypass. It can drain
         the pearl chamber through a safe upper channel. The hidden guardian recognizes
         the care recorded on that road.
   - Key: activity/tideglass-coast-lens-keeper-evidence/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The lighthouse log says the cracked lens still focuses toward the forest,
         while a polished replacement points out to an empty horizon.
   - Key: activity/tideglass-coast-lens-keeper-evidence/response/preserve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The lighthouse log says the cracked lens still focuses toward the forest,
         while a polished replacement points out to an empty horizon. This observation
         is now recorded for the investigation.
   - Key: activity/tideglass-coast-lens-keeper-mechanism/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'Which clue identifies the keeper''s intended signal?
 
@@ -12409,37 +12409,37 @@ MonoBehaviour:
         then try again.'
   - Key: activity/tideglass-coast-lens-keeper-mechanism/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Compare the recorded observation with the claim. You may review the evidence
         and try again without losing an item or reward.
   - Key: activity/tideglass-coast-lens-keeper-mechanism/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Shine alone does not reveal a lens's purpose. Compare where each beam
         actually reaches. Compare the recorded observation with the claim. You may
         review the evidence and try again without losing an item or reward.
   - Key: activity/tideglass-coast-lens-keeper-mechanism/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Shine alone does not reveal a lens's purpose. Compare where each beam
         actually reaches.
   - Key: activity/tideglass-coast-lens-keeper-mechanism/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The forest-facing focus in the log. The evidence supports this route;
         the investigation can reach a resolution.
   - Key: activity/tideglass-coast-lens-keeper-resolution/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The investigation has established what happened. Choose how the people
         involved will preserve its result.
@@ -12454,59 +12454,59 @@ MonoBehaviour:
         harbor archive.'
   - Key: activity/tideglass-coast-lens-keeper-resolution/response/community
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Repair the old forest lens; the keeper adds the discovered alignment
         to the public chart.
   - Key: activity/tideglass-coast-lens-keeper-resolution/response/custodians
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Refit the new lens to the recorded alignment; the old lens is preserved
         in the harbor archive.
   - Key: activity/tideglass-coast-main-1/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: At the old tide-lock, a carved ledger pairs an open shell with the harbor,
         a closed shell with the wreck and a star with the beacon. Mira points out
         that these are valve positions, not a schedule tied to the real moon.
   - Key: activity/tideglass-coast-main-1/response/record
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The ledger records a safe order: open the harbor inlet, isolate the
         wreck channel, then feed the beacon stair. You may reset the lock freely.'
   - Key: activity/tideglass-coast-main-2/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A diver knows a path below the reef; a harbor pilot can lead you along
         the broken causeway. Choose whose route to investigate first; neither route
         requires waiting for a tide.
   - Key: activity/tideglass-coast-main-2/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver lends a pressure chart. It reveals which lower valve can release
         water without flooding the pearl chamber.
   - Key: activity/tideglass-coast-main-2/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The pilot's causeway survey uncovers an emergency bypass. It can drain
         the pearl chamber through a safe upper channel.
   - Key: activity/tideglass-coast-main-3/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'The tide-lock has harbor, wreck and beacon controls. The ledger warns
         that feeding the wreck before isolating it floods the stair. Set the safe
@@ -12517,60 +12517,60 @@ MonoBehaviour:
         clues or use the hint, then try again.'
   - Key: activity/tideglass-coast-main-3/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The beacon cannot be supplied until the harbor inlet and isolated wreck
         establish a safe current.
   - Key: activity/tideglass-coast-main-3/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The wreck control isolates the chamber; opening it sends water into the
         route you need to walk. The beacon cannot be supplied until the harbor inlet
         and isolated wreck establish a safe current.
   - Key: activity/tideglass-coast-main-3/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The wreck control isolates the chamber; opening it sends water into the
         route you need to walk.
   - Key: activity/tideglass-coast-main-3/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Water runs beneath the causeway instead of across it. The drowned stair
         becomes a reversible route to the wreck district.
   - Key: activity/tideglass-coast-main-4/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The pearl chamber still holds pressure. Use the pressure chart or the
         emergency bypass from your chosen route to release it safely.
   - Key: activity/tideglass-coast-main-4/response/route-a
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver lends a pressure chart. It reveals which lower valve can release
         water without flooding the pearl chamber. The second community now receives
         the same care.
   - Key: activity/tideglass-coast-main-4/response/route-b
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The pilot's causeway survey uncovers an emergency bypass. It can drain
         the pearl chamber through a safe upper channel. The first community now shares
         its aid with its neighbor.
   - Key: activity/tideglass-coast-main-5/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: 'Two beacon lenses face sea and forest, while a third faces the empty
         sky. The pearl''s song answers root and wave. Which pair must face one another?
@@ -12581,59 +12581,59 @@ MonoBehaviour:
         hint, then try again.'
   - Key: activity/tideglass-coast-main-5/response/force
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The evidence remains in your journal. Review the first promise and try
         another arrangement; nothing has been spent.
   - Key: activity/tideglass-coast-main-5/response/hint
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The sky lens records weather. The restored bond is between root and wave.
         The evidence remains in your journal. Review the first promise and try another
         arrangement; nothing has been spent.
   - Key: activity/tideglass-coast-main-5/response/reverse
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The sky lens records weather. The restored bond is between root and wave.
   - Key: activity/tideglass-coast-main-5/response/solve
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The harbor lights answer the forest. Mira preserves the lock chart so
         future travelers can cross without waiting or taking a dangerous shortcut.
   - Key: activity/tideglass-coast-route-a/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver lends a pressure chart. It reveals which lower valve can release
         water without flooding the pearl chamber. Investigate the route's evidence
         here before returning to resolve the shared mechanism.
   - Key: activity/tideglass-coast-route-a/response/witness
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The diver lends a pressure chart. It reveals which lower valve can release
         water without flooding the pearl chamber.
   - Key: activity/tideglass-coast-route-b/prompt
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The pilot's causeway survey uncovers an emergency bypass. It can drain
         the pearl chamber through a safe upper channel. Investigate the route's evidence
         here before returning to resolve the shared mechanism.
   - Key: activity/tideglass-coast-route-b/response/witness
     Lines:
-    - Speaker: Mira
-      Portrait: {fileID: 0}
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The pilot's causeway survey uncovers an emergency bypass. It can drain
         the pearl chamber through a safe upper channel.
@@ -21625,8 +21625,8 @@ MonoBehaviour:
       Text: The sigil answers your bond. Follow its light toward the next realm.
   - Key: node/tideglass-coast/adv-champion/base
     Lines:
-    - Speaker: The Realm Champion
-      Portrait: {fileID: 0}
+    - Speaker: Finn, Surf Trainer
+      Portrait: {fileID: 1987019125, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Mira invites a stronger, fair rematch built around A guardian protects
         a heal with a defensive setup. Decide whether to interrupt the setup or prepare
@@ -21652,8 +21652,8 @@ MonoBehaviour:
         earned floor.
   - Key: node/tideglass-coast/adv-elite/base
     Lines:
-    - Speaker: A Guardian of the Concord
-      Portrait: {fileID: 0}
+    - Speaker: Selen, Reef Sentinel
+      Portrait: {fileID: -592053056, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: An optional enclave tests the lesson of The Harbor That Remembers. An
         adaptive opponent notices your most repeated tactic. Change the sequence
@@ -21670,48 +21670,48 @@ MonoBehaviour:
         without replacing its training.
   - Key: node/tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Captain Neris
+      Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/tideglass-coast/adv-tideglass-coast-act-harbor-ledger-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: -2097167336, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/tideglass-coast/adv-tideglass-coast-act-reef-air-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Captain Neris
+      Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/tideglass-coast/adv-tideglass-coast-act-reef-air-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: -2097167336, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
         story trial, never a repeat-win requirement.
   - Key: node/tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-a/base
     Lines:
-    - Speaker: The Practical Keeper
-      Portrait: {fileID: 0}
+    - Speaker: Captain Neris
+      Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Your evidence established the mechanism's safe condition. Demonstrate
         a patient battle plan while the keeper tests that care under pressure; recovery
         remains free at the adjacent shelter.
   - Key: node/tideglass-coast/adv-tideglass-coast-act-wreck-voices-trial-b/base
     Lines:
-    - Speaker: The Neighbor's Witness
-      Portrait: {fileID: 0}
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: -2097167336, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: The second trial changes the earlier tactical pattern. Read the opponent's
         preparation, protect your recovery and vary your response; this is a finite
@@ -21740,14 +21740,14 @@ MonoBehaviour:
   - Key: node/tideglass-coast/keeper/base
     Lines:
     - Speaker: Mira, Tide Keeper
-      Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Welcome to Tideglass Coast. The old shrine is stirring. Follow the wild
         paths and meet the sentinel; a new bond may be the key.
   - Key: node/tideglass-coast/keeper/restore-the-beacon
     Lines:
     - Speaker: Mira, Tide Keeper
-      Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: A living root-spark! Set it beside the pearl's song... The waves fall
         quiet. Then one blue lantern opens, another answers beneath the water, and
@@ -21757,7 +21757,7 @@ MonoBehaviour:
   - Key: node/tideglass-coast/keeper/silent-beacon
     Lines:
     - Speaker: Mira, Tide Keeper
-      Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Lira sent you? When the last storm broke the old tide stairs, the echo
         pearl slipped into the wreck beyond the Sunken Ruins. Without its song, our
@@ -21767,22 +21767,22 @@ MonoBehaviour:
   - Key: node/tideglass-coast/lorekeeper/base
     Lines:
     - Speaker: Mira, Tide Keeper
-      Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Long ago, the shrine's guardian pledged to protect every creature of
         Tideglass Coast. The sentinel still honors that promise. Carry it with you
         on the path ahead.
   - Key: node/tideglass-coast/rival/base
     Lines:
-    - Speaker: Finn, Trail Trainer
-      Portrait: {fileID: 0}
+    - Speaker: Finn, Surf Trainer
+      Portrait: {fileID: 1987019125, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: I train here for the view and the challenge. Shall our companions practice
         together?
   - Key: node/tideglass-coast/sentinel/base
     Lines:
-    - Speaker: The Shrine Sentinel
-      Portrait: {fileID: 0}
+    - Speaker: Selen, Reef Sentinel
+      Portrait: {fileID: -592053056, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A patient heart and a brave companion. Show me your bond, and the shrine
         will open.
@@ -21795,21 +21795,21 @@ MonoBehaviour:
         Emberfall Peaks awaits. Lira and Mira's lanterns will always guide you home.
   - Key: node/tideglass-coast/sparring/base
     Lines:
-    - Speaker: Ari, Wandering Trainer
-      Portrait: {fileID: 0}
+    - Speaker: Captain Neris
+      Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: Care for a friendly match? Let's see what your companion can do.
   - Key: node/tideglass-coast/traveler/base
     Lines:
-    - Speaker: Rowan, Traveling Scholar
-      Portrait: {fileID: 21300000, guid: cc2e9faca5a02d843879277eb78e6751, type: 3}
+    - Speaker: Oren, Tide Archivist
+      Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: Every creature has a story. Weaken a wild companion before offering a
         capture orb. Trainers' partners already have a home.
   - Key: node/tideglass-coast/villager/base
     Lines:
-    - Speaker: Neri, Local Villager
-      Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: -2097167336, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
       Expression: 
       Text: A good day to you and your companion! The view is lovely today. Take
         your time and enjoy the trail.
@@ -22603,7 +22603,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Mira, Tide Keeper
-    Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+    Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
     Expressions: []
   - Name: Neri, Local Villager
     Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
@@ -22676,4 +22676,19 @@ MonoBehaviour:
     Expressions: []
   - Name: Wintergate Sentinel
     Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Captain Neris
+    Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
+    Expressions: []
+  - Name: Oren, Tide Archivist
+    Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Expressions: []
+  - Name: Neri, Harbor Neighbor
+    Portrait: {fileID: -2097167336, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Expressions: []
+  - Name: Selen, Reef Sentinel
+    Portrait: {fileID: -592053056, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Expressions: []
+  - Name: Finn, Surf Trainer
+    Portrait: {fileID: 1987019125, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
     Expressions: []

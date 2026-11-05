@@ -1,0 +1,143 @@
+using System;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+namespace Aevareth.Editor
+{
+    /// <summary>Explicitly imports the selected world's original atlases without rewriting their image bytes.</summary>
+    public static class PlatformerWorldArtImport
+    {
+        private static readonly string[] EnvironmentNames = { "Far", "Middle", "Foreground" };
+        private static readonly string[] KitNames = { "Platform", "Terrain", "Landmark", "Decoration", "NpcChibi", "TrainerChibi", "NpcPortrait", "TrainerPortrait" };
+        private static readonly string[] CastNames = { "SupportChibi1", "SupportChibi2", "SupportChibi3", "SupportChibi4", "SupportPortrait1", "SupportPortrait2", "SupportPortrait3", "SupportPortrait4" };
+
+        public static void ImportSelectedWorld()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Import world art in a closed batch Editor with AEVARETH_TEST_SESSION.");
+            string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
+            if (!RealmAdventureContent.WorldIds.Skip(1).Contains(id))
+                throw new InvalidOperationException("Select one successor world with AEVARETH_AUTHOR_WORLD; preserve Verdant artwork.");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + id + ".asset");
+            EnsureImported(map);
+        }
+
+        internal static void EnsureImported(MapDefinition map)
+        {
+            if (map == null) throw new ArgumentNullException(nameof(map));
+            string directory = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/" + map.DisplayName + "/";
+            ImportAtlas(directory + map.Id + "-environment.png", EnvironmentNames, 1, 3, false);
+            ImportAtlas(directory + map.Id + "-far.png", new[] { "Far" }, 1, 1, false);
+            ImportAtlas(directory + map.Id + "-kit.png", KitNames, 4, 2, true);
+            ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true);
+        }
+
+        private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop)
+        {
+            if (!File.Exists(path)) throw new InvalidOperationException("Generate the selected world's original artwork first: " + path);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("The world atlas has no texture importer: " + path);
+            var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!ImageConversion.LoadImage(source, File.ReadAllBytes(path), false)) throw new InvalidOperationException("Unreadable atlas: " + path);
+                if (source.width < 1024 || source.height < 1024) throw new InvalidOperationException("World atlases need at least 1024 pixels on each axis: " + path);
+                Color32[] pixels = crop ? source.GetPixels32() : null;
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Multiple;
+                importer.spritePixelsPerUnit = 100f;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.isReadable = false;
+                importer.maxTextureSize = 2048;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.spriteMeshType = crop ? SpriteMeshType.Tight : SpriteMeshType.FullRect;
+                importer.SetTextureSettings(settings);
+                var android = importer.GetPlatformTextureSettings("Android");
+                android.overridden = true;
+                android.maxTextureSize = 2048;
+                android.format = TextureImporterFormat.ASTC_6x6;
+                android.compressionQuality = 70;
+                importer.SetPlatformTextureSettings(android);
+                var factories = new SpriteDataProviderFactories(); factories.Init();
+                var provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+                if (provider == null) throw new InvalidOperationException("Sprite editor data provider missing: " + path);
+                provider.InitSpriteEditorDataProvider();
+                var retained = provider.GetSpriteRects().ToDictionary(item => item.name, StringComparer.Ordinal);
+                var nameProvider = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+                var nameIds = nameProvider.GetNameFileIdPairs().ToList();
+                var sprites = new SpriteRect[names.Length];
+                for (int i = 0; i < names.Length; i++)
+                {
+                    int col = i % columns, row = i / columns;
+                    int left = Mathf.RoundToInt((float)source.width * col / columns);
+                    int right = Mathf.RoundToInt((float)source.width * (col + 1) / columns);
+                    int top = source.height - Mathf.RoundToInt((float)source.height * row / rows);
+                    int bottom = source.height - Mathf.RoundToInt((float)source.height * (row + 1) / rows);
+                    Rect rect = new Rect(left, bottom, right - left, top - bottom);
+                    if (crop) rect = AlphaBounds(pixels, source.width, left, bottom, right, top);
+                    if (!retained.TryGetValue(names[i], out var sprite))
+                    {
+                        var pair = nameIds.FirstOrDefault(item => item.name == names[i]);
+                        sprite = new SpriteRect { name = names[i], spriteID = pair != null ? pair.GetFileGUID() : GUID.Generate() };
+                    }
+                    sprite.rect = rect;
+                    sprite.alignment = SpriteAlignment.Center;
+                    sprite.pivot = new Vector2(.5f, .5f);
+                    sprite.border = Vector4.zero;
+                    sprites[i] = sprite;
+                    if (!nameIds.Any(item => item.name == sprite.name)) nameIds.Add(new SpriteNameFileIdPair(sprite.name, sprite.spriteID));
+                }
+                provider.SetSpriteRects(sprites);
+                nameProvider.SetNameFileIdPairs(nameIds);
+                provider.Apply();
+                importer.SaveAndReimport();
+                var imported = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                if (imported.Length != names.Length || names.Any(name => imported.Count(sprite => sprite.name == name) != 1))
+                    throw new InvalidOperationException("Imported sprite names do not match the authored world kit: " + path);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(source); }
+        }
+
+        private static Rect AlphaBounds(Color32[] pixels, int width, int left, int bottom, int right, int top)
+        {
+            int minX = right, minY = top, maxX = left, maxY = bottom;
+            for (int y = bottom; y < top; y++)
+                for (int x = left; x < right; x++)
+                    if (pixels[y * width + x].a >= 24)
+                    { minX = Math.Min(minX, x); minY = Math.Min(minY, y); maxX = Math.Max(maxX, x); maxY = Math.Max(maxY, y); }
+            if (maxX <= minX || maxY <= minY) throw new InvalidOperationException("An authored sprite cell is empty.");
+            const int padding = 2;
+            minX = Math.Max(left, minX - padding); minY = Math.Max(bottom, minY - padding);
+            maxX = Math.Min(right - 1, maxX + padding); maxY = Math.Min(top - 1, maxY + padding);
+            return new Rect(minX, minY, maxX - minX + 1, maxY - minY + 1);
+        }
+    }
+
+    public static partial class PlatformerWorldSceneAuthoring
+    {
+        public static void UpgradeWorld()
+        {
+            PlatformerWorldArtImport.ImportSelectedWorld();
+            UpgradeWorldPresentation();
+        }
+
+        public static void UpgradeAndCaptureWorld()
+        {
+            UpgradeWorld();
+            PlatformerCampaignPreview.Capture();
+        }
+    }
+}
