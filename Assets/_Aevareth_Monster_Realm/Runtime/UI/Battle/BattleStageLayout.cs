@@ -12,6 +12,8 @@ namespace Aevareth.UI
         [SerializeField] private BattleEnvironmentMotion _environmentMotion;
         [SerializeField] private Image _enemyArt;
         [SerializeField] private Image _playerArt;
+        [SerializeField] private BattleMonsterVisual _enemyVisual;
+        [SerializeField] private BattleMonsterVisual _playerVisual;
         [SerializeField] private RectTransform _enemyShadow;
         [SerializeField] private RectTransform _playerShadow;
         [SerializeField] private RectTransform _enemyHalo;
@@ -54,6 +56,7 @@ namespace Aevareth.UI
         [SerializeField] private float _skillGridY=212f, _skillCardHeight=190f;
         private MapDefinition _map;
         private Sprite _enemySprite, _playerSprite;
+        private MonsterBattlePresentation _enemyPresentation, _playerPresentation;
         private Vector2 _lastLayoutSize;
         private Rect _lastDisplayBounds;
         private bool _configured;
@@ -72,8 +75,13 @@ namespace Aevareth.UI
         public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, int enemyLevel = 1, int playerLevel = 1)
         {
             _map = map;
-            _enemySprite = enemy != null ? enemy.GetFrontForLevel(enemyLevel) : null;
-            _playerSprite = player != null ? player.GetBackForLevel(playerLevel) : null;
+            _enemySprite = enemy != null ? enemy.GetCanonicalForLevel(enemyLevel) : null;
+            _playerSprite = player != null ? (_playerVisual != null && _playerVisual.Renderer != null
+                ? player.GetCanonicalForLevel(playerLevel) : player.GetBackForLevel(playerLevel)) : null;
+            _enemyPresentation = enemy != null ? enemy.GetBattlePresentationForLevel(enemyLevel) : MonsterBattlePresentation.Grounded;
+            _playerPresentation = player != null ? player.GetBattlePresentationForLevel(playerLevel) : MonsterBattlePresentation.Grounded;
+            if (_enemyVisual != null) _enemyVisual.SetFacing(enemy != null && enemy.ShouldFlipForLevel(enemyLevel, false));
+            if (_playerVisual != null) _playerVisual.SetFacing(player != null && player.ShouldFlipForLevel(playerLevel, true));
             _configured = true;
             _lastLayoutSize = Vector2.zero;
             ApplyResponsiveLayout();
@@ -422,21 +430,42 @@ namespace Aevareth.UI
             RectTransform rect = art.rectTransform;
             rect.anchorMin = rect.anchorMax = Vector2.zero;
             // Scaling and breathing now pivot at the visible feet, not the padded image center.
-            rect.pivot = _monsterSizing != null ? _monsterSizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
+            Vector2 contact = _monsterSizing != null ? _monsterSizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
+            rect.pivot = FacingPoint(art, contact);
             rect.sizeDelta = _monsterSizing != null ? _monsterSizing.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Battle) : pixels * scale;
-            rect.anchoredPosition = ground;
+            MonsterBattlePresentation presentation = Presentation(art);
+            rect.anchoredPosition = ground + Vector2.up * HoverHeight(art, presentation);
             rect.localScale = Vector3.one;
             art.preserveAspect = true;
             art.type = Image.Type.Simple;
             art.color = Color.white;
 
             float width = rect.sizeDelta.x * visible.width;
-            PlaceGround(shadow, ground, new Vector2(width * 0.76f, width * 0.16f));
+            PlaceGround(shadow, ground, Visual(art) != null ? presentation.ShadowScale * width : new Vector2(width * .76f, width * .16f));
+            if (Visual(art) != null && shadow != null && shadow.TryGetComponent(out BattleShadowGraphic shadowGraphic))
+            {
+                Color tint = shadowGraphic.color;
+                tint.a = presentation.ShadowOpacity;
+                shadowGraphic.color = tint;
+            }
             PlaceGround(halo, ground, new Vector2(width * 0.92f, width * 0.21f));
+            Visual(art)?.Synchronize();
         }
 
         public Vector2 VisualCenter(Image art) => VisualPoint(art, 0.5f);
         public Vector2 VisualTop(Image art) => VisualPoint(art, 1f);
+        public Vector2 CastPoint(Image art) => Visual(art) != null ? NormalizedPoint(art, Presentation(art).CastPoint) : VisualCenter(art);
+        public Vector2 HitPoint(Image art) => Visual(art) != null ? NormalizedPoint(art, Presentation(art).HitPoint) : VisualCenter(art);
+
+        private BattleMonsterVisual Visual(Image art) => art == _playerArt ? _playerVisual : art == _enemyArt ? _enemyVisual : null;
+        private Vector2 FacingPoint(Image art, Vector2 point) => Visual(art) != null ? Visual(art).FacingPoint(point) : point;
+        private MonsterBattlePresentation Presentation(Image art)
+        {
+            MonsterBattlePresentation value = art == _playerArt ? _playerPresentation : _enemyPresentation;
+            return value.IsValid ? value : MonsterBattlePresentation.Grounded;
+        }
+        private float HoverHeight(Image art, MonsterBattlePresentation presentation) =>
+            Visual(art) != null && art != null && art.sprite != null ? art.rectTransform.rect.height * VisibleRect(art.sprite).height * presentation.HoverHeight : 0f;
 
         /// <summary>Approach the opposing silhouette without crossing its visible horizontal bounds.</summary>
         public Vector2 DirectStrikeDisplacement(Image caster, Image target)
@@ -457,9 +486,16 @@ namespace Aevareth.UI
         private Vector2 VisualPoint(Image art, float height)
         {
             if (art == null || art.sprite == null) return Vector2.zero;
-            RectTransform rect = art.rectTransform;
             Rect visible = VisibleRect(art.sprite);
             Vector2 point = new Vector2(visible.center.x, Mathf.Lerp(visible.yMin, visible.yMax, height));
+            return NormalizedPoint(art, point);
+        }
+
+        private Vector2 NormalizedPoint(Image art, Vector2 point)
+        {
+            if (art == null || art.sprite == null) return Vector2.zero;
+            RectTransform rect = art.rectTransform;
+            point = FacingPoint(art, point);
             Vector3 offset = rect.localRotation * Vector3.Scale(Vector2.Scale(point - rect.pivot, rect.rect.size), rect.localScale);
             return rect.anchoredPosition + (Vector2)offset;
         }
@@ -496,15 +532,15 @@ namespace Aevareth.UI
             if (halo != null) halo.anchoredPosition -= Vector2.up * lift;
         }
 
-        private static void SyncShadow(Image art, RectTransform shadow, RectTransform halo)
+        private void SyncShadow(Image art, RectTransform shadow, RectTransform halo)
         {
             if (art == null) return;
-            Vector2 point = art.rectTransform.anchoredPosition;
+            Vector2 point = art.rectTransform.anchoredPosition - Vector2.up * HoverHeight(art, Presentation(art));
             Vector3 scale = art.rectTransform.localScale;
             if (shadow != null)
             {
                 shadow.anchoredPosition = point;
-                shadow.localScale = new Vector3(scale.x, scale.x, 1f);
+                shadow.localScale = new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.x), 1f);
             }
             if (halo != null) halo.anchoredPosition = point;
         }
