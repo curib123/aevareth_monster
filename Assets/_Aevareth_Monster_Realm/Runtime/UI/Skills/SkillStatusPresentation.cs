@@ -14,6 +14,9 @@ namespace Aevareth.UI
         [SerializeField] private Color _accent = new Color(.62f, .86f, .72f);
         [SerializeField] private Text _counter;
         [SerializeField] private SkillPersistentArtwork _artwork;
+        [SerializeField] private SkillAuraPresentation _aura;
+        public SkillAuraPresentation Aura => _aura;
+        public void ConfigureAura(SkillAuraPresentation aura) => _aura = aura;
         private int _turns, _shieldHp;
         private bool _hitBased;
         private Vector2 _badge;
@@ -98,6 +101,7 @@ namespace Aevareth.UI
             }
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
             if(_artwork!=null)_artwork.SetCounter(_turns);
+            if (_aura != null) _aura.SetCounter(_turns);
             SetVerticesDirty();
         }
 
@@ -117,12 +121,14 @@ namespace Aevareth.UI
             {
                 _lastHitTime = Time.unscaledTime;
                 if(_artwork!=null)_artwork.React();
+                if (_aura != null) _aura.React();
             }
         }
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
             if(_artwork!=null)_artwork.Sample(time,reducedMotion,reducedFlash);
+            if (_aura != null) _aura.Sample(time,reducedMotion,reducedFlash);
             if (_phase == 0f && _quiet == reducedFlash) return;
             _phase = 0f; _quiet = reducedFlash; SetVerticesDirty();
         }
@@ -130,6 +136,7 @@ namespace Aevareth.UI
         public void ClearStatus()
         {
             if(_artwork!=null)_artwork.Stop();
+            if (_aura != null) _aura.Stop();
             _turns = _shieldHp = 0; _phase = 0; _hitBased = false; _lastHitTime = float.NegativeInfinity;
             if (_counter != null) _counter.text = string.Empty;
             SetVerticesDirty();
@@ -137,6 +144,12 @@ namespace Aevareth.UI
 
         public bool EndStatus()
         {
+            if (_aura != null)
+            {
+                _turns = _shieldHp = 0;
+                if (_counter != null) _counter.text = string.Empty;
+                SetVerticesDirty(); return _aura.BeginExit();
+            }
             if(_artwork==null)return false;
             if(_artwork.IsExiting)return true;
             _turns=_shieldHp=0;

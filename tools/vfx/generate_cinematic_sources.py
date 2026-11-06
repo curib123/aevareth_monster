@@ -74,6 +74,37 @@ def cues():
                 sub = math.sin(math.tau * (51 * t - 22 * t * t)) * math.exp(-t * 13) if phase == 2 else 0
                 crack = rng.uniform(-1, 1) * math.exp(-t * 180) * roughness if phase in (1, 2, 3) else 0
                 shimmer = math.sin(angle * 5.017) * .13 * (1 - roughness)
+                if name == 'Grass':
+                    # Dry leaf combs, a short woody body and a fast vine whip.
+                    air *= .55 + .45 * math.sin(t * 131) ** 8
+                    body *= .65
+                    crack += filtered * math.exp(-((u - .16) * 17) ** 2) * 1.8
+                elif name == 'Water':
+                    # Falling droplet resonances followed by a hollow pressure wash.
+                    body = sum(math.sin(math.tau * (fundamental * k * t - 140 * t * t)) * math.exp(-t * (4 + k)) / k for k in (1, 2, 3))
+                    air *= .6 + .4 * math.sin(t * 23 + math.sin(t * 37)) ** 2
+                    sub *= .6
+                elif name == 'Fire':
+                    # Low combustion body, rolling roar and scattered dry crackle.
+                    air *= 1.2
+                    body *= .6
+                    crack += rng.uniform(-1, 1) * .18 * math.sin(t * 83) ** 24
+                elif name == 'Poison':
+                    # Uneven wet bubbles and unstable, detuned low gurgles.
+                    body = math.sin(angle + math.sin(t * 37) * 2.5) * .65 + math.sin(angle * .503) * .3
+                    air *= .45
+                    shimmer = math.sin(angle * 2.17) * math.sin(t * 19) ** 12 * .35
+                elif name == 'Psychic':
+                    # Three inharmonic ward bells with a soft reverse halo.
+                    body = sum(math.sin(angle * ratio) / (j + 1) for j, ratio in enumerate((1, 1.498, 2.831))) * .7
+                    air *= .12
+                    crack = 0
+                    shimmer *= 1.8
+                elif name == 'Electric':
+                    # Stepped capacitor chirps, narrow-band buzz and restrained arcs.
+                    body = math.sin(angle * (1 + int(u * 7) * .125)) * .5
+                    crack += rng.uniform(-1, 1) * math.sin(t * 113) ** 32 * .3
+                    air *= .35
                 samples.append(math.tanh((body * .27 + air * .45 + sub * .65 + crack + shimmer) * attack * decay * swell))
             peak = max(abs(s) for s in samples)
             gain = .71 / max(1, peak)

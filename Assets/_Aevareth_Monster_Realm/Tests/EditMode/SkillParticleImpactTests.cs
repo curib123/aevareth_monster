@@ -10,7 +10,7 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillParticleImpactTests
     {
-        [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.SkillIds))]
+        [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.RetainedSkillIds))]
         public void EightSavedImpactsUseBoundedParticlesAndRetainOriginalArtworkReferences(string id)
         {
             var owner = Load(id);

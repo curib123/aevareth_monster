@@ -404,9 +404,10 @@ namespace Aevareth.UI
             var score = _active.AuthoredSequence;
             float t = NormalizedTime, direction = enemyCaster ? -1 : 1;
             float strength = _active.CameraStrength;
-            _arena.localScale = _arenaPose.Scale * Mathf.Lerp(1, Mathf.Clamp(score.CameraZoom.Evaluate(t), .9f, 1.16f), strength);
-            _arena.anchoredPosition = _arenaPose.Position + new Vector2(score.CameraPanX.Evaluate(t) * direction, score.CameraPanY.Evaluate(t)) * strength;
-            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, score.CameraTilt.Evaluate(t) * direction * strength);
+            var cameraFrame = score.EvaluateCamera(t, _active.Duration, enemyCaster);
+            _arena.localScale = _arenaPose.Scale * Mathf.Lerp(1, cameraFrame.Zoom, strength);
+            _arena.anchoredPosition = _arenaPose.Position + cameraFrame.Pan * strength;
+            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, cameraFrame.Tilt * strength);
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
             _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,

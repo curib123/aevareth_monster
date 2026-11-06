@@ -126,49 +126,51 @@ namespace Aevareth.Editor
             return separation * Mathf.Min(.78f, Mathf.Max(0, horizontal - clearance) / horizontal);
         }
 
-        private SkillCinematicFrame SamplePreviewChoreography(BattleSkill skill, SkillAuthoredSequence score, Vector2 strike)
+        private SkillCinematicFrame SamplePreviewChoreography(BattleSkill skill, SkillAuthoredSequence score, Vector2 strike) =>
+            SampleAuthoredPreview(skill, score, strike, _instance, _caster, _receiver, _time, _mirrored, _reduced, _blocked);
+
+        internal static SkillCinematicFrame SampleAuthoredPreview(BattleSkill skill, SkillAuthoredSequence score, Vector2 strike,
+            BattleSkillPresentation instance, Image caster, Image receiver, float time, bool mirrored, bool reduced, bool blocked)
         {
             // Scrubbing is stateless: each frame starts from both actors' base poses.
             bool attacking = skill != null && (skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
                 skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0);
-            var profile = _instance.CinematicProfile;
-            var cameraFrame = profile == null ? SkillCinematicFrame.Neutral : profile.Sample(_instance.CanonicalTime(_time), _mirrored, false, _reduced, AevarethUiPreferences.ReducedFlash);
+            var profile = instance.CinematicProfile;
+            var cameraFrame = profile == null ? SkillCinematicFrame.Neutral : profile.Sample(instance.CanonicalTime(time), mirrored, false, reduced, AevarethUiPreferences.ReducedFlash);
             if (score != null)
             {
                 cameraFrame = SkillCinematicFrame.Neutral;
-                if (_reduced) return cameraFrame;
-                float direction = _mirrored ? -1 : 1;
-                _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(_time) + strike * score.CasterAdvance.Evaluate(_time);
-                _caster.rectTransform.localRotation = Quaternion.Euler(0, 0, score.CasterLean.Evaluate(_time) * direction);
-                _caster.rectTransform.localScale = new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(_time),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(_time),.85f,1.15f),1);
-                cameraFrame.Zoom = Mathf.Clamp(score.CameraZoom.Evaluate(_time), .9f, 1.16f);
-                cameraFrame.Pan = new Vector2(score.CameraPanX.Evaluate(_time) * direction, score.CameraPanY.Evaluate(_time));
-                cameraFrame.Tilt = score.CameraTilt.Evaluate(_time) * direction;
-                if (attacking && _time >= _instance.ContactTime && _time < 1)
+                if (reduced) return cameraFrame;
+                float direction = mirrored ? -1 : 1;
+                caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(time) + strike * score.CasterAdvance.Evaluate(time);
+                caster.rectTransform.localRotation = Quaternion.Euler(0, 0, score.CasterLean.Evaluate(time) * direction);
+                caster.rectTransform.localScale = new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(time),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(time),.85f,1.15f),1);
+                cameraFrame = score.EvaluateCamera(time, instance.Duration, mirrored);
+                if (attacking && time >= instance.ContactTime && time < 1)
                 {
-                    float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_instance.ContactTime, _instance.ContactTime + .08f, _time));
+                    float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(instance.ContactTime, instance.ContactTime + .08f, time));
                     if (score.AuthoredTargetReaction)
                     {
-                        float weight = _blocked ? .18f : 1;
-                        _receiver.rectTransform.anchoredPosition += new Vector2(
-                            direction * Mathf.Clamp(score.TargetRecoil.Evaluate(_time) * weight, -64, 64),
-                            Mathf.Clamp(score.TargetLift.Evaluate(_time) * weight, 0, 48));
-                        _receiver.rectTransform.localRotation = Quaternion.Euler(0, 0,
-                            Mathf.Clamp(score.TargetLean.Evaluate(_time) * weight, -12, 12) * direction);
-                        _receiver.rectTransform.localScale = new Vector3(
-                            Mathf.Clamp(1 + (score.TargetScaleX.Evaluate(_time) - 1) * weight, .85f, 1.15f),
-                            Mathf.Clamp(1 + (score.TargetScaleY.Evaluate(_time) - 1) * weight, .85f, 1.15f), 1);
+                        float weight = blocked ? .18f : 1;
+                        receiver.rectTransform.anchoredPosition += new Vector2(
+                            direction * Mathf.Clamp(score.TargetRecoil.Evaluate(time) * weight, -64, 64),
+                            Mathf.Clamp(score.TargetLift.Evaluate(time) * weight, 0, 48));
+                        receiver.rectTransform.localRotation = Quaternion.Euler(0, 0,
+                            Mathf.Clamp(score.TargetLean.Evaluate(time) * weight, -12, 12) * direction);
+                        receiver.rectTransform.localScale = new Vector3(
+                            Mathf.Clamp(1 + (score.TargetScaleX.Evaluate(time) - 1) * weight, .85f, 1.15f),
+                            Mathf.Clamp(1 + (score.TargetScaleY.Evaluate(time) - 1) * weight, .85f, 1.15f), 1);
                     }
-                    else _receiver.rectTransform.anchoredPosition += new Vector2(direction * (_blocked ? 5 : 18), 4) * kick;
-                    float shake = Mathf.Clamp(score.CameraShake.Evaluate(_time), 0, 12) * (_blocked ? .25f : 1);
-                    float phase = (_time - _instance.ContactTime) * _instance.Duration * 80;
+                    else receiver.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5 : 18), 4) * kick;
+                    float shake = Mathf.Clamp(score.CameraShake.Evaluate(time), 0, 12) * (blocked ? .25f : 1);
+                    float phase = (time - instance.ContactTime) * instance.Duration * 80;
                     cameraFrame.Pan += new Vector2(Mathf.Cos(phase) * direction, Mathf.Sin(phase * .73f) * .6f) * shake;
                     if (!AevarethUiPreferences.ReducedFlash)
-                        _receiver.color = Color.Lerp(_receiver.color, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
+                        receiver.color = Color.Lerp(receiver.color, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
                 }
             }
-            float strength = _instance.CameraStrength * BattleCinematicPlayer.ContactCameraWeight(
-                _time, _instance.ContactTime, _instance.Duration, attacking);
+            float strength = instance.CameraStrength * BattleCinematicPlayer.ContactCameraWeight(
+                time, instance.ContactTime, instance.Duration, attacking);
             cameraFrame.Zoom = Mathf.Lerp(1, cameraFrame.Zoom, strength);
             cameraFrame.Pan *= strength;
             cameraFrame.Tilt *= strength;

@@ -6,7 +6,7 @@ namespace Aevareth.UI
 {
     /// <summary>Editable visual tracks sampled by the existing battle clock. No gameplay authority.</summary>
     [DisallowMultipleComponent]
-    public sealed class SkillAuthoredSequence : MonoBehaviour
+    public sealed partial class SkillAuthoredSequence : MonoBehaviour
     {
         public enum Anchor { Caster, Target, Projectile }
 
@@ -140,6 +140,7 @@ namespace Aevareth.UI
             Vector2 launch = EmissionPoint(from, release, direction, reduced);
             from = EmissionPoint(from, time, direction, reduced);
             Vector2 projectile = time < release ? from : ProjectilePoint(launch, to, time, release, contact);
+            SampleDepth(from, launch, to, projectile, time, duration, release, contact, direction, reduced, softFlash);
             foreach (var track in Sprites)
             {
                 if (track.Image == null) continue;
@@ -179,7 +180,7 @@ namespace Aevareth.UI
                 SampleParticles(ImpactParticles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
                 if (ImpactGraph != null)
                     ImpactGraph.Sample(Local(to), (time - contact) * duration,
-                        !reduced && !blocked && time >= contact && time < 1, softFlash);
+                        AllowsGpuGraph && !reduced && !blocked && time >= contact && time < 1, softFlash);
             }
             _previousTime = time;
         }
@@ -219,6 +220,7 @@ namespace Aevareth.UI
 
         public void ResetEffect()
         {
+            ResetDepth();
             _previousTime = -1;
             _strikeDelta = _pivotToCenter = Vector2.zero;
             _facing = 0;

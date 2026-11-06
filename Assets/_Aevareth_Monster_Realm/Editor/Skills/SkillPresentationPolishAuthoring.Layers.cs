@@ -60,7 +60,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             // Validate every input and collision before editing the first prefab.
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
                 Validate(owner, id);
@@ -79,7 +79,7 @@ namespace Aevareth.Editor
             var shapes = AssetDatabase.LoadAllAssetsAtPath(ShapeSheet).OfType<Sprite>().ToDictionary(s => s.name);
             foreach (string name in new[] { "elemental-shapes_5", "elemental-shapes_9", "elemental-shapes_14" })
                 if (!shapes.ContainsKey(name)) throw new InvalidOperationException("Missing retained shape: " + name);
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 string path = PrefabPath(id);
                 var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -112,7 +112,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
                 RequireIllustratedLayerBindings(owner);
@@ -120,7 +120,7 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("Author the illustrated layers before repairing their peak timing: " + id);
             }
             int changed = 0;
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 string path = PrefabPath(id);
                 var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);

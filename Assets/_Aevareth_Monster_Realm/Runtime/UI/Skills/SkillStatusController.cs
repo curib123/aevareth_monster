@@ -148,9 +148,10 @@ namespace Aevareth.UI
 
         private void FitArtwork(SkillStatusPresentation view,Image art)
         {
-            if(view.Artwork==null)return;
+            if(view.Artwork==null && view.Aura==null)return;
             float height=_layout!=null?(_layout.VisualCenter(art).y-art.rectTransform.anchoredPosition.y)*2:art.rectTransform.rect.height;
-            view.Artwork.Fit(height,art==_enemy);
+            if(view.Artwork!=null)view.Artwork.Fit(height,art==_enemy);
+            if(view.Aura!=null)view.Aura.Fit(height,art==_enemy);
         }
 
         private static int Turns(BattleState battle, bool enemy, int slot, bool playerPhase = false)

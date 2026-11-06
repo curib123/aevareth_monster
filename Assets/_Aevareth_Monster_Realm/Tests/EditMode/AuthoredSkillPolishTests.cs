@@ -51,7 +51,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(File.ReadAllBytes(path), Is.EqualTo(before[path]), path + " must retain designer tuning");
         }
 
-        [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.SkillIds))]
+        [TestCaseSource(typeof(SkillPresentationPolishAuthoring), nameof(SkillPresentationPolishAuthoring.RetainedSkillIds))]
         public void IllustratedLayersPreserveCoreFramesHaveBoundedContactAccentsAndLeaveParticleBudgetsIntact(string id)
         {
             var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(SkillPresentationPolishAuthoring.PrefabPath(id));

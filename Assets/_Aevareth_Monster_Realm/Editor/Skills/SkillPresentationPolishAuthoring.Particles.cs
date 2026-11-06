@@ -20,7 +20,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id));
                 Validate(owner, id);
@@ -36,7 +36,7 @@ namespace Aevareth.Editor
             var ring = ImpactMaterial("skill-impact-ring", 1, false);
             var shard = ImpactMaterial("skill-impact-shard", 2, false);
             var flare = ImpactMaterial("skill-impact-flare", 3, true);
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 string path = PrefabPath(id);
                 var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -113,7 +113,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds)
             {
                 string path = PrefabPath(id);
                 var root = PrefabUtility.LoadPrefabContents(path);

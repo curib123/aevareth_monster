@@ -214,6 +214,8 @@ namespace Aevareth.UI
                 CancelRetreat();
             if (_statusPresentation != null)
                 _statusPresentation.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
+            if (_playerPassive != null) _playerPassive.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
+            if (_enemyPassive != null) _enemyPassive.Sample(Time.unscaledTime, ReducedMotion, AevarethUiPreferences.ReducedFlash);
         }
 
         private void Initialize()
@@ -995,6 +997,7 @@ namespace Aevareth.UI
                 // Reconcile the completed atomic turn with the final HUD. Authored activations
                 // can already have revealed their own view at the confirmed activation marker.
                 _statusPresentation.Synchronize(_battle);
+                RefreshPassiveIndicators();
             }
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
             SetFill(_energyFill, _battle.PlayerEnergy, _battle.PlayerMaxEnergy);

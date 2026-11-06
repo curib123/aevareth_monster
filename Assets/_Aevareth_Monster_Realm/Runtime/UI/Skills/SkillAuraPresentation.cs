@@ -1,0 +1,112 @@
+using System;
+using Aevareth.Adventure;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aevareth.UI
+{
+    /// <summary>Authored persistent visual rig. Hit budgets are observations, never timers or combat commands.</summary>
+    public sealed class SkillAuraPresentation : MonoBehaviour
+    {
+        public ElementalVfxPreset Preset;
+        public Image[] Bands = Array.Empty<Image>();
+        public Image[] Icons = Array.Empty<Image>();
+        public ParticleSystem[] Systems = Array.Empty<ParticleSystem>();
+        public float OrbitRadius = 145, OrbitHeight = 210, OrbitSpeed = .9f;
+        public float ReferenceHeight = 400;
+        public AudioSource Voice;
+        public AudioClip HitCue, ExitCue;
+        private int _hits;
+        private float _scale = 1, _direction = 1, _lastTime = -1, _hitAt = float.NegativeInfinity;
+        private float _exitAt = float.NegativeInfinity;
+        private bool _exiting;
+        public int ObservedHits => _hits;
+        public bool IsExiting => _exiting;
+
+        public void Fit(float height, bool enemy)
+        { _scale = Mathf.Clamp(height / Mathf.Max(1, ReferenceHeight), .6f, 1.8f); _direction = enemy ? -1 : 1; }
+
+        public void SetCounter(int hits)
+        {
+            if (hits > _hits) _hitAt = float.NegativeInfinity;
+            _hits = Mathf.Max(0, hits); _exiting = false;
+        }
+
+        public void React()
+        {
+            if (_hits <= 0) return;
+            _hitAt = Time.unscaledTime; Play(HitCue);
+        }
+
+        public bool BeginExit()
+        {
+            if (_exiting) return true;
+            _exiting = true; _hits = 0; _exitAt = Time.unscaledTime; Play(ExitCue); return true;
+        }
+
+        public void Sample(float time, bool reducedMotion, bool reducedFlash)
+        {
+            if (Preset == null) return;
+            float exit = _exiting ? Mathf.Clamp01((Time.unscaledTime - _exitAt) / .35f) : 0;
+            float alpha = (_hits > 0 || _exiting ? 1 : 0) * (1 - exit) * (reducedFlash ? .4f : 1);
+            float hitAge = Time.unscaledTime - _hitAt;
+            float recoil = hitAge >= 0 && hitAge < .45f ? Mathf.Exp(-hitAge * 10) : 0;
+            float clock = reducedMotion ? 0 : time;
+            for (int i = 0; i < Bands.Length; i++)
+            {
+                var band = Bands[i]; if (band == null) continue;
+                float phase = clock * (Preset.Formation == ElementalFormation.Miasma ? .55f : 1.2f) + i * 2.0944f;
+                float rise = Mathf.Repeat(clock * .24f + i / Mathf.Max(1f, Bands.Length), 1);
+                bool fire = Preset.Element == MapElement.Fire;
+                Vector2 point = fire ? new Vector2(Mathf.Sin(phase) * 50, 30 + rise * 260) :
+                    new Vector2(Mathf.Cos(phase) * 45, 35 + i * 54 + Mathf.Sin(phase * .7f) * 14);
+                band.rectTransform.anchoredPosition = point * _scale;
+                band.rectTransform.localScale = Vector3.one * (_scale * (1 + recoil * .12f + exit * .35f));
+                band.rectTransform.localRotation = Quaternion.Euler(0, 0, fire ? -12 + Mathf.Sin(phase) * 15 : clock * Preset.Spin * .12f + i * 30);
+                var color = Color.Lerp(Preset.Primary, Preset.Secondary, i % 2 * .45f);
+                color.a = alpha * (fire ? Mathf.Sin(rise * Mathf.PI) * .55f : .19f + .04f * Mathf.Sin(phase));
+                band.color = color; band.enabled = alpha > .001f;
+            }
+            for (int i = 0; i < Icons.Length; i++)
+            {
+                var icon = Icons[i]; if (icon == null) continue;
+                float phase = clock * OrbitSpeed + i * Mathf.PI * 2 / Mathf.Max(1, Icons.Length);
+                float depth = Mathf.Sin(phase);
+                float kick = recoil * (i == _hits % Mathf.Max(1, Icons.Length) ? 24 : 6);
+                icon.rectTransform.anchoredPosition = new Vector2(Mathf.Cos(phase) * (OrbitRadius + kick) * _direction,
+                    OrbitHeight + depth * OrbitRadius * .25f) * _scale;
+                icon.rectTransform.localScale = Vector3.one * (_scale * (.86f + depth * .14f + recoil * .16f));
+                icon.rectTransform.localRotation = Quaternion.Euler(0, 0, reducedMotion ? 0 : Mathf.Sin(phase) * 8);
+                // Separate authored canvases allow the rear arc to pass behind the sprite.
+                var canvas = icon.canvas;
+                if (canvas != null && canvas.overrideSorting) canvas.sortingOrder = depth < 0 ? 9 : 14;
+                var color = Color.Lerp(Preset.Primary, Color.white, .45f + recoil * .5f);
+                color.a = alpha * (.65f + .25f * (depth + 1) * .5f); icon.color = color; icon.enabled = alpha > .001f;
+            }
+            foreach (var system in Systems)
+            {
+                if (system == null) continue;
+                if (alpha <= 0 || reducedMotion || _exiting) { system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); continue; }
+                var transform = system.transform; transform.localScale = Vector3.one * _scale;
+                var main = system.main; var color = Preset.Primary; color.a = reducedFlash ? .16f : .42f; main.startColor = color;
+                bool restart = _lastTime < 0 || time < _lastTime;
+                system.Simulate(restart ? .001f : Mathf.Max(0, time - _lastTime), true, restart, false);
+            }
+            _lastTime = time;
+            if (Voice != null) { Voice.mute = AevarethUiPreferences.Muted; Voice.volume = .25f * AevarethUiPreferences.WorldSfxVolume; }
+            if (_exiting && exit >= 1) { Stop(); transform.parent.gameObject.SetActive(false); }
+        }
+
+        public void Stop()
+        {
+            _hits = 0; _exiting = false; _lastTime = -1; _hitAt = float.NegativeInfinity;
+            foreach (var band in Bands) if (band != null) band.enabled = false;
+            foreach (var icon in Icons) if (icon != null) icon.enabled = false;
+            foreach (var system in Systems) if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (Voice != null) Voice.Stop();
+        }
+        private void Play(AudioClip clip)
+        { if (Voice != null && clip != null && !AevarethUiPreferences.Muted) { Voice.volume = .25f * AevarethUiPreferences.WorldSfxVolume; Voice.PlayOneShot(clip); } }
+        private void OnDisable() => Stop();
+    }
+}

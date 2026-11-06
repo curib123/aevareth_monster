@@ -19,6 +19,8 @@ namespace Aevareth.Editor
             "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle"
         };
 
+        public static string[] RetainedSkillIds => SkillIds.Where(id => !CinematicVfxDemoAuthoring.Ids.Contains(id)).ToArray();
+
         public static string PrefabPath(string id) => LeafDartAuthoring.Root + "Prefabs/Skills/" + id + ".prefab";
 
         [MenuItem("Tools/Aevareth/Skills/Polish Eight Authored Skills")]
@@ -28,8 +30,8 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             // Check the complete scope before touching any saved asset.
-            foreach (string id in SkillIds) Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id)), id);
-            foreach (string id in SkillIds)
+            foreach (string id in RetainedSkillIds) Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabPath(id)), id);
+            foreach (string id in RetainedSkillIds)
             {
                 string path = PrefabPath(id);
                 var saved = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(path);
