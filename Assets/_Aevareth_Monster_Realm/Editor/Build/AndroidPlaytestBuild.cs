@@ -75,7 +75,7 @@ namespace Aevareth.Editor
                     locationPathName = output,
                     target = BuildTarget.Android,
                     // Android ZIP reduces download size without changing asset fidelity.
-                    options = BuildOptions.None
+                    options = BuildOptions.DetailedBuildReport
                 });
                 var receipt = new Receipt
                 {
@@ -85,10 +85,19 @@ namespace Aevareth.Editor
                     version = PlayerSettings.bundleVersion, versionCode = PlayerSettings.Android.bundleVersionCode,
                     scenes = scenes, bytes = report.summary.totalSize, seconds = report.summary.totalTime.TotalSeconds,
                     errors = report.summary.totalErrors, warnings = report.summary.totalWarnings,
+                    packedMonsterAssets = report.packedAssets.SelectMany(asset => asset.contents)
+                        .Where(asset => asset.sourceAssetPath.StartsWith("Assets/_Aevareth_Monster_Realm/Art/Monsters/", StringComparison.Ordinal))
+                        .GroupBy(asset => asset.sourceAssetPath, StringComparer.Ordinal)
+                        .Select(group => new PackedMonsterAsset
+                        {
+                            path = group.Key,
+                            bytes = group.Aggregate(0UL, (total, asset) => total + asset.packedSize)
+                        }).OrderBy(asset => asset.path, StringComparer.Ordinal).ToArray(),
                     messages = report.steps.SelectMany(step => step.messages)
                         .Where(message => message.type == LogType.Warning || message.type == LogType.Error || message.type == LogType.Exception)
                         .Select(message => message.type + ": " + message.content).Distinct().ToArray()
                 };
+                receipt.packedMonsterBytes = receipt.packedMonsterAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
                 File.WriteAllText(receiptPath, JsonUtility.ToJson(receipt, true));
                 if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
                     throw new InvalidOperationException("Playtest APK build failed; inspect its receipt and Editor log.");
@@ -126,12 +135,21 @@ namespace Aevareth.Editor
         }
 
         [Serializable]
+        private sealed class PackedMonsterAsset
+        {
+            public string path;
+            public ulong bytes;
+        }
+
+        [Serializable]
         private sealed class Receipt
         {
             public string completedUtc, unity, result, apk, applicationId, company, product, version;
             public int versionCode, errors, warnings;
             public string[] scenes, messages;
             public ulong bytes;
+            public ulong packedMonsterBytes;
+            public PackedMonsterAsset[] packedMonsterAssets;
             public double seconds;
         }
     }
