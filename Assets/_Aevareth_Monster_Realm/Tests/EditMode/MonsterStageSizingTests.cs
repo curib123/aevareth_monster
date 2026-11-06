@@ -40,7 +40,7 @@ namespace Aevareth.Tests.EditMode
                     if (monster.Type == MonsterType.AncientGuardian || monster.LockedEvolutionStage > 0) continue;
                     float lastNear = 0, lastFar = 0;
                     Vector3 cameraScale = Vector3.zero;
-                    for (int stage = 1; stage <= 5; stage++)
+                    for (int stage = 1; stage <= monster.EvolutionFront.Length; stage++)
                     {
                         int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == stage);
                         layout.Configure(map, monster, monster, level, level);

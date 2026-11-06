@@ -22,6 +22,12 @@ namespace Aevareth.UI
             public MonsterDefinition Monster;
             [Range(.25f, 2f)] public float Scale;
         }
+        [Serializable] public struct StageAdjustment
+        {
+            public MonsterDefinition Monster;
+            [Min(1)] public int Stage;
+            [Range(.1f, 2f)] public float Scale;
+        }
         [Serializable] public struct SpriteAdjustment
         {
             public Sprite Sprite;
@@ -36,6 +42,8 @@ namespace Aevareth.UI
         public SpriteForm[] Forms = Array.Empty<SpriteForm>();
         [Tooltip("Whole-family tuning. Applied before the common stage ratio, so large forms never plateau at the slot limit.")]
         public FamilyAdjustment[] FamilyAdjustments = Array.Empty<FamilyAdjustment>();
+        [Tooltip("Optional visual size for an existing family stage. Does not change evolution requirements or combat stats.")]
+        public StageAdjustment[] StageAdjustments = Array.Empty<StageAdjustment>();
         [Tooltip("Optional artist body bounds and natural ground contacts in normalized sprite coordinates. Original artwork stays unchanged.")]
         public SpriteAdjustment[] SpriteAdjustments = Array.Empty<SpriteAdjustment>();
         public ContextSetting[] Contexts = {
@@ -50,6 +58,22 @@ namespace Aevareth.UI
         public float ForStage(int stage) => StageScales != null && StageScales.Length > 0
             && Positive(StageScales[Mathf.Clamp(stage - 1, 0, StageScales.Length - 1)])
             ? Mathf.Clamp(StageScales[Mathf.Clamp(stage - 1, 0, StageScales.Length - 1)], .1f, 2f) : 1f;
+        public float ForStage(MonsterDefinition monster, int stage)
+        {
+            if (monster != null && StageAdjustments != null)
+                foreach (var setting in StageAdjustments)
+                    if (setting.Monster == monster && setting.Stage == stage && Positive(setting.Scale))
+                        return Mathf.Clamp(setting.Scale, .1f, 2f);
+            return ForStage(stage);
+        }
+        public float MaximumScaleFor(MonsterDefinition monster)
+        {
+            if (monster == null) return MaximumScale;
+            float largest = .1f;
+            for (int stage = 1; stage <= Mathf.Max(1, monster.EvolutionFront?.Length ?? 0); stage++)
+                largest = Mathf.Max(largest, ForStage(monster, stage));
+            return largest;
+        }
         public float MaximumScale
         {
             get
@@ -60,7 +84,7 @@ namespace Aevareth.UI
             }
         }
         public Vector2 WorldSize(int stage) => WorldSize(null, stage);
-        public Vector2 WorldSize(MonsterDefinition monster, int stage) => WorldReferenceSize * ForStage(stage) * FamilyFill(monster, MonsterSizeContext.World);
+        public Vector2 WorldSize(MonsterDefinition monster, int stage) => WorldReferenceSize * ForStage(monster, stage) * FamilyFill(monster, MonsterSizeContext.World);
 
         public bool TryGetForm(Sprite sprite, out SpriteForm form)
         {
@@ -102,7 +126,7 @@ namespace Aevareth.UI
                 return pixels * Mathf.Min(maximum.x / body.x, maximum.y / body.y);
             Vector2 envelope = Envelope(form.Monster);
             float extent = Mathf.Min(maximum.x / envelope.x, maximum.y / envelope.y);
-            float stage = ForStage(form.Stage) / MaximumScale;
+            float stage = ForStage(form.Monster, form.Stage) / MaximumScaleFor(form.Monster);
             return pixels * (extent * stage * FamilyFill(form.Monster, context) / Mathf.Max(body.x, body.y));
         }
 
@@ -162,7 +186,7 @@ namespace Aevareth.UI
             if (error != null) return false;
             if (!Positive(WorldReferenceSize.x) || !Positive(WorldReferenceSize.y)) error = "World reference dimensions must be positive and finite.";
             var sprites = new HashSet<Sprite>();
-            if (Forms == null || FamilyAdjustments == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
+            if (Forms == null || FamilyAdjustments == null || StageAdjustments == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
             if (error != null) return false;
             foreach (var form in Forms)
                 if (form.Sprite == null || form.Monster == null || form.Stage < 1 || form.Stage > StageScales.Length || !sprites.Add(form.Sprite))
@@ -171,6 +195,18 @@ namespace Aevareth.UI
             foreach (var adjustment in FamilyAdjustments)
                 if (adjustment.Monster == null || !Positive(adjustment.Scale) || !families.Add(adjustment.Monster))
                 { error = "Family adjustments need a unique family and positive finite scale."; return false; }
+            var stageKeys = new HashSet<(MonsterDefinition, int)>();
+            foreach (var adjustment in StageAdjustments)
+            {
+                int count = adjustment.Monster != null ? Mathf.Max(1, adjustment.Monster.EvolutionFront?.Length ?? 0) : 0;
+                if (adjustment.Monster == null || adjustment.Stage < 1 || adjustment.Stage > count ||
+                    !Positive(adjustment.Scale) || adjustment.Scale < .1f || adjustment.Scale > 2f ||
+                    !stageKeys.Add((adjustment.Monster, adjustment.Stage)))
+                { error = "Stage sizes need a unique existing family stage and a finite scale between 0.1 and 2."; return false; }
+                for (int stage = 2; stage <= count; stage++)
+                    if (ForStage(adjustment.Monster, stage) <= ForStage(adjustment.Monster, stage - 1))
+                    { error = "Authored sizes must increase across each family's existing stages."; return false; }
+            }
             sprites.Clear();
             foreach (var adjustment in SpriteAdjustments)
                 if (adjustment.Sprite == null || !sprites.Add(adjustment.Sprite) ||
