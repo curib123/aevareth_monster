@@ -1,0 +1,60 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-037",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-fae821e2-9e34-4f6b-9f05-3ad4496b3a10.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-037/1e32204de42a/sheet.png",
+  "sheetSha256": "1e32204de42a1c29ad96406b393a346e3c837495262a6bba0c9928dd782dbb15",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "1e32204de42a1c29ad96406b393a346e3c837495262a6bba0c9928dd782dbb15",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Umbracat_Stage03",
+        "passed": true,
+        "transparentFraction": 0.644067,
+        "exactTransparentFraction": 0.608719,
+        "visibleBounds": [
+          77,
+          180,
+          729,
+          852
+        ],
+        "paddingBounds": [
+          76,
+          180,
+          729,
+          852
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Venomink_Stage05",
+        "passed": true,
+        "transparentFraction": 0.606665,
+        "exactTransparentFraction": 0.572805,
+        "visibleBounds": [
+          40,
+          188,
+          720,
+          845
+        ],
+        "paddingBounds": [
+          40,
+          188,
+          720,
+          846
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

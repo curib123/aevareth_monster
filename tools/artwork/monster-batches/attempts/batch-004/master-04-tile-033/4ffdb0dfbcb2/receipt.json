@@ -1,0 +1,60 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-033",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-159d43b8-dcce-47de-9a61-725e7b15d161.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-033/4ffdb0dfbcb2/sheet.png",
+  "sheetSha256": "4ffdb0dfbcb2f3e337acb3583781e2e23e883e26321383603124fa8587a6c516",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "4ffdb0dfbcb2f3e337acb3583781e2e23e883e26321383603124fa8587a6c516",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Stormwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.702943,
+        "exactTransparentFraction": 0.657683,
+        "visibleBounds": [
+          98,
+          190,
+          712,
+          841
+        ],
+        "paddingBounds": [
+          98,
+          190,
+          712,
+          841
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Tempestral_Stage04",
+        "passed": true,
+        "transparentFraction": 0.673364,
+        "exactTransparentFraction": 0.606445,
+        "visibleBounds": [
+          33,
+          201,
+          702,
+          830
+        ],
+        "paddingBounds": [
+          33,
+          201,
+          702,
+          830
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

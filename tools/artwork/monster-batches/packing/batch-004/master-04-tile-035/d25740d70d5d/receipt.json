@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-035/d25740d70d5d/raw.png",
+  "sourceSheetSha256": "d25740d70d5da026224d80e6be2143930eed6c73c0ddc85dd2f06d39770aa251",
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-035",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Tidepup_Stage05"
+}

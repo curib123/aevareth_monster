@@ -76,7 +76,7 @@
       "5": 80
     },
     "acceptedBatches": 0,
-    "acceptedSprites": 168
+    "acceptedSprites": 182
   },
   "reviewPolicy": "Automated checks cannot establish anatomy, identity, three-quarter angle or facing. Explicit visual review is mandatory.",
   "families": [
@@ -30745,8 +30745,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-032/f57818b6fe64/Stinglet_Stage03.png",
+          "acceptedSpriteSha256": "cb41704879f830e5236155752fcc8f24952977cf7bb89ff273cacfb8067c13c8"
         },
         {
           "familyId": "stormkid",
@@ -30770,8 +30770,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-032/f57818b6fe64/Stormkid_Stage05.png",
+          "acceptedSpriteSha256": "afbb5be2ae8ce1fdcb8a1597ae2bf476b690aab305de6185bc309b4dbb929d26"
         },
         {
           "familyId": "stormwarden",
@@ -30795,8 +30795,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-033/4ffdb0dfbcb2/Stormwarden_Stage02.png",
+          "acceptedSpriteSha256": "1441ae304400f359c2f4ea66139c132b05514946c00124f7fcaaf9c36f68c4d6"
         },
         {
           "familyId": "tempestral",
@@ -30820,8 +30820,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-033/4ffdb0dfbcb2/Tempestral_Stage04.png",
+          "acceptedSpriteSha256": "3d7d35830005aef29e84f8477b9b88b7d5de89df0df38e4a24751437ecfac3a8"
         },
         {
           "familyId": "thornwarden",
@@ -30845,8 +30845,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-034/17bcc92bfdd3/Thornwarden_Stage01.png",
+          "acceptedSpriteSha256": "eab5ec4d292a16c7e1d473b36a504bddd0c140ed30e5009059a25b56ae5d102b"
         },
         {
           "familyId": "tideclaw",
@@ -30870,8 +30870,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-034/17bcc92bfdd3/Tideclaw_Stage03.png",
+          "acceptedSpriteSha256": "398c2ac97f325e6a584307ff03d68617a55ff50bad077f4ce6fc6ffc29bb36ed"
         },
         {
           "familyId": "tidepup",
@@ -30895,8 +30895,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-035/8e5c4d9f0371/Tidepup_Stage05.png",
+          "acceptedSpriteSha256": "593ac138727d6d656d247fce7b9ff6a68dad013417d9c6af03a488b4d51d3211"
         },
         {
           "familyId": "toxitoad",
@@ -30920,8 +30920,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-035/8e5c4d9f0371/Toxitoad_Stage02.png",
+          "acceptedSpriteSha256": "ab0fc549ef2e8da3bbf3366a783edcb433867cff52ff5932e6e4eaa3f5f73ed9"
         },
         {
           "familyId": "tuskroot",
@@ -30945,8 +30945,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-036/6cfa6b03e599/Tuskroot_Stage04.png",
+          "acceptedSpriteSha256": "bad51773ad470cf0ce300c20e476abf42282c8c9eee29108a57e536376fa8dbc"
         },
         {
           "familyId": "twilup",
@@ -30970,8 +30970,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-036/6cfa6b03e599/Twilup_Stage01.png",
+          "acceptedSpriteSha256": "f9d1d1d52f5ef241a616853aba65992451528958c9b9ce1d961ec7c14166742b"
         },
         {
           "familyId": "umbracat",
@@ -30995,8 +30995,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-037/1e32204de42a/Umbracat_Stage03.png",
+          "acceptedSpriteSha256": "b3e824a8b0e0b2893c0917335885acf69b5439093bef310c44ab3b5c52a993a6"
         },
         {
           "familyId": "venomink",
@@ -31020,8 +31020,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-037/1e32204de42a/Venomink_Stage05.png",
+          "acceptedSpriteSha256": "41f1f62204a5f68ca389bc47f102384c4915f79bb5ff1044b475e8e62f25f6ef"
         },
         {
           "familyId": "venslug",
@@ -31045,8 +31045,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-038/f8396a957433/Venslug_Stage02.png",
+          "acceptedSpriteSha256": "ebdc0b7b238fb666271a3bfa36405293f715ab452fe378d45fe0c810ef0830d7"
         },
         {
           "familyId": "vesperbat",
@@ -31070,8 +31070,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-004/master-04-tile-038/f8396a957433/Vesperbat_Stage04.png",
+          "acceptedSpriteSha256": "71c938f1743db5a4f137fe0b2b3d60db1e1efb5479e539bd4507d768314a1154"
         },
         {
           "familyId": "voltalet",
@@ -33678,7 +33678,7 @@
         },
         {
           "id": "master-04-tile-032",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33690,14 +33690,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-032.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-032.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-032-f57818b6fe64.png",
+          "generatedSheetSha256": "f57818b6fe6463eb63627c485cb6d027ea4fe8113957be6ce70c110e034e4641",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Stinglet Stage03 retains purple gold scorpion shell, paired green venom pincers, segmented curved stinger and original arthropod legs. Stormkid Stage05 retains mature charcoal white ram, huge curling lightning horns, amber eyes, chest diamond, four armored hooves and cloud tail. Both left three quarter. Alpha composited on solid background. Verified native integer translations preserve original pixels and complete anatomy. Native dimensions alpha padding mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "f57818b6fe6463eb63627c485cb6d027ea4fe8113957be6ce70c110e034e4641",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Stinglet_Stage03",
+                "passed": true,
+                "transparentFraction": 0.775795,
+                "exactTransparentFraction": 0.775795,
+                "visibleBounds": [
+                  70,
+                  232,
+                  696,
+                  792
+                ],
+                "paddingBounds": [
+                  70,
+                  232,
+                  697,
+                  792
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Stormkid_Stage05",
+                "passed": true,
+                "transparentFraction": 0.668695,
+                "exactTransparentFraction": 0.668695,
+                "visibleBounds": [
+                  53,
+                  205,
+                  715,
+                  819
+                ],
+                "paddingBounds": [
+                  52,
+                  205,
+                  715,
+                  819
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-033",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33709,14 +33765,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-033.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-033.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-033-4ffdb0dfbcb2.png",
+          "generatedSheetSha256": "4ffdb0dfbcb2f3e337acb3583781e2e23e883e26321383603124fa8587a6c516",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Stormwarden Stage02 retains paired circular gold lightning horns, cream blue fur, blue tail and gold armor at original juvenile maturity. Tempestral Stage04 retains blue gold dragon scales, long horns, chest blue gem, paired blue membranous wings, four clawed legs and electric tail. Both left three quarter, complete isolated silhouettes, original stage palette and ornaments. Solid alpha composite reviewed. Native dimensions alpha padding mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "4ffdb0dfbcb2f3e337acb3583781e2e23e883e26321383603124fa8587a6c516",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Stormwarden_Stage02",
+                "passed": true,
+                "transparentFraction": 0.702943,
+                "exactTransparentFraction": 0.657683,
+                "visibleBounds": [
+                  98,
+                  190,
+                  712,
+                  841
+                ],
+                "paddingBounds": [
+                  98,
+                  190,
+                  712,
+                  841
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Tempestral_Stage04",
+                "passed": true,
+                "transparentFraction": 0.673364,
+                "exactTransparentFraction": 0.606445,
+                "visibleBounds": [
+                  33,
+                  201,
+                  702,
+                  830
+                ],
+                "paddingBounds": [
+                  33,
+                  201,
+                  702,
+                  830
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-034",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33728,14 +33840,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-034.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-034.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-034-17bcc92bfdd3.png",
+          "generatedSheetSha256": "17bcc92bfdd35506206160b7c7886e802f3ec523474f1e18307e82ca67dfb1aa",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Thornwarden Stage01 retains crystal crest, paired purple gold horns, magenta thorn vine arch, lavender scaled quadruped with four clawed feet and curved crystal tail. Tideclaw Stage03 retains blue white gold crustacean body, two large water pincers, original crustacean legs, blue eyes, shell and surrounding localized water arcs. Both left three quarter, original maturity and anatomy; solid alpha composite checked and integer pixel translation verified. Native dimensions alpha padding mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "17bcc92bfdd35506206160b7c7886e802f3ec523474f1e18307e82ca67dfb1aa",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Thornwarden_Stage01",
+                "passed": true,
+                "transparentFraction": 0.6808,
+                "exactTransparentFraction": 0.6808,
+                "visibleBounds": [
+                  48,
+                  142,
+                  719,
+                  882
+                ],
+                "paddingBounds": [
+                  48,
+                  142,
+                  719,
+                  882
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Tideclaw_Stage03",
+                "passed": true,
+                "transparentFraction": 0.703892,
+                "exactTransparentFraction": 0.703892,
+                "visibleBounds": [
+                  40,
+                  225,
+                  728,
+                  799
+                ],
+                "paddingBounds": [
+                  40,
+                  225,
+                  728,
+                  799
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-035",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33747,14 +33915,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-035.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-035.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-035-8e5c4d9f0371.png",
+          "generatedSheetSha256": "8e5c4d9f037199d549031e6beaf827e2f52c975e54ff095e072e359eaae3cbad",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Tidepup Stage05 retains mature brown cream otter body, shell pearl crest, layered iridescent turquoise fins and tail, four paws and elaborate pearl jewelry. Toxitoad Stage02 retains cream purple spotted toad, three original purple gold mushroom caps, green poison bubbles, extended magenta tongue and all original limbs. Both left three quarter, original identity maturity proportions preserved, isolated alpha confirmed. Exact native dimensions alpha padding mapping QA pass.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "8e5c4d9f037199d549031e6beaf827e2f52c975e54ff095e072e359eaae3cbad",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Tidepup_Stage05",
+                "passed": true,
+                "transparentFraction": 0.658267,
+                "exactTransparentFraction": 0.6269,
+                "visibleBounds": [
+                  70,
+                  225,
+                  729,
+                  807
+                ],
+                "paddingBounds": [
+                  70,
+                  225,
+                  729,
+                  807
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Toxitoad_Stage02",
+                "passed": true,
+                "transparentFraction": 0.720272,
+                "exactTransparentFraction": 0.701834,
+                "visibleBounds": [
+                  97,
+                  224,
+                  666,
+                  802
+                ],
+                "paddingBounds": [
+                  96,
+                  223,
+                  666,
+                  802
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-036",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33766,14 +33990,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-036.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-036.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-036-6cfa6b03e599.png",
+          "generatedSheetSha256": "6cfa6b03e59998881d15859e6e7dc9bd329311a3a9fd507852cabb4e28bd041e",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Tuskroot Stage04 retains bark crown, leafy green mane, original tusks, brown white boar anatomy, green gems, vine accents and hooves. Twilup Stage01 retains EXACTLY TWO black white purple fox heads on one juvenile four legged body with split spectral purple tail and original pale angular armor. Both left three quarter; solid background alpha compositing checked; whole pixel packing preserves native anatomy. Exact native dimensions alpha padding mapping QA pass.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "6cfa6b03e59998881d15859e6e7dc9bd329311a3a9fd507852cabb4e28bd041e",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Tuskroot_Stage04",
+                "passed": true,
+                "transparentFraction": 0.613614,
+                "exactTransparentFraction": 0.613614,
+                "visibleBounds": [
+                  38,
+                  200,
+                  729,
+                  824
+                ],
+                "paddingBounds": [
+                  38,
+                  200,
+                  730,
+                  824
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Twilup_Stage01",
+                "passed": true,
+                "transparentFraction": 0.746292,
+                "exactTransparentFraction": 0.746292,
+                "visibleBounds": [
+                  65,
+                  281,
+                  703,
+                  742
+                ],
+                "paddingBounds": [
+                  65,
+                  281,
+                  703,
+                  743
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-037",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33785,14 +34065,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-037.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-037.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-037-1e32204de42a.png",
+          "generatedSheetSha256": "1e32204de42a1c29ad96406b393a346e3c837495262a6bba0c9928dd782dbb15",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Umbracat Stage03 retains gold crescent ears forehead and collar, dark violet cream body, four paws and star filled violet tail at same stage. Venomink Stage05 retains magenta orchid crown and tail flower, purple white feline anatomy, four paws and original ornate gold magenta jewelry and spiral markings. Both left three quarter and exact native alpha image verified on solid composite. Exact native dimensions alpha padding mapping QA pass.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "1e32204de42a1c29ad96406b393a346e3c837495262a6bba0c9928dd782dbb15",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Umbracat_Stage03",
+                "passed": true,
+                "transparentFraction": 0.644067,
+                "exactTransparentFraction": 0.608719,
+                "visibleBounds": [
+                  77,
+                  180,
+                  729,
+                  852
+                ],
+                "paddingBounds": [
+                  76,
+                  180,
+                  729,
+                  852
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Venomink_Stage05",
+                "passed": true,
+                "transparentFraction": 0.606665,
+                "exactTransparentFraction": 0.572805,
+                "visibleBounds": [
+                  40,
+                  188,
+                  720,
+                  845
+                ],
+                "paddingBounds": [
+                  40,
+                  188,
+                  720,
+                  846
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-038",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -33804,10 +34140,66 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-04-tile-038.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-04-tile-038.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-04-tile-038-f8396a957433.png",
+          "generatedSheetSha256": "f8396a957433b00f7aba71afb6d4b5cf4d8af858f7533ae1aa626bf21869ce97",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Venslug Stage02 retains two purple gold horns, purple cream green spotted slug body and multiple green leaf plates in original progression. Vesperbat Stage04 retains tall black violet ears, white chest, paired purple membranous wings, four clawed limbs, pale gold angular armor and purple gems and spectral tail. Both complete left three quarter native silhouettes and clean alpha composite. Exact native dimensions alpha padding mapping QA pass.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "f8396a957433b00f7aba71afb6d4b5cf4d8af858f7533ae1aa626bf21869ce97",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Venslug_Stage02",
+                "passed": true,
+                "transparentFraction": 0.790674,
+                "exactTransparentFraction": 0.779671,
+                "visibleBounds": [
+                  111,
+                  311,
+                  704,
+                  728
+                ],
+                "paddingBounds": [
+                  111,
+                  311,
+                  704,
+                  728
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Vesperbat_Stage04",
+                "passed": true,
+                "transparentFraction": 0.750432,
+                "exactTransparentFraction": 0.725207,
+                "visibleBounds": [
+                  67,
+                  224,
+                  679,
+                  770
+                ],
+                "paddingBounds": [
+                  67,
+                  224,
+                  679,
+                  770
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-04-tile-039",

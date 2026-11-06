@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-036",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-0aec8402-552b-46ac-9707-72593148455a.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-036/67a0acd18053/sheet.png",
+  "sheetSha256": "67a0acd180536c32132fd940afa6b5cb5e4cf635d2b1aa302570fb19f4e36315",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "67a0acd180536c32132fd940afa6b5cb5e4cf635d2b1aa302570fb19f4e36315",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Tuskroot_Stage04",
+        "passed": false,
+        "transparentFraction": 0.613614,
+        "exactTransparentFraction": 0.567012,
+        "visibleBounds": [
+          56,
+          193,
+          747,
+          817
+        ],
+        "paddingBounds": [
+          56,
+          193,
+          748,
+          817
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Twilup_Stage01",
+        "passed": true,
+        "transparentFraction": 0.746292,
+        "exactTransparentFraction": 0.722052,
+        "visibleBounds": [
+          75,
+          292,
+          713,
+          753
+        ],
+        "paddingBounds": [
+          75,
+          292,
+          713,
+          754
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Tuskroot_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

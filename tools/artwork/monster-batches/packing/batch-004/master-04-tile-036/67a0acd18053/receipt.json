@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-036/67a0acd18053/raw.png",
+  "sourceSheetSha256": "67a0acd180536c32132fd940afa6b5cb5e4cf635d2b1aa302570fb19f4e36315",
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-036",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Tuskroot_Stage04",
+      "sourceBounds": [
+        56,
+        193,
+        748,
+        817
+      ],
+      "offsetX": -18,
+      "offsetY": 7,
+      "bodySha256": "b93d8742a104118a0a965ad019118611ad5b9ecf94c6919303440f10b5d3b7ab",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Twilup_Stage01",
+      "sourceBounds": [
+        75,
+        292,
+        713,
+        754
+      ],
+      "offsetX": -10,
+      "offsetY": -11,
+      "bodySha256": "5f6e7e32c9500185096011122a8e10fe9781f9235488ddab1a6826d530778a1b",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-036/67a0acd18053/sheet.png",
+  "normalizedSheetSha256": "6cfa6b03e59998881d15859e6e7dc9bd329311a3a9fd507852cabb4e28bd041e",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "6cfa6b03e59998881d15859e6e7dc9bd329311a3a9fd507852cabb4e28bd041e",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Tuskroot_Stage04",
+        "passed": true,
+        "transparentFraction": 0.613614,
+        "exactTransparentFraction": 0.613614,
+        "visibleBounds": [
+          38,
+          200,
+          729,
+          824
+        ],
+        "paddingBounds": [
+          38,
+          200,
+          730,
+          824
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Twilup_Stage01",
+        "passed": true,
+        "transparentFraction": 0.746292,
+        "exactTransparentFraction": 0.746292,
+        "visibleBounds": [
+          65,
+          281,
+          703,
+          742
+        ],
+        "paddingBounds": [
+          65,
+          281,
+          703,
+          743
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

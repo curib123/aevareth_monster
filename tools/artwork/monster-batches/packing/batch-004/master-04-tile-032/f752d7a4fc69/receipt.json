@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-032/f752d7a4fc69/raw.png",
+  "sourceSheetSha256": "f752d7a4fc690dc9318270f4dba8d29804396dcb8016dcd7ff8d0835310f3a0d",
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-032",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Stinglet_Stage03",
+      "sourceBounds": [
+        73,
+        231,
+        700,
+        791
+      ],
+      "offsetX": -3,
+      "offsetY": 1,
+      "bodySha256": "cac8e6c546d9539a85986c266984a0fcc84b48e1234fcada5bcd08e2a945170d",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Stormkid_Stage05",
+      "sourceBounds": [
+        29,
+        184,
+        692,
+        798
+      ],
+      "offsetX": 23,
+      "offsetY": 21,
+      "bodySha256": "5f662bab86b570019083fb802b088f66e9fe6aadd000013a52f6b16481ca27f3",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-032/f752d7a4fc69/sheet.png",
+  "normalizedSheetSha256": "f57818b6fe6463eb63627c485cb6d027ea4fe8113957be6ce70c110e034e4641",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "f57818b6fe6463eb63627c485cb6d027ea4fe8113957be6ce70c110e034e4641",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Stinglet_Stage03",
+        "passed": true,
+        "transparentFraction": 0.775795,
+        "exactTransparentFraction": 0.775795,
+        "visibleBounds": [
+          70,
+          232,
+          696,
+          792
+        ],
+        "paddingBounds": [
+          70,
+          232,
+          697,
+          792
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Stormkid_Stage05",
+        "passed": true,
+        "transparentFraction": 0.668695,
+        "exactTransparentFraction": 0.668695,
+        "visibleBounds": [
+          53,
+          205,
+          715,
+          819
+        ],
+        "paddingBounds": [
+          52,
+          205,
+          715,
+          819
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

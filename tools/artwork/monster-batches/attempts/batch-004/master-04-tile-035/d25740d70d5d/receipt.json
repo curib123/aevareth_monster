@@ -1,0 +1,67 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-035",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-19de821f-bbfe-42be-81b2-40578afbcefc.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-035/d25740d70d5d/sheet.png",
+  "sheetSha256": "d25740d70d5da026224d80e6be2143930eed6c73c0ddc85dd2f06d39770aa251",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "d25740d70d5da026224d80e6be2143930eed6c73c0ddc85dd2f06d39770aa251",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Tidepup_Stage05",
+        "passed": false,
+        "transparentFraction": 0.553431,
+        "exactTransparentFraction": 0.329742,
+        "visibleBounds": [
+          72,
+          210,
+          736,
+          833
+        ],
+        "paddingBounds": [
+          15,
+          208,
+          768,
+          834
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Toxitoad_Stage02",
+        "passed": false,
+        "transparentFraction": 0.609478,
+        "exactTransparentFraction": 0.371033,
+        "visibleBounds": [
+          49,
+          205,
+          667,
+          828
+        ],
+        "paddingBounds": [
+          0,
+          205,
+          669,
+          828
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Tidepup_Stage05: silhouette crosses or approaches a cell boundary",
+      "Toxitoad_Stage02: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

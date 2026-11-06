@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-034",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-7cca6beb-a61d-4978-bac3-91334e738fe3.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-034/4746a70a54a4/sheet.png",
+  "sheetSha256": "4746a70a54a4f6667bfe5eebe2fa36fbce5451090f84b3fa5ecfe5b7564779a0",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "4746a70a54a4f6667bfe5eebe2fa36fbce5451090f84b3fa5ecfe5b7564779a0",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Thornwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.6808,
+        "exactTransparentFraction": 0.635798,
+        "visibleBounds": [
+          50,
+          124,
+          721,
+          864
+        ],
+        "paddingBounds": [
+          50,
+          124,
+          721,
+          864
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Tideclaw_Stage03",
+        "passed": false,
+        "transparentFraction": 0.703892,
+        "exactTransparentFraction": 0.662032,
+        "visibleBounds": [
+          30,
+          246,
+          718,
+          820
+        ],
+        "paddingBounds": [
+          30,
+          246,
+          718,
+          820
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Tideclaw_Stage03: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

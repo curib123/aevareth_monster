@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-034/4746a70a54a4/raw.png",
+  "sourceSheetSha256": "4746a70a54a4f6667bfe5eebe2fa36fbce5451090f84b3fa5ecfe5b7564779a0",
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-034",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Thornwarden_Stage01",
+      "sourceBounds": [
+        50,
+        124,
+        721,
+        864
+      ],
+      "offsetX": -2,
+      "offsetY": 18,
+      "bodySha256": "2193d22ce9f9ad697a1c385baf4b6be5cbed02c9e1d3cf36e2da56c1a4f3ea00",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Tideclaw_Stage03",
+      "sourceBounds": [
+        30,
+        246,
+        718,
+        820
+      ],
+      "offsetX": 10,
+      "offsetY": -21,
+      "bodySha256": "fa6cc3c4dfa9021313a2cfd0b5474c1b39b3ea06cf6c63886cfe69ace92e86ec",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-034/4746a70a54a4/sheet.png",
+  "normalizedSheetSha256": "17bcc92bfdd35506206160b7c7886e802f3ec523474f1e18307e82ca67dfb1aa",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "17bcc92bfdd35506206160b7c7886e802f3ec523474f1e18307e82ca67dfb1aa",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Thornwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.6808,
+        "exactTransparentFraction": 0.6808,
+        "visibleBounds": [
+          48,
+          142,
+          719,
+          882
+        ],
+        "paddingBounds": [
+          48,
+          142,
+          719,
+          882
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Tideclaw_Stage03",
+        "passed": true,
+        "transparentFraction": 0.703892,
+        "exactTransparentFraction": 0.703892,
+        "visibleBounds": [
+          40,
+          225,
+          728,
+          799
+        ],
+        "paddingBounds": [
+          40,
+          225,
+          728,
+          799
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}
