@@ -5,6 +5,40 @@ namespace Aevareth.Adventure
 {
     public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9 }
     public enum MonsterType { Common = 0, Rare = 1, Legendary = 2, AncientGuardian = 3 }
+    public enum MonsterFacing { Left = 0, Right = 1 }
+
+    /// <summary>Authored attachments in canonical sprite coordinates, before horizontal facing.</summary>
+    [Serializable]
+    public struct MonsterBattlePresentation
+    {
+        public MonsterFacing DefaultFacing;
+        [Tooltip("Projectile origin in normalized, unflipped sprite coordinates.")]
+        public Vector2 CastPoint;
+        [Tooltip("Skill impact center in normalized, unflipped sprite coordinates.")]
+        public Vector2 HitPoint;
+        [Tooltip("Idle hover distance as a fraction of the visible silhouette height. Zero is grounded.")]
+        [Range(0f, .25f)] public float HoverHeight;
+        [Tooltip("Contact shadow width and height relative to the visible silhouette width.")]
+        public Vector2 ShadowScale;
+        [Range(0f, 1f)] public float ShadowOpacity;
+
+        public static MonsterBattlePresentation Grounded => new MonsterBattlePresentation
+        {
+            DefaultFacing = MonsterFacing.Left,
+            CastPoint = new Vector2(.28f, .55f),
+            HitPoint = new Vector2(.5f, .5f),
+            ShadowScale = new Vector2(.65f, .13f),
+            ShadowOpacity = .24f
+        };
+
+        public bool IsValid => Enum.IsDefined(typeof(MonsterFacing), DefaultFacing) && UnitPoint(CastPoint) &&
+            UnitPoint(HitPoint) && Finite(HoverHeight) && HoverHeight >= 0f && HoverHeight <= .25f &&
+            Finite(ShadowScale.x) && Finite(ShadowScale.y) && ShadowScale.x > 0f && ShadowScale.y > 0f &&
+            Finite(ShadowOpacity) && ShadowOpacity >= 0f && ShadowOpacity <= 1f;
+        private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        private static bool UnitPoint(Vector2 value) => Finite(value.x) && Finite(value.y) &&
+            value.x >= 0f && value.x <= 1f && value.y >= 0f && value.y <= 1f;
+    }
 
     [Flags]
     public enum MonsterAcquisitionMethods
@@ -23,9 +57,13 @@ namespace Aevareth.Adventure
         [Tooltip("Skill IDs in learning order: level 1, then every five levels through level 100.")]
         public string[] SkillProgression = System.Array.Empty<string>();
         public Sprite Front;
+        [HideInInspector, Tooltip("Legacy artwork until canonical presentation is admitted; then references Front.")]
         public Sprite Back;
         public Sprite[] EvolutionFront = System.Array.Empty<Sprite>();
+        [HideInInspector, Tooltip("Legacy stage artwork until canonical presentation is admitted; then references EvolutionFront.")]
         public Sprite[] EvolutionBack = System.Array.Empty<Sprite>();
+        [Tooltip("One authored facing and attachment configuration per canonical evolution sprite. Size remains in MonsterStageSizing.")]
+        public MonsterBattlePresentation[] BattlePresentation = System.Array.Empty<MonsterBattlePresentation>();
         public int MaxHp = 60;
         public int Attack = 12;
         public int Defence = 6;
@@ -65,10 +103,26 @@ namespace Aevareth.Adventure
             int index = GetEvolutionStage(level) - 1;
             return EvolutionFront != null && index < EvolutionFront.Length && EvolutionFront[index] != null ? EvolutionFront[index] : Front;
         }
+        public Sprite GetCanonicalForLevel(int level) => GetFrontForLevel(level);
+
+        // Keep unadmitted artwork usable until its canonical sprite and metadata arrive together.
         public Sprite GetBackForLevel(int level)
         {
             int index = GetEvolutionStage(level) - 1;
-            return EvolutionBack != null && index < EvolutionBack.Length && EvolutionBack[index] != null ? EvolutionBack[index] : Back != null ? Back : GetFrontForLevel(level);
+            if (BattlePresentation != null && index < BattlePresentation.Length && BattlePresentation[index].IsValid)
+                return GetCanonicalForLevel(level);
+            return EvolutionBack != null && index < EvolutionBack.Length && EvolutionBack[index] != null
+                ? EvolutionBack[index] : Back != null ? Back : GetCanonicalForLevel(level);
         }
+
+        public MonsterBattlePresentation GetBattlePresentationForLevel(int level)
+        {
+            int index = GetEvolutionStage(level) - 1;
+            return BattlePresentation != null && index < BattlePresentation.Length && BattlePresentation[index].IsValid
+                ? BattlePresentation[index] : MonsterBattlePresentation.Grounded;
+        }
+
+        public bool ShouldFlipForLevel(int level, bool faceRight) =>
+            (GetBattlePresentationForLevel(level).DefaultFacing == MonsterFacing.Right) != faceRight;
     }
 }
