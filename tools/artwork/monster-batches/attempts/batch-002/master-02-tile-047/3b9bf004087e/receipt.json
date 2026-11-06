@@ -1,0 +1,67 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-047",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-257c1191-7490-409a-bd4a-c9f6498d6c27.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-047/3b9bf004087e/sheet.png",
+  "sheetSha256": "3b9bf004087e5c242399c552d9a8e9e0f0c822397be9f240840c2997b443d24a",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "3b9bf004087e5c242399c552d9a8e9e0f0c822397be9f240840c2997b443d24a",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Lunabun_Stage04",
+        "passed": false,
+        "transparentFraction": 0.587118,
+        "exactTransparentFraction": 0.518333,
+        "visibleBounds": [
+          95,
+          190,
+          757,
+          837
+        ],
+        "paddingBounds": [
+          91,
+          187,
+          763,
+          841
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Mantarill_Stage01",
+        "passed": true,
+        "transparentFraction": 0.740059,
+        "exactTransparentFraction": 0.651958,
+        "visibleBounds": [
+          66,
+          221,
+          644,
+          830
+        ],
+        "paddingBounds": [
+          64,
+          219,
+          646,
+          832
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Lunabun_Stage04: silhouette crosses or approaches a cell boundary",
+      "Visual review: Lunabun Stage04 faces RIGHT; all canonical combat forms must face LEFT."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-047/3b9bf004087e/prompt.txt",
+  "promptSha256": "6b80b4ee2f4103a16d014c0dd3933c5606785d117a9e3fa63012b0c3d6e095d9"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-048/916f4dfd5927/raw.png",
+  "sourceSheetSha256": "916f4dfd592748a714c8f4a89f5ca886a0cf0c5ee9848e9f43035168956e8513",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-048",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Mindwarden_Stage03"
+}

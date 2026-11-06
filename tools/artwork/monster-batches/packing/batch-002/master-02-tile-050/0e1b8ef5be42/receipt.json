@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-050/0e1b8ef5be42/raw.png",
+  "sourceSheetSha256": "0e1b8ef5be422958518b97fe8711ddd410aface6d2a1ce1c301c865edd419613",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-050",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Mosswhisp_Stage01"
+}

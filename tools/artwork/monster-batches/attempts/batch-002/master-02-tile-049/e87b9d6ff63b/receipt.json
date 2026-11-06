@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-049",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-d740ba5e-49de-46e3-87f3-80143046f2a6.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-049/e87b9d6ff63b/sheet.png",
+  "sheetSha256": "e87b9d6ff63b7c6bd17e8511ad92fed44e70ef69c160f14b0788de0c77bfd0f1",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "e87b9d6ff63b7c6bd17e8511ad92fed44e70ef69c160f14b0788de0c77bfd0f1",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mistfoal_Stage02",
+        "passed": true,
+        "transparentFraction": 0.661713,
+        "exactTransparentFraction": 0.163798,
+        "visibleBounds": [
+          93,
+          167,
+          721,
+          843
+        ],
+        "paddingBounds": [
+          93,
+          167,
+          721,
+          843
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mosshellet_Stage04",
+        "passed": false,
+        "transparentFraction": 0.620337,
+        "exactTransparentFraction": 0.366198,
+        "visibleBounds": [
+          32,
+          213,
+          697,
+          817
+        ],
+        "paddingBounds": [
+          31,
+          213,
+          698,
+          817
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Mosshellet_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-049/e87b9d6ff63b/prompt.txt",
+  "promptSha256": "480f25ea7cf72ac3eadbc853c4dfecd116a8dc4524a8f856288e82e109ae7613"
+}

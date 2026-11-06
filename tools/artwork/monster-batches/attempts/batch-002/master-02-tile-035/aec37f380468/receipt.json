@@ -1,7 +1,7 @@
 {
   "batchId": "batch-002",
   "sheetId": "master-02-tile-035",
-  "status": "awaiting-visual-review",
+  "status": "rejected",
   "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-9b60e326-4fa9-4dfd-85f5-2d77d066b1dd.png",
   "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-035/aec37f380468/sheet.png",
   "sheetSha256": "aec37f380468b0dc22f7bdd2265e042a503452a129d17c90194258143b4dda27",
@@ -9,7 +9,7 @@
   "height": 1024,
   "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
   "qa": {
-    "passed": true,
+    "passed": false,
     "sheetSha256": "aec37f380468b0dc22f7bdd2265e042a503452a129d17c90194258143b4dda27",
     "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
     "alphaNoiseThreshold": 8,
@@ -55,7 +55,9 @@
         "issues": []
       }
     ],
-    "errors": []
+    "errors": [
+      "Visual review: Hoardlet Stage05 only shows three separate paws; regenerate preserving four."
+    ]
   },
   "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-035/aec37f380468/prompt.txt",
   "promptSha256": "7e5b424afac14423ae2a73eb63ea1c1377ec5f9edeaa694ebb5328eb08fd6182"

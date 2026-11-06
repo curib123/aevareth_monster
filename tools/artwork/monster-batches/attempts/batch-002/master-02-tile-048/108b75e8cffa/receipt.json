@@ -1,0 +1,67 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-048",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-38040f3d-f54a-4151-a7c1-3459cd599130.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-048/108b75e8cffa/sheet.png",
+  "sheetSha256": "108b75e8cffab1893df1ca9dd114e31cb89983597f17ba2c5013d4f30e8c8292",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "108b75e8cffab1893df1ca9dd114e31cb89983597f17ba2c5013d4f30e8c8292",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage03",
+        "passed": true,
+        "transparentFraction": 0.661771,
+        "exactTransparentFraction": 0.576269,
+        "visibleBounds": [
+          91,
+          169,
+          703,
+          849
+        ],
+        "paddingBounds": [
+          90,
+          169,
+          703,
+          849
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mirecoil_Stage05",
+        "passed": false,
+        "transparentFraction": 0.648079,
+        "exactTransparentFraction": 0.576939,
+        "visibleBounds": [
+          16,
+          288,
+          679,
+          816
+        ],
+        "paddingBounds": [
+          15,
+          288,
+          679,
+          816
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Mirecoil_Stage05: silhouette crosses or approaches a cell boundary",
+      "Visual review: Mindwarden Stage03 still reads front-on; require a stronger LEFT side beak and turned body."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-048/108b75e8cffa/prompt.txt",
+  "promptSha256": "2d2d57805b941db46a9c1dc005ab38fe84f9e50680145dac440c203fb915837a"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-046/f25ef7544d70/raw.png",
+  "sourceSheetSha256": "f25ef7544d700764b947fbc2d2263d2f0743cd3b09dccb9f706915ec5a8ef47e",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-046",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Leafkit_Stage05",
+      "sourceBounds": [
+        97,
+        201,
+        750,
+        828
+      ],
+      "offsetX": -40,
+      "offsetY": -3,
+      "bodySha256": "680c8fc881cee321d48a5357be22218eb129490955202b510de09cecd8953809",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Lumink_Stage02",
+      "sourceBounds": [
+        80,
+        198,
+        673,
+        830
+      ],
+      "offsetX": 7,
+      "offsetY": -2,
+      "bodySha256": "eb7280676416d6be2e9b1d386279c84c9445e5b3a79072f2cb5cb0c58d3d8dce",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-046/f25ef7544d70/sheet.png",
+  "normalizedSheetSha256": "e9829355f47ce096925ec2d124e65b870cb42dc03ea93e146fdcaec078f2401e",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "e9829355f47ce096925ec2d124e65b870cb42dc03ea93e146fdcaec078f2401e",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Leafkit_Stage05",
+        "passed": true,
+        "transparentFraction": 0.670739,
+        "exactTransparentFraction": 0.670739,
+        "visibleBounds": [
+          58,
+          198,
+          710,
+          825
+        ],
+        "paddingBounds": [
+          57,
+          198,
+          710,
+          825
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Lumink_Stage02",
+        "passed": true,
+        "transparentFraction": 0.749346,
+        "exactTransparentFraction": 0.749346,
+        "visibleBounds": [
+          90,
+          199,
+          679,
+          828
+        ],
+        "paddingBounds": [
+          87,
+          196,
+          680,
+          828
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

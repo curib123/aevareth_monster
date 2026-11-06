@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-047/cae4bf4b5b61/raw.png",
+  "sourceSheetSha256": "cae4bf4b5b61386a255da251a84b024ef8572891fd29fe0399b0a57cabcd1353",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-047",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Lunabun_Stage04",
+      "sourceBounds": [
+        92,
+        129,
+        747,
+        845
+      ],
+      "offsetX": -36,
+      "offsetY": 25,
+      "bodySha256": "305e00d9e6887b1159d348919ea978d2a809bc2835a32d64ee1153cc04e49f44",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Mantarill_Stage01",
+      "sourceBounds": [
+        46,
+        209,
+        670,
+        844
+      ],
+      "offsetX": 26,
+      "offsetY": -15,
+      "bodySha256": "d96fd56014c8db82340b2d7d6c26d77f603e556323bf244982885ae2e0c8de3b",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-047/cae4bf4b5b61/sheet.png",
+  "normalizedSheetSha256": "a92ddaee294e341b07c45b7ef2242a4e54328a1cf32cd0032c0ce5bca3f4e0c2",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "a92ddaee294e341b07c45b7ef2242a4e54328a1cf32cd0032c0ce5bca3f4e0c2",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Lunabun_Stage04",
+        "passed": true,
+        "transparentFraction": 0.564161,
+        "exactTransparentFraction": 0.564161,
+        "visibleBounds": [
+          59,
+          155,
+          708,
+          868
+        ],
+        "paddingBounds": [
+          56,
+          154,
+          711,
+          870
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mantarill_Stage01",
+        "passed": true,
+        "transparentFraction": 0.730548,
+        "exactTransparentFraction": 0.730548,
+        "visibleBounds": [
+          73,
+          196,
+          694,
+          826
+        ],
+        "paddingBounds": [
+          72,
+          194,
+          696,
+          829
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

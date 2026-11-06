@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-049/e87b9d6ff63b/raw.png",
+  "sourceSheetSha256": "e87b9d6ff63b7c6bd17e8511ad92fed44e70ef69c160f14b0788de0c77bfd0f1",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-049",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Mistfoal_Stage02",
+      "sourceBounds": [
+        93,
+        167,
+        721,
+        843
+      ],
+      "offsetX": -23,
+      "offsetY": 7,
+      "bodySha256": "cb131b6cc16df962cdf11da9bab4f35ed4cc2e952b01847787becae5671bc9af",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Mosshellet_Stage04",
+      "sourceBounds": [
+        31,
+        213,
+        698,
+        817
+      ],
+      "offsetX": 19,
+      "offsetY": -3,
+      "bodySha256": "897a1506eb3019332d542b125545001423a2437caa331a7508b3aca3f5da65a6",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-049/e87b9d6ff63b/sheet.png",
+  "normalizedSheetSha256": "f3d1f358eee462c4ff898f9ff9ed2c6148229e0225e675c9a68c6cf41d884f47",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "f3d1f358eee462c4ff898f9ff9ed2c6148229e0225e675c9a68c6cf41d884f47",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mistfoal_Stage02",
+        "passed": true,
+        "transparentFraction": 0.661713,
+        "exactTransparentFraction": 0.661713,
+        "visibleBounds": [
+          70,
+          174,
+          698,
+          850
+        ],
+        "paddingBounds": [
+          70,
+          174,
+          698,
+          850
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mosshellet_Stage04",
+        "passed": true,
+        "transparentFraction": 0.620337,
+        "exactTransparentFraction": 0.620337,
+        "visibleBounds": [
+          51,
+          210,
+          716,
+          814
+        ],
+        "paddingBounds": [
+          50,
+          210,
+          717,
+          814
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

@@ -59,7 +59,7 @@
     ],
     "errors": [
       "Mosswhisp_Stage04: silhouette crosses or approaches a cell boundary",
-      "Visual review: Naginara Stage01 shows only three distinct feet; the source has four. Regenerate retaining four short connected legs, exact younger crown and maturity."
+      "Visual review: Naginara Stage01 shows only three separate feet; source has four."
     ]
   },
   "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-030/9afb535053da/prompt.txt",

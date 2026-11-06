@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-046",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-c0f40ae5-925c-45a8-8df5-01562b2c938c.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-046/f25ef7544d70/sheet.png",
+  "sheetSha256": "f25ef7544d700764b947fbc2d2263d2f0743cd3b09dccb9f706915ec5a8ef47e",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "f25ef7544d700764b947fbc2d2263d2f0743cd3b09dccb9f706915ec5a8ef47e",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Leafkit_Stage05",
+        "passed": false,
+        "transparentFraction": 0.670739,
+        "exactTransparentFraction": 0.607521,
+        "visibleBounds": [
+          98,
+          201,
+          750,
+          828
+        ],
+        "paddingBounds": [
+          97,
+          201,
+          750,
+          828
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Lumink_Stage02",
+        "passed": true,
+        "transparentFraction": 0.749346,
+        "exactTransparentFraction": 0.671393,
+        "visibleBounds": [
+          83,
+          201,
+          672,
+          830
+        ],
+        "paddingBounds": [
+          80,
+          198,
+          673,
+          830
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Leafkit_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-046/f25ef7544d70/prompt.txt",
+  "promptSha256": "8f76b2e1160ca16026902f3c67e3287ab49712f4f5f27eb5461141f2a991f215"
+}
