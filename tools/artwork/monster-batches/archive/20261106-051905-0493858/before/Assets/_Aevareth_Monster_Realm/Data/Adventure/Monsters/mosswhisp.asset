@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: mosswhisp
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: mosswhisp
+  DisplayName: Mosswhisp
+  FamilyDescription: A gentle woodland wisp with mossy details, associated with the
+    land realm.
+  Element: 0
+  SkillProgression:
+  - grass-leaf-dart
+  - light-dawn-renewal
+  - light-sunward-guard
+  - light-radiant-ray
+  - light-dazzle
+  - grass-earthguard
+  - grass-eroding-roots
+  - grass-seed-lance
+  - grass-vine-lash
+  - light-beacon-focus
+  - grass-grove-focus
+  - light-dawn-strike
+  - grass-bramble-feast
+  - grass-root-aegis
+  - light-daybreak-judgment
+  - grass-cleansing-grove
+  - light-revealing-ray
+  - grass-worldroot-rupture
+  - grass-thornbind
+  - light-purifying-halo
+  - grass-verdant-surge
+  Front: {fileID: 21300000, guid: 24f890ac2cd75f8468b70ce164b23d17, type: 3}
+  Back: {fileID: 21300000, guid: 09dd26f654d3c92428f6c08003545fe5, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 24f890ac2cd75f8468b70ce164b23d17, type: 3}
+  - {fileID: 21300000, guid: 1a9989ac18517fd4da11117cf92fb053, type: 3}
+  - {fileID: 21300000, guid: d09f49d879b619c4bb919d7cbaf96001, type: 3}
+  - {fileID: 21300000, guid: 86c148d595a947345b8781eed6c72263, type: 3}
+  - {fileID: 21300000, guid: 7b61b14b733245a42ad1d5a1d3a2a8d0, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 09dd26f654d3c92428f6c08003545fe5, type: 3}
+  - {fileID: 21300000, guid: 8d225422bba21134b8c2db5c648ad835, type: 3}
+  - {fileID: 21300000, guid: 1d3f07801a8da8047b79e7e0f5ce0990, type: 3}
+  - {fileID: 21300000, guid: 37a6b09b4ab1b9e408716fa92804a2ef, type: 3}
+  - {fileID: 21300000, guid: 68dddd264130d8b4caef9e3fda7d1496, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 1
+  Rarity: 1
+  Type: 1
+  AcquisitionMethods: 2
+  ShopPriceOverride: 500
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

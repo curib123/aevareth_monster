@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: stinglet
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: stinglet
+  DisplayName: Stinglet
+  FamilyDescription: "Stinglets make their homes among the marsh plants, keeping to sheltered leaves while they grow."
+  Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - poison-parasitic-fang
+  - grass-earthguard
+  - poison-spore-shield
+  - poison-venom-focus
+  - poison-caustic-needle
+  - poison-corrosive-bloom
+  - grass-thornbind
+  - grass-seed-lance
+  - poison-plague-rupture
+  - poison-fungal-guard
+  - poison-antidote-ward
+  - grass-cleansing-grove
+  - grass-vine-lash
+  - poison-venom-dart
+  - grass-bramble-feast
+  - grass-root-aegis
+  - poison-virulent-bloom
+  - grass-grove-focus
+  - grass-worldroot-rupture
+  - poison-miasma-burst
+  Front: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
+  Back: {fileID: -2796314236206107100, guid: 658434b0de060b34d955923f866fdfde, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
+  - {fileID: -2690792559708188323, guid: 2a41cbfa31543d8408434fd81221e0e0, type: 3}
+  - {fileID: -2690792559708188323, guid: 133141814044fe045a6543f5d78d00f3, type: 3}
+  - {fileID: -2690792559708188323, guid: cec7dac87ba35b441aa33d75852de377, type: 3}
+  - {fileID: -2690792559708188323, guid: 89c820568dfcc9447bc6e32a25325c8a, type: 3}
+  EvolutionBack:
+  - {fileID: -2796314236206107100, guid: 658434b0de060b34d955923f866fdfde, type: 3}
+  - {fileID: -2796314236206107100, guid: db3f4b5e23a59b0458e68e8546ce854a, type: 3}
+  - {fileID: -4571828015118065507, guid: ce4edb9fa014b9b40b03ad541ce556d1, type: 3}
+  - {fileID: -2796314236206107100, guid: da9079d7b1105644ebdb53d1995c4c9c, type: 3}
+  - {fileID: -4571828015118065507, guid: 620b97342508ae34e803d49cbc8ccb6d, type: 3}
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 5
+  Rarity: 0

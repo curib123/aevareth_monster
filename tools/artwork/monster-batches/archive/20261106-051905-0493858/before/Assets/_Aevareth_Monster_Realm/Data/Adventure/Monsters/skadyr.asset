@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: skadyr
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: skadyr
+  DisplayName: Skadyr
+  FamilyDescription: A young winter elk inspired by Norse winter folklore, with translucent
+    antlers and silver frost, associated with the ice realm.
+  Element: 5
+  SkillProgression:
+  - ice-glacier-fang
+  - grass-seed-lance
+  - ice-rime-guard
+  - ice-crystal-focus
+  - grass-bramble-feast
+  - ice-rime-leech
+  - ice-brittle-armor
+  - grass-eroding-roots
+  - grass-cleansing-grove
+  - grass-leaf-dart
+  - ice-frost-shard
+  - ice-glacial-rupture
+  - ice-thawing-ward
+  - ice-cold-snap
+  - grass-root-aegis
+  - grass-vine-lash
+  - ice-permafrost-lance
+  - grass-grove-focus
+  - grass-worldroot-rupture
+  - ice-ice-shield
+  - ice-frost-destruction
+  Front: {fileID: 21300000, guid: 10c1d00cc28b7204d87ca59d6364c268, type: 3}
+  Back: {fileID: 21300000, guid: dd3baf5311baf174783949eb064551db, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 10c1d00cc28b7204d87ca59d6364c268, type: 3}
+  - {fileID: 21300000, guid: 303cc418a629c7343b083952b493c989, type: 3}
+  - {fileID: 21300000, guid: 97d4c7ca6ec26f34b9bcc8be61f39966, type: 3}
+  - {fileID: 21300000, guid: bfa92e5ab270b544792080ca5c891cb0, type: 3}
+  - {fileID: 21300000, guid: f87223d58c364974ea2190fe73bc3c1d, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: dd3baf5311baf174783949eb064551db, type: 3}
+  - {fileID: 21300000, guid: 6b1029271c821994a9439bba0f949a92, type: 3}
+  - {fileID: 21300000, guid: c40840f29f00d0144bb184a66a422eba, type: 3}
+  - {fileID: 21300000, guid: 6eb94ba8803024049bf1a6b7cc439009, type: 3}
+  - {fileID: 21300000, guid: 2bb1d231c8784734aa6b45dfd1e2c2f7, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 6
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

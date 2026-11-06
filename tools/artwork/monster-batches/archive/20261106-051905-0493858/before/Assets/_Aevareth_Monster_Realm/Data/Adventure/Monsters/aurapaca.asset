@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: aurapaca
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: aurapaca
+  DisplayName: Aurapaca
+  FamilyDescription: A baby alpaca with a warm luminous golden fleece and tiny radiant
+    halo, associated with the light realm.
+  Element: 6
+  SkillProgression:
+  - light-dawn-strike
+  - light-prismatic-needle
+  - light-halo-shield
+  - electric-grounding-ward
+  - electric-battery-bite
+  - light-revealing-ray
+  - light-radiant-ray
+  - light-dazzle
+  - electric-circuit-guard
+  - electric-arc-needle
+  - light-dawn-renewal
+  - electric-static-barrier
+  - electric-thunder-claw
+  - light-beacon-focus
+  - electric-overcharge
+  - light-sunward-guard
+  - light-purifying-halo
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - light-daybreak-judgment
+  - light-solar-chorus
+  Front: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
+  Back: {fileID: 21300000, guid: cf5f53e89043f134181e9154a91896d8, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
+  - {fileID: 21300000, guid: a534e480806b82c4782667cb3b6a56db, type: 3}
+  - {fileID: 21300000, guid: c06b1154371555c41a8be70c7d9eb454, type: 3}
+  - {fileID: 21300000, guid: 44c8aa5dbab98064cb0e4c6179904c95, type: 3}
+  - {fileID: 21300000, guid: 02e6609560436b64fbe41e79761eb2c3, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: cf5f53e89043f134181e9154a91896d8, type: 3}
+  - {fileID: 21300000, guid: 67a5c620b495b6e47aff2f94d7d9ffd8, type: 3}
+  - {fileID: 21300000, guid: 66b16603cefad904f891d590200f77fd, type: 3}
+  - {fileID: 21300000, guid: 2afb08c97ff07674d97561783059e69b, type: 3}
+  - {fileID: 21300000, guid: e62c2f504ff3c2e48b05fdcc98e4398d, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 1
+  Rarity: 1
+  Type: 1
+  AcquisitionMethods: 0
+  ShopPriceOverride: 500
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

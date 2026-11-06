@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: mirecoil
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: mirecoil
+  DisplayName: Mirecoil
+  FamilyDescription: "Mirecoils move patiently through marsh reeds, their winding trails disappearing into the mist above the water."
+  Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - water-aqua-slash
+  - water-purifying-tide
+  - poison-virulent-bloom
+  - water-leeching-current
+  - poison-spore-shield
+  - water-pressure-needle
+  - water-aqua-wall
+  - water-undertow
+  - poison-corrosive-bloom
+  - water-tide-focus
+  - water-bubble-shot
+  - poison-fungal-guard
+  - poison-parasitic-fang
+  - poison-miasma-burst
+  - poison-venom-focus
+  - poison-antidote-ward
+  - poison-caustic-needle
+  - poison-venom-dart
+  - water-tidal-wave
+  - poison-plague-rupture
+  Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 27597ee93969d6649a31b2aa23130f1b, type: 3}
+  EvolutionFront:
+  - {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
+  - {fileID: -2690792559708188323, guid: 87fd55f7ebd02e2488fce1af2bb13dd1, type: 3}
+  - {fileID: 9207541054723020084, guid: e82b1c41416ba0343834e78602d1bce3, type: 3}
+  - {fileID: -2690792559708188323, guid: 24c5906bd013f254780db6f7b049f70b, type: 3}
+  - {fileID: -2690792559708188323, guid: 6161a436c658dd94b843a473dd41eafe, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 27597ee93969d6649a31b2aa23130f1b, type: 3}
+  - {fileID: -2796314236206107100, guid: 1092f6e664dc92647be85eeeb2be5c15, type: 3}
+  - {fileID: -268665122245818335, guid: 97680aa23673f1f4eb80e1da4466ea9a, type: 3}
+  - {fileID: -2796314236206107100, guid: 921f6967642704e4098b0e1724331785, type: 3}
+  - {fileID: -2796314236206107100, guid: 6e19b63b105c0014581ccf63a40799eb, type: 3}
+  MaxHp: 72
+  Attack: 14
+  Defence: 7
+  CritPercent: 7
+  Passive: 4
+  Rarity: 0

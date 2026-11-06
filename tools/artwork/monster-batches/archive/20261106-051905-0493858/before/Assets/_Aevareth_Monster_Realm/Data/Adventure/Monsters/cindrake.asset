@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: cindrake
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: cindrake
+  DisplayName: Cindrake
+  FamilyDescription: A playful fox-dragon cub with ember mane and ruby hornlets,
+    associated with the fire realm.
+  Element: 2
+  SkillProgression:
+  - electric-battery-bite
+  - electric-thunder-claw
+  - electric-circuit-guard
+  - fire-ember-shot
+  - fire-kindle
+  - electric-overcharge
+  - electric-ion-corrosion
+  - electric-voltage-drain
+  - fire-flame-ward
+  - fire-cinder-lance
+  - fire-scorch
+  - fire-molten-armor
+  - fire-caldera-rupture
+  - fire-inferno-wave
+  - electric-static-barrier
+  - electric-grounding-ward
+  - fire-phoenix-fang
+  - fire-ash-renewal
+  - fire-furnace-focus
+  - fire-blazing-claw
+  - electric-storm-lance
+  Front: {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
+  Back: {fileID: 21300000, guid: a8c4eb33369e51a4da9dad4c543a0356, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
+  - {fileID: 21300000, guid: 89f467b5de60a2345aed9ba6f72a56d0, type: 3}
+  - {fileID: 21300000, guid: 134fa37017a7a4449b5f6fa0f5ed83db, type: 3}
+  - {fileID: 21300000, guid: 5d0eeb50a0b94854791f5e780aac816e, type: 3}
+  - {fileID: 21300000, guid: ba466063867d7a1458768a2ad77befd7, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: a8c4eb33369e51a4da9dad4c543a0356, type: 3}
+  - {fileID: 21300000, guid: 15afebe79abf21340b407b90a14dbc40, type: 3}
+  - {fileID: 21300000, guid: 493ba57f9d91c534eb362ab1ca35d4ec, type: 3}
+  - {fileID: 21300000, guid: 7d3354c515f629d4d91192047dbbd677, type: 3}
+  - {fileID: 21300000, guid: 636904a6aecb9fc428fe42893f871744, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 3
+  Rarity: 1
+  Type: 1
+  AcquisitionMethods: 0
+  ShopPriceOverride: 500
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

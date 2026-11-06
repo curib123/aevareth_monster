@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: riddlekit
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: riddlekit
+  DisplayName: Riddlekit
+  FamilyDescription: "Riddlekits are curious and clever, watching travelers closely before darting away to find another hiding place."
+  Element: 9
+  SkillProgression:
+  - psychic-essence-palm
+  - dark-night-feast
+  - dark-night-mantle
+  - dark-night-slash
+  - dark-dread-mark
+  - dark-dark-sphere
+  - dark-veiled-guard
+  - psychic-thought-needle
+  - psychic-fractured-armor
+  - dark-void-cleansing
+  - psychic-psycho-shield
+  - dark-oblivion-rupture
+  - psychic-reality-break
+  - psychic-clairvoyance
+  - psychic-mindguard
+  - psychic-astral-palm
+  - psychic-mind-bolt
+  - psychic-mind-fracture
+  - dark-umbral-focus
+  - psychic-lucid-ward
+  - psychic-astral-singularity
+  Front: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
+  Back: {fileID: -4571828015118065507, guid: f1ff43eefcd8cc74db7742d680361616, type: 3}
+  EvolutionFront:
+  - {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
+  - {fileID: -2690792559708188323, guid: 82d304bf0dadc0e4d8d9bcb60d5c506d, type: 3}
+  - {fileID: -2690792559708188323, guid: dcf5e404ab57d8a4ba977645c7dae2dc, type: 3}
+  - {fileID: -2690792559708188323, guid: 6a7336926ce29774aa491b0df15b4387, type: 3}
+  - {fileID: 185051752804244990, guid: c2047e24aab614b4883d22384c3bf968, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: f1ff43eefcd8cc74db7742d680361616, type: 3}
+  - {fileID: -4571828015118065507, guid: d61b3f9eae4d16f4bb4514f831a7a7be, type: 3}
+  - {fileID: -4571828015118065507, guid: 7dd6ba03a6b730f4590dd3eca81f2acc, type: 3}
+  - {fileID: -4571828015118065507, guid: e60cef6be57854a48b285f273a1a3a3b, type: 3}
+  - {fileID: -2796314236206107100, guid: 92d735ab17bd69345b5d6a45c445aa5a, type: 3}
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 1
+  Rarity: 1

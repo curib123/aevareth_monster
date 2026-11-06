@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: emberlyn
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: emberlyn
+  DisplayName: Emberlyn
+  FamilyDescription: "Emberlyns curl up in warm hollows and share their warmth with the companions they trust."
+  Element: 2
+  SkillProgression:
+  - fire-ember-shot
+  - fire-cinder-lance
+  - fire-furnace-focus
+  - light-dawn-renewal
+  - fire-molten-armor
+  - fire-flame-ward
+  - light-beacon-focus
+  - light-radiant-ray
+  - fire-ash-renewal
+  - light-dawn-strike
+  - light-purifying-halo
+  - light-dazzle
+  - fire-kindle
+  - fire-scorch
+  - fire-blazing-claw
+  - fire-phoenix-fang
+  - light-solar-chorus
+  - fire-caldera-rupture
+  - light-halo-shield
+  - light-revealing-ray
+  - fire-inferno-wave
+  Front: {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 37731839c2bef5d49b29171a751dbb5c, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
+  - {fileID: -2690792559708188323, guid: 8f0c9e7b93b583e4aa511896a13430d3, type: 3}
+  - {fileID: -2690792559708188323, guid: fff78bf39c41af0479e661ec1f6cc99b, type: 3}
+  - {fileID: -2690792559708188323, guid: 940885e47d008ea46bb80347d054e1ef, type: 3}
+  - {fileID: 135179344375432367, guid: 956e5834b3c4b924ab01d4b0b9599df7, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 37731839c2bef5d49b29171a751dbb5c, type: 3}
+  - {fileID: -4571828015118065507, guid: 95e5d3fe0da376e4b8642bb4c4bfcd90, type: 3}
+  - {fileID: -4571828015118065507, guid: 8853f81dd57600a4293617686bfdcca2, type: 3}
+  - {fileID: -4571828015118065507, guid: 86fbd5e83d4cf6b4c882915bcaa44dc8, type: 3}
+  - {fileID: -4571828015118065507, guid: 48127677e8ca9cb498f9857f2b876420, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 5
+  Rarity: 0

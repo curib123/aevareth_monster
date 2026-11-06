@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: simuriel
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: simuriel
+  DisplayName: Simuriel
+  FamilyDescription: A young resplendent ivory and gold bird inspired by Persian
+    simurgh folklore, with gentle eyes, associated with the light realm.
+  Element: 6
+  SkillProgression:
+  - light-dawn-strike
+  - light-prismatic-needle
+  - light-halo-shield
+  - electric-grounding-ward
+  - electric-battery-bite
+  - light-revealing-ray
+  - light-radiant-ray
+  - light-dazzle
+  - light-dawn-renewal
+  - electric-circuit-guard
+  - electric-arc-needle
+  - electric-static-barrier
+  - electric-thunder-claw
+  - light-beacon-focus
+  - electric-overcharge
+  - light-sunward-guard
+  - light-purifying-halo
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - light-daybreak-judgment
+  - light-solar-chorus
+  Front: {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
+  Back: {fileID: 21300000, guid: 9677cf7f0ebfb524c9841646042619bc, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
+  - {fileID: 21300000, guid: fefe7a97426b2a0489c814f0a70f6775, type: 3}
+  - {fileID: 21300000, guid: 03b83bd1c0863f14ea861cd75190019c, type: 3}
+  - {fileID: 21300000, guid: 6aea8593a0acf7f4099854995f5146ca, type: 3}
+  - {fileID: 21300000, guid: e752ba199b266af45b0316374c4f1e4f, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 9677cf7f0ebfb524c9841646042619bc, type: 3}
+  - {fileID: 21300000, guid: df555d7aa0191ea4da3156a4314eeb6a, type: 3}
+  - {fileID: 21300000, guid: 87a748a2882aa9b4daadd186a9a34343, type: 3}
+  - {fileID: 21300000, guid: ae6d3322589888d44a48cfb13dff59b0, type: 3}
+  - {fileID: 21300000, guid: 86f70e47e8d0da346bf8f6e28601c038, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 1
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

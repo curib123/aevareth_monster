@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: ringcoil
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: ringcoil
+  DisplayName: Ringcoil
+  FamilyDescription: "Ringcoils curl around smooth stones in the shallows, watching the water pass in gentle circles."
+  Element: 1
+  SkillProgression:
+  - water-bubble-shot
+  - water-aqua-slash
+  - water-aqua-wall
+  - water-deepwater-guard
+  - electric-static-barrier
+  - electric-overcharge
+  - electric-thunder-claw
+  - electric-grounding-ward
+  - water-tide-focus
+  - water-purifying-tide
+  - electric-spark-bolt
+  - electric-ion-corrosion
+  - water-pressure-needle
+  - electric-battery-bite
+  - water-eroding-rain
+  - water-leeching-current
+  - water-tidal-wave
+  - electric-arc-needle
+  - water-abyssal-rupture
+  - water-undertow
+  - electric-thunderbreak
+  Front: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
+  Back: {fileID: -4571828015118065507, guid: e67bbc38cc2edd74e901da11d3f13ea3, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
+  - {fileID: 4341131978036318938, guid: 935d3bd4de01c9047b3631f7a6d3d749, type: 3}
+  - {fileID: -2690792559708188323, guid: 14ae653954156a4488ebe681bcdcf3ab, type: 3}
+  - {fileID: -143640507430623617, guid: 6416c14f00ce83048bc6fd56d36521d4, type: 3}
+  - {fileID: -2690792559708188323, guid: b8bd8b003ebcab64393a10e73f218abd, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: e67bbc38cc2edd74e901da11d3f13ea3, type: 3}
+  - {fileID: -268665122245818335, guid: 55cc02f326d0a9f4482f36785a06e314, type: 3}
+  - {fileID: -2796314236206107100, guid: 8566f7c7323662b409466b1ced427b3a, type: 3}
+  - {fileID: -2796314236206107100, guid: c85b32d6abc5bfa4ebfb1f82937cb83f, type: 3}
+  - {fileID: -4571828015118065507, guid: 8621b2f4ef49cf44bb9245261685cd04, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 5
+  Rarity: 1

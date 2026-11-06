@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: venomink
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: venomink
+  DisplayName: Venomink
+  FamilyDescription: A curious little marten with amethyst fur, orchid petals and
+    gently glowing purple markings, associated with the poison realm.
+  Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - dark-dark-sphere
+  - dark-umbral-focus
+  - poison-corrosive-bloom
+  - dark-night-feast
+  - dark-dread-mark
+  - dark-hollow-armor
+  - dark-void-cleansing
+  - poison-fungal-guard
+  - poison-caustic-needle
+  - dark-night-mantle
+  - poison-miasma-burst
+  - poison-spore-shield
+  - poison-venom-focus
+  - poison-antidote-ward
+  - poison-virulent-bloom
+  - poison-plague-rupture
+  - dark-veiled-guard
+  - poison-parasitic-fang
+  - poison-venom-dart
+  - dark-oblivion-rupture
+  Front: {fileID: 21300000, guid: c08bf14c132ff1c44809230e27bb50c7, type: 3}
+  Back: {fileID: 21300000, guid: 0149253cb35351d45a1b89b037bc8cf6, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: c08bf14c132ff1c44809230e27bb50c7, type: 3}
+  - {fileID: 21300000, guid: c032099574457104e9c0f77a73ef3047, type: 3}
+  - {fileID: 21300000, guid: 31d28dbb229031d49b250dfd56f302eb, type: 3}
+  - {fileID: 21300000, guid: 914077449d70a0c47af456498949be6a, type: 3}
+  - {fileID: 21300000, guid: 156a53eae57e95d4c9f1e42e664e4045, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 0149253cb35351d45a1b89b037bc8cf6, type: 3}
+  - {fileID: 21300000, guid: 5c77e98e39045d34aac9b342f3541838, type: 3}
+  - {fileID: 21300000, guid: 0a3e9d07a53b96442880896cf1175623, type: 3}
+  - {fileID: 21300000, guid: 50ad5addef11eb64a9dbb410ea19a380, type: 3}
+  - {fileID: 21300000, guid: d1505a59de79f144084035ce4d4dc8b5, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 3
+  Rarity: 1
+  Type: 1
+  AcquisitionMethods: 0
+  ShopPriceOverride: 500
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

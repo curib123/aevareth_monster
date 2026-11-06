@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: coilfin
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: coilfin
+  DisplayName: Coilfin
+  FamilyDescription: "Coilfins gather in lively shoals where water catches the light, weaving around one another in quick spirals."
+  Element: 4
+  SkillProgression:
+  - electric-battery-bite
+  - electric-spark-bolt
+  - electric-grounding-ward
+  - water-bubble-shot
+  - water-pressure-needle
+  - electric-thunder-claw
+  - water-tide-focus
+  - water-leeching-current
+  - water-undertow
+  - electric-circuit-guard
+  - electric-overcharge
+  - water-aqua-wall
+  - water-purifying-tide
+  - water-eroding-rain
+  - electric-static-barrier
+  - electric-ion-corrosion
+  - electric-thunderbreak
+  - electric-arc-needle
+  - electric-storm-lance
+  - electric-voltage-drain
+  - water-tidal-wave
+  Front: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 801dddd4ada722440b926e1e5af13b05, type: 3}
+  EvolutionFront:
+  - {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
+  - {fileID: -2652890365781548795, guid: ce19e6303a3cdfb4994dbeb78ab649ee, type: 3}
+  - {fileID: 9207541054723020084, guid: 62fd36cf0e4ca4f47a814453d62364fe, type: 3}
+  - {fileID: -2690792559708188323, guid: c6e6f9e2492743c48881532917fff118, type: 3}
+  - {fileID: -2690792559708188323, guid: 89ba41649b274b341af2a1094f77eeb5, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 801dddd4ada722440b926e1e5af13b05, type: 3}
+  - {fileID: -4571828015118065507, guid: cdf340b1a0abe454583b73e35af99cc0, type: 3}
+  - {fileID: 3256564672404774717, guid: a4a2b639e4f214a4e83aad6e5b527ebd, type: 3}
+  - {fileID: -4571828015118065507, guid: 852416420c6331343badf5c5df8d16cd, type: 3}
+  - {fileID: -4571828015118065507, guid: f42cb66d5cdbd264ab9c8f621869dbba, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 5
+  Rarity: 0

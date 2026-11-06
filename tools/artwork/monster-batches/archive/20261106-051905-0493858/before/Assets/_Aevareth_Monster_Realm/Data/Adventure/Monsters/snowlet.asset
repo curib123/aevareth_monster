@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: snowlet
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: snowlet
+  DisplayName: Snowlet
+  FamilyDescription: "Snowlets are playful little wanderers, peeking from snowy hollows before scampering after their friends."
+  Element: 5
+  SkillProgression:
+  - ice-glacier-fang
+  - air-vacuum-needle
+  - ice-ice-shield
+  - ice-rime-guard
+  - ice-brittle-armor
+  - air-gale-dart
+  - ice-cold-snap
+  - ice-crystal-focus
+  - air-siphon-talon
+  - ice-permafrost-lance
+  - ice-glacial-rupture
+  - ice-rime-leech
+  - air-sky-talon
+  - ice-frost-shard
+  - air-tailwind
+  - air-vacuum-bind
+  - ice-frost-destruction
+  - air-cloudguard
+  - ice-thawing-ward
+  - air-clear-skies
+  - air-tempest-spiral
+  Front: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 59e3ec777ccceac45935f5240d1ff395, type: 3}
+  EvolutionFront:
+  - {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
+  - {fileID: 9207541054723020084, guid: b8da5addb93866142a651876a7549dd1, type: 3}
+  - {fileID: -2690792559708188323, guid: 891ea487cdcc8d14c99e29a0a6ff2d9b, type: 3}
+  - {fileID: -2690792559708188323, guid: c7919596cb125f54eb8cc0d112b67ad9, type: 3}
+  - {fileID: -2690792559708188323, guid: f632ce29b33ebf24bac47e651cca78c7, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 59e3ec777ccceac45935f5240d1ff395, type: 3}
+  - {fileID: -2796314236206107100, guid: 6870c4801a00d9849944a4c0634ebd5e, type: 3}
+  - {fileID: -4571828015118065507, guid: 1bbdbe2903f148a4e8ebcef7f403e874, type: 3}
+  - {fileID: -4571828015118065507, guid: c7b8c3dc78ab4f748b9201346c3b4a42, type: 3}
+  - {fileID: -4571828015118065507, guid: 66eab3470293c0444a3417fcb3f73465, type: 3}
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 4
+  Rarity: 2

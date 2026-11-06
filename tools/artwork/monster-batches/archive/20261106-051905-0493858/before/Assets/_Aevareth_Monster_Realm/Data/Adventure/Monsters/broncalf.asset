@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: broncalf
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: broncalf
+  DisplayName: Broncalf
+  FamilyDescription: "Broncalves rest on sun-warmed stone and explore the foothills in small groups, their coats glowing like banked embers."
+  Element: 2
+  SkillProgression:
+  - fire-ember-shot
+  - fire-phoenix-fang
+  - fire-flame-ward
+  - light-revealing-ray
+  - fire-furnace-focus
+  - light-prismatic-needle
+  - light-beacon-focus
+  - fire-cinder-lance
+  - fire-ash-renewal
+  - fire-blazing-claw
+  - fire-scorch
+  - light-sunward-guard
+  - light-dawn-strike
+  - fire-molten-armor
+  - fire-kindle
+  - fire-caldera-rupture
+  - fire-inferno-wave
+  - light-radiant-ray
+  - light-dazzle
+  - light-halo-shield
+  - light-daybreak-judgment
+  Front: {fileID: -2690792559708188323, guid: 705f2eb2a6c553e4b9889f5c09eab604, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 4991452a4f4eb534bb454868887a88fe, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 705f2eb2a6c553e4b9889f5c09eab604, type: 3}
+  - {fileID: 9207541054723020084, guid: 7c4287d3a864a9d409cd0ecc45f83c57, type: 3}
+  - {fileID: -2690792559708188323, guid: f1f55c67b09e20c4694b55371faa0d57, type: 3}
+  - {fileID: -2690792559708188323, guid: 39f828a8f35dbae4abff112dcae801ea, type: 3}
+  - {fileID: -2690792559708188323, guid: 7ba56412ea67acd439f03b106e8a41c0, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 4991452a4f4eb534bb454868887a88fe, type: 3}
+  - {fileID: 3052483126490613976, guid: 330e33a70f30de64a8bbcb5334486699, type: 3}
+  - {fileID: -4571828015118065507, guid: 45194baaf16eb2746963c293167c14c9, type: 3}
+  - {fileID: -4571828015118065507, guid: 4fc21e6253f85bb4ebd72944529cd95d, type: 3}
+  - {fileID: -4571828015118065507, guid: 37ff0945e58023e429b3eddab99a76e2, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 4
+  Rarity: 0

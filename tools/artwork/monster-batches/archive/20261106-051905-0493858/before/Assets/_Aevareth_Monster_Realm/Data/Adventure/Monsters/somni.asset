@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: somni
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: somni
+  DisplayName: Somni
+  FamilyDescription: "Somnis seek out peaceful resting places. Their calm presence makes a quiet glade feel even more serene."
+  Element: 9
+  SkillProgression:
+  - psychic-astral-palm
+  - psychic-essence-palm
+  - grass-cleansing-grove
+  - psychic-mindguard
+  - grass-grove-focus
+  - psychic-mind-bolt
+  - psychic-thought-needle
+  - psychic-fractured-armor
+  - grass-root-aegis
+  - grass-worldroot-rupture
+  - psychic-mind-fracture
+  - psychic-astral-singularity
+  - psychic-psycho-shield
+  - grass-bramble-feast
+  - grass-vine-lash
+  - grass-thornbind
+  - psychic-lucid-ward
+  - psychic-clairvoyance
+  - grass-eroding-roots
+  - grass-seed-lance
+  - psychic-reality-break
+  Front: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
+  Back: {fileID: -4571828015118065507, guid: ecf218ae7a9e5204d9aa32f1d9178d33, type: 3}
+  EvolutionFront:
+  - {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
+  - {fileID: -204359854808501785, guid: 191fbdfd69712ed41a069c1ec24a036c, type: 3}
+  - {fileID: -2690792559708188323, guid: f13950f5d2e85174198a8e37f1f146a8, type: 3}
+  - {fileID: -2690792559708188323, guid: 1c6cb7149c6c0f247bd242099c49b368, type: 3}
+  - {fileID: -2690792559708188323, guid: 003521cad5f3f934da7acae8b546f38f, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: ecf218ae7a9e5204d9aa32f1d9178d33, type: 3}
+  - {fileID: -4571828015118065507, guid: ab7f43471fb1eeb4cabce6640cbcdd89, type: 3}
+  - {fileID: -2796314236206107100, guid: aca2147bc772c49469ad39eb60f4e819, type: 3}
+  - {fileID: -4571828015118065507, guid: 9c7fe73c6ef2d4e489b13f25b02f96de, type: 3}
+  - {fileID: -4571828015118065507, guid: 24b40d5c6c4f6e04382b9bed3e8a63d1, type: 3}
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 2
+  Rarity: 2

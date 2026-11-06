@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: thornwarden
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: thornwarden
+  DisplayName: Thornwarden
+  FamilyDescription: An armored horned lizard with amethyst crystals and an ornate
+    violet thorn crest, associated with the poison realm.
+  Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - dark-dark-sphere
+  - dark-umbral-focus
+  - poison-corrosive-bloom
+  - dark-night-feast
+  - dark-dread-mark
+  - dark-hollow-armor
+  - dark-void-cleansing
+  - poison-spore-shield
+  - poison-fungal-guard
+  - dark-night-mantle
+  - poison-miasma-burst
+  - poison-caustic-needle
+  - poison-venom-focus
+  - poison-antidote-ward
+  - poison-virulent-bloom
+  - poison-plague-rupture
+  - dark-veiled-guard
+  - poison-parasitic-fang
+  - poison-venom-dart
+  - dark-oblivion-rupture
+  Front: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
+  Back: {fileID: 21300000, guid: e3458945f9731ff4daa17ca041bf2f42, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
+  - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
+  - {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
+  - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
+  - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: e3458945f9731ff4daa17ca041bf2f42, type: 3}
+  - {fileID: 21300000, guid: a2cd69e38936fd14ca2569947ff52306, type: 3}
+  - {fileID: 21300000, guid: 00b61a5ce9d944e48bd3a7b332260e1a, type: 3}
+  - {fileID: 21300000, guid: 82a69b0da69b63a4f9fafd5da3d25bc7, type: 3}
+  - {fileID: 21300000, guid: 39791c85e0448244494818d4d49d2226, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 3
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

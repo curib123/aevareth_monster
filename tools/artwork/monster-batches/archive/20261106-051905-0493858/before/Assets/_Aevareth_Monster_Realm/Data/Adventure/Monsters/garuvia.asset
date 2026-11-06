@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: garuvia
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: garuvia
+  DisplayName: Garuvia
+  FamilyDescription: A noble golden skybird inspired by South Asian garuda folklore,
+    with flowing white plumage, associated with the air realm.
+  Element: 3
+  SkillProgression:
+  - air-sky-talon
+  - air-siphon-talon
+  - electric-static-barrier
+  - electric-ion-corrosion
+  - air-shearing-gust
+  - electric-battery-bite
+  - electric-circuit-guard
+  - electric-overcharge
+  - electric-spark-bolt
+  - electric-storm-lance
+  - air-clear-skies
+  - electric-voltage-drain
+  - air-vacuum-needle
+  - air-wind-veil
+  - air-tempest-spiral
+  - air-vacuum-bind
+  - electric-arc-needle
+  - air-cloudguard
+  - air-tailwind
+  - air-gale-dart
+  - air-heavens-divide
+  Front: {fileID: 21300000, guid: d3b478ab7298c5443adb6a1bb7f1a27d, type: 3}
+  Back: {fileID: 21300000, guid: 13756ae88b612ea47aba9a91bf8f694a, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: d3b478ab7298c5443adb6a1bb7f1a27d, type: 3}
+  - {fileID: 21300000, guid: 3bfdc92010a6fda449bf433dec5df7d7, type: 3}
+  - {fileID: 21300000, guid: 9a74bbd4f88ee2b489e08e14faf7ac46, type: 3}
+  - {fileID: 21300000, guid: c3abf71001444fc47b84e219fd3a3f8f, type: 3}
+  - {fileID: 21300000, guid: 903e794201f3a2845891e408b9cd095a, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 13756ae88b612ea47aba9a91bf8f694a, type: 3}
+  - {fileID: 21300000, guid: 8961b3043bada934991df015c60d359f, type: 3}
+  - {fileID: 21300000, guid: d2c417a5d295d694f9642dca6824aa14, type: 3}
+  - {fileID: 21300000, guid: 01081f4cb56579441b6c7e14fcbf6ef3, type: 3}
+  - {fileID: 21300000, guid: 733ae674ec1a06d4896f7a4bfacef5cf, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 4
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

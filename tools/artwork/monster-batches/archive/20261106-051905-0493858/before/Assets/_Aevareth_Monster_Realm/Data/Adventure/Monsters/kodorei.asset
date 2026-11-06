@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: kodorei
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: kodorei
+  DisplayName: Kodorei
+  FamilyDescription: A tiny woodland spirit deer inspired by Japanese kodama folklore,
+    with bark markings and pale sakura blossoms, associated with the land realm.
+  Element: 0
+  SkillProgression:
+  - grass-leaf-dart
+  - light-dawn-renewal
+  - light-sunward-guard
+  - light-radiant-ray
+  - light-dazzle
+  - grass-earthguard
+  - grass-eroding-roots
+  - grass-seed-lance
+  - grass-grove-focus
+  - grass-vine-lash
+  - light-beacon-focus
+  - light-dawn-strike
+  - grass-bramble-feast
+  - grass-root-aegis
+  - light-daybreak-judgment
+  - grass-cleansing-grove
+  - light-revealing-ray
+  - grass-worldroot-rupture
+  - grass-thornbind
+  - light-purifying-halo
+  - grass-verdant-surge
+  Front: {fileID: 21300000, guid: 43f1bbc5db99d544e9af842b4b17e8bd, type: 3}
+  Back: {fileID: 21300000, guid: fda20d8f54b427d4ca34736652045832, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 43f1bbc5db99d544e9af842b4b17e8bd, type: 3}
+  - {fileID: 21300000, guid: eaecf5f83fb73094a9082e4d8124cc9e, type: 3}
+  - {fileID: 21300000, guid: c27de62e4805144498e9c51c2ea5a25f, type: 3}
+  - {fileID: 21300000, guid: e9b2ebcf6feab5b4688f2908378f7221, type: 3}
+  - {fileID: 21300000, guid: c2b45084752fd3d4da6489ec8f6948bf, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: fda20d8f54b427d4ca34736652045832, type: 3}
+  - {fileID: 21300000, guid: 116a59a1ff353a24e9bf8a148d5e7da7, type: 3}
+  - {fileID: 21300000, guid: 4ede23202888aa64a9495eef50a5d782, type: 3}
+  - {fileID: 21300000, guid: 72cc6ab53b1110842b96a70bafcc7b38, type: 3}
+  - {fileID: 21300000, guid: 28ac62ba9f4b4e645bb5fed0cde6148a, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 1
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

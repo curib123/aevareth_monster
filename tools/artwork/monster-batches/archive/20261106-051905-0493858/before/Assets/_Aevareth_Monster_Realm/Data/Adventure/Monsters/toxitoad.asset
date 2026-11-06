@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: toxitoad
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: toxitoad
+  DisplayName: Toxitoad
+  FamilyDescription: "Toxitoads settle beside quiet pools, watching the marsh with bright eyes from beneath broad leaves."
+  Element: 8
+  SkillProgression:
+  - poison-toxic-fang
+  - water-pressure-needle
+  - poison-spore-shield
+  - water-eroding-rain
+  - water-purifying-tide
+  - poison-virulent-bloom
+  - water-leeching-current
+  - water-undertow
+  - water-aqua-wall
+  - poison-venom-focus
+  - poison-corrosive-bloom
+  - poison-antidote-ward
+  - water-aqua-slash
+  - poison-parasitic-fang
+  - water-abyssal-rupture
+  - poison-caustic-needle
+  - poison-fungal-guard
+  - poison-venom-dart
+  - poison-miasma-burst
+  - water-bubble-shot
+  - poison-plague-rupture
+  Front: {fileID: -2690792559708188323, guid: 0971af18eafd0934ca42ff54618a322e, type: 3}
+  Back: {fileID: -7518761654624676281, guid: 7731fde285e44b744aa50144d7fadbe3, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 0971af18eafd0934ca42ff54618a322e, type: 3}
+  - {fileID: 3267749991029987748, guid: 368fc9c94ce267547a290f32c3a66318, type: 3}
+  - {fileID: -2690792559708188323, guid: 29aa061e0ebc2444595017a8ef7e027f, type: 3}
+  - {fileID: -2690792559708188323, guid: 9652e93b32eff544889aa01709499f92, type: 3}
+  - {fileID: -2690792559708188323, guid: 4fddc97eaf2166a4db26fa1911c22ed2, type: 3}
+  EvolutionBack:
+  - {fileID: -7518761654624676281, guid: 7731fde285e44b744aa50144d7fadbe3, type: 3}
+  - {fileID: -4571828015118065507, guid: 02716d18894521f40b423bcf8555e724, type: 3}
+  - {fileID: -2796314236206107100, guid: 2474ef1b73463d042872c388c4d9e3f5, type: 3}
+  - {fileID: -4571828015118065507, guid: 911f110f379d4db49b11339a5fd188de, type: 3}
+  - {fileID: -4571828015118065507, guid: 194aee284e932c044a046c2d3b3862de, type: 3}
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 6
+  Rarity: 1

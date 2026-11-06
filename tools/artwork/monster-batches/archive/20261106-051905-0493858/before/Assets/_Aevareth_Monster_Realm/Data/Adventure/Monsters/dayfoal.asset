@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: dayfoal
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: dayfoal
+  DisplayName: Dayfoal
+  FamilyDescription: "Dayfoals greet the morning with bright, eager steps, running across sunlit fields as the mist lifts."
+  Element: 6
+  SkillProgression:
+  - light-dawn-strike
+  - air-vacuum-needle
+  - air-tailwind
+  - light-prismatic-needle
+  - air-shearing-gust
+  - light-dazzle
+  - light-purifying-halo
+  - light-dawn-renewal
+  - air-siphon-talon
+  - light-beacon-focus
+  - light-sunward-guard
+  - light-revealing-ray
+  - air-gale-dart
+  - light-radiant-ray
+  - light-solar-chorus
+  - air-wind-veil
+  - air-cloudguard
+  - air-clear-skies
+  - air-tempest-spiral
+  - light-halo-shield
+  - light-daybreak-judgment
+  Front: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 1ef1e4d89dfcd5940b45890abae9e209, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
+  - {fileID: 9207541054723020084, guid: a869951751bcaef4ea3cb2dd9df51abb, type: 3}
+  - {fileID: -2690792559708188323, guid: 2e6c9d3fa8a990847a907c5f0aad6a3f, type: 3}
+  - {fileID: -2690792559708188323, guid: dfde00c363a282f48bb5710c1911ad9c, type: 3}
+  - {fileID: -2690792559708188323, guid: 0fe6337f7aa7e4b4f8aac027ce79e785, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 1ef1e4d89dfcd5940b45890abae9e209, type: 3}
+  - {fileID: -777265678499723117, guid: c7d13e6b49614e748a2473d7d0bafb16, type: 3}
+  - {fileID: -4571828015118065507, guid: df1236ae24e4a4242a3a2e873ab9122f, type: 3}
+  - {fileID: -5212829591703605795, guid: 1e0e48277744a6e4d934e5683f26301d, type: 3}
+  - {fileID: -4571828015118065507, guid: fe9f274bc63787c42910e968483e2c0f, type: 3}
+  MaxHp: 72
+  Attack: 14
+  Defence: 7
+  CritPercent: 7
+  Passive: 2
+  Rarity: 0

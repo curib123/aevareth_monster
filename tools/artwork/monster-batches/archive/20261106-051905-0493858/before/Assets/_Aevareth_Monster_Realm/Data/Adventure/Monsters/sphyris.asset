@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: sphyris
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: sphyris
+  DisplayName: Sphyris
+  FamilyDescription: A young lion-winged sphinx inspired by ancient Greek folklore,
+    with midnight wings and starlit accents, associated with the dark realm.
+  Element: 7
+  SkillProgression:
+  - dark-night-slash
+  - dark-night-feast
+  - dark-veiled-guard
+  - dark-dark-sphere
+  - dark-shadow-needle
+  - grass-grove-focus
+  - grass-earthguard
+  - dark-night-mantle
+  - dark-umbral-focus
+  - grass-thornbind
+  - grass-seed-lance
+  - grass-worldroot-rupture
+  - dark-dread-mark
+  - dark-void-cleansing
+  - grass-leaf-dart
+  - dark-hollow-armor
+  - dark-eclipse-collapse
+  - grass-root-aegis
+  - grass-vine-lash
+  - grass-cleansing-grove
+  - dark-oblivion-rupture
+  Front: {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
+  Back: {fileID: 21300000, guid: b8b471ed567d8bb4dbde2e25248353ee, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
+  - {fileID: 21300000, guid: 91b55d67f4ab0834b95772f81c0a3e44, type: 3}
+  - {fileID: 21300000, guid: 9052a82a97c8fa14d889b20fd6a5e77f, type: 3}
+  - {fileID: 21300000, guid: caf54f74296d28e468d09d912a5411f6, type: 3}
+  - {fileID: 21300000, guid: ecd98d4a21914ff4e882bf881db83beb, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: b8b471ed567d8bb4dbde2e25248353ee, type: 3}
+  - {fileID: 21300000, guid: 9fd2a9c20e29a454aabf1f60b41e99cc, type: 3}
+  - {fileID: 21300000, guid: 4edfe1eb8144ef54a89262a8353b20de, type: 3}
+  - {fileID: 21300000, guid: af1b1b48da8fb754baf120bbdd6df254, type: 3}
+  - {fileID: 21300000, guid: c6cc98f921d9ca8439b6e2e93c1c70e1, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 2
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

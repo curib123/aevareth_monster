@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: tidepup
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: tidepup
+  DisplayName: Tidepup
+  FamilyDescription: A cheerful sea-otter pup with turquoise fin ears and pearl shell
+    ornaments, associated with the water realm.
+  Element: 1
+  SkillProgression:
+  - water-bubble-shot
+  - water-pressure-needle
+  - ice-crystal-focus
+  - ice-rime-leech
+  - ice-glacier-fang
+  - water-purifying-tide
+  - water-leeching-current
+  - ice-rime-guard
+  - water-aqua-wall
+  - water-undertow
+  - ice-cold-snap
+  - water-tidal-wave
+  - ice-permafrost-lance
+  - ice-frost-shard
+  - water-tide-focus
+  - ice-glacial-rupture
+  - water-aqua-slash
+  - ice-brittle-armor
+  - water-eroding-rain
+  - water-deepwater-guard
+  - water-abyssal-rupture
+  Front: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
+  Back: {fileID: 21300000, guid: 399171151132fd246b9bd238b81f2922, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
+  - {fileID: 21300000, guid: ad8430cc6ea29f84a9c20ef2a6295551, type: 3}
+  - {fileID: 21300000, guid: 2d27c3fb14f73bd48a5f4337c0141b14, type: 3}
+  - {fileID: 21300000, guid: e2eadee663dbf4b4189466480fcb7a00, type: 3}
+  - {fileID: 21300000, guid: 5b161ac841912144199a1294471ddc82, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 399171151132fd246b9bd238b81f2922, type: 3}
+  - {fileID: 21300000, guid: 588bd3bac6670214fb60dd2222eea4f9, type: 3}
+  - {fileID: 21300000, guid: 150075a58251aaa459c74835d3dbed5a, type: 3}
+  - {fileID: 21300000, guid: 7d4bcdf64a314784197787144ed960b6, type: 3}
+  - {fileID: 21300000, guid: 9ce36ece48f190c47ba185e0fd962b22, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 1
+  Type: 1
+  AcquisitionMethods: 0
+  ShopPriceOverride: 500
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0
