@@ -231,7 +231,9 @@ namespace Aevareth.UI
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
                     ApplyContactCamera(attacking);
                     _active.Sample(from, to, time, _reducedMotion, blocked);
-                    _layout?.ConstrainCinematicFrame();
+                    _layout?.ConstrainCinematicFrame(_caster, HasImpacted && !_reducedMotion &&
+                        ContactCameraWeight(NormalizedTime, _active.ContactTime, _active.Duration, attacking) > 0f,
+                        HasImpacted && attacking ? _target : null);
                     if (_feedback != null && contacted)
                     {
                         float recovery = Mathf.Clamp01((time - recoveryTime) / (1f - recoveryTime));

@@ -183,6 +183,51 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        [TestCase(false)] [TestCase(true)]
+        public void ActorOnlyContainmentKeepsTheCameraAndWaitingFighterStationary(bool enemyCaster)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, 1080f, 1920f);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(1080f, 1920f);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset");
+                stage.Configure(map, monster, monster, 100, 100);
+                var arena = (RectTransform)content.Find("Battle Arena");
+                Vector2 arenaPosition = arena.anchoredPosition; Vector3 arenaScale = arena.localScale;
+                Quaternion arenaRotation = arena.localRotation;
+                var images = content.GetComponentsInChildren<Image>(true);
+                Image caster = images.Single(image => image.name == (enemyCaster ? "Enemy Front Art" : "Player Back Art"));
+                Image waiting = images.Single(image => image.name == (enemyCaster ? "Player Back Art" : "Enemy Front Art"));
+                Vector2 waitingPosition = waiting.rectTransform.anchoredPosition;
+                Vector3 waitingWorldPosition = waiting.rectTransform.position;
+                Rect waitingBody = VisibleBounds(stage, content, waiting);
+                Rect lowerHud = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform);
+                Rect upperHud = Bounds(content, (RectTransform)HealthPanel(content, "Enemy").transform);
+                caster.rectTransform.anchoredPosition += Vector2.right * content.rect.width * (enemyCaster ? 1f : -1f);
+                Rect overflow = VisibleBounds(stage, content, caster);
+                Assert.That(overflow.xMin < 0f || overflow.xMax > content.rect.width, Is.True, "The actor begins outside the portrait.");
+                stage.ConstrainCinematicFrame(caster, false);
+                Rect body = VisibleBounds(stage, content, caster);
+                Assert.That(body.xMin, Is.GreaterThanOrEqualTo(-.1f), caster.name);
+                Assert.That(body.xMax, Is.LessThanOrEqualTo(content.rect.width + .1f), caster.name);
+                Assert.That(body.yMin, Is.GreaterThan(lowerHud.yMax), caster.name);
+                Assert.That(body.yMax, Is.LessThan(upperHud.yMin), caster.name);
+                Assert.That(arena.anchoredPosition, Is.EqualTo(arenaPosition));
+                Assert.That(arena.localScale, Is.EqualTo(arenaScale));
+                Assert.That(arena.localRotation, Is.EqualTo(arenaRotation));
+                Assert.That(waiting.rectTransform.anchoredPosition, Is.EqualTo(waitingPosition));
+                Assert.That(Vector3.Distance(waiting.rectTransform.position, waitingWorldPosition), Is.LessThan(.001f));
+                Assert.That(VisibleBounds(stage, content, waiting), Is.EqualTo(waitingBody));
+                Assert.That(Bounds(content, (RectTransform)HealthPanel(content, "Player").transform), Is.EqualTo(lowerHud));
+                Assert.That(Bounds(content, (RectTransform)HealthPanel(content, "Enemy").transform), Is.EqualTo(upperHud));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCase(1080f, 1760f)]
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]

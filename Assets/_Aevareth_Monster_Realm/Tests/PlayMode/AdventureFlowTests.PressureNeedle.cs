@@ -32,6 +32,8 @@ namespace Aevareth.Tests.PlayMode
             Vector2 casterHome = caster.rectTransform.anchoredPosition, targetHome = receiver.rectTransform.anchoredPosition;
             Vector2 arenaHome = arena.anchoredPosition; Vector3 arenaScale = arena.localScale;
             Vector3 receiverWorldHome = receiver.rectTransform.position;
+            var shadow = NativeField<RectTransform>(SceneComponent<BattleStageLayout>(), "_playerShadow");
+            Vector2 shadowHome = shadow.anchoredPosition; Vector3 shadowHomeScale = shadow.localScale;
             int uses = battle.GetSkillUses(slot), turn = battle.TurnNumber, hp = battle.EnemyHp;
 
             yield return Click(FindButton("BattleMoveButton" + slot));
@@ -40,8 +42,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(caster.rectTransform.anchoredPosition.y, Is.GreaterThan(casterHome.y + 80));
             Assert.That(Vector3.Distance(receiver.rectTransform.position, receiverWorldHome), Is.LessThan(.001f),
                 "The enemy stays in place while the player jumps before contact.");
-            var shadow = NativeField<RectTransform>(SceneComponent<BattleStageLayout>(), "_playerShadow");
-            Assert.That(shadow.anchoredPosition.y, Is.EqualTo(casterHome.y).Within(.01f), "Jump shadow stays on the ground.");
+            Assert.That(shadow.anchoredPosition.y, Is.EqualTo(shadowHome.y).Within(.01f), "Jump shadow retains its authored ground offset.");
+            Assert.That(shadow.localScale.x, Is.LessThan(shadowHomeScale.x), "The airborne shadow shrinks while its ground contact stays fixed.");
             Assert.That(battle.EnemyHp, Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses));
             screen.enabled = false; yield return null;
             Assert.That(cinematic.IsPlaying, Is.False);

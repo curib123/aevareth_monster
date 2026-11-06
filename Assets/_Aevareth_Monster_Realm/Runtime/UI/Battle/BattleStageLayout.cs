@@ -323,7 +323,7 @@ namespace Aevareth.UI
         }
 
         /// <summary>Keeps the sampled cinematic pose inside the existing health plates without changing its timing.</summary>
-        public void ConstrainCinematicFrame()
+        public void ConstrainCinematicFrame(Image movingActor = null, bool allowSharedCamera = true, Image otherActor = null)
         {
             if (!_referenceComposition || !_configured) return;
             RectTransform arena = _stageBackground != null ? _stageBackground.transform.parent as RectTransform : null;
@@ -335,7 +335,14 @@ namespace Aevareth.UI
                 PanelEdge(content, _playerHealthPanel, true, 661f * scale) + 12f * scale,
                 size.x - 6f * scale,
                 PanelEdge(content, _enemyHealthPanel, false, size.y - 260f * scale) - 12f * scale);
-            if (allowed.width <= 0f || allowed.height <= 0f || !TryFighterBounds(content, out Rect bounds)) return;
+            if (allowed.width <= 0f || allowed.height <= 0f) return;
+            if (!allowSharedCamera)
+            {
+                ConstrainActor(movingActor, content, allowed);
+                if (otherActor != movingActor) ConstrainActor(otherActor, content, allowed);
+                return;
+            }
+            if (!TryFighterBounds(content, out Rect bounds)) return;
             if (bounds.xMin >= allowed.xMin && bounds.xMax <= allowed.xMax &&
                 bounds.yMin >= allowed.yMin && bounds.yMax <= allowed.yMax) return;
 
@@ -350,11 +357,43 @@ namespace Aevareth.UI
                 Mathf.Clamp(0f, allowed.yMin - bounds.yMin, allowed.yMax - bounds.yMax));
         }
 
-        private bool TryFighterBounds(RectTransform content, out Rect bounds)
+        private void ConstrainActor(Image actor, RectTransform content, Rect allowed)
+        {
+            if (actor == null || !TryFighterBounds(content, out Rect bounds, actor)) return;
+            if (bounds.xMin >= allowed.xMin && bounds.xMax <= allowed.xMax &&
+                bounds.yMin >= allowed.yMin && bounds.yMax <= allowed.yMax) return;
+            RectTransform rect = actor.rectTransform;
+            float fit = Mathf.Min(1f, Mathf.Min(allowed.width / bounds.width, allowed.height / bounds.height));
+            if (fit < 1f)
+            {
+                rect.localScale *= fit;
+                if (!TryFighterBounds(content, out bounds, actor)) return;
+            }
+            Vector2 pan = new Vector2(
+                Mathf.Clamp(0f, allowed.xMin - bounds.xMin, allowed.xMax - bounds.xMax),
+                Mathf.Clamp(0f, allowed.yMin - bounds.yMin, allowed.yMax - bounds.yMax));
+            Vector2 localPan = rect.parent.InverseTransformVector(content.TransformVector(pan));
+            rect.anchoredPosition += localPan;
+            RectTransform shadow = actor == _playerArt ? _playerShadow : actor == _enemyArt ? _enemyShadow : null;
+            RectTransform halo = actor == _playerArt ? _playerHalo : actor == _enemyArt ? _enemyHalo : null;
+            // A clipped jump keeps its grounded shadow; only horizontal travel follows the actor correction.
+            if (shadow != null)
+            {
+                shadow.localScale *= fit;
+                shadow.anchoredPosition += Vector2.right * localPan.x;
+            }
+            if (halo != null) halo.anchoredPosition += Vector2.right * localPan.x;
+        }
+
+        private bool TryFighterBounds(RectTransform content, out Rect bounds, Image onlyActor = null)
         {
             Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
-            AccumulateFighterBounds(_enemyArt, content, ref min, ref max);
-            AccumulateFighterBounds(_playerArt, content, ref min, ref max);
+            if (onlyActor != null) AccumulateFighterBounds(onlyActor, content, ref min, ref max);
+            else
+            {
+                AccumulateFighterBounds(_enemyArt, content, ref min, ref max);
+                AccumulateFighterBounds(_playerArt, content, ref min, ref max);
+            }
             bounds = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
             return bounds.width > 0f && bounds.height > 0f;
         }
@@ -651,7 +690,7 @@ namespace Aevareth.UI
         private Vector2 ShadowOffset(Image art)
         {
             if (!_referenceComposition || art == null || art.sprite == null) return Vector2.zero;
-            float width = art.rectTransform.rect.width * VisibleRect(art.sprite).width * Mathf.Abs(art.rectTransform.localScale.x);
+            float width = art.rectTransform.rect.width * VisibleRect(art.sprite).width;
             return (art == _playerArt ? _referencePlayerShadowOffset : _referenceEnemyShadowOffset) * width;
         }
 
