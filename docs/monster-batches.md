@@ -68,7 +68,8 @@ python tools/artwork/monster_batches.py inspect --batch batch-001 --sheet-id mas
 ```
 
 Inspection checks exact dimensions, the complete stage map, real alpha,
-at least 32 pixels of padding, visible coverage, duplicate pixel content and unwanted
+at least 32 pixels of padding for every retained pixel with alpha greater than
+eight, visible coverage, duplicate pixel content and unwanted
 artwork in unassigned cells. It preserves the returned sheet, optional prompt,
 hashes and QA receipt under `tools/artwork/monster-batches/attempts/`. Rejected
 attempts return a nonzero exit code and never create accepted sprites. Add

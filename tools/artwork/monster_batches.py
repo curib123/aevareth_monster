@@ -440,11 +440,12 @@ def inspect_sheet(manifest, batch, sheet_path, sheet_id=None):
         histogram = alpha.histogram()
         count = crop.width * crop.height
         body = alpha.point(lambda a: 255 if a > VISIBLE_ALPHA_MIN else 0).getbbox()
+        padding_body = alpha.point(lambda a: 255 if a > ALPHA_NOISE_MAX else 0).getbbox()
         issues = []
         if body is None:
             issues.append("empty cell")
         else:
-            padding = min(body[0], body[1], crop.width - body[2], crop.height - body[3])
+            padding = min(padding_body[0], padding_body[1], crop.width - padding_body[2], crop.height - padding_body[3])
             if padding < max(32, min(crop.width, crop.height) // 32):
                 issues.append("silhouette crosses or approaches a cell boundary")
             coverage = sum(histogram[VISIBLE_ALPHA_MIN + 1:]) / count
@@ -461,7 +462,7 @@ def inspect_sheet(manifest, batch, sheet_path, sheet_id=None):
             issues.append("sprite has no substantially opaque body")
         report = dict(spriteName=cell["spriteName"], passed=not issues,
                       transparentFraction=round(transparent, 6), exactTransparentFraction=round(histogram[0] / count, 6),
-                      visibleBounds=list(body) if body else None, issues=issues)
+                      visibleBounds=list(body) if body else None, paddingBounds=list(padding_body) if padding_body else None, issues=issues)
         cells.append(report)
         errors.extend(cell["spriteName"] + ": " + issue for issue in issues)
     for row in range(layout["rows"]):

@@ -233,6 +233,23 @@ class MonsterBatchTests(unittest.TestCase):
         with Image.open(self.root / self.sheet["generatedSheetPath"]) as original:
             self.assertEqual(1, original.getpixel((0, 0))[3])
 
+    def test_padding_rejects_retained_alpha_eleven_but_allows_noise_eight(self):
+        for alpha, passes in ((8, True), (11, False)):
+            path = self.generated_sheet()
+            with Image.open(path) as image:
+                image.putpixel((30, 300), (230, 180, 70, alpha))
+                image.save(path)
+            result = self.inspect(path)
+            self.assertEqual(passes, result["passed"])
+            self.assertEqual([100, 100, 651, 651], result["cells"][0]["visibleBounds"])
+            if not passes:
+                self.assertEqual(30, result["cells"][0]["paddingBounds"][0])
+                self.assertIn("boundary", result["errors"][0])
+            else:
+                self.accept(path)
+                with Image.open(self.root / self.batch["cells"][0]["acceptedSpritePath"]) as extracted:
+                    self.assertEqual(0, extracted.getpixel((30, 300))[3])
+
     def test_mutating_cli_refuses_a_concurrent_manifest_writer(self):
         output = self.root / batches.OUTPUT
         output.mkdir(parents=True)
