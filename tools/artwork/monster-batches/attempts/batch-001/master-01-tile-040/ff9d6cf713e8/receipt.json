@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-040",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-853315df-1e01-4c57-904f-82abe90f3e8d.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-040/ff9d6cf713e8/sheet.png",
+  "sheetSha256": "ff9d6cf713e81a0bc5b7923f8f4bc37903727ac4b554310c23d420b3d0144245",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "ff9d6cf713e81a0bc5b7923f8f4bc37903727ac4b554310c23d420b3d0144245",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage05",
+        "passed": true,
+        "transparentFraction": 0.685841,
+        "exactTransparentFraction": 0.633745,
+        "visibleBounds": [
+          81,
+          248,
+          722,
+          792
+        ],
+        "paddingBounds": [
+          81,
+          247,
+          722,
+          792
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frosthind_Stage02",
+        "passed": true,
+        "transparentFraction": 0.799662,
+        "exactTransparentFraction": 0.720014,
+        "visibleBounds": [
+          111,
+          159,
+          593,
+          838
+        ],
+        "paddingBounds": [
+          111,
+          158,
+          594,
+          839
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Frosthind torso/chest and forelegs face RIGHT while head looks backward LEFT; whole body must face LEFT with tail at right."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-040/ff9d6cf713e8/prompt.txt",
+  "promptSha256": "dc63af14d23fd59e95bd9d376785105d0a5d5f75fcc5abe205c2ef0302f01a28"
+}

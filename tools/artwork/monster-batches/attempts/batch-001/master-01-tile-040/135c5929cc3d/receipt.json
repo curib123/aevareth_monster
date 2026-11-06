@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-040",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-1b248599-5208-4164-a1f9-b7c848f74856.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-040/135c5929cc3d/sheet.png",
+  "sheetSha256": "135c5929cc3de41b2be381462ad8becec3e58760088b45bc03cdb2ca144543ac",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "135c5929cc3de41b2be381462ad8becec3e58760088b45bc03cdb2ca144543ac",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage05",
+        "passed": true,
+        "transparentFraction": 0.659884,
+        "exactTransparentFraction": 0.602613,
+        "visibleBounds": [
+          50,
+          240,
+          733,
+          780
+        ],
+        "paddingBounds": [
+          50,
+          240,
+          733,
+          780
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frosthind_Stage02",
+        "passed": true,
+        "transparentFraction": 0.793973,
+        "exactTransparentFraction": 0.712838,
+        "visibleBounds": [
+          151,
+          154,
+          646,
+          820
+        ],
+        "paddingBounds": [
+          151,
+          154,
+          647,
+          820
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-040/135c5929cc3d/prompt.txt",
+  "promptSha256": "0eaa7e1eab86e4121da3615759791c305e2603d8c5c3b175ae100adc5ea7c3ea"
+}

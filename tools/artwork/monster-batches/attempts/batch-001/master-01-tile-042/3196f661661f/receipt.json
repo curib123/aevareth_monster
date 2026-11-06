@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-042",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-da6f0a2c-20b4-4c6b-8ee5-a2661966de5b.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-042/3196f661661f/sheet.png",
+  "sheetSha256": "3196f661661faf0fdc1b20213d4321350a31beb2fefd431ae382cae5105221ec",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "3196f661661faf0fdc1b20213d4321350a31beb2fefd431ae382cae5105221ec",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aquafin_Stage04",
+        "passed": false,
+        "transparentFraction": 0.550304,
+        "exactTransparentFraction": 0.471119,
+        "visibleBounds": [
+          68,
+          124,
+          736,
+          854
+        ],
+        "paddingBounds": [
+          67,
+          124,
+          738,
+          855
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Auram_Stage01",
+        "passed": true,
+        "transparentFraction": 0.703451,
+        "exactTransparentFraction": 0.629505,
+        "visibleBounds": [
+          98,
+          203,
+          670,
+          809
+        ],
+        "paddingBounds": [
+          94,
+          197,
+          674,
+          810
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Aquafin_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-042/3196f661661f/prompt.txt",
+  "promptSha256": "862fb314d133ce4d709721638ecb3abb8fdc4bc81a1f15047d99df020f0d46a2"
+}

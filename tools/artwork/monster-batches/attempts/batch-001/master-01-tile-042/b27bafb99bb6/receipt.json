@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-042",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-4c439ef0-a37a-4bb9-b879-d2881f5781f0.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-042/b27bafb99bb6/sheet.png",
+  "sheetSha256": "b27bafb99bb67372a86df9ff5308c5f5c5584fd795d1763f7427aecb53a45d67",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "b27bafb99bb67372a86df9ff5308c5f5c5584fd795d1763f7427aecb53a45d67",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aquafin_Stage04",
+        "passed": true,
+        "transparentFraction": 0.616867,
+        "exactTransparentFraction": 0.539984,
+        "visibleBounds": [
+          66,
+          137,
+          734,
+          865
+        ],
+        "paddingBounds": [
+          66,
+          137,
+          734,
+          865
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Auram_Stage01",
+        "passed": true,
+        "transparentFraction": 0.727114,
+        "exactTransparentFraction": 0.659191,
+        "visibleBounds": [
+          85,
+          210,
+          684,
+          816
+        ],
+        "paddingBounds": [
+          84,
+          209,
+          685,
+          816
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Auram baby sheep still front-on symmetrical head/body rather than requested LEFT three-quarter side view."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-042/b27bafb99bb6/prompt.txt",
+  "promptSha256": "b400d42d37aee61100fc75d1c5281e1e82b5b7f1a581613c20b9f5d130c0f6e4"
+}

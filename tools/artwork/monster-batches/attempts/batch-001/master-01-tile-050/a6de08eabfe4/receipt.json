@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-050",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-c26fbf36-d696-448d-8047-07dd200b3897.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-050/a6de08eabfe4/sheet.png",
+  "sheetSha256": "a6de08eabfe4d059339f133776b2abe502a0b69142e1d21feb35f50a9eb2baa7",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "a6de08eabfe4d059339f133776b2abe502a0b69142e1d21feb35f50a9eb2baa7",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage01",
+        "passed": true,
+        "transparentFraction": 0.690918,
+        "exactTransparentFraction": 0.65728,
+        "visibleBounds": [
+          68,
+          223,
+          714,
+          799
+        ],
+        "paddingBounds": [
+          68,
+          223,
+          714,
+          800
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frosthind_Stage03",
+        "passed": true,
+        "transparentFraction": 0.633653,
+        "exactTransparentFraction": 0.434448,
+        "visibleBounds": [
+          52,
+          95,
+          705,
+          934
+        ],
+        "paddingBounds": [
+          51,
+          95,
+          706,
+          934
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Frosthind torso/chest face RIGHT, tail at left, despite head turned LEFT. Required complete torso and head to face LEFT together."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-050/a6de08eabfe4/prompt.txt",
+  "promptSha256": "348c25a7f5690aabae80adc174cd12fa123b656720288f5e3781cf07f17c68ca"
+}

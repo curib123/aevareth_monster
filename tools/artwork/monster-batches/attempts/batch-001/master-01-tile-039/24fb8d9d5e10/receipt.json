@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-039",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-569120d3-73ee-487a-ae88-f33845844818.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-039/24fb8d9d5e10/sheet.png",
+  "sheetSha256": "24fb8d9d5e100e444c325d70b134ef455715ef4280b7864b4fdf8723ba67d43a",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "24fb8d9d5e100e444c325d70b134ef455715ef4280b7864b4fdf8723ba67d43a",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Emberwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.783625,
+        "exactTransparentFraction": 0.759468,
+        "visibleBounds": [
+          178,
+          193,
+          653,
+          785
+        ],
+        "paddingBounds": [
+          178,
+          193,
+          653,
+          785
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Fengyra_Stage03",
+        "passed": true,
+        "transparentFraction": 0.739259,
+        "exactTransparentFraction": 0.685262,
+        "visibleBounds": [
+          89,
+          209,
+          643,
+          790
+        ],
+        "paddingBounds": [
+          89,
+          208,
+          643,
+          790
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-039/24fb8d9d5e10/prompt.txt",
+  "promptSha256": "ca397b1e83c0e440a8d0854f9cd1ab5964e36c08d7998a06f84a85006ea91a34"
+}

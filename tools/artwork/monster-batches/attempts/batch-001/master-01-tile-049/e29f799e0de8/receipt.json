@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-049",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-1e78cdec-5b07-4d93-8579-55a8b454456c.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-049/e29f799e0de8/sheet.png",
+  "sheetSha256": "e29f799e0de80b4136300c5a02edf937d76d616966524328500cd71cb6a2e05f",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "e29f799e0de80b4136300c5a02edf937d76d616966524328500cd71cb6a2e05f",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Emberwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.639355,
+        "exactTransparentFraction": 0.603729,
+        "visibleBounds": [
+          61,
+          133,
+          727,
+          872
+        ],
+        "paddingBounds": [
+          61,
+          133,
+          728,
+          872
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Fengyra_Stage04",
+        "passed": false,
+        "transparentFraction": 0.571861,
+        "exactTransparentFraction": 0.521543,
+        "visibleBounds": [
+          29,
+          164,
+          724,
+          871
+        ],
+        "paddingBounds": [
+          29,
+          163,
+          725,
+          871
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Fengyra_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-049/e29f799e0de8/prompt.txt",
+  "promptSha256": "16a8f81f0e5b86a29c8b8efd4443dcc79b657ccf07c8ecae1052ebbee554bb54"
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-045",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-fec4f0d6-cf9c-47b7-b208-3ebbc5c6f875.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-045/de6b870194c8/sheet.png",
+  "sheetSha256": "de6b870194c834f2729f13c1897f782e19d1479348e0e1a47541225288aa3cc1",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "de6b870194c834f2729f13c1897f782e19d1479348e0e1a47541225288aa3cc1",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bronzeling_Stage01",
+        "passed": true,
+        "transparentFraction": 0.743932,
+        "exactTransparentFraction": 0.677841,
+        "visibleBounds": [
+          56,
+          255,
+          717,
+          771
+        ],
+        "paddingBounds": [
+          56,
+          255,
+          717,
+          771
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Cindrake_Stage03",
+        "passed": true,
+        "transparentFraction": 0.627906,
+        "exactTransparentFraction": 0.593137,
+        "visibleBounds": [
+          47,
+          176,
+          721,
+          847
+        ],
+        "paddingBounds": [
+          47,
+          176,
+          721,
+          848
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-045/de6b870194c8/prompt.txt",
+  "promptSha256": "5fb0005833e14a247bda7fc55f6bfd94ddf595cf9ca358ecae74b88b52e2f29a"
+}

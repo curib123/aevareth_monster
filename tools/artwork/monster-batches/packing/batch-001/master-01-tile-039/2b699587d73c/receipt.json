@@ -1,0 +1,25 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-039/2b699587d73c/raw.png",
+  "sourceSheetSha256": "2b699587d73c6a46fc86b87a7780f51a82fc1399f60170dd4c7d0a2c3dcc030a",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-039",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Emberwarden_Stage01",
+      "sourceBounds": [
+        110,
+        122,
+        728,
+        899
+      ],
+      "offsetX": -35,
+      "offsetY": 1,
+      "bodySha256": "0c17c81d9756c2a6871ea87368decea37e7f9bd0665000968e40fa6c14a91865",
+      "nativePixelsVerified": true
+    }
+  ],
+  "error": "Native artwork cannot fit required padding without resizing: Fengyra_Stage03"
+}

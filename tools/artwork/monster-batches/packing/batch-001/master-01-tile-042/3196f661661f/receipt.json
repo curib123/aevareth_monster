@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-042/3196f661661f/raw.png",
+  "sourceSheetSha256": "3196f661661faf0fdc1b20213d4321350a31beb2fefd431ae382cae5105221ec",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-042",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Aquafin_Stage04",
+      "sourceBounds": [
+        67,
+        124,
+        738,
+        855
+      ],
+      "offsetX": -19,
+      "offsetY": 22,
+      "bodySha256": "3cb045553495933a2a34057720ebc5d82e19db61e130eb81e0d0ee5695a10cea",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Auram_Stage01",
+      "sourceBounds": [
+        94,
+        197,
+        674,
+        810
+      ],
+      "offsetX": 0,
+      "offsetY": 8,
+      "bodySha256": "f83e40432d7ea9406e9b7ad184e12da5b1305076cc0439009a31c93eaca670dd",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-042/3196f661661f/sheet.png",
+  "normalizedSheetSha256": "de3667a4eedc5870dcf94aa740ab7a148475e64e66d9299639d09b6760e13a0f",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "de3667a4eedc5870dcf94aa740ab7a148475e64e66d9299639d09b6760e13a0f",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aquafin_Stage04",
+        "passed": true,
+        "transparentFraction": 0.550304,
+        "exactTransparentFraction": 0.550304,
+        "visibleBounds": [
+          49,
+          146,
+          717,
+          876
+        ],
+        "paddingBounds": [
+          48,
+          146,
+          719,
+          877
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Auram_Stage01",
+        "passed": true,
+        "transparentFraction": 0.703451,
+        "exactTransparentFraction": 0.703451,
+        "visibleBounds": [
+          98,
+          211,
+          670,
+          817
+        ],
+        "paddingBounds": [
+          94,
+          205,
+          674,
+          818
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

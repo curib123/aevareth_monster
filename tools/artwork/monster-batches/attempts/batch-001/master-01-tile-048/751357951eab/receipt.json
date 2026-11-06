@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-048",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-84d10084-c6e5-4b7a-9b92-9f1dcbf64937.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-048/751357951eab/sheet.png",
+  "sheetSha256": "751357951eab7e155b2a76031c0bd69f3c92a7779e892ce32fb84ae8088745fe",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "751357951eab7e155b2a76031c0bd69f3c92a7779e892ce32fb84ae8088745fe",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Duskwarden_Stage03",
+        "passed": true,
+        "transparentFraction": 0.647682,
+        "exactTransparentFraction": 0.592161,
+        "visibleBounds": [
+          62,
+          172,
+          729,
+          842
+        ],
+        "paddingBounds": [
+          62,
+          172,
+          729,
+          842
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Emberlyn_Stage05",
+        "passed": false,
+        "transparentFraction": 0.62564,
+        "exactTransparentFraction": 0.550386,
+        "visibleBounds": [
+          2,
+          197,
+          725,
+          833
+        ],
+        "paddingBounds": [
+          2,
+          197,
+          725,
+          833
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Emberlyn_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-048/751357951eab/prompt.txt",
+  "promptSha256": "7c06707830fd99279f62426e3b07e639877319de378684fe2738b079ec45b0ad"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-048/751357951eab/raw.png",
+  "sourceSheetSha256": "751357951eab7e155b2a76031c0bd69f3c92a7779e892ce32fb84ae8088745fe",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-048",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Duskwarden_Stage03",
+      "sourceBounds": [
+        62,
+        172,
+        729,
+        842
+      ],
+      "offsetX": -12,
+      "offsetY": 5,
+      "bodySha256": "52a2fb611a69aa8b8ede71044d89938d1398b6a33f6978035dafb378627398a1",
+      "nativePixelsVerified": true
+    }
+  ],
+  "error": "Native artwork cannot fit required padding without resizing: Emberlyn_Stage05"
+}

@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-039",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-a1e27f04-59a3-4045-b330-583515698cc2.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-039/2b699587d73c/sheet.png",
+  "sheetSha256": "2b699587d73c6a46fc86b87a7780f51a82fc1399f60170dd4c7d0a2c3dcc030a",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "2b699587d73c6a46fc86b87a7780f51a82fc1399f60170dd4c7d0a2c3dcc030a",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Emberwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.629623,
+        "exactTransparentFraction": 0.604317,
+        "visibleBounds": [
+          110,
+          123,
+          727,
+          899
+        ],
+        "paddingBounds": [
+          110,
+          122,
+          728,
+          899
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Fengyra_Stage03",
+        "passed": false,
+        "transparentFraction": 0.537417,
+        "exactTransparentFraction": 0.468491,
+        "visibleBounds": [
+          16,
+          134,
+          735,
+          900
+        ],
+        "paddingBounds": [
+          16,
+          134,
+          735,
+          900
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Fengyra_Stage03: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-039/2b699587d73c/prompt.txt",
+  "promptSha256": "85f40975d7181b5caeff8b17623758063051894c2ce8385e1029a6147f6604a1"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-049/e29f799e0de8/raw.png",
+  "sourceSheetSha256": "e29f799e0de80b4136300c5a02edf937d76d616966524328500cd71cb6a2e05f",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-049",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Emberwarden_Stage02",
+      "sourceBounds": [
+        61,
+        133,
+        728,
+        872
+      ],
+      "offsetX": -11,
+      "offsetY": 9,
+      "bodySha256": "48c72cc3192e16e2cc8e8b16ecda9ca90340633e1ef4565bb214a6f628430384",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Fengyra_Stage04",
+      "sourceBounds": [
+        29,
+        163,
+        725,
+        871
+      ],
+      "offsetX": 7,
+      "offsetY": -5,
+      "bodySha256": "a2e44b23891ff99b8b074b651909b211ee6c16bd778b87431edc2b7b44acd6a4",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-049/e29f799e0de8/sheet.png",
+  "normalizedSheetSha256": "8cd6c8551214313dcb890013b0104bb76c6909fbc5492407a6904ac7b602932b",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "8cd6c8551214313dcb890013b0104bb76c6909fbc5492407a6904ac7b602932b",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Emberwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.639355,
+        "exactTransparentFraction": 0.639355,
+        "visibleBounds": [
+          50,
+          142,
+          716,
+          881
+        ],
+        "paddingBounds": [
+          50,
+          142,
+          717,
+          881
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Fengyra_Stage04",
+        "passed": true,
+        "transparentFraction": 0.571861,
+        "exactTransparentFraction": 0.571861,
+        "visibleBounds": [
+          36,
+          159,
+          731,
+          866
+        ],
+        "paddingBounds": [
+          36,
+          158,
+          732,
+          866
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}
