@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-038",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-4fddc930-1837-4ace-8f5d-8af4f556b195.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-038/507214d1a647/sheet.png",
+  "sheetSha256": "507214d1a647cb35f0d6ba09588c8d3381c2b8fc16706eeceec4d913fb4ee4c1",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "507214d1a647cb35f0d6ba09588c8d3381c2b8fc16706eeceec4d913fb4ee4c1",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Duskwarden_Stage02",
+        "passed": false,
+        "transparentFraction": 0.632257,
+        "exactTransparentFraction": 0.591887,
+        "visibleBounds": [
+          75,
+          156,
+          746,
+          869
+        ],
+        "paddingBounds": [
+          74,
+          156,
+          748,
+          869
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Emberlyn_Stage04",
+        "passed": true,
+        "transparentFraction": 0.629707,
+        "exactTransparentFraction": 0.564987,
+        "visibleBounds": [
+          44,
+          176,
+          716,
+          862
+        ],
+        "paddingBounds": [
+          44,
+          176,
+          717,
+          862
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Duskwarden_Stage02: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-038/507214d1a647/prompt.txt",
+  "promptSha256": "65c347de054398d995b4483ca0bc42b1f28af6bd28d69d1597f64c0df809032c"
+}

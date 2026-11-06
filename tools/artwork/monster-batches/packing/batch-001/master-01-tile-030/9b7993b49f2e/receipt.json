@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-030/9b7993b49f2e/raw.png",
+  "sourceSheetSha256": "9b7993b49f2e0f3e180cbadfb906895bcd2b96a8d837cf8d1d90506fe8a598fc",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-030",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Flampio_Stage04",
+      "sourceBounds": [
+        120,
+        217,
+        752,
+        779
+      ],
+      "offsetX": -52,
+      "offsetY": 14,
+      "bodySha256": "40d6e3815eb52fbdc783cfc228645a33ce0d833e94151c2e9729e2c4b1c33f65",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Frosthind_Stage01",
+      "sourceBounds": [
+        173,
+        254,
+        577,
+        769
+      ],
+      "offsetX": 9,
+      "offsetY": 0,
+      "bodySha256": "8dbda35bb79a7aa01d4a8e3d96127c5db5f686e70df840580e7c24ad0b1f4114",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-030/9b7993b49f2e/sheet.png",
+  "normalizedSheetSha256": "4ea7dfec979eac919fc55d43f4cca97379916e5a9ee9069d68e1d99cb991c21e",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "4ea7dfec979eac919fc55d43f4cca97379916e5a9ee9069d68e1d99cb991c21e",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage04",
+        "passed": true,
+        "transparentFraction": 0.697521,
+        "exactTransparentFraction": 0.697521,
+        "visibleBounds": [
+          68,
+          231,
+          700,
+          793
+        ],
+        "paddingBounds": [
+          68,
+          231,
+          700,
+          793
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frosthind_Stage01",
+        "passed": true,
+        "transparentFraction": 0.8594,
+        "exactTransparentFraction": 0.8594,
+        "visibleBounds": [
+          183,
+          254,
+          586,
+          769
+        ],
+        "paddingBounds": [
+          182,
+          254,
+          586,
+          769
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

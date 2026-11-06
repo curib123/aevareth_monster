@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-030",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-85c153ab-4130-4b68-b944-11763c49e684.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-030/9b7993b49f2e/sheet.png",
+  "sheetSha256": "9b7993b49f2e0f3e180cbadfb906895bcd2b96a8d837cf8d1d90506fe8a598fc",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "9b7993b49f2e0f3e180cbadfb906895bcd2b96a8d837cf8d1d90506fe8a598fc",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage04",
+        "passed": false,
+        "transparentFraction": 0.697521,
+        "exactTransparentFraction": 0.663942,
+        "visibleBounds": [
+          120,
+          217,
+          752,
+          779
+        ],
+        "paddingBounds": [
+          120,
+          217,
+          752,
+          779
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Frosthind_Stage01",
+        "passed": true,
+        "transparentFraction": 0.8594,
+        "exactTransparentFraction": 0.811008,
+        "visibleBounds": [
+          174,
+          254,
+          577,
+          769
+        ],
+        "paddingBounds": [
+          173,
+          254,
+          577,
+          769
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Flampio_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-030/9b7993b49f2e/prompt.txt",
+  "promptSha256": "1f10d0b7804d99cad1b552ce9fc674db6c961821b4b3a688d80c15c9730df1e6"
+}

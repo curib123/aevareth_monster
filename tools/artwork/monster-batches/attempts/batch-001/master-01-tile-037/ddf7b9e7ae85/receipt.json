@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-037",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-28770cc7-9254-4a2d-b140-a246ae47909a.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-037/ddf7b9e7ae85/sheet.png",
+  "sheetSha256": "ddf7b9e7ae85741791df4a22b099e28e38b019a3bf977158d11afd64198f065d",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "ddf7b9e7ae85741791df4a22b099e28e38b019a3bf977158d11afd64198f065d",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Dayfoal_Stage03",
+        "passed": true,
+        "transparentFraction": 0.660296,
+        "exactTransparentFraction": 0.601622,
+        "visibleBounds": [
+          61,
+          169,
+          726,
+          835
+        ],
+        "paddingBounds": [
+          60,
+          168,
+          726,
+          835
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Duskmink_Stage05",
+        "passed": true,
+        "transparentFraction": 0.654006,
+        "exactTransparentFraction": 0.617474,
+        "visibleBounds": [
+          37,
+          259,
+          729,
+          783
+        ],
+        "paddingBounds": [
+          36,
+          258,
+          729,
+          783
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Dayfoal head and muzzle still face RIGHT instead of required LEFT; body facing must be repaired."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-037/ddf7b9e7ae85/prompt.txt",
+  "promptSha256": "de43ac137147e066b377b8eeb20ef5202a49634aab43906737dd9556f9185cb5"
+}

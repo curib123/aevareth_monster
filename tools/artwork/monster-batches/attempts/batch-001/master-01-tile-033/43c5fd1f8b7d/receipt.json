@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-033",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-07761f5a-c533-4171-981a-9e75b52d5295.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-033/43c5fd1f8b7d/sheet.png",
+  "sheetSha256": "43c5fd1f8b7de84b56b142ddac34018240d97afe5277c350d2451dd877e9e77d",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "43c5fd1f8b7de84b56b142ddac34018240d97afe5277c350d2451dd877e9e77d",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aurapaca_Stage02",
+        "passed": true,
+        "transparentFraction": 0.729964,
+        "exactTransparentFraction": 0.699736,
+        "visibleBounds": [
+          116,
+          146,
+          637,
+          832
+        ],
+        "paddingBounds": [
+          116,
+          146,
+          637,
+          832
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Barkskip_Stage04",
+        "passed": true,
+        "transparentFraction": 0.712106,
+        "exactTransparentFraction": 0.669432,
+        "visibleBounds": [
+          84,
+          234,
+          665,
+          782
+        ],
+        "paddingBounds": [
+          83,
+          234,
+          665,
+          782
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-033/43c5fd1f8b7d/prompt.txt",
+  "promptSha256": "70cead27fa907ad93c53a76f91ed182f2871082b8cc9f78638ef71516e840a1d"
+}

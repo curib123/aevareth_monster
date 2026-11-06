@@ -1,0 +1,75 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-030",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-64584c42-f87a-430a-a622-718285c06f2a.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-030/5b29e94ce47e/sheet.png",
+  "sheetSha256": "5b29e94ce47ec2cb05df6d998b17695a131cdf6880f67003b69da37340dd1b95",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "5b29e94ce47ec2cb05df6d998b17695a131cdf6880f67003b69da37340dd1b95",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage04",
+        "passed": false,
+        "transparentFraction": 0.060174,
+        "exactTransparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "paddingBounds": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary",
+          "visible coverage outside 3%-85%",
+          "insufficient transparent background"
+        ]
+      },
+      {
+        "spriteName": "Frosthind_Stage01",
+        "passed": false,
+        "transparentFraction": 0.018309,
+        "exactTransparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "paddingBounds": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary",
+          "insufficient transparent background"
+        ]
+      }
+    ],
+    "errors": [
+      "Flampio_Stage04: silhouette crosses or approaches a cell boundary",
+      "Flampio_Stage04: visible coverage outside 3%-85%",
+      "Flampio_Stage04: insufficient transparent background",
+      "Frosthind_Stage01: silhouette crosses or approaches a cell boundary",
+      "Frosthind_Stage01: insufficient transparent background"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-030/5b29e94ce47e/prompt.txt",
+  "promptSha256": "8383847df7f3b5d8739b42ac3de27c67e84778f2050ee82e51cb4ba78ac9a9a5"
+}

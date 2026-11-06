@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-037",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-dcf93703-67b1-4058-ae34-1658661d8308.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-037/540f002a398e/sheet.png",
+  "sheetSha256": "540f002a398e6a579b22343ced10a8fea64324611a346884035c38c38f9414a7",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "540f002a398e6a579b22343ced10a8fea64324611a346884035c38c38f9414a7",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Dayfoal_Stage03",
+        "passed": true,
+        "transparentFraction": 0.670794,
+        "exactTransparentFraction": 0.598348,
+        "visibleBounds": [
+          61,
+          169,
+          714,
+          841
+        ],
+        "paddingBounds": [
+          60,
+          168,
+          714,
+          842
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Duskmink_Stage05",
+        "passed": true,
+        "transparentFraction": 0.677504,
+        "exactTransparentFraction": 0.646711,
+        "visibleBounds": [
+          46,
+          256,
+          713,
+          772
+        ],
+        "paddingBounds": [
+          46,
+          256,
+          713,
+          772
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-037/540f002a398e/prompt.txt",
+  "promptSha256": "a76bc62e6283812b59325fad22bc6dd2fb67487967083a9e079f0a476c84af1a"
+}

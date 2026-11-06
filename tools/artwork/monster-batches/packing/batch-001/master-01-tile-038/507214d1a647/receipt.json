@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-038/507214d1a647/raw.png",
+  "sourceSheetSha256": "507214d1a647cb35f0d6ba09588c8d3381c2b8fc16706eeceec4d913fb4ee4c1",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-038",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Duskwarden_Stage02",
+      "sourceBounds": [
+        74,
+        156,
+        748,
+        869
+      ],
+      "offsetX": -27,
+      "offsetY": -1,
+      "bodySha256": "e139ff473ef7eee477c314303691e2260dfe3a52bc23f20008835c79519c30cf",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Emberlyn_Stage04",
+      "sourceBounds": [
+        44,
+        176,
+        717,
+        862
+      ],
+      "offsetX": 3,
+      "offsetY": -7,
+      "bodySha256": "037c96aa345eb44a1c53b7659637e79fb6eaad2221723f424dadc4ce695cde75",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-038/507214d1a647/sheet.png",
+  "normalizedSheetSha256": "fd25db25132489e38c6a4d1d80431dfdaccde4b9a5bb22a4f172079bd983f725",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "fd25db25132489e38c6a4d1d80431dfdaccde4b9a5bb22a4f172079bd983f725",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Duskwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.632257,
+        "exactTransparentFraction": 0.632257,
+        "visibleBounds": [
+          48,
+          155,
+          719,
+          868
+        ],
+        "paddingBounds": [
+          47,
+          155,
+          721,
+          868
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Emberlyn_Stage04",
+        "passed": true,
+        "transparentFraction": 0.629707,
+        "exactTransparentFraction": 0.629707,
+        "visibleBounds": [
+          47,
+          169,
+          719,
+          855
+        ],
+        "paddingBounds": [
+          47,
+          169,
+          720,
+          855
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

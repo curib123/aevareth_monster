@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-036",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-50744d63-65bc-4e6e-a62b-996fc8a25df2.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-036/4eb75b925270/sheet.png",
+  "sheetSha256": "4eb75b925270f8ffd05e36279cecef7227cc0d416c334e92d1d5f5f4fc0004eb",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "4eb75b925270f8ffd05e36279cecef7227cc0d416c334e92d1d5f5f4fc0004eb",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Coilfin_Stage04",
+        "passed": true,
+        "transparentFraction": 0.65661,
+        "exactTransparentFraction": 0.568612,
+        "visibleBounds": [
+          61,
+          199,
+          736,
+          816
+        ],
+        "paddingBounds": [
+          61,
+          198,
+          736,
+          816
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Dawnwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.653114,
+        "exactTransparentFraction": 0.619602,
+        "visibleBounds": [
+          83,
+          156,
+          704,
+          858
+        ],
+        "paddingBounds": [
+          83,
+          156,
+          704,
+          858
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-036/4eb75b925270/prompt.txt",
+  "promptSha256": "16c471c0e34ffd0511884820490309168842afd36438e2830663fefaf290b1c3"
+}

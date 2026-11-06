@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-030/5b29e94ce47e/raw.png",
+  "sourceSheetSha256": "5b29e94ce47ec2cb05df6d998b17695a131cdf6880f67003b69da37340dd1b95",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-030",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Flampio_Stage04"
+}
