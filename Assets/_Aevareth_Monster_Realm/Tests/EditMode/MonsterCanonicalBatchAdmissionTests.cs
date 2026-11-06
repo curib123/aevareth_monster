@@ -1,0 +1,269 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using Aevareth.Editor;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class MonsterCanonicalBatchAdmissionTests
+    {
+        private static MonsterCanonicalSpriteAuthoring.Manifest Complete()
+        {
+            var families = Enumerable.Range(0, 80).Select(index => new MonsterCanonicalSpriteAuthoring.Family
+            {
+                id = "family-" + index.ToString("00"), stageCount = 3 + index % 3,
+                stages = Enumerable.Range(1, 3 + index % 3).Select(stage => new MonsterCanonicalSpriteAuthoring.Stage
+                {
+                    stage = stage, spriteName = "Family" + index.ToString("00") + "_Stage" + stage.ToString("00"),
+                    front = new MonsterCanonicalSpriteAuthoring.Source(), back = new MonsterCanonicalSpriteAuthoring.Source()
+                }).ToArray()
+            }).ToArray();
+            return new MonsterCanonicalSpriteAuthoring.Manifest
+            {
+                schemaVersion = 3, families = families,
+                batches = Enumerable.Range(0, 4).Select(index => new MonsterCanonicalSpriteAuthoring.Batch
+                {
+                    id = "batch-" + (index + 1).ToString("000"), status = "accepted", defaultFacing = "Left", masterOrigin = "direct",
+                    generatedSheetPath = "tools/artwork/monster-batches/masters/master-" + (index + 1).ToString("00") + ".png",
+                    generatedSheetSha256 = new string('a', 64), verifiedMasterSha256 = new string('a', 64),
+                    spriteCount = families.Skip(index * 20).Take(20).Sum(family => family.stageCount),
+                    familyIds = families.Skip(index * 20).Take(20).Select(family => family.id).ToArray(),
+                    review = Reviewed(), layout = MasterGrid(),
+                    cells = families.Skip(index * 20).Take(20).SelectMany((family, position) => family.stages.Select(stage => new MonsterCanonicalSpriteAuthoring.Cell
+                    {
+                        familyId = family.id, stage = stage.stage, spriteName = stage.spriteName,
+                        masterColumn = position % 2 * 5 + stage.stage - 1, masterRow = position / 2,
+                        masterRect = new MonsterCanonicalSpriteAuthoring.PixelRect
+                        { x = (position % 2 * 5 + stage.stage - 1) * 768, y = position / 2 * 1024, width = 768, height = 1024 }
+                    })).ToArray()
+                }).ToArray()
+            };
+        }
+
+        private static MonsterCanonicalSpriteAuthoring.Review Reviewed() => new MonsterCanonicalSpriteAuthoring.Review
+        {
+            approved = true, reviewer = "fixture", notes = "Fixture review of identity, facing and mapping.",
+            identityReviewed = true, facingReviewed = true, mappingReviewed = true
+        };
+
+        private static MonsterCanonicalSpriteAuthoring.GridLayout MasterGrid() => new MonsterCanonicalSpriteAuthoring.GridLayout
+        { columns = 10, rows = 10, cellWidth = 768, cellHeight = 1024, width = 7680, height = 10240, coordinateOrigin = "top-left" };
+
+        [Test] public void FourMastersPreserveAllEightyFamiliesAndTheirMixedActualStageCounts()
+        {
+            var manifest = Complete();
+            Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+            Assert.That(manifest.families.Take(3).Select(family => family.stageCount), Is.EqualTo(new[] { 3, 4, 5 }));
+            Assert.That(manifest.batches, Has.Length.EqualTo(4));
+            Assert.That(manifest.batches.All(batch => batch.familyIds.Length == 20), Is.True);
+            Assert.That(manifest.batches.Sum(batch => batch.cells.Length), Is.EqualTo(319));
+        }
+
+        [Test] public void AThreeStageFamilyCannotAcquireAPlaceholderFourthStage()
+        {
+            var manifest = Complete();
+            manifest.batches[0].cells[2].stage = 4;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void DuplicatedCellsCannotConcealAnUnmigratedStage()
+        {
+            var manifest = Complete();
+            manifest.batches[0].cells[2] = manifest.batches[0].cells[1];
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void CorrectCountsDoNotAcceptWrongFamilySpriteNames()
+        {
+            var manifest = Complete();
+            manifest.batches[0].cells[0].spriteName = manifest.batches[0].cells[3].spriteName;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [TestCase("pending")]
+        [TestCase("rejected")]
+        [TestCase("awaiting-visual-review")]
+        public void UnacceptedGenerationCannotEnterUnity(string status)
+        {
+            var manifest = Complete(); manifest.batches[0].status = status;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void AutomatedPixelChecksCannotSubstituteForFacingReview()
+        {
+            var manifest = Complete(); manifest.batches[0].review.facingReviewed = false;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void UnreviewedIdentityCannotBeAdmittedByApprovalFlagAlone()
+        {
+            var manifest = Complete(); manifest.batches[0].review.identityReviewed = false;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void MissingEntireFamilyFailsCompleteCoverage()
+        {
+            var manifest = Complete();
+            manifest.batches[0].cells = manifest.batches[0].cells.Where(cell => cell.familyId != "family-02").ToArray();
+            manifest.batches[0].spriteCount = manifest.batches[0].cells.Length;
+            manifest.batches[0].familyIds = manifest.batches[0].familyIds.Where(id => id != "family-02").ToArray();
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [TestCase(79)] [TestCase(81)]
+        public void APartialOrExpandedCatalogCannotMasqueradeAsTheEightyFamilyMigration(int count)
+        {
+            var manifest = Complete(); Array.Resize(ref manifest.families, count);
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [TestCase(3)] [TestCase(5)]
+        public void FinalMasterCountMustBeExactlyFour(int count)
+        {
+            var manifest = Complete(); Array.Resize(ref manifest.batches, count);
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void FamiliesCannotMoveAcrossTheFourConsecutiveCatalogGroups()
+        {
+            var manifest = Complete();
+            string first = manifest.batches[0].familyIds[0];
+            manifest.batches[0].familyIds[0] = manifest.batches[1].familyIds[0];
+            manifest.batches[1].familyIds[0] = first;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void FourBatchesCannotReuseOneMasterFile()
+        {
+            var manifest = Complete(); manifest.batches[1].generatedSheetPath = manifest.batches[0].generatedSheetPath;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void MissingMasterFingerprintCannotEnterAdmission()
+        {
+            var manifest = Complete(); manifest.batches[0].generatedSheetSha256 = null;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void AResizedOrShiftedMasterCellCannotBeAssignedToAValidStage()
+        {
+            var manifest = Complete(); manifest.batches[0].cells[0].masterRect.x++;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void IncorrectMasterResolutionCannotHideBehindCorrectSpriteCounts()
+        {
+            var manifest = Complete(); manifest.batches[0].layout.width = 3840;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        private static void UseTiles(MonsterCanonicalSpriteAuthoring.Batch batch)
+        {
+            batch.masterOrigin = "lossless-tiles";
+            batch.sheets = new[] { new MonsterCanonicalSpriteAuthoring.Sheet
+            { id = "tile-001", status = "accepted", layout = MasterGrid(), review = Reviewed() } };
+            foreach (var cell in batch.cells)
+            {
+                cell.sheetId = "tile-001"; cell.column = cell.masterColumn; cell.row = cell.masterRow;
+                cell.rect = new MonsterCanonicalSpriteAuthoring.PixelRect
+                { x = cell.masterRect.x, y = cell.masterRect.y, width = cell.masterRect.width, height = cell.masterRect.height };
+            }
+        }
+
+        [Test] public void LosslessAssemblyRequiresReviewedSourceTilesAndExactNativeCellMapping()
+        {
+            var manifest = Complete(); var batch = manifest.batches[0]; UseTiles(batch);
+            Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+            batch.cells[0].rect.width /= 2;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void TileApprovalCannotReplaceTheIdentityAndFacingReview()
+        {
+            var manifest = Complete(); UseTiles(manifest.batches[0]); manifest.batches[0].sheets[0].review.identityReviewed = false;
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [Test] public void DirectMastersDoNotRequireUnusedTileGeneration()
+        {
+            var manifest = Complete(); manifest.batches[0].sheets = new[] { new MonsterCanonicalSpriteAuthoring.Sheet { id = "unused-tile", status = "pending" } };
+            Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
+        }
+
+        [TestCase("valid")] [TestCase("hash")] [TestCase("dimensions")] [TestCase("assembly")]
+        public void PreparedMasterAdmissionRechecksFileHashResolutionAndVerifiedAssembly(string change)
+        {
+            string folder = "tools/artwork/monster-batches/admission-fixtures/" + Guid.NewGuid().ToString("N");
+            string path = folder + "/master.png";
+            var texture = new Texture2D(8, 8, TextureFormat.RGBA32, false);
+            try
+            {
+                Directory.CreateDirectory(folder); File.WriteAllBytes(path, texture.EncodeToPNG());
+                string hash;
+                using (var input = File.OpenRead(path)) using (var sha = SHA256.Create())
+                    hash = BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "").ToLowerInvariant();
+                var batch = new MonsterCanonicalSpriteAuthoring.Batch
+                {
+                    id = "fixture", generatedSheetPath = path, generatedSheetSha256 = hash, verifiedMasterSha256 = hash,
+                    layout = new MonsterCanonicalSpriteAuthoring.GridLayout { width = 8, height = 8 }
+                };
+                if (change == "hash") batch.generatedSheetSha256 = new string('0', 64);
+                if (change == "dimensions") batch.layout.width++;
+                if (change == "assembly") batch.verifiedMasterSha256 = null;
+                if (change == "valid") Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.ValidateProductionMaster(batch));
+                else Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ValidateProductionMaster(batch));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(texture); if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+        }
+
+        [TestCase("Assets/_Aevareth_Monster_Realm/Art/Monsters/generated.png")]
+        [TestCase("tools/artwork/monster-batches/../../../Assets/generated.png")]
+        [TestCase("tools/artwork/monster-batches-other/generated.png")]
+        public void ProductionInputsCannotEscapeTheNonruntimeStagingFolder(string path)
+        {
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.RequireProductionPath(path));
+        }
+
+        [Test] public void ApprovedProductionSubdirectoriesRemainUsable()
+        {
+            Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.RequireProductionPath("tools/artwork/monster-batches/accepted/batch-001/Family_Stage01.png"));
+        }
+
+        [Test] public void RemappingRequiresBothTheOriginalGuidAndLocalSpriteIdentity()
+        {
+            const string oldGuid = "11111111111111111111111111111111", newGuid = "22222222222222222222222222222222";
+            string original = "Back: {fileID: -17, guid: " + oldGuid + ", type: 3}\nOther: {fileID: 18, guid: " + oldGuid + ", type: 3}\nId: keep-me\n";
+            var mapping = new Dictionary<string, MonsterCanonicalSpriteAuthoring.Source>
+            { [oldGuid + ":-17"] = new MonsterCanonicalSpriteAuthoring.Source { guid = newGuid, fileId = 91 } };
+            string result = MonsterCanonicalSpriteAuthoring.RemapReferences(original, mapping);
+            Assert.That(result, Does.Contain("Back: {fileID: 91, guid: " + newGuid + ", type: 3}"));
+            Assert.That(result, Does.Contain("Other: {fileID: 18, guid: " + oldGuid + ", type: 3}"));
+            Assert.That(result, Does.EndWith("Id: keep-me\n"));
+        }
+
+        [Test] public void BoundsAuthoringRetainsDesignerFieldsAndOriginalDocumentOrder()
+        {
+            const string first = "--- !u!114 &17\nMonoBehaviour:\n  FontSize: 24\n  _sprites: []\n  _visibleRects: []\n";
+            const string second = "--- !u!1 &19\nGameObject:\n  m_Name: Retained Name\n";
+            string before = "%YAML 1.1\n" + first + second;
+            string authored = "%YAML 1.1\n" + second.Replace("Retained Name", "Unrelated Change") +
+                first.Replace("FontSize: 24", "FontSize: 99").Replace("_visibleRects: []", "_visibleRects:\n  - {x: 0.1, y: 0.2, width: 0.7, height: 0.6}");
+            string merged = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(before, authored, "_sprites", "_visibleRects");
+            Assert.That(merged, Does.Contain("FontSize: 24"));
+            Assert.That(merged, Does.Contain("m_Name: Retained Name"));
+            Assert.That(merged, Does.Contain("width: 0.7"));
+            Assert.That(merged.IndexOf("&17", StringComparison.Ordinal), Is.LessThan(merged.IndexOf("&19", StringComparison.Ordinal)));
+        }
+
+        [Test] public void UnexpectedSceneStructureCannotBeHiddenByPresentationFieldMerging()
+        {
+            const string before = "--- !u!1 &19\nGameObject:\n  m_Name: Retained Name\n";
+            Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(before,
+                before + "--- !u!1 &20\nGameObject:\n  m_Name: Unexpected\n", "_visibleRects"));
+        }
+    }
+}
