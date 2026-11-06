@@ -7,7 +7,9 @@
     "Unity.InputSystem",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.2D.Sprite.Editor",
-    "Unity.TextMeshPro"
+    "Unity.TextMeshPro",
+    "Unity.Cinemachine",
+    "Unity.Timeline"
   ],
   "includePlatforms": [
     "Editor"
