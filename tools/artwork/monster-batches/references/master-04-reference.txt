@@ -1,0 +1,100 @@
+Row 1 column 1: sparkit, stage 1, Spark Pup
+Row 1 column 2: sparkit, stage 2, Voltage Hopper
+Row 1 column 3: sparkit, stage 3, Thunderbound
+Row 1 column 4: sparkit, stage 4, Stage 4
+Row 1 column 5: sparkit, stage 5, Stage 5
+Row 1 column 6: sphyris, stage 1, Stage 1
+Row 1 column 7: sphyris, stage 2, Stage 2
+Row 1 column 8: sphyris, stage 3, Stage 3
+Row 1 column 9: sphyris, stage 4, Stage 4
+Row 1 column 10: sphyris, stage 5, Stage 5
+Row 2 column 1: stinglet, stage 1, Venom Nymph
+Row 2 column 2: stinglet, stage 2, Mire Pincer
+Row 2 column 3: stinglet, stage 3, Poison Sentinel
+Row 2 column 4: stinglet, stage 4, Astral Sting Guardian
+Row 2 column 5: stinglet, stage 5, Sovereign of the Emerald Venom
+Row 2 column 6: stormkid, stage 1, Spark Kid
+Row 2 column 7: stormkid, stage 2, Arc Leaper
+Row 2 column 8: stormkid, stage 3, Thunder Sentinel
+Row 2 column 9: stormkid, stage 4, Storm Hoof Guardian
+Row 2 column 10: stormkid, stage 5, Sovereign of the Thunder Road
+Row 3 column 1: stormwarden, stage 1, Stage 1
+Row 3 column 2: stormwarden, stage 2, Stage 2
+Row 3 column 3: stormwarden, stage 3, Stage 3
+Row 3 column 4: stormwarden, stage 4, Stage 4
+Row 3 column 5: stormwarden, stage 5, Stage 5
+Row 3 column 6: tempestral, stage 1, Spark Whelp
+Row 3 column 7: tempestral, stage 2, Thunder Glider
+Row 3 column 8: tempestral, stage 3, Storm Sentinel
+Row 3 column 9: tempestral, stage 4, Thunder Guardian
+Row 3 column 10: tempestral, stage 5, Sovereign of the Living Storm
+Row 4 column 1: thornwarden, stage 1, Stage 1
+Row 4 column 2: thornwarden, stage 2, Stage 2
+Row 4 column 3: thornwarden, stage 3, Stage 3
+Row 4 column 4: thornwarden, stage 4, Stage 4
+Row 4 column 5: thornwarden, stage 5, Stage 5
+Row 4 column 6: tideclaw, stage 1, Tide Crab
+Row 4 column 7: tideclaw, stage 2, Reef Scuttler
+Row 4 column 8: tideclaw, stage 3, Current Sentinel
+Row 4 column 9: tideclaw, stage 4, Tidal Guardian
+Row 4 column 10: tideclaw, stage 5, Sovereign of the Sheltering Reef
+Row 5 column 1: tidepup, stage 1, Stage 1
+Row 5 column 2: tidepup, stage 2, Stage 2
+Row 5 column 3: tidepup, stage 3, Stage 3
+Row 5 column 4: tidepup, stage 4, Stage 4
+Row 5 column 5: tidepup, stage 5, Stage 5
+Row 5 column 6: toxitoad, stage 1, Jade Froglet
+Row 5 column 7: toxitoad, stage 2, Venom Hopper
+Row 5 column 8: toxitoad, stage 3, Dart Guardian
+Row 5 column 9: toxitoad, stage 4, Stage 4
+Row 5 column 10: toxitoad, stage 5, Stage 5
+Row 6 column 1: tuskroot, stage 1, Loam Piglet
+Row 6 column 2: tuskroot, stage 2, Root Digger
+Row 6 column 3: tuskroot, stage 3, Crag Sentinel
+Row 6 column 4: tuskroot, stage 4, Earth Guardian
+Row 6 column 5: tuskroot, stage 5, Sovereign of the Rooted Wild
+Row 6 column 6: twilup, stage 1, Twin Pup
+Row 6 column 7: twilup, stage 2, Dusk Howler
+Row 6 column 8: twilup, stage 3, Gate Sentinel
+Row 6 column 9: twilup, stage 4, Twilight Guardian
+Row 6 column 10: twilup, stage 5, Sovereign of the Twin Shadows
+Row 7 column 1: umbracat, stage 1, Stage 1
+Row 7 column 2: umbracat, stage 2, Stage 2
+Row 7 column 3: umbracat, stage 3, Stage 3
+Row 7 column 4: umbracat, stage 4, Stage 4
+Row 7 column 5: umbracat, stage 5, Stage 5
+Row 7 column 6: venomink, stage 1, Stage 1
+Row 7 column 7: venomink, stage 2, Stage 2
+Row 7 column 8: venomink, stage 3, Stage 3
+Row 7 column 9: venomink, stage 4, Stage 4
+Row 7 column 10: venomink, stage 5, Stage 5
+Row 8 column 1: venslug, stage 1, Venomlet
+Row 8 column 2: venslug, stage 2, Toxin Crawler
+Row 8 column 3: venslug, stage 3, Reef Specialist
+Row 8 column 4: venslug, stage 4, Venom Veil
+Row 8 column 5: venslug, stage 5, Stage 5
+Row 8 column 6: vesperbat, stage 1, Twilight Pup
+Row 8 column 7: vesperbat, stage 2, Dusk Glider
+Row 8 column 8: vesperbat, stage 3, Night Sentinel
+Row 8 column 9: vesperbat, stage 4, Velvet Wing
+Row 8 column 10: vesperbat, stage 5, Stage 5
+Row 9 column 1: voltalet, stage 1, Spark Eaglet
+Row 9 column 2: voltalet, stage 2, Bolt Hunter
+Row 9 column 3: voltalet, stage 3, Storm Sentinel
+Row 9 column 4: voltalet, stage 4, Thunder Herald
+Row 9 column 5: voltalet, stage 5, Sovereign of the Crowned Storm
+Row 9 column 6: voltusk, stage 1, Stage 1
+Row 9 column 7: voltusk, stage 2, Stage 2
+Row 9 column 8: voltusk, stage 3, Stage 3
+Row 9 column 9: voltusk, stage 4, Stage 4
+Row 9 column 10: voltusk, stage 5, Stage 5
+Row 10 column 1: zephmoth, stage 1, Breeze Moth
+Row 10 column 2: zephmoth, stage 2, Silken Glider
+Row 10 column 3: zephmoth, stage 3, Crescent Gale
+Row 10 column 4: zephmoth, stage 4, Stage 4
+Row 10 column 5: zephmoth, stage 5, Stage 5
+Row 10 column 6: zephyrlynx, stage 1, Stage 1
+Row 10 column 7: zephyrlynx, stage 2, Stage 2
+Row 10 column 8: zephyrlynx, stage 3, Stage 3
+Row 10 column 9: zephyrlynx, stage 4, Stage 4
+Row 10 column 10: zephyrlynx, stage 5, Stage 5

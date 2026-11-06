@@ -37,16 +37,23 @@ namespace Aevareth.Tests.EditMode
                     Vector2 to = reversed ? new Vector2(300, 850) : new Vector2(800, 1300);
                     foreach (var track in score.Sprites)
                     {
-                        score.Sample(from, to, (track.Start + track.End) / 2, duration,
+                        float end = track.EndAtContact ? Mathf.Min(track.End, prefab.ContactTime) : track.End;
+                        score.Sample(from, to, (track.Start + end) / 2, duration,
                             prefab.LocalTime(.27f), prefab.LocalTime(.53f), false, false);
+                        if (track.Suppressed)
+                        {
+                            Assert.That(track.Image.enabled, Is.False, "Replaced contact artwork remains retained but inactive.");
+                            continue;
+                        }
                         Assert.That(track.Image.enabled, Is.True);
                         Assert.That(track.Image.color.a, Is.GreaterThan(0));
                     }
                     score.Sample(from, to, .7f, duration, prefab.LocalTime(.27f), prefab.LocalTime(.53f), true, true);
-                    Assert.That(score.Particles.All(track => track.System.particleCount == 0), Is.True);
+                    Assert.That(score.Particles.Concat(score.ImpactParticles).Where(track => !track.Essential)
+                        .All(track => track.System.particleCount == 0), Is.True);
                     score.ResetEffect();
                     Assert.That(score.Sprites.All(track => !track.Image.enabled), Is.True);
-                    Assert.That(score.Particles.All(track => track.System.particleCount == 0), Is.True);
+                    Assert.That(score.Particles.Concat(score.ImpactParticles).All(track => track.System.particleCount == 0), Is.True);
                 }
             }
             finally { UnityEngine.Object.DestroyImmediate(instance.gameObject); }

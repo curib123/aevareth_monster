@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: glimbug
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: glimbug
+  DisplayName: Glimbug
+  FamilyDescription: "Glimbugs drift through the evening air like tiny lanterns, gathering wherever the light begins to fade."
+  Element: 6
+  SkillProgression:
+  - light-dawn-renewal
+  - light-dawn-strike
+  - light-halo-shield
+  - air-vacuum-needle
+  - light-revealing-ray
+  - air-cloudguard
+  - light-prismatic-needle
+  - air-vacuum-bind
+  - air-tailwind
+  - light-beacon-focus
+  - light-radiant-ray
+  - air-siphon-talon
+  - light-dazzle
+  - light-purifying-halo
+  - air-wind-veil
+  - light-solar-chorus
+  - air-shearing-gust
+  - light-sunward-guard
+  - light-daybreak-judgment
+  - air-clear-skies
+  - air-heavens-divide
+  Front: {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 7caf4293bef41824f8f8c58f305dc9a6, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
+  - {fileID: -2690792559708188323, guid: b75ca1db9b521694594196e1d8e8e448, type: 3}
+  - {fileID: 4333283870218021683, guid: 2259815bb339a2e4f8330ff4c178f35b, type: 3}
+  - {fileID: -2690792559708188323, guid: 7489a08913e576745a37a4ebd5d2a864, type: 3}
+  - {fileID: -2690792559708188323, guid: f9199bd3e48787b4fb6d84a9982997ce, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 7caf4293bef41824f8f8c58f305dc9a6, type: 3}
+  - {fileID: -4571828015118065507, guid: d0cf51715b868f24dad10ebbedb4271b, type: 3}
+  - {fileID: -268665122245818335, guid: fa3c0cadb12eb2247bf097aa6b80bfa2, type: 3}
+  - {fileID: -4571828015118065507, guid: e13c618a83b2143428e317ad52f835dd, type: 3}
+  - {fileID: -4571828015118065507, guid: 7f4802137385a8644a6ce17657a11335, type: 3}
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 3
+  Rarity: 0

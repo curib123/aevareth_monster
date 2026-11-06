@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: selendra
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: selendra
+  DisplayName: Selendra
+  FamilyDescription: A mystical seal pup inspired by Celtic selkie folklore, wearing
+    moonlit silver wave motifs, associated with the water realm.
+  Element: 1
+  SkillProgression:
+  - water-bubble-shot
+  - water-pressure-needle
+  - ice-crystal-focus
+  - ice-rime-leech
+  - ice-glacier-fang
+  - water-purifying-tide
+  - water-leeching-current
+  - ice-rime-guard
+  - ice-cold-snap
+  - water-aqua-wall
+  - water-undertow
+  - water-tidal-wave
+  - ice-permafrost-lance
+  - ice-frost-shard
+  - water-tide-focus
+  - ice-glacial-rupture
+  - water-aqua-slash
+  - ice-brittle-armor
+  - water-eroding-rain
+  - water-deepwater-guard
+  - water-abyssal-rupture
+  Front: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
+  Back: {fileID: 21300000, guid: e8c98aa150c112044a52a372689668bd, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
+  - {fileID: 21300000, guid: 58d6ad9f6142f854a9c55d7659e7963a, type: 3}
+  - {fileID: 21300000, guid: 8edd9a4d6af633e47b03fa288fd7945c, type: 3}
+  - {fileID: 21300000, guid: c08e02ada1fc1d14d930a92c996f23e4, type: 3}
+  - {fileID: 21300000, guid: ca3638c106e700d44b64c2ac4800ea8e, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: e8c98aa150c112044a52a372689668bd, type: 3}
+  - {fileID: 21300000, guid: d2ccdc454c3fca34eb8a1a395392903f, type: 3}
+  - {fileID: 21300000, guid: c62259d606515f34393a14e249cd94da, type: 3}
+  - {fileID: 21300000, guid: 0494ca4fc23932f4db1d701491ff88e2, type: 3}
+  - {fileID: 21300000, guid: 36607d5ec81528c43bb5bee0e271e9c1, type: 3}
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 2
+  Type: 2
+  AcquisitionMethods: 4
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 1
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

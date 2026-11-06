@@ -39,7 +39,7 @@ MonoBehaviour:
   - electric-thunderbreak
   - electric-storm-lance
   Front: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
-  Back: {fileID: -4571828015118065507, guid: 89f249ceb2c17d744b6b400726eb98c0, type: 3}
+  Back: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   EvolutionFront:
   - {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   - {fileID: 4333283870218021683, guid: 7e7a7c7d96b3c62449c10f5f21f9fa23, type: 3}
@@ -47,14 +47,45 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 7ac75896346ea5747a70b7667debd07e, type: 3}
   - {fileID: -2690792559708188323, guid: a049e68cb986a0c419d5753fa48f5b97, type: 3}
   EvolutionBack:
-  - {fileID: -4571828015118065507, guid: 89f249ceb2c17d744b6b400726eb98c0, type: 3}
-  - {fileID: -4571828015118065507, guid: 5f3357869d85f6a4b950c16eac8dbc2f, type: 3}
-  - {fileID: -4571828015118065507, guid: 153ca8e336c6fe04a9e1d94c3f0609a1, type: 3}
-  - {fileID: -4571828015118065507, guid: c2492a786710b134db0d3abdd9145c31, type: 3}
-  - {fileID: -4571828015118065507, guid: 7f64869a23a70aa4b8be70ff066fef52, type: 3}
+  - {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
+  - {fileID: 4333283870218021683, guid: 7e7a7c7d96b3c62449c10f5f21f9fa23, type: 3}
+  - {fileID: -2690792559708188323, guid: 4f85fefdd847a0a45b9dcb58380781a8, type: 3}
+  - {fileID: -2690792559708188323, guid: 7ac75896346ea5747a70b7667debd07e, type: 3}
+  - {fileID: -2690792559708188323, guid: a049e68cb986a0c419d5753fa48f5b97, type: 3}
   MaxHp: 72
   Attack: 14
   Defence: 7
   CritPercent: 7
   Passive: 6
   Rarity: 0
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24

@@ -6,6 +6,7 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -55,9 +56,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void AuthoredSilhouetteBoundsMatchTheCurrentMonsterArtwork()
         {
             var sprite = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset").Front;
-            var measure = typeof(AdventureSceneBuilder).Assembly.GetType("Aevareth.Editor.FantasyUiStyle")
-                .GetMethod("VisibleRect", BindingFlags.Static | BindingFlags.NonPublic);
-            Rect expected = (Rect)measure.Invoke(null, new object[] { sprite });
+            Rect expected = MonsterSourcePixels.VisibleRect(sprite);
             Equal(CommerceUiTheme.Load().VisibleBounds(sprite), expected, "Shared commerce/training theme");
             int owners = 0;
             foreach (string path in new[] { "Home/Home", "World Map/World Map", "Battle/Battle", "Starter Selection/Starter Selection" })
@@ -103,8 +102,8 @@ namespace Aevareth.Tests.EditMode
                         if (pixels[y * texture.width + x].a < 32) continue;
                         left = Mathf.Min(left, x); bottom = Mathf.Min(bottom, y); right = Mathf.Max(right, x); top = Mathf.Max(top, y);
                     }
-                Rect crop = new Rect(Vector2.Scale(sprite.rect.position, new Vector2(texture.width / (float)sprite.texture.width, texture.height / (float)sprite.texture.height)),
-                    Vector2.Scale(sprite.rect.size, new Vector2(texture.width / (float)sprite.texture.width, texture.height / (float)sprite.texture.height)));
+                Rect crop = MonsterSourcePixels.SourceRect(sprite, texture);
+                Assert.That(right, Is.GreaterThanOrEqualTo(left), id + " nonempty source silhouette");
                 Assert.That(crop.xMin, Is.LessThanOrEqualTo(left + 2), id + " left edge");
                 Assert.That(crop.yMin, Is.LessThanOrEqualTo(bottom + 2), id + " feet");
                 Assert.That(crop.xMax, Is.GreaterThanOrEqualTo(right - 1), id + " right edge");
@@ -122,9 +121,7 @@ namespace Aevareth.Tests.EditMode
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
             var sprite = monster.EvolutionFront[stage - 1];
-            var measure = typeof(AdventureSceneBuilder).Assembly.GetType("Aevareth.Editor.FantasyUiStyle")
-                .GetMethod("VisibleRect", BindingFlags.Static | BindingFlags.NonPublic);
-            Rect expected = (Rect)measure.Invoke(null, new object[] { sprite });
+            Rect expected = MonsterSourcePixels.VisibleRect(sprite);
             Equal(CommerceUiTheme.Load().VisibleBounds(sprite), expected, id + " commerce");
             int owners = 0;
             foreach (string path in new[] { "Home/Home", "World Map/World Map", "Battle/Battle", "Starter Selection/Starter Selection" })
@@ -151,10 +148,8 @@ namespace Aevareth.Tests.EditMode
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
             var front = monster.EvolutionFront[stage - 1];
             var back = monster.EvolutionBack[stage - 1];
-            var measure = typeof(AdventureSceneBuilder).Assembly.GetType("Aevareth.Editor.FantasyUiStyle")
-                .GetMethod("VisibleRect", BindingFlags.Static | BindingFlags.NonPublic);
-            Rect frontRect = (Rect)measure.Invoke(null, new object[] { front });
-            Rect backRect = (Rect)measure.Invoke(null, new object[] { back });
+            Rect frontRect = MonsterSourcePixels.VisibleRect(front);
+            Rect backRect = MonsterSourcePixels.VisibleRect(back);
             Equal(CommerceUiTheme.Load().VisibleBounds(front), frontRect, id + " commerce front");
             Equal(CommerceUiTheme.Load().VisibleBounds(back), backRect, id + " commerce back");
             foreach (string path in new[] { "Home/Home", "World Map/World Map", "Battle/Battle" })
@@ -207,6 +202,58 @@ namespace Aevareth.Tests.EditMode
             Assert.That(actual.y, Is.EqualTo(expected.y).Within(.002f), context + " feet");
             Assert.That(actual.width, Is.EqualTo(expected.width).Within(.002f), context + " width");
             Assert.That(actual.height, Is.EqualTo(expected.height).Within(.002f), context + " height");
+        }
+    }
+
+    internal static class MonsterSourcePixels
+    {
+        internal static Rect SourceRect(Sprite sprite, Texture2D source)
+        {
+            var importer = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(sprite)) as TextureImporter;
+            Assert.That(importer, Is.Not.Null, "Monster artwork needs its original texture importer.");
+            Rect rect;
+            if (importer.spriteImportMode == SpriteImportMode.Single)
+                rect = new Rect(0, 0, source.width, source.height);
+            else
+            {
+                Assert.That(importer.spriteImportMode, Is.EqualTo(SpriteImportMode.Multiple));
+                var factories = new SpriteDataProviderFactories(); factories.Init();
+                var provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+                provider.InitSpriteEditorDataProvider();
+                var matches = provider.GetSpriteRects().Where(candidate => candidate.name == sprite.name).ToArray();
+                Assert.That(matches, Has.Length.EqualTo(1), "Resolve the native source slice independently of its packed atlas.");
+                rect = matches[0].rect;
+            }
+            Assert.That(rect.width, Is.GreaterThan(0));
+            Assert.That(rect.height, Is.GreaterThan(0));
+            Assert.That(rect.xMin, Is.GreaterThanOrEqualTo(0));
+            Assert.That(rect.yMin, Is.GreaterThanOrEqualTo(0));
+            Assert.That(rect.xMax, Is.LessThanOrEqualTo(source.width));
+            Assert.That(rect.yMax, Is.LessThanOrEqualTo(source.height));
+            return rect;
+        }
+
+        internal static Rect VisibleRect(Sprite sprite)
+        {
+            var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                Assert.That(source.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite)), false), Is.True);
+                Rect rect = SourceRect(sprite, source);
+                Color32[] pixels = source.GetPixels32();
+                int left = (int)rect.xMax, bottom = (int)rect.yMax, right = -1, top = -1;
+                for (int y = (int)rect.yMin; y < (int)rect.yMax; y++)
+                    for (int x = (int)rect.xMin; x < (int)rect.xMax; x++)
+                    {
+                        if (pixels[y * source.width + x].a < 32) continue;
+                        left = Mathf.Min(left, x); bottom = Mathf.Min(bottom, y);
+                        right = Mathf.Max(right, x); top = Mathf.Max(top, y);
+                    }
+                Assert.That(right, Is.GreaterThanOrEqualTo(left), "Monster source slice must contain visible artwork.");
+                return Rect.MinMaxRect((left - rect.x) / rect.width, (bottom - rect.y) / rect.height,
+                    (right + 1 - rect.x) / rect.width, (top + 1 - rect.y) / rect.height);
+            }
+            finally { Object.DestroyImmediate(source); }
         }
     }
 }

@@ -122,12 +122,8 @@ namespace Aevareth.Tests.PlayMode
             string name=FindText("CodexDetailTitle").text;
             var portrait=FindComponent<UnityEngine.UI.Image>("CodexMonsterArt").sprite;
             var detail=view.DetailRoot;
-            var flip=FindButton("CodexBackArtButton");
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(flip.gameObject);
-            yield return null;yield return Click(flip);
-            Assert.That(flip.GetComponentInChildren<Text>().text,Is.EqualTo("View front"));
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(flip.gameObject);
-            yield return null;yield return Click(flip);
+            var backToggle=view.GetComponentsInChildren<Button>(true).Single(button=>button.name=="CodexBackArtButton");
+            Assert.That(backToggle.gameObject.activeInHierarchy,Is.False,"Shared canonical details hide the back-art toggle.");
             Assert.That(FindComponent<UnityEngine.UI.Image>("CodexMonsterArt").sprite,Is.SameAs(portrait));
             yield return Click(FindButton("CodexDetailBack"));
             Assert.That(view.IsOpen,Is.False);

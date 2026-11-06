@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: twilup
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: twilup
+  DisplayName: Twilup
+  FamilyDescription: "Twilups are often seen together in the twilight, bounding between patches of shadow as they explore."
+  Element: 7
+  SkillProgression:
+  - dark-dark-sphere
+  - psychic-thought-needle
+  - psychic-lucid-ward
+  - dark-shadow-needle
+  - dark-umbral-focus
+  - psychic-clairvoyance
+  - dark-veiled-guard
+  - dark-dread-mark
+  - dark-hollow-armor
+  - dark-eclipse-collapse
+  - psychic-mindguard
+  - psychic-reality-break
+  - dark-void-cleansing
+  - psychic-psycho-shield
+  - dark-night-feast
+  - dark-night-mantle
+  - dark-night-slash
+  - psychic-fractured-armor
+  - psychic-essence-palm
+  - psychic-astral-palm
+  - dark-oblivion-rupture
+  Front: {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 12453159f29f81b45bfb286f4ff271d7, type: 3}
+  EvolutionFront:
+  - {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
+  - {fileID: -2690792559708188323, guid: a0f07e575aaf92b4a9dc44556be86e04, type: 3}
+  - {fileID: 9207541054723020084, guid: 0ef3267a28d72ba4ea9af8f2095ee69f, type: 3}
+  - {fileID: -204359854808501785, guid: d1bfe105d9b204148acac57ef5cae3bd, type: 3}
+  - {fileID: -2690792559708188323, guid: e2d932930b50cfd4ba61f11f8df23e21, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 12453159f29f81b45bfb286f4ff271d7, type: 3}
+  - {fileID: -4571828015118065507, guid: 8b872e8da1601994fb62a1311a0b2818, type: 3}
+  - {fileID: -4571828015118065507, guid: dce2367ac6e87c34fac5497b46c6d3b8, type: 3}
+  - {fileID: -268665122245818335, guid: ef955bf2bbd2b264e8a33649c30532f9, type: 3}
+  - {fileID: -4571828015118065507, guid: 7d9bedc16ea35004f9e97b6bde88bce2, type: 3}
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 5
+  Rarity: 1

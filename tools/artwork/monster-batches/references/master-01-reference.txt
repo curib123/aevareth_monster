@@ -1,0 +1,100 @@
+Row 1 column 1: abysswarden, stage 1, Stage 1
+Row 1 column 2: abysswarden, stage 2, Stage 2
+Row 1 column 3: abysswarden, stage 3, Stage 3
+Row 1 column 4: abysswarden, stage 4, Stage 4
+Row 1 column 5: abysswarden, stage 5, Stage 5
+Row 1 column 6: aerogryph, stage 1, Breeze Chick
+Row 1 column 7: aerogryph, stage 2, Gust Prowler
+Row 1 column 8: aerogryph, stage 3, Sky Sentinel
+Row 1 column 9: aerogryph, stage 4, Tempest Guardian
+Row 1 column 10: aerogryph, stage 5, Sovereign of the Open Sky
+Row 2 column 1: aquafin, stage 1, Baby Tide
+Row 2 column 2: aquafin, stage 2, Wave Dancer
+Row 2 column 3: aquafin, stage 3, Tidal Sentinel
+Row 2 column 4: aquafin, stage 4, Abyssal Monarch
+Row 2 column 5: aquafin, stage 5, Sovereign of the Eternal Sea
+Row 2 column 6: auram, stage 1, Golden Lamb
+Row 2 column 7: auram, stage 2, Gleam Grazer
+Row 2 column 8: auram, stage 3, Fleece Sentinel
+Row 2 column 9: auram, stage 4, Radiant Ram Guardian
+Row 2 column 10: auram, stage 5, Sovereign of the Golden Fleece
+Row 3 column 1: aurapaca, stage 1, Stage 1
+Row 3 column 2: aurapaca, stage 2, Stage 2
+Row 3 column 3: aurapaca, stage 3, Stage 3
+Row 3 column 4: aurapaca, stage 4, Stage 4
+Row 3 column 5: aurapaca, stage 5, Stage 5
+Row 3 column 6: barkskip, stage 1, Acorn Kit
+Row 3 column 7: barkskip, stage 2, Bark Jumper
+Row 3 column 8: barkskip, stage 3, Root Sentinel
+Row 3 column 9: barkskip, stage 4, Worldtree Guardian
+Row 3 column 10: barkskip, stage 5, Sovereign of the Whispering Boughs
+Row 4 column 1: bramblekin, stage 1, Grove Fawn
+Row 4 column 2: bramblekin, stage 2, Briar Runner
+Row 4 column 3: bramblekin, stage 3, Forest Sentinel
+Row 4 column 4: bramblekin, stage 4, Verdant Guardian
+Row 4 column 5: bramblekin, stage 5, Sovereign of the Living Grove
+Row 4 column 6: broncalf, stage 1, Forge Calf
+Row 4 column 7: broncalf, stage 2, Ember Charger
+Row 4 column 8: broncalf, stage 3, Furnace Sentinel
+Row 4 column 9: broncalf, stage 4, Bronze Guardian
+Row 4 column 10: broncalf, stage 5, Sovereign of the Living Forge
+Row 5 column 1: bronzeling, stage 1, Bronze Chick
+Row 5 column 2: bronzeling, stage 2, Gust Bill
+Row 5 column 3: bronzeling, stage 3, Sky Sentinel
+Row 5 column 4: bronzeling, stage 4, Bronze Gale Guardian
+Row 5 column 5: bronzeling, stage 5, Sovereign of the Whistling Sky
+Row 5 column 6: cindrake, stage 1, Stage 1
+Row 5 column 7: cindrake, stage 2, Stage 2
+Row 5 column 8: cindrake, stage 3, Stage 3
+Row 5 column 9: cindrake, stage 4, Stage 4
+Row 5 column 10: cindrake, stage 5, Stage 5
+Row 6 column 1: coilfin, stage 1, Current Fry
+Row 6 column 2: coilfin, stage 2, Arc Swimmer
+Row 6 column 3: coilfin, stage 3, Storm Knife
+Row 6 column 4: coilfin, stage 4, Current Master
+Row 6 column 5: coilfin, stage 5, Stage 5
+Row 6 column 6: dawnwarden, stage 1, Stage 1
+Row 6 column 7: dawnwarden, stage 2, Stage 2
+Row 6 column 8: dawnwarden, stage 3, Stage 3
+Row 6 column 9: dawnwarden, stage 4, Stage 4
+Row 6 column 10: dawnwarden, stage 5, Stage 5
+Row 7 column 1: dayfoal, stage 1, Dawn Foal
+Row 7 column 2: dayfoal, stage 2, Firstlight Runner
+Row 7 column 3: dayfoal, stage 3, Day Sentinel
+Row 7 column 4: dayfoal, stage 4, Sunmane Guardian
+Row 7 column 5: dayfoal, stage 5, Sovereign of the Unbroken Dawn
+Row 7 column 6: duskmink, stage 1, Dusk Kit
+Row 7 column 7: duskmink, stage 2, Shadow Scout
+Row 7 column 8: duskmink, stage 3, Twilight Prowler
+Row 7 column 9: duskmink, stage 4, Stage 4
+Row 7 column 10: duskmink, stage 5, Stage 5
+Row 8 column 1: duskwarden, stage 1, Stage 1
+Row 8 column 2: duskwarden, stage 2, Stage 2
+Row 8 column 3: duskwarden, stage 3, Stage 3
+Row 8 column 4: duskwarden, stage 4, Stage 4
+Row 8 column 5: duskwarden, stage 5, Stage 5
+Row 8 column 6: emberlyn, stage 1, Ember Kit
+Row 8 column 7: emberlyn, stage 2, Searing Pouncer
+Row 8 column 8: emberlyn, stage 3, Blaze Sentinel
+Row 8 column 9: emberlyn, stage 4, Inferno Guardian
+Row 8 column 10: emberlyn, stage 5, Sovereign of the Golden Cinder
+Row 9 column 1: emberwarden, stage 1, Stage 1
+Row 9 column 2: emberwarden, stage 2, Stage 2
+Row 9 column 3: emberwarden, stage 3, Stage 3
+Row 9 column 4: emberwarden, stage 4, Stage 4
+Row 9 column 5: emberwarden, stage 5, Stage 5
+Row 9 column 6: fengyra, stage 1, Stage 1
+Row 9 column 7: fengyra, stage 2, Stage 2
+Row 9 column 8: fengyra, stage 3, Stage 3
+Row 9 column 9: fengyra, stage 4, Stage 4
+Row 9 column 10: fengyra, stage 5, Stage 5
+Row 10 column 1: flampio, stage 1, Ember Cub
+Row 10 column 2: flampio, stage 2, Flame Pup
+Row 10 column 3: flampio, stage 3, Blazing Stalker
+Row 10 column 4: flampio, stage 4, Inferno Guardian
+Row 10 column 5: flampio, stage 5, Eternal Flame
+Row 10 column 6: frosthind, stage 1, Snow Fawn
+Row 10 column 7: frosthind, stage 2, Rime Runner
+Row 10 column 8: frosthind, stage 3, Frost Sentinel
+Row 10 column 9: frosthind, stage 4, Golden Winter Guardian
+Row 10 column 10: frosthind, stage 5, Sovereign of the Silent Snows

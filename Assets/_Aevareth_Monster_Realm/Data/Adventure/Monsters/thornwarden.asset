@@ -40,7 +40,7 @@ MonoBehaviour:
   - poison-venom-dart
   - dark-oblivion-rupture
   Front: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
-  Back: {fileID: 21300000, guid: e3458945f9731ff4daa17ca041bf2f42, type: 3}
+  Back: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
   EvolutionFront:
   - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
   - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
@@ -48,11 +48,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
   - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
   EvolutionBack:
-  - {fileID: 21300000, guid: e3458945f9731ff4daa17ca041bf2f42, type: 3}
-  - {fileID: 21300000, guid: a2cd69e38936fd14ca2569947ff52306, type: 3}
-  - {fileID: 21300000, guid: 00b61a5ce9d944e48bd3a7b332260e1a, type: 3}
-  - {fileID: 21300000, guid: 82a69b0da69b63a4f9fafd5da3d25bc7, type: 3}
-  - {fileID: 21300000, guid: 39791c85e0448244494818d4d49d2226, type: 3}
+  - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
+  - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
+  - {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
+  - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
+  - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
   MaxHp: 66
   Attack: 15
   Defence: 5
@@ -65,3 +65,34 @@ MonoBehaviour:
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
   LockedEvolutionStage: 5
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24

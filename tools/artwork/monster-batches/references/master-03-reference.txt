@@ -1,0 +1,100 @@
+Row 1 column 1: noctyra, stage 1, Dusk Owlet
+Row 1 column 2: noctyra, stage 2, Twilight Glider
+Row 1 column 3: noctyra, stage 3, Night Sentinel
+Row 1 column 4: noctyra, stage 4, Eclipse Guardian
+Row 1 column 5: noctyra, stage 5, Sovereign of the Velvet Night
+Row 1 column 6: oakwarden, stage 1, Stage 1
+Row 1 column 7: oakwarden, stage 2, Stage 2
+Row 1 column 8: oakwarden, stage 3, Stage 3
+Row 1 column 9: oakwarden, stage 4, Stage 4
+Row 1 column 10: oakwarden, stage 5, Stage 5
+Row 2 column 1: orblet, stage 1, Dreamlet
+Row 2 column 2: orblet, stage 2, Mind Glider
+Row 2 column 3: orblet, stage 3, Pattern Seer
+Row 2 column 4: orblet, stage 4, Reverie Master
+Row 2 column 5: orblet, stage 5, Stage 5
+Row 2 column 6: prismwyr, stage 1, Prism Hatchling
+Row 2 column 7: prismwyr, stage 2, Gleam Drake
+Row 2 column 8: prismwyr, stage 3, Radiant Sentinel
+Row 2 column 9: prismwyr, stage 4, Crystal Guardian
+Row 2 column 10: prismwyr, stage 5, Sovereign of the First Light
+Row 3 column 1: pyrekit, stage 1, Little Spark
+Row 3 column 2: pyrekit, stage 2, Flame Scout
+Row 3 column 3: pyrekit, stage 3, Ember Prowler
+Row 3 column 4: pyrekit, stage 4, Blaze Guardian
+Row 3 column 5: pyrekit, stage 5, Sovereign of the Dawnfire
+Row 3 column 6: quetzelle, stage 1, Stage 1
+Row 3 column 7: quetzelle, stage 2, Stage 2
+Row 3 column 8: quetzelle, stage 3, Stage 3
+Row 3 column 9: quetzelle, stage 4, Stage 4
+Row 3 column 10: quetzelle, stage 5, Stage 5
+Row 4 column 1: raijun, stage 1, Stage 1
+Row 4 column 2: raijun, stage 2, Stage 2
+Row 4 column 3: raijun, stage 3, Stage 3
+Row 4 column 4: raijun, stage 4, Stage 4
+Row 4 column 5: raijun, stage 5, Stage 5
+Row 4 column 6: riddlekit, stage 1, Riddle Kit
+Row 4 column 7: riddlekit, stage 2, Dream Dodger
+Row 4 column 8: riddlekit, stage 3, Paradox Sentinel
+Row 4 column 9: riddlekit, stage 4, Mindmaze Guardian
+Row 4 column 10: riddlekit, stage 5, Sovereign of the Unending Chase
+Row 5 column 1: rillkit, stage 1, Little Ripple
+Row 5 column 2: rillkit, stage 2, Brook Scout
+Row 5 column 3: rillkit, stage 3, Current Prowler
+Row 5 column 4: rillkit, stage 4, Torrent Guardian
+Row 5 column 5: rillkit, stage 5, Sovereign of the Moonlit Tide
+Row 5 column 6: rimecalf, stage 1, Rime Calf
+Row 5 column 7: rimecalf, stage 2, Salt Grazer
+Row 5 column 8: rimecalf, stage 3, Glacier Sentinel
+Row 5 column 9: rimecalf, stage 4, Primordial Guardian
+Row 5 column 10: rimecalf, stage 5, Sovereign of the First Winter
+Row 6 column 1: rimeursa, stage 1, Snow Cub
+Row 6 column 2: rimeursa, stage 2, Frost Wanderer
+Row 6 column 3: rimeursa, stage 3, Glacier Sentinel
+Row 6 column 4: rimeursa, stage 4, Aurora Guardian
+Row 6 column 5: rimeursa, stage 5, Sovereign of the Frozen North
+Row 6 column 6: ringcoil, stage 1, Ring Hatchling
+Row 6 column 7: ringcoil, stage 2, Brine Wanderer
+Row 6 column 8: ringcoil, stage 3, Sea Sentinel
+Row 6 column 9: ringcoil, stage 4, Horizon Guardian
+Row 6 column 10: ringcoil, stage 5, Sovereign of the Encircling Sea
+Row 7 column 1: selendra, stage 1, Stage 1
+Row 7 column 2: selendra, stage 2, Stage 2
+Row 7 column 3: selendra, stage 3, Stage 3
+Row 7 column 4: selendra, stage 4, Stage 4
+Row 7 column 5: selendra, stage 5, Stage 5
+Row 7 column 6: shadillo, stage 1, Gloam Pup
+Row 7 column 7: shadillo, stage 2, Scale Scout
+Row 7 column 8: shadillo, stage 3, Shadow Shield
+Row 7 column 9: shadillo, stage 4, Stage 4
+Row 7 column 10: shadillo, stage 5, Stage 5
+Row 8 column 1: simuriel, stage 1, Stage 1
+Row 8 column 2: simuriel, stage 2, Stage 2
+Row 8 column 3: simuriel, stage 3, Stage 3
+Row 8 column 4: simuriel, stage 4, Stage 4
+Row 8 column 5: simuriel, stage 5, Stage 5
+Row 8 column 6: skadyr, stage 1, Stage 1
+Row 8 column 7: skadyr, stage 2, Stage 2
+Row 8 column 8: skadyr, stage 3, Stage 3
+Row 8 column 9: skadyr, stage 4, Stage 4
+Row 8 column 10: skadyr, stage 5, Stage 5
+Row 9 column 1: skydart, stage 1, Swift Chick
+Row 9 column 2: skydart, stage 2, Breeze Scout
+Row 9 column 3: skydart, stage 3, Wind Hunter
+Row 9 column 4: skydart, stage 4, Sky Specialist
+Row 9 column 5: skydart, stage 5, Stage 5
+Row 9 column 6: snowlet, stage 1, Snow Cub
+Row 9 column 7: snowlet, stage 2, Rime Scout
+Row 9 column 8: snowlet, stage 3, Frost Prowler
+Row 9 column 9: snowlet, stage 4, Alpine Guardian
+Row 9 column 10: snowlet, stage 5, Stage 5
+Row 10 column 1: somni, stage 1, Dream Calf
+Row 10 column 2: somni, stage 2, Reverie Wanderer
+Row 10 column 3: somni, stage 3, Dream Guardian
+Row 10 column 4: somni, stage 4, Stage 4
+Row 10 column 5: somni, stage 5, Stage 5
+Row 10 column 6: somnibun, stage 1, Stage 1
+Row 10 column 7: somnibun, stage 2, Stage 2
+Row 10 column 8: somnibun, stage 3, Stage 3
+Row 10 column 9: somnibun, stage 4, Stage 4
+Row 10 column 10: somnibun, stage 5, Stage 5

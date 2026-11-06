@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: venslug
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: venslug
+  DisplayName: Venslug
+  FamilyDescription: "Venslugs glide slowly over damp stones and moss, leaving faint winding trails through the marsh."
+  Element: 8
+  SkillProgression:
+  - poison-parasitic-fang
+  - poison-toxic-fang
+  - poison-venom-focus
+  - poison-venom-dart
+  - water-eroding-rain
+  - poison-caustic-needle
+  - poison-antidote-ward
+  - water-undertow
+  - poison-corrosive-bloom
+  - water-deepwater-guard
+  - water-aqua-slash
+  - water-bubble-shot
+  - poison-fungal-guard
+  - water-pressure-needle
+  - water-leeching-current
+  - poison-virulent-bloom
+  - poison-plague-rupture
+  - water-abyssal-rupture
+  - poison-spore-shield
+  - water-aqua-wall
+  - poison-miasma-burst
+  Front: {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
+  Back: {fileID: -4010712506205823437, guid: b8a8dbd54f1c8e4488bde886eed04d98, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
+  - {fileID: -2690792559708188323, guid: 2c2c256db7731dd45860dfbc6a33557f, type: 3}
+  - {fileID: -204359854808501785, guid: 06bbdc310bf19b74fb7d32516e60a2ed, type: 3}
+  - {fileID: -2690792559708188323, guid: d32b0e5f0fecc5146949c5e7af99b468, type: 3}
+  - {fileID: -2690792559708188323, guid: 80e59da216d159845bb9c2e7440265da, type: 3}
+  EvolutionBack:
+  - {fileID: -4010712506205823437, guid: b8a8dbd54f1c8e4488bde886eed04d98, type: 3}
+  - {fileID: -4571828015118065507, guid: 7e1006675685272499f03c28faa4c006, type: 3}
+  - {fileID: -4571828015118065507, guid: 476535cd1137094428b6b2139f325af0, type: 3}
+  - {fileID: -4571828015118065507, guid: 182e31c473d7b2a439ef71cf33b04cbe, type: 3}
+  - {fileID: -4571828015118065507, guid: 62dc2f451c15d924aa08488bde91f3aa, type: 3}
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 1
+  Rarity: 2

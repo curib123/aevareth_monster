@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: mindwarden
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: mindwarden
+  DisplayName: Mindwarden
+  FamilyDescription: A noble owl with crystal-lilac armor, luminous third-eye motif
+    and floating runic feathers, associated with the psychic realm.
+  Element: 9
+  SkillProgression:
+  - psychic-mind-bolt
+  - dark-night-feast
+  - psychic-lucid-ward
+  - psychic-mind-fracture
+  - psychic-clairvoyance
+  - psychic-essence-palm
+  - psychic-astral-palm
+  - dark-veiled-guard
+  - dark-night-mantle
+  - dark-dark-sphere
+  - psychic-fractured-armor
+  - dark-night-slash
+  - dark-umbral-focus
+  - psychic-psycho-shield
+  - psychic-mindguard
+  - dark-void-cleansing
+  - psychic-astral-singularity
+  - psychic-thought-needle
+  - dark-shadow-needle
+  - dark-eclipse-collapse
+  - psychic-reality-break
+  Front: {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
+  Back: {fileID: 21300000, guid: 9e108253f550f1845b8279102e322bcf, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
+  - {fileID: 21300000, guid: 86cca50f782539c4385abf01bccea9c4, type: 3}
+  - {fileID: 21300000, guid: c04af21d5eed3bd4d859654db42e31f0, type: 3}
+  - {fileID: 21300000, guid: 0f5852e77694bc74581dfac5aff13878, type: 3}
+  - {fileID: 21300000, guid: c58dbbd98b8842b49bfe813545019114, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 9e108253f550f1845b8279102e322bcf, type: 3}
+  - {fileID: 21300000, guid: 49c2738bcc6b96d4f8c7f4692af2f731, type: 3}
+  - {fileID: 21300000, guid: 90e51f6708fbde843a605d0c36279022, type: 3}
+  - {fileID: 21300000, guid: 1ed3964d68ebe824cb264d88e8998375, type: 3}
+  - {fileID: 21300000, guid: e7555094692dcb046a0acee3240c9c15, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 4
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

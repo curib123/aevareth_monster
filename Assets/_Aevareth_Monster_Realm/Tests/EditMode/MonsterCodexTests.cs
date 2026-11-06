@@ -71,8 +71,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(entry.Monster.GetEvolutionStage(MonsterGrowth.MaxLevel),Is.EqualTo(5),entry.Id);
                 Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)),
                     Does.EndWith("/"+entry.Id+"/stage_5/front.png"));
-                Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetBackForLevel(MonsterGrowth.MaxLevel)),
-                    Does.EndWith("/"+entry.Id+"/stage_5/back.png"));
+                Assert.That(entry.Monster.GetBackForLevel(MonsterGrowth.MaxLevel),
+                    Is.SameAs(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)));
             }
             foreach(var entry in index.Entries)foreach(var form in entry.Forms)
             {Assert.That(form.Front,Is.Not.Null);Assert.That(form.Back,Is.Not.Null);Assert.That(form.Front,Is.SameAs(entry.Monster.GetFrontForLevel(form.Level)));}

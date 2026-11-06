@@ -161,6 +161,29 @@ source PNG byte totals are not APK-size measurements. Reference sheets, attempte
 generation and passing offline fixtures are not evidence that the catalog has
 been migrated.
 
+The admitted catalog uses each existing `stage_N/front.png` identity for both
+battle sides. Player facing uses the authored renderer's `flipX`; definitions,
+Home, Codex and saved card templates share that canonical sprite. All 400 forms
+remain configured, including the existing Ancient Guardian gameplay locks.
+Four shipping atlases live in `Art/Atlases/Monsters`, with 100 canonical forms
+per atlas and ASTC 4x4 Android settings.
+
+Original images, metadata, definitions and preimport presentation assets are
+retained in `tools/artwork/monster-batches/archive/20261106-051905-0493858/`.
+Its import receipt identifies the successful migration. Archive-local Git
+attributes retain exact bytes, and images retain the repository's Git LFS
+storage. Do not normalize archive whitespace or metadata. After admission,
+verify the original inventory against this archive; shipping `Assets` now
+intentionally contains replacement pixels and canonical references.
+
+Android receipts distinguish `apkFileBytes` (the actual APK on disk) from
+`bytes` (`BuildReport.summary.totalSize`). `packedMonsterBytes` sums every
+physical packed entry attributed to either the monster-art or monster-atlas
+root, including sprite and atlas metadata. It does not deduplicate copies
+across packed files. `unclassifiedTexture2DBytes` and its entry list disclose
+textures whose source could not be resolved, including by GUID; they are not
+automatically attributed to monsters.
+
 ## Offline regression checks
 
 ```powershell

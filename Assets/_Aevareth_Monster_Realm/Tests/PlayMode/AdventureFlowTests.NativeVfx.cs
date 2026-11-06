@@ -234,8 +234,10 @@ namespace Aevareth.Tests.PlayMode
         {
             Canvas.ForceUpdateCanvases();
             if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline == null) camera.Render();
+            // The complete URP request prepares VFX Graph materials before culling.
+            // SingleCameraRequest bypasses that step and can silently omit GPU effects.
             else UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera,
-                new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest { destination = target });
+                new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = target });
             RenderTexture.active = target;
             image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0); image.Apply();
             return image.GetPixels32();

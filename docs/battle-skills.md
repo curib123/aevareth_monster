@@ -2,6 +2,56 @@
 
 The 120 skills retain their original rules and icons. Skill presentation is authored in saved prefabs. Energy, cooldown and maximum uses are per skill; the monster's authored progression controls learning.
 
+## Particle impacts and contact audio, 2026-11-06
+
+Leaf Dart, Vine Lash, Grove Focus, Root Aegis, Thornbind, Verdant Surge, Seed
+Lance and Pressure Needle now use authored Particle Systems for contact.
+Their original windups and projectiles remain; the animated impact Image tracks
+are retained with suppression/contact-cutoff flags, preserving their artwork
+references. Persistent buff, shield and debuff art remains owned by the existing
+status presenter. The other 112 skills are unchanged.
+
+Each impact combines a dark contact pulse, procedural pressure ring, short
+flare, sparks and material fragments. Leaf Dart scatters narrow leaf shapes;
+Vine Lash has a wide slash; Grove Focus blooms upward; Root Aegis settles at the
+feet; Thornbind contracts around the target; Verdant Surge has a larger burst;
+Seed Lance and Pressure Needle use narrow punctures with husks or droplets.
+Blocked hits replace damaging debris with a blue deflection. Reduced motion
+keeps quiet contact rings/shadows; reduced flash removes bright layers.
+
+The existing `SkillAuthoredSequence` samples every emitter from the battle
+clock, including the first frozen contact frame. Holds do not advance particles;
+rewinds and pooled reuse restart them; disable/reset clears them. Seven saved
+impact emitters per prefab use one procedural shader and four shared materials,
+with no impact texture animation. Inspector tuning stays in the saved prefab.
+
+One shared VFX Graph adds a small, single burst of 16 glints with 0.18–0.36-second
+lifetimes. Its clock owner hides it after 0.4 seconds and disables it for reduced
+motion, reduced flash, blocked hits or unsupported graphics. Core contact remains
+visible through Particle Systems. Unity 6000.5.6f1 resolves the added Visual
+Effect Graph package to 17.5.0, matching its installed render packages. The graph
+keeps simulation culling disabled so a paused, initially hidden burst can start;
+only the battle clock advances it. Unity initialized `ProjectSettings/VFXManager.asset`
+with the package's compute shaders and runtime resources; render-pipeline and
+gameplay settings are unchanged. The graph
+derives from Unity's `Simple_Burst` template; its Unity Companion License notice
+is retained beside the `.vfx` asset. Mobile compatibility depends on the graphics
+API and compute support; see [Unity's VFX Graph requirements](https://docs.unity.cn/Packages/com.unity.visualeffectgraph%4017.6/manual/System-Requirements.html).
+
+Run `Aevareth.Editor.SkillPresentationPolishAuthoring.AuthorParticleImpacts`
+explicitly in a closed batch Editor with a fresh `AEVARETH_TEST_SESSION`.
+It preflights all eight existing prefabs and labels completed assets
+`aevareth-particle-skill-impacts`; a repeat validates bindings and preserves
+Inspector tuning. `RepairImpactVelocityCurves` narrowly repairs the initial
+generated debris's zero X/Z axes to match Unity's required Y curve mode.
+
+The 16 impact/block WAVs have sharper attacks, distinct material bodies,
+early reflections and shorter guard tails. Paths, GUIDs, durations, formats
+and peak ceilings are unchanged. Charge, release, recovery and status audio
+are unchanged. Three offline tests check deterministic regeneration, prompt
+onsets, mono compatibility, headroom, DC and silent boundaries. This is signal
+validation, not a human listening or phone-speaker assessment.
+
 ## Eight-skill presentation polish, 2026-11-06
 
 The current illustrated casts are Leaf Dart, Vine Lash, Grove Focus, Root Aegis,

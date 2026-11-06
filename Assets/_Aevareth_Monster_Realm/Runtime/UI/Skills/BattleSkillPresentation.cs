@@ -133,7 +133,7 @@ namespace Aevareth.UI
         public void Sample(Vector2 from, Vector2 to, float normalizedTime, bool reducedMotion, bool blocked)
         {
             if (_authoredSequence != null)
-                _authoredSequence.Sample(from, to, normalizedTime, Duration, ReleaseTime, ContactTime, reducedMotion, AevarethUiPreferences.ReducedFlash);
+                _authoredSequence.Sample(from, to, normalizedTime, Duration, ReleaseTime, ContactTime, reducedMotion, AevarethUiPreferences.ReducedFlash, blocked);
             float time = CanonicalTime(normalizedTime);
             if (_cinematicCutIn != null) _cinematicCutIn.Sample(time, reducedMotion, AevarethUiPreferences.ReducedFlash, _cinematicCritical);
             if(_nativeVfx!=null)_nativeVfx.Sample(from,to,time,reducedMotion,blocked,AevarethUiPreferences.ReducedFlash);

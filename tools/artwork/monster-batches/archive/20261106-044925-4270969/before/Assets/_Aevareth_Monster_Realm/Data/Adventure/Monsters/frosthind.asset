@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: frosthind
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: frosthind
+  DisplayName: Frosthind
+  FamilyDescription: "Frosthinds move quietly across snowy ground, leaving graceful tracks that wind between sheltered groves."
+  Element: 5
+  SkillProgression:
+  - ice-glacier-fang
+  - grass-seed-lance
+  - ice-rime-guard
+  - ice-crystal-focus
+  - grass-bramble-feast
+  - ice-rime-leech
+  - ice-brittle-armor
+  - grass-eroding-roots
+  - ice-frost-shard
+  - grass-leaf-dart
+  - grass-cleansing-grove
+  - ice-glacial-rupture
+  - ice-thawing-ward
+  - ice-cold-snap
+  - grass-root-aegis
+  - grass-vine-lash
+  - ice-permafrost-lance
+  - grass-grove-focus
+  - grass-worldroot-rupture
+  - ice-ice-shield
+  - ice-frost-destruction
+  Front: {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
+  Back: {fileID: -4571828015118065507, guid: e4d28dbe80a68a34db9fc36dd5ad32be, type: 3}
+  EvolutionFront:
+  - {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
+  - {fileID: -2652890365781548795, guid: 4fa9097cd39145f488d62dfcef9c9f8c, type: 3}
+  - {fileID: -2690792559708188323, guid: 2a1ec12fbb33fcc4da2781bbcf02d733, type: 3}
+  - {fileID: -204359854808501785, guid: dbdcb9f860f5a354e8cd48d8b91bf19f, type: 3}
+  - {fileID: -2690792559708188323, guid: b95bac435376c7c469be0f3084d2828f, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: e4d28dbe80a68a34db9fc36dd5ad32be, type: 3}
+  - {fileID: 3052483126490613976, guid: 84b590b30d4ac2341aa1a2fefe629cfa, type: 3}
+  - {fileID: -4571828015118065507, guid: 67bea312b75db824f90cf1bef24ddac8, type: 3}
+  - {fileID: -4571828015118065507, guid: 4323aef9ee4bc854e93f3b4ad7983455, type: 3}
+  - {fileID: -4571828015118065507, guid: 76ce51bcfdc1a0f4da6b58531dffc0dd, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 6
+  Rarity: 0

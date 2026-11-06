@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: galesaker
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: galesaker
+  DisplayName: Galesaker
+  FamilyDescription: "Galesakers watch the sky from high perches, setting out together when the clouds begin to race across the horizon."
+  Element: 3
+  SkillProgression:
+  - air-gale-dart
+  - electric-thunder-claw
+  - electric-circuit-guard
+  - air-cloudguard
+  - air-wind-veil
+  - air-tailwind
+  - air-shearing-gust
+  - air-vacuum-bind
+  - air-clear-skies
+  - air-vacuum-needle
+  - electric-ion-corrosion
+  - air-heavens-divide
+  - electric-static-barrier
+  - air-siphon-talon
+  - electric-overcharge
+  - electric-grounding-ward
+  - electric-voltage-drain
+  - air-sky-talon
+  - electric-arc-needle
+  - electric-storm-lance
+  - air-tempest-spiral
+  Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
+  Back: {fileID: 1953438415206987675, guid: 8a37e52018ce7b44cb3af9c3d8434cf7, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
+  - {fileID: -2690792559708188323, guid: 49cab6df524cb344fb0d9e8c53639e06, type: 3}
+  - {fileID: 9207541054723020084, guid: 55e61fa41b64c244f87cca11e4e637bf, type: 3}
+  - {fileID: -2690792559708188323, guid: 3dc4aef0e493f664aaeaf9e9c8b14b04, type: 3}
+  - {fileID: -2690792559708188323, guid: 634169c300cd4bf41a716b389c7d131b, type: 3}
+  EvolutionBack:
+  - {fileID: 1953438415206987675, guid: 8a37e52018ce7b44cb3af9c3d8434cf7, type: 3}
+  - {fileID: -4571828015118065507, guid: bfda9cfed3ed2ed499fb0ab6360c316c, type: 3}
+  - {fileID: -4571828015118065507, guid: ca28ae7cd071727428c5c6d21cc02409, type: 3}
+  - {fileID: -4010712506205823437, guid: 3ac529a24c21de445bc8f878b831875a, type: 3}
+  - {fileID: -4571828015118065507, guid: e47ab03f921051947a20cf4be9c78a14, type: 3}
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 6
+  Rarity: 0

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: prismwyr
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: prismwyr
+  DisplayName: Prismwyr
+  FamilyDescription: "Prismwyrs curl up in places filled with light, watching colors shimmer across their scales as the day passes."
+  Element: 6
+  SkillProgression:
+  - light-radiant-ray
+  - psychic-essence-palm
+  - psychic-lucid-ward
+  - light-halo-shield
+  - psychic-fractured-armor
+  - light-beacon-focus
+  - psychic-mind-fracture
+  - light-prismatic-needle
+  - psychic-clairvoyance
+  - psychic-astral-palm
+  - light-dawn-strike
+  - psychic-thought-needle
+  - light-solar-chorus
+  - light-revealing-ray
+  - psychic-mind-bolt
+  - light-dazzle
+  - light-dawn-renewal
+  - light-purifying-halo
+  - light-daybreak-judgment
+  - light-sunward-guard
+  - psychic-reality-break
+  Front: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 9b76bfb28784e6a46bff437d7fb93ee6, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
+  - {fileID: -2690792559708188323, guid: fb16b41f0937f054f8ef6e98ddc3a338, type: 3}
+  - {fileID: -2690792559708188323, guid: fc7585e3ad8169f47a0ade7b462a831b, type: 3}
+  - {fileID: 9207541054723020084, guid: 99f9987e887d68843825105c32409425, type: 3}
+  - {fileID: -2690792559708188323, guid: 3ad3e25e914cb314489404a183270d97, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 9b76bfb28784e6a46bff437d7fb93ee6, type: 3}
+  - {fileID: -4571828015118065507, guid: a361a381dc401ca49b44487b9c2085d3, type: 3}
+  - {fileID: -2796314236206107100, guid: 53ccfcab6ab481949b11acab5bc56a38, type: 3}
+  - {fileID: -8741071136333515919, guid: 0d162955a8303774d9b84903da05f842, type: 3}
+  - {fileID: -4571828015118065507, guid: f0093e95002a7d74aadca1ffda60ee0d, type: 3}
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 5
+  Rarity: 2

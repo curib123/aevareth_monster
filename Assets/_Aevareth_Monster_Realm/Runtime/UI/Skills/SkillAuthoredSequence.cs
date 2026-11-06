@@ -14,6 +14,8 @@ namespace Aevareth.UI
         public sealed class SpriteTrack
         {
             public Image Image;
+            [Tooltip("Retained source artwork replaced by authored particles at contact.")]
+            public bool Suppressed, EndAtContact;
             public Sprite[] Frames = Array.Empty<Sprite>();
             public Anchor Anchor;
             public Vector2 Offset;
@@ -59,6 +61,8 @@ namespace Aevareth.UI
         public sealed class ParticleTrack
         {
             public ParticleSystem System;
+            public bool Suppressed, Impact, Essential, Bright, SuppressWhenBlocked, OnlyWhenBlocked;
+            [NonSerialized] internal bool WasVisible;
             public Anchor Anchor;
             public Vector2 Offset;
             [Range(0, 1)] public float Start, End = 1;
@@ -90,6 +94,10 @@ namespace Aevareth.UI
         public Vector2 EmissionOffset;
         public SpriteTrack[] Sprites = Array.Empty<SpriteTrack>();
         public ParticleTrack[] Particles = Array.Empty<ParticleTrack>();
+        [Tooltip("Contact effects use procedural particle materials instead of animated impact sheets.")]
+        public bool UseParticleImpacts;
+        public ParticleTrack[] ImpactParticles = Array.Empty<ParticleTrack>();
+        public SkillImpactGraph ImpactGraph;
         private RectTransform _rect;
         private float _previousTime = -1;
         private Vector2 _strikeDelta, _pivotToCenter;
@@ -123,7 +131,7 @@ namespace Aevareth.UI
                 _strikeDelta * CasterAdvance.Evaluate(time);
         }
 
-        public void Sample(Vector2 from, Vector2 to, float time, float duration, float release, float contact, bool reduced, bool softFlash)
+        public void Sample(Vector2 from, Vector2 to, float time, float duration, float release, float contact, bool reduced, bool softFlash, bool blocked = false)
         {
             if (_rect == null) _rect = (RectTransform)transform;
             float direction = _facing == 0 ? to.x < from.x ? -1 : 1 : _facing;
@@ -135,7 +143,8 @@ namespace Aevareth.UI
             foreach (var track in Sprites)
             {
                 if (track.Image == null) continue;
-                bool visible = time >= track.Start && time < track.End && track.Frames.Length > 0;
+                bool visible = !track.Suppressed && !(track.EndAtContact && time >= contact) &&
+                    time >= track.Start && time < track.End && track.Frames.Length > 0;
                 track.Image.enabled = visible;
                 if (!visible) continue;
                 float age = Mathf.InverseLerp(track.Start, track.End, time);
@@ -164,18 +173,44 @@ namespace Aevareth.UI
                 rect.localRotation = Quaternion.Euler(0, 0, angle);
                 track.SampleColor(age, softFlash);
             }
-            foreach (var track in Particles)
+            SampleParticles(Particles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
+            if (UseParticleImpacts)
             {
-                if (track.System == null) continue;
-                bool visible = !reduced && time >= track.Start && time < track.End;
-                if (!visible) { track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); continue; }
-                Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(track.Offset.x * direction, track.Offset.y);
-                track.System.transform.localPosition = new Vector3(Local(point).x, Local(point).y, -.1f);
-                bool restart = _previousTime < track.Start || time < _previousTime;
-                float seconds = (time - (restart ? track.Start : _previousTime)) * duration;
-                track.System.Simulate(Mathf.Max(0, seconds), true, restart, false);
+                SampleParticles(ImpactParticles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
+                if (ImpactGraph != null)
+                    ImpactGraph.Sample(Local(to), (time - contact) * duration,
+                        !reduced && !blocked && time >= contact && time < 1, softFlash);
             }
             _previousTime = time;
+        }
+
+        private void SampleParticles(ParticleTrack[] tracks, Vector2 from, Vector2 to, Vector2 projectile,
+            float time, float duration, float direction, bool reduced, bool softFlash, bool blocked)
+        {
+            foreach (var track in tracks)
+            {
+                if (track.System == null) continue;
+                bool visible = !track.Suppressed && (!reduced || track.Essential) && !(softFlash && track.Bright) &&
+                    !(blocked && track.SuppressWhenBlocked) && (!track.OnlyWhenBlocked || blocked) &&
+                    time >= track.Start && time < track.End;
+                if (!visible)
+                {
+                    track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    track.WasVisible = false;
+                    continue;
+                }
+                Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(track.Offset.x * direction, track.Offset.y);
+                track.System.transform.localPosition = new Vector3(Local(point).x, Local(point).y, -.1f);
+                if (track.Impact)
+                    track.System.transform.localScale = new Vector3(_rect.rect.width / 1080f * direction,
+                        _rect.rect.height / 1920f, 1);
+                bool restart = !track.WasVisible || _previousTime < track.Start || time < _previousTime;
+                float seconds = (time - (restart ? track.Start : _previousTime)) * duration;
+                // A burst at t=0 needs a simulation step to be visible during the contact hold.
+                if (restart && track.Impact) seconds += .001f;
+                track.System.Simulate(Mathf.Max(0, seconds), true, restart, false);
+                track.WasVisible = true;
+            }
         }
 
         private static Vector2 Point(Anchor anchor, Vector2 from, Vector2 to, Vector2 projectile) =>
@@ -192,7 +227,17 @@ namespace Aevareth.UI
                 if (track.Image != null) track.Image.enabled = false;
                 track.RestoreColor();
             }
-            foreach (var track in Particles) if (track.System != null) track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            ResetParticles(Particles);
+            ResetParticles(ImpactParticles);
+            if (ImpactGraph != null) ImpactGraph.ResetEffect();
+        }
+        private static void ResetParticles(ParticleTrack[] tracks)
+        {
+            foreach (var track in tracks)
+            {
+                track.WasVisible = false;
+                if (track.System != null) track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
         }
         private void OnDisable() => ResetEffect();
     }

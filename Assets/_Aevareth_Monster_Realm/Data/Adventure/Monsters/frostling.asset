@@ -40,7 +40,7 @@ MonoBehaviour:
   - ice-ice-shield
   - ice-frost-destruction
   Front: {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
-  Back: {fileID: 21300000, guid: e47df683e050eee48ab62bcbe127887d, type: 3}
+  Back: {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
   EvolutionFront:
   - {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
   - {fileID: 21300000, guid: ddf289e2f9acefc489866f7421ef6345, type: 3}
@@ -48,11 +48,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 18965f44cf0bb83469fe85887be25acd, type: 3}
   - {fileID: 21300000, guid: 9a4fbee9a31eb7b458d89fd21dfcdd5b, type: 3}
   EvolutionBack:
-  - {fileID: 21300000, guid: e47df683e050eee48ab62bcbe127887d, type: 3}
-  - {fileID: 21300000, guid: 9a781b41b7b8b294a83491d26b7a098b, type: 3}
-  - {fileID: 21300000, guid: 53ae5531f1b037646b576c1d68753aee, type: 3}
-  - {fileID: 21300000, guid: 6072c93262a4c5540a981bf3da566289, type: 3}
-  - {fileID: 21300000, guid: 815bde70065d1c640a57ff41ab6bca56, type: 3}
+  - {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
+  - {fileID: 21300000, guid: ddf289e2f9acefc489866f7421ef6345, type: 3}
+  - {fileID: 21300000, guid: 6d4fae6de06207f4c8ddd9ff48bea1c1, type: 3}
+  - {fileID: 21300000, guid: 18965f44cf0bb83469fe85887be25acd, type: 3}
+  - {fileID: 21300000, guid: 9a4fbee9a31eb7b458d89fd21dfcdd5b, type: 3}
   MaxHp: 66
   Attack: 15
   Defence: 5
@@ -65,3 +65,34 @@ MonoBehaviour:
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
   LockedEvolutionStage: 0
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24

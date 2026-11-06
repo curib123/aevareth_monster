@@ -46,10 +46,10 @@ namespace Aevareth.Tests.PlayMode
                     var art = FindComponent<Image>("CodexMonsterArt");
                     Assert.That(art.sprite, Is.SameAs(monster.EvolutionFront[stage - 1]), ids[family] + " stage " + stage);
                     Assert.That(art.color, Is.EqualTo(Color.white), "Owned stages retain their visible artwork.");
-                    yield return Click(FindButton("CodexBackArtButton"));
-                    Assert.That(art.sprite, Is.SameAs(monster.EvolutionBack[stage - 1]));
-                    yield return Click(FindButton("CodexBackArtButton"));
-                    Assert.That(art.sprite, Is.SameAs(monster.EvolutionFront[stage - 1]));
+                    Assert.That(monster.EvolutionBack[stage - 1], Is.SameAs(monster.EvolutionFront[stage - 1]),
+                        "Retained forms share their canonical artwork reference.");
+                    var backToggle = CodexView().GetComponentsInChildren<Button>(true).Single(button => button.name == "CodexBackArtButton");
+                    Assert.That(backToggle.gameObject.activeInHierarchy, Is.False, "Canonical forms hide the back-art toggle.");
                     previews++;
                 }
                 if (ids[family] == "coilfin") yield return CaptureSanctuaryCodex("restored-coilfin-stage-5.png");

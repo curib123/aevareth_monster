@@ -1,0 +1,100 @@
+Row 1 column 1: frostling, stage 1, Stage 1
+Row 1 column 2: frostling, stage 2, Stage 2
+Row 1 column 3: frostling, stage 3, Stage 3
+Row 1 column 4: frostling, stage 4, Stage 4
+Row 1 column 5: frostling, stage 5, Stage 5
+Row 1 column 6: frostpin, stage 1, Snow Chick
+Row 1 column 7: frostpin, stage 2, Ice Walker
+Row 1 column 8: frostpin, stage 3, Glacier Diver
+Row 1 column 9: frostpin, stage 4, Stage 4
+Row 1 column 10: frostpin, stage 5, Stage 5
+Row 2 column 1: galesaker, stage 1, Cloud Chick
+Row 2 column 2: galesaker, stage 2, Breeze Hunter
+Row 2 column 3: galesaker, stage 3, Wind Sentinel
+Row 2 column 4: galesaker, stage 4, Canopy Guardian
+Row 2 column 5: galesaker, stage 5, Sovereign of the Highest Bough
+Row 2 column 6: galewarden, stage 1, Stage 1
+Row 2 column 7: galewarden, stage 2, Stage 2
+Row 2 column 8: galewarden, stage 3, Stage 3
+Row 2 column 9: galewarden, stage 4, Stage 4
+Row 2 column 10: galewarden, stage 5, Stage 5
+Row 3 column 1: garuvia, stage 1, Stage 1
+Row 3 column 2: garuvia, stage 2, Stage 2
+Row 3 column 3: garuvia, stage 3, Stage 3
+Row 3 column 4: garuvia, stage 4, Stage 4
+Row 3 column 5: garuvia, stage 5, Stage 5
+Row 3 column 6: glacierwarden, stage 1, Stage 1
+Row 3 column 7: glacierwarden, stage 2, Stage 2
+Row 3 column 8: glacierwarden, stage 3, Stage 3
+Row 3 column 9: glacierwarden, stage 4, Stage 4
+Row 3 column 10: glacierwarden, stage 5, Stage 5
+Row 4 column 1: glimbug, stage 1, Little Lantern
+Row 4 column 2: glimbug, stage 2, Gleam Scout
+Row 4 column 3: glimbug, stage 3, Lantern Guardian
+Row 4 column 4: glimbug, stage 4, Stage 4
+Row 4 column 5: glimbug, stage 5, Stage 5
+Row 4 column 6: glovik, stage 1, Ember Chick
+Row 4 column 7: glovik, stage 2, Flare Caller
+Row 4 column 8: glovik, stage 3, Dawn Sentinel
+Row 4 column 9: glovik, stage 4, Cinder Herald
+Row 4 column 10: glovik, stage 5, Sovereign of the Last Dawn
+Row 5 column 1: hoardlet, stage 1, Venom Hatchling
+Row 5 column 2: hoardlet, stage 2, Toxic Prowler
+Row 5 column 3: hoardlet, stage 3, Hoard Sentinel
+Row 5 column 4: hoardlet, stage 4, Venom Vault Guardian
+Row 5 column 5: hoardlet, stage 5, Sovereign of the Cursed Gold
+Row 5 column 6: kodorei, stage 1, Stage 1
+Row 5 column 7: kodorei, stage 2, Stage 2
+Row 5 column 8: kodorei, stage 3, Stage 3
+Row 5 column 9: kodorei, stage 4, Stage 4
+Row 5 column 10: kodorei, stage 5, Stage 5
+Row 6 column 1: leafkit, stage 1, Little Sprout
+Row 6 column 2: leafkit, stage 2, Grove Scout
+Row 6 column 3: leafkit, stage 3, Leaf Prowler
+Row 6 column 4: leafkit, stage 4, Verdant Guardian
+Row 6 column 5: leafkit, stage 5, Sovereign of the Living Grove
+Row 6 column 6: lumink, stage 1, Gleam Kit
+Row 6 column 7: lumink, stage 2, Dawn Scout
+Row 6 column 8: lumink, stage 3, Radiant Prowler
+Row 6 column 9: lumink, stage 4, Dawn Guardian
+Row 6 column 10: lumink, stage 5, Stage 5
+Row 7 column 1: lunabun, stage 1, Dream Kit
+Row 7 column 2: lunabun, stage 2, Moon Hopper
+Row 7 column 3: lunabun, stage 3, Astral Sentinel
+Row 7 column 4: lunabun, stage 4, Dream Guardian
+Row 7 column 5: lunabun, stage 5, Sovereign of the Moonlit Mind
+Row 7 column 6: mantarill, stage 1, Ripple Pup
+Row 7 column 7: mantarill, stage 2, Reef Glider
+Row 7 column 8: mantarill, stage 3, Current Sentinel
+Row 7 column 9: mantarill, stage 4, Abyssal Guardian
+Row 7 column 10: mantarill, stage 5, Sovereign of the Ocean Veil
+Row 8 column 1: mindwarden, stage 1, Stage 1
+Row 8 column 2: mindwarden, stage 2, Stage 2
+Row 8 column 3: mindwarden, stage 3, Stage 3
+Row 8 column 4: mindwarden, stage 4, Stage 4
+Row 8 column 5: mindwarden, stage 5, Stage 5
+Row 8 column 6: mirecoil, stage 1, Marsh Nymph
+Row 8 column 7: mirecoil, stage 2, Venom Newt
+Row 8 column 8: mirecoil, stage 3, Mire Sentinel
+Row 8 column 9: mirecoil, stage 4, Miasma Guardian
+Row 8 column 10: mirecoil, stage 5, Sovereign of the Silent Marsh
+Row 9 column 1: mistfoal, stage 1, Mist Foal
+Row 9 column 2: mistfoal, stage 2, Rune Trotter
+Row 9 column 3: mistfoal, stage 3, Veil Sentinel
+Row 9 column 4: mistfoal, stage 4, Dreamroad Guardian
+Row 9 column 5: mistfoal, stage 5, Sovereign of the Eightfold Path
+Row 9 column 6: mosshellet, stage 1, Moss Hatchling
+Row 9 column 7: mosshellet, stage 2, Grove Wanderer
+Row 9 column 8: mosshellet, stage 3, Woodland Guardian
+Row 9 column 9: mosshellet, stage 4, Stage 4
+Row 9 column 10: mosshellet, stage 5, Stage 5
+Row 10 column 1: mosswhisp, stage 1, Stage 1
+Row 10 column 2: mosswhisp, stage 2, Stage 2
+Row 10 column 3: mosswhisp, stage 3, Stage 3
+Row 10 column 4: mosswhisp, stage 4, Stage 4
+Row 10 column 5: mosswhisp, stage 5, Stage 5
+Row 10 column 6: naginara, stage 1, Stage 1
+Row 10 column 7: naginara, stage 2, Stage 2
+Row 10 column 8: naginara, stage 3, Stage 3
+Row 10 column 9: naginara, stage 4, Stage 4
+Row 10 column 10: naginara, stage 5, Stage 5

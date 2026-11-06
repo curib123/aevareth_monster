@@ -30,21 +30,21 @@ namespace Aevareth.Tests.EditMode
             var policy = SavedPolicy();
             var monsters = Catalog();
             var expected = new HashSet<Sprite>();
-            Assert.That(monsters.Length, Is.GreaterThanOrEqualTo(80));
+            Assert.That(monsters, Has.Length.EqualTo(80));
             foreach (var monster in monsters)
             {
                 Assert.That(monster.EvolutionFront, Has.Length.EqualTo(5), monster.Id);
                 Assert.That(monster.EvolutionBack, Has.Length.EqualTo(5), monster.Id);
-                foreach (var frames in new[] { monster.EvolutionFront, monster.EvolutionBack })
-                    for (int stage = 1; stage <= 5; stage++)
-                    {
-                        var sprite = frames[stage - 1];
-                        Assert.That(sprite, Is.Not.Null, monster.Id + " stage " + stage);
-                        Assert.That(expected.Add(sprite), Is.True, "Every authored view keeps its own identity.");
-                        Assert.That(policy.TryGetForm(sprite, out MonsterStageSizing.SpriteForm form), Is.True, monster.Id);
-                        Assert.That(form.Monster, Is.SameAs(monster));
-                        Assert.That(form.Stage, Is.EqualTo(stage), "Authored form metadata must retain locked families' earlier artwork.");
-                    }
+                for (int stage = 1; stage <= 5; stage++)
+                {
+                    var sprite = monster.EvolutionFront[stage - 1];
+                    Assert.That(sprite, Is.Not.Null, monster.Id + " stage " + stage);
+                    Assert.That(monster.EvolutionBack[stage - 1], Is.SameAs(sprite), "Both sides share the canonical form.");
+                    Assert.That(expected.Add(sprite), Is.True, "Each family stage keeps its own canonical identity.");
+                    Assert.That(policy.TryGetForm(sprite, out MonsterStageSizing.SpriteForm form), Is.True, monster.Id);
+                    Assert.That(form.Monster, Is.SameAs(monster));
+                    Assert.That(form.Stage, Is.EqualTo(stage), "Authored form metadata must retain locked families' earlier artwork.");
+                }
                 for (int level = 1; level <= 100; level++)
                 {
                     int stage = monster.GetEvolutionStage(level);
@@ -57,6 +57,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(back.Stage, Is.EqualTo(stage), monster.Id + " gameplay back");
                 }
             }
+            Assert.That(expected, Has.Count.EqualTo(400));
             Assert.That(policy.Forms.Select(form => form.Sprite), Is.EquivalentTo(expected));
         }
 
@@ -374,6 +375,11 @@ namespace Aevareth.Tests.EditMode
 
         private MonsterStageSizing Policy(MonsterDefinition monster, Sprite[] sprites, Rect[] bounds, int[] stages)
         {
+            // Production sizing derives its final-stage envelope from the retained evolution arrays.
+            monster.EvolutionFront = new Sprite[stages.Max()];
+            monster.EvolutionBack = new Sprite[stages.Max()];
+            for (int i = 0; i < sprites.Length; i++)
+                monster.EvolutionFront[stages[i] - 1] = monster.EvolutionBack[stages[i] - 1] = sprites[i];
             var policy = Track(ScriptableObject.CreateInstance<MonsterStageSizing>());
             policy.StageScales = new[] { .5f, .67f, .85f, 1.1f, 1.4f };
             policy.WorldReferenceSize = new Vector2(2, 2);
@@ -426,8 +432,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 Assert.That(texture.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite)), false), Is.True);
-                Vector2 ratio = new Vector2(texture.width / (float)sprite.texture.width, texture.height / (float)sprite.texture.height);
-                Rect source = new Rect(Vector2.Scale(sprite.rect.position, ratio), Vector2.Scale(sprite.rect.size, ratio));
+                Rect source = MonsterSourcePixels.SourceRect(sprite, texture);
                 int left = Mathf.Clamp(Mathf.FloorToInt(source.xMin + source.width * visible.xMin), 0, texture.width);
                 int right = Mathf.Clamp(Mathf.CeilToInt(source.xMin + source.width * visible.xMax), 0, texture.width);
                 int bottom = Mathf.Clamp(Mathf.FloorToInt(source.yMin + source.height * visible.yMin), 0, texture.height);

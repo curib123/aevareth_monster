@@ -77,27 +77,44 @@ namespace Aevareth.Editor
                     // Android ZIP reduces download size without changing asset fidelity.
                     options = BuildOptions.DetailedBuildReport
                 });
+                var packed = report.packedAssets.SelectMany(file => file.contents.Select(asset => new
+                {
+                    file = file.shortPath,
+                    asset,
+                    path = string.IsNullOrEmpty(asset.sourceAssetPath)
+                        ? AssetDatabase.GUIDToAssetPath(asset.sourceAssetGUID.ToString()) : asset.sourceAssetPath
+                })).ToArray();
                 var receipt = new Receipt
                 {
                     completedUtc = DateTime.UtcNow.ToString("o"), unity = Application.unityVersion,
                     result = report.summary.result.ToString(), apk = output, applicationId = identifier,
                     company = PlayerSettings.companyName, product = PlayerSettings.productName,
                     version = PlayerSettings.bundleVersion, versionCode = PlayerSettings.Android.bundleVersionCode,
-                    scenes = scenes, bytes = report.summary.totalSize, seconds = report.summary.totalTime.TotalSeconds,
+                    scenes = scenes, bytes = report.summary.totalSize,
+                    apkFileBytes = File.Exists(output) ? new FileInfo(output).Length : 0,
+                    seconds = report.summary.totalTime.TotalSeconds,
                     errors = report.summary.totalErrors, warnings = report.summary.totalWarnings,
-                    packedMonsterAssets = report.packedAssets.SelectMany(asset => asset.contents)
-                        .Where(asset => asset.sourceAssetPath.StartsWith("Assets/_Aevareth_Monster_Realm/Art/Monsters/", StringComparison.Ordinal))
-                        .GroupBy(asset => asset.sourceAssetPath, StringComparer.Ordinal)
+                    packedMonsterAssets = packed
+                        .Where(entry => entry.path.StartsWith("Assets/_Aevareth_Monster_Realm/Art/Monsters/", StringComparison.Ordinal) ||
+                            entry.path.StartsWith("Assets/_Aevareth_Monster_Realm/Art/Atlases/Monsters/", StringComparison.Ordinal))
+                        .GroupBy(entry => entry.path, StringComparer.Ordinal)
                         .Select(group => new PackedMonsterAsset
                         {
                             path = group.Key,
-                            bytes = group.Aggregate(0UL, (total, asset) => total + asset.packedSize)
+                            bytes = group.Aggregate(0UL, (total, entry) => total + entry.asset.packedSize)
                         }).OrderBy(asset => asset.path, StringComparer.Ordinal).ToArray(),
+                    unclassifiedTexture2DAssets = packed.Where(entry => string.IsNullOrEmpty(entry.path) && entry.asset.type == typeof(Texture2D))
+                        .Select(entry => new UnclassifiedTexture
+                        {
+                            packedFile = entry.file, sourceAssetPath = entry.asset.sourceAssetPath, sourceAssetGuid = entry.asset.sourceAssetGUID.ToString(),
+                            id = entry.asset.id, offset = entry.asset.offset, bytes = entry.asset.packedSize
+                        }).ToArray(),
                     messages = report.steps.SelectMany(step => step.messages)
                         .Where(message => message.type == LogType.Warning || message.type == LogType.Error || message.type == LogType.Exception)
                         .Select(message => message.type + ": " + message.content).Distinct().ToArray()
                 };
                 receipt.packedMonsterBytes = receipt.packedMonsterAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
+                receipt.unclassifiedTexture2DBytes = receipt.unclassifiedTexture2DAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
                 File.WriteAllText(receiptPath, JsonUtility.ToJson(receipt, true));
                 if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
                     throw new InvalidOperationException("Playtest APK build failed; inspect its receipt and Editor log.");
@@ -142,14 +159,25 @@ namespace Aevareth.Editor
         }
 
         [Serializable]
+        private sealed class UnclassifiedTexture
+        {
+            public string packedFile, sourceAssetPath, sourceAssetGuid;
+            public long id;
+            public ulong offset, bytes;
+        }
+
+        [Serializable]
         private sealed class Receipt
         {
             public string completedUtc, unity, result, apk, applicationId, company, product, version;
             public int versionCode, errors, warnings;
             public string[] scenes, messages;
             public ulong bytes;
+            public long apkFileBytes;
             public ulong packedMonsterBytes;
             public PackedMonsterAsset[] packedMonsterAssets;
+            public ulong unclassifiedTexture2DBytes;
+            public UnclassifiedTexture[] unclassifiedTexture2DAssets;
             public double seconds;
         }
     }

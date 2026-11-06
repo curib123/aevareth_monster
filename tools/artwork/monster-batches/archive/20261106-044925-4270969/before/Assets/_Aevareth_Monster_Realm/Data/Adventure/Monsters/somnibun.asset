@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: somnibun
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: somnibun
+  DisplayName: Somnibun
+  FamilyDescription: A dreamy little rabbit with lilac fur, floating star-shaped
+    crystals and a crescent forehead mark, associated with the psychic realm.
+  Element: 9
+  SkillProgression:
+  - psychic-mind-bolt
+  - dark-night-feast
+  - psychic-lucid-ward
+  - psychic-mind-fracture
+  - psychic-clairvoyance
+  - psychic-essence-palm
+  - psychic-astral-palm
+  - dark-veiled-guard
+  - dark-dark-sphere
+  - dark-night-slash
+  - psychic-fractured-armor
+  - dark-night-mantle
+  - dark-umbral-focus
+  - psychic-psycho-shield
+  - psychic-mindguard
+  - dark-void-cleansing
+  - psychic-astral-singularity
+  - psychic-thought-needle
+  - dark-shadow-needle
+  - dark-eclipse-collapse
+  - psychic-reality-break
+  Front: {fileID: 21300000, guid: 1476f6020cfce7148837fbfe9f406338, type: 3}
+  Back: {fileID: 21300000, guid: 2c98202584563e44ebb1b591842be0e7, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 1476f6020cfce7148837fbfe9f406338, type: 3}
+  - {fileID: 21300000, guid: cdb7ee258f19217409cfcdd464ae0419, type: 3}
+  - {fileID: 21300000, guid: 94b53559df9e73741989e5253d8fd21b, type: 3}
+  - {fileID: 21300000, guid: 202a09ce560aea6428d1d7716d2e2f17, type: 3}
+  - {fileID: 21300000, guid: 8c4abd31b890a88458e439adc289bae4, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 2c98202584563e44ebb1b591842be0e7, type: 3}
+  - {fileID: 21300000, guid: 309cfbc83da381d4fa6c8139e6e51e65, type: 3}
+  - {fileID: 21300000, guid: 2f9b49b2923479042812c28ef610349c, type: 3}
+  - {fileID: 21300000, guid: f8edaec82ca79234b97fbe9804212808, type: 3}
+  - {fileID: 21300000, guid: c1f0818ff488a5d46b00863e245e6fa1, type: 3}
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 4
+  Rarity: 1
+  Type: 1
+  AcquisitionMethods: 0
+  ShopPriceOverride: 500
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 0

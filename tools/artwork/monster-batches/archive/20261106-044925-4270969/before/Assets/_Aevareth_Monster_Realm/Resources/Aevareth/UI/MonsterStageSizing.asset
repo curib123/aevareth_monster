@@ -1,0 +1,2431 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42d940398d11fe547bb074d71216712d, type: 3}
+  m_Name: MonsterStageSizing
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterStageSizing
+  StageScales:
+  - 0.5
+  - 0.67
+  - 0.85
+  - 1.1
+  - 1.4
+  WorldReferenceSize: {x: 2.5, y: 2.5}
+  Forms:
+  - Sprite: {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 2efa658e8c09702488bf577051fa2ac3, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 808629ed7f296e54d936078170cfd5fa, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: ba974ed76b58d154da8b36759cbd274e, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 1d5ce81b305bdea4a9a943742a5625a8, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 0b267038ec3a17c46afe1599aff7e6dd, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 94fe7afbfb2f96346a1ca890c25163f9, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 3a395eb97a29d714bb7f6a6cdfb7bdc6, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 80af7142aca5ad54b8a460174bff199c, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: b98efb5f9e114d14b8da631e4daa05fb, type: 3}
+    Monster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -143640507430623617, guid: 0dd7d251ac46bcd48a6e5a0d52600b5d, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -204359854808501785, guid: aa80c973b1248e54d88a9e361cfb02b0, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: b4b97b1ffaea8084e858975298861078, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2796314236206107100, guid: d75ea53846294ff488d9c8be90d8f6f3, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 3052483126490613976, guid: 898a8d11e4225cf4b96266be2f29c0c2, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 480a446f58ef5814b9f9fdb5589d3484, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2796314236206107100, guid: 3f3eb0f5cdfb5344f9ba3e5cf503128c, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: ca47f0b9b2ed38e499e59b5013e839da, type: 3}
+    Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 28a98dd5c40a0824194bdbc036f63a98, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 8db37ee0d42fcd8439efffda03d2d11b, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: d7920d56f6604da4aa91416bccf53f7a, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 4b949898dac89754c99d7cd274744a30, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4010712506205823437, guid: dabc60054c4b49e4c802bd891f96b466, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: f1aceec31ea0e694e87881a3f22adeaa, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: b84f9ad933f298f46b514048027982a4, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: bc6b0bf5b9c8eeb4089fc173f1458b34, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 2a15ac294c00dc14884deb26487a07b2, type: 3}
+    Monster: {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: db1c24919540705438f59555b49a9377, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 1ede5c7de649678428a3938970e5d852, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: a9bd9e455a5eb87419693bc94eb5dbcd, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: abe921248f1139148870926a63eded6d, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: ec3f42da690b70848b44eefe7ffe6064, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 5828738e91c8dcb4d903a36225ad8c68, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 916b60789e426de42955c8d649a2c338, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -8132373749333552003, guid: c6018b8f340e5554f9b29ded126eda07, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2796314236206107100, guid: 40ad56927b1062942bc933eeea7ef4e6, type: 3}
+    Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: a534e480806b82c4782667cb3b6a56db, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: c06b1154371555c41a8be70c7d9eb454, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 44c8aa5dbab98064cb0e4c6179904c95, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 02e6609560436b64fbe41e79761eb2c3, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: cf5f53e89043f134181e9154a91896d8, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 67a5c620b495b6e47aff2f94d7d9ffd8, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 66b16603cefad904f891d590200f77fd, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 2afb08c97ff07674d97561783059e69b, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: e62c2f504ff3c2e48b05fdcc98e4398d, type: 3}
+    Monster: {fileID: 11400000, guid: 0f5d0a68b3dbdac4d8fa9dbf3579bf14, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: d0a526fc642c4344ba2311155dfb695a, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -143640507430623617, guid: 51d8d0084990e49458bb156fcf733fdf, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 9207541054723020084, guid: 4edcd5171cb88c246902a1bab50b3752, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 5985239058471163646, guid: ad7324fb97a26e2488ffb9261570025e, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: e9da87e4e11b2a84f9df9988801a026d, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: be9525bc2bb926d4abc4849203d0012e, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: b20f278525d86364cbaf75ffb3fbd06d, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2243084826061683963, guid: 3307cc89e012ee34a959ead7a05d308b, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -7518761654624676281, guid: e14281950bb52164eaede396c21efeb7, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 5bc175ba67add464b86f5a7952416f66, type: 3}
+    Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 9207541054723020084, guid: e037317bb48e6574a91755a2d81ee6ad, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 2622741462206141062, guid: 687c96a8fe1327c4bb6bab39b34fde9f, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: d07e9381d4bf28a4dbff0085e2050a96, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 228e3dbb7b21d054e935796f7f321278, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: b40caa67128c52a4882bdcb8d5257686, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2243084826061683963, guid: 25fbb621bf2749443a5240e5ca78d7b4, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: e27b3efb465d9ef438ebd621e8a6de75, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: ac9d7b6cefa4dec42a62edcef63d1b7e, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4010712506205823437, guid: 37942bd90f6958a4ebd642501e4f30a6, type: 3}
+    Monster: {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 705f2eb2a6c553e4b9889f5c09eab604, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 9207541054723020084, guid: 7c4287d3a864a9d409cd0ecc45f83c57, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: f1f55c67b09e20c4694b55371faa0d57, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 39f828a8f35dbae4abff112dcae801ea, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 7ba56412ea67acd439f03b106e8a41c0, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 4991452a4f4eb534bb454868887a88fe, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 3052483126490613976, guid: 330e33a70f30de64a8bbcb5334486699, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 45194baaf16eb2746963c293167c14c9, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 4fc21e6253f85bb4ebd72944529cd95d, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 37ff0945e58023e429b3eddab99a76e2, type: 3}
+    Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 81096c32aeec2c04ba5f708b563a605a, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -204359854808501785, guid: ea5afff8eb0c9144fa45a78d1b3aba4b, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 9ab5326be414a3547bd7fe6dee8585a2, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 4d00af1ad8c512f4f925363994ece120, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: af171e3dcfa934f4d83026112cf2a805, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 9b3c568c99530104593318a16c8e723c, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: e7831d6978779e3439c9f56e0722ec8e, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 29cc59b19a710d649ae4afc23ea2eebf, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 81d45e2e68606d34db08fd3b485b5a56, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 51ba3d0bec24342468ee492725a218ed, type: 3}
+    Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 89f467b5de60a2345aed9ba6f72a56d0, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 134fa37017a7a4449b5f6fa0f5ed83db, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 5d0eeb50a0b94854791f5e780aac816e, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: ba466063867d7a1458768a2ad77befd7, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: a8c4eb33369e51a4da9dad4c543a0356, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 15afebe79abf21340b407b90a14dbc40, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 493ba57f9d91c534eb362ab1ca35d4ec, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 7d3354c515f629d4d91192047dbbd677, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 636904a6aecb9fc428fe42893f871744, type: 3}
+    Monster: {fileID: 11400000, guid: 4a21658ef9df438489b204dfdd97a01d, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2652890365781548795, guid: ce19e6303a3cdfb4994dbeb78ab649ee, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 9207541054723020084, guid: 62fd36cf0e4ca4f47a814453d62364fe, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: c6e6f9e2492743c48881532917fff118, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 89ba41649b274b341af2a1094f77eeb5, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 801dddd4ada722440b926e1e5af13b05, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: cdf340b1a0abe454583b73e35af99cc0, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 3256564672404774717, guid: a4a2b639e4f214a4e83aad6e5b527ebd, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 852416420c6331343badf5c5df8d16cd, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: f42cb66d5cdbd264ab9c8f621869dbba, type: 3}
+    Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: f7c31901909e99d4287d26167602e2d8, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: d081b5f6454b62341bb2790674c90a32, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: a40584d972cb22243988d1e26c8ec9bd, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 2750c1c139e4c94448cef104980dec06, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 55c6963c15d0b134fb1a5c6257928ff9, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: e6d6e08a515cfc84cafaa6feab1483ba, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: ca4aba1750391b8439f7835912e702b0, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 87fa1508e0e47c34a889d7804c3ff451, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 605108f57d8e65845b1b5223cfe2b7ca, type: 3}
+    Monster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 9207541054723020084, guid: a869951751bcaef4ea3cb2dd9df51abb, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 2e6c9d3fa8a990847a907c5f0aad6a3f, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: dfde00c363a282f48bb5710c1911ad9c, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 0fe6337f7aa7e4b4f8aac027ce79e785, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 1ef1e4d89dfcd5940b45890abae9e209, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -777265678499723117, guid: c7d13e6b49614e748a2473d7d0bafb16, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: df1236ae24e4a4242a3a2e873ab9122f, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -5212829591703605795, guid: 1e0e48277744a6e4d934e5683f26301d, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: fe9f274bc63787c42910e968483e2c0f, type: 3}
+    Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 03cb41d69c075a8458b285ed4dbcc74b, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 7028e63ff99279d44a4b7480bd51efac, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: d27fe8c9778e64e4293710311641156d, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 435bd1a3bc130904eab87e06dd283b59, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: bdf47cfab6c5482489deab5965c9c782, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: c31c99f0cb724624da389eea34b3f8ea, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: c4c5b333afc6c774cb9087a220400abe, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 16aec936535c07d41b7d19d70a29a659, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 56100be7d55a3a544b51e8256e7a225c, type: 3}
+    Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 73e6ea9ed7cfd4645961f6338f5d2b3f, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 476026536d5141a4496afb97b8f672bc, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: a5f94dfaaa169954f9d9fd51d0169ccc, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: b21673cfc184e78418e5474c2f5c33f4, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 322c5969d48893b4aa301450080c3eeb, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 3db7e94c3002e8f44ac3688841e522be, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 92bed6b01b696814fbe996d25c48ce6e, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 433e4e4910ad0bf4084a6b0d5801f5e6, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 85e8c76ecdeccf04e933b3e21089c879, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: b93d24d32ff66034ba75cf2817118361, type: 3}
+    Monster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 8f0c9e7b93b583e4aa511896a13430d3, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: fff78bf39c41af0479e661ec1f6cc99b, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 940885e47d008ea46bb80347d054e1ef, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 135179344375432367, guid: 956e5834b3c4b924ab01d4b0b9599df7, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 37731839c2bef5d49b29171a751dbb5c, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 95e5d3fe0da376e4b8642bb4c4bfcd90, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 8853f81dd57600a4293617686bfdcca2, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 86fbd5e83d4cf6b4c882915bcaa44dc8, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 48127677e8ca9cb498f9857f2b876420, type: 3}
+    Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: f9fe689d5ca1c5d419cc21294dd1c2c7, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 34ee1fa7c6607d5408f9dda9bfd5cb38, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 824fbc3ad63cf1b4483862dc24a66aec, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 686f869846203b5419cac82ead59ab2c, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: ce73f950a0e400443ad4e0d25fd6b3a0, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 7e45ccd0d1bf56b4f8c0c8fc6a2ac046, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: fedc20a855ee743439adb03a074be096, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 28b66f059e753e64e8aad70ab23d85f7, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: b45a842918dddac4db9f304a2f937f57, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: cf5202d72314aba4d8deb7027cee0f40, type: 3}
+    Monster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 71f4597530f2746408d8722a8f96f926, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 6eacad55f49287d4babffd7f695afcb6, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 65bcd852c7585d847906c2e21576aa2b, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 4aa8b510ed815f845bc458fbefce622d, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 2f58acba811fa084c803dea5136e2242, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 2705a5554d837ca4792ff2f1870b66a0, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 76a2a83be28aa61499ab46993b6115cf, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 7c282440feb47e64f9d30d3865153d19, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 69753219f2e6ae44fbad47ac7d238746, type: 3}
+    Monster: {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 31e84cc2987329b448a321df0c6839eb, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: de7e2beceb30fd64fa6fff6ec37ec8ae, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 38576d8eb53ea1c46b615c1cb0df7980, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 844598793330a3848b8b56d1393fcb2c, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2796314236206107100, guid: 9f53ef9c787845b4f8643dc4fe276125, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 27f14f5ed31648f4d938ce318333f0ed, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: e8b5e1729ea692944bd97c24bb923ea5, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: f767a5d8917bb4f49a96d79ac248c46e, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: b94a0dd0ad173b54caccb3f58abda385, type: 3}
+    Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2652890365781548795, guid: 4fa9097cd39145f488d62dfcef9c9f8c, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 2a1ec12fbb33fcc4da2781bbcf02d733, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -204359854808501785, guid: dbdcb9f860f5a354e8cd48d8b91bf19f, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: b95bac435376c7c469be0f3084d2828f, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: e4d28dbe80a68a34db9fc36dd5ad32be, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 3052483126490613976, guid: 84b590b30d4ac2341aa1a2fefe629cfa, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 67bea312b75db824f90cf1bef24ddac8, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 4323aef9ee4bc854e93f3b4ad7983455, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 76ce51bcfdc1a0f4da6b58531dffc0dd, type: 3}
+    Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 966abef548ac11045891643990d3a2f0, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: ddf289e2f9acefc489866f7421ef6345, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 6d4fae6de06207f4c8ddd9ff48bea1c1, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 18965f44cf0bb83469fe85887be25acd, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 9a4fbee9a31eb7b458d89fd21dfcdd5b, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: e47df683e050eee48ab62bcbe127887d, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 9a781b41b7b8b294a83491d26b7a098b, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 53ae5531f1b037646b576c1d68753aee, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 6072c93262a4c5540a981bf3da566289, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 815bde70065d1c640a57ff41ab6bca56, type: 3}
+    Monster: {fileID: 11400000, guid: d465fc92689b72049a6f210a05bb9db6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 4f4dc1189d1d68e42aa62a0120db2020, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: d4941c0b8bca6d541b5ee8e99539bc32, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 0bef0e852798ccd44953651a48c28ce4, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: ad3fc2258f656cc4b8cd1c7239602c91, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4797232626288390757, guid: f8366b296f8a0cb488958082f56c88f3, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: c22b872f5a27a944d94fe45ca7009047, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: ad4174fca9f8e1447bce7c58b4e14569, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 8fbe9b03a191fbc4dace368996a1078c, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: ab84c01bff6923f4a9e6246c7b8900ac, type: 3}
+    Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 49cab6df524cb344fb0d9e8c53639e06, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 9207541054723020084, guid: 55e61fa41b64c244f87cca11e4e637bf, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 3dc4aef0e493f664aaeaf9e9c8b14b04, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 634169c300cd4bf41a716b389c7d131b, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 1953438415206987675, guid: 8a37e52018ce7b44cb3af9c3d8434cf7, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: bfda9cfed3ed2ed499fb0ab6360c316c, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: ca28ae7cd071727428c5c6d21cc02409, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4010712506205823437, guid: 3ac529a24c21de445bc8f878b831875a, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: e47ab03f921051947a20cf4be9c78a14, type: 3}
+    Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: c5222de621df909459e9b64eed7170a2, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: cce43c43eb7dcf140ad943c5e4628c26, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: fbe3e68ce364d65498d34eb6e3d6a597, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 2d21aa204a909f742b90f0614f117ff6, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 10c2c9bf83deaad4a9088e4123301e29, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 741c7564a75927f47b594f9d4b13be2c, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: d7d31986f58a216408639bdbbca22c03, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 671c6d5b3a6d60546a41f9d879daa548, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: cfe2f45e3e973a840bf84833666904c5, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: b68a4eb7cae5db64eb7b6dbc8a1b3054, type: 3}
+    Monster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: d3b478ab7298c5443adb6a1bb7f1a27d, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 3bfdc92010a6fda449bf433dec5df7d7, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 9a74bbd4f88ee2b489e08e14faf7ac46, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: c3abf71001444fc47b84e219fd3a3f8f, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 903e794201f3a2845891e408b9cd095a, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 13756ae88b612ea47aba9a91bf8f694a, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 8961b3043bada934991df015c60d359f, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: d2c417a5d295d694f9642dca6824aa14, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 01081f4cb56579441b6c7e14fcbf6ef3, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 733ae674ec1a06d4896f7a4bfacef5cf, type: 3}
+    Monster: {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: ad678e37f21a8aa409c98646754bf4ca, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: a610c287deba7a147b8c0ae24857d9d1, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 5ede98d7d4472124e82e23db0b22922d, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 607579f2f17b11249be9fbc3ddc92d0c, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: a5341206de82fbf49a04b4493d47f5b1, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 43a48cb71a1211a4f8da97e55dcb43d9, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 3b8aa9314eb94104b8723688a0ffce36, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: e925d91f3ce619946a46c1a88cb831c8, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 3a05cd42f997cbc4c85927246523f04f, type: 3}
+    Monster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: b75ca1db9b521694594196e1d8e8e448, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 4333283870218021683, guid: 2259815bb339a2e4f8330ff4c178f35b, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 7489a08913e576745a37a4ebd5d2a864, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: f9199bd3e48787b4fb6d84a9982997ce, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 7caf4293bef41824f8f8c58f305dc9a6, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: d0cf51715b868f24dad10ebbedb4271b, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -268665122245818335, guid: fa3c0cadb12eb2247bf097aa6b80bfa2, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: e13c618a83b2143428e317ad52f835dd, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 7f4802137385a8644a6ce17657a11335, type: 3}
+    Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 49b76e1f36914f64b93baddea5652912, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 74b47d8d9a8a9da40b7fccf80b9b3d2a, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: fcf43202859985d40bd42c4d61b925d9, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 9155996a7ed5551408477882d6ada679, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: ec48e25f37a7edf46ab81e94e4f2366c, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 1bd0515d612a1e744a304805ce4abc53, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: b13a002954524544bafc856867e5ebe4, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 717c304846fff21478471bc9bd22dedf, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -8645936483857930778, guid: 330efc14ae51b7e4ea54606b9fd2b7aa, type: 3}
+    Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 9207541054723020084, guid: 24b5657daf5287b47b58c5f2423e7f8f, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 251475e45866c5b439cb279d97974061, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: c97816e41ec6dcd43b8e9e91de144312, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 62df61099ab1e344bbf72f4a64cd71fc, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2796314236206107100, guid: da706cc2f309c5645abcec4d514bdfb0, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 3052483126490613976, guid: 20cd1a67b9fab544ca3b2acb7e7ff7de, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -268665122245818335, guid: 166c9e88965a0274099c8898796d29c1, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 2f7ba8c312f4bb34cb9e8c3d5895ab1b, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 76f7fbb8394cb924aa95866a278841e4, type: 3}
+    Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 43f1bbc5db99d544e9af842b4b17e8bd, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: eaecf5f83fb73094a9082e4d8124cc9e, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: c27de62e4805144498e9c51c2ea5a25f, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: e9b2ebcf6feab5b4688f2908378f7221, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: c2b45084752fd3d4da6489ec8f6948bf, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: fda20d8f54b427d4ca34736652045832, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 116a59a1ff353a24e9bf8a148d5e7da7, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 4ede23202888aa64a9495eef50a5d782, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 72cc6ab53b1110842b96a70bafcc7b38, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 28ac62ba9f4b4e645bb5fed0cde6148a, type: 3}
+    Monster: {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: daa7076a678bb644a95e6c32c5a62508, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 276987d5a0d5c65499caa603913b5eb5, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: a56e878c51be03c4390d0c57b6179aa1, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 3dbd53e12aa09554dbd9f0dfbbbb94ac, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 20a67b42f48605e41be7898bc658ae2a, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4010712506205823437, guid: ec7755641c80cde46be4087ca546b780, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 5eb1b9cea02ae1945ae0fbff4ad88ac5, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 7ea82d1df7017fe4e8ccffa426a4b831, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 9bb140ec8e422324596dfc9b6425be41, type: 3}
+    Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 963741337a549d84bb372f4a6fd6a2f0, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 59c7cd74e538ae143966f8bfbf267c9d, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 9207541054723020084, guid: 1f511025a9b3d1e43b4b37d1b8a26c89, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 7d6ca542b69ee524a901d18af4bee939, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: a0a22e27f101f29428fde62ad469f86c, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -8741071136333515919, guid: 29dccbbc08870fb4b863c031f5116b18, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 1cf8506d09d441f4fbf7adcc68e4d8b4, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 9dc14dec40d0f934fa8c5363d8075bd4, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 22bb9af3d7a1fdd468d8f97b81a91b0e, type: 3}
+    Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: a8ba57e9ac41cde42b6b2b2d527aff4f, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: e2830e25fb0649147a35db3cb7ec60c4, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: b7c0bf0bf7d9bb84d975c35c67c5c57e, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 5db96ebfd9e1ec24e9aa6cebec740c6b, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: d7db4b40db4dc0446803d3ca77143b2e, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 6e045cbe6cebe2c4491e32c98d4465f3, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 98829070a4de60f4f8f3c649815b6a06, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: 2bedc11d73cde764293e2248de513df4, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 3b1bbba78df632f4e9b8ca97b0dbee30, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: ed07e1362f6a43c47a7c038dd3fb347c, type: 3}
+    Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 135179344375432367, guid: 32e8da6101342fa419b5e92b837c4d80, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -143640507430623617, guid: fadbe38124e8ea849a3110a61d3538d1, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 9d8392a1c49535745853a44e0f984343, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 3199309786563526072, guid: fb416bf045249134c9c172c380da782e, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 4333283870218021683, guid: f26d82f84dd1a44448038f89c129a15c, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 906a1f99464dc664f9e4b784b2705c78, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: 25343b16473b79243a07faf039c3f9bb, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: d4b9808c0b762554e8d30bd05d4ece00, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 762d9e0925f95d74cafcaacea365bfa4, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 5908309854623653784, guid: 71c64ea106b0c0d45b1d1c942f6aa471, type: 3}
+    Monster: {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 86cca50f782539c4385abf01bccea9c4, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: c04af21d5eed3bd4d859654db42e31f0, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 0f5852e77694bc74581dfac5aff13878, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: c58dbbd98b8842b49bfe813545019114, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 9e108253f550f1845b8279102e322bcf, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 49c2738bcc6b96d4f8c7f4692af2f731, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 90e51f6708fbde843a605d0c36279022, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 1ed3964d68ebe824cb264d88e8998375, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: e7555094692dcb046a0acee3240c9c15, type: 3}
+    Monster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 87fd55f7ebd02e2488fce1af2bb13dd1, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 9207541054723020084, guid: e82b1c41416ba0343834e78602d1bce3, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 24c5906bd013f254780db6f7b049f70b, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 6161a436c658dd94b843a473dd41eafe, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 27597ee93969d6649a31b2aa23130f1b, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: 1092f6e664dc92647be85eeeb2be5c15, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -268665122245818335, guid: 97680aa23673f1f4eb80e1da4466ea9a, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2796314236206107100, guid: 921f6967642704e4098b0e1724331785, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2796314236206107100, guid: 6e19b63b105c0014581ccf63a40799eb, type: 3}
+    Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: e4883062ce38c3844b0705971bf2c122, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 9fd02986c8bbee24bab20f8b9229d122, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: ffb15ed20b82f7c43b28e2501d205b6f, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 30936778ecd7f234181cf2846d701ae4, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: e7d2329e855d6814ca07516476a27591, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 95459ec5e6ed5ef45ab27bdeb72a8e1c, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: edc7a658cccf8ff468ebdab5ceede4ad, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: adb62ac427ae60c44a3a393975570b4d, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 3052483126490613976, guid: 2b0b7266a1659fa4481aa30925dc00d7, type: 3}
+    Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 70c10fe45f044bb4da35b49f14eafc19, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 5309a4a0a22e03f438161ac10693b410, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 074b2ff87f944154e919dd82c5be5583, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 9fb389dc05915834fa96acc962300e72, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 20400ad04aa580c48b7d7bed83cdbb9c, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: a0634919bc0a420478e71c5defa66063, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: a8ee28091f8eac14e8586c9c640d5e46, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: e68896e27ea36a943aba23882ebe47f1, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: fc4b614eb35103948baafaf287462bf6, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 4750bf8168b67a748ab1cd99684d3e22, type: 3}
+    Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 24f890ac2cd75f8468b70ce164b23d17, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 1a9989ac18517fd4da11117cf92fb053, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: d09f49d879b619c4bb919d7cbaf96001, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 86c148d595a947345b8781eed6c72263, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 7b61b14b733245a42ad1d5a1d3a2a8d0, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 09dd26f654d3c92428f6c08003545fe5, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 8d225422bba21134b8c2db5c648ad835, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 1d3f07801a8da8047b79e7e0f5ce0990, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 37a6b09b4ab1b9e408716fa92804a2ef, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 68dddd264130d8b4caef9e3fda7d1496, type: 3}
+    Monster: {fileID: 11400000, guid: eb647c977a6081e4dad583461f7a5a12, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 81e4ec1fd63592249a5b18af677947ec, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 32a642b1e3088094fa2b33dad4b68126, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 603517aee69444f4c8d725af38f34416, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: cb22e2e7ba17a5441ab7dac73b842719, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: f1767a1341ffb43459acea1072da33d0, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 0c6e12719a60c5e49bbb3dbcb67b9f35, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 3d1ac4a00757325448d6b97f51b5ff3d, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 1964853cada0e7948be70c1d537c8133, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: b033b936032b63b4da82bb1bfb913144, type: 3}
+    Monster: {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 31a9f9ecbd7a4814fb4606254906ade2, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 316c6cbd33e791c43807dab06e8f7c0e, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 816fb6dea4846324a8d77e5fbbede53f, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: c4a0394817266064eb813cc451e7513a, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 4333283870218021683, guid: 7437cf770432da446b698600bdc02bfb, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 0ab5a4e843342a64996744ba93cb49c9, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 1f6ccd32b977744409aa50d630a9190d, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: f1bd7f5c2fae1ac418babd2be80c80d0, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 41a04fa52f8a02a4eb3da1d888bcad83, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 6139f6cc7c4d04340b57ade9241b3f55, type: 3}
+    Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 651a59fea7727f240823b8f31136f885, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 68317aeedf3c0b04f8fdf47f326b17dd, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: fe5fe4e114887a34b9b09c449c144483, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: eca1ffe8d20c5a34b96a5fcccd96e80d, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 91bb1e4cef648f34a8d9c8665bf6dcfb, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: b1a7f72eca76df340b64f9a1f04f4120, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 7920103ef4e20c44cae4e05242bd5134, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 11dfecf3501b52540927bb611046af3b, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: d8d022b61994ed34284366e5912d3186, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 3f6a7d9cfee5e8e4884722f802b84824, type: 3}
+    Monster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -143640507430623617, guid: 5c278416d356236489b9d644c19c1e3f, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 6dc6ec7eaf9629d429d5b9b32e95e0be, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: f249573c0d399a643b3dbcac7ba9f2c4, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 15302548b9b258749aa351a191549611, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 4879470c4cc2be340ab03f35f613bf98, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: e6227cf395994d043b30b6578278ab7a, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: fc6d76eac5240474dba70be89f711c0b, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 471fc5bdad1bb004eb6cde33782885f1, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: b5fd3a051b3cb2543a4a424a6cdfcd5d, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 1228786660de3184ebe317fc75fbde35, type: 3}
+    Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: fb16b41f0937f054f8ef6e98ddc3a338, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: fc7585e3ad8169f47a0ade7b462a831b, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 9207541054723020084, guid: 99f9987e887d68843825105c32409425, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 3ad3e25e914cb314489404a183270d97, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 9b76bfb28784e6a46bff437d7fb93ee6, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: a361a381dc401ca49b44487b9c2085d3, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: 53ccfcab6ab481949b11acab5bc56a38, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -8741071136333515919, guid: 0d162955a8303774d9b84903da05f842, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: f0093e95002a7d74aadca1ffda60ee0d, type: 3}
+    Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 6de259ad858bd0140965ddece93d64fc, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: f0ed28ebf3ee52449aa871448179033c, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 42f5ab97bad711d4ba43daa72186ee02, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -5372886523938409922, guid: 09687b9ac20dd564aa81029ef953bb8b, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: e06c402b0853dce48a65c0f9da9aae21, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -268665122245818335, guid: c91fc2bd68732504f8f9f5ef2de57430, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: e74632d914a87e042bd6f5c3e9875851, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: bec0b8a925b8d0940baceb7d2848e68c, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: bff68c8939866cf458a457fde306a056, type: 3}
+    Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 48ef23729e32a564793d7a4bd8e8e92a, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: b645aa201aa1b2442a9ebe6db7f2fa13, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 59ca3c409863c3c45896462431d47837, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 180c17e76ba0d4c4eb7c1a532b1fcb5c, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 2f7710d571288084f8728946001147b7, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 040f9a556f988394eb816d14afdde94d, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 0b38688c63e2ccd488055246ffa124bb, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 04538d02772c1bb4b8bce40d6bd7bf53, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 15fb1aa970d644b4d9305e875b69cce1, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: dcd5bb6e06bcfc24c9409ebec671af7e, type: 3}
+    Monster: {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 55d5daa2bf7aac044a0a8bb711f00b6b, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 2808be854fa38974ab26f845795ab16d, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: cdb0e6bcb34ce764aa2ea0327420d6e7, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 53c57ceeb03d3c54697bae942caf7115, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 521965aadac648449bfdddd8e8248147, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: ee3f99b937e84bb49a3597e8e57cccf0, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 7ba7f4856c2b84440a895b89f8a13c02, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 67f14421a16b6ce4a94eeeed56b8e12f, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 00c5378714f3e7e4ea9137a8afbe355e, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 9c1504c9af043064aaa422026ae9c4b0, type: 3}
+    Monster: {fileID: 11400000, guid: 019145c271c9d2245862ab253d934aa9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 82d304bf0dadc0e4d8d9bcb60d5c506d, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: dcf5e404ab57d8a4ba977645c7dae2dc, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 6a7336926ce29774aa491b0df15b4387, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 185051752804244990, guid: c2047e24aab614b4883d22384c3bf968, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: f1ff43eefcd8cc74db7742d680361616, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: d61b3f9eae4d16f4bb4514f831a7a7be, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 7dd6ba03a6b730f4590dd3eca81f2acc, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: e60cef6be57854a48b285f273a1a3a3b, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2796314236206107100, guid: 92d735ab17bd69345b5d6a45c445aa5a, type: 3}
+    Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 576134acca8792142a1fa2416b73fc75, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 1a9cdf8937abd8a419a3754567e8a689, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 274225891422994440, guid: 42cc855bc72954642b440a6fbf2d5b7c, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 0080f4b447d53eb42bd20ff0041e6d80, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: e0261147d0419ca4f9d5be88cdb8a879, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 76e241a2f960ee247bfcfe3b3689f5bd, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 3a8f42eb12fac4c45b959c3b8716d4d1, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 6152152394030186676, guid: 44c851f46047dfa4b91be0391709cd55, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: a46d5724f3cd43d4b903410aece197af, type: 3}
+    Monster: {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: e2a89a60dfcd46b419db44ef8cfbb66e, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 917c030527c51bd4e9396e392b26cb62, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 8c57d22b9b2d422419ffa4ba1c13286b, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 65894c28dc73ac640895732132de3819, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 08c590f4be3772e41b6e80bff275011b, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: d752dbd83014a5045a801c46b4bd30b8, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: cea9d6905395651439dd3e9af7b0e42b, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: e5bec2d41d40de4449e4cfbfa776250d, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 384d1415caef8f74daefd1f362506622, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2796314236206107100, guid: 8af4132a15e268748bd9d7af70b32c28, type: 3}
+    Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 0d01c5208361a694c83a1c13ca5673ae, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 9207541054723020084, guid: 31f4015e2ca07524f9da510d556ad043, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 8e2508cf23a2ab74da5d67e09458b3d9, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 48feccc65fcf02f48a41953a4573e04f, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4010712506205823437, guid: d3d976924e904594b86c96864fee94fe, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -8645936483857930778, guid: 0c70ca34cb90bf748abd5aa3cb1673f9, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: 9ac4ac7109bbe1a4da16f5d34509dc3a, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 1eb092e27a25baa43865b55d62a26825, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: bd385343f44a1544986e36407ce106c6, type: 3}
+    Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 4341131978036318938, guid: 935d3bd4de01c9047b3631f7a6d3d749, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 14ae653954156a4488ebe681bcdcf3ab, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -143640507430623617, guid: 6416c14f00ce83048bc6fd56d36521d4, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: b8bd8b003ebcab64393a10e73f218abd, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: e67bbc38cc2edd74e901da11d3f13ea3, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -268665122245818335, guid: 55cc02f326d0a9f4482f36785a06e314, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: 8566f7c7323662b409466b1ced427b3a, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2796314236206107100, guid: c85b32d6abc5bfa4ebfb1f82937cb83f, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 8621b2f4ef49cf44bb9245261685cd04, type: 3}
+    Monster: {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 58d6ad9f6142f854a9c55d7659e7963a, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 8edd9a4d6af633e47b03fa288fd7945c, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: c08e02ada1fc1d14d930a92c996f23e4, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: ca3638c106e700d44b64c2ac4800ea8e, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: e8c98aa150c112044a52a372689668bd, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: d2ccdc454c3fca34eb8a1a395392903f, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: c62259d606515f34393a14e249cd94da, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 0494ca4fc23932f4db1d701491ff88e2, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 36607d5ec81528c43bb5bee0e271e9c1, type: 3}
+    Monster: {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 1358eb6f6656deb4190f558f15c95455, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 6ac7ec35d2ec01440a21d438642faf7e, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 1a56c35e7efc79143a1b56aa5008d30d, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 280433fecedd4e74588b09a5554f5d03, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 812902d3c75360d44b78ff9d2e4d0bd1, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: ed5bea30080ec1240af0d0f53edd9bd6, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: e1921cc70e41f5841b546ef3d05f4802, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 63ffddbaee0e49b42932d81626f63a43, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: f5b6c8e8974f3c34890b950a1e2a9c87, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 180ad2b15833c7245883f9ec35fb57ca, type: 3}
+    Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: fefe7a97426b2a0489c814f0a70f6775, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 03b83bd1c0863f14ea861cd75190019c, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 6aea8593a0acf7f4099854995f5146ca, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: e752ba199b266af45b0316374c4f1e4f, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 9677cf7f0ebfb524c9841646042619bc, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: df555d7aa0191ea4da3156a4314eeb6a, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 87a748a2882aa9b4daadd186a9a34343, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: ae6d3322589888d44a48cfb13dff59b0, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 86f70e47e8d0da346bf8f6e28601c038, type: 3}
+    Monster: {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 10c1d00cc28b7204d87ca59d6364c268, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 303cc418a629c7343b083952b493c989, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 97d4c7ca6ec26f34b9bcc8be61f39966, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: bfa92e5ab270b544792080ca5c891cb0, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: f87223d58c364974ea2190fe73bc3c1d, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: dd3baf5311baf174783949eb064551db, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 6b1029271c821994a9439bba0f949a92, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: c40840f29f00d0144bb184a66a422eba, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 6eb94ba8803024049bf1a6b7cc439009, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 2bb1d231c8784734aa6b45dfd1e2c2f7, type: 3}
+    Monster: {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 9ee8d9db7c77fbc40b594f43fb0c7cf8, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 9207541054723020084, guid: cc9e5ed3910787e4692d1155fd3e9177, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: fc36299a487a9314784d54303ec47a42, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: b688317ced7a1b84bbe0796f55f663ad, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: d3dcd3c7be595654396129aa8a0d6324, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -8741071136333515919, guid: 0626811643caa624aabc8a3ad51fdb72, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 05b7712cd60cb3748bb8259386c9d0b0, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 37adb883e6efbf149ba466091c20fdfb, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 671a667efdcb185428af9070e10c76ab, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 96871d252b52ec34e9b9f9ff7a2ce6b6, type: 3}
+    Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 9207541054723020084, guid: b8da5addb93866142a651876a7549dd1, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 891ea487cdcc8d14c99e29a0a6ff2d9b, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: c7919596cb125f54eb8cc0d112b67ad9, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: f632ce29b33ebf24bac47e651cca78c7, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 59e3ec777ccceac45935f5240d1ff395, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: 6870c4801a00d9849944a4c0634ebd5e, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 1bbdbe2903f148a4e8ebcef7f403e874, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: c7b8c3dc78ab4f748b9201346c3b4a42, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 66eab3470293c0444a3417fcb3f73465, type: 3}
+    Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -204359854808501785, guid: 191fbdfd69712ed41a069c1ec24a036c, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: f13950f5d2e85174198a8e37f1f146a8, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 1c6cb7149c6c0f247bd242099c49b368, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 003521cad5f3f934da7acae8b546f38f, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: ecf218ae7a9e5204d9aa32f1d9178d33, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: ab7f43471fb1eeb4cabce6640cbcdd89, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: aca2147bc772c49469ad39eb60f4e819, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 9c7fe73c6ef2d4e489b13f25b02f96de, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 24b40d5c6c4f6e04382b9bed3e8a63d1, type: 3}
+    Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 1476f6020cfce7148837fbfe9f406338, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: cdb7ee258f19217409cfcdd464ae0419, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 94b53559df9e73741989e5253d8fd21b, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 202a09ce560aea6428d1d7716d2e2f17, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 8c4abd31b890a88458e439adc289bae4, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 2c98202584563e44ebb1b591842be0e7, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 309cfbc83da381d4fa6c8139e6e51e65, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 2f9b49b2923479042812c28ef610349c, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: f8edaec82ca79234b97fbe9804212808, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: c1f0818ff488a5d46b00863e245e6fa1, type: 3}
+    Monster: {fileID: 11400000, guid: c804268f16f76f048915da24213753d4, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 4333283870218021683, guid: 7e7a7c7d96b3c62449c10f5f21f9fa23, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 4f85fefdd847a0a45b9dcb58380781a8, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 7ac75896346ea5747a70b7667debd07e, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: a049e68cb986a0c419d5753fa48f5b97, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 89f249ceb2c17d744b6b400726eb98c0, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 5f3357869d85f6a4b950c16eac8dbc2f, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 153ca8e336c6fe04a9e1d94c3f0609a1, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: c2492a786710b134db0d3abdd9145c31, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 7f64869a23a70aa4b8be70ff066fef52, type: 3}
+    Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 91b55d67f4ab0834b95772f81c0a3e44, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 9052a82a97c8fa14d889b20fd6a5e77f, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: caf54f74296d28e468d09d912a5411f6, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: ecd98d4a21914ff4e882bf881db83beb, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: b8b471ed567d8bb4dbde2e25248353ee, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 9fd2a9c20e29a454aabf1f60b41e99cc, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 4edfe1eb8144ef54a89262a8353b20de, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: af1b1b48da8fb754baf120bbdd6df254, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: c6cc98f921d9ca8439b6e2e93c1c70e1, type: 3}
+    Monster: {fileID: 11400000, guid: 345d744e8ae4f584e88e0716c0a30de6, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 2a41cbfa31543d8408434fd81221e0e0, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 133141814044fe045a6543f5d78d00f3, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: cec7dac87ba35b441aa33d75852de377, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 89c820568dfcc9447bc6e32a25325c8a, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2796314236206107100, guid: 658434b0de060b34d955923f866fdfde, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2796314236206107100, guid: db3f4b5e23a59b0458e68e8546ce854a, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: ce4edb9fa014b9b40b03ad541ce556d1, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2796314236206107100, guid: da9079d7b1105644ebdb53d1995c4c9c, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 620b97342508ae34e803d49cbc8ccb6d, type: 3}
+    Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 79f927240bf50c0418023474a942636c, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 73329bad0e30ca549ad8f2c7ce31b8c3, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: bbe27ac3cbebd1e4a93f311340a2ca10, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 9207541054723020084, guid: 5bd21043e56ba3646ad97a2ca14bced5, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 05cc6e1b5c2b2fc4295da07353557efc, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2796314236206107100, guid: fc9f90083931c2d409ca17b2de987b08, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: b3dd1176bba29c54988fff553a52ae1f, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: 4879c87905587a94eb1ec4b8e6a3f450, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -8645936483857930778, guid: 2b60cee23d219d7458f3ef6003f8478b, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 0ffcc814b7638e048b3ecc38b15eba48, type: 3}
+    Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: ec468fbfd00feff4ea1b6a24d2b609e9, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 86c0b580e70284f44847bc54e7ae71c3, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 2c06dde8dda38a3429cda7bc18b6d30b, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 9744c45394ea300448a49b4d5107b1fd, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 7b4a07c87444d2541ba8eb1d5c88d575, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 4cda779e64451a34299b89c714e58468, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: d8aa3c8631bf83e4baa4398dafaea654, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 8decea3cc5f511e4ca9ba0fd84e961f3, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 5334b6cc12822bc44a2268ac24a7ec93, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: af675dc7773d81641a43830356b06f8e, type: 3}
+    Monster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: e6a80ab90af1eae49a58cf3764f6678f, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 1af24cd4b5d6c9d45844869773f97512, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 66e3eeb7ded90bd488761cec8fe6d2c7, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 0d85c6e01313f69439a6272e3f55e8c9, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -248131341006419138, guid: 16324c2c345dd1e4e8efed4534f8e39d, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 6eabc786e9ec6bd46b3f8430c5ccc02a, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 6e0cbea74ea2ea44bb7ad838accb1c67, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -5822661299923822066, guid: ad9298f6094ed1445998772628b3ae50, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 0c7eb55edd1b4e243bcf40a85a15e415, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 3433af1ccc3c5054f9e85e95c29dfd1f, type: 3}
+    Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: e3458945f9731ff4daa17ca041bf2f42, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: a2cd69e38936fd14ca2569947ff52306, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 00b61a5ce9d944e48bd3a7b332260e1a, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 82a69b0da69b63a4f9fafd5da3d25bc7, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 39791c85e0448244494818d4d49d2226, type: 3}
+    Monster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 5aa38412ad0a84b47bc61d36c644e2a0, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 8888275811a39444e880717b3003d69e, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 8912b32dd4aa4fd4894ab4d38d57ac85, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 17a6b3f925ef35044a8c7226f7a58faa, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: a4b58fc0fe0274348b20a39d66ef1524, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 00b831cd4ac758441ac4eb4c0d2d765b, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -5212829591703605795, guid: 724a64daeefb3b34387fc7a23505fd6d, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: bbd1ddf41a813734eb8cfb179fff9335, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 848121a617251ef4abfef6221b0f4fca, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 868a00d732427a8409f60ea2e9a8f4c2, type: 3}
+    Monster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: ad8430cc6ea29f84a9c20ef2a6295551, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 2d27c3fb14f73bd48a5f4337c0141b14, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: e2eadee663dbf4b4189466480fcb7a00, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 5b161ac841912144199a1294471ddc82, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 399171151132fd246b9bd238b81f2922, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 588bd3bac6670214fb60dd2222eea4f9, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 150075a58251aaa459c74835d3dbed5a, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 7d4bcdf64a314784197787144ed960b6, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 9ce36ece48f190c47ba185e0fd962b22, type: 3}
+    Monster: {fileID: 11400000, guid: c5a09baf73300c84ebc1d5d39748fec3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 0971af18eafd0934ca42ff54618a322e, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 3267749991029987748, guid: 368fc9c94ce267547a290f32c3a66318, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 29aa061e0ebc2444595017a8ef7e027f, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: 9652e93b32eff544889aa01709499f92, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 4fddc97eaf2166a4db26fa1911c22ed2, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -7518761654624676281, guid: 7731fde285e44b744aa50144d7fadbe3, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 02716d18894521f40b423bcf8555e724, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2796314236206107100, guid: 2474ef1b73463d042872c388c4d9e3f5, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 911f110f379d4db49b11339a5fd188de, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 194aee284e932c044a046c2d3b3862de, type: 3}
+    Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 5482b498b29d5b744ac2cb1504ce665a, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: ed4489024be98c14ba9ff8ba8e38445f, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: a04757acd61c58547a7f0bf85bfde199, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 2aa36636a6179624f90b9e8267220f54, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2796314236206107100, guid: 67e95849359e15b4296858d95b0e510f, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: c7a1d9bf055aca7418267bdfdb74f693, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 8222885038cf47941ba4a1374cbc2998, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2796314236206107100, guid: 2860c9d3adbf44e4cb335817ca62f782, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -8741071136333515919, guid: eb2080921457b9240912638f0e2a115c, type: 3}
+    Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: a0f07e575aaf92b4a9dc44556be86e04, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 9207541054723020084, guid: 0ef3267a28d72ba4ea9af8f2095ee69f, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -204359854808501785, guid: d1bfe105d9b204148acac57ef5cae3bd, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: e2d932930b50cfd4ba61f11f8df23e21, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 12453159f29f81b45bfb286f4ff271d7, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 8b872e8da1601994fb62a1311a0b2818, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: dce2367ac6e87c34fac5497b46c6d3b8, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -268665122245818335, guid: ef955bf2bbd2b264e8a33649c30532f9, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 7d9bedc16ea35004f9e97b6bde88bce2, type: 3}
+    Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 6f3f3277cbc5f3241b15b6411857267f, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: e4c3fa41a3ac2ed41ba675cbeb121957, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: f56bcef539075f34ca78aa89795cca41, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: effcff3a7b2ce3545bcc80ddc348393b, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 5c16f97bdf39e5f4ba1c05710847844f, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: e5b949452753b54469ab4d2bb0120a5a, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: a84ab338a2302984ea70325d07262209, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: b974f882b2c704c46b7bbd1bf55573e1, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: c28e4b4a4fd8ecc4f9a4e617dd104790, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 0746438328769474385dea03f28ed1b6, type: 3}
+    Monster: {fileID: 11400000, guid: a1b3967f4d0cdd7409c5e8375cba0a4a, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: c08bf14c132ff1c44809230e27bb50c7, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: c032099574457104e9c0f77a73ef3047, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 31d28dbb229031d49b250dfd56f302eb, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 914077449d70a0c47af456498949be6a, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 156a53eae57e95d4c9f1e42e664e4045, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 0149253cb35351d45a1b89b037bc8cf6, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 5c77e98e39045d34aac9b342f3541838, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 0a3e9d07a53b96442880896cf1175623, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 50ad5addef11eb64a9dbb410ea19a380, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: d1505a59de79f144084035ce4d4dc8b5, type: 3}
+    Monster: {fileID: 11400000, guid: 039e0a0a0b9ed2f4db3e5701537fc2a2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 2c2c256db7731dd45860dfbc6a33557f, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -204359854808501785, guid: 06bbdc310bf19b74fb7d32516e60a2ed, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: d32b0e5f0fecc5146949c5e7af99b468, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 80e59da216d159845bb9c2e7440265da, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4010712506205823437, guid: b8a8dbd54f1c8e4488bde886eed04d98, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: 7e1006675685272499f03c28faa4c006, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 476535cd1137094428b6b2139f325af0, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: 182e31c473d7b2a439ef71cf33b04cbe, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 62dc2f451c15d924aa08488bde91f3aa, type: 3}
+    Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 96a192c4946a1fe4da4cf8b5be744b10, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: 93607331f03488440bfefdf939e6a3fc, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: c3da040d319e7b246a98dc9bf4868635, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 1ebcc42e581772a41b8c2d85809d3ecc, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: ec18b4f9015547548ab2381c5c064d79, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: e6ace33639e7db6449f06fbeff1bdc83, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 75590cb0579b5a94bb647cbd6cca3486, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: ac8643fe81f58844c99d2ea4f503992c, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: faba1e6879298c64db61a7748c9d9377, type: 3}
+    Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -2690792559708188323, guid: f7e629dabcf2ed045b8bd250caf5909a, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -143640507430623617, guid: d12ccd539a36da742b185cbc38d1b8e6, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: da296323a1d801e4a8bd96fbfab998ab, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 8982777049824272652, guid: 620a9b7ca8b072c4ab48eda8014e178b, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: c4ec0865f425e6e48a89f3d385883254, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 0f628df060e60084c8cadd847789174b, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4571828015118065507, guid: ed40b48840479bf4e9a7466384b7f7f6, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 90d884e8a715e6a47a6ec998a575d931, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 3256564672404774717, guid: 6d1802bc2e28dbb43ad676412b379c07, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2243084826061683963, guid: d7fff6af67f42cb4a8f6cdf1e721017f, type: 3}
+    Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: e8e7f7b307d62924dbd38d55c2cf1d85, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: bdab26872eb462e4c9a8ba6740785fcb, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 4e6ff2851e542ae49a6fdb6f0800ca10, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 3c9353031847e254f81f5607af755db2, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 22dfb759adab5ef479c36ac2213562fd, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: dc14c11522d84b247a4712bdff7c338f, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 452f4676b9742ba45bd4cc8626994843, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: ba70a2dc2250c25418379b8bca981244, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: 8c90b5f29d0f1d64e937ebc5861296c1, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: a0528da72a4ebd94985b2e1afe13e541, type: 3}
+    Monster: {fileID: 11400000, guid: 2a306b3477d80c449875c41e4fafce7f, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -2690792559708188323, guid: 27a388eb9031b6740b6ee60c33b98287, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -2690792559708188323, guid: adc2b8787677175409ef939f31e785e8, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -2690792559708188323, guid: f7688c83a089d6148b721396abae990e, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -2690792559708188323, guid: 81dc9f619f48cf94eb8d3da66dc79629, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: -4571828015118065507, guid: 57c2b3988441a5c4db307fe8af4094a4, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 1
+  - Sprite: {fileID: -4148550679134433611, guid: d29ff0bb8db2de141b2b1ec82c109a4a, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 2
+  - Sprite: {fileID: -4571828015118065507, guid: 889535725970ca74a8d46eafae5ebc13, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 3
+  - Sprite: {fileID: -4571828015118065507, guid: fd9b19b55633f2140ac33e80f4df9220, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 4
+  - Sprite: {fileID: -4571828015118065507, guid: 5be734217ae12e34380957b1485ad2cc, type: 3}
+    Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: b7bd754e9a3bb5846a5c81f3f94f9333, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 466ba84d9c34550409e50cfbff10275d, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 79e15f0e7cf89e747a36ca1fc030b1ca, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: ab02607e1fc1b2a41bcc7f8247c33ffc, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: 2a0ee52a185a64a42bc374c931e9ce22, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 5
+  - Sprite: {fileID: 21300000, guid: 7ffc0b0fefd1dd04ba0d8f07a055960e, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 1
+  - Sprite: {fileID: 21300000, guid: 45150717bfee61844920e200b8597693, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 2
+  - Sprite: {fileID: 21300000, guid: 95fe22a87d653ea409714fab71ab751e, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 3
+  - Sprite: {fileID: 21300000, guid: d3bb0e4155e05124ca0e322dbfadf429, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 4
+  - Sprite: {fileID: 21300000, guid: a2bb9461fc499644e91e1771d3786a55, type: 3}
+    Monster: {fileID: 11400000, guid: e46e82f9317710d4186a9306be1ba4f8, type: 2}
+    Stage: 5
+  FamilyAdjustments: []
+  SpriteAdjustments: []
+  Contexts:
+  - Context: 0
+    Fill: 0.9
+  - Context: 11
+    Fill: 0.9
+  - Context: 12
+    Fill: 0.8

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: orblet
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: orblet
+  DisplayName: Orblet
+  FamilyDescription: "Orblets drift through peaceful places, turning slowly as though listening to thoughts carried on the breeze."
+  Element: 9
+  SkillProgression:
+  - psychic-astral-palm
+  - air-siphon-talon
+  - psychic-clairvoyance
+  - air-vacuum-needle
+  - psychic-psycho-shield
+  - psychic-mind-fracture
+  - air-tailwind
+  - air-wind-veil
+  - air-shearing-gust
+  - air-sky-talon
+  - psychic-astral-singularity
+  - psychic-mind-bolt
+  - psychic-fractured-armor
+  - psychic-lucid-ward
+  - psychic-reality-break
+  - psychic-mindguard
+  - air-cloudguard
+  - air-vacuum-bind
+  - psychic-thought-needle
+  - psychic-essence-palm
+  - air-tempest-spiral
+  Front: {fileID: -143640507430623617, guid: 5c278416d356236489b9d644c19c1e3f, type: 3}
+  Back: {fileID: -4571828015118065507, guid: e6227cf395994d043b30b6578278ab7a, type: 3}
+  EvolutionFront:
+  - {fileID: -143640507430623617, guid: 5c278416d356236489b9d644c19c1e3f, type: 3}
+  - {fileID: -2690792559708188323, guid: 6dc6ec7eaf9629d429d5b9b32e95e0be, type: 3}
+  - {fileID: -2690792559708188323, guid: f249573c0d399a643b3dbcac7ba9f2c4, type: 3}
+  - {fileID: -2690792559708188323, guid: 15302548b9b258749aa351a191549611, type: 3}
+  - {fileID: -2690792559708188323, guid: 4879470c4cc2be340ab03f35f613bf98, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: e6227cf395994d043b30b6578278ab7a, type: 3}
+  - {fileID: -4571828015118065507, guid: fc6d76eac5240474dba70be89f711c0b, type: 3}
+  - {fileID: -4571828015118065507, guid: 471fc5bdad1bb004eb6cde33782885f1, type: 3}
+  - {fileID: -4571828015118065507, guid: b5fd3a051b3cb2543a4a424a6cdfcd5d, type: 3}
+  - {fileID: -4571828015118065507, guid: 1228786660de3184ebe317fc75fbde35, type: 3}
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 6
+  Rarity: 0

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: voltalet
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: voltalet
+  DisplayName: Voltalet
+  FamilyDescription: "Voltalets watch over the highlands from lofty perches, their bright feathers catching the light before a storm."
+  Element: 4
+  SkillProgression:
+  - electric-spark-bolt
+  - light-prismatic-needle
+  - electric-grounding-ward
+  - light-beacon-focus
+  - electric-static-barrier
+  - light-sunward-guard
+  - electric-thunder-claw
+  - light-radiant-ray
+  - light-revealing-ray
+  - electric-arc-needle
+  - electric-circuit-guard
+  - light-halo-shield
+  - electric-ion-corrosion
+  - electric-voltage-drain
+  - light-solar-chorus
+  - electric-thunderbreak
+  - electric-battery-bite
+  - electric-overcharge
+  - light-dazzle
+  - light-purifying-halo
+  - electric-storm-lance
+  Front: {fileID: -2690792559708188323, guid: f7e629dabcf2ed045b8bd250caf5909a, type: 3}
+  Back: {fileID: -4571828015118065507, guid: 0f628df060e60084c8cadd847789174b, type: 3}
+  EvolutionFront:
+  - {fileID: -2690792559708188323, guid: f7e629dabcf2ed045b8bd250caf5909a, type: 3}
+  - {fileID: -143640507430623617, guid: d12ccd539a36da742b185cbc38d1b8e6, type: 3}
+  - {fileID: -2690792559708188323, guid: da296323a1d801e4a8bd96fbfab998ab, type: 3}
+  - {fileID: 8982777049824272652, guid: 620a9b7ca8b072c4ab48eda8014e178b, type: 3}
+  - {fileID: -2690792559708188323, guid: c4ec0865f425e6e48a89f3d385883254, type: 3}
+  EvolutionBack:
+  - {fileID: -4571828015118065507, guid: 0f628df060e60084c8cadd847789174b, type: 3}
+  - {fileID: -4571828015118065507, guid: ed40b48840479bf4e9a7466384b7f7f6, type: 3}
+  - {fileID: -4571828015118065507, guid: 90d884e8a715e6a47a6ec998a575d931, type: 3}
+  - {fileID: 3256564672404774717, guid: 6d1802bc2e28dbb43ad676412b379c07, type: 3}
+  - {fileID: -2243084826061683963, guid: d7fff6af67f42cb4a8f6cdf1e721017f, type: 3}
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 3
+  Rarity: 2
