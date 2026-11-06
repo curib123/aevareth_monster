@@ -2,6 +2,30 @@
 
 The 120 skills retain their original rules and icons. Skill presentation is authored in saved prefabs. Energy, cooldown and maximum uses are per skill; the monster's authored progression controls learning.
 
+## Monster deployment and contact shadows
+
+`BattleScreen` uses the shared `ElementalPrismDeployment.prefab` for the player's
+first deployment, voluntary and forced switches, and trainer opponents entering
+or replacing a defeated companion. Fresh entry waits for the existing loading
+iris. Wild opponents are already present in their habitat. Deployment is visual:
+the existing `WorldSession` and `BattleState` still own commands, turn costs,
+inventory and persistence.
+
+`BattlePrismDeployment` exposes the throw, opening and reveal timing, arc height
+and prism size in the Inspector. It uses the monster's elemental prism artwork;
+reduced motion uses a short fade, and reduced flash suppresses the glow and ring.
+Disabling the battle restores the monster pose and shadow visibility.
+
+Both retained ground-shadow sockets contain the same `BattleContactShadow.prefab`.
+`BattleStageLayout` continues to size and position those sockets for the current
+form and its animations. The legacy shadow graphics remain disabled to avoid
+drawing twice. The deployment and shadow prefab graphics use the existing UI
+layer rendered by the Battle camera.
+
+Use `Tools/Aevareth/Battle/Author Prism Deployment And Shared Shadows` for explicit,
+additive scene authoring. Fixed effect objects are saved in the prefab and scene;
+runtime code only binds artwork and samples presentation.
+
 ## Particle impacts and contact audio, 2026-11-06
 
 Leaf Dart, Vine Lash, Grove Focus, Root Aegis, Thornbind, Verdant Surge, Seed

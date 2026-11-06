@@ -2130,6 +2130,10 @@ namespace Aevareth.Tests.PlayMode
             if (path == MapPath)
                 yield return WaitFor(() => CurrentMapScreen() != null && CurrentMapScreen().CurrentMap != null,
                     "The independent starting course must load before the world is ready.");
+            if (path == BattlePath)
+                yield return WaitFor(() => Resources.FindObjectsOfTypeAll<BattlePrismDeployment>()
+                    .Where(item => item.gameObject.scene == SceneManager.GetActiveScene()).All(item => !item.IsPlaying),
+                    "The authored prism deployment must finish before battle pointer interaction.");
             RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }
 

@@ -142,6 +142,8 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _playerDeployment?.Cancel();
+            _enemyDeployment?.Cancel();
             if (_retreatConfirmation != null) _retreatConfirmation.SetActive(false);
             _partyView?.Hide();
             _partyMenuOpen = false;
@@ -296,7 +298,9 @@ namespace Aevareth.UI
             }
             if (_skillEffect != null) _skillEffect.ResetEffect();
             Refresh();
-            if (_battle.NeedsPlayerReplacement) OpenPartySwitch(); else FocusActions();
+            if (_battle.NeedsPlayerReplacement) OpenPartySwitch();
+            else if (_battle.TurnNumber == 0 && _playerDeployment != null) StartCoroutine(PresentInitialDeployment());
+            else FocusActions();
         }
 
         public void Fight() => BeginAction(BattleAction.Attack);
@@ -477,8 +481,15 @@ namespace Aevareth.UI
                     yield return AnimateStrike(_enemyArt, _enemyOrigin, new Vector2(-45f, -45f),
                         _playerArt, _battle.LastEnemyDamage, _battle.LastEnemyCritical, true);
             }
-            _busy = false;
+            bool enemyReplaced = !_battle.IsOver && _presentedEnemyIndex != _battle.ActiveEnemyIndex;
             ResetArt();
+            Refresh();
+            if (enemyReplaced && _encounter.IsTrainer && _enemyDeployment != null)
+            {
+                SetControls(false);
+                yield return _enemyDeployment.Play(_battle.EnemyElement, ReducedMotion, AevarethUiPreferences.ReducedFlash);
+            }
+            _busy = false;
             Refresh();
             SetText(_message, _battle.LastMessage);
             if (_battle.IsOver) ShowResult();

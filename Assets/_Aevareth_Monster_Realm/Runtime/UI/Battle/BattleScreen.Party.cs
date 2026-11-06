@@ -44,12 +44,7 @@ namespace Aevareth.UI
                 if (_battle.NeedsPlayerReplacement) OpenPartySwitch();
                 return;
             }
-            RefreshFighterPresentation();
-            if (forced)
-            {
-                _busy = false; Refresh(); SetText(_message, _battle.LastMessage); FocusActions();
-            }
-            else StartCoroutine(PresentResolvedAction(BattleAction.Switch));
+            StartCoroutine(PresentPlayerSwitch(forced));
         }
 
         private void ClosePartyMenu()

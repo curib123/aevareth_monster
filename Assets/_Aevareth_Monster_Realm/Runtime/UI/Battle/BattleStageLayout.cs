@@ -16,6 +16,7 @@ namespace Aevareth.UI
         [SerializeField] private BattleMonsterVisual _playerVisual;
         [SerializeField] private RectTransform _enemyShadow;
         [SerializeField] private RectTransform _playerShadow;
+        [SerializeField] private BattleShadowGraphic _enemySharedShadow, _playerSharedShadow;
         [SerializeField] private RectTransform _enemyHalo;
         [SerializeField] private RectTransform _playerHalo;
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
@@ -650,7 +651,9 @@ namespace Aevareth.UI
             Vector2 shadowSize = Visual(art) != null ? presentation.ShadowScale * width : new Vector2(width * .76f, width * .16f);
             if (_referenceComposition) shadowSize = Vector2.Scale(shadowSize, _referenceShadowScale);
             PlaceGround(shadow, ground + ShadowOffset(art), shadowSize);
-            if ((Visual(art) != null || _referenceComposition) && shadow != null && shadow.TryGetComponent(out BattleShadowGraphic shadowGraphic))
+            BattleShadowGraphic shadowGraphic = art == _playerArt ? _playerSharedShadow : _enemySharedShadow;
+            if (shadowGraphic == null && shadow != null) shadowGraphic = shadow.GetComponent<BattleShadowGraphic>();
+            if ((Visual(art) != null || _referenceComposition) && shadowGraphic != null)
             {
                 Color tint = shadowGraphic.color;
                 tint.a = Mathf.Clamp01(presentation.ShadowOpacity * (_referenceComposition ? _referenceShadowOpacity : 1f));

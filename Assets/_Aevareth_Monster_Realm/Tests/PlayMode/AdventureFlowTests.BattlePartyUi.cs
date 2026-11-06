@@ -93,6 +93,8 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
                 MonsterGrowth.ExperienceForLevel(80)+"}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":40,\"defence\":15}]}");
             yield return LoadScene(MapPath);
+            int trainerDeployments = 0;
+            AppRoot.Instance.StartCoroutine(WatchDeployments(item => { if (item.name.StartsWith("Enemy")) trainerDeployments++; }));
             var map=WorldMaps().Single(candidate=>candidate.Id=="verdant-reach");
             var node=map.Nodes.Single(candidate=>candidate.Id=="sentinel");
             yield return OpenFixtureBattle(map,node);
@@ -108,6 +110,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForPartyUiAction("lead attack");
             }
             Assert.That(battle.ActiveEnemyIndex,Is.EqualTo(1),"Defeating the lead must send out the next authored companion.");
+            Assert.That(trainerDeployments, Is.EqualTo(2), "The lead and its replacement must each arrive from an elemental prism.");
             Assert.That(battle.IsOver,Is.False);
             Assert.That(session.Progress.HasCompleted(map.Id,node.Id),Is.False,"The trainer node cannot complete after only one opponent.");
             Assert.That(session.Progress.Coins,Is.EqualTo(coins),"No trainer reward may be granted before the team is defeated.");
@@ -319,6 +322,7 @@ namespace Aevareth.Tests.PlayMode
             yield return CapturePartyUiPortrait(screen,"battle-forced-replacement");
             yield return Click(FindButton("Party Slot 2"));
             yield return null;
+            yield return WaitForBattleAction();
             Assert.That(battle.NeedsPlayerReplacement,Is.False);
             Assert.That(battle.PlayerMonster.Id,Is.EqualTo("leafkit"));
             Assert.That(battle.TurnNumber,Is.EqualTo(turn),"A forced replacement does not grant another enemy action.");
@@ -327,14 +331,15 @@ namespace Aevareth.Tests.PlayMode
         private static void SeedPartyUiFixture(int leadHp=72,int leafkitHp=72,int barkskipHp=72)
         {
             long now=DateTime.UtcNow.Ticks;
+            // The retained inBattle flag also represents an awake companion outside combat.
             File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":300,\"activeMonsterId\":\"flampio\","+
                 "\"capturedMonsterIds\":[\"leafkit\",\"barkskip\",\"bramblekin\"],"+
                 "\"equippedMonsterIds\":[\"flampio\",\"leafkit\",\"barkskip\",\"bramblekin\"],"+
                 "\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":"+leadHp+"},"+
                 "{\"monsterId\":\"leafkit\",\"hp\":"+leafkitHp+"},{\"monsterId\":\"barkskip\",\"hp\":"+barkskipHp+"}],"+
-                "\"monsterRecovery\":[{\"monsterId\":\"flampio\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":false},"+
-                "{\"monsterId\":\"leafkit\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":false},"+
-                "{\"monsterId\":\"barkskip\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":false}]}");
+                "\"monsterRecovery\":[{\"monsterId\":\"flampio\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":true},"+
+                "{\"monsterId\":\"leafkit\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":true},"+
+                "{\"monsterId\":\"barkskip\",\"utcTicks\":"+now+",\"fraction\":0,\"inBattle\":true}]}");
         }
 
         private static IEnumerator CapturePartyUiPortrait(Component owner,string name)
