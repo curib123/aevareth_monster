@@ -114,13 +114,15 @@ namespace Aevareth.Tests.EditMode
         public void ElementalSkillsApplyEffectivenessToTheScaledAttack()
         {
             var battle = new BattleState(Monster(60, 16), Monster(100, 10, MapElement.Water), false, 0, 5, 10);
+            int uses = battle.GetSkillUses(0), energy = battle.PlayerEnergy;
 
             Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(35));
             Assert.That(battle.TryUseSkill(0), Is.True);
 
             Assert.That(battle.EnemyHp, Is.EqualTo(101));
             Assert.That(battle.PlayerHp, Is.EqualTo(50));
-            Assert.That(battle.PlayerEnergy, Is.EqualTo(50));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses - 1));
+            Assert.That(battle.PlayerEnergy, Is.EqualTo(energy), "Skill casts consume uses without spending energy.");
         }
 
         [Test]

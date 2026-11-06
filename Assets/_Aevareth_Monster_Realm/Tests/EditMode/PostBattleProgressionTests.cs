@@ -69,7 +69,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(List(record, "Evolutions").Count, Is.Zero);
             Assert.That(Value(record, "PointsEarned"), Is.Zero);
         }
-        [Test] public void GuardianKeepsItsFifthFormWithoutReceivingBossLevelStatsOrFakeEvolutions()
+        [TestCase(false)] [TestCase(true)]
+        public void GuardianKeepsItsFifthFormWithoutReceivingBossLevelStatsOrFakeEvolutions(bool canonicalArtwork)
         {
             var texture = new Texture2D(2, 1);
             var front = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.one * .5f);
@@ -81,10 +82,13 @@ namespace Aevareth.Tests.EditMode
                 _monster.Type = MonsterType.AncientGuardian;
                 _monster.EvolutionFront[4] = front;
                 _monster.EvolutionBack = new Sprite[5]; _monster.EvolutionBack[4] = back;
+                _monster.BattlePresentation = new MonsterBattlePresentation[5];
+                if (canonicalArtwork) _monster.BattlePresentation[4] = MonsterBattlePresentation.Grounded;
+                Sprite expectedBack = canonicalArtwork ? front : back;
                 Assert.That(_monster.GetEvolutionStage(1), Is.EqualTo(5));
                 Assert.That(_monster.GetEvolutionStage(100), Is.EqualTo(5));
                 Assert.That(_monster.GetFrontForLevel(1), Is.SameAs(front));
-                Assert.That(_monster.GetBackForLevel(1), Is.SameAs(back));
+                Assert.That(_monster.GetBackForLevel(1), Is.SameAs(expectedBack));
                 var stats = MonsterStats.For(_monster, 1);
                 Assert.That(stats.MaxHp, Is.EqualTo(commonStats.MaxHp));
                 Assert.That(stats.Offence, Is.EqualTo(commonStats.Offence));
@@ -100,7 +104,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(entry.Forms[0].Stage, Is.EqualTo(5));
                 Assert.That(entry.Forms[0].Unlocked, Is.True);
                 Assert.That(entry.Forms[0].Front, Is.SameAs(front));
-                Assert.That(entry.Forms[0].Back, Is.SameAs(back));
+                Assert.That(entry.Forms[0].Back, Is.SameAs(expectedBack));
             }
             finally { Object.DestroyImmediate(front); Object.DestroyImmediate(back); Object.DestroyImmediate(texture); }
         }

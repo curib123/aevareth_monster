@@ -331,7 +331,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SwitchingFightersPreservesTheirHitCountersWithoutReusingAnotherFightersSource()
+        public void SwitchingFightersPreservesTheirHitCountersAndTheirOriginalSkillSources()
         {
             var hitSkill=BattleSkills.Find("grass-earthguard");var turnSkill=BattleSkills.Find("water-tide-focus");
             var lead=Monster(MapElement.Grass,"lead");var reserve=Monster(MapElement.Water,"reserve");var enemy=Monster(MapElement.Water,"enemy");
@@ -350,7 +350,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TrySwitchPlayer(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,StatusKind.Focus);
             Assert.That(marker.RemainingHits,Is.EqualTo(2),"Benched hit durations are preserved.");
-            Assert.That(marker.SourceSkillId,Is.Empty,"A different fighter's skill artwork is not attributed to this status.");
+            Assert.That(marker.SourceSkillId,Is.EqualTo(hitSkill.Id),"Returning restores this fighter's original skill artwork.");
             var capture=typeof(BattleState).GetMethod("CaptureSnapshot",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
             var saved=(BattleSnapshot)capture.Invoke(battle,null);Assert.That(saved.IsValid,Is.True);
             Assert.That(saved.playerParty[0].fighter.statusHits[(int)StatusKind.Focus],Is.EqualTo(2));
