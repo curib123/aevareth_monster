@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-031",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-b02f0e33-0173-488d-a785-a2e54b758e34.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-031/29c7d0f98fd2/sheet.png",
+  "sheetSha256": "29c7d0f98fd2024ff697da4646dd4e4ea7e3f633ff6309e6f7746daf6c5ed904",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "29c7d0f98fd2024ff697da4646dd4e4ea7e3f633ff6309e6f7746daf6c5ed904",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Sparkit_Stage04",
+        "passed": true,
+        "transparentFraction": 0.597744,
+        "exactTransparentFraction": 0.417726,
+        "visibleBounds": [
+          94,
+          191,
+          716,
+          823
+        ],
+        "paddingBounds": [
+          90,
+          190,
+          719,
+          824
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Sphyris_Stage01",
+        "passed": true,
+        "transparentFraction": 0.648182,
+        "exactTransparentFraction": 0.444397,
+        "visibleBounds": [
+          79,
+          191,
+          685,
+          830
+        ],
+        "paddingBounds": [
+          79,
+          191,
+          686,
+          830
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-031/29c7d0f98fd2/prompt.txt",
+  "promptSha256": "d463db6b7d33f630cd46f338456224f507c62bbcbb02e005afbb9ffe28725460"
+}

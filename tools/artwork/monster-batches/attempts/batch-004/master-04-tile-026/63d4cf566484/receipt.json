@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-026",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-0c7ef1e0-3795-4bfe-b6ad-b5e159b6c05a.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-026/63d4cf566484/sheet.png",
+  "sheetSha256": "63d4cf566484792c35457c4558d7bbae24d51170af092c297938cea67ada0ee5",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "63d4cf566484792c35457c4558d7bbae24d51170af092c297938cea67ada0ee5",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Tuskroot_Stage03",
+        "passed": true,
+        "transparentFraction": 0.713626,
+        "exactTransparentFraction": 0.198306,
+        "visibleBounds": [
+          124,
+          214,
+          705,
+          770
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Twilup_Stage05",
+        "passed": true,
+        "transparentFraction": 0.691846,
+        "exactTransparentFraction": 0.179171,
+        "visibleBounds": [
+          44,
+          231,
+          641,
+          769
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-028",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-8a6a77ce-c440-4e3b-a234-8bcd97a4ce4e.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-028/76b01e494e00/sheet.png",
+  "sheetSha256": "76b01e494e005d4448a53f0ada65078665b19e945022ff96d3db2052ea1f1682",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "76b01e494e005d4448a53f0ada65078665b19e945022ff96d3db2052ea1f1682",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Venslug_Stage01",
+        "passed": true,
+        "transparentFraction": 0.790217,
+        "exactTransparentFraction": 0.772006,
+        "visibleBounds": [
+          142,
+          277,
+          677,
+          742
+        ],
+        "paddingBounds": [
+          142,
+          277,
+          677,
+          742
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Vesperbat_Stage03",
+        "passed": true,
+        "transparentFraction": 0.76284,
+        "exactTransparentFraction": 0.715453,
+        "visibleBounds": [
+          45,
+          218,
+          684,
+          768
+        ],
+        "paddingBounds": [
+          45,
+          218,
+          684,
+          768
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-028/76b01e494e00/prompt.txt",
+  "promptSha256": "b800b2e22d5fe2acea0d7bcb205a32e7357abc92d4ba13780ac38f025463362a"
+}
