@@ -18,6 +18,7 @@ Run from the project root with Python 3.10 or later and Pillow installed:
 
 ```powershell
 python tools/artwork/monster_batches.py audit
+python tools/artwork/monster_batches.py references --batch batch-001 --masters
 python tools/artwork/monster_batches.py references --batch batch-001
 ```
 
@@ -29,23 +30,25 @@ canonical manifest and shared gameplay-source hashes. A mismatch, duplicate ID,
 wrong stage mapping, missing imported sprite or unregistered produced PNG fails
 the audit. No original art is deleted to make the audit pass.
 
-Default batching groups two whole families at a time. Each batch spans several
-native-resolution source sheets, with two sprites per 1536 by 1024 sheet and
-768 by 1024 cells. Stage pairings rotate across families; the batch owns every
-valid form once. Submit the source sheets together as a complete-family batch.
-This avoids sacrificing detail to fit ten creatures into a provider's output
-pixel limit. A shorter family has no additional cell record or placeholder
-evolution. An odd final family joins the preceding batch; an odd final sprite
-uses a smaller single-cell source sheet within that batch.
+Schema version 3 requires exactly four master batches, each containing twenty
+consecutive families from the audited alphabetic catalog. The current catalog
+therefore has one hundred valid sprites per master. Each master groups a family's
+stages together in a ten-column, ten-row grid. The default native cell size is
+768 by 1024, producing 7680 by 10240 final masters. Shorter families leave unused
+cells transparent; no additional evolution is created.
 
-Current output has 40 batches, each containing ten valid stages across five
-source sheets. All cells have a minimum native resolution of 768 pixels in both
-dimensions. Generation that returns smaller images is rejected; enlarging the
-result is not a quality substitute. The inventory keeps a flat complete-stage
-mapping for Unity and assigns each cell its source sheet ID.
+Generate a complete master directly when the provider supports its required
+resolution. Otherwise use the permitted lossless tiled route: native two-sprite
+1536 by 1024 source tiles feed the same four final masters. Source tile pairings
+rotate across families. Every tile and master is rejected if undersized; results
+are never enlarged to pass. `Cell.rect` identifies the native tile crop and
+`Cell.masterRect` identifies its final position without changing pixel dimensions.
+Final master PNGs live outside runtime Assets at
+`tools/artwork/monster-batches/masters/master-01.png` through `master-04.png`.
 
 The `references` command writes reference images and exact per-sheet prompts.
-Add `--sheet-id batch-001-sheet-01` to prepare only one source reference.
+Add `--sheet-id master-01-tile-001` to prepare only one native source reference.
+Use `--masters` to prepare complete twenty-family reference images and prompts.
 Reference sheets use the actual imported sprite rectangle associated with the
 saved Unity local ID. This matters for older multi-sprite imports containing
 small additional islands. References are fitted inside padded cells while
@@ -61,7 +64,7 @@ No effect, shadow, text, border or neighboring sprite should cross a cell edge.
 Keep the exact generation prompt with each attempt.
 
 ```powershell
-python tools/artwork/monster_batches.py inspect --batch batch-001 --sheet-id batch-001-sheet-01 --sheet C:/art/source-sheet.png --prompt-file tools/artwork/monster-batches/prompts/batch-001-sheet-01.txt
+python tools/artwork/monster_batches.py inspect --batch batch-001 --sheet-id master-01-tile-001 --sheet C:/art/source-sheet.png --prompt-file tools/artwork/monster-batches/prompts/master-01-tile-001.txt
 ```
 
 Inspection checks exact dimensions, the complete stage map, real alpha,
@@ -78,7 +81,7 @@ against its own original reference before accepting it. Passing alpha checks is
 not visual approval.
 
 ```powershell
-python tools/artwork/monster_batches.py accept --batch batch-001 --sheet-id batch-001-sheet-01 --sheet C:/art/source-sheet.png --reviewer "reviewer name" --review-note "Specific observations covering every cell" --identity-reviewed --facing-reviewed --mapping-reviewed
+python tools/artwork/monster_batches.py accept --batch batch-001 --sheet-id master-01-tile-001 --sheet C:/art/source-sheet.png --reviewer "reviewer name" --review-note "Specific observations covering every cell" --identity-reviewed --facing-reviewed --mapping-reviewed
 ```
 
 Acceptance rechecks the original source snapshot and all sheet quality rules,
@@ -89,8 +92,21 @@ noise with alpha from zero through eight becomes fully transparent in extracted
 sprites; all other pixel colors and alpha values are preserved. The raw generated
 sheet remains unchanged. Original Unity PNGs are untouched. Failed revisions do
 not replace an earlier accepted sheet. Regenerate failed sheets within their
-complete-family batch and review them again. A batch remains `partial` until
-every source sheet passes both automated checks and visual review.
+complete-family batch and review them again. For a directly generated complete
+master, use its batch ID as `--sheet-id`, for example `batch-001`. Unused pending
+native tiles are not required for a directly reviewed master.
+
+For tiled production, a batch remains `partial` until every source tile is
+reviewed and its final master is assembled:
+
+```powershell
+python tools/artwork/monster_batches.py assemble --batch batch-001
+```
+
+Assembly copies tile cells without interpolation, preserves raw RGBA pixels,
+checks the complete master, and slices final sprites from that master. Previous
+master revisions are retained outside the four final production paths. Tile
+reviews are recorded in the assembled master's review.
 
 Run acceptance commands serially, even when generation runs concurrently. An
 exclusive manifest lock prevents competing mutations from overwriting receipts.
@@ -110,6 +126,10 @@ canonical manifest outside `Assets`, preserving family/stage names, ordering,
 progression and unknown metadata fields while changing the art mapping to the
 shared canonical sprite. Its path and hash are added to the batch inventory.
 The prepared production status remains awaiting Unity validation.
+Preparation also checks tile-to-master pixels for the lossless route and
+master-to-extracted-sprite pixels for both routes. It stamps
+`verifiedMasterSha256` only after these checks pass; Unity admission requires
+that stamp and the unchanged master hash.
 
 The guarded Editor migration must validate these receipts, preserve original
 artwork and metadata outside shipping Assets, retain existing canonical GUIDs
@@ -133,5 +153,6 @@ python -m unittest discover -s tools/artwork -p test_monster_batches.py -v
 Fixtures cover mixed stage counts, exact stage mapping, wrong and duplicated
 references, undersized and clipped outputs, opaque backgrounds, duplicate art,
 phantom stages, required visual review, changed originals, tampered accepted
-sprites, byte-exact extraction, metadata preservation and path safety. Fixture
+sprites, exactly four twenty-family masters, lossless assembly, direct master
+admission, byte-exact extraction, metadata preservation and path safety. Fixture
 review markers certify only the synthetic test images.

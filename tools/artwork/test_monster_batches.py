@@ -17,7 +17,7 @@ class MonsterBatchTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.create_catalog((3, 4))
-        self.manifest = batches.audit(self.root)
+        self.manifest = batches.audit(self.root, production=False)
         self.batch = self.manifest["batches"][0]
         self.sheet = self.batch["sheets"][0]
 
@@ -58,7 +58,8 @@ class MonsterBatchTests(unittest.TestCase):
         draw = ImageDraw.Draw(image)
         for cell in batches.sheet_cells(self.batch, record):
             i = (ord(cell["familyId"][-1]) - ord("a")) * 5 + cell["stage"]
-            x, y = cell["rect"]["x"], cell["rect"]["y"]
+            rectangle = batches.cell_rect(self.batch, record, cell)
+            x, y = rectangle["x"], rectangle["y"]
             draw.ellipse((x + 100, y + 100, x + 650, y + 650), fill=(20 + i * 20, 80 + i * 10, 170, 255))
         path = self.root / name
         image.save(path)
@@ -72,6 +73,7 @@ class MonsterBatchTests(unittest.TestCase):
     def accept_all(self):
         for record in self.batch["sheets"]:
             self.accept(self.generated_sheet(record["id"] + ".png", record), record)
+        batches.assemble_master(self.root, self.manifest, self.batch)
 
     def inspect(self, path):
         return batches.inspect_sheet(self.manifest, self.batch, path, self.sheet["id"])
@@ -83,10 +85,37 @@ class MonsterBatchTests(unittest.TestCase):
                          {(c["familyId"], c["stage"]) for c in self.batch["cells"]})
         self.assertFalse(any(c["spriteName"].endswith("Stage05") for c in self.batch["cells"]))
 
+    def test_production_is_exactly_four_consecutive_twenty_family_masters(self):
+        families = []
+        for index in range(80):
+            identity, count = f"family{index:03d}", (3, 4, 5)[index % 3]
+            families.append(dict(id=identity, stageCount=count, stages=[
+                dict(stage=stage, spriteName=f"{identity}_Stage{stage:02d}", front=dict(path=f"{identity}/{stage}.png"))
+                for stage in range(1, count + 1)]))
+        manifest = dict(schemaVersion=3, families=families, batches=batches.make_batches(families))
+        batches.validate_catalog(manifest)
+        self.assertEqual(4, len(manifest["batches"]))
+        self.assertEqual(319, sum(batch["spriteCount"] for batch in manifest["batches"]))
+        for index, batch in enumerate(manifest["batches"]):
+            self.assertEqual([family["id"] for family in families[index * 20:(index + 1) * 20]], batch["familyIds"])
+            self.assertEqual((7680, 10240), (batch["layout"]["width"], batch["layout"]["height"]))
+            self.assertEqual(100, batch["layout"]["columns"] * batch["layout"]["rows"])
+        with self.assertRaisesRegex(batches.ValidationError, "exactly four"):
+            batches.validate_catalog(self.manifest)
+        with self.assertRaisesRegex(batches.ValidationError, "exactly twenty"):
+            batches.make_batches(families, families_per_batch=2)
+        manifest["batches"][0]["familyIds"], manifest["batches"][1]["familyIds"] = manifest["batches"][1]["familyIds"], manifest["batches"][0]["familyIds"]
+        with self.assertRaisesRegex(batches.ValidationError, "consecutive"):
+            batches.validate_catalog(manifest)
+
+    def test_production_audit_rejects_an_incomplete_catalog(self):
+        with self.assertRaisesRegex(batches.ValidationError, "eighty"):
+            batches.audit(self.root)
+
     def test_three_four_and_five_stage_families_all_preserve_their_counts(self):
         self.root = self.root / "mixed"
         self.create_catalog((3, 4, 5))
-        manifest = batches.audit(self.root)
+        manifest = batches.audit(self.root, production=False)
         self.assertEqual([3, 4, 5], [f["stageCount"] for f in manifest["families"]])
         self.assertEqual(12, manifest["batches"][0]["spriteCount"])
         self.assertEqual(6, len(manifest["batches"][0]["sheets"]))
@@ -107,7 +136,7 @@ class MonsterBatchTests(unittest.TestCase):
         canonical = json.loads(path.read_text()); canonical["monsters"][0]["finalStage"] = 5
         path.write_text(json.dumps(canonical))
         with self.assertRaisesRegex(batches.ValidationError, "stage-count"):
-            batches.audit(self.root)
+            batches.audit(self.root, production=False)
 
     def test_audit_rejects_missing_sprite_and_cross_family_reference(self):
         family = self.manifest["families"][0]
@@ -115,7 +144,7 @@ class MonsterBatchTests(unittest.TestCase):
         wrong_guid = self.manifest["families"][1]["stages"][0]["front"]["guid"]
         definition.write_text(definition.read_text().replace(family["stages"][0]["front"]["guid"], wrong_guid))
         with self.assertRaisesRegex(batches.ValidationError, "Cross-family"):
-            batches.audit(self.root)
+            batches.audit(self.root, production=False)
 
     def test_mapping_rejects_duplicates_and_nonexistent_stages(self):
         self.batch["cells"][-1]["stage"] = 5
@@ -213,7 +242,7 @@ class MonsterBatchTests(unittest.TestCase):
                     r = cell["rect"]
                     with Image.open(self.root / cell["acceptedSpritePath"]) as sprite:
                         self.assertEqual(sheet.crop((r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"])).tobytes(), sprite.tobytes())
-        prepared = batches.prepare_import(self.root, self.manifest)
+        prepared = batches.prepare_import(self.root, self.manifest, production=False)
         canonical = json.loads(prepared.read_text())
         self.assertEqual("keep", canonical["arbitraryTopField"])
         self.assertEqual("preserve this unknown field", canonical["monsters"][0]["stages"][0]["artistNote"])
@@ -222,14 +251,73 @@ class MonsterBatchTests(unittest.TestCase):
         self.assertEqual("canonical", canonical["battleViews"]["player"])
         self.assertEqual(3, json.loads((self.root / batches.ART / "manifest.json").read_text())["monsters"][0]["finalStage"])
 
+    def test_lossless_master_assembly_preserves_native_cells_and_stamps_verified_hash(self):
+        with self.assertRaisesRegex(batches.ValidationError, "Every native source tile"):
+            batches.assemble_master(self.root, self.manifest, self.batch)
+        self.accept_all()
+        self.assertEqual("lossless-tiles", self.batch["masterOrigin"])
+        self.assertEqual(batches.OUTPUT + "/masters/master-01.png", self.batch["generatedSheetPath"])
+        self.assertIsNone(self.batch["verifiedMasterSha256"])
+        with Image.open(self.root / self.batch["generatedSheetPath"]) as master:
+            for record in self.batch["sheets"]:
+                with Image.open(self.root / record["generatedSheetPath"]) as tile:
+                    for cell in batches.sheet_cells(self.batch, record):
+                        self.assertEqual(batches.crop_rectangle(tile, cell["rect"]).tobytes(),
+                                         batches.crop_rectangle(master, cell["masterRect"]).tobytes())
+        batches.prepare_import(self.root, self.manifest, production=False)
+        self.assertEqual(self.batch["generatedSheetSha256"], self.batch["verifiedMasterSha256"])
+
+    def test_direct_master_acceptance_does_not_require_unused_source_tiles(self):
+        path = self.generated_sheet("direct-master.png", self.batch)
+        self.accept(path, self.batch)
+        self.assertEqual("accepted", self.batch["status"])
+        self.assertEqual("direct", self.batch["masterOrigin"])
+        self.assertTrue(all(sheet["status"] == "pending" for sheet in self.batch["sheets"]))
+        batches.prepare_import(self.root, self.manifest, production=False)
+
+    def test_master_or_extraction_pixel_changes_cannot_be_hidden_by_rehashing(self):
+        self.accept_all()
+        path = self.root / self.batch["generatedSheetPath"]
+        with Image.open(path) as image:
+            image.putpixel((300, 300), (255, 240, 100, 255))
+            image.save(path)
+        self.batch["generatedSheetSha256"] = batches.digest(path)
+        with self.assertRaisesRegex(batches.ValidationError, "Master pixels differ"):
+            batches.prepare_import(self.root, self.manifest, production=False)
+        batches.assemble_master(self.root, self.manifest, self.batch)
+        cell = self.batch["cells"][0]
+        path = self.root / cell["acceptedSpritePath"]
+        with Image.open(path) as image:
+            image.putpixel((300, 300), (255, 240, 100, 255))
+            image.save(path)
+        cell["acceptedSpriteSha256"] = batches.digest(path)
+        with self.assertRaisesRegex(batches.ValidationError, "Extracted pixels differ"):
+            batches.prepare_import(self.root, self.manifest, production=False)
+
+    def test_master_mapping_rejects_reordered_stages_and_resampling(self):
+        cell = self.batch["cells"][0]
+        original = copy.deepcopy(cell)
+        cell["masterColumn"] += 1
+        with self.assertRaisesRegex(batches.ValidationError, "complete-family stage order"):
+            batches.validate_mapping(self.manifest, self.batch)
+        cell.update(original)
+        layout = self.batch["layout"]
+        layout["cellWidth"] = 1024
+        layout["width"] = layout["columns"] * 1024
+        for cell in self.batch["cells"]:
+            cell["masterRect"]["x"] = cell["masterColumn"] * 1024
+            cell["masterRect"]["width"] = 1024
+        with self.assertRaisesRegex(batches.ValidationError, "without scaling"):
+            batches.validate_mapping(self.manifest, self.batch)
+
     def test_preparation_rejects_pending_or_tampered_extraction(self):
         with self.assertRaisesRegex(batches.ValidationError, "Every family"):
-            batches.prepare_import(self.root, self.manifest)
+            batches.prepare_import(self.root, self.manifest, production=False)
         self.accept_all()
         sprite = self.root / self.batch["cells"][0]["acceptedSpritePath"]
         sprite.write_bytes(sprite.read_bytes() + b"modified")
         with self.assertRaisesRegex(batches.ValidationError, "Accepted sprite changed"):
-            batches.prepare_import(self.root, self.manifest)
+            batches.prepare_import(self.root, self.manifest, production=False)
 
     def test_partial_multisheet_batch_cannot_be_prepared(self):
         self.accept(self.generated_sheet())
@@ -238,7 +326,7 @@ class MonsterBatchTests(unittest.TestCase):
         self.assertEqual(0, self.manifest["summary"]["acceptedBatches"])
         self.assertEqual(2, self.manifest["summary"]["acceptedSprites"])
         with self.assertRaisesRegex(batches.ValidationError, "Every family"):
-            batches.prepare_import(self.root, self.manifest)
+            batches.prepare_import(self.root, self.manifest, production=False)
 
     def test_sheet_selection_and_complete_stage_coverage_are_required(self):
         with self.assertRaisesRegex(batches.ValidationError, "Select --sheet-id"):

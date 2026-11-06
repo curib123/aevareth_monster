@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -128,10 +129,10 @@ def source_record(root: Path, path: Path, file_id: int, guid: str):
                 rect=sprite_rect(meta.read_text(encoding="utf-8-sig"), file_id, width, height))
 
 
-def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=2):
+def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=20):
     require(cell_size >= MIN_CELL and cell_size % 16 == 0,
             "Cell size must be a multiple of 16 and at least 768 pixels; never upscale generated artwork")
-    require(2 <= families_per_batch <= 4, "A batch must group two to four complete families")
+    require(families_per_batch == 20, "Production masters group exactly twenty complete families")
     require(len(families) >= 2, "At least two families are required for multi-family production")
     groups = [families[i:i + families_per_batch] for i in range(0, len(families), families_per_batch)]
     if len(groups[-1]) == 1:
@@ -139,9 +140,7 @@ def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=2)
     result = []
     for index, group in enumerate(groups, 1):
         batch_id = f"batch-{index:03d}"
-        # A complete-family batch spans several native-resolution source sheets.
-        # Rotate the second family's stages so each sheet is a cross-family panel,
-        # not a request to generate an individual evolution stage sequentially.
+        # Native source tiles preserve detail when a provider cannot emit the UHD master.
         ordered = []
         rotated = []
         for family_index, family in enumerate(group):
@@ -156,7 +155,7 @@ def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=2)
         cell_height = max(1024, cell_size)
         for sheet_index, start in enumerate(range(0, len(ordered), 2), 1):
             selected = ordered[start:start + 2]
-            sheet_id = f"{batch_id}-sheet-{sheet_index:02d}"
+            sheet_id = f"master-{index:02d}-tile-{sheet_index:03d}"
             sheets.append(dict(id=sheet_id, status="pending",
                                layout=dict(columns=len(selected), rows=1, cellWidth=cell_size, cellHeight=cell_height,
                                            width=len(selected) * cell_size, height=cell_height, coordinateOrigin="top-left"),
@@ -164,20 +163,35 @@ def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=2)
                                promptPath=f"{OUTPUT}/prompts/{sheet_id}.txt",
                                generatedSheetPath=None, generatedSheetSha256=None, review=None, qa=None))
             for column, (family, stage) in enumerate(selected):
+                family_position = group.index(family)
+                slots = max(f["stageCount"] for f in group)
+                master_column = (family_position % 2) * slots + stage["stage"] - 1
+                master_row = family_position // 2
                 cells.append(dict(familyId=family["id"], stage=stage["stage"], spriteName=stage["spriteName"],
                                   sheetId=sheet_id, column=column, row=0,
                                   rect=dict(x=column * cell_size, y=0, width=cell_size, height=cell_height),
+                                  masterColumn=master_column, masterRow=master_row,
+                                  masterRect=dict(x=master_column * cell_size, y=master_row * cell_height,
+                                                  width=cell_size, height=cell_height),
                                   sourcePath=stage["front"]["path"], acceptedSpritePath=None, acceptedSpriteSha256=None))
+        columns, rows = max(f["stageCount"] for f in group) * 2, math.ceil(len(group) / 2)
         result.append(dict(id=batch_id, familyIds=[f["id"] for f in group], spriteCount=len(cells),
-                           defaultFacing="Left", status="pending", cells=cells, sheets=sheets, review=None))
+                           defaultFacing="Left", status="pending", cells=cells, sheets=sheets, review=None,
+                           layout=dict(columns=columns, rows=rows, cellWidth=cell_size, cellHeight=cell_height,
+                                       width=columns * cell_size, height=rows * cell_height, coordinateOrigin="top-left"),
+                           referenceSheetPath=f"{OUTPUT}/references/master-{index:02d}-native-reference.png",
+                           promptPath=f"{OUTPUT}/prompts/master-{index:02d}.txt",
+                           generatedSheetPath=None, generatedSheetSha256=None, masterOrigin=None, qa=None,
+                           verifiedMasterSha256=None))
     return result
 
 
-def audit(root: Path, cell_size=MIN_CELL, families_per_batch=2):
+def audit(root: Path, cell_size=MIN_CELL, families_per_batch=20, production=True):
     root = root.resolve()
     canonical_path = inside(root, ART + "/manifest.json")
     canonical = json.loads(canonical_path.read_text(encoding="utf-8-sig"))
     entries = canonical["monsters"]
+    require(not production or len(entries) == 80, "Production requires exactly eighty existing monster families")
     require(len({entry["id"] for entry in entries}) == len(entries), "Duplicate family IDs in canonical manifest")
     definitions = {p.stem: p for p in inside(root, DEFINITIONS).glob("*.asset")}
     require(set(definitions) == {entry["id"] for entry in entries}, "Manifest and definition family sets disagree")
@@ -237,7 +251,7 @@ def audit(root: Path, cell_size=MIN_CELL, families_per_batch=2):
                        inside(root, "Assets/_Aevareth_Monster_Realm/Runtime/Adventure/Monsters/MonsterGrowth.cs")]
     protected_paths.extend(sorted(inside(root, "Assets/_Aevareth_Monster_Realm/Runtime/Adventure/Combat").glob("*.cs")))
     protection = [dict(path=path.relative_to(root).as_posix(), sha256=digest(path)) for path in protected_paths if path.is_file()]
-    return dict(schemaVersion=2, canonicalManifestPath=ART + "/manifest.json", canonicalManifestSha256=canonical_sha,
+    return dict(schemaVersion=3, canonicalManifestPath=ART + "/manifest.json", canonicalManifestSha256=canonical_sha,
                 sourceSnapshotSha256=fingerprint, defaultFacing="Left", minimumCellSize=MIN_CELL,
                 gameplayProtection=protection, preparedCanonicalManifestPath=None, preparedCanonicalManifestSha256=None,
                 summary=dict(families=len(families), stages=sum(f["stageCount"] for f in families), sourcePngs=len(sizes),
@@ -258,6 +272,8 @@ def stage_lookup(manifest):
 
 
 def find_sheet(batch, sheet_id):
+    if sheet_id == batch["id"]:
+        return batch
     require(sheet_id or len(batch["sheets"]) == 1, "Select --sheet-id; a complete-family batch contains multiple source sheets")
     result = [sheet for sheet in batch["sheets"] if sheet["id"] == sheet_id or sheet_id is None]
     require(len(result) == 1, "Unknown or duplicated source sheet ID: " + str(sheet_id))
@@ -265,13 +281,36 @@ def find_sheet(batch, sheet_id):
 
 
 def sheet_cells(batch, sheet):
-    return [cell for cell in batch["cells"] if cell["sheetId"] == sheet["id"]]
+    return batch["cells"] if sheet["id"] == batch["id"] else [cell for cell in batch["cells"] if cell["sheetId"] == sheet["id"]]
+
+
+def cell_rect(batch, sheet, cell):
+    return cell["masterRect"] if sheet["id"] == batch["id"] else cell["rect"]
+
+
+def cell_position(batch, sheet, cell):
+    return (cell["masterColumn"], cell["masterRow"]) if sheet["id"] == batch["id"] else (cell["column"], cell["row"])
+
+
+def validate_catalog(manifest, production=True):
+    require(manifest.get("schemaVersion") == 3, "Re-audit the catalog for the four-master schema version 3")
+    families, groups = manifest["families"], manifest["batches"]
+    require(not production or (len(families) == 80 and len(groups) == 4 and all(len(b["familyIds"]) == 20 for b in groups)),
+            "Production requires exactly four masters with twenty families each, covering all eighty families")
+    ordered = [family["id"] for family in families]
+    require(len(set(ordered)) == len(ordered) and ordered == sorted(ordered), "Family order must preserve the audited alphabetic catalog")
+    require([fid for batch in groups for fid in batch["familyIds"]] == ordered,
+            "Masters must cover consecutive complete families exactly once")
+    require([batch["id"] for batch in groups] == [f"batch-{i:03d}" for i in range(1, len(groups) + 1)],
+            "Master batch IDs must follow their audited catalog order")
+    for batch in groups:
+        validate_mapping(manifest, batch)
 
 
 def validate_mapping(manifest, batch):
     require(re.fullmatch(r"batch-\d{3,}", batch["id"]), "Unsafe batch identifier")
     family_map = {f["id"]: f for f in manifest["families"]}
-    require(len(set(batch["familyIds"])) == len(batch["familyIds"]) >= 2, "A batch must contain distinct complete families")
+    require(2 <= len(set(batch["familyIds"])) == len(batch["familyIds"]) <= 20, "A batch must contain distinct complete families, at most twenty")
     require(all(fid in family_map for fid in batch["familyIds"]), "Unknown batch family")
     expected = {(fid, s["stage"]) for fid in batch["familyIds"] for s in family_map[fid]["stages"]}
     keys = [(c["familyId"], c["stage"]) for c in batch["cells"]]
@@ -282,7 +321,7 @@ def validate_mapping(manifest, batch):
     require({c["sheetId"] for c in batch["cells"]} == {s["id"] for s in sheets}, "Cells and source sheets disagree")
     lookup = stage_lookup(manifest)
     for sheet in sheets:
-        require(re.fullmatch(re.escape(batch["id"]) + r"-sheet-\d{2,}", sheet["id"]), "Unsafe sheet identifier")
+        require(re.fullmatch(r"master-\d{2,}-tile-\d{3,}", sheet["id"]), "Unsafe sheet identifier")
         layout = sheet["layout"]
         require(layout["coordinateOrigin"] == "top-left" and min(layout["cellWidth"], layout["cellHeight"]) >= MIN_CELL,
                 "Invalid cell resolution or coordinate origin")
@@ -299,6 +338,21 @@ def validate_mapping(manifest, batch):
             stage = lookup[cell["familyId"], cell["stage"]]
             require(cell["spriteName"] == stage["spriteName"] and cell["sourcePath"] == stage["front"]["path"],
                     "Cell identity does not match its authoritative stage")
+    layout = batch["layout"]
+    slots = max(family_map[fid]["stageCount"] for fid in batch["familyIds"])
+    require(layout == dict(columns=slots * 2, rows=math.ceil(len(batch["familyIds"]) / 2),
+                           cellWidth=layout["cellWidth"], cellHeight=layout["cellHeight"],
+                           width=slots * 2 * layout["cellWidth"], height=math.ceil(len(batch["familyIds"]) / 2) * layout["cellHeight"],
+                           coordinateOrigin="top-left"), "Invalid final master grid")
+    for cell in batch["cells"]:
+        family_index = batch["familyIds"].index(cell["familyId"])
+        column, row = (family_index % 2) * slots + cell["stage"] - 1, family_index // 2
+        require((cell["masterColumn"], cell["masterRow"]) == (column, row) and
+                cell["masterRect"] == dict(x=column * layout["cellWidth"], y=row * layout["cellHeight"],
+                                           width=layout["cellWidth"], height=layout["cellHeight"]),
+                "Master cells must preserve complete-family stage order")
+        require((cell["rect"]["width"], cell["rect"]["height"]) == (layout["cellWidth"], layout["cellHeight"]),
+                "Master assembly must preserve native tile resolution without scaling")
 
 
 def verify_snapshot(root, manifest, batch=None):
@@ -336,8 +390,9 @@ def reference_sheet(root, manifest, batch, sheet_id=None):
         sprite = sprite.crop(body)
         padding = max(32, layout["cellWidth"] // 16)
         sprite.thumbnail((layout["cellWidth"] - 2 * padding, layout["cellHeight"] - 2 * padding), Image.Resampling.LANCZOS)
-        sheet.alpha_composite(sprite, (cell["rect"]["x"] + (layout["cellWidth"] - sprite.width) // 2,
-                                       cell["rect"]["y"] + (layout["cellHeight"] - sprite.height) // 2))
+        rectangle = cell_rect(batch, record, cell)
+        sheet.alpha_composite(sprite, (rectangle["x"] + (layout["cellWidth"] - sprite.width) // 2,
+                                       rectangle["y"] + (layout["cellHeight"] - sprite.height) // 2))
     output = inside(root, record["referenceSheetPath"])
     require(output.is_relative_to(inside(root, OUTPUT + "/references")), "Reference output must remain outside Assets")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -345,11 +400,12 @@ def reference_sheet(root, manifest, batch, sheet_id=None):
     mapping = []
     for cell in sheet_cells(batch, record):
         stage = stages[cell["familyId"], cell["stage"]]
-        mapping.append(f"Cell {cell['column'] + 1}: {cell['familyId']}, existing stage {cell['stage']}, {stage['title']}; exact source reference in that same cell.")
+        column, row = cell_position(batch, record, cell)
+        mapping.append(f"Cell column {column + 1}, row {row + 1}: {cell['familyId']}, existing stage {cell['stage']}, {stage['title']}; exact source reference in that same cell.")
     prompt = (f"Edit this original Aevareth monster reference sheet into a production canonical combat sprite sheet. "
               f"This is source sheet {record['id']} of complete multi-family batch {batch['id']}, covering "
               f"{', '.join(batch['familyIds'])} and all their actual evolution stages across its source sheets. "
-              f"Return exactly {layout['width']}x{layout['height']} pixels, {layout['columns']} columns and one row, "
+              f"Return exactly {layout['width']}x{layout['height']} pixels, {layout['columns']} columns and {layout['rows']} rows, "
               f"each cell {layout['cellWidth']}x{layout['cellHeight']} pixels. " + " ".join(mapping) + " "
               "Preserve each referenced monster's original anatomy, identity, colors, elemental features, proportions and evolution characteristics. "
               "Revise the pose into a clear three-quarter SIDE VIEW combat angle, every creature facing LEFT with its muzzle or beak aimed left. "
@@ -358,7 +414,7 @@ def reference_sheet(root, manifest, batch, sheet_id=None):
               "Use generous completely transparent padding, at least 32 pixels on every cell edge. "
               "Actual RGBA alpha-zero background everywhere outside the creature: no backdrop, no haze, no atmospheric glow spanning the canvas, "
               "no floor, no contact shadow, no labels, no border, no grid lines. Preserve localized intrinsic elemental details only. "
-              "Both monsters are independent game sprites and must remain suitable for horizontal flipping. Do not upscale a smaller result.\n")
+              "All monsters are independent game sprites and must remain suitable for horizontal flipping. Leave every unassigned cell empty. Do not upscale a smaller result.\n")
     prompt_path = inside(root, record["promptPath"])
     require(prompt_path.is_relative_to(inside(root, OUTPUT + "/prompts")), "Prompt output must remain outside Assets")
     prompt_path.parent.mkdir(parents=True, exist_ok=True)
@@ -370,7 +426,7 @@ def inspect_sheet(manifest, batch, sheet_path, sheet_id=None):
     validate_mapping(manifest, batch)
     record = find_sheet(batch, sheet_id)
     active_cells = sheet_cells(batch, record)
-    occupied = {(cell["column"], cell["row"]) for cell in active_cells}
+    occupied = {cell_position(batch, record, cell) for cell in active_cells}
     layout, errors, cells, fingerprints = record["layout"], [], [], set()
     with Image.open(sheet_path) as source:
         require(source.format == "PNG" and source.mode == "RGBA", "Generated sheet must have actual RGBA PNG transparency")
@@ -378,7 +434,7 @@ def inspect_sheet(manifest, batch, sheet_path, sheet_id=None):
                 f"Generated resolution {source.size} does not match required {(layout['width'], layout['height'])}; upscaling is not accepted")
         sheet = source.copy()
     for cell in active_cells:
-        r = cell["rect"]
+        r = cell_rect(batch, record, cell)
         crop = sheet.crop((r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]))
         alpha = crop.getchannel("A")
         histogram = alpha.histogram()
@@ -429,33 +485,82 @@ def accept_sheet(root, manifest, batch, sheet_path, reviewer, review_note, ident
     qa = inspect_sheet(manifest, batch, sheet_path, record["id"])
     require(qa["passed"], "Generated batch failed quality checks: " + "; ".join(qa["errors"]))
     # Do not destroy a previously accepted revision while attempting a failed repair.
-    destination = inside(root, f"{OUTPUT}/generated/{record['id']}-{qa['sheetSha256'][:12]}.png")
+    master = record["id"] == batch["id"]
+    master_index = int(batch["id"].split("-")[1])
+    destination = inside(root, f"{OUTPUT}/masters/master-{master_index:02d}.png" if master else
+                         f"{OUTPUT}/generated/{record['id']}-{qa['sheetSha256'][:12]}.png")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(sheet_path, destination)
-    require(digest(destination) == qa["sheetSha256"], "Sheet changed during acceptance")
+    staging = destination.with_suffix(".png.tmp")
+    shutil.copyfile(sheet_path, staging)
+    require(digest(staging) == qa["sheetSha256"], "Sheet changed during acceptance")
     accepted_dir = inside(root, f"{OUTPUT}/accepted/{batch['id']}/{record['id']}/{qa['sheetSha256'][:12]}")
     accepted_dir.mkdir(parents=True, exist_ok=True)
-    with Image.open(destination) as image:
+    with Image.open(staging) as image:
         for cell in sheet_cells(batch, record):
             require(re.fullmatch(r"[A-Za-z0-9_]+", cell["spriteName"]), "Unsafe sprite filename")
-            r = cell["rect"]
+            r = cell_rect(batch, record, cell)
             output = accepted_dir / (cell["spriteName"] + ".png")
             crop = image.crop((r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"]))
             crop.putalpha(crop.getchannel("A").point(lambda alpha: 0 if alpha <= ALPHA_NOISE_MAX else alpha))
             crop.save(output)
             cell["acceptedSpritePath"] = output.relative_to(root).as_posix()
             cell["acceptedSpriteSha256"] = digest(output)
+    if master and destination.exists() and digest(destination) != qa["sheetSha256"]:
+        previous = inside(root, f"{OUTPUT}/revisions/master-{master_index:02d}-{digest(destination)[:12]}.png")
+        previous.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(destination, previous)
+    staging.replace(destination)
     record.update(status="accepted", generatedSheetPath=destination.relative_to(root).as_posix(), generatedSheetSha256=qa["sheetSha256"], qa=qa,
                  review=dict(approved=True, reviewer=reviewer.strip(), notes=review_note.strip(), identityReviewed=True, facingReviewed=True, mappingReviewed=True,
                              scope="Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"))
-    complete = all(sheet["status"] == "accepted" for sheet in batch["sheets"])
-    batch["status"] = "accepted" if complete else "partial"
-    batch["review"] = dict(approved=True, reviewer=", ".join(sorted({sheet["review"]["reviewer"] for sheet in batch["sheets"]})),
-                           notes="\n".join(sheet["id"] + ": " + sheet["review"]["notes"] for sheet in batch["sheets"]),
-                           identityReviewed=True, facingReviewed=True, mappingReviewed=True) if complete else None
+    batch["verifiedMasterSha256"] = None
+    if master:
+        batch["masterOrigin"] = "direct"
+    else:
+        batch["status"] = "partial"
+        batch["review"] = None
     manifest["summary"]["acceptedBatches"] = sum(b["status"] == "accepted" for b in manifest["batches"])
     manifest["summary"]["acceptedSprites"] = sum(bool(c["acceptedSpritePath"]) for b in manifest["batches"] for c in b["cells"])
     return qa
+
+
+def crop_rectangle(image, rectangle):
+    return image.crop((rectangle["x"], rectangle["y"], rectangle["x"] + rectangle["width"], rectangle["y"] + rectangle["height"]))
+
+
+def reviewed(record):
+    review = record.get("review") or {}
+    return record.get("status") == "accepted" and review.get("approved") and review.get("reviewer") and review.get("notes") and all(
+        review.get(name) for name in ("identityReviewed", "facingReviewed", "mappingReviewed"))
+
+
+def assemble_master(root, manifest, batch):
+    """Assemble reviewed native tile cells without interpolation or changing pixels."""
+    validate_mapping(manifest, batch)
+    verify_snapshot(root, manifest, batch)
+    require(all(reviewed(sheet) for sheet in batch["sheets"]), "Every native source tile must pass visual review before master assembly")
+    layout = batch["layout"]
+    image = Image.new("RGBA", (layout["width"], layout["height"]))
+    for sheet in batch["sheets"]:
+        path = inside(root, sheet["generatedSheetPath"])
+        require(digest(path) == sheet["generatedSheetSha256"], "Accepted source tile changed: " + sheet["id"])
+        require(inspect_sheet(manifest, batch, path, sheet["id"])["passed"], "Accepted source tile no longer passes quality checks")
+        with Image.open(path) as tile:
+            for cell in sheet_cells(batch, sheet):
+                rectangle = cell["masterRect"]
+                image.paste(crop_rectangle(tile, cell["rect"]), (rectangle["x"], rectangle["y"]))
+    temporary = inside(root, f"{OUTPUT}/assembly/{batch['id']}.png")
+    temporary.parent.mkdir(parents=True, exist_ok=True)
+    image.save(temporary)
+    reviewers = ", ".join(sorted({sheet["review"]["reviewer"] for sheet in batch["sheets"]}))
+    notes = "Lossless assembly of individually reviewed source tiles.\n" + "\n".join(
+        sheet["id"] + ": " + sheet["review"]["notes"] for sheet in batch["sheets"])
+    try:
+        result = accept_sheet(root, manifest, batch, temporary, reviewers, notes, True, True, True, batch["id"])
+        batch["masterOrigin"] = "lossless-tiles"
+        return result
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def inspect_attempt(root, manifest, batch, sheet_path, prompt_path=None, visual_rejection=None, sheet_id=None):
@@ -492,8 +597,9 @@ def inspect_attempt(root, manifest, batch, sheet_path, prompt_path=None, visual_
     return receipt
 
 
-def prepare_import(root, manifest):
+def prepare_import(root, manifest, production=True):
     """Prepare the canonical manifest; the guarded Editor owns actual migration."""
+    validate_catalog(manifest, production)
     require(manifest["batches"] and all(batch["status"] == "accepted" for batch in manifest["batches"]),
             "Every family and valid stage must pass batch acceptance before preparing Unity import")
     verify_snapshot(root, manifest)
@@ -504,19 +610,34 @@ def prepare_import(root, manifest):
         require(review.get("approved") and review.get("reviewer") and review.get("notes") and
                 all(review.get(name) for name in ("identityReviewed", "facingReviewed", "mappingReviewed")),
                 "Incomplete visual review: " + batch["id"])
-        for record in batch["sheets"]:
-            sheet_review = record.get("review") or {}
-            require(record["status"] == "accepted" and sheet_review.get("approved") and sheet_review.get("reviewer") and sheet_review.get("notes") and
-                    all(sheet_review.get(name) for name in ("identityReviewed", "facingReviewed", "mappingReviewed")),
-                    "Source sheet has not passed complete visual review: " + record["id"])
-            sheet = inside(root, record["generatedSheetPath"])
-            require(digest(sheet) == record["generatedSheetSha256"], "Accepted sheet changed: " + record["id"])
-            require(inspect_sheet(manifest, batch, sheet, record["id"])["passed"], "Accepted sheet no longer passes quality checks")
+        require(batch.get("masterOrigin") in ("direct", "lossless-tiles"), "Master production origin is required")
+        master_path = inside(root, batch["generatedSheetPath"])
+        expected_path = inside(root, f"{OUTPUT}/masters/master-{int(batch['id'].split('-')[1]):02d}.png")
+        require(master_path == expected_path, "Final masters must use the four canonical production PNG paths")
+        require(digest(master_path) == batch["generatedSheetSha256"], "Accepted master changed: " + batch["id"])
+        require(inspect_sheet(manifest, batch, master_path, batch["id"])["passed"], "Accepted master no longer passes quality checks")
+        if batch["masterOrigin"] == "lossless-tiles":
+            with Image.open(master_path) as master:
+                for record in batch["sheets"]:
+                    require(reviewed(record), "Source sheet has not passed complete visual review: " + record["id"])
+                    path = inside(root, record["generatedSheetPath"])
+                    require(digest(path) == record["generatedSheetSha256"], "Accepted sheet changed: " + record["id"])
+                    require(inspect_sheet(manifest, batch, path, record["id"])["passed"], "Accepted sheet no longer passes quality checks")
+                    with Image.open(path) as tile:
+                        for cell in sheet_cells(batch, record):
+                            require(crop_rectangle(master, cell["masterRect"]).tobytes() == crop_rectangle(tile, cell["rect"]).tobytes(),
+                                    "Master pixels differ from their native source tile: " + cell["spriteName"])
+        with Image.open(master_path) as master:
+            master_pixels = master.copy()
         for cell in batch["cells"]:
             path = inside(root, cell["acceptedSpritePath"])
             require(path.is_relative_to(inside(root, OUTPUT + "/accepted")), "Accepted sprites must be outside Assets")
             require(digest(path) == cell["acceptedSpriteSha256"], "Accepted sprite changed: " + cell["spriteName"])
             with Image.open(path) as image:
+                expected = crop_rectangle(master_pixels, cell["masterRect"])
+                expected.putalpha(expected.getchannel("A").point(lambda alpha: 0 if alpha <= ALPHA_NOISE_MAX else alpha))
+                require(image.mode == "RGBA" and image.size == expected.size and image.tobytes() == expected.tobytes(),
+                        "Extracted pixels differ from their final master: " + cell["spriteName"])
                 body = image.getchannel("A").point(lambda a: 255 if a > VISIBLE_ALPHA_MIN else 0).getbbox()
                 require(body is not None, "Accepted extracted sprite is empty")
                 fingerprint = hashlib.sha256(image.crop(body).tobytes()).hexdigest()
@@ -525,6 +646,7 @@ def prepare_import(root, manifest):
             key = (cell["familyId"], cell["stage"])
             require(key not in accepted, "A stage appears in more than one accepted batch")
             accepted[key] = cell
+        master_pixels.close()
     originals = stage_lookup(manifest)
     require(accepted.keys() == originals.keys(), "Accepted artwork does not cover the exact original catalog")
     canonical = json.loads(inside(root, manifest["canonicalManifestPath"]).read_text(encoding="utf-8-sig"))
@@ -559,6 +681,8 @@ def prepare_import(root, manifest):
     write_json(prepared, canonical)
     manifest["preparedCanonicalManifestPath"] = prepared.relative_to(root).as_posix()
     manifest["preparedCanonicalManifestSha256"] = digest(prepared)
+    for batch in manifest["batches"]:
+        batch["verifiedMasterSha256"] = batch["generatedSheetSha256"]
     return prepared
 
 
@@ -568,10 +692,11 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     inventory = commands.add_parser("audit", help="Audit authoritative stages and write complete-family batch inventory")
     inventory.add_argument("--cell-size", type=int, default=MIN_CELL)
-    inventory.add_argument("--families-per-batch", type=int, default=2)
+    inventory.add_argument("--families-per-batch", type=int, default=20, choices=(20,))
     references = commands.add_parser("references", help="Compose original-art reference sheets outside Assets")
     references.add_argument("--batch", help="Only this batch; omission processes all")
     references.add_argument("--sheet-id", help="Only this source sheet; omission processes every sheet in selected batches")
+    references.add_argument("--masters", action="store_true", help="Prepare complete twenty-family master references instead of native tile references")
     inspect = commands.add_parser("inspect", help="Check a generated batch without adopting it")
     inspect.add_argument("--batch", required=True)
     inspect.add_argument("--sheet-id", required=True)
@@ -579,6 +704,8 @@ def main(argv=None):
     inspect.add_argument("--prompt-file", type=Path, help="Preserve the exact generation prompt alongside this attempt")
     inspect.add_argument("--visual-rejection", help="Record a failed angle/identity/mapping review without accepting the sheet")
     commands.add_parser("prepare-import", help="Prepare canonical manifest after every batch has passed review")
+    assemble = commands.add_parser("assemble", help="Losslessly assemble reviewed native tiles into final UHD masters")
+    assemble.add_argument("--batch", help="Only this batch; omission assembles all four")
     accept = commands.add_parser("accept", help="Slice an explicitly reviewed, passing sheet outside Assets")
     accept.add_argument("--batch", required=True)
     accept.add_argument("--sheet-id", required=True)
@@ -593,14 +720,14 @@ def main(argv=None):
     lock = None
     lock_path = inside(root, OUTPUT + "/manifest.lock")
     try:
-        if args.command in ("audit", "accept", "prepare-import"):
+        if args.command in ("audit", "accept", "assemble", "prepare-import"):
             lock_path.parent.mkdir(parents=True, exist_ok=True)
             try:
                 lock = lock_path.open("x", encoding="utf-8")
                 lock.write(str(os.getpid()) + "\n")
                 lock.flush()
             except FileExistsError as error:
-                raise ValidationError("Another manifest mutation is active. Serialize audit/accept/prepare-import commands; inspect manifest.lock before recovering a crashed operation.") from error
+                raise ValidationError("Another manifest mutation is active. Serialize audit/accept/assemble/prepare-import commands; inspect manifest.lock before recovering a crashed operation.") from error
         if args.command == "audit":
             manifest = audit(root, args.cell_size, args.families_per_batch)
             if manifest_path.exists():
@@ -620,6 +747,7 @@ def main(argv=None):
             print(json.dumps(manifest["summary"]))
             return 0
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        validate_catalog(manifest)
         if args.command == "prepare-import":
             print(prepare_import(root, manifest))
             write_json(manifest_path, manifest)
@@ -627,9 +755,16 @@ def main(argv=None):
         if args.command == "references":
             batches = [find_batch(manifest, args.batch)] if args.batch else manifest["batches"]
             for batch in batches:
-                sheets = [find_sheet(batch, args.sheet_id)] if args.sheet_id else batch["sheets"]
+                sheets = [batch] if args.masters else [find_sheet(batch, args.sheet_id)] if args.sheet_id else batch["sheets"]
                 for sheet in sheets:
                     print(reference_sheet(root, manifest, batch, sheet["id"]))
+            return 0
+        if args.command == "assemble":
+            selected = [find_batch(manifest, args.batch)] if args.batch else manifest["batches"]
+            for batch in selected:
+                assemble_master(root, manifest, batch)
+                write_json(manifest_path, manifest)
+                print(batch["generatedSheetPath"])
             return 0
         batch = find_batch(manifest, args.batch)
         if args.command == "inspect":
