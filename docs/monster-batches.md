@@ -75,6 +75,22 @@ attempts return a nonzero exit code and never create accepted sprites. Add
 `--visual-rejection "reason"` to record an observed anatomy, angle, facing or
 mapping failure.
 
+For a fully separated native sprite that only needs padding, lossless packing
+can center its existing pixels:
+
+```powershell
+python tools/artwork/monster_batches.py normalize-packing --batch batch-001 --sheet-id master-01-tile-001 --sheet C:/art/source-sheet.png
+```
+
+This operation never resizes or redraws artwork. After the existing alpha-zero
+through eight noise cleanup, every body must already have at least one clear
+pixel separating it from its source cell boundary and fit at native resolution
+with the required padding. Boundary contact, overlap, missing content and bodies
+too large to fit are rejected. The original PNG, source and normalized hashes,
+integer offsets, body hashes and pixel-identity checks are retained in
+`tools/artwork/monster-batches/packing/`. Normalized sheets must still pass the
+unchanged automated checks and visual review before acceptance.
+
 Automated pixel checks cannot reliably establish monster identity, correct
 anatomy, three-quarter perspective, or facing direction. Review every valid cell
 against its own original reference before accepting it. Passing alpha checks is

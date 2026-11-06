@@ -325,6 +325,46 @@ class MonsterBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(batches.ValidationError, "without scaling"):
             batches.validate_mapping(self.manifest, self.batch)
 
+    def test_native_packing_centers_pixels_without_resizing_or_changing_raw_output(self):
+        path = self.generated_sheet()
+        with Image.open(path) as image:
+            first = image.crop((100, 100, 651, 651))
+            image.paste((0, 0, 0, 0), (0, 0, 768, 1024))
+            image.paste(first, (2, 100))
+            image.save(path)
+        raw_hash = batches.digest(path)
+        self.assertFalse(self.inspect(path)["passed"])
+        result = batches.normalize_packing(self.root, self.manifest, self.batch, path, self.sheet["id"])
+        self.assertEqual("packed-awaiting-visual-review", result["status"])
+        self.assertEqual(raw_hash, batches.digest(path))
+        self.assertEqual(raw_hash, batches.digest(self.root / result["sourceSheetPath"]))
+        self.assertTrue(result["qa"]["passed"])
+        self.assertTrue(all(cell["nativePixelsVerified"] for cell in result["cells"]))
+        self.assertEqual(106, result["cells"][0]["offsetX"])
+        with Image.open(self.root / result["normalizedSheetPath"]) as packed:
+            self.assertEqual((1536, 1024), packed.size)
+            self.assertEqual(first.tobytes(), packed.crop((108, 236, 659, 787)).tobytes())
+        self.assertEqual("pending", self.batch["status"])
+        self.assertIsNone(self.batch["cells"][0]["acceptedSpritePath"])
+
+    def test_native_packing_refuses_boundary_contact_overlap_and_resizing(self):
+        for bounds, message in (((0, 100, 600, 650), "touching"), ((1, 100, 766, 650), "without resizing")):
+            path = self.generated_sheet()
+            with Image.open(path) as image:
+                image.paste((0, 0, 0, 0), (0, 0, 768, 1024))
+                ImageDraw.Draw(image).rectangle(bounds, fill=(20, 180, 90, 255))
+                image.save(path)
+            with self.assertRaisesRegex(batches.ValidationError, message):
+                batches.normalize_packing(self.root, self.manifest, self.batch, path, self.sheet["id"])
+            receipt_path = self.root / batches.OUTPUT / "packing" / self.batch["id"] / self.sheet["id"] / batches.digest(path)[:12] / "receipt.json"
+            receipt = json.loads(receipt_path.read_text())
+            self.assertEqual("rejected", receipt["status"])
+            self.assertIn(message, receipt["error"])
+        path = self.root / "undersized.png"
+        Image.new("RGBA", (1024, 1024)).save(path)
+        with self.assertRaisesRegex(batches.ValidationError, "resizing is forbidden"):
+            batches.normalize_packing(self.root, self.manifest, self.batch, path, self.sheet["id"])
+
     def test_preparation_rejects_pending_or_tampered_extraction(self):
         with self.assertRaisesRegex(batches.ValidationError, "Every family"):
             batches.prepare_import(self.root, self.manifest, production=False)

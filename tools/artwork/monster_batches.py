@@ -528,6 +528,70 @@ def crop_rectangle(image, rectangle):
     return image.crop((rectangle["x"], rectangle["y"], rectangle["x"] + rectangle["width"], rectangle["y"] + rectangle["height"]))
 
 
+def normalize_packing(root, manifest, batch, sheet_path, sheet_id):
+    """Repack separated native cells by integer translation; never repair clipped artwork."""
+    validate_mapping(manifest, batch)
+    verify_snapshot(root, manifest, batch)
+    record = find_sheet(batch, sheet_id)
+    source_hash = digest(Path(sheet_path))
+    output = inside(root, f"{OUTPUT}/packing/{batch['id']}/{record['id']}/{source_hash[:12]}")
+    output.mkdir(parents=True, exist_ok=True)
+    original = output / "raw.png"
+    if Path(sheet_path).resolve() != original.resolve():
+        shutil.copyfile(sheet_path, original)
+    require(digest(original) == source_hash, "Provider output changed while preserving native packing input")
+    receipt = dict(status="rejected", sourceSheetPath=original.relative_to(root).as_posix(), sourceSheetSha256=source_hash,
+                   batchId=batch["id"], sheetId=record["id"], alphaNoiseThreshold=ALPHA_NOISE_MAX,
+                   operation="integer-cell-translation-without-resampling", cells=[])
+    try:
+        layout = record["layout"]
+        with Image.open(original) as source:
+            require(source.format == "PNG" and source.mode == "RGBA" and source.size == (layout["width"], layout["height"]),
+                    "Packing requires exact native RGBA PNG dimensions; resizing is forbidden")
+            normalized = Image.new("RGBA", source.size)
+            occupied = {cell_position(batch, record, cell) for cell in sheet_cells(batch, record)}
+            for row in range(layout["rows"]):
+                for column in range(layout["columns"]):
+                    if (column, row) in occupied:
+                        continue
+                    empty = source.crop((column * layout["cellWidth"], row * layout["cellHeight"],
+                                         (column + 1) * layout["cellWidth"], (row + 1) * layout["cellHeight"]))
+                    require(empty.getchannel("A").getextrema()[1] <= ALPHA_NOISE_MAX,
+                            "Packing cannot remove artwork in an unassigned cell")
+            for cell in sheet_cells(batch, record):
+                rectangle = cell_rect(batch, record, cell)
+                crop = crop_rectangle(source, rectangle)
+                crop.putalpha(crop.getchannel("A").point(lambda alpha: 0 if alpha <= ALPHA_NOISE_MAX else alpha))
+                bounds = crop.getchannel("A").getbbox()
+                require(bounds is not None, "Packing cannot create missing artwork: " + cell["spriteName"])
+                require(min(bounds[0], bounds[1], crop.width - bounds[2], crop.height - bounds[3]) >= 1,
+                        "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: " + cell["spriteName"])
+                body = crop.crop(bounds)
+                padding = max(32, min(crop.width, crop.height) // 32)
+                require(body.width + 2 * padding <= crop.width and body.height + 2 * padding <= crop.height,
+                        "Native artwork cannot fit required padding without resizing: " + cell["spriteName"])
+                x, y = (crop.width - body.width) // 2, (crop.height - body.height) // 2
+                normalized.paste(body, (rectangle["x"] + x, rectangle["y"] + y))
+                packed = normalized.crop((rectangle["x"] + x, rectangle["y"] + y,
+                                          rectangle["x"] + x + body.width, rectangle["y"] + y + body.height))
+                require(packed.tobytes() == body.tobytes(), "Packing altered native RGBA body pixels")
+                receipt["cells"].append(dict(spriteName=cell["spriteName"], sourceBounds=list(bounds),
+                                              offsetX=x - bounds[0], offsetY=y - bounds[1],
+                                              bodySha256=hashlib.sha256(body.tobytes()).hexdigest(), nativePixelsVerified=True))
+        target = output / "sheet.png"
+        normalized.save(target)
+        qa = inspect_sheet(manifest, batch, target, record["id"])
+        require(qa["passed"], "Packed sheet still fails unchanged QA: " + "; ".join(qa["errors"]))
+        receipt.update(status="packed-awaiting-visual-review", normalizedSheetPath=target.relative_to(root).as_posix(),
+                       normalizedSheetSha256=digest(target), qa=qa)
+        return receipt
+    except ValidationError as error:
+        receipt["error"] = str(error)
+        raise
+    finally:
+        write_json(output / "receipt.json", receipt)
+
+
 def reviewed(record):
     review = record.get("review") or {}
     return record.get("status") == "accepted" and review.get("approved") and review.get("reviewer") and review.get("notes") and all(
@@ -703,6 +767,10 @@ def main(argv=None):
     inspect.add_argument("--sheet", required=True, type=Path)
     inspect.add_argument("--prompt-file", type=Path, help="Preserve the exact generation prompt alongside this attempt")
     inspect.add_argument("--visual-rejection", help="Record a failed angle/identity/mapping review without accepting the sheet")
+    packing = commands.add_parser("normalize-packing", help="Losslessly center separated native cell artwork, preserving raw output and offsets")
+    packing.add_argument("--batch", required=True)
+    packing.add_argument("--sheet-id", required=True)
+    packing.add_argument("--sheet", required=True, type=Path)
     commands.add_parser("prepare-import", help="Prepare canonical manifest after every batch has passed review")
     assemble = commands.add_parser("assemble", help="Losslessly assemble reviewed native tiles into final UHD masters")
     assemble.add_argument("--batch", help="Only this batch; omission assembles all four")
@@ -767,6 +835,9 @@ def main(argv=None):
                 print(batch["generatedSheetPath"])
             return 0
         batch = find_batch(manifest, args.batch)
+        if args.command == "normalize-packing":
+            print(json.dumps(normalize_packing(root, manifest, batch, args.sheet, args.sheet_id), indent=2))
+            return 0
         if args.command == "inspect":
             result = inspect_attempt(root, manifest, batch, args.sheet, args.prompt_file, args.visual_rejection, args.sheet_id)
             print(json.dumps(result, indent=2))
