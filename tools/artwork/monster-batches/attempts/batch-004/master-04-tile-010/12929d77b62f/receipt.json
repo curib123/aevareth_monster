@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-010",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-9be1b159-ca40-4cf5-90ae-05c481d9230e.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-010/12929d77b62f/sheet.png",
+  "sheetSha256": "12929d77b62fa26469f9ae6ecc79d3a5cfa9e549a77a7fe4b2405dee108e076b",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "12929d77b62fa26469f9ae6ecc79d3a5cfa9e549a77a7fe4b2405dee108e076b",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Zephmoth_Stage02",
+        "passed": true,
+        "transparentFraction": 0.728804,
+        "exactTransparentFraction": 0.698291,
+        "visibleBounds": [
+          74,
+          207,
+          662,
+          819
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Zephyrlynx_Stage04",
+        "passed": true,
+        "transparentFraction": 0.639191,
+        "exactTransparentFraction": 0.596825,
+        "visibleBounds": [
+          72,
+          172,
+          716,
+          833
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

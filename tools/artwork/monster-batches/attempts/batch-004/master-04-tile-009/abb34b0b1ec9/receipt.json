@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-009",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-6a2c34e2-faf1-4e17-893f-2e271c73480b.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-009/abb34b0b1ec9/sheet.png",
+  "sheetSha256": "abb34b0b1ec940194834399cb4321e57d8766220f9a254f7459dd91ec4be62ac",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "abb34b0b1ec940194834399cb4321e57d8766220f9a254f7459dd91ec4be62ac",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Voltalet_Stage03",
+        "passed": true,
+        "transparentFraction": 0.748951,
+        "exactTransparentFraction": 0.692156,
+        "visibleBounds": [
+          117,
+          214,
+          633,
+          788
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Voltusk_Stage05",
+        "passed": true,
+        "transparentFraction": 0.728668,
+        "exactTransparentFraction": 0.684157,
+        "visibleBounds": [
+          127,
+          211,
+          672,
+          792
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-012",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-a1ad2d48-d28c-42f1-a84d-f087aac32951.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-012/ea709fee5079/sheet.png",
+  "sheetSha256": "ea709fee507993b822e791a211250444dbc7a39c97419373b0af96696c2428e6",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "ea709fee507993b822e791a211250444dbc7a39c97419373b0af96696c2428e6",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Stinglet_Stage01",
+        "passed": true,
+        "transparentFraction": 0.800191,
+        "exactTransparentFraction": 0.772574,
+        "visibleBounds": [
+          84,
+          247,
+          690,
+          798
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Stormkid_Stage03",
+        "passed": true,
+        "transparentFraction": 0.694846,
+        "exactTransparentFraction": 0.639834,
+        "visibleBounds": [
+          50,
+          140,
+          686,
+          854
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

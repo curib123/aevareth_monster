@@ -1,0 +1,52 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-003",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-038f09e6-aa94-4e64-9294-4641bc0f1ae0.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-003/2e9d7a8d4d82/sheet.png",
+  "sheetSha256": "2e9d7a8d4d82e9f6ec62266c6d8ecf81fcbf5a21b83e180fd46c2dff287131a0",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "2e9d7a8d4d82e9f6ec62266c6d8ecf81fcbf5a21b83e180fd46c2dff287131a0",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Stormwarden_Stage04",
+        "passed": false,
+        "transparentFraction": 0.627759,
+        "exactTransparentFraction": 0.355029,
+        "visibleBounds": [
+          86,
+          149,
+          756,
+          845
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Tempestral_Stage01",
+        "passed": true,
+        "transparentFraction": 0.799048,
+        "exactTransparentFraction": 0.425732,
+        "visibleBounds": [
+          145,
+          297,
+          694,
+          795
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Stormwarden_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

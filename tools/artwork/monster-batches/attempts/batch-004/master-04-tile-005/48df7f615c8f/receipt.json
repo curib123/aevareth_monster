@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-005",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-d51da5c6-4513-4e40-a883-7c243843f1f9.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-005/48df7f615c8f/sheet.png",
+  "sheetSha256": "48df7f615c8fa082d446bd47260e9f100a235fc298746a35d91357892e392df3",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "48df7f615c8fa082d446bd47260e9f100a235fc298746a35d91357892e392df3",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Tidepup_Stage02",
+        "passed": true,
+        "transparentFraction": 0.698397,
+        "exactTransparentFraction": 0.665665,
+        "visibleBounds": [
+          86,
+          216,
+          720,
+          841
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Toxitoad_Stage04",
+        "passed": true,
+        "transparentFraction": 0.649296,
+        "exactTransparentFraction": 0.623678,
+        "visibleBounds": [
+          46,
+          228,
+          698,
+          839
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

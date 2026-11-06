@@ -1,0 +1,55 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-002",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-5b3e1f37-7a8a-42db-bf64-455539c43d75.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-002/8d35c44cb678/sheet.png",
+  "sheetSha256": "8d35c44cb67862b06000f6e46e733b987dbf193f84499dfe0c8a678b49f39cd4",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "8d35c44cb67862b06000f6e46e733b987dbf193f84499dfe0c8a678b49f39cd4",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Stinglet_Stage05",
+        "passed": false,
+        "transparentFraction": 0.543386,
+        "exactTransparentFraction": 0.473974,
+        "visibleBounds": [
+          42,
+          185,
+          768,
+          866
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Stormkid_Stage02",
+        "passed": false,
+        "transparentFraction": 0.562276,
+        "exactTransparentFraction": 0.462728,
+        "visibleBounds": [
+          0,
+          111,
+          727,
+          870
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Stinglet_Stage05: silhouette crosses or approaches a cell boundary",
+      "Stormkid_Stage02: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

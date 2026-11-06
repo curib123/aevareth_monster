@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-004",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae92-ff41-7703-8247-6b9030097cf1\\exec-62dc24e3-3c8d-4b38-b49a-e200f6d13f81.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-004/f49bea381d29/sheet.png",
+  "sheetSha256": "f49bea381d292248607f49b3dc7cbfc45d46c236918fe9a4576ed60ac501fac8",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "f49bea381d292248607f49b3dc7cbfc45d46c236918fe9a4576ed60ac501fac8",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Thornwarden_Stage03",
+        "passed": true,
+        "transparentFraction": 0.698324,
+        "exactTransparentFraction": 0.626377,
+        "visibleBounds": [
+          70,
+          186,
+          715,
+          853
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Tideclaw_Stage05",
+        "passed": true,
+        "transparentFraction": 0.699637,
+        "exactTransparentFraction": 0.647363,
+        "visibleBounds": [
+          36,
+          261,
+          712,
+          826
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}
