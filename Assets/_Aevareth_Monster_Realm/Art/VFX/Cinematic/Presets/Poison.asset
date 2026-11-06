@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cbf6bc445ddced4d9567a3899622e89, type: 3}
+  m_Name: Poison
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.ElementalVfxPreset
+  Element: 8
+  Formation: 7
+  Primary: {r: 0.7, g: 0.95, b: 0.19, a: 1}
+  Secondary: {r: 0.895, g: 0.9825, b: 0.7165, a: 1}
+  ChargeMask: {fileID: 21300000, guid: f99af41bf1c3e8642af296c6858ff90b, type: 3}
+  DeliveryMask: {fileID: 21300000, guid: 713c7c62759cfc14785628f4ebb0d5b5, type: 3}
+  ImpactMask: {fileID: 21300000, guid: 713c7c62759cfc14785628f4ebb0d5b5, type: 3}
+  AftermathMask: {fileID: 21300000, guid: 713c7c62759cfc14785628f4ebb0d5b5, type: 3}
+  ParticleMaterial: {fileID: 2100000, guid: e9a8451140d6ba3499f2fbd3f0f0368e, type: 2}
+  FanAngle: 240
+  Spin: -55
+  Arc: 60
+  Speed: 25
+  Gravity: -0.06
+  Persistence: 0.7
+  Stretch: {x: 1, y: 1}
+  Envelope:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

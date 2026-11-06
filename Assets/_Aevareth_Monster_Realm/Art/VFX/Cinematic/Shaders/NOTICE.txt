@@ -1,0 +1,5 @@
+CinematicParticle.shadergraph derives from Unity's Shader Graph Particle Unlit
+template in com.unity.shadergraph 17.6. It retains the texture multiplied by
+particle vertex color graph and its transparent URP target. The installed
+package's Unity Companion License applies to that template. The eight mask
+textures and six demonstration designs are original project content.

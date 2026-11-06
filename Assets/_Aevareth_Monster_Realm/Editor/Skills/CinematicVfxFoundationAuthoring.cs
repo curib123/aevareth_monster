@@ -1,0 +1,109 @@
+using System;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEngine;
+
+namespace Aevareth.Editor
+{
+    public static class CinematicVfxFoundationAuthoring
+    {
+        public const string Root = "Assets/_Aevareth_Monster_Realm/Art/VFX/Cinematic/";
+        public static readonly string[] Masks = { "Circle", "Streak", "Noise", "Ring", "Slash", "Spark", "Cloud", "Sigil" };
+
+        [MenuItem("Tools/Aevareth/Skills/Author Cinematic Foundation")]
+        public static void Author()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed scoped batch Editor.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            Directory.CreateDirectory(Root + "Materials");
+            Directory.CreateDirectory(Root + "Presets");
+            Directory.CreateDirectory(Root + "Quality");
+            Directory.CreateDirectory(Root + "Shaders");
+            AssetDatabase.Refresh();
+            foreach (string mask in Masks) ImportMask(mask);
+            string graphPath = Root + "Shaders/CinematicParticle.shadergraph";
+            if (!File.Exists(graphPath))
+            {
+                var package = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().Single(p => p.name == "com.unity.shadergraph");
+                File.Copy(Path.Combine(package.resolvedPath, "GraphTemplates/Cross Pipeline/0_Particle Unlit.shadergraph"), graphPath);
+                AssetDatabase.ImportAsset(graphPath, ImportAssetOptions.ForceSynchronousImport);
+            }
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(graphPath);
+            if (shader == null) throw new InvalidOperationException("The URP Particle Shader Graph did not import.");
+            var formations = (ElementalFormation[])Enum.GetValues(typeof(ElementalFormation));
+            for (int i = 0; i < Elements.All.Count; i++)
+            {
+                var element = Elements.All[i];
+                var preset = Asset<ElementalVfxPreset>(Root + "Presets/" + element + ".asset");
+                preset.Element = element;
+                // Canonical order is inspected by name below, so vocabulary survives enum reordering.
+                string key = element.ToString().ToLowerInvariant();
+                int design = key == "grass" ? 0 : key == "water" ? 1 : key == "fire" ? 2 : key == "ice" ? 3 :
+                    key == "air" ? 4 : key == "electric" ? 5 : key == "psychic" ? 6 : key == "poison" ? 7 : key == "dark" ? 8 : 9;
+                preset.Formation = formations[design];
+                Color[] colors = { new Color(.38f,.94f,.47f), new Color(.18f,.76f,1), new Color(1,.34f,.1f), new Color(.82f,.62f,.37f),
+                    new Color(.62f,1,.86f), new Color(1,.86f,.18f), new Color(.76f,.4f,1), new Color(.7f,.95f,.19f), new Color(.42f,.25f,.68f), new Color(1,.94f,.65f) };
+                preset.Primary = colors[design]; preset.Secondary = Color.Lerp(colors[design], Color.white, .65f);
+                string[] delivery = { "Slash", "Circle", "Streak", "Spark", "Ring", "Streak", "Sigil", "Cloud", "Cloud", "Spark" };
+                string[] impacts = { "Slash", "Ring", "Cloud", "Spark", "Streak", "Spark", "Sigil", "Cloud", "Ring", "Spark" };
+                preset.ChargeMask = Sprite(design == 6 || design == 9 ? "Sigil" : "Ring");
+                preset.DeliveryMask = Sprite(delivery[design]); preset.ImpactMask = Sprite(impacts[design]);
+                preset.AftermathMask = Sprite(design == 0 ? "Slash" : design == 3 ? "Spark" : "Cloud");
+                preset.ParticleMaterial = CinematicAssetAuthoring.CreateMaterial(Root + "Materials/" + element + ".mat",
+                    Root + "Textures/" + impacts[design] + ".png", element + " Cinematic Particles");
+                preset.ParticleMaterial.shader = shader;
+                preset.ParticleMaterial.SetTexture("_Base_Map", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "Textures/" + impacts[design] + ".png"));
+                EditorUtility.SetDirty(preset.ParticleMaterial);
+                preset.Spin = new[] { 140f, -90, 45, 20, 290, -30, 100, -55, -120, 65 }[design];
+                preset.Arc = new[] { 25f, 115, 45, 65, 80, -35, 0, 60, -70, 0 }[design];
+                preset.FanAngle = new[] { 70f, 150, 30, 100, 320, 12, 360, 240, 180, 360 }[design];
+                preset.Speed = new[] { 110f, 70, 130, 90, 150, 240, 35, 25, 55, 180 }[design];
+                preset.Gravity = new[] { .12f, .25f, -.1f, .5f, 0, 0, 0, -.06f, -.03f, 0 }[design];
+                preset.Stretch = design == 0 ? new Vector2(.35f, 1.4f) : design == 5 ? new Vector2(.12f, 2.4f) : Vector2.one;
+                EditorUtility.SetDirty(preset);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                var quality = Asset<SkillVfxQualityProfile>(Root + "Quality/" + new[] { "Low", "Medium", "High" }[i] + ".asset");
+                quality.ParticleCap = new[] { 24, 48, 80 }[i]; quality.EmissionScale = new[] { .35f, .65f, 1 }[i];
+                quality.TrailPoints = new[] { 8, 16, 24 }[i]; quality.AllowGpuGraph = i == 2;
+                quality.DecorativeLayers = new[] { 2, 4, 6 }[i]; EditorUtility.SetDirty(quality);
+            }
+            foreach (string path in Directory.GetFiles("Assets/_Aevareth_Monster_Realm/Audio/Skills/Cinematic", "*.wav"))
+            {
+                var importer = (AudioImporter)AssetImporter.GetAtPath(path.Replace('\\','/'));
+                importer.forceToMono = true;
+                var settings = importer.defaultSampleSettings; settings.loadType = AudioClipLoadType.DecompressOnLoad; settings.preloadAudioData = true;
+                settings.compressionFormat = AudioCompressionFormat.ADPCM; settings.sampleRateSetting = AudioSampleRateSetting.OverrideSampleRate;
+                settings.sampleRateOverride = 24000; importer.defaultSampleSettings = settings; importer.SaveAndReimport();
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("CINEMATIC_FOUNDATION_AUTHORED: 8 masks, 10 elemental presets, 3 Android tiers, 30 original phase cues.");
+        }
+
+        private static void ImportMask(string name)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(Root + "Textures/" + name + ".png");
+            if (importer == null) throw new InvalidOperationException("Run tools/vfx/generate_cinematic_sources.py first.");
+            importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = 1; importer.alphaIsTransparency = true; importer.mipmapEnabled = false;
+            importer.isReadable = false; importer.wrapMode = name == "Noise" ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            importer.filterMode = FilterMode.Bilinear; importer.maxTextureSize = 512;
+            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = "Android", overridden = true,
+                maxTextureSize = 512, format = TextureImporterFormat.ASTC_6x6, compressionQuality = 70 });
+            importer.SaveAndReimport();
+        }
+        internal static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Textures/" + name + ".png");
+        internal static T Asset<T>(string path) where T : ScriptableObject
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset != null) return asset;
+            asset = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(asset, path); return asset;
+        }
+    }
+}
