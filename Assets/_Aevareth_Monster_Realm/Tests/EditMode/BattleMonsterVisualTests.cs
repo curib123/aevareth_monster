@@ -193,12 +193,32 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void PreviewAuthoringUsesTheSharedPrefabAndKeepsEffectsAndModalsAboveBothFighters()
+        [TestCase(false)] [TestCase(true)]
+        public void PreviewAuthoringUsesTheSharedPrefabAndKeepsEffectsAndModalsAboveBothFighters(bool recreateDormantCanvases)
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity");
             try
             {
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var cinematic = new SerializedObject(screen.GetComponent<BattleCinematicPlayer>());
+                var screenData = new SerializedObject(screen);
+                Object[] dormantOverlays =
+                {
+                    cinematic.FindProperty("_feedback").objectReferenceValue,
+                    screenData.FindProperty("_captureOrb").objectReferenceValue,
+                    screenData.FindProperty("_feedback").objectReferenceValue,
+                    screenData.FindProperty("_itemPulse").objectReferenceValue,
+                    screenData.FindProperty("_retreatConfirmation").objectReferenceValue,
+                    new SerializedObject(screen.GetComponent<BattlePartyView>()).FindProperty("_sheet").objectReferenceValue,
+                    new SerializedObject(screen.GetComponent<BattleItemView>()).FindProperty("_drawer").objectReferenceValue
+                };
+                var dormantTargets = dormantOverlays.Select(reference => reference as GameObject ?? ((Component)reference).gameObject).ToArray();
+                if (recreateDormantCanvases)
+                    foreach (GameObject target in dormantTargets)
+                    {
+                        Object.DestroyImmediate(target.GetComponent<GraphicRaycaster>());
+                        Object.DestroyImmediate(target.GetComponent<Canvas>());
+                    }
                 CanonicalBattleMonsterAuthoring.AuthorPreview(screen);
                 var stage = new SerializedObject(screen.GetComponent<BattleStageLayout>());
                 var visuals = new[] { "_enemyVisual", "_playerVisual" }.Select(field =>
@@ -208,15 +228,53 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(visual.Renderer.gameObject),
                         Is.EqualTo(CanonicalBattleMonsterAuthoring.PrefabPath));
                 int highest = visuals.Max(visual => visual.Renderer.sortingOrder);
-                var cinematic = new SerializedObject(screen.GetComponent<BattleCinematicPlayer>());
                 var effects = (RectTransform)cinematic.FindProperty("_effectRoot").objectReferenceValue;
                 Assert.That(effects.GetComponent<Canvas>().sortingOrder, Is.GreaterThan(highest));
                 var statuses = new SerializedObject(screen.GetComponent<SkillStatusController>());
                 var statusRoot = (RectTransform)statuses.FindProperty("_statusRoot").objectReferenceValue;
                 Assert.That(statusRoot.GetComponent<Canvas>().sortingOrder, Is.GreaterThan(highest));
-                var result = (GameObject)new SerializedObject(screen).FindProperty("_resultPanel").objectReferenceValue;
+                var result = (GameObject)screenData.FindProperty("_resultPanel").objectReferenceValue;
                 Assert.That(result.GetComponent<Canvas>().sortingOrder, Is.GreaterThan(highest));
                 Assert.That(result.GetComponent<GraphicRaycaster>(), Is.Not.Null);
+                var parentCanvas = screen.GetComponent<Canvas>();
+                foreach (GameObject target in dormantTargets)
+                {
+                    var overlay = target.GetComponent<Canvas>();
+                    Assert.That(overlay, Is.Not.Null, target.name);
+                    Assert.That(target.activeSelf, Is.False, target.name + " stays dormant after authoring.");
+                    Assert.That(new SerializedObject(overlay).FindProperty("m_OverrideSorting").boolValue,
+                        Is.True, target.name + " retains sorting while inactive.");
+                    try
+                    {
+                        target.SetActive(true);
+                        Assert.That(target.activeInHierarchy, Is.True, target.name);
+                        Assert.That(overlay.overrideSorting, Is.True, target.name);
+                        Assert.That(overlay.sortingLayerID, Is.EqualTo(parentCanvas.sortingLayerID), target.name);
+                        Assert.That(overlay.sortingOrder, Is.GreaterThan(highest), target.name);
+                        if (target == dormantTargets[4] || target == dormantTargets[5] || target == dormantTargets[6])
+                            Assert.That(target.GetComponent<GraphicRaycaster>(), Is.Not.Null, target.name + " remains interactive.");
+                    }
+                    finally { target.SetActive(false); }
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [TestCase(false)] [TestCase(true)]
+        public void PreviewAuthoringRejectsMalformedOverlaySorting(bool active)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var cinematic = new SerializedObject(screen.GetComponent<BattleCinematicPlayer>());
+                var effects = (RectTransform)cinematic.FindProperty("_effectRoot").objectReferenceValue;
+                effects.gameObject.SetActive(active);
+                var canvas = effects.GetComponent<Canvas>();
+                canvas.overrideSorting = false;
+                canvas.sortingOrder = screen.GetComponent<Canvas>().sortingOrder;
+                var error = Assert.Throws<System.InvalidOperationException>(() => CanonicalBattleMonsterAuthoring.AuthorPreview(screen));
+                Assert.That(error.Message, Does.Contain(effects.name));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

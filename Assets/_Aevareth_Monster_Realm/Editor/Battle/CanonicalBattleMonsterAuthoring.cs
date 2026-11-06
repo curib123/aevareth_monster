@@ -184,14 +184,22 @@ namespace Aevareth.Editor
         private static void AuthorOverlay(GameObject target, Canvas parent, int order, bool interactive)
         {
             Canvas canvas = target.GetComponent<Canvas>();
+            bool added = canvas == null;
             if (canvas == null)
             {
                 canvas = target.AddComponent<Canvas>();
-                canvas.overrideSorting = true;
                 canvas.sortingLayerID = parent.sortingLayerID;
                 canvas.sortingOrder = order;
             }
-            else if (!canvas.overrideSorting || canvas.sortingLayerID != parent.sortingLayerID || canvas.sortingOrder < parent.sortingOrder + 12)
+            var data = new SerializedObject(canvas);
+            var overrideSorting = data.FindProperty("m_OverrideSorting");
+            // Inactive Canvas setters drop this flag; persist it without activating authored modals.
+            if (added || !target.activeInHierarchy && canvas.sortingLayerID == parent.sortingLayerID && canvas.sortingOrder == order)
+            {
+                overrideSorting.boolValue = true;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
+            if (!overrideSorting.boolValue || canvas.sortingLayerID != parent.sortingLayerID || canvas.sortingOrder < parent.sortingOrder + 12)
                 throw new InvalidOperationException("Retain a deliberate overlay order above both canonical fighters: " + target.name);
             if (interactive && target.GetComponent<GraphicRaycaster>() == null) target.AddComponent<GraphicRaycaster>();
         }
