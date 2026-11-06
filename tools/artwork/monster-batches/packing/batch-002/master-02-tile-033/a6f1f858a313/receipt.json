@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-033/a6f1f858a313/raw.png",
+  "sourceSheetSha256": "a6f1f858a313eaaabd3c31c3bcafb80e8ff73c8ca31ce4cdcde7501ff5ab54cc",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-033",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Native artwork cannot fit required padding without resizing: Garuvia_Stage02"
+}

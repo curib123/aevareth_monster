@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-036",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-55d2e6b7-f082-4611-901f-f11ef6fa7554.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-036/162e4053bd22/sheet.png",
+  "sheetSha256": "162e4053bd22b83131a89a2ff8f35be31fc9b403bbd4de56ec60c869f631a782",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "162e4053bd22b83131a89a2ff8f35be31fc9b403bbd4de56ec60c869f631a782",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Leafkit_Stage04",
+        "passed": true,
+        "transparentFraction": 0.645266,
+        "exactTransparentFraction": 0.57273,
+        "visibleBounds": [
+          70,
+          198,
+          720,
+          818
+        ],
+        "paddingBounds": [
+          68,
+          198,
+          720,
+          818
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Lumink_Stage01",
+        "passed": true,
+        "transparentFraction": 0.82348,
+        "exactTransparentFraction": 0.7941,
+        "visibleBounds": [
+          100,
+          266,
+          629,
+          769
+        ],
+        "paddingBounds": [
+          99,
+          263,
+          630,
+          769
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-036/162e4053bd22/prompt.txt",
+  "promptSha256": "c74299e5a68698b5f73febf367a2f98c50f3011fa97c41a01c3a6ef7bc2f4a28"
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-040",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-779475aa-ecb1-4a4d-8ce6-bb147dafee80.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-040/f4009f681c84/sheet.png",
+  "sheetSha256": "f4009f681c843a34f6d8a7a0df394663aaf2bb8b1eaf87e1971e5c0ea11693b3",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "f4009f681c843a34f6d8a7a0df394663aaf2bb8b1eaf87e1971e5c0ea11693b3",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mosswhisp_Stage05",
+        "passed": true,
+        "transparentFraction": 0.608088,
+        "exactTransparentFraction": 0.524371,
+        "visibleBounds": [
+          75,
+          157,
+          720,
+          854
+        ],
+        "paddingBounds": [
+          74,
+          156,
+          720,
+          855
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Naginara_Stage02",
+        "passed": true,
+        "transparentFraction": 0.658435,
+        "exactTransparentFraction": 0.584872,
+        "visibleBounds": [
+          63,
+          160,
+          721,
+          855
+        ],
+        "paddingBounds": [
+          63,
+          160,
+          721,
+          855
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-040/f4009f681c84/prompt.txt",
+  "promptSha256": "fe7aee51d4c60df472b982b293a2f33f2dbc2d09eb4ceab1fc148c131a1e3fb5"
+}

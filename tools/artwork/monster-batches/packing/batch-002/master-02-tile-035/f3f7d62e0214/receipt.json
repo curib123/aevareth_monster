@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-035/f3f7d62e0214/raw.png",
+  "sourceSheetSha256": "f3f7d62e02147a7114c99a88fb00d1e748b31ce0397c7a4f38452e0a939b497c",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-035",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Hoardlet_Stage05"
+}

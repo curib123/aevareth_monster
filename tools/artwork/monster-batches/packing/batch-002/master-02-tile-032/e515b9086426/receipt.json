@@ -1,0 +1,25 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-032/e515b9086426/raw.png",
+  "sourceSheetSha256": "e515b9086426b223d158392a2ce45722024993636cd21b73d61742fce2856d32",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-032",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Galesaker_Stage03",
+      "sourceBounds": [
+        47,
+        244,
+        720,
+        833
+      ],
+      "offsetX": 0,
+      "offsetY": -27,
+      "bodySha256": "5e03be61b668f40545d65a2e1bb136d1a6211615dad68f5cc72b292e22316f64",
+      "nativePixelsVerified": true
+    }
+  ],
+  "error": "Native artwork cannot fit required padding without resizing: Galewarden_Stage05"
+}

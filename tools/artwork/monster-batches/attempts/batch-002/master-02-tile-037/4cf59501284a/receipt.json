@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-037",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-0e0ee5e7-85d5-448a-9f36-ecb87979e33c.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-037/4cf59501284a/sheet.png",
+  "sheetSha256": "4cf59501284aedc2bc2c4dab8f03eb0bd190691076d4905a16ac4580674c9b9b",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "4cf59501284aedc2bc2c4dab8f03eb0bd190691076d4905a16ac4580674c9b9b",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Lunabun_Stage03",
+        "passed": true,
+        "transparentFraction": 0.689398,
+        "exactTransparentFraction": 0.565638,
+        "visibleBounds": [
+          72,
+          108,
+          689,
+          874
+        ],
+        "paddingBounds": [
+          71,
+          108,
+          689,
+          874
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mantarill_Stage05",
+        "passed": true,
+        "transparentFraction": 0.688892,
+        "exactTransparentFraction": 0.613244,
+        "visibleBounds": [
+          36,
+          249,
+          705,
+          792
+        ],
+        "paddingBounds": [
+          36,
+          248,
+          705,
+          792
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-037/4cf59501284a/prompt.txt",
+  "promptSha256": "0b65eb1ba42d5fe9bcf2bd4cd561236eb8fab65dd0b85c38f1cd001d5b07209c"
+}

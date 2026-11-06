@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-032",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-7fd49d36-9462-4c39-8fbd-ceca3eca1301.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-032/20744c7674fc/sheet.png",
+  "sheetSha256": "20744c7674fc49d1834f95d80709c0900be491ee2d7fc37f3d7dcb2f033ec2f4",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "20744c7674fc49d1834f95d80709c0900be491ee2d7fc37f3d7dcb2f033ec2f4",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Galesaker_Stage03",
+        "passed": true,
+        "transparentFraction": 0.890886,
+        "exactTransparentFraction": 0.866041,
+        "visibleBounds": [
+          208,
+          378,
+          609,
+          722
+        ],
+        "paddingBounds": [
+          208,
+          378,
+          609,
+          722
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Galewarden_Stage05",
+        "passed": true,
+        "transparentFraction": 0.848569,
+        "exactTransparentFraction": 0.825784,
+        "visibleBounds": [
+          152,
+          332,
+          570,
+          729
+        ],
+        "paddingBounds": [
+          152,
+          331,
+          571,
+          729
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-032/20744c7674fc/prompt.txt",
+  "promptSha256": "8cfe199d2d122968b3b3868ccd7af94f1b91978fcc9012e958a24e7cf5c74de0"
+}

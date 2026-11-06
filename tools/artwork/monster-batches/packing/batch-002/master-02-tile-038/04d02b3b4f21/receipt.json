@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-038/04d02b3b4f21/raw.png",
+  "sourceSheetSha256": "04d02b3b4f2132dab5187e00c7207e4549ef657f8523aea49d74c7275e5c03dd",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-038",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Mindwarden_Stage02",
+      "sourceBounds": [
+        87,
+        145,
+        677,
+        862
+      ],
+      "offsetX": 2,
+      "offsetY": 8,
+      "bodySha256": "5c731eb253d608e7e98715d2f79ff96e5ccb3bc69532f489f815376177ebf959",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Mirecoil_Stage04",
+      "sourceBounds": [
+        31,
+        218,
+        700,
+        830
+      ],
+      "offsetX": 18,
+      "offsetY": -12,
+      "bodySha256": "c5b63be811b29ea0d3dfe17f20a9159ca56548c6266bb70bf33e24cb9bb59e95",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-038/04d02b3b4f21/sheet.png",
+  "normalizedSheetSha256": "735184a5f88ad2ecbda57a23dfb2021ead043ac13f36d1367b0b7a8d16d4f2b0",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "735184a5f88ad2ecbda57a23dfb2021ead043ac13f36d1367b0b7a8d16d4f2b0",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.680225,
+        "exactTransparentFraction": 0.680225,
+        "visibleBounds": [
+          89,
+          153,
+          679,
+          869
+        ],
+        "paddingBounds": [
+          89,
+          153,
+          679,
+          870
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mirecoil_Stage04",
+        "passed": true,
+        "transparentFraction": 0.648521,
+        "exactTransparentFraction": 0.648521,
+        "visibleBounds": [
+          50,
+          206,
+          717,
+          818
+        ],
+        "paddingBounds": [
+          49,
+          206,
+          718,
+          818
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

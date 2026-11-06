@@ -76,7 +76,7 @@
       "5": 80
     },
     "acceptedBatches": 2,
-    "acceptedSprites": 340
+    "acceptedSprites": 368
   },
   "reviewPolicy": "Automated checks cannot establish anatomy, identity, three-quarter angle or facing. Explicit visual review is mandatory.",
   "families": [
@@ -23329,8 +23329,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-032/20744c7674fc/Galesaker_Stage03.png",
+          "acceptedSpriteSha256": "4389d0baaffef79b83d54dcdc8ceaac6e24cc81ce89ae4600c36f189e65121cb"
         },
         {
           "familyId": "galewarden",
@@ -23354,8 +23354,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-032/20744c7674fc/Galewarden_Stage05.png",
+          "acceptedSpriteSha256": "7e6cb647207282315a318686243f741c94c86c25355166ecfede2a2f35069d12"
         },
         {
           "familyId": "garuvia",
@@ -23379,8 +23379,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-033/4458b4fc2b39/Garuvia_Stage02.png",
+          "acceptedSpriteSha256": "4cf3e795fb93f0c4e02b01d030cfe1388f113c630be292406c96e23325d986da"
         },
         {
           "familyId": "glacierwarden",
@@ -23404,8 +23404,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-033/4458b4fc2b39/Glacierwarden_Stage04.png",
+          "acceptedSpriteSha256": "d7e32ed742830a18ca61a6be573cfa0ece1af1cf0c44512f7fd4769aac4f8643"
         },
         {
           "familyId": "glimbug",
@@ -23429,8 +23429,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-034/24f0ef1da131/Glimbug_Stage01.png",
+          "acceptedSpriteSha256": "f97658f2053c849a6ad83e1c2d8fa8237e60c84ec6c5cd667f99964affe7cd24"
         },
         {
           "familyId": "glovik",
@@ -23454,8 +23454,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-034/24f0ef1da131/Glovik_Stage03.png",
+          "acceptedSpriteSha256": "39fb2fc32f9f0916b1f5283c007ae30a31171ef108986b3ac195d6d6157f7906"
         },
         {
           "familyId": "hoardlet",
@@ -23479,8 +23479,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-035/c96d361a2865/Hoardlet_Stage05.png",
+          "acceptedSpriteSha256": "5172411855c1e506cdf5fcd4b2503de9615d1de63f6802a9c03d29860ba0ce84"
         },
         {
           "familyId": "kodorei",
@@ -23504,8 +23504,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-035/c96d361a2865/Kodorei_Stage02.png",
+          "acceptedSpriteSha256": "931e28f306a47e8bc5c867ca2d9e83a7a5ab25085f73ba2612dbfd9dbe3277a0"
         },
         {
           "familyId": "leafkit",
@@ -23529,8 +23529,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-036/162e4053bd22/Leafkit_Stage04.png",
+          "acceptedSpriteSha256": "3426c05e325cddfcc14b1b34035629c02288596251d51ba2c33793b39554f635"
         },
         {
           "familyId": "lumink",
@@ -23554,8 +23554,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-036/162e4053bd22/Lumink_Stage01.png",
+          "acceptedSpriteSha256": "4bc88f25f8a3567438253459ba4fbcf3c37b6c19b0cf6fa777495236dc8a33a7"
         },
         {
           "familyId": "lunabun",
@@ -23579,8 +23579,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-037/4cf59501284a/Lunabun_Stage03.png",
+          "acceptedSpriteSha256": "94221b14c24cc71f8b267e4007203b0ceec92b11a1f1ff95591ca7ed236fa460"
         },
         {
           "familyId": "mantarill",
@@ -23604,8 +23604,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-037/4cf59501284a/Mantarill_Stage05.png",
+          "acceptedSpriteSha256": "c4989e6ba1dea4817ad70fac05c4deb9f0f2a8871cee583ef1a125de95714667"
         },
         {
           "familyId": "mindwarden",
@@ -23629,8 +23629,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-038/735184a5f88a/Mindwarden_Stage02.png",
+          "acceptedSpriteSha256": "1e02f437ff00c8c7e14532a637559c2eb0f71cb2d520463e635b1b7c0514b993"
         },
         {
           "familyId": "mirecoil",
@@ -23654,8 +23654,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-038/735184a5f88a/Mirecoil_Stage04.png",
+          "acceptedSpriteSha256": "bb01b3397f253fc44b26c8326bf6c0a07803e96da724a76f011116fa3cb90164"
         },
         {
           "familyId": "mistfoal",
@@ -23679,8 +23679,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-039/ccc94e6a9968/Mistfoal_Stage01.png",
+          "acceptedSpriteSha256": "9757130fa37c2dc5d81be481c45c4d717c6b7708e5ee16cc4052c323d716e80b"
         },
         {
           "familyId": "mosshellet",
@@ -23704,8 +23704,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-039/ccc94e6a9968/Mosshellet_Stage03.png",
+          "acceptedSpriteSha256": "010b2fa5851c68f2f6b570c10c0c351743764c6d4530dc3d6f4de5852ed9f64c"
         },
         {
           "familyId": "mosswhisp",
@@ -23729,8 +23729,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-040/f4009f681c84/Mosswhisp_Stage05.png",
+          "acceptedSpriteSha256": "0b5c6ce0d961221e4b01a58b27479f31856153d38110cf1e7b44b8b85308981d"
         },
         {
           "familyId": "naginara",
@@ -23754,8 +23754,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-040/f4009f681c84/Naginara_Stage02.png",
+          "acceptedSpriteSha256": "f90da2dc90044b87b56a8db18050f9ec49927c254e901067da4f0998dc028a92"
         },
         {
           "familyId": "frostling",
@@ -23779,8 +23779,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-041/fec0865a00ed/Frostling_Stage05.png",
+          "acceptedSpriteSha256": "b5529736ee7c7c72d9de0f40910aed5bd3f2213508acf605b8cdac87faccf51a"
         },
         {
           "familyId": "frostpin",
@@ -23804,8 +23804,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-041/fec0865a00ed/Frostpin_Stage02.png",
+          "acceptedSpriteSha256": "24c7a17b1cdd18922197e5cd069d594dd358f49343d29cf219086bb0a71163ff"
         },
         {
           "familyId": "galesaker",
@@ -23829,8 +23829,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-042/71358cf1f494/Galesaker_Stage04.png",
+          "acceptedSpriteSha256": "95ee7f3cfa7ad02420b123038258d806c30a71752bb3f62711639b8daf9525bb"
         },
         {
           "familyId": "galewarden",
@@ -23854,8 +23854,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-042/71358cf1f494/Galewarden_Stage01.png",
+          "acceptedSpriteSha256": "99585eacaefd02769387d35ac5b04c1de99db5395e8c837d11e2f5d6b904869b"
         },
         {
           "familyId": "garuvia",
@@ -23879,8 +23879,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-043/5296a4660a07/Garuvia_Stage03.png",
+          "acceptedSpriteSha256": "6cca74cd339d34b89b2db20d1cd96769c45a30063179baa1e5e01df4d338817d"
         },
         {
           "familyId": "glacierwarden",
@@ -23904,8 +23904,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-043/5296a4660a07/Glacierwarden_Stage05.png",
+          "acceptedSpriteSha256": "3750f58c66518f3ffdb1f504755ee3efc13a5703239924d8aea071ebb4bd6fa5"
         },
         {
           "familyId": "glimbug",
@@ -23929,8 +23929,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-044/1d7b84104364/Glimbug_Stage02.png",
+          "acceptedSpriteSha256": "4e452c266a5873c9ed9461e5a10c7f485e6d52474b6a1ab45d42f13abacb2f3b"
         },
         {
           "familyId": "glovik",
@@ -23954,8 +23954,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-044/1d7b84104364/Glovik_Stage04.png",
+          "acceptedSpriteSha256": "35c5d294c1fcaeaa841667058d7a40a91ae171053b31ba26152737767497e9f1"
         },
         {
           "familyId": "hoardlet",
@@ -23979,8 +23979,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-045/3c7b39bdd78f/Hoardlet_Stage01.png",
+          "acceptedSpriteSha256": "c9d1f3da5a9a56ef2e219fc18d6909aa00f21c2c513e1d472b2d49a500f53251"
         },
         {
           "familyId": "kodorei",
@@ -24004,8 +24004,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-002/master-02-tile-045/3c7b39bdd78f/Kodorei_Stage03.png",
+          "acceptedSpriteSha256": "6272713ec5513a6eb39efc95c49133f6e62d6dd14ddd7a3e95b2c87a9b3abc4f"
         },
         {
           "familyId": "leafkit",
@@ -26286,7 +26286,7 @@
         },
         {
           "id": "master-02-tile-032",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26298,14 +26298,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-032.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-032.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-032-20744c7674fc.png",
+          "generatedSheetSha256": "20744c7674fc49d1834f95d80709c0900be491ee2d7fc37f3d7dcb2f033ec2f4",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals and alpha composite: Galesaker Stage03 is a blue-white eagle with two wings and two taloned feet, gold crown and chest diamond and long wind-tail. Galewarden Stage05 is the different four-legged teal-white griffin with four taloned feet, two wings, swept teal mane and large teal tail, gold filigree and teal gems. Both left-facing three-quarter, original stage ornamentation and full separated silhouettes retained.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "20744c7674fc49d1834f95d80709c0900be491ee2d7fc37f3d7dcb2f033ec2f4",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Galesaker_Stage03",
+                "passed": true,
+                "transparentFraction": 0.890886,
+                "exactTransparentFraction": 0.866041,
+                "visibleBounds": [
+                  208,
+                  378,
+                  609,
+                  722
+                ],
+                "paddingBounds": [
+                  208,
+                  378,
+                  609,
+                  722
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Galewarden_Stage05",
+                "passed": true,
+                "transparentFraction": 0.848569,
+                "exactTransparentFraction": 0.825784,
+                "visibleBounds": [
+                  152,
+                  332,
+                  570,
+                  729
+                ],
+                "paddingBounds": [
+                  152,
+                  331,
+                  571,
+                  729
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-033",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26317,14 +26373,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-033.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-033.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-033-4458b4fc2b39.png",
+          "generatedSheetSha256": "4458b4fc2b39ab47d5c633e7f3ad57388bce4e8a13a5844967de5185e6b58341",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals and alpha composite: Garuvia Stage02 retains four taloned feet, two wings, white/gold feather coat, red crown accent, tassels and cloth trim, blue chest gem and flowing white-gold tail. Glacierwarden Stage04 retains four black-clawed paws, round bear ears, white coat, tall blue crystal back plates, snowflake crown and chest shield, gold armor and white curled tail. Both left-facing three-quarter with complete native outlines.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "4458b4fc2b39ab47d5c633e7f3ad57388bce4e8a13a5844967de5185e6b58341",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Garuvia_Stage02",
+                "passed": true,
+                "transparentFraction": 0.889702,
+                "exactTransparentFraction": 0.870302,
+                "visibleBounds": [
+                  277,
+                  350,
+                  625,
+                  662
+                ],
+                "paddingBounds": [
+                  276,
+                  348,
+                  627,
+                  662
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Glacierwarden_Stage04",
+                "passed": true,
+                "transparentFraction": 0.91119,
+                "exactTransparentFraction": 0.890962,
+                "visibleBounds": [
+                  205,
+                  364,
+                  529,
+                  656
+                ],
+                "paddingBounds": [
+                  203,
+                  362,
+                  531,
+                  658
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-034",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26336,14 +26448,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-034.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-034.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-034-24f0ef1da131.png",
+          "generatedSheetSha256": "24f0ef1da131ab721546ed1dbd77a9906c9ed8f686b82f7f7c3fbf8107e43d57",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals and alpha composite: baby Glimbug Stage01 retains green-gold shell, cream face/chest, amber eyes, two long glowing bulb antennae, small short jointed insect limbs, luminous yellow abdomen and localized light loops. Glovik Stage03 retains two feathered wings, two taloned feet, red-orange crest and multiple flame tail plumes, white chest, gold armor and red chest jewel. Both face left three-quarter with independent complete silhouettes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "24f0ef1da131ab721546ed1dbd77a9906c9ed8f686b82f7f7c3fbf8107e43d57",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Glimbug_Stage01",
+                "passed": true,
+                "transparentFraction": 0.941266,
+                "exactTransparentFraction": 0.916496,
+                "visibleBounds": [
+                  260,
+                  369,
+                  547,
+                  666
+                ],
+                "paddingBounds": [
+                  258,
+                  367,
+                  550,
+                  667
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Glovik_Stage03",
+                "passed": true,
+                "transparentFraction": 0.896428,
+                "exactTransparentFraction": 0.873063,
+                "visibleBounds": [
+                  178,
+                  354,
+                  548,
+                  674
+                ],
+                "paddingBounds": [
+                  177,
+                  354,
+                  548,
+                  674
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-035",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26355,14 +26523,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-035.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-035.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-035-c96d361a2865.png",
+          "generatedSheetSha256": "c96d361a2865ed5d8bb9e1cec9a7b56f7a7eb3f5450c536d897cd7b0d4267255",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: Hoardlet Stage05 retains FOUR clearly separate clawed legs/paws, two bat wings, dark green scales, emerald crystals, gold coin armor, gold halo ring and green poison drips. Kodorei Stage02 retains four hooves, youthful pink-white deer face, large flowering antlers, green eyes and gems, gold trim and curled leaf tail. Both complete left-facing three-quarter silhouettes, composition repair leaves wide native transparent padding.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "c96d361a2865ed5d8bb9e1cec9a7b56f7a7eb3f5450c536d897cd7b0d4267255",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Hoardlet_Stage05",
+                "passed": true,
+                "transparentFraction": 0.828686,
+                "exactTransparentFraction": 0.777097,
+                "visibleBounds": [
+                  207,
+                  298,
+                  604,
+                  719
+                ],
+                "paddingBounds": [
+                  205,
+                  296,
+                  606,
+                  720
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Kodorei_Stage02",
+                "passed": true,
+                "transparentFraction": 0.856117,
+                "exactTransparentFraction": 0.791162,
+                "visibleBounds": [
+                  197,
+                  309,
+                  560,
+                  715
+                ],
+                "paddingBounds": [
+                  195,
+                  307,
+                  561,
+                  716
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-036",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26374,14 +26598,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-036.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-036.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-036-162e4053bd22.png",
+          "generatedSheetSha256": "162e4053bd22b83131a89a2ff8f35be31fc9b403bbd4de56ec60c869f631a782",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha-composited result: Leafkit Stage04 retains four pawed legs, woodland fox face, green eyes, white chest, brown antler crown and leg armor, green leaves, bright crystals and broad curling green leaf tail. Lumink Stage01 remains a tiny round cream-white kitten with four small paws, amber eyes, simple gold collar/forehead mark, one fluffy curled ribboned tail and golden halo/star. Both full left-facing three-quarter silhouettes; baby maturity preserved.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "162e4053bd22b83131a89a2ff8f35be31fc9b403bbd4de56ec60c869f631a782",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Leafkit_Stage04",
+                "passed": true,
+                "transparentFraction": 0.645266,
+                "exactTransparentFraction": 0.57273,
+                "visibleBounds": [
+                  70,
+                  198,
+                  720,
+                  818
+                ],
+                "paddingBounds": [
+                  68,
+                  198,
+                  720,
+                  818
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Lumink_Stage01",
+                "passed": true,
+                "transparentFraction": 0.82348,
+                "exactTransparentFraction": 0.7941,
+                "visibleBounds": [
+                  100,
+                  266,
+                  629,
+                  769
+                ],
+                "paddingBounds": [
+                  99,
+                  263,
+                  630,
+                  769
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-037",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26393,14 +26673,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-037.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-037.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-037-4cf59501284a.png",
+          "generatedSheetSha256": "4cf59501284aedc2bc2c4dab8f03eb0bd190691076d4905a16ac4580674c9b9b",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: Lunabun Stage03 preserves two tall galaxy-purple ears, four paws, violet eyes, crescent forehead/shoulder armor, gold cuffs, round tail, moon and floating purple diamonds. Final Mantarill Stage05 retains blue-white curled wave fins, long sweeping water tail, branch gold crown/filigree, blue eye and bubbles. Full left-facing three-quarter identities and stage ornamentation preserved.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "4cf59501284aedc2bc2c4dab8f03eb0bd190691076d4905a16ac4580674c9b9b",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Lunabun_Stage03",
+                "passed": true,
+                "transparentFraction": 0.689398,
+                "exactTransparentFraction": 0.565638,
+                "visibleBounds": [
+                  72,
+                  108,
+                  689,
+                  874
+                ],
+                "paddingBounds": [
+                  71,
+                  108,
+                  689,
+                  874
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Mantarill_Stage05",
+                "passed": true,
+                "transparentFraction": 0.688892,
+                "exactTransparentFraction": 0.613244,
+                "visibleBounds": [
+                  36,
+                  249,
+                  705,
+                  792
+                ],
+                "paddingBounds": [
+                  36,
+                  248,
+                  705,
+                  792
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-038",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26412,14 +26748,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-038.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-038.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-038-735184a5f88a.png",
+          "generatedSheetSha256": "735184a5f88ad2ecbda57a23dfb2021ead043ac13f36d1367b0b7a8d16d4f2b0",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite after native integer translation: Mindwarden Stage02 retains two taloned feet, upright purple-white feathers, third-eye crown, chest gem, crystal halo and four symbolic floating feathers. Mirecoil Stage04 retains four green-toed legs, broad mature leafy gills, green eyes, curled green-purple leaf-tail, green beads and dripping poison. Both full left-facing three-quarter silhouettes with original stage maturity and complete appendages.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "735184a5f88ad2ecbda57a23dfb2021ead043ac13f36d1367b0b7a8d16d4f2b0",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Mindwarden_Stage02",
+                "passed": true,
+                "transparentFraction": 0.680225,
+                "exactTransparentFraction": 0.680225,
+                "visibleBounds": [
+                  89,
+                  153,
+                  679,
+                  869
+                ],
+                "paddingBounds": [
+                  89,
+                  153,
+                  679,
+                  870
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Mirecoil_Stage04",
+                "passed": true,
+                "transparentFraction": 0.648521,
+                "exactTransparentFraction": 0.648521,
+                "visibleBounds": [
+                  50,
+                  206,
+                  717,
+                  818
+                ],
+                "paddingBounds": [
+                  49,
+                  206,
+                  718,
+                  818
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-039",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26431,14 +26823,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-039.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-039.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-039-ccc94e6a9968.png",
+          "generatedSheetSha256": "ccc94e6a99683bd171789cf716f5452050fbd833c108a58abb7d2f31c8b44244",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original full-resolution source, mapped sheet and alpha composite: Mistfoal Stage01 keeps SIX connected hooved legs (four foreground plus two far hooves), baby lavender-white proportions, violet eyes, simple gold diamond forehead circlet without long unicorn horn, fluffy violet mane/tail and purple crystals. Mosshellet Stage03 keeps four stone-clawed feet, green eyes, crystal-and-moss shell, white flowers and small living bonsai tree. Both full left-facing three-quarter forms.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "ccc94e6a99683bd171789cf716f5452050fbd833c108a58abb7d2f31c8b44244",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Mistfoal_Stage01",
+                "passed": true,
+                "transparentFraction": 0.680509,
+                "exactTransparentFraction": 0.638991,
+                "visibleBounds": [
+                  78,
+                  217,
+                  693,
+                  785
+                ],
+                "paddingBounds": [
+                  76,
+                  216,
+                  693,
+                  785
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Mosshellet_Stage03",
+                "passed": true,
+                "transparentFraction": 0.672204,
+                "exactTransparentFraction": 0.637199,
+                "visibleBounds": [
+                  68,
+                  221,
+                  703,
+                  791
+                ],
+                "paddingBounds": [
+                  68,
+                  221,
+                  703,
+                  791
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-040",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26450,14 +26898,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-040.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-040.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-040-f4009f681c84.png",
+          "generatedSheetSha256": "f4009f681c843a34f6d8a7a0df394663aaf2bb8b1eaf87e1971e5c0ea11693b3",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: final Mosswhisp Stage05 preserves four hooves, white-cream fur, broad branching gold-wood antlers, green leaves, white blossoms, hanging gems, green chest jewel, gold leg armor and sweeping green-white tail. Naginara Stage02 preserves four distinct connected clawed feet, purple-green-gold serpentine body, long curled leaf-tipped tail, cream belly, gem ornaments and its stage-specific crown. Both full left-facing three-quarter forms.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "f4009f681c843a34f6d8a7a0df394663aaf2bb8b1eaf87e1971e5c0ea11693b3",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Mosswhisp_Stage05",
+                "passed": true,
+                "transparentFraction": 0.608088,
+                "exactTransparentFraction": 0.524371,
+                "visibleBounds": [
+                  75,
+                  157,
+                  720,
+                  854
+                ],
+                "paddingBounds": [
+                  74,
+                  156,
+                  720,
+                  855
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Naginara_Stage02",
+                "passed": true,
+                "transparentFraction": 0.658435,
+                "exactTransparentFraction": 0.584872,
+                "visibleBounds": [
+                  63,
+                  160,
+                  721,
+                  855
+                ],
+                "paddingBounds": [
+                  63,
+                  160,
+                  721,
+                  855
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-041",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26469,14 +26973,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-041.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-041.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-041-fec0865a00ed.png",
+          "generatedSheetSha256": "fec0865a00ed4136f19150360c499811d2f234ee171604dd4be5889c37dadbee",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: final Frostling Stage05 retains four paws, two giant crystalline blue-lilac ears, white-blue layered fur/tail, snowflake chest and tail jewel, gold trim and blue gems. Frostpin Stage02 retains two ice wings and two webbed feet, taller young penguin proportions, blue eyes, crystal crest, blue diamond necklace and floating ice crystals. Both full left-facing three-quarter silhouettes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "fec0865a00ed4136f19150360c499811d2f234ee171604dd4be5889c37dadbee",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Frostling_Stage05",
+                "passed": true,
+                "transparentFraction": 0.633954,
+                "exactTransparentFraction": 0.585276,
+                "visibleBounds": [
+                  97,
+                  186,
+                  722,
+                  827
+                ],
+                "paddingBounds": [
+                  96,
+                  185,
+                  724,
+                  829
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Frostpin_Stage02",
+                "passed": true,
+                "transparentFraction": 0.745021,
+                "exactTransparentFraction": 0.693025,
+                "visibleBounds": [
+                  91,
+                  202,
+                  592,
+                  818
+                ],
+                "paddingBounds": [
+                  89,
+                  201,
+                  593,
+                  820
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-042",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26488,14 +27048,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-042.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-042.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-042-71358cf1f494.png",
+          "generatedSheetSha256": "71358cf1f494e19163d5aea4e85a1d12dac989b3d30d44cccb48941abb1180c9",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite after native integer translation: Galesaker Stage04 retains two wings/two taloned legs, blue-white feathers, sweeping wind crest and tail, gold crown/chest/ankles and blue gems. Galewarden Stage01 retains four connected taloned feet, two small wings, juvenile white-teal griffin face/body, simple gold trim, teal eyes and curled teal tail. Both complete left-facing three-quarter silhouettes, mature bird and baby griffin kept distinct.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "71358cf1f494e19163d5aea4e85a1d12dac989b3d30d44cccb48941abb1180c9",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Galesaker_Stage04",
+                "passed": true,
+                "transparentFraction": 0.647793,
+                "exactTransparentFraction": 0.647793,
+                "visibleBounds": [
+                  49,
+                  215,
+                  720,
+                  808
+                ],
+                "paddingBounds": [
+                  48,
+                  215,
+                  720,
+                  808
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Galewarden_Stage01",
+                "passed": true,
+                "transparentFraction": 0.770921,
+                "exactTransparentFraction": 0.770921,
+                "visibleBounds": [
+                  93,
+                  237,
+                  673,
+                  786
+                ],
+                "paddingBounds": [
+                  92,
+                  237,
+                  675,
+                  786
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-043",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26507,14 +27123,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-043.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-043.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-043-5296a4660a07.png",
+          "generatedSheetSha256": "5296a4660a07a8ba0943f98c105510bf32b44a842247a57d4e0047e6a74e8730",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: Garuvia Stage03 correctly retains the source's TWO taloned legs and two wings, differing from the four-legged Stage02; white-gold feathers, red crown/tassels/cloth, blue gems and blue wind ribbons around the long tail remain. Final Glacierwarden Stage05 retains four black-clawed paws, white bear coat/round ears, tall blue crystal back plates, snowflake crown/chest/leg motifs and curled white tail. Full left three-quarter forms.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "5296a4660a07a8ba0943f98c105510bf32b44a842247a57d4e0047e6a74e8730",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Garuvia_Stage03",
+                "passed": true,
+                "transparentFraction": 0.606388,
+                "exactTransparentFraction": 0.542912,
+                "visibleBounds": [
+                  78,
+                  192,
+                  724,
+                  864
+                ],
+                "paddingBounds": [
+                  77,
+                  191,
+                  725,
+                  864
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Glacierwarden_Stage05",
+                "passed": true,
+                "transparentFraction": 0.605923,
+                "exactTransparentFraction": 0.559629,
+                "visibleBounds": [
+                  42,
+                  195,
+                  700,
+                  857
+                ],
+                "paddingBounds": [
+                  41,
+                  194,
+                  701,
+                  857
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-044",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26526,14 +27198,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-044.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-044.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-044-1d7b84104364.png",
+          "generatedSheetSha256": "1d7b8410436484ceb41d3f7e533e0dd3d092e75d3466031b2b5dfa6a59aa48da",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: Glimbug Stage02 retains six jointed insect legs, two long bulb antennae, translucent layered leaflike wings, green-gold shell, amber eyes, luminous abdomen and localized light loops. Glovik Stage04 retains two wings/two taloned feet, orange-red-white feathers, fiery crest, gold chest armor/red gem and long eye-spotted flame tail plumes. Both complete left-facing three-quarter silhouettes with clear alpha padding.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "1d7b8410436484ceb41d3f7e533e0dd3d092e75d3466031b2b5dfa6a59aa48da",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Glimbug_Stage02",
+                "passed": true,
+                "transparentFraction": 0.786652,
+                "exactTransparentFraction": 0.674241,
+                "visibleBounds": [
+                  79,
+                  260,
+                  681,
+                  779
+                ],
+                "paddingBounds": [
+                  77,
+                  258,
+                  683,
+                  779
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Glovik_Stage04",
+                "passed": true,
+                "transparentFraction": 0.615412,
+                "exactTransparentFraction": 0.5044,
+                "visibleBounds": [
+                  36,
+                  171,
+                  711,
+                  846
+                ],
+                "paddingBounds": [
+                  36,
+                  170,
+                  711,
+                  846
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-045",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -26545,10 +27273,66 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-02-tile-045.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-02-tile-045.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-02-tile-045-3c7b39bdd78f.png",
+          "generatedSheetSha256": "3c7b39bdd78f6f31b2a7d13c4b7c07d1543ee109c84f1161a11e133e881ed4db",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original and alpha composite: baby Hoardlet Stage01 retains two clawed hands gripping an emerald-set gold coin, two stout clawed feet, gold horns, short bat wings, dark-green scales, curled tail and green drops; baby seated body is preserved. Kodorei Stage03 retains four hooves, pink-white coat, broad pink-flowered leafy antlers with hanging green gems, gold leg trim, green eyes/chest gem and curled leaf tail. Both full left-facing three-quarter forms.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "3c7b39bdd78f6f31b2a7d13c4b7c07d1543ee109c84f1161a11e133e881ed4db",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Hoardlet_Stage01",
+                "passed": true,
+                "transparentFraction": 0.763203,
+                "exactTransparentFraction": 0.728522,
+                "visibleBounds": [
+                  146,
+                  325,
+                  688,
+                  838
+                ],
+                "paddingBounds": [
+                  145,
+                  325,
+                  688,
+                  838
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Kodorei_Stage03",
+                "passed": true,
+                "transparentFraction": 0.641295,
+                "exactTransparentFraction": 0.556283,
+                "visibleBounds": [
+                  45,
+                  125,
+                  676,
+                  894
+                ],
+                "paddingBounds": [
+                  45,
+                  125,
+                  676,
+                  894
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-02-tile-046",

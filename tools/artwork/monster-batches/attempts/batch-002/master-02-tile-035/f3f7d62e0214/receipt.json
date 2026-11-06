@@ -1,0 +1,69 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-035",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-1255f34a-3606-4900-b818-a2cd6095acc5.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-035/f3f7d62e0214/sheet.png",
+  "sheetSha256": "f3f7d62e02147a7114c99a88fb00d1e748b31ce0397c7a4f38452e0a939b497c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "f3f7d62e02147a7114c99a88fb00d1e748b31ce0397c7a4f38452e0a939b497c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Hoardlet_Stage05",
+        "passed": false,
+        "transparentFraction": 0.522622,
+        "exactTransparentFraction": 0.439593,
+        "visibleBounds": [
+          66,
+          183,
+          768,
+          844
+        ],
+        "paddingBounds": [
+          63,
+          179,
+          768,
+          845
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Kodorei_Stage02",
+        "passed": false,
+        "transparentFraction": 0.650513,
+        "exactTransparentFraction": 0.538427,
+        "visibleBounds": [
+          96,
+          176,
+          687,
+          844
+        ],
+        "paddingBounds": [
+          0,
+          175,
+          689,
+          845
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Hoardlet_Stage05: silhouette crosses or approaches a cell boundary",
+      "Kodorei_Stage02: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-035/f3f7d62e0214/prompt.txt",
+  "promptSha256": "1fe705eaeb339ab77a460a41f93cd34c9c47eee51f6e817affce5bb25074a460"
+}

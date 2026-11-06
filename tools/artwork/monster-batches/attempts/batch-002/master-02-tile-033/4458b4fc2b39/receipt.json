@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-033",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-3cc4aa1c-f301-4f0d-8060-3d68da4d7650.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-033/4458b4fc2b39/sheet.png",
+  "sheetSha256": "4458b4fc2b39ab47d5c633e7f3ad57388bce4e8a13a5844967de5185e6b58341",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "4458b4fc2b39ab47d5c633e7f3ad57388bce4e8a13a5844967de5185e6b58341",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Garuvia_Stage02",
+        "passed": true,
+        "transparentFraction": 0.889702,
+        "exactTransparentFraction": 0.870302,
+        "visibleBounds": [
+          277,
+          350,
+          625,
+          662
+        ],
+        "paddingBounds": [
+          276,
+          348,
+          627,
+          662
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Glacierwarden_Stage04",
+        "passed": true,
+        "transparentFraction": 0.91119,
+        "exactTransparentFraction": 0.890962,
+        "visibleBounds": [
+          205,
+          364,
+          529,
+          656
+        ],
+        "paddingBounds": [
+          203,
+          362,
+          531,
+          658
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-033/4458b4fc2b39/prompt.txt",
+  "promptSha256": "8cfe199d2d122968b3b3868ccd7af94f1b91978fcc9012e958a24e7cf5c74de0"
+}

@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-032",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-e295f450-f53d-4b8a-bb99-0bf400a1f8c6.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-032/e515b9086426/sheet.png",
+  "sheetSha256": "e515b9086426b223d158392a2ce45722024993636cd21b73d61742fce2856d32",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "e515b9086426b223d158392a2ce45722024993636cd21b73d61742fce2856d32",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Galesaker_Stage03",
+        "passed": true,
+        "transparentFraction": 0.694595,
+        "exactTransparentFraction": 0.615887,
+        "visibleBounds": [
+          47,
+          246,
+          720,
+          833
+        ],
+        "paddingBounds": [
+          47,
+          244,
+          720,
+          833
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Galewarden_Stage05",
+        "passed": false,
+        "transparentFraction": 0.571391,
+        "exactTransparentFraction": 0.500797,
+        "visibleBounds": [
+          28,
+          171,
+          735,
+          848
+        ],
+        "paddingBounds": [
+          28,
+          171,
+          735,
+          848
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Galewarden_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-032/e515b9086426/prompt.txt",
+  "promptSha256": "ad1ac4f459a5b60100e0ba2f643c86825a90a9dd6540eaa9799d7da7b76cf4c5"
+}

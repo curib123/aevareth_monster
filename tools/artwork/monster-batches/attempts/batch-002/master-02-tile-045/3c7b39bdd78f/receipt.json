@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-045",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-3fbc1dad-c70a-4ca8-acd9-808c472c2855.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-045/3c7b39bdd78f/sheet.png",
+  "sheetSha256": "3c7b39bdd78f6f31b2a7d13c4b7c07d1543ee109c84f1161a11e133e881ed4db",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "3c7b39bdd78f6f31b2a7d13c4b7c07d1543ee109c84f1161a11e133e881ed4db",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Hoardlet_Stage01",
+        "passed": true,
+        "transparentFraction": 0.763203,
+        "exactTransparentFraction": 0.728522,
+        "visibleBounds": [
+          146,
+          325,
+          688,
+          838
+        ],
+        "paddingBounds": [
+          145,
+          325,
+          688,
+          838
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Kodorei_Stage03",
+        "passed": true,
+        "transparentFraction": 0.641295,
+        "exactTransparentFraction": 0.556283,
+        "visibleBounds": [
+          45,
+          125,
+          676,
+          894
+        ],
+        "paddingBounds": [
+          45,
+          125,
+          676,
+          894
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-045/3c7b39bdd78f/prompt.txt",
+  "promptSha256": "0e3c614097ffdbb895c6d88dc95c297dd9965b5d9740ac58e4cc11608c7620e8"
+}

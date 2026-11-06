@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-034/219577c37389/raw.png",
+  "sourceSheetSha256": "219577c37389318f4ad50cd730d0f9cd30d1b1946df1b672b2e44b86276118b8",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-034",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Glimbug_Stage01"
+}

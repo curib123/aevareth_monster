@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-042/7ab689145ee2/raw.png",
+  "sourceSheetSha256": "7ab689145ee24c49d456b8aeadd834dce709b20ae8b2911ed8998ca3087e844c",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-042",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Galesaker_Stage04",
+      "sourceBounds": [
+        66,
+        232,
+        738,
+        825
+      ],
+      "offsetX": -18,
+      "offsetY": -17,
+      "bodySha256": "869e050c38c76911e19b476b563f1bfce997c8af2d2136829ff91d1c3cab87ae",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Galewarden_Stage01",
+      "sourceBounds": [
+        117,
+        275,
+        700,
+        824
+      ],
+      "offsetX": -25,
+      "offsetY": -38,
+      "bodySha256": "277261f29589b8865fdde31d3a3b5c060a98cabba2c4cfb377851f3fbceacf60",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-042/7ab689145ee2/sheet.png",
+  "normalizedSheetSha256": "71358cf1f494e19163d5aea4e85a1d12dac989b3d30d44cccb48941abb1180c9",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "71358cf1f494e19163d5aea4e85a1d12dac989b3d30d44cccb48941abb1180c9",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Galesaker_Stage04",
+        "passed": true,
+        "transparentFraction": 0.647793,
+        "exactTransparentFraction": 0.647793,
+        "visibleBounds": [
+          49,
+          215,
+          720,
+          808
+        ],
+        "paddingBounds": [
+          48,
+          215,
+          720,
+          808
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Galewarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.770921,
+        "exactTransparentFraction": 0.770921,
+        "visibleBounds": [
+          93,
+          237,
+          673,
+          786
+        ],
+        "paddingBounds": [
+          92,
+          237,
+          675,
+          786
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}
