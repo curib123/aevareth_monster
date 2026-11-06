@@ -82,8 +82,10 @@ namespace Aevareth.Tests.PlayMode
             var hub = Object.FindAnyObjectByType<HomeHubScreen>();
             Assert.That(hub.IsSanctuary, Is.False);
             var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "bramblekin");
-            Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetBackForLevel(40)));
-            Assert.That(FindObject("Home Sleep Zzz").GetComponent<Text>().enabled, Is.True);
+            Assert.That(AppRoot.Instance.World.IsMonsterSleeping(monster), Is.False,
+                "Loading an injured companion without saved sleep state keeps it awake.");
+            Assert.That(FindObject("Starter Portrait").GetComponent<Image>().sprite, Is.SameAs(monster.GetFrontForLevel(40)));
+            Assert.That(FindObject("Home Sleep Zzz").GetComponent<Text>().enabled, Is.False);
             Assert.That(CurrentVisibleUi<Text>("Gilded Hero Level").text,Is.EqualTo("Lv. 40"));
             Assert.That(CurrentVisibleUi<Text>("Gilded Hero Health").text,Does.StartWith("5/"));
             Assert.That(CurrentVisibleUi<Text>("Celestial Coin Balance").text,Is.EqualTo("137"),"The current visible wallet reflects the saved coins.");
@@ -99,6 +101,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(hub.IsSanctuary, Is.False);
             Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(137));
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterLevel("bramblekin"), Is.EqualTo(40));
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterHp(monster), Is.EqualTo(5));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
             yield return CaptureFarmIfRequested("rpg-home-native");
         }

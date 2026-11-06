@@ -469,8 +469,13 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitForBattleAction();
             Assert.That(state.EnemyHp, Is.LessThan(initialEnemyHp));
-            Assert.That(FindText("EnemyHp").text, Is.EqualTo($"{state.EnemyHp} / {state.EnemyMaxHp}"));
-            Assert.That(FindText("PlayerHp").text, Is.EqualTo($"{state.PlayerHp} / {state.PlayerMaxHp}"));
+            var enemyHealth = FindObject("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
+            var playerHealth = FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>();
+            yield return WaitFor(() => Mathf.Abs(enemyHealth.HealthFill.fillAmount - state.EnemyHp / (float)state.EnemyMaxHp) < .001f &&
+                Mathf.Abs(playerHealth.HealthFill.fillAmount - state.PlayerHp / (float)state.PlayerMaxHp) < .001f,
+                "Both shared health panels must show the resolved trainer turn.");
+            Assert.That(enemyHealth.HealthLabel.text, Is.EqualTo($"{state.EnemyHp}/{state.EnemyMaxHp} HP"));
+            Assert.That(playerHealth.HealthLabel.text, Is.EqualTo($"{state.PlayerHp}/{state.PlayerMaxHp} HP"));
             Assert.That(state.IsOver, Is.False, "The sample trainer should survive one basic strike.");
             int afterBasic = state.EnemyHp;
             Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
