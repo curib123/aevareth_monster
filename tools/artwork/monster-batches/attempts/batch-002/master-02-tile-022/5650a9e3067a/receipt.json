@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-022",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-cba0cb11-7f51-4e4b-abae-51fa8700ad20.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-022/5650a9e3067a/sheet.png",
+  "sheetSha256": "5650a9e3067a407884a2bd36fce0ddeb23af6ab00c055c60731e281a6074f605",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "5650a9e3067a407884a2bd36fce0ddeb23af6ab00c055c60731e281a6074f605",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Galesaker_Stage02",
+        "passed": true,
+        "transparentFraction": 0.859086,
+        "exactTransparentFraction": 0.822089,
+        "visibleBounds": [
+          241,
+          311,
+          636,
+          757
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Galewarden_Stage04",
+        "passed": true,
+        "transparentFraction": 0.760862,
+        "exactTransparentFraction": 0.717356,
+        "visibleBounds": [
+          112,
+          256,
+          637,
+          761
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-022/5650a9e3067a/prompt.txt",
+  "promptSha256": "48c332ec44e1e8e2997f4fd37d10fbdbbdc3a30a209e4ffcc6eab1d8247deb53"
+}

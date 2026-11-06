@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-001",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-e9ee1cd6-7e23-4156-bc88-eb16bd19598d.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-001/650c52e83503/sheet.png",
+  "sheetSha256": "650c52e83503fe399168312a14ff9ffa3769e0470003a75e3115122a408db6c5",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "650c52e83503fe399168312a14ff9ffa3769e0470003a75e3115122a408db6c5",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Frostling_Stage01",
+        "passed": true,
+        "transparentFraction": 0.629504,
+        "exactTransparentFraction": 0.576672,
+        "visibleBounds": [
+          51,
+          133,
+          721,
+          896
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frostpin_Stage03",
+        "passed": true,
+        "transparentFraction": 0.681965,
+        "exactTransparentFraction": 0.6385,
+        "visibleBounds": [
+          49,
+          197,
+          708,
+          880
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-001/650c52e83503/prompt.txt",
+  "promptSha256": "2afe8c4ab98803b4040cd0cddae13df5f02c22376de9a8882d05884b2a3555f2"
+}

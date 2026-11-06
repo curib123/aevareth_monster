@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-013",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-e9051fff-7357-402c-9280-a62109da6892.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-013/d7e3b6b72d9a/sheet.png",
+  "sheetSha256": "d7e3b6b72d9a9afa2aaa92280de08f891e240c075c8c82970d9975148f30c603",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "d7e3b6b72d9a9afa2aaa92280de08f891e240c075c8c82970d9975148f30c603",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Garuvia_Stage05",
+        "passed": false,
+        "transparentFraction": 0.676233,
+        "exactTransparentFraction": 0.595477,
+        "visibleBounds": [
+          121,
+          233,
+          743,
+          830
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Glacierwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.750865,
+        "exactTransparentFraction": 0.668493,
+        "visibleBounds": [
+          89,
+          239,
+          655,
+          832
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Garuvia_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-013/d7e3b6b72d9a/prompt.txt",
+  "promptSha256": "faa3fed4352605f2f201dd4aa7df89a0ef7551fbc4b8a5ba8466e69dbacea7fa"
+}

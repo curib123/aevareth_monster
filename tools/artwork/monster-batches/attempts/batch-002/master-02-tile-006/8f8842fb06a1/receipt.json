@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-006",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-a8e53720-896b-473c-acdd-92ec789a0327.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-006/8f8842fb06a1/sheet.png",
+  "sheetSha256": "8f8842fb06a1d4802f344bb190f09f2935b58485026bb19187eb5aa5b40a6db4",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "8f8842fb06a1d4802f344bb190f09f2935b58485026bb19187eb5aa5b40a6db4",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Leafkit_Stage01",
+        "passed": true,
+        "transparentFraction": 0.848662,
+        "exactTransparentFraction": 0.81661,
+        "visibleBounds": [
+          173,
+          296,
+          632,
+          741
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Lumink_Stage03",
+        "passed": true,
+        "transparentFraction": 0.816446,
+        "exactTransparentFraction": 0.771591,
+        "visibleBounds": [
+          81,
+          270,
+          670,
+          746
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-006/8f8842fb06a1/prompt.txt",
+  "promptSha256": "fd7f582682e73a3126b9c03e9e040a61095164614b76c347fe6c959a1cfde03f"
+}

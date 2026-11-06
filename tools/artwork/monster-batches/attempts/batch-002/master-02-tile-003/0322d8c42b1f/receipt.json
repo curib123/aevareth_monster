@@ -1,0 +1,57 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-003",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-31f45c86-6070-42f0-a230-39350148bc0d.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-003/0322d8c42b1f/sheet.png",
+  "sheetSha256": "0322d8c42b1f827b50f2fa8b7e1a7bbc9f81cfa6686a42005da731cc12d53f16",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "0322d8c42b1f827b50f2fa8b7e1a7bbc9f81cfa6686a42005da731cc12d53f16",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Garuvia_Stage04",
+        "passed": false,
+        "transparentFraction": 0.72362,
+        "exactTransparentFraction": 0.670623,
+        "visibleBounds": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Glacierwarden_Stage01",
+        "passed": false,
+        "transparentFraction": 0.802099,
+        "exactTransparentFraction": 0.766518,
+        "visibleBounds": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Garuvia_Stage04: silhouette crosses or approaches a cell boundary",
+      "Glacierwarden_Stage01: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-003/0322d8c42b1f/prompt.txt",
+  "promptSha256": "012d0c681b9d02ab7f42c2119ebaaa2530d8234e5dd4457e2a9741fc65bc592b"
+}

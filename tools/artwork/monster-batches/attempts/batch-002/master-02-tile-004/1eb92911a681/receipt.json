@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-004",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-82e16fdb-cc46-4496-a7ff-bff9d189ebfd.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-004/1eb92911a681/sheet.png",
+  "sheetSha256": "1eb92911a681902091b6e7f5a9b8836ffee595e8989e42d9f8a6626d8ac1dc68",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "1eb92911a681902091b6e7f5a9b8836ffee595e8989e42d9f8a6626d8ac1dc68",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Glimbug_Stage03",
+        "passed": true,
+        "transparentFraction": 0.763181,
+        "exactTransparentFraction": 0.636219,
+        "visibleBounds": [
+          93,
+          289,
+          638,
+          740
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Glovik_Stage05",
+        "passed": true,
+        "transparentFraction": 0.730343,
+        "exactTransparentFraction": 0.649354,
+        "visibleBounds": [
+          64,
+          276,
+          685,
+          745
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-004/1eb92911a681/prompt.txt",
+  "promptSha256": "9a0d998d26b5d7ff5d06b418eca5b5920762acac2e540018c8c22220f12f17a7"
+}

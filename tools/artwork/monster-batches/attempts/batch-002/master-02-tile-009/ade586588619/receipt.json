@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-009",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-5fa48215-2f4f-4e43-b0df-52c06c6dce69.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-009/ade586588619/sheet.png",
+  "sheetSha256": "ade586588619da5e88328a62054eac03111d2aba15e476bf1a697649f55a903c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "ade586588619da5e88328a62054eac03111d2aba15e476bf1a697649f55a903c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mistfoal_Stage03",
+        "passed": true,
+        "transparentFraction": 0.702056,
+        "exactTransparentFraction": 0.63898,
+        "visibleBounds": [
+          69,
+          198,
+          700,
+          816
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mosshellet_Stage05",
+        "passed": true,
+        "transparentFraction": 0.606248,
+        "exactTransparentFraction": 0.559589,
+        "visibleBounds": [
+          56,
+          207,
+          713,
+          812
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-009/ade586588619/prompt.txt",
+  "promptSha256": "d6d770e77a3806c2f34339f0c48900938aea06281f7344eeff7c81fda64a8438"
+}

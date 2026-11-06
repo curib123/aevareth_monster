@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-002",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-357ad2ef-dd0e-4276-982a-babe8db4bbf4.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-002/ca17b320ecfd/sheet.png",
+  "sheetSha256": "ca17b320ecfd03cae9b5f872e1501e12c076022c42fe1661d8d3d69930edf249",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "ca17b320ecfd03cae9b5f872e1501e12c076022c42fe1661d8d3d69930edf249",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Galesaker_Stage05",
+        "passed": false,
+        "transparentFraction": 0.571437,
+        "exactTransparentFraction": 0.486009,
+        "visibleBounds": [
+          41,
+          184,
+          738,
+          840
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Galewarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.680054,
+        "exactTransparentFraction": 0.627809,
+        "visibleBounds": [
+          89,
+          199,
+          725,
+          855
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Galesaker_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-002/ca17b320ecfd/prompt.txt",
+  "promptSha256": "68bfaa925c8654ae6192ed109463f8871f131b977e19cefe25f102dc14a8da1f"
+}
