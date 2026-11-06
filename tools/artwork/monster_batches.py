@@ -164,7 +164,7 @@ def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=20
                                generatedSheetPath=None, generatedSheetSha256=None, review=None, qa=None))
             for column, (family, stage) in enumerate(selected):
                 family_position = group.index(family)
-                slots = max(f["stageCount"] for f in group)
+                slots = 5
                 master_column = (family_position % 2) * slots + stage["stage"] - 1
                 master_row = family_position // 2
                 cells.append(dict(familyId=family["id"], stage=stage["stage"], spriteName=stage["spriteName"],
@@ -174,7 +174,7 @@ def make_batches(families: list[dict], cell_size=MIN_CELL, families_per_batch=20
                                   masterRect=dict(x=master_column * cell_size, y=master_row * cell_height,
                                                   width=cell_size, height=cell_height),
                                   sourcePath=stage["front"]["path"], acceptedSpritePath=None, acceptedSpriteSha256=None))
-        columns, rows = max(f["stageCount"] for f in group) * 2, math.ceil(len(group) / 2)
+        columns, rows = 10, math.ceil(len(group) / 2)
         result.append(dict(id=batch_id, familyIds=[f["id"] for f in group], spriteCount=len(cells),
                            defaultFacing="Left", status="pending", cells=cells, sheets=sheets, review=None,
                            layout=dict(columns=columns, rows=rows, cellWidth=cell_size, cellHeight=cell_height,
@@ -339,7 +339,7 @@ def validate_mapping(manifest, batch):
             require(cell["spriteName"] == stage["spriteName"] and cell["sourcePath"] == stage["front"]["path"],
                     "Cell identity does not match its authoritative stage")
     layout = batch["layout"]
-    slots = max(family_map[fid]["stageCount"] for fid in batch["familyIds"])
+    slots = 5
     require(layout == dict(columns=slots * 2, rows=math.ceil(len(batch["familyIds"]) / 2),
                            cellWidth=layout["cellWidth"], cellHeight=layout["cellHeight"],
                            width=slots * 2 * layout["cellWidth"], height=math.ceil(len(batch["familyIds"]) / 2) * layout["cellHeight"],

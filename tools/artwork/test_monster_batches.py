@@ -112,6 +112,21 @@ class MonsterBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(batches.ValidationError, "eighty"):
             batches.audit(self.root)
 
+    def test_shorter_families_keep_the_importer_five_slot_master_grid(self):
+        for count in (3, 4):
+            families = copy.deepcopy(self.manifest["families"])
+            for family in families:
+                family["stageCount"] = count
+                family["stages"] = [dict(stage=stage, spriteName=f"{family['id']}_Stage{stage:02d}",
+                                          front=dict(path=f"{family['id']}/{stage}.png")) for stage in range(1, count + 1)]
+            batch = batches.make_batches(families)[0]
+            manifest = dict(schemaVersion=3, families=families, batches=[batch])
+            batches.validate_catalog(manifest, production=False)
+            self.assertEqual(10, batch["layout"]["columns"])
+            self.assertEqual(count * 2, batch["spriteCount"])
+            second = [cell for cell in batch["cells"] if cell["familyId"] == families[1]["id"]]
+            self.assertEqual(set(range(5, 5 + count)), {cell["masterColumn"] for cell in second})
+
     def test_three_four_and_five_stage_families_all_preserve_their_counts(self):
         self.root = self.root / "mixed"
         self.create_catalog((3, 4, 5))
