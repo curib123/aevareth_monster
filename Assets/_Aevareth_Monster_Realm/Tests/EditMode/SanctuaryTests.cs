@@ -13,6 +13,10 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SanctuaryTests
     {
+        [Serializable] private sealed class ArtworkCatalog { public ArtworkFamily[] monsters; }
+        [Serializable] private sealed class ArtworkFamily { public string id; public ArtworkStage[] stages; }
+        [Serializable] private sealed class ArtworkStage { public int stage; public ArtworkPaths assets; }
+        [Serializable] private sealed class ArtworkPaths { public string front, back; }
         private readonly List<ScriptableObject> _assets = new List<ScriptableObject>();
         private string _directory;
         private string _path;
@@ -105,13 +109,29 @@ namespace Aevareth.Tests.EditMode
             var stages = production.SelectMany(family => Enumerable.Range(1, family.finalStage)
                 .Select(stage => Path.GetFullPath(root + "/" + family.id + "/stage_" + stage))).ToArray();
             Assert.That(stages, Has.Length.EqualTo(production.Sum(family => family.finalStage)));
-            string[] fronts = Directory.GetFiles(root, "front.png", SearchOption.AllDirectories);
-            string[] backs = Directory.GetFiles(root, "back.png", SearchOption.AllDirectories);
-            Assert.That(fronts.Select(path => Path.GetFullPath(Path.GetDirectoryName(path))), Is.EquivalentTo(stages));
-            Assert.That(Array.ConvertAll(fronts, Path.GetDirectoryName), Is.EquivalentTo(Array.ConvertAll(backs, Path.GetDirectoryName)));
-            foreach (string front in fronts) Assert.That(File.Exists(front + ".meta"), Is.True, front);
-            foreach (string back in backs) Assert.That(File.Exists(back + ".meta"), Is.True, back);
             Assert.That(File.Exists(root + "/manifest.json"), Is.True);
+            var artwork = JsonUtility.FromJson<ArtworkCatalog>(File.ReadAllText(root + "/manifest.json"));
+            Assert.That(artwork.monsters.Select(family => family.id), Is.EquivalentTo(production.Select(family => family.id)));
+            var mappedSprites = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var family in artwork.monsters)
+            {
+                int count = production.Single(item => item.id == family.id).finalStage;
+                Assert.That(family.stages.Select(stage => stage.stage), Is.EqualTo(Enumerable.Range(1, count)), family.id);
+                foreach (var stage in family.stages)
+                    foreach (string mapped in new[] { stage.assets.front, stage.assets.back })
+                    {
+                        Assert.That(mapped, Is.Not.Null.And.Not.Empty, family.id + "/" + stage.stage);
+                        const string legacyRoot = "asset/monster_battle/";
+                        string path = mapped.StartsWith(legacyRoot, StringComparison.Ordinal)
+                            ? root + "/" + mapped.Substring(legacyRoot.Length) : mapped;
+                        Assert.That(File.Exists(path), Is.True, path);
+                        Assert.That(File.Exists(path + ".meta"), Is.True, path);
+                        mappedSprites.Add(Path.GetFullPath(path));
+                    }
+            }
+            Assert.That(mappedSprites.Select(path => Path.GetDirectoryName(path)).Distinct(), Is.EquivalentTo(stages));
+            Assert.That(Directory.GetFiles(root, "*.png", SearchOption.AllDirectories).Select(Path.GetFullPath), Is.EquivalentTo(mappedSprites),
+                "Keep each manifest-mapped sprite once; an admitted canonical back view may share its front asset.");
         }
         [Test] public void BattleRetreatSavesInjuriesAndTheNextBattleStartsAtThatHp()
         {

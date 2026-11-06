@@ -255,6 +255,24 @@ namespace Aevareth.Editor
                         throw new InvalidOperationException("A back-sprite dependency remains in " + path);
         }
 
+        private static void RemoveBackArtwork(Source[] sources, string archive, HashSet<string> modified)
+        {
+            // Validate the entire retained set before deleting any unreferenced duplicate.
+            foreach (var source in sources)
+            {
+                RequireHash(source.path, source.sha256);
+                RequireHash(source.path + ".meta", source.metaSha256);
+                RequireHash(Path.Combine(archive, "before", source.path), source.sha256);
+                RequireHash(Path.Combine(archive, "before", source.path + ".meta"), source.metaSha256);
+            }
+            foreach (var source in sources)
+            {
+                if (!AssetDatabase.DeleteAsset(source.path)) throw new IOException("Cannot remove verified back-sprite duplicate: " + source.path);
+                modified.Add(source.path);
+                modified.Add(source.path + ".meta");
+            }
+        }
+
         private static void SaveOnlyFields(string path, string before, params string[] fields)
         {
             string merged = MergeAuthoredFields(before, File.ReadAllText(path), fields);

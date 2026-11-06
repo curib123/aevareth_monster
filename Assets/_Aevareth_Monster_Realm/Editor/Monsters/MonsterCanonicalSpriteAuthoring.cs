@@ -151,6 +151,7 @@ namespace Aevareth.Editor
                 string[] atlases = AuthorAtlases(plan, created);
                 foreach (string atlas in atlases) modified.Add(atlas);
                 ValidateImported(plan);
+                RemoveBackArtwork(plan.Manifest.families.SelectMany(family => family.stages).Select(stage => stage.back).ToArray(), archive, modified);
                 File.WriteAllText(Path.Combine(archive, "import-receipt.json"), JsonUtility.ToJson(new ImportReceipt
                 {
                     status = "imported-awaiting-native-validation", manifestSha256 = Hash(ManifestPath), archivePath = archive,

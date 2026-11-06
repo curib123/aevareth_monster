@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using Aevareth.Editor;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -289,6 +290,68 @@ namespace Aevareth.Tests.EditMode
         private static void ArchiveFixture(string path, string archive, IDictionary<string, string> archivedHashes) => typeof(MonsterCanonicalSpriteAuthoring)
             .GetMethod("Archive", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
             .Invoke(null, new object[] { path, archive, archivedHashes });
+
+        [TestCase("valid")]
+        [TestCase("missing-png")]
+        [TestCase("changed-png")]
+        [TestCase("missing-meta")]
+        [TestCase("changed-meta")]
+        public void BackArtworkCleanupChecksEveryRetainedOriginalBeforeDeleting(string change)
+        {
+            string id = Guid.NewGuid().ToString("N");
+            string folder = "Assets/CanonicalBackCleanupFixture-" + id;
+            string archive = "tools/artwork/monster-batches/admission-fixtures/" + id;
+            var texture = new Texture2D(8, 8, TextureFormat.RGBA32, false);
+            var modified = new HashSet<string>(StringComparer.Ordinal);
+            var snapshots = new Dictionary<string, string>(StringComparer.Ordinal);
+            try
+            {
+                Directory.CreateDirectory(folder);
+                var sources = Enumerable.Range(1, 2).Select(index =>
+                {
+                    string path = folder + "/back-" + index + ".png";
+                    File.WriteAllBytes(path, texture.EncodeToPNG());
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                    ArchiveFixture(path, archive, snapshots);
+                    ArchiveFixture(path + ".meta", archive, snapshots);
+                    return new MonsterCanonicalSpriteAuthoring.Source
+                    { path = path, sha256 = snapshots[Path.Combine(archive, "before", path)], metaSha256 = snapshots[Path.Combine(archive, "before", path + ".meta")] };
+                }).ToArray();
+                string retained = Path.Combine(archive, "before", sources[1].path + (change.EndsWith("meta", StringComparison.Ordinal) ? ".meta" : ""));
+                if (change.StartsWith("missing", StringComparison.Ordinal)) File.Delete(retained);
+                else if (change.StartsWith("changed", StringComparison.Ordinal)) File.WriteAllText(retained, "Changed retained original");
+                var cleanup = typeof(MonsterCanonicalSpriteAuthoring).GetMethod("RemoveBackArtwork",
+                    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+                Assert.That(cleanup, Is.Not.Null, "Canonical admission must remove verified, unreferenced back duplicates after validation.");
+
+                if (change == "valid")
+                {
+                    Assert.DoesNotThrow(() => cleanup.Invoke(null, new object[] { sources, archive, modified }));
+                    Assert.That(modified.Count, Is.EqualTo(4));
+                    foreach (var source in sources)
+                    {
+                        Assert.That(File.Exists(source.path) || File.Exists(source.path + ".meta"), Is.False);
+                        Assert.That(File.Exists(Path.Combine(archive, "before", source.path)), Is.True);
+                        Assert.That(File.Exists(Path.Combine(archive, "before", source.path + ".meta")), Is.True);
+                    }
+                }
+                else
+                {
+                    var failure = Assert.Throws<System.Reflection.TargetInvocationException>(() => cleanup.Invoke(null, new object[] { sources, archive, modified }));
+                    Assert.That(failure.InnerException, Is.TypeOf<InvalidOperationException>());
+                    Assert.That(modified, Is.Empty, "All retained originals must pass before the first deletion.");
+                    foreach (var source in sources)
+                        Assert.That(File.Exists(source.path) && File.Exists(source.path + ".meta"), Is.True, source.path);
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+                if (AssetDatabase.IsValidFolder(folder)) AssetDatabase.DeleteAsset(folder);
+                else if (Directory.Exists(folder)) Directory.Delete(folder, true);
+                if (Directory.Exists(archive)) Directory.Delete(archive, true);
+            }
+        }
 
         [Test] public void BoundsAuthoringRetainsDesignerFieldsAndOriginalDocumentOrder()
         {
