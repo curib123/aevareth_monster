@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-014",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-f56664f1-b2be-4300-99cd-f96ed009409d.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-014/8feb5b24f705/sheet.png",
+  "sheetSha256": "8feb5b24f705fbc4634ba74dc3b9b8261695a026df595e2ad55c521f33a516db",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "8feb5b24f705fbc4634ba74dc3b9b8261695a026df595e2ad55c521f33a516db",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Raijun_Stage04",
+        "passed": false,
+        "transparentFraction": 0.62735,
+        "exactTransparentFraction": 0.560349,
+        "visibleBounds": [
+          88,
+          176,
+          742,
+          834
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Riddlekit_Stage01",
+        "passed": true,
+        "transparentFraction": 0.735305,
+        "exactTransparentFraction": 0.66014,
+        "visibleBounds": [
+          86,
+          216,
+          680,
+          810
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Raijun_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-014/8feb5b24f705/prompt.txt",
+  "promptSha256": "38c3950de87b4f58e093cdde16b43da1de128621d6c5c8316f548533a1b22bd9"
+}

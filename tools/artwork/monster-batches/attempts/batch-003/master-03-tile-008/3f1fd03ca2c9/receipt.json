@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-008",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-75ad6bdf-5567-4dd0-8ccb-b5e10cfeb7eb.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-008/3f1fd03ca2c9/sheet.png",
+  "sheetSha256": "3f1fd03ca2c98182fda08a25642247019e59eb9e7fcc009a872273e7082fc41c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "3f1fd03ca2c98182fda08a25642247019e59eb9e7fcc009a872273e7082fc41c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Simuriel_Stage04",
+        "passed": false,
+        "transparentFraction": 0.599216,
+        "exactTransparentFraction": 0.522869,
+        "visibleBounds": [
+          82,
+          210,
+          743,
+          871
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Skadyr_Stage01",
+        "passed": true,
+        "transparentFraction": 0.663474,
+        "exactTransparentFraction": 0.526344,
+        "visibleBounds": [
+          138,
+          144,
+          656,
+          890
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Simuriel_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-008/3f1fd03ca2c9/prompt.txt",
+  "promptSha256": "510ca41a6f1089001ae73d49785acc87e8283b5686e4cb446f9847c13feae8ed"
+}

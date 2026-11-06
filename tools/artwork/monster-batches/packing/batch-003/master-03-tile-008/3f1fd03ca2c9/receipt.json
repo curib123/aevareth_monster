@@ -1,0 +1,76 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-003/master-03-tile-008/3f1fd03ca2c9/raw.png",
+  "sourceSheetSha256": "3f1fd03ca2c98182fda08a25642247019e59eb9e7fcc009a872273e7082fc41c",
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-008",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Simuriel_Stage04",
+      "sourceBounds": [
+        81,
+        208,
+        746,
+        871
+      ],
+      "offsetX": -30,
+      "offsetY": -28,
+      "bodySha256": "68ac7b55df729f350e866cf7c0f697c74c64905f468afd18c1e495e35db3d471",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Skadyr_Stage01",
+      "sourceBounds": [
+        135,
+        142,
+        657,
+        894
+      ],
+      "offsetX": -12,
+      "offsetY": -6,
+      "bodySha256": "c728fd8c1e5fb02fe7ecfee3695b8223745751441eecc90adf95dc5afa1e68db",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-003/master-03-tile-008/3f1fd03ca2c9/sheet.png",
+  "normalizedSheetSha256": "eb5c15ecb1d15098e3cd148f00d6cb7ea4f0e0741071ef12313d5ea6ea678443",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "eb5c15ecb1d15098e3cd148f00d6cb7ea4f0e0741071ef12313d5ea6ea678443",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Simuriel_Stage04",
+        "passed": true,
+        "transparentFraction": 0.599216,
+        "exactTransparentFraction": 0.599216,
+        "visibleBounds": [
+          52,
+          182,
+          713,
+          843
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Skadyr_Stage01",
+        "passed": true,
+        "transparentFraction": 0.663474,
+        "exactTransparentFraction": 0.663474,
+        "visibleBounds": [
+          126,
+          138,
+          644,
+          884
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

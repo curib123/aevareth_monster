@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-012",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-83658790-81c3-41eb-95c7-2409be623d42.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-012/c57dbe393560/sheet.png",
+  "sheetSha256": "c57dbe393560e67d6e323683b782f3f2ceab68245d5496523c31b2412eaa0b4c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "c57dbe393560e67d6e323683b782f3f2ceab68245d5496523c31b2412eaa0b4c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Orblet_Stage01",
+        "passed": true,
+        "transparentFraction": 0.781904,
+        "exactTransparentFraction": 0.038638,
+        "visibleBounds": [
+          100,
+          243,
+          660,
+          787
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Prismwyr_Stage03",
+        "passed": true,
+        "transparentFraction": 0.738153,
+        "exactTransparentFraction": 0.037064,
+        "visibleBounds": [
+          48,
+          213,
+          689,
+          799
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-012/c57dbe393560/prompt.txt",
+  "promptSha256": "5157e32832b6cf71b382987c6e4e6184f02d74c886480900dd6f6b727eebdcf9"
+}

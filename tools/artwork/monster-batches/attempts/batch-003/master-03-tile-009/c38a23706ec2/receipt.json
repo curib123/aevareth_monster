@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-009",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-d2d2d22d-bd5b-47de-ab42-6503c40e32e4.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-009/c38a23706ec2/sheet.png",
+  "sheetSha256": "c38a23706ec281ed73841f8af2cac5ddac6c8c507c59e972339538e2f54bf524",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "c38a23706ec281ed73841f8af2cac5ddac6c8c507c59e972339538e2f54bf524",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Skydart_Stage03",
+        "passed": true,
+        "transparentFraction": 0.762689,
+        "exactTransparentFraction": 0.660933,
+        "visibleBounds": [
+          54,
+          169,
+          681,
+          842
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Snowlet_Stage05",
+        "passed": false,
+        "transparentFraction": 0.669126,
+        "exactTransparentFraction": 0.590729,
+        "visibleBounds": [
+          29,
+          246,
+          714,
+          798
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Snowlet_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-009/c38a23706ec2/prompt.txt",
+  "promptSha256": "91858cef00c9e318d7e729e4103816fd4d3ee5571c8d9e2cd575231081087e11"
+}

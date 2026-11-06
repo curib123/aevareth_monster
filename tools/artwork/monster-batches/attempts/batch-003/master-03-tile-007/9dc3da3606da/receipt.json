@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-007",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-5308d20a-f9ff-486e-9ea1-4955360f2232.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-007/9dc3da3606da/sheet.png",
+  "sheetSha256": "9dc3da3606dacf6b359aa83cf25ecaff847b1d5d4254dfd1d012099b6e4a34ec",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "9dc3da3606dacf6b359aa83cf25ecaff847b1d5d4254dfd1d012099b6e4a34ec",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Selendra_Stage05",
+        "passed": true,
+        "transparentFraction": 0.694866,
+        "exactTransparentFraction": 0.645493,
+        "visibleBounds": [
+          89,
+          227,
+          716,
+          785
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Shadillo_Stage02",
+        "passed": true,
+        "transparentFraction": 0.767067,
+        "exactTransparentFraction": 0.734388,
+        "visibleBounds": [
+          45,
+          272,
+          698,
+          754
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-007/9dc3da3606da/prompt.txt",
+  "promptSha256": "c066eecfd4f10a22fedc4e3fb690c4cf9830cdcb18eef9ffb9a1ee739178b78f"
+}

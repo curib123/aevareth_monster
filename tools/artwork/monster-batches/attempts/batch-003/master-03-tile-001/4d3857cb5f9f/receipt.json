@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-001",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-3b5f26e0-d78b-4732-9631-6c90e81f96d4.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-001/4d3857cb5f9f/sheet.png",
+  "sheetSha256": "4d3857cb5f9f56ff6d5edaf98d31430cccafbba6f6ac233b447ab2ba801f669f",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "4d3857cb5f9f56ff6d5edaf98d31430cccafbba6f6ac233b447ab2ba801f669f",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Noctyra_Stage01",
+        "passed": true,
+        "transparentFraction": 0.760335,
+        "exactTransparentFraction": 0.720196,
+        "visibleBounds": [
+          118,
+          256,
+          654,
+          801
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Oakwarden_Stage03",
+        "passed": true,
+        "transparentFraction": 0.68336,
+        "exactTransparentFraction": 0.630473,
+        "visibleBounds": [
+          87,
+          189,
+          722,
+          837
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-001/4d3857cb5f9f/prompt.txt",
+  "promptSha256": "db71ff12156c4421afc5c2672f77d15d09477f27081050ec6dc1fd2aea0422f0"
+}
