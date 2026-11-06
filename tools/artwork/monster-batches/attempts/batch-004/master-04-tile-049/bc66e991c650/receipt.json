@@ -1,0 +1,60 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-049",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-e1250a97-9095-4200-a46f-bec5f16e7a69.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-049/bc66e991c650/sheet.png",
+  "sheetSha256": "bc66e991c65009c15e1225726eb65e50ed2cdcc59300eedbd65470ca86fb8163",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "bc66e991c65009c15e1225726eb65e50ed2cdcc59300eedbd65470ca86fb8163",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Voltalet_Stage02",
+        "passed": true,
+        "transparentFraction": 0.648141,
+        "exactTransparentFraction": 0.531136,
+        "visibleBounds": [
+          67,
+          156,
+          699,
+          860
+        ],
+        "paddingBounds": [
+          65,
+          156,
+          699,
+          860
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Voltusk_Stage04",
+        "passed": true,
+        "transparentFraction": 0.628409,
+        "exactTransparentFraction": 0.557148,
+        "visibleBounds": [
+          47,
+          176,
+          722,
+          845
+        ],
+        "paddingBounds": [
+          47,
+          176,
+          722,
+          846
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

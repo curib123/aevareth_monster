@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-047",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-78a5e206-38df-495b-9669-cb8a300e7929.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-047/4949fd8000f4/sheet.png",
+  "sheetSha256": "4949fd8000f4647d4a0edad0680cedabe4a815b377c8ed6ce673f6bb85905172",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "4949fd8000f4647d4a0edad0680cedabe4a815b377c8ed6ce673f6bb85905172",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Umbracat_Stage04",
+        "passed": false,
+        "transparentFraction": 0.628816,
+        "exactTransparentFraction": 0.563482,
+        "visibleBounds": [
+          83,
+          195,
+          742,
+          852
+        ],
+        "paddingBounds": [
+          83,
+          195,
+          743,
+          852
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Venomink_Stage01",
+        "passed": true,
+        "transparentFraction": 0.673786,
+        "exactTransparentFraction": 0.591278,
+        "visibleBounds": [
+          39,
+          192,
+          729,
+          854
+        ],
+        "paddingBounds": [
+          38,
+          191,
+          729,
+          854
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Umbracat_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

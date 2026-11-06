@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-049",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-8cb38c7d-4e98-42cb-9374-d92b53b1fbc1.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-049/96e814cefbca/sheet.png",
+  "sheetSha256": "96e814cefbcaad81245e902306fc0c8aae1e4c5614d9e557e3752cb6392521d3",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "96e814cefbcaad81245e902306fc0c8aae1e4c5614d9e557e3752cb6392521d3",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Voltalet_Stage02",
+        "passed": true,
+        "transparentFraction": 0.693601,
+        "exactTransparentFraction": 0.618319,
+        "visibleBounds": [
+          52,
+          178,
+          720,
+          845
+        ],
+        "paddingBounds": [
+          51,
+          178,
+          720,
+          845
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Voltusk_Stage04",
+        "passed": true,
+        "transparentFraction": 0.653619,
+        "exactTransparentFraction": 0.611396,
+        "visibleBounds": [
+          55,
+          204,
+          716,
+          834
+        ],
+        "paddingBounds": [
+          54,
+          204,
+          716,
+          834
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Voltalet Stage03 has added rear legs; original bird has exactly two legs. Preserve biped bird anatomy."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-049/96e814cefbca/prompt.txt",
+  "promptSha256": "8fa210179ce2ff9763d241c8cfc89c5572660a589472ace2934c9d95900cc799"
+}

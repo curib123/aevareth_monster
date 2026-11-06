@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-050/9d4da23ad0bb/raw.png",
+  "sourceSheetSha256": "9d4da23ad0bb1f8e579ee303a3b41f4bab05e9776f4b44da396b206cba0f7af8",
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-050",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Zephmoth_Stage01",
+      "sourceBounds": [
+        115,
+        223,
+        669,
+        803
+      ],
+      "offsetX": -8,
+      "offsetY": -1,
+      "bodySha256": "c68e6bc43b9632750157bd224e3e784fd4ce6f088775c91a2cd2d30e5c703d02",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Zephyrlynx_Stage03",
+      "sourceBounds": [
+        17,
+        166,
+        719,
+        862
+      ],
+      "offsetX": 16,
+      "offsetY": -2,
+      "bodySha256": "89d6c5ea1d0830ad58d228ffb46438d2a706b7a079931b6e2a02443fed3fd049",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-004/master-04-tile-050/9d4da23ad0bb/sheet.png",
+  "normalizedSheetSha256": "d689a5a28f8a7cf6fde3a474f977e430f4bf20034a7e9b63ba1c53c9b164abb2",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "d689a5a28f8a7cf6fde3a474f977e430f4bf20034a7e9b63ba1c53c9b164abb2",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Zephmoth_Stage01",
+        "passed": true,
+        "transparentFraction": 0.769066,
+        "exactTransparentFraction": 0.769066,
+        "visibleBounds": [
+          108,
+          222,
+          661,
+          802
+        ],
+        "paddingBounds": [
+          107,
+          222,
+          661,
+          802
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Zephyrlynx_Stage03",
+        "passed": true,
+        "transparentFraction": 0.615659,
+        "exactTransparentFraction": 0.615659,
+        "visibleBounds": [
+          33,
+          164,
+          735,
+          860
+        ],
+        "paddingBounds": [
+          33,
+          164,
+          735,
+          860
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

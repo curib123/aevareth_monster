@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-004",
+  "sheetId": "master-04-tile-050",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-279e-7632-9407-eeb2d1faf379\\exec-fe8041a8-5d4a-4efa-a1e5-671909971475.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-004/master-04-tile-050/9d4da23ad0bb/sheet.png",
+  "sheetSha256": "9d4da23ad0bb1f8e579ee303a3b41f4bab05e9776f4b44da396b206cba0f7af8",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "9d4da23ad0bb1f8e579ee303a3b41f4bab05e9776f4b44da396b206cba0f7af8",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Zephmoth_Stage01",
+        "passed": true,
+        "transparentFraction": 0.769066,
+        "exactTransparentFraction": 0.747775,
+        "visibleBounds": [
+          116,
+          223,
+          669,
+          803
+        ],
+        "paddingBounds": [
+          115,
+          223,
+          669,
+          803
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Zephyrlynx_Stage03",
+        "passed": false,
+        "transparentFraction": 0.615659,
+        "exactTransparentFraction": 0.563138,
+        "visibleBounds": [
+          17,
+          166,
+          719,
+          862
+        ],
+        "paddingBounds": [
+          17,
+          166,
+          719,
+          862
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Zephyrlynx_Stage03: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}
