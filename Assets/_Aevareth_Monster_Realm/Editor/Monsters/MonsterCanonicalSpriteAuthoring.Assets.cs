@@ -97,12 +97,12 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void RefreshBoundsAndSizing(Admission plan, string archive, HashSet<string> modified)
+        private static void RefreshBoundsAndSizing(Admission plan, string archive, IDictionary<string, string> archivedHashes, HashSet<string> modified)
         {
             var bounds = plan.Manifest.families.SelectMany(family => family.stages)
                 .ToDictionary(stage => Resolve(stage.front), stage => ValidatePixels(stage.front.path));
             string themePath = Root + "Resources/Aevareth/UI/CommerceUiTheme.asset";
-            Archive(themePath, archive);
+            Archive(themePath, archive, archivedHashes);
             string themeBefore = File.ReadAllText(themePath);
             var theme = AssetDatabase.LoadAssetAtPath<CommerceUiTheme>(themePath);
             if (UpdateBounds(theme, "MonsterSprites", "MonsterVisibleRects", bounds))
@@ -115,7 +115,7 @@ namespace Aevareth.Editor
                 (path.EndsWith(".prefab", StringComparison.Ordinal) || path.EndsWith(".unity", StringComparison.Ordinal))).ToArray())
             {
                 if (!File.ReadAllText(path).Contains("_visibleRects:")) continue;
-                Archive(path, archive);
+                Archive(path, archive, archivedHashes);
                 string before = File.ReadAllText(path);
                 if (path.EndsWith(".prefab", StringComparison.Ordinal))
                 {

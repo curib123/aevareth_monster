@@ -115,12 +115,13 @@ namespace Aevareth.Editor
             RequireClosedBatch();
             var plan = Preflight(); // No asset mutation occurs until every family and accepted cell passes.
             string archive = "tools/artwork/monster-batches/archive/" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff");
+            var archivedHashes = new Dictionary<string, string>(StringComparer.Ordinal);
             var originalFiles = plan.Sources.Keys.SelectMany(path => new[] { path, path + ".meta" })
                 .Concat(plan.RemappedFiles.Keys).Concat(plan.Manifest.families.Select(family => family.definitionPath))
                 .Concat(new[] { SourceManifestPath, Root + "Resources/Aevareth/UI/MonsterStageSizing.asset" })
                 .Distinct(StringComparer.Ordinal).ToArray();
-            foreach (string path in originalFiles) Archive(path, archive);
-            Archive(ManifestPath, archive);
+            foreach (string path in originalFiles) Archive(path, archive, archivedHashes);
+            Archive(ManifestPath, archive, archivedHashes);
             var modified = new HashSet<string>(StringComparer.Ordinal);
             var created = new List<string>();
             var setup = EditorSceneManager.GetSceneManagerSetup();
@@ -143,7 +144,7 @@ namespace Aevareth.Editor
                 }
                 AuthorPresentation(plan);
                 foreach (var family in plan.Manifest.families) modified.Add(family.definitionPath);
-                RefreshBoundsAndSizing(plan, archive, modified);
+                RefreshBoundsAndSizing(plan, archive, archivedHashes, modified);
                 File.Copy(plan.Manifest.preparedCanonicalManifestPath, SourceManifestPath, true);
                 AssetDatabase.ImportAsset(SourceManifestPath, ImportAssetOptions.ForceSynchronousImport);
                 modified.Add(SourceManifestPath);
@@ -421,12 +422,20 @@ namespace Aevareth.Editor
             using (var input = File.OpenRead(path)) using (var algorithm = SHA256.Create())
                 return BitConverter.ToString(algorithm.ComputeHash(input)).Replace("-", "").ToLowerInvariant();
         }
-        private static void Archive(string path, string archive)
+        private static void Archive(string path, string archive, IDictionary<string, string> archivedHashes)
         {
             string target = Path.Combine(archive, "before", path);
+            if (archivedHashes.TryGetValue(target, out string originalHash))
+            {
+                // Reference remapping may already have changed the source. Verify the immutable rollback copy instead.
+                if (!File.Exists(target) || Hash(target) != originalHash) throw new IOException("Archive verification failed: " + path);
+                return;
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             if (!File.Exists(target)) File.Copy(path, target);
-            if (Hash(path) != Hash(target)) throw new IOException("Archive verification failed: " + path);
+            string sourceHash = Hash(path);
+            if (sourceHash != Hash(target)) throw new IOException("Archive verification failed: " + path);
+            archivedHashes.Add(target, sourceHash);
         }
         private static IEnumerable<string> SerializedFiles() => Directory.GetFiles("Assets", "*", SearchOption.AllDirectories)
             .Where(path => new[] { ".asset", ".prefab", ".unity", ".controller", ".overrideController", ".anim", ".mat" }.Contains(Path.GetExtension(path)))

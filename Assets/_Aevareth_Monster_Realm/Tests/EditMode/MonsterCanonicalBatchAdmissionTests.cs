@@ -245,6 +245,51 @@ namespace Aevareth.Tests.EditMode
             Assert.That(result, Does.EndWith("Id: keep-me\n"));
         }
 
+        [Test] public void RepeatedArchiveKeepsOriginalAfterReferenceRemapping()
+        {
+            string folder = "tools/artwork/monster-batches/admission-fixtures/" + Guid.NewGuid().ToString("N");
+            string path = folder + "/theme.asset", archive = folder + "/archive";
+            var archivedHashes = new Dictionary<string, string>(StringComparer.Ordinal);
+            const string original = "Sprite: original-back-reference\nBounds: original\n";
+            const string remapped = "Sprite: canonical-front-reference\nBounds: original\n";
+            try
+            {
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(path, original);
+                ArchiveFixture(path, archive, archivedHashes);
+                File.WriteAllText(path, remapped);
+
+                Assert.DoesNotThrow(() => ArchiveFixture(path, archive, archivedHashes),
+                    "Bounds authoring must retain the snapshot captured before intentional reference remapping.");
+                Assert.That(File.ReadAllText(Path.Combine(archive, "before", path)), Is.EqualTo(original));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(remapped));
+            }
+            finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+        }
+
+        [Test] public void RepeatedArchiveRejectsChangedRollbackBytes()
+        {
+            string folder = "tools/artwork/monster-batches/admission-fixtures/" + Guid.NewGuid().ToString("N");
+            string path = folder + "/theme.asset", archive = folder + "/archive";
+            var archivedHashes = new Dictionary<string, string>(StringComparer.Ordinal);
+            try
+            {
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(path, "Original before import");
+                ArchiveFixture(path, archive, archivedHashes);
+                File.WriteAllText(Path.Combine(archive, "before", path), "Corrupted rollback copy");
+
+                var failure = Assert.Throws<System.Reflection.TargetInvocationException>(() => ArchiveFixture(path, archive, archivedHashes));
+                Assert.That(failure.InnerException, Is.TypeOf<IOException>());
+                Assert.That(File.ReadAllText(path), Is.EqualTo("Original before import"));
+            }
+            finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+        }
+
+        private static void ArchiveFixture(string path, string archive, IDictionary<string, string> archivedHashes) => typeof(MonsterCanonicalSpriteAuthoring)
+            .GetMethod("Archive", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
+            .Invoke(null, new object[] { path, archive, archivedHashes });
+
         [Test] public void BoundsAuthoringRetainsDesignerFieldsAndOriginalDocumentOrder()
         {
             const string first = "--- !u!114 &17\nMonoBehaviour:\n  FontSize: 24\n  _sprites: []\n  _visibleRects: []\n";
