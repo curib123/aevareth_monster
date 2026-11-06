@@ -159,8 +159,8 @@ namespace Aevareth.UI
             bool attacking = skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
                 skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0;
             bool blocked = attacking && damage <= 0;
-            Vector2 from = Center(caster, layout);
-            Vector2 to = self ? from : Center(target, layout);
+            Vector2 from = layout != null ? self ? layout.HitPoint(caster) : layout.CastPoint(caster) : Center(caster, null);
+            Vector2 to = self ? from : layout != null ? layout.HitPoint(target) : Center(target, null);
             Vector2 separation = to - from;
             float distance = separation.magnitude;
             _strikeDelta = layout != null ? layout.DirectStrikeDisplacement(caster, target) :

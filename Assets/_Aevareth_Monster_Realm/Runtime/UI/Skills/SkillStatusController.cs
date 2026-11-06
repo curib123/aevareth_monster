@@ -9,6 +9,7 @@ namespace Aevareth.UI
     public sealed class SkillStatusController : MonoBehaviour
     {
         private const int SlotsPerFighter = 7;
+        [SerializeField] private RectTransform _statusRoot;
         private readonly SkillStatusPresentation[] _views = new SkillStatusPresentation[14];
         private readonly BattleSkill[] _sources = new BattleSkill[14];
         private readonly SkillStatusPresentation[] _templates = new SkillStatusPresentation[14];
@@ -113,8 +114,9 @@ namespace Aevareth.UI
                 }
                 if (_views[index] == null)
                 {
-                    _views[index] = template != null ? Instantiate(template, art.transform.parent, false) :
-                        SkillStatusPresentation.Create(art.transform.parent, source, Color.white);
+                    Transform parent = _statusRoot != null ? _statusRoot : art.transform.parent;
+                    _views[index] = template != null ? Instantiate(template, parent, false) :
+                        SkillStatusPresentation.Create(parent, source, Color.white);
                     if (_views[index] == null) continue;
                     _templates[index]=template;
                     _views[index].name = (enemy ? "Enemy " : "Player ") + (slot == 0 ? "Shield" : ((StatusKind)slot).ToString()) + " Status";
