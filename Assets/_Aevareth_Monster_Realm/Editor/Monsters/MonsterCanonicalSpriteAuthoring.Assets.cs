@@ -67,7 +67,8 @@ namespace Aevareth.Editor
             retained.alignment = SpriteAlignment.Custom;
             retained.pivot = new Vector2(.5f, 0f); retained.border = Vector4.zero;
             File.Copy(acceptedPath, source.path, true);
-            importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Multiple;
+            // Retain Single/Multiple mode: converting a Single sprite replaces its referenced local ID (21300000).
+            importer.textureType = TextureImporterType.Sprite;
             importer.alphaIsTransparency = true; importer.mipmapEnabled = false; importer.isReadable = false;
             importer.filterMode = FilterMode.Bilinear; importer.wrapMode = TextureWrapMode.Clamp;
             importer.npotScale = TextureImporterNPOTScale.None; importer.spritePixelsPerUnit = 100f;

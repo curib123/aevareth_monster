@@ -237,7 +237,15 @@ namespace Aevareth.Tests.EditMode
                 screen.GetComponent<PortraitFrame>().ApplyLayout();
                 var data = new SerializedObject(layout);
                 var player = data.FindProperty("_playerArt").objectReferenceValue as Image;
-                Assert.That(data.FindProperty("_playerVisual").objectReferenceValue, Is.Null);
+                var existing = data.FindProperty("_playerVisual").objectReferenceValue as BattleMonsterVisual;
+                if (existing != null && existing.Renderer != null)
+                {
+                    var renderer = existing.Renderer;
+                    existing.ConfigureRenderer(null);
+                    Object.DestroyImmediate(renderer.gameObject);
+                }
+                Assert.That(existing == null || existing.Renderer == null, Is.True,
+                    "Create the legacy renderer state in this disposable preview even after the production scene is migrated.");
                 layout.Configure(null, monster, monster);
                 Assert.That(player.sprite, Is.SameAs(back));
                 CanonicalBattleMonsterAuthoring.AuthorPreview(screen);

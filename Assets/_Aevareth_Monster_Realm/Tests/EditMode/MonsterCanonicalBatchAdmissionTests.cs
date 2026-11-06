@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -350,6 +351,98 @@ namespace Aevareth.Tests.EditMode
                 if (AssetDatabase.IsValidFolder(folder)) AssetDatabase.DeleteAsset(folder);
                 else if (Directory.Exists(folder)) Directory.Delete(folder, true);
                 if (Directory.Exists(archive)) Directory.Delete(archive, true);
+            }
+        }
+
+        [TestCase(SpriteImportMode.Single)]
+        [TestCase(SpriteImportMode.Multiple)]
+        public void NativeSpriteReplacementPreservesOriginalImportModeAndReferencedIdentity(SpriteImportMode mode)
+        {
+            string id = Guid.NewGuid().ToString("N");
+            string folder = "Assets/CanonicalSpriteImportFixture-" + id;
+            string production = "tools/artwork/monster-batches/admission-fixtures/" + id;
+            string path = folder + "/original.png", accepted = production + "/canonical.png";
+            var originalTexture = new Texture2D(128, 128, TextureFormat.RGBA32, false);
+            var canonicalTexture = new Texture2D(768, 1024, TextureFormat.RGBA32, false);
+            try
+            {
+                Directory.CreateDirectory(folder);
+                Directory.CreateDirectory(production);
+                originalTexture.SetPixels32(Enumerable.Repeat(new Color32(100, 180, 220, 255), 128 * 128).ToArray());
+                originalTexture.Apply();
+                File.WriteAllBytes(path, originalTexture.EncodeToPNG());
+                var pixels = new Color32[768 * 1024];
+                for (int y = 64; y < 960; y++) for (int x = 64; x < 704; x++) pixels[y * 768 + x] = new Color32(220, 100, 180, 255);
+                canonicalTexture.SetPixels32(pixels); canonicalTexture.Apply();
+                File.WriteAllBytes(accepted, canonicalTexture.EncodeToPNG());
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Multiple;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.SaveAndReimport();
+                var factories = new SpriteDataProviderFactories(); factories.Init();
+                var provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+                provider.InitSpriteEditorDataProvider();
+                var rects = new[]
+                {
+                    new SpriteRect { name = "RetainedFamily", spriteID = GUID.Generate(), rect = new Rect(0, 0, 96, 128), alignment = SpriteAlignment.Center, pivot = Vector2.one * .5f },
+                    new SpriteRect { name = "UnreferencedHistoricalDetail", spriteID = GUID.Generate(), rect = new Rect(96, 0, 32, 128), alignment = SpriteAlignment.Center, pivot = Vector2.one * .5f }
+                };
+                provider.SetSpriteRects(rects);
+                provider.GetDataProvider<ISpriteNameFileIdDataProvider>().SetNameFileIdPairs(rects.Select(rect => new SpriteNameFileIdPair(rect.name, rect.spriteID)).ToArray());
+                provider.Apply(); importer.SaveAndReimport();
+                Assert.That(AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count(), Is.EqualTo(2));
+                if (mode == SpriteImportMode.Single)
+                {
+                    // Reproduce production Single assets that retain unused historical multiple-slice metadata.
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.SaveAndReimport();
+                }
+                Sprite prior = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+                    .Single(sprite => mode == SpriteImportMode.Single || sprite.name == "RetainedFamily");
+                string name = prior.name;
+                Assert.That(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(prior, out string guid, out long localId), Is.True);
+                if (mode == SpriteImportMode.Single) Assert.That(localId, Is.EqualTo(21300000));
+                var source = new MonsterCanonicalSpriteAuthoring.Source { path = path, guid = guid, fileId = localId };
+                var replace = typeof(MonsterCanonicalSpriteAuthoring).GetMethod("ImportSprite",
+                    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+
+                Assert.DoesNotThrow(() => replace.Invoke(null, new object[] { source, accepted }),
+                    "Replacement must preserve the original Single/Multiple sprite identity.");
+                var imported = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                Assert.That(imported, Has.Length.EqualTo(1), "Only the referenced sprite survives an admitted replacement.");
+                Sprite spriteAfter = imported.Single();
+                Assert.That(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(spriteAfter, out string afterGuid, out long afterId), Is.True);
+                Assert.That(afterGuid, Is.EqualTo(guid));
+                Assert.That(afterId, Is.EqualTo(localId));
+                Assert.That(spriteAfter.name, Is.EqualTo(name));
+                Assert.That(spriteAfter.rect, Is.EqualTo(new Rect(0, 0, 768, 1024)));
+                Assert.That(spriteAfter.pivot, Is.EqualTo(new Vector2(384, 0)));
+                Assert.That(spriteAfter.pixelsPerUnit, Is.EqualTo(100));
+                Assert.That(spriteAfter.vertices, Has.Length.EqualTo(4));
+                Assert.That(spriteAfter.triangles, Has.Length.EqualTo(6));
+                importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                var settings = new TextureImporterSettings(); importer.ReadTextureSettings(settings);
+                Assert.That(importer.spriteImportMode, Is.EqualTo(mode));
+                Assert.That(settings.spriteMeshType, Is.EqualTo(SpriteMeshType.FullRect));
+                Assert.That(importer.npotScale, Is.EqualTo(TextureImporterNPOTScale.None));
+                Assert.That(importer.alphaIsTransparency, Is.True);
+                Assert.That(importer.mipmapEnabled, Is.False);
+                if (mode == SpriteImportMode.Multiple)
+                {
+                    provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+                    provider.InitSpriteEditorDataProvider();
+                    Assert.That(provider.GetSpriteRects(), Has.Length.EqualTo(1));
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(originalTexture);
+                UnityEngine.Object.DestroyImmediate(canonicalTexture);
+                if (AssetDatabase.IsValidFolder(folder)) AssetDatabase.DeleteAsset(folder);
+                else if (Directory.Exists(folder)) Directory.Delete(folder, true);
+                if (Directory.Exists(production)) Directory.Delete(production, true);
             }
         }
 
