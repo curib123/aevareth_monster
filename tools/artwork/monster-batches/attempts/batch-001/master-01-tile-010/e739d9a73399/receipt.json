@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-010",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-010-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-010/e739d9a73399/sheet.png",
+  "sheetSha256": "e739d9a73399a77267107077dd38c3f1a03db92da7371c66195ecaabe06689d3",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "e739d9a73399a77267107077dd38c3f1a03db92da7371c66195ecaabe06689d3",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage02",
+        "passed": true,
+        "transparentFraction": 0.760143,
+        "exactTransparentFraction": 0.733705,
+        "visibleBounds": [
+          84,
+          260,
+          695,
+          784
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frosthind_Stage04",
+        "passed": true,
+        "transparentFraction": 0.765079,
+        "exactTransparentFraction": 0.677218,
+        "visibleBounds": [
+          118,
+          145,
+          659,
+          824
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-010/e739d9a73399/prompt.txt",
+  "promptSha256": "140b07e58030caa4755d1ea0751ffb82ed4c77773880465caef02e01697915d2"
+}

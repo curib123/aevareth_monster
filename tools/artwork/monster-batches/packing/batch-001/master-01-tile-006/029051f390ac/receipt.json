@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-006/029051f390ac/raw.png",
+  "sourceSheetSha256": "029051f390ac5cb88338cc22ec808602372433696f4a1069a6a71f324348fe71",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-006",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Coilfin_Stage01"
+}

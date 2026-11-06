@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-013",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-013-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-013/088bfdf7ad3b/sheet.png",
+  "sheetSha256": "088bfdf7ad3b0504288351f3288eef78d9b6631beca704afa0bb162b03249947",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "088bfdf7ad3b0504288351f3288eef78d9b6631beca704afa0bb162b03249947",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aurapaca_Stage05",
+        "passed": true,
+        "transparentFraction": 0.639573,
+        "exactTransparentFraction": 0.600107,
+        "visibleBounds": [
+          101,
+          154,
+          728,
+          867
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Barkskip_Stage02",
+        "passed": true,
+        "transparentFraction": 0.695934,
+        "exactTransparentFraction": 0.670829,
+        "visibleBounds": [
+          84,
+          177,
+          690,
+          862
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-013/088bfdf7ad3b/prompt.txt",
+  "promptSha256": "2e25eda1dbfc25e90dda0599d39d8aba7aae61fae42472f19e9c21f0fcdf3fc3"
+}

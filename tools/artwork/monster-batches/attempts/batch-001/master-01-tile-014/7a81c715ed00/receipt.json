@@ -1,0 +1,57 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-014",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-014-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-014/7a81c715ed00/sheet.png",
+  "sheetSha256": "7a81c715ed0034020d5598e82c3ee5942291f42241cb9eaaed623881b345520c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "7a81c715ed0034020d5598e82c3ee5942291f42241cb9eaaed623881b345520c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bramblekin_Stage04",
+        "passed": false,
+        "transparentFraction": 0.426804,
+        "exactTransparentFraction": 0.107202,
+        "visibleBounds": [
+          112,
+          122,
+          768,
+          858
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Broncalf_Stage01",
+        "passed": false,
+        "transparentFraction": 0.473553,
+        "exactTransparentFraction": 0.189892,
+        "visibleBounds": [
+          0,
+          226,
+          744,
+          833
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Bramblekin_Stage04: silhouette crosses or approaches a cell boundary",
+      "Broncalf_Stage01: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-014/7a81c715ed00/prompt.txt",
+  "promptSha256": "9cbc1e8661a0a6223e65b0737fb5862fc2580489e22786c7ba9aa254be2b502f"
+}

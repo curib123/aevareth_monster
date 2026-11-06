@@ -1,0 +1,55 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-002",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-002-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-002/761a75943b34/sheet.png",
+  "sheetSha256": "761a75943b34a5d408fea3a7ca3a483c4d8c444e48882a8287cbaacb0953dcd0",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "761a75943b34a5d408fea3a7ca3a483c4d8c444e48882a8287cbaacb0953dcd0",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aquafin_Stage05",
+        "passed": false,
+        "transparentFraction": 0.561467,
+        "exactTransparentFraction": 0.23727,
+        "visibleBounds": [
+          33,
+          211,
+          740,
+          786
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Auram_Stage02",
+        "passed": false,
+        "transparentFraction": 0.5676,
+        "exactTransparentFraction": 0.227947,
+        "visibleBounds": [
+          45,
+          220,
+          768,
+          799
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Aquafin_Stage05: silhouette crosses or approaches a cell boundary",
+      "Auram_Stage02: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-011",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-011-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-011/fabb290276e5/sheet.png",
+  "sheetSha256": "fabb290276e549457118a36512b8df9d220fd27934f8398d76c7dacabc851770",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "fabb290276e549457118a36512b8df9d220fd27934f8398d76c7dacabc851770",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Abysswarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.663368,
+        "exactTransparentFraction": 0.378221,
+        "visibleBounds": [
+          65,
+          192,
+          713,
+          832
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Aerogryph_Stage04",
+        "passed": false,
+        "transparentFraction": 0.640689,
+        "exactTransparentFraction": 0.401499,
+        "visibleBounds": [
+          30,
+          201,
+          701,
+          829
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Aerogryph_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-011/fabb290276e5/prompt.txt",
+  "promptSha256": "d8256584011e7a189608e4044774f3bdcb2dd7097b799cfb560b2580085c6efb"
+}

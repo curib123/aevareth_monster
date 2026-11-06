@@ -1,0 +1,52 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-003",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-003-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-003/a39093707972/sheet.png",
+  "sheetSha256": "a39093707972ba32e58a3686b143731811e342728efaf01064aa4c091f06ae15",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "a39093707972ba32e58a3686b143731811e342728efaf01064aa4c091f06ae15",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aurapaca_Stage04",
+        "passed": false,
+        "transparentFraction": 0.616491,
+        "exactTransparentFraction": 0.567465,
+        "visibleBounds": [
+          90,
+          132,
+          737,
+          881
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Barkskip_Stage01",
+        "passed": true,
+        "transparentFraction": 0.693695,
+        "exactTransparentFraction": 0.670439,
+        "visibleBounds": [
+          82,
+          239,
+          674,
+          824
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Aurapaca_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  }
+}

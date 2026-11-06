@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-005",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-005-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-005/bce86d64c1fa/sheet.png",
+  "sheetSha256": "bce86d64c1fa950aaeb83af3dd5a402cffbfa189206cf0e7791b88c2c2649ade",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "bce86d64c1fa950aaeb83af3dd5a402cffbfa189206cf0e7791b88c2c2649ade",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bronzeling_Stage02",
+        "passed": true,
+        "transparentFraction": 0.746227,
+        "exactTransparentFraction": 0.674962,
+        "visibleBounds": [
+          78,
+          225,
+          706,
+          818
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Cindrake_Stage04",
+        "passed": true,
+        "transparentFraction": 0.673164,
+        "exactTransparentFraction": 0.640797,
+        "visibleBounds": [
+          55,
+          216,
+          708,
+          815
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-005/bce86d64c1fa/prompt.txt",
+  "promptSha256": "e744c77d0fa8e8e5a8532e6c8cb48315d5009aa252f37f34be14e285c902a6d9"
+}

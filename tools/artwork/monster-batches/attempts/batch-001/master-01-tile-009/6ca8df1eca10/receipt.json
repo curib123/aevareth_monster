@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-009",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-009-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-009/6ca8df1eca10/sheet.png",
+  "sheetSha256": "6ca8df1eca10bcf8745aaba44baeba5c78ef6ab88fb3cdc213999ec28225a350",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "6ca8df1eca10bcf8745aaba44baeba5c78ef6ab88fb3cdc213999ec28225a350",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Emberwarden_Stage03",
+        "passed": true,
+        "transparentFraction": 0.696891,
+        "exactTransparentFraction": 0.654835,
+        "visibleBounds": [
+          54,
+          197,
+          713,
+          843
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Fengyra_Stage05",
+        "passed": true,
+        "transparentFraction": 0.623887,
+        "exactTransparentFraction": 0.574561,
+        "visibleBounds": [
+          59,
+          210,
+          721,
+          844
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-009/6ca8df1eca10/prompt.txt",
+  "promptSha256": "b4a6132a7359d4ab0382c17dd2da9a935243adca36b4ec790c2970c5204522f9"
+}

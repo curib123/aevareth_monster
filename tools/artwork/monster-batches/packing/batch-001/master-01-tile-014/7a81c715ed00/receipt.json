@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-014/7a81c715ed00/raw.png",
+  "sourceSheetSha256": "7a81c715ed0034020d5598e82c3ee5942291f42241cb9eaaed623881b345520c",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-014",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Bramblekin_Stage04"
+}

@@ -1,0 +1,48 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-001",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\native-tile-01-padding\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-001/f7bf69dc9785/sheet.png",
+  "sheetSha256": "f7bf69dc978507094aebf0d78bedf4a89dfbe79c27932df28d25cba695a29085",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "f7bf69dc978507094aebf0d78bedf4a89dfbe79c27932df28d25cba695a29085",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Abysswarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.650262,
+        "exactTransparentFraction": 0.59627,
+        "visibleBounds": [
+          67,
+          170,
+          718,
+          859
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Aerogryph_Stage03",
+        "passed": true,
+        "transparentFraction": 0.678953,
+        "exactTransparentFraction": 0.636711,
+        "visibleBounds": [
+          57,
+          194,
+          685,
+          815
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

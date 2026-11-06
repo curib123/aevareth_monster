@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-008",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-008-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-008/066400a3539c/sheet.png",
+  "sheetSha256": "066400a3539cb8af88acf9b94a34af68eeb942d875bba1ec24c2882173742554",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "066400a3539cb8af88acf9b94a34af68eeb942d875bba1ec24c2882173742554",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Duskwarden_Stage04",
+        "passed": false,
+        "transparentFraction": 0.62547,
+        "exactTransparentFraction": 0.593377,
+        "visibleBounds": [
+          66,
+          160,
+          763,
+          875
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Emberlyn_Stage01",
+        "passed": true,
+        "transparentFraction": 0.723949,
+        "exactTransparentFraction": 0.688962,
+        "visibleBounds": [
+          87,
+          215,
+          664,
+          849
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Duskwarden_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-008/066400a3539c/prompt.txt",
+  "promptSha256": "c09551268a4416eef33b45d9dfb994bfc4e2c5befad54f686cfab9c41635a8a7"
+}
