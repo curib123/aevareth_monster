@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-019",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-96a57870-ff23-484a-9213-39ee797361d3.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-019/530045d7d8f5/sheet.png",
+  "sheetSha256": "530045d7d8f5af3d8ca2f0a52113c6713b964ebbb4f1eca408ddea0533e034f8",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "530045d7d8f5af3d8ca2f0a52113c6713b964ebbb4f1eca408ddea0533e034f8",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mistfoal_Stage04",
+        "passed": false,
+        "transparentFraction": 0.747562,
+        "exactTransparentFraction": 0.70594,
+        "visibleBounds": [
+          114,
+          254,
+          739,
+          764
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Mosshellet_Stage01",
+        "passed": true,
+        "transparentFraction": 0.835411,
+        "exactTransparentFraction": 0.819365,
+        "visibleBounds": [
+          162,
+          324,
+          642,
+          761
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Mistfoal_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-019/530045d7d8f5/prompt.txt",
+  "promptSha256": "d5d179ebeafdbb12e58f4df792f16505d81500b572c952083a3ab70a7ef02649"
+}

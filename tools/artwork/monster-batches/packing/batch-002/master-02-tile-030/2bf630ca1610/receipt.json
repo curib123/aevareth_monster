@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-030/2bf630ca1610/raw.png",
+  "sourceSheetSha256": "2bf630ca1610d36ca0075ff8d187264ed5b702e4f0adbfb484e61d6a41f1f50f",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-030",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Mosswhisp_Stage04",
+      "sourceBounds": [
+        65,
+        116,
+        743,
+        922
+      ],
+      "offsetX": -20,
+      "offsetY": -7,
+      "bodySha256": "382f1450776b637b43092a582af96667421adbf25d51e1fc58498d1321448546",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Naginara_Stage01",
+      "sourceBounds": [
+        50,
+        167,
+        731,
+        894
+      ],
+      "offsetX": -7,
+      "offsetY": -19,
+      "bodySha256": "d1e0df3792db0f9e5eab4dce976015b643c87a0cff1aa44fa11a537d9d5d5de7",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-030/2bf630ca1610/sheet.png",
+  "normalizedSheetSha256": "e427c4d318e8fb2a8b35afe8077cc22e3e63071d52b7f73718d24ec010d40216",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "e427c4d318e8fb2a8b35afe8077cc22e3e63071d52b7f73718d24ec010d40216",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mosswhisp_Stage04",
+        "passed": true,
+        "transparentFraction": 0.481215,
+        "exactTransparentFraction": 0.481215,
+        "visibleBounds": [
+          46,
+          111,
+          722,
+          915
+        ],
+        "paddingBounds": [
+          45,
+          109,
+          723,
+          915
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Naginara_Stage01",
+        "passed": true,
+        "transparentFraction": 0.650672,
+        "exactTransparentFraction": 0.650672,
+        "visibleBounds": [
+          43,
+          148,
+          723,
+          875
+        ],
+        "paddingBounds": [
+          43,
+          148,
+          724,
+          875
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

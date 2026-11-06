@@ -1,0 +1,52 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-018",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-45997a81-d747-49d7-a098-b64d18c49706.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-018/3353c1fa1e54/sheet.png",
+  "sheetSha256": "3353c1fa1e5431908bf8817df9f8a19cfad0b7c8463bf3fea4d7a3a67656e7cb",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "3353c1fa1e5431908bf8817df9f8a19cfad0b7c8463bf3fea4d7a3a67656e7cb",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage05",
+        "passed": true,
+        "transparentFraction": 0.59752,
+        "exactTransparentFraction": 0.517679,
+        "visibleBounds": [
+          73,
+          190,
+          733,
+          849
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mirecoil_Stage02",
+        "passed": true,
+        "transparentFraction": 0.777802,
+        "exactTransparentFraction": 0.670609,
+        "visibleBounds": [
+          119,
+          322,
+          701,
+          775
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Semitransparent checkerboard contamination beside psychic owl confirmed RGBA alpha127 at156,541; acceptance revoked before assembly."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-018/3353c1fa1e54/prompt.txt",
+  "promptSha256": "731d7e5d9e3e62992463b7d21ac96da00391db47b62fe784ff7afb6ce860c546"
+}

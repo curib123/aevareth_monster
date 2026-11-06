@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-019",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-e24c8fad-3948-4593-8ddb-4c167690a607.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-019/72d33e7d161b/sheet.png",
+  "sheetSha256": "72d33e7d161b3d02be6a9c6833789cc7b8d1071d61cd5afa706c0e063bb12374",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "72d33e7d161b3d02be6a9c6833789cc7b8d1071d61cd5afa706c0e063bb12374",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mistfoal_Stage04",
+        "passed": true,
+        "transparentFraction": 0.812349,
+        "exactTransparentFraction": 0.761316,
+        "visibleBounds": [
+          188,
+          315,
+          669,
+          723
+        ],
+        "paddingBounds": [
+          188,
+          315,
+          671,
+          728
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mosshellet_Stage01",
+        "passed": true,
+        "transparentFraction": 0.861792,
+        "exactTransparentFraction": 0.796621,
+        "visibleBounds": [
+          173,
+          338,
+          586,
+          718
+        ],
+        "paddingBounds": [
+          172,
+          337,
+          588,
+          720
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-019/72d33e7d161b/prompt.txt",
+  "promptSha256": "cfa5dfb0f2a203e5d7d20e933ac5f3722c407ea846ecea170340a27c1524b291"
+}

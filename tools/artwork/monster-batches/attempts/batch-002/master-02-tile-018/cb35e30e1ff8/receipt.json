@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-018",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\packing\\batch-002\\master-02-tile-018\\0549e97218af\\sheet.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-018/cb35e30e1ff8/sheet.png",
+  "sheetSha256": "cb35e30e1ff814133cf724b810a1b77bd7319f24aaa21c3dcd96445ae0da5c75",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "cb35e30e1ff814133cf724b810a1b77bd7319f24aaa21c3dcd96445ae0da5c75",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage05",
+        "passed": true,
+        "transparentFraction": 0.639587,
+        "exactTransparentFraction": 0.639587,
+        "visibleBounds": [
+          66,
+          168,
+          702,
+          856
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mirecoil_Stage02",
+        "passed": true,
+        "transparentFraction": 0.750278,
+        "exactTransparentFraction": 0.750278,
+        "visibleBounds": [
+          59,
+          262,
+          708,
+          762
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-018/cb35e30e1ff8/prompt.txt",
+  "promptSha256": "bb83b4e6e92e6fbecea540dea4b0a73509474d164202a17ddcb511a485d6f4ab"
+}

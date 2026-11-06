@@ -1,0 +1,69 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-028",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-a4c84122-4794-4a41-9e1d-35dca3c7f65f.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-028/f63ac294470b/sheet.png",
+  "sheetSha256": "f63ac294470b2f0f4d21f8fb78894ae2c795fc1fe3722e2a2c13eac4577a1c22",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "f63ac294470b2f0f4d21f8fb78894ae2c795fc1fe3722e2a2c13eac4577a1c22",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage01",
+        "passed": false,
+        "transparentFraction": 0.567932,
+        "exactTransparentFraction": 0.189831,
+        "visibleBounds": [
+          87,
+          208,
+          768,
+          782
+        ],
+        "paddingBounds": [
+          43,
+          177,
+          768,
+          783
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Mirecoil_Stage03",
+        "passed": false,
+        "transparentFraction": 0.578578,
+        "exactTransparentFraction": 0.138644,
+        "visibleBounds": [
+          0,
+          241,
+          694,
+          781
+        ],
+        "paddingBounds": [
+          0,
+          178,
+          745,
+          782
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Mindwarden_Stage01: silhouette crosses or approaches a cell boundary",
+      "Mirecoil_Stage03: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-028/f63ac294470b/prompt.txt",
+  "promptSha256": "8624b6009273acb7015a705e40c6f31eac17e885dd1999cfcb1e2a5847bedecc"
+}

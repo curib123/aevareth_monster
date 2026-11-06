@@ -1,0 +1,52 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-023",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-5c87428e-f21b-4b82-a885-1743fd2d45ef.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-023/95f5c6bb2b1d/sheet.png",
+  "sheetSha256": "95f5c6bb2b1deedc6268b39dc8fc58ce6910aa9b0aed14ce205aadad836db4e2",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "95f5c6bb2b1deedc6268b39dc8fc58ce6910aa9b0aed14ce205aadad836db4e2",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Garuvia_Stage01",
+        "passed": true,
+        "transparentFraction": 0.650007,
+        "exactTransparentFraction": 0.347736,
+        "visibleBounds": [
+          114,
+          223,
+          710,
+          816
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Glacierwarden_Stage03",
+        "passed": true,
+        "transparentFraction": 0.642785,
+        "exactTransparentFraction": 0.316649,
+        "visibleBounds": [
+          77,
+          192,
+          690,
+          822
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Real semitransparent checkerboard contamination around both silhouettes confirmed on opaque gray alpha composite; regenerate from original."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-023/95f5c6bb2b1d/prompt.txt",
+  "promptSha256": "6727ac45620b47beea63385fc4d837cce08fb547920a2fd4ca251927f6ee5ba3"
+}

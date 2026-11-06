@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-028",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-7e672ec0-a06d-4c3b-b60f-5c3bdd96ae9c.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-028/bfe81586277f/sheet.png",
+  "sheetSha256": "bfe81586277fa3d98b81e3293a7f2f9955a26ff666eeba5cc31d7d2612aae5ca",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "bfe81586277fa3d98b81e3293a7f2f9955a26ff666eeba5cc31d7d2612aae5ca",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.711071,
+        "exactTransparentFraction": 0.666462,
+        "visibleBounds": [
+          62,
+          195,
+          705,
+          836
+        ],
+        "paddingBounds": [
+          62,
+          195,
+          705,
+          837
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mirecoil_Stage03",
+        "passed": false,
+        "transparentFraction": 0.668972,
+        "exactTransparentFraction": 0.629094,
+        "visibleBounds": [
+          27,
+          233,
+          733,
+          828
+        ],
+        "paddingBounds": [
+          27,
+          233,
+          733,
+          828
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Mirecoil_Stage03: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-028/bfe81586277f/prompt.txt",
+  "promptSha256": "f90195bffa359dd85ad87d73146b4e9ce74f3fd396f2a639582b24580da8c38b"
+}

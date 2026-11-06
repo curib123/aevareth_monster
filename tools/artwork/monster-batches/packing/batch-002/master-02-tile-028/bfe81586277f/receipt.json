@@ -1,0 +1,25 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-028/bfe81586277f/raw.png",
+  "sourceSheetSha256": "bfe81586277fa3d98b81e3293a7f2f9955a26ff666eeba5cc31d7d2612aae5ca",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-028",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Mindwarden_Stage01",
+      "sourceBounds": [
+        62,
+        195,
+        705,
+        837
+      ],
+      "offsetX": 0,
+      "offsetY": -4,
+      "bodySha256": "733b377d35d4f31a5120c052aead94fbaedd62ecad1e0062962dc774b4d4d754",
+      "nativePixelsVerified": true
+    }
+  ],
+  "error": "Native artwork cannot fit required padding without resizing: Mirecoil_Stage03"
+}

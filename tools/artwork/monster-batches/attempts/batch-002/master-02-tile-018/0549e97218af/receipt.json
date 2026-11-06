@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-018",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-f8e8c6f6-83f5-468a-aaf1-8879e4c4f98d.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-018/0549e97218af/sheet.png",
+  "sheetSha256": "0549e97218af6fd1851b1c3bbee300b377244fe1c45342fc1906a33f0de32aff",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "0549e97218af6fd1851b1c3bbee300b377244fe1c45342fc1906a33f0de32aff",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage05",
+        "passed": false,
+        "transparentFraction": 0.639587,
+        "exactTransparentFraction": 0.578348,
+        "visibleBounds": [
+          106,
+          162,
+          742,
+          850
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Mirecoil_Stage02",
+        "passed": true,
+        "transparentFraction": 0.750278,
+        "exactTransparentFraction": 0.699198,
+        "visibleBounds": [
+          69,
+          288,
+          718,
+          788
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Mindwarden_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-018/0549e97218af/prompt.txt",
+  "promptSha256": "bb83b4e6e92e6fbecea540dea4b0a73509474d164202a17ddcb511a485d6f4ab"
+}

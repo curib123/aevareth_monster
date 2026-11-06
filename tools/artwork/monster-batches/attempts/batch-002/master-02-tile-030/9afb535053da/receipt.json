@@ -1,0 +1,67 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-030",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae93-acb5-72e1-82ea-fbe7e9d59819\\exec-6b8507ae-f7e8-4467-a560-0aa5510af433.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-030/9afb535053da/sheet.png",
+  "sheetSha256": "9afb535053da9c0697a9791ed790f58e07c308bf5e4fda91a3f4d8382c308b68",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "9afb535053da9c0697a9791ed790f58e07c308bf5e4fda91a3f4d8382c308b68",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mosswhisp_Stage04",
+        "passed": false,
+        "transparentFraction": 0.673082,
+        "exactTransparentFraction": 0.592743,
+        "visibleBounds": [
+          125,
+          163,
+          738,
+          871
+        ],
+        "paddingBounds": [
+          125,
+          163,
+          738,
+          871
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Naginara_Stage01",
+        "passed": true,
+        "transparentFraction": 0.785184,
+        "exactTransparentFraction": 0.730595,
+        "visibleBounds": [
+          104,
+          266,
+          655,
+          861
+        ],
+        "paddingBounds": [
+          104,
+          266,
+          656,
+          862
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Mosswhisp_Stage04: silhouette crosses or approaches a cell boundary",
+      "Visual review: Naginara Stage01 shows only three distinct feet; the source has four. Regenerate retaining four short connected legs, exact younger crown and maturity."
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-030/9afb535053da/prompt.txt",
+  "promptSha256": "05c4a81f9cf8fd29600ac169fa2a6f60a65b878dd605ef5051431029dc9ddf40"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-031/3fa93a064113/raw.png",
+  "sourceSheetSha256": "3fa93a0641137f924d079a8697ca90da68535f219467d63da494788c924d3862",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-031",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Frostling_Stage04",
+      "sourceBounds": [
+        93,
+        155,
+        753,
+        872
+      ],
+      "offsetX": -39,
+      "offsetY": -2,
+      "bodySha256": "360e023c0148adc30a17e994aa38fe20b61f4245cca7a7787b8a9666158e6a34",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Frostpin_Stage01",
+      "sourceBounds": [
+        111,
+        283,
+        637,
+        774
+      ],
+      "offsetX": 10,
+      "offsetY": -17,
+      "bodySha256": "bc2d3ad57f00cf8d5dbf9b185e87725b44aa96b9bdaa10f97d08e0d1a8043bf3",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-031/3fa93a064113/sheet.png",
+  "normalizedSheetSha256": "6cc9c3684f6e8b2cc632238964a34c24d479c64a414fcb45a392ffbd6678c3ae",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "6cc9c3684f6e8b2cc632238964a34c24d479c64a414fcb45a392ffbd6678c3ae",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Frostling_Stage04",
+        "passed": true,
+        "transparentFraction": 0.618028,
+        "exactTransparentFraction": 0.618028,
+        "visibleBounds": [
+          55,
+          153,
+          713,
+          870
+        ],
+        "paddingBounds": [
+          54,
+          153,
+          714,
+          870
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frostpin_Stage01",
+        "passed": true,
+        "transparentFraction": 0.809741,
+        "exactTransparentFraction": 0.809741,
+        "visibleBounds": [
+          121,
+          266,
+          646,
+          757
+        ],
+        "paddingBounds": [
+          121,
+          266,
+          647,
+          757
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

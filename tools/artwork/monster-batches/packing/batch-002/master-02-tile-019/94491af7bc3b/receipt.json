@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-002/master-02-tile-019/94491af7bc3b/raw.png",
+  "sourceSheetSha256": "94491af7bc3be9c5475afd27a130b93b736ddb3387b2af7005e55095149c1dba",
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-019",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Mistfoal_Stage04"
+}

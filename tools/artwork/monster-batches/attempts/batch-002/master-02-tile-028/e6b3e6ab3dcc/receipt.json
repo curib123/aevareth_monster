@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-002",
+  "sheetId": "master-02-tile-028",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee6-0d03-7e03-b0f3-7256ec2d966f\\exec-dae44c7b-236f-4ee0-9167-c103995845c5.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-028/e6b3e6ab3dcc/sheet.png",
+  "sheetSha256": "e6b3e6ab3dccd9bda1addb672a2d7d7fed9da4879ab9088b2371de51968290ee",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "e6b3e6ab3dccd9bda1addb672a2d7d7fed9da4879ab9088b2371de51968290ee",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Mindwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.822998,
+        "exactTransparentFraction": 0.777808,
+        "visibleBounds": [
+          142,
+          255,
+          668,
+          763
+        ],
+        "paddingBounds": [
+          142,
+          255,
+          668,
+          763
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Mirecoil_Stage03",
+        "passed": true,
+        "transparentFraction": 0.813683,
+        "exactTransparentFraction": 0.780474,
+        "visibleBounds": [
+          99,
+          297,
+          626,
+          754
+        ],
+        "paddingBounds": [
+          99,
+          297,
+          626,
+          754
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-002/master-02-tile-028/e6b3e6ab3dcc/prompt.txt",
+  "promptSha256": "5dc9edccde3274eeb92d20a72e83ab333dcbc8f238ddfa1f0de26cfd415bdfde"
+}
