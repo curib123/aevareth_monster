@@ -75,8 +75,8 @@
       "4": 0,
       "5": 80
     },
-    "acceptedBatches": 0,
-    "acceptedSprites": 284
+    "acceptedBatches": 1,
+    "acceptedSprites": 300
   },
   "reviewPolicy": "Automated checks cannot establish anatomy, identity, three-quarter angle or facing. Explicit visual review is mandatory.",
   "families": [
@@ -26242,7 +26242,7 @@
       ],
       "spriteCount": 100,
       "defaultFacing": "Left",
-      "status": "partial",
+      "status": "accepted",
       "cells": [
         {
           "familyId": "noctyra",
@@ -26266,7 +26266,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-001/4d3857cb5f9f/Noctyra_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Noctyra_Stage01.png",
           "acceptedSpriteSha256": "492ce1e287ac724a4dba055868ffe893833d906fb606461a79fbcc6bb108195c"
         },
         {
@@ -26291,7 +26291,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-001/4d3857cb5f9f/Oakwarden_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Oakwarden_Stage03.png",
           "acceptedSpriteSha256": "046a8aff07e468fe4f5f2f75bc5fd05a5d9d896f3a5b17966e6c727a592a0686"
         },
         {
@@ -26316,7 +26316,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-002/a7c9b72d64e9/Orblet_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Orblet_Stage05.png",
           "acceptedSpriteSha256": "d02bae550743efc8f80079ae3fe23af1bc3117ab226e08a38f26cc4949506b22"
         },
         {
@@ -26341,7 +26341,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-002/a7c9b72d64e9/Prismwyr_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Prismwyr_Stage02.png",
           "acceptedSpriteSha256": "851970ee6c9e5ce4fb7f84c00600e141975cbdab2700049a2a0ac6583767d4b5"
         },
         {
@@ -26366,7 +26366,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-003/156068ad7bbf/Pyrekit_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Pyrekit_Stage04.png",
           "acceptedSpriteSha256": "691c9688c1c3391bfdfb7e3b28b7cc7f73457103de2e13f73b5278cd78ba5ac5"
         },
         {
@@ -26391,7 +26391,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-003/156068ad7bbf/Quetzelle_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Quetzelle_Stage01.png",
           "acceptedSpriteSha256": "5597fa460eb7219835cc790e3867e9f23c34edb15de1ef8ccde9c1ac2cf8fbe8"
         },
         {
@@ -26416,7 +26416,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-004/aef5a5bbf231/Raijun_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Raijun_Stage03.png",
           "acceptedSpriteSha256": "f9b4b46fe8c80d79f6bc9b8afdce0978bb48da08fe9c7b3ff552b37c1b85421b"
         },
         {
@@ -26441,7 +26441,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-004/aef5a5bbf231/Riddlekit_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Riddlekit_Stage05.png",
           "acceptedSpriteSha256": "0fbeff207a12aafe0fc1a9b1513560e085ad224a144eb85d6e6a67ad36c61ee6"
         },
         {
@@ -26466,7 +26466,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-005/36c3679da3c3/Rillkit_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rillkit_Stage02.png",
           "acceptedSpriteSha256": "172eba40caaf449d93bf448c707a7ad084184b268edd62e030aca6abe70ca579"
         },
         {
@@ -26491,7 +26491,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-005/36c3679da3c3/Rimecalf_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimecalf_Stage04.png",
           "acceptedSpriteSha256": "504bb529f37eced485dd190402021e0621afaa486b4bb16cf11fbb8069d52c30"
         },
         {
@@ -26516,7 +26516,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-006/7f45fde3cd8d/Rimeursa_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimeursa_Stage01.png",
           "acceptedSpriteSha256": "6ae0cb8ff89b157ba542a7ee8c7bbac0926fa6911237a5582e5d8dbc5e786c97"
         },
         {
@@ -26541,7 +26541,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-006/7f45fde3cd8d/Ringcoil_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Ringcoil_Stage03.png",
           "acceptedSpriteSha256": "0a5de5d61c3fe5dd60f0e74b6059aa97ee3374e62145d3feff818cc4f84db3ec"
         },
         {
@@ -26566,7 +26566,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-007/9dc3da3606da/Selendra_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Selendra_Stage05.png",
           "acceptedSpriteSha256": "a711b2e611d2341c815b05c06574b5c7f1d11350ae23960a5449921496ae488c"
         },
         {
@@ -26591,7 +26591,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-007/9dc3da3606da/Shadillo_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Shadillo_Stage02.png",
           "acceptedSpriteSha256": "f7704bb6bcc04164cefb93a42c79ebafa48b5601c0d3bf2962133e19574e1f68"
         },
         {
@@ -26616,7 +26616,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-008/eb5c15ecb1d1/Simuriel_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Simuriel_Stage04.png",
           "acceptedSpriteSha256": "e92407762d2d00d3b4cad9b4efcad015abbea5608a0821176778ca9b251f71ae"
         },
         {
@@ -26641,7 +26641,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-008/eb5c15ecb1d1/Skadyr_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skadyr_Stage01.png",
           "acceptedSpriteSha256": "a3d92a81b0fb58308d6f2257c3a1a214b8c956e3bd380c4d495710a2f3e2c9c9"
         },
         {
@@ -26666,7 +26666,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-009/ff7bb9e8fd51/Skydart_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skydart_Stage03.png",
           "acceptedSpriteSha256": "4374f2d385be9eb196a17028a4ccdafb6bf9ca1fd557d7380528dd3ea951f4b4"
         },
         {
@@ -26691,7 +26691,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-009/ff7bb9e8fd51/Snowlet_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Snowlet_Stage05.png",
           "acceptedSpriteSha256": "08303ff6d8854795723ce53e7d326ef767d113a1a266736ef7bdb693a53bae3b"
         },
         {
@@ -26716,7 +26716,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-010/caae0fcdc88a/Somni_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somni_Stage02.png",
           "acceptedSpriteSha256": "31bfd511445d57056b82f83d5e9bf310a84c29c8982004b519b7c17fc1ab68c6"
         },
         {
@@ -26741,7 +26741,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-010/caae0fcdc88a/Somnibun_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somnibun_Stage04.png",
           "acceptedSpriteSha256": "1decaf38e295b0f91aee51b4d0d7a0a02e6a14e27be88602c2b51f216c1044f0"
         },
         {
@@ -26766,7 +26766,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-011/751485a01c1a/Noctyra_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Noctyra_Stage02.png",
           "acceptedSpriteSha256": "056ca9c546248dfe0dfeba24da1d1e6ed65eeee2f4698d97b014197d480d7e14"
         },
         {
@@ -26791,7 +26791,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-011/751485a01c1a/Oakwarden_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Oakwarden_Stage04.png",
           "acceptedSpriteSha256": "b4bc3b32fd47a1f58c7c6d686738da6a1e488f1d633bfca8f8e8df7c771606a1"
         },
         {
@@ -26816,7 +26816,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-012/c57dbe393560/Orblet_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Orblet_Stage01.png",
           "acceptedSpriteSha256": "076e775d07d08ae2fb20bd3a1b72a32249352279f4611d588fb13ca22755eb25"
         },
         {
@@ -26841,7 +26841,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-012/c57dbe393560/Prismwyr_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Prismwyr_Stage03.png",
           "acceptedSpriteSha256": "c90cd4560b71c2cc9053641f2d722cd390f3f5449b18fc09e3dadefdb69be203"
         },
         {
@@ -26866,7 +26866,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-013/21f13d257a4a/Pyrekit_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Pyrekit_Stage05.png",
           "acceptedSpriteSha256": "54ed606552c7d9d3b32b2bafe5514732db6beab96a5f0cefdd56ccd49cda35e4"
         },
         {
@@ -26891,7 +26891,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-013/21f13d257a4a/Quetzelle_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Quetzelle_Stage02.png",
           "acceptedSpriteSha256": "3d6c457480d85a2cc9f5681a96974730039e49d71bcc6f4f041ab8fb291b6d32"
         },
         {
@@ -26916,7 +26916,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-014/fccc0d321f46/Raijun_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Raijun_Stage04.png",
           "acceptedSpriteSha256": "3d36b6ead61e2c30ef5a08e73e267609e0933c12864e57c006b07080dcb54ae1"
         },
         {
@@ -26941,7 +26941,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-014/fccc0d321f46/Riddlekit_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Riddlekit_Stage01.png",
           "acceptedSpriteSha256": "c8f6006dcf93df3ccf15aae38d24ff80c91f52b6520c751a3620c9d728d44b10"
         },
         {
@@ -26966,7 +26966,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-015/68510f8f5ed1/Rillkit_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rillkit_Stage03.png",
           "acceptedSpriteSha256": "9a8d269ca14fd7889a929041fc3834f2363afc794c68938f0220047a55a9770d"
         },
         {
@@ -26991,7 +26991,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-015/68510f8f5ed1/Rimecalf_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimecalf_Stage05.png",
           "acceptedSpriteSha256": "7d64fb72b3e3713c481cb6c872de0c19d7804bdc31cd662445958884d5b089f8"
         },
         {
@@ -27016,7 +27016,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-016/155495d6066d/Rimeursa_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimeursa_Stage02.png",
           "acceptedSpriteSha256": "7ae1ad94d08f8b7b7af2484b6842d4fb466b8041ed03922b65d57fb03c87305a"
         },
         {
@@ -27041,7 +27041,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-016/155495d6066d/Ringcoil_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Ringcoil_Stage04.png",
           "acceptedSpriteSha256": "01c616a1c30a33d5dcf817ca3d8c597cac8124b5714f5aa61ca2b70436dfdbf1"
         },
         {
@@ -27066,7 +27066,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-017/da490da9f25e/Selendra_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Selendra_Stage01.png",
           "acceptedSpriteSha256": "4216eff3456bb11ed091126675aa863ee96daf656a39e4356a0b2ac20e1c1580"
         },
         {
@@ -27091,7 +27091,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-017/da490da9f25e/Shadillo_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Shadillo_Stage03.png",
           "acceptedSpriteSha256": "e4226eac47bbc2e3ceb7ad3dc04ba65f6378f83294c76a53d3be024d32f7e796"
         },
         {
@@ -27116,7 +27116,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-018/bf442311dcfd/Simuriel_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Simuriel_Stage05.png",
           "acceptedSpriteSha256": "02306f853e3ab916d6054bf14a5da7cb9d40f3f029649696ea4cab001d1d72dd"
         },
         {
@@ -27141,7 +27141,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-018/bf442311dcfd/Skadyr_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skadyr_Stage02.png",
           "acceptedSpriteSha256": "2470ce9a6a42079853e853a94ef26593e9443486ead90aa765dcafa83d693855"
         },
         {
@@ -27166,7 +27166,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-019/d21affcfc9d0/Skydart_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skydart_Stage04.png",
           "acceptedSpriteSha256": "8c8c1d6f1ca6f2159816df257420a2a1dfb41d3bdc768a7d93a91aa7e876d926"
         },
         {
@@ -27191,7 +27191,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-019/d21affcfc9d0/Snowlet_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Snowlet_Stage01.png",
           "acceptedSpriteSha256": "403005b438397cc99a5757804ba3797efde5107df59b386ef9cfcc5043b26f1c"
         },
         {
@@ -27216,7 +27216,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-020/d59aefc977cc/Somni_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somni_Stage03.png",
           "acceptedSpriteSha256": "04260eff34a135711f57909e92718f3044f270012eb4c66eefa5b54957b43f18"
         },
         {
@@ -27241,7 +27241,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-020/d59aefc977cc/Somnibun_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somnibun_Stage05.png",
           "acceptedSpriteSha256": "fe5e0e39f9311f61a7146e09a011c9fc73507ab6c465e5a38f9c5214ff4ec85c"
         },
         {
@@ -27266,7 +27266,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-021/e9702bf52bf6/Noctyra_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Noctyra_Stage03.png",
           "acceptedSpriteSha256": "f47dfe8104a8f042345d77aee71db2f9a75f8ee8bbf9275037b94c6a3a30c41f"
         },
         {
@@ -27291,7 +27291,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-021/e9702bf52bf6/Oakwarden_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Oakwarden_Stage05.png",
           "acceptedSpriteSha256": "bbd795ebde789c62a9804da1337d45c5f5a02f9f888f83e4c790899120b0e966"
         },
         {
@@ -27316,7 +27316,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-022/3a1f6819ba52/Orblet_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Orblet_Stage02.png",
           "acceptedSpriteSha256": "2698da6216bdedc8a9e94bbbe41f079c7dd56b94224929b91385c5b44e8db1be"
         },
         {
@@ -27341,7 +27341,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-022/3a1f6819ba52/Prismwyr_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Prismwyr_Stage04.png",
           "acceptedSpriteSha256": "7109ca09dd9a3e7f222cdd5158c4903f1d6747f84fa33f4e259cad37bd5af4a0"
         },
         {
@@ -27366,7 +27366,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-023/b32be567d367/Pyrekit_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Pyrekit_Stage01.png",
           "acceptedSpriteSha256": "2606ac9a9a3d32d998ecc783e63969c331184a512aef023dbc7861e19647bd9b"
         },
         {
@@ -27391,7 +27391,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-023/b32be567d367/Quetzelle_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Quetzelle_Stage03.png",
           "acceptedSpriteSha256": "b9daf4319d968c301b300ea89141650803ba6e5ff8888e47c30c19f8f609043f"
         },
         {
@@ -27416,7 +27416,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-024/bfe6a253cf06/Raijun_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Raijun_Stage05.png",
           "acceptedSpriteSha256": "9920a85a924323a98d9f664a66338535f241060af36351a7ad978845eed40b49"
         },
         {
@@ -27441,7 +27441,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-024/bfe6a253cf06/Riddlekit_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Riddlekit_Stage02.png",
           "acceptedSpriteSha256": "0bd49c143212884558e34e07f21d69901b7bdcd2b3fdc797c25fe9dedc84ae81"
         },
         {
@@ -27466,7 +27466,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-025/59496e942a24/Rillkit_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rillkit_Stage04.png",
           "acceptedSpriteSha256": "b92b348f436b61b7ab12475f001e912ca8c2c8e391568b5bb6bff8cec0d7e423"
         },
         {
@@ -27491,7 +27491,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-025/59496e942a24/Rimecalf_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimecalf_Stage01.png",
           "acceptedSpriteSha256": "46b7c2cb53e7ac0c3dd7ca65e4f7d20a4ed9aa8dc083702d7b507fe02893a6fe"
         },
         {
@@ -27516,7 +27516,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-026/abaebe5ec59f/Rimeursa_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimeursa_Stage03.png",
           "acceptedSpriteSha256": "1b5f7bb7b36388be3cd0b09a844480bf857fdca664227a14832069ae33da992a"
         },
         {
@@ -27541,7 +27541,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-026/abaebe5ec59f/Ringcoil_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Ringcoil_Stage05.png",
           "acceptedSpriteSha256": "4ff058ba05bd4cbb3a56a4dc162c11115a094bcfa7402a312859ef058559766f"
         },
         {
@@ -27566,7 +27566,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-027/0e8bfaf16e18/Selendra_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Selendra_Stage02.png",
           "acceptedSpriteSha256": "4235491a49e70d45b4d18397b6ceb8b3faffb81aab2c549af840e037759dd409"
         },
         {
@@ -27591,7 +27591,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-027/0e8bfaf16e18/Shadillo_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Shadillo_Stage04.png",
           "acceptedSpriteSha256": "441180c79592edd0e27ca126240f63b5f2b2b3060e76f5c3d4949ec6bbefc99f"
         },
         {
@@ -27616,7 +27616,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-028/4d05d782996b/Simuriel_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Simuriel_Stage01.png",
           "acceptedSpriteSha256": "a08e73e03e7b790a261c8e935ec5432c8b65771320711db703663b4094b81e04"
         },
         {
@@ -27641,7 +27641,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-028/4d05d782996b/Skadyr_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skadyr_Stage03.png",
           "acceptedSpriteSha256": "fc45e2ba0202deb16465ee2bc1b01d0f8b6a8cd3189f687c09abc1fab0b0db8a"
         },
         {
@@ -27666,7 +27666,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-029/fc025cd387e2/Skydart_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skydart_Stage05.png",
           "acceptedSpriteSha256": "0ef67fc99cea70f6ca1cf191601cefd4ce5608b42e9a809a46a5ac7cb6c8180d"
         },
         {
@@ -27691,7 +27691,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-029/fc025cd387e2/Snowlet_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Snowlet_Stage02.png",
           "acceptedSpriteSha256": "388ecf7638785bc281833582f0706e787b2aa8bc3d33a3a80e8e9df12e40e8e6"
         },
         {
@@ -27716,7 +27716,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-030/1396a1331ea0/Somni_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somni_Stage04.png",
           "acceptedSpriteSha256": "45db83ed08ac637bdbdc488e2e30c4dc8f2578a8c6385ac0660234307518146f"
         },
         {
@@ -27741,7 +27741,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-030/1396a1331ea0/Somnibun_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somnibun_Stage01.png",
           "acceptedSpriteSha256": "35acf625cc096d75f2d8d14e406353aaa8afd423589ce80942e5fe2801c3e2df"
         },
         {
@@ -27766,7 +27766,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-031/fd0e66fbd610/Noctyra_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Noctyra_Stage04.png",
           "acceptedSpriteSha256": "f56b1f06ca51f355d1bd91b8b14ceeb833824e9fbe83689cf435f7135933ea27"
         },
         {
@@ -27791,7 +27791,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-031/fd0e66fbd610/Oakwarden_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Oakwarden_Stage01.png",
           "acceptedSpriteSha256": "79265fd460872f25f54b7bbe02211a1cf178087216387d5fbe5708ec3ad2b3ed"
         },
         {
@@ -27816,7 +27816,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-032/6ffeb7abc23e/Orblet_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Orblet_Stage03.png",
           "acceptedSpriteSha256": "200dc5395669a7c22d88fa32dcb890d6d19bac78bf73b8a6a9054e3d86b76fe3"
         },
         {
@@ -27841,7 +27841,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-032/6ffeb7abc23e/Prismwyr_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Prismwyr_Stage05.png",
           "acceptedSpriteSha256": "3d123f6d27dc66c4892c762cc93e5e9bfa38d6f2f6f78e37b3ed53267c194bc5"
         },
         {
@@ -27866,7 +27866,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-033/0ef518a0f01e/Pyrekit_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Pyrekit_Stage02.png",
           "acceptedSpriteSha256": "0b97560a386f520cffaab89c43adc8e11167c30cc9e18eb3e9d8533b8bc04c7a"
         },
         {
@@ -27891,7 +27891,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-033/0ef518a0f01e/Quetzelle_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Quetzelle_Stage04.png",
           "acceptedSpriteSha256": "86f11096c29dbe8bf9af7b378765d7a084936bae0ca16102cb8adad66e83e70d"
         },
         {
@@ -27916,7 +27916,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-034/096b1851772c/Raijun_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Raijun_Stage01.png",
           "acceptedSpriteSha256": "bd99b9f10051c62b581cf520046a3f0e6a5a80a7dfa0f1155902d50d90d08dab"
         },
         {
@@ -27941,7 +27941,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-034/096b1851772c/Riddlekit_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Riddlekit_Stage03.png",
           "acceptedSpriteSha256": "7ac2e419d24f46d311d3eb919e75ef3ce0a9a1c6c62e36c8634c88c801b2e960"
         },
         {
@@ -27966,7 +27966,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-035/102c951c99a4/Rillkit_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rillkit_Stage05.png",
           "acceptedSpriteSha256": "e35179dae4f723aff85da01e9ced9798296f0cdfaca5ef0f2d92ce2c257683a6"
         },
         {
@@ -27991,7 +27991,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-035/102c951c99a4/Rimecalf_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimecalf_Stage02.png",
           "acceptedSpriteSha256": "a4692ca52bd994a90e9e0833189059fdc0fb6e227bd264a086b1c7bd48217a32"
         },
         {
@@ -28016,7 +28016,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-036/8e61a564b71a/Rimeursa_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimeursa_Stage04.png",
           "acceptedSpriteSha256": "b8fdc7083026ad0f520032f04f35c1ea33e378144b7d81ee7d99908d987d08fd"
         },
         {
@@ -28041,7 +28041,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-036/8e61a564b71a/Ringcoil_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Ringcoil_Stage01.png",
           "acceptedSpriteSha256": "ad39997091a6aed775c5d9dab29b21b145e33f048ab9a781b5f202350caab629"
         },
         {
@@ -28066,7 +28066,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-037/f1c1c7a6fd4d/Selendra_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Selendra_Stage03.png",
           "acceptedSpriteSha256": "b3be4435581ee52547c13888ad99e02be8ad8036c8edb4a4eab752f1f1624ed0"
         },
         {
@@ -28091,7 +28091,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-037/f1c1c7a6fd4d/Shadillo_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Shadillo_Stage05.png",
           "acceptedSpriteSha256": "3cf2254a3bbeb090102fcb43f28e1157b0f8ef55640d71fc635cfc75a9025e14"
         },
         {
@@ -28116,7 +28116,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-038/2b6f3b6daa3f/Simuriel_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Simuriel_Stage02.png",
           "acceptedSpriteSha256": "58dd857d2cb86627170f396e64415bc4ded37f9341ef21e94ae8b548c046b114"
         },
         {
@@ -28141,7 +28141,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-038/2b6f3b6daa3f/Skadyr_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skadyr_Stage04.png",
           "acceptedSpriteSha256": "23981a82d4f6147f3ae83e516a71a15b53b95d154c847edadcc9454e133026ba"
         },
         {
@@ -28166,7 +28166,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-039/481c2af3717f/Skydart_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skydart_Stage01.png",
           "acceptedSpriteSha256": "bffca347b591dc77e8daf347e270524b12112dd284ef9eb927f63444ad2e9de1"
         },
         {
@@ -28191,7 +28191,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_3/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-039/481c2af3717f/Snowlet_Stage03.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Snowlet_Stage03.png",
           "acceptedSpriteSha256": "88c3bd8fd03386cb9d83e94a8b8d2e60294a840468bd44fb603a1c74a7d5627b"
         },
         {
@@ -28216,7 +28216,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-040/30139e570221/Somni_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somni_Stage05.png",
           "acceptedSpriteSha256": "a7d9f5e841a5e796f849f61c4848dd33e4a3cb061afd75d21816d608cfeb34ba"
         },
         {
@@ -28241,7 +28241,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-040/30139e570221/Somnibun_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somnibun_Stage02.png",
           "acceptedSpriteSha256": "18587d671dc6cb1752783ac73502094e4638cde4ed431e1b9cb53fef17636d3e"
         },
         {
@@ -28266,7 +28266,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_5/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-041/cd6506018b4a/Noctyra_Stage05.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Noctyra_Stage05.png",
           "acceptedSpriteSha256": "0f75dc4beb8aaf1ae2d91953a40a9d4600647ab785258cccaba5ef07407a9c9a"
         },
         {
@@ -28291,7 +28291,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-041/cd6506018b4a/Oakwarden_Stage02.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Oakwarden_Stage02.png",
           "acceptedSpriteSha256": "3afa90b45998381f224242295bcc7ec82f94bd71dc9f1fae9b62f3af4dfb0efe"
         },
         {
@@ -28316,7 +28316,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_4/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-042/30d682abe8c6/Orblet_Stage04.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Orblet_Stage04.png",
           "acceptedSpriteSha256": "a0df12b4ad190f7bab6bf42a9ed8f9292e315cf8f2e332db7d2b47501f9a036f"
         },
         {
@@ -28341,7 +28341,7 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_1/front.png",
-          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-042/30d682abe8c6/Prismwyr_Stage01.png",
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Prismwyr_Stage01.png",
           "acceptedSpriteSha256": "069a2332d80ba7487825df13cebdaa641fdf41ddb3b66a70c3b00329a3fdcc32"
         },
         {
@@ -28366,8 +28366,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Pyrekit_Stage03.png",
+          "acceptedSpriteSha256": "ccbec3f010d8516dc89f078f18f83181734d11dbd987871b04df47022360ecf9"
         },
         {
           "familyId": "quetzelle",
@@ -28391,8 +28391,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Quetzelle_Stage05.png",
+          "acceptedSpriteSha256": "2745380d6d8ae22499733a1c813397afa7ed32bab084fa6ed4ed696357223bb7"
         },
         {
           "familyId": "raijun",
@@ -28416,8 +28416,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Raijun_Stage02.png",
+          "acceptedSpriteSha256": "c4187c2a52e2d456f8e1e441bed11cf3c37266c27fc4d7c5c5bc162bdeecc505"
         },
         {
           "familyId": "riddlekit",
@@ -28441,8 +28441,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Riddlekit_Stage04.png",
+          "acceptedSpriteSha256": "a5e8158e4d46b481fa6324801a05a62375b0e4a725a214dedbfed342dc585ddd"
         },
         {
           "familyId": "rillkit",
@@ -28466,8 +28466,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rillkit_Stage01.png",
+          "acceptedSpriteSha256": "21d238d327f8144e154e69283f717da47d5a450b919e84d6e07d9be10335a7eb"
         },
         {
           "familyId": "rimecalf",
@@ -28491,8 +28491,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimecalf_Stage03.png",
+          "acceptedSpriteSha256": "947daa3cf6b4481fe439c3a0de4ca4d719cbf7458233d3123341f02b2bef4c7b"
         },
         {
           "familyId": "rimeursa",
@@ -28516,8 +28516,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Rimeursa_Stage05.png",
+          "acceptedSpriteSha256": "7f7a0dada935315133838b3b311ea91feacc13b055f5997911242c7c961d12f3"
         },
         {
           "familyId": "ringcoil",
@@ -28541,8 +28541,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Ringcoil_Stage02.png",
+          "acceptedSpriteSha256": "5082dbf420303d4456c3ee2836836c276ea8f2ebada174bab5958f0a0b7f2040"
         },
         {
           "familyId": "selendra",
@@ -28566,8 +28566,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Selendra_Stage04.png",
+          "acceptedSpriteSha256": "25980c09666299a9cbfd8bcbd1b71f3b2aa1fdda9bcf09a041b47a97c07ccf69"
         },
         {
           "familyId": "shadillo",
@@ -28591,8 +28591,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Shadillo_Stage01.png",
+          "acceptedSpriteSha256": "46b59797dea9818f841a1682e4d16f3f9580ef4f2052f93d37bc118844ac9faa"
         },
         {
           "familyId": "simuriel",
@@ -28616,8 +28616,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Simuriel_Stage03.png",
+          "acceptedSpriteSha256": "bed6d43348a88a98853f6fa56cca62ee8ded1dd24246d931ff81036663a01b37"
         },
         {
           "familyId": "skadyr",
@@ -28641,8 +28641,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skadyr_Stage05.png",
+          "acceptedSpriteSha256": "f736d9d5ce69c71ea2534cba541672107c364550b56ee0a3c027caa7e5bab108"
         },
         {
           "familyId": "skydart",
@@ -28666,8 +28666,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Skydart_Stage02.png",
+          "acceptedSpriteSha256": "41e96552b6336899cbf34a4012e20bdb3a0241d767e045704af64071e1956852"
         },
         {
           "familyId": "snowlet",
@@ -28691,8 +28691,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Snowlet_Stage04.png",
+          "acceptedSpriteSha256": "f80e01c9317537d3ddd0324e3cfb52073d5145124fda0346fd7aaff7ca8b7601"
         },
         {
           "familyId": "somni",
@@ -28716,8 +28716,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somni_Stage01.png",
+          "acceptedSpriteSha256": "dcb88051f6ae6114c4c853d58437f672239592bcb978a794b4cae77b29ac53f5"
         },
         {
           "familyId": "somnibun",
@@ -28741,8 +28741,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/batch-003/a0349791d2ac/Somnibun_Stage03.png",
+          "acceptedSpriteSha256": "8794429238fd60dfadf48a6b399acd28a87a708fc339bb13a7a784fee30809b8"
         }
       ],
       "sheets": [
@@ -28790,6 +28790,12 @@
                   654,
                   801
                 ],
+                "paddingBounds": [
+                  117,
+                  256,
+                  654,
+                  801
+                ],
                 "issues": []
               },
               {
@@ -28798,6 +28804,12 @@
                 "transparentFraction": 0.68336,
                 "exactTransparentFraction": 0.630473,
                 "visibleBounds": [
+                  87,
+                  189,
+                  722,
+                  837
+                ],
+                "paddingBounds": [
                   87,
                   189,
                   722,
@@ -28853,6 +28865,12 @@
                   674,
                   751
                 ],
+                "paddingBounds": [
+                  94,
+                  254,
+                  674,
+                  752
+                ],
                 "issues": []
               },
               {
@@ -28861,6 +28879,12 @@
                 "transparentFraction": 0.780371,
                 "exactTransparentFraction": 0.727566,
                 "visibleBounds": [
+                  93,
+                  226,
+                  671,
+                  758
+                ],
+                "paddingBounds": [
                   93,
                   226,
                   671,
@@ -28916,6 +28940,12 @@
                   696,
                   810
                 ],
+                "paddingBounds": [
+                  101,
+                  210,
+                  698,
+                  810
+                ],
                 "issues": []
               },
               {
@@ -28927,6 +28957,12 @@
                   70,
                   194,
                   667,
+                  825
+                ],
+                "paddingBounds": [
+                  70,
+                  194,
+                  668,
                   825
                 ],
                 "issues": []
@@ -28979,6 +29015,12 @@
                   720,
                   821
                 ],
+                "paddingBounds": [
+                  102,
+                  190,
+                  720,
+                  821
+                ],
                 "issues": []
               },
               {
@@ -28989,6 +29031,12 @@
                 "visibleBounds": [
                   49,
                   261,
+                  675,
+                  792
+                ],
+                "paddingBounds": [
+                  48,
+                  260,
                   675,
                   792
                 ],
@@ -29042,6 +29090,12 @@
                   682,
                   765
                 ],
+                "paddingBounds": [
+                  96,
+                  287,
+                  682,
+                  765
+                ],
                 "issues": []
               },
               {
@@ -29053,6 +29107,12 @@
                   71,
                   236,
                   704,
+                  767
+                ],
+                "paddingBounds": [
+                  70,
+                  236,
+                  705,
                   767
                 ],
                 "issues": []
@@ -29105,6 +29165,12 @@
                   624,
                   797
                 ],
+                "paddingBounds": [
+                  139,
+                  315,
+                  624,
+                  797
+                ],
                 "issues": []
               },
               {
@@ -29114,6 +29180,12 @@
                 "exactTransparentFraction": 0.32887,
                 "visibleBounds": [
                   39,
+                  189,
+                  671,
+                  840
+                ],
+                "paddingBounds": [
+                  38,
                   189,
                   671,
                   840
@@ -29168,6 +29240,12 @@
                   716,
                   785
                 ],
+                "paddingBounds": [
+                  89,
+                  227,
+                  717,
+                  785
+                ],
                 "issues": []
               },
               {
@@ -29176,6 +29254,12 @@
                 "transparentFraction": 0.767067,
                 "exactTransparentFraction": 0.734388,
                 "visibleBounds": [
+                  45,
+                  272,
+                  698,
+                  754
+                ],
+                "paddingBounds": [
                   45,
                   272,
                   698,
@@ -29231,6 +29315,12 @@
                   713,
                   843
                 ],
+                "paddingBounds": [
+                  51,
+                  180,
+                  716,
+                  843
+                ],
                 "issues": []
               },
               {
@@ -29243,6 +29333,12 @@
                   138,
                   644,
                   884
+                ],
+                "paddingBounds": [
+                  123,
+                  136,
+                  645,
+                  888
                 ],
                 "issues": []
               }
@@ -29294,6 +29390,12 @@
                   698,
                   848
                 ],
+                "paddingBounds": [
+                  70,
+                  175,
+                  698,
+                  848
+                ],
                 "issues": []
               },
               {
@@ -29305,6 +29407,12 @@
                   41,
                   236,
                   726,
+                  788
+                ],
+                "paddingBounds": [
+                  40,
+                  236,
+                  727,
                   788
                 ],
                 "issues": []
@@ -29357,6 +29465,12 @@
                   659,
                   782
                 ],
+                "paddingBounds": [
+                  134,
+                  260,
+                  661,
+                  782
+                ],
                 "issues": []
               },
               {
@@ -29365,6 +29479,12 @@
                 "transparentFraction": 0.707232,
                 "exactTransparentFraction": 0.663428,
                 "visibleBounds": [
+                  58,
+                  209,
+                  667,
+                  812
+                ],
+                "paddingBounds": [
                   58,
                   209,
                   667,
@@ -29420,6 +29540,12 @@
                   677,
                   819
                 ],
+                "paddingBounds": [
+                  106,
+                  214,
+                  677,
+                  819
+                ],
                 "issues": []
               },
               {
@@ -29430,6 +29556,12 @@
                 "visibleBounds": [
                   51,
                   210,
+                  702,
+                  831
+                ],
+                "paddingBounds": [
+                  50,
+                  209,
                   702,
                   831
                 ],
@@ -29483,6 +29615,12 @@
                   660,
                   787
                 ],
+                "paddingBounds": [
+                  100,
+                  242,
+                  661,
+                  787
+                ],
                 "issues": []
               },
               {
@@ -29491,6 +29629,12 @@
                 "transparentFraction": 0.738153,
                 "exactTransparentFraction": 0.037064,
                 "visibleBounds": [
+                  48,
+                  213,
+                  689,
+                  799
+                ],
+                "paddingBounds": [
                   48,
                   213,
                   689,
@@ -29546,6 +29690,12 @@
                   680,
                   795
                 ],
+                "paddingBounds": [
+                  82,
+                  246,
+                  680,
+                  796
+                ],
                 "issues": []
               },
               {
@@ -29558,6 +29708,12 @@
                   200,
                   685,
                   821
+                ],
+                "paddingBounds": [
+                  79,
+                  200,
+                  685,
+                  822
                 ],
                 "issues": []
               }
@@ -29609,6 +29765,12 @@
                   711,
                   841
                 ],
+                "paddingBounds": [
+                  57,
+                  183,
+                  711,
+                  841
+                ],
                 "issues": []
               },
               {
@@ -29621,6 +29783,12 @@
                   214,
                   681,
                   808
+                ],
+                "paddingBounds": [
+                  86,
+                  214,
+                  682,
+                  809
                 ],
                 "issues": []
               }
@@ -29672,6 +29840,12 @@
                   672,
                   785
                 ],
+                "paddingBounds": [
+                  113,
+                  239,
+                  674,
+                  786
+                ],
                 "issues": []
               },
               {
@@ -29683,6 +29857,12 @@
                   94,
                   239,
                   693,
+                  787
+                ],
+                "paddingBounds": [
+                  92,
+                  239,
+                  698,
                   787
                 ],
                 "issues": []
@@ -29735,6 +29915,12 @@
                   687,
                   784
                 ],
+                "paddingBounds": [
+                  100,
+                  277,
+                  687,
+                  784
+                ],
                 "issues": []
               },
               {
@@ -29744,6 +29930,12 @@
                 "exactTransparentFraction": 0.633096,
                 "visibleBounds": [
                   77,
+                  198,
+                  691,
+                  815
+                ],
+                "paddingBounds": [
+                  76,
                   198,
                   691,
                   815
@@ -29798,6 +29990,12 @@
                   716,
                   788
                 ],
+                "paddingBounds": [
+                  62,
+                  235,
+                  717,
+                  788
+                ],
                 "issues": []
               },
               {
@@ -29810,6 +30008,12 @@
                   242,
                   725,
                   782
+                ],
+                "paddingBounds": [
+                  35,
+                  242,
+                  725,
+                  783
                 ],
                 "issues": []
               }
@@ -29861,6 +30065,12 @@
                   734,
                   873
                 ],
+                "paddingBounds": [
+                  73,
+                  208,
+                  736,
+                  874
+                ],
                 "issues": []
               },
               {
@@ -29873,6 +30083,12 @@
                   145,
                   704,
                   903
+                ],
+                "paddingBounds": [
+                  49,
+                  144,
+                  705,
+                  906
                 ],
                 "issues": []
               }
@@ -29924,6 +30140,12 @@
                   700,
                   839
                 ],
+                "paddingBounds": [
+                  92,
+                  184,
+                  702,
+                  839
+                ],
                 "issues": []
               },
               {
@@ -29935,6 +30157,12 @@
                   68,
                   325,
                   684,
+                  774
+                ],
+                "paddingBounds": [
+                  67,
+                  324,
+                  686,
                   774
                 ],
                 "issues": []
@@ -29987,6 +30215,12 @@
                   694,
                   818
                 ],
+                "paddingBounds": [
+                  105,
+                  211,
+                  694,
+                  818
+                ],
                 "issues": []
               },
               {
@@ -29999,6 +30233,12 @@
                   202,
                   693,
                   822
+                ],
+                "paddingBounds": [
+                  64,
+                  202,
+                  693,
+                  823
                 ],
                 "issues": []
               }
@@ -30050,6 +30290,12 @@
                   703,
                   807
                 ],
+                "paddingBounds": [
+                  76,
+                  236,
+                  703,
+                  807
+                ],
                 "issues": []
               },
               {
@@ -30062,6 +30308,12 @@
                   219,
                   700,
                   820
+                ],
+                "paddingBounds": [
+                  83,
+                  217,
+                  704,
+                  823
                 ],
                 "issues": []
               }
@@ -30113,6 +30365,12 @@
                   679,
                   798
                 ],
+                "paddingBounds": [
+                  74,
+                  227,
+                  679,
+                  798
+                ],
                 "issues": []
               },
               {
@@ -30123,6 +30381,12 @@
                 "visibleBounds": [
                   54,
                   246,
+                  706,
+                  797
+                ],
+                "paddingBounds": [
+                  54,
+                  245,
                   706,
                   797
                 ],
@@ -30176,6 +30440,12 @@
                   673,
                   815
                 ],
+                "paddingBounds": [
+                  99,
+                  224,
+                  673,
+                  815
+                ],
                 "issues": []
               },
               {
@@ -30188,6 +30458,12 @@
                   172,
                   695,
                   854
+                ],
+                "paddingBounds": [
+                  62,
+                  172,
+                  695,
+                  855
                 ],
                 "issues": []
               }
@@ -30239,6 +30515,12 @@
                   721,
                   834
                 ],
+                "paddingBounds": [
+                  115,
+                  195,
+                  722,
+                  834
+                ],
                 "issues": []
               },
               {
@@ -30249,6 +30531,12 @@
                 "visibleBounds": [
                   82,
                   230,
+                  672,
+                  824
+                ],
+                "paddingBounds": [
+                  81,
+                  228,
                   672,
                   824
                 ],
@@ -30302,6 +30590,12 @@
                   689,
                   776
                 ],
+                "paddingBounds": [
+                  74,
+                  226,
+                  691,
+                  776
+                ],
                 "issues": []
               },
               {
@@ -30313,6 +30607,12 @@
                   91,
                   321,
                   671,
+                  735
+                ],
+                "paddingBounds": [
+                  90,
+                  321,
+                  672,
                   735
                 ],
                 "issues": []
@@ -30365,6 +30665,12 @@
                   690,
                   771
                 ],
+                "paddingBounds": [
+                  88,
+                  244,
+                  690,
+                  771
+                ],
                 "issues": []
               },
               {
@@ -30373,6 +30679,12 @@
                 "transparentFraction": 0.673396,
                 "exactTransparentFraction": 0.613145,
                 "visibleBounds": [
+                  49,
+                  256,
+                  701,
+                  761
+                ],
+                "paddingBounds": [
                   49,
                   256,
                   701,
@@ -30428,6 +30740,12 @@
                   688,
                   806
                 ],
+                "paddingBounds": [
+                  80,
+                  218,
+                  688,
+                  806
+                ],
                 "issues": []
               },
               {
@@ -30436,6 +30754,12 @@
                 "transparentFraction": 0.724173,
                 "exactTransparentFraction": 0.724173,
                 "visibleBounds": [
+                  40,
+                  252,
+                  727,
+                  771
+                ],
+                "paddingBounds": [
                   40,
                   252,
                   727,
@@ -30491,6 +30815,12 @@
                   686,
                   852
                 ],
+                "paddingBounds": [
+                  97,
+                  220,
+                  686,
+                  852
+                ],
                 "issues": []
               },
               {
@@ -30502,6 +30832,12 @@
                   78,
                   157,
                   679,
+                  885
+                ],
+                "paddingBounds": [
+                  78,
+                  157,
+                  681,
                   885
                 ],
                 "issues": []
@@ -30554,6 +30890,12 @@
                   711,
                   819
                 ],
+                "paddingBounds": [
+                  92,
+                  218,
+                  711,
+                  819
+                ],
                 "issues": []
               },
               {
@@ -30563,6 +30905,12 @@
                 "exactTransparentFraction": 0.726199,
                 "visibleBounds": [
                   104,
+                  302,
+                  673,
+                  768
+                ],
+                "paddingBounds": [
+                  103,
                   302,
                   673,
                   768
@@ -30617,6 +30965,12 @@
                   718,
                   816
                 ],
+                "paddingBounds": [
+                  89,
+                  194,
+                  718,
+                  816
+                ],
                 "issues": []
               },
               {
@@ -30625,6 +30979,12 @@
                 "transparentFraction": 0.737975,
                 "exactTransparentFraction": 0.684177,
                 "visibleBounds": [
+                  78,
+                  205,
+                  676,
+                  828
+                ],
+                "paddingBounds": [
                   78,
                   205,
                   676,
@@ -30755,6 +31115,12 @@
                   684,
                   830
                 ],
+                "paddingBounds": [
+                  74,
+                  184,
+                  686,
+                  831
+                ],
                 "issues": []
               },
               {
@@ -30764,6 +31130,12 @@
                 "exactTransparentFraction": 0.591702,
                 "visibleBounds": [
                   64,
+                  211,
+                  692,
+                  810
+                ],
+                "paddingBounds": [
+                  62,
                   211,
                   692,
                   810
@@ -30818,6 +31190,12 @@
                   686,
                   816
                 ],
+                "paddingBounds": [
+                  119,
+                  192,
+                  687,
+                  816
+                ],
                 "issues": []
               },
               {
@@ -30826,6 +31204,12 @@
                 "transparentFraction": 0.681271,
                 "exactTransparentFraction": 0.638643,
                 "visibleBounds": [
+                  58,
+                  181,
+                  691,
+                  821
+                ],
+                "paddingBounds": [
                   58,
                   181,
                   691,
@@ -30881,6 +31265,12 @@
                   708,
                   821
                 ],
+                "paddingBounds": [
+                  100,
+                  199,
+                  708,
+                  821
+                ],
                 "issues": []
               },
               {
@@ -30892,6 +31282,12 @@
                   77,
                   185,
                   677,
+                  826
+                ],
+                "paddingBounds": [
+                  76,
+                  184,
+                  678,
                   826
                 ],
                 "issues": []
@@ -30944,6 +31340,12 @@
                   675,
                   757
                 ],
+                "paddingBounds": [
+                  108,
+                  263,
+                  681,
+                  759
+                ],
                 "issues": []
               },
               {
@@ -30956,6 +31358,12 @@
                   269,
                   636,
                   758
+                ],
+                "paddingBounds": [
+                  114,
+                  269,
+                  638,
+                  759
                 ],
                 "issues": []
               }
@@ -31007,6 +31415,12 @@
                   709,
                   781
                 ],
+                "paddingBounds": [
+                  112,
+                  227,
+                  709,
+                  781
+                ],
                 "issues": []
               },
               {
@@ -31019,6 +31433,12 @@
                   250,
                   655,
                   744
+                ],
+                "paddingBounds": [
+                  92,
+                  250,
+                  655,
+                  745
                 ],
                 "issues": []
               }
@@ -31478,7 +31898,7 @@
         },
         {
           "id": "master-03-tile-043",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31490,14 +31910,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-043.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-043.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-043-35674ea29cb1.png",
+          "generatedSheetSha256": "35674ea29cb111e52c3abb2183fc536e722aaf618a8fe23991250288887a4098",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Reference cells compared: Pyrekit stage3 left retains orange-white fox one head four gold-clawed feet black lava armor orange diamond chest large upright ears and complete flame mane and tail. Quetzelle stage5 right retains teal feathered serpent quadruped four golden clawed feet elongated neck one feline head colorful feather crown pink gold markings purple gems and complete curling feather tail. Correct stage-specific ornaments and left three-quarter side poses, all anatomy uncropped; current native alpha>8 QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "35674ea29cb111e52c3abb2183fc536e722aaf618a8fe23991250288887a4098",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Pyrekit_Stage03",
+                "passed": true,
+                "transparentFraction": 0.716236,
+                "exactTransparentFraction": 0.674555,
+                "visibleBounds": [
+                  83,
+                  221,
+                  691,
+                  815
+                ],
+                "paddingBounds": [
+                  83,
+                  221,
+                  691,
+                  815
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Quetzelle_Stage05",
+                "passed": true,
+                "transparentFraction": 0.66301,
+                "exactTransparentFraction": 0.611748,
+                "visibleBounds": [
+                  73,
+                  224,
+                  702,
+                  834
+                ],
+                "paddingBounds": [
+                  73,
+                  223,
+                  702,
+                  834
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-044",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31509,14 +31985,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-044.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-044.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-044-e484aef29e58.png",
+          "generatedSheetSha256": "e484aef29e58a0bef9f5aed6b748c26b6b7ff3d74baf41bf85abe47285f1168a",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals: Raijun stage2 left retains blue-white fox quadruped four paws tall blue flame crest gold lightning brow gold bell necklace and full white blue plume tail localized yellow lightning. Riddlekit stage4 right retains white lavender fox quadruped four paws towering ears gold crown purple diamonds flowing purple mane and full purple plume tail surrounded by localized gem ribbons. Both complete left three-quarter side view with native1536x1024 true alpha and padding; exact stage mapping passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "e484aef29e58a0bef9f5aed6b748c26b6b7ff3d74baf41bf85abe47285f1168a",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Raijun_Stage02",
+                "passed": true,
+                "transparentFraction": 0.661917,
+                "exactTransparentFraction": 0.595239,
+                "visibleBounds": [
+                  121,
+                  189,
+                  703,
+                  835
+                ],
+                "paddingBounds": [
+                  118,
+                  187,
+                  705,
+                  835
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Riddlekit_Stage04",
+                "passed": true,
+                "transparentFraction": 0.670769,
+                "exactTransparentFraction": 0.602926,
+                "visibleBounds": [
+                  71,
+                  194,
+                  683,
+                  828
+                ],
+                "paddingBounds": [
+                  68,
+                  193,
+                  685,
+                  828
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-045",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31528,14 +32060,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-045.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-045.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-045-7b8a58291403.png",
+          "generatedSheetSha256": "7b8a582914032e64c926309130c9a789031baa94620073f05bf4916d0085470a",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals: Rillkit stage1 left retains small white aquatic fox four paw anatomy enormous blue fin ears simple gold crown blue diamond collar single curling watery tail and bubbles. Rimecalf stage3 right retains mature shaggy white ice bison quadruped two curved blue horns four blue crystal hooves gold brow and blue chest diamond chain harness crystal shoulder clusters full shaggy tail and localized icy ribbon. Both face left three-quarter side uncropped; native alpha>8 padding and stage mapping passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "7b8a582914032e64c926309130c9a789031baa94620073f05bf4916d0085470a",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Rillkit_Stage01",
+                "passed": true,
+                "transparentFraction": 0.803612,
+                "exactTransparentFraction": 0.76929,
+                "visibleBounds": [
+                  138,
+                  270,
+                  682,
+                  759
+                ],
+                "paddingBounds": [
+                  138,
+                  270,
+                  683,
+                  759
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Rimecalf_Stage03",
+                "passed": true,
+                "transparentFraction": 0.713711,
+                "exactTransparentFraction": 0.680644,
+                "visibleBounds": [
+                  69,
+                  241,
+                  697,
+                  784
+                ],
+                "paddingBounds": [
+                  68,
+                  241,
+                  697,
+                  784
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-046",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31547,14 +32135,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-046.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-046.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-046-ed44251ae7eb.png",
+          "generatedSheetSha256": "ed44251ae7ebd64c90203a59fa0849404893a2a45f80735e8c5e85fa5cea253b",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals: Rimeursa stage5 left retains mature white polar bear quadruped four blue-clawed paws gold crown large blue chest gem gold shoulder armor enormous branching blue crystal back fan and localized snow-orb ribbons. Ringcoil stage2 right retains limbless white-bellied blue sea serpent one head long coiled body blue fin ears gold brow neck harness full split flowing fin tail and bubbles. Both complete left three-quarter side silhouettes with correct stage details; native1536x1024 alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "ed44251ae7ebd64c90203a59fa0849404893a2a45f80735e8c5e85fa5cea253b",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Rimeursa_Stage05",
+                "passed": true,
+                "transparentFraction": 0.666423,
+                "exactTransparentFraction": 0.594327,
+                "visibleBounds": [
+                  95,
+                  225,
+                  701,
+                  804
+                ],
+                "paddingBounds": [
+                  95,
+                  224,
+                  703,
+                  804
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Ringcoil_Stage02",
+                "passed": true,
+                "transparentFraction": 0.72008,
+                "exactTransparentFraction": 0.648754,
+                "visibleBounds": [
+                  87,
+                  256,
+                  645,
+                  798
+                ],
+                "paddingBounds": [
+                  85,
+                  254,
+                  648,
+                  800
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-047",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31566,14 +32210,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-047.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-047.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-047-8aafc52ac903.png",
+          "generatedSheetSha256": "8aafc52ac9034f6f717f52f5c9c6b10da016f0d895700cd715481ba6dac635d7",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared source cells: Selendra stage4 left retains ornate white aquatic seal-lion four flipper paws flowing blue mane elaborate gold triple-crescent crown blue gems layered gold chest chains jeweled mantle and full split fin tail. Shadillo stage1 right retains small armored purple mammal one pointed head two ears four clawed feet rounded banded shell violet brow diamond and curled plated tail with localized purple wisps. Both complete left three-quarter side, correct stage identity; native1536x1024 alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "8aafc52ac9034f6f717f52f5c9c6b10da016f0d895700cd715481ba6dac635d7",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Selendra_Stage04",
+                "passed": true,
+                "transparentFraction": 0.673026,
+                "exactTransparentFraction": 0.624326,
+                "visibleBounds": [
+                  89,
+                  219,
+                  719,
+                  820
+                ],
+                "paddingBounds": [
+                  88,
+                  219,
+                  719,
+                  820
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Shadillo_Stage01",
+                "passed": true,
+                "transparentFraction": 0.766698,
+                "exactTransparentFraction": 0.725647,
+                "visibleBounds": [
+                  55,
+                  291,
+                  684,
+                  771
+                ],
+                "paddingBounds": [
+                  55,
+                  291,
+                  684,
+                  771
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-048",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31585,14 +32285,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-048.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-048.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-048-9fa142355e08.png",
+          "generatedSheetSha256": "9fa142355e0873b86ec2eae70e71dd785f859314dcf2192a684afb56ce057539",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells compared: Simuriel stage3 left retains cream pearl phoenix two feather wings two distinct golden taloned feet opal gem brow large curled crest mint-gold inset flowing tail and jeweled chest. Skadyr stage5 right retains white blue deer one head two ears four separately visible legs and four crystal hooves vast branched antlers with hanging gold-blue gems snowflake centerpiece full snowflake mantle and plume tail. Both complete left three-quarter side; failed prior three-leg candidate retained and rejected; exact native alpha>8 QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "9fa142355e0873b86ec2eae70e71dd785f859314dcf2192a684afb56ce057539",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Simuriel_Stage03",
+                "passed": true,
+                "transparentFraction": 0.701566,
+                "exactTransparentFraction": 0.645756,
+                "visibleBounds": [
+                  114,
+                  192,
+                  709,
+                  833
+                ],
+                "paddingBounds": [
+                  114,
+                  192,
+                  709,
+                  833
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Skadyr_Stage05",
+                "passed": true,
+                "transparentFraction": 0.684361,
+                "exactTransparentFraction": 0.625214,
+                "visibleBounds": [
+                  47,
+                  177,
+                  683,
+                  831
+                ],
+                "paddingBounds": [
+                  47,
+                  177,
+                  684,
+                  831
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-049",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31604,14 +32360,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-049.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-049.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-049-33402210b41c.png",
+          "generatedSheetSha256": "33402210b41cd8628e2ebfde5349db617e7b2da93e51bf55dcc7e40b70853369",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared source cells: Skydart stage2 left retains slender blue-white flying bird two complete raised wings two golden talons long blue tail gold brow and chest diamond with localized wind and blue crystals. Snowlet stage4 right retains mature white snow leopard four blue-clawed paws blue rosettes huge spotted curled tail gold crown shoulder and leg armor blue back crystals and local icy ribbons. Both face left three-quarter side complete uncropped correct stages; native1536x1024 alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "33402210b41cd8628e2ebfde5349db617e7b2da93e51bf55dcc7e40b70853369",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Skydart_Stage02",
+                "passed": true,
+                "transparentFraction": 0.809945,
+                "exactTransparentFraction": 0.749818,
+                "visibleBounds": [
+                  137,
+                  198,
+                  669,
+                  831
+                ],
+                "paddingBounds": [
+                  136,
+                  198,
+                  669,
+                  832
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Snowlet_Stage04",
+                "passed": true,
+                "transparentFraction": 0.71077,
+                "exactTransparentFraction": 0.641735,
+                "visibleBounds": [
+                  66,
+                  235,
+                  676,
+                  813
+                ],
+                "paddingBounds": [
+                  66,
+                  235,
+                  676,
+                  813
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-050",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -31623,13 +32435,77 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-050.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-050.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-050-52778df7f983.png",
+          "generatedSheetSha256": "52778df7f983939e235f8a4f5cc237bcb5bdf07dad06379f0321dbc9decda30e",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared originals: Somni stage1 left retains small round purple dream calf long curled trunk large ears gold crescent brow violet eye simple diamond necklace four feet and short cloud mane with localized violet crystals. Somnibun stage3 right retains lavender white bunny quadruped four paws two long golden-tipped ears crescent brow purple star gems gold layered crescent mantle and complete curling plume tail with star orbit ribbons. Both complete left-facing three-quarter side with correct stage anatomy and identity; native alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "52778df7f983939e235f8a4f5cc237bcb5bdf07dad06379f0321dbc9decda30e",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Somni_Stage01",
+                "passed": true,
+                "transparentFraction": 0.778211,
+                "exactTransparentFraction": 0.754191,
+                "visibleBounds": [
+                  119,
+                  257,
+                  649,
+                  784
+                ],
+                "paddingBounds": [
+                  119,
+                  257,
+                  649,
+                  784
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Somnibun_Stage03",
+                "passed": true,
+                "transparentFraction": 0.645677,
+                "exactTransparentFraction": 0.599617,
+                "visibleBounds": [
+                  46,
+                  166,
+                  684,
+                  849
+                ],
+                "paddingBounds": [
+                  46,
+                  166,
+                  685,
+                  849
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         }
       ],
-      "review": null,
+      "review": {
+        "approved": true,
+        "reviewer": "Codex visual review",
+        "notes": "Lossless assembly of individually reviewed source tiles.\nmaster-03-tile-001: Both cells visually compared with originals: Noctyra stage1 retains purple owl plumage crescent crown and spectral wing accents; Oakwarden stage3 retains green acorn crown cream fur leaf tail and gold armor. Both full-body three-quarter left-facing, mapped to original cells, genuine alpha and padding QA passed.\nmaster-03-tile-002: Both original cells reviewed: Orblet stage5 retains lilac multi-tentacle anatomy violet planets crystals and gold crown; Prismwyr stage2 retains ivory quadrupedal dragon body iridescent wings and gold crystal armor. Both left-facing three-quarter with complete limbs and distinct cells. Alpha padding resolution and mapping QA passed.\nmaster-03-tile-003: Pyrekit stage4 preserves black volcanic armor orange flame fur chest crystal and fire tail; Quetzelle stage1 preserves turquoise feathered serpent body rainbow crest pink markings and gold bands. Both compared against their source cells, complete and left-facing three-quarter. Native alpha padding and stage-map QA passed.\nmaster-03-tile-004: Raijun stage3 retains blue white fur lightning crest gold lightning armor and paired tassels; Riddlekit stage5 retains pale feline body purple cosmic wing-tail structure crown and orbital stones. Source identities and cell assignments visually reviewed. Both now face left three-quarter; native resolution real alpha padding and mapping QA passed.\nmaster-03-tile-005: Rillkit stage2 white aquatic fox blue fin ears wave tails bubbles and gold jewelry; Rimecalf stage4 white shaggy bull ice horns hooves chain armor and frost crystals. Both source identities and stages compared, full-body left three-quarter. Native alpha padding mapping QA passed.\nmaster-03-tile-006: Rimeursa stage1 white bear cub blue claws ice crown necklace; Ringcoil stage3 coiled white-blue aquatic serpent blue fin crest gold crown. Both compared to their original references; complete left-facing three-quarter silhouettes, correct cell mapping. Native alpha padding QA passed.\nmaster-03-tile-007: Selendra stage5 white seal blue wave fur golden crescent crown flippers and fluke; Shadillo stage2 low dark armored mammal violet back plates crown curled tail. Both source identities and stages compared, full bodies left three-quarter in correct cells. Native alpha padding QA passed.\nmaster-03-tile-008: Simuriel stage4 retains ivory-gold bird with pastel flowing plumage long ornate tail and turquoise inlays; Skadyr stage1 retains white-blue deer with branching ice antlers dangling crystals and blue saddle. Both identities stages mapping and left three-quarter reviewed against source; lossless cell translation reviewed, native pixels preserved. Alpha padding QA passed.\nmaster-03-tile-009: Skydart stage3 preserves blue-white flying bird long pointed wings gold crown breast ornament and wind ribbon tail; Snowlet stage5 preserves white-blue spotted feline blue ice crest crown ice mantle and long plumed tail. Both original stages visually compared, left-facing three-quarter, complete silhouettes and correct cell mapping. Lossless integer repositioning reviewed, native pixels preserved; alpha and padding QA passed.\nmaster-03-tile-010: Somni stage2 preserves purple tapir anatomy curled trunk white face gold purple gem armor and dream swirls; Somnibun stage4 preserves lilac rabbit long star-lined ears star breastplate gold accents and fluffy tail. Both original stage identities reviewed; left-facing three-quarter full bodies in correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-011: Noctyra stage2 preserves elongated purple owl dark layered wing feathers crescent chest emblem and violet accents; Oakwarden stage4 preserves cream forest guardian green acorn crown leaf tail gold armor and dangling emeralds. Both source stages compared; left-facing three-quarter, complete bodies correct mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-012: Orblet stage1 preserves small lilac octopus-like body violet galaxy head fin and short tentacles with gold crown pink crystal; Prismwyr stage3 preserves ivory dragon iridescent broad wings gold armored chest and prismatic tail. Both source stage identities compared and both face left three-quarter, complete in correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-013: Pyrekit stage5 preserves volcanic black armor blazing orange fur large flame tail floating ember stones and orbital sun; Quetzelle stage2 preserves turquoise-rainbow feathered serpent quadruped pink markings gold crown bands and pink gems. Both original stage identities compared, full-body left-facing three-quarter in correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-014: Raijun stage4 preserves blue-white lightning beast gold armor chest thunder medallion tall lightning crest and large white-blue tail; Riddlekit stage1 preserves small white-purple cat large ears violet forehead and chest gems and single curled galaxy tail. Both source cells compared, full bodies turned left three-quarter with correct stage identities. Lossless integer repositioning visually reviewed, native pixels preserved. Alpha padding QA passed.\nmaster-03-tile-015: Rillkit stage3 preserves maturing white aquatic fox blue spined fin crest watery tails gold crown and bubbles; Rimecalf stage5 preserves massive shaggy ice bull broad horn mantle gold chain armor and white-blue frost crystals. Both source identities and stages compared; left three-quarter, complete silhouettes correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-016: Rimeursa stage2 preserves white bear cub taller stance blue crystal shoulders crown and claws; Ringcoil stage4 preserves tall white-blue coiled serpent gold branch crown large fin crest water loops and bubbles. Both stages compared against source cells, left-facing three-quarter full-body and correct mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-017: Selendra stage1 preserves ivory seal blue wave mane gold crescent forehead pearl-blue eyes four flippers and fluke tail; Shadillo stage3 preserves low dark armored mammal tall violet dorsal plates gold edged armor and curled purple tail. Original stages and mapping reviewed, both complete left three-quarter. Native alpha padding and mapping QA passed.\nmaster-03-tile-018: Simuriel stage5 preserves ivory pastel bird elaborate gold-green inlaid flowing crest broad ornate tail and jeweled plumage; Skadyr stage2 preserves white-blue deer large translucent branching antlers gold dangling ice jewels ornate blue saddle and ice hooves. Both original stage identities compared, full bodies left three-quarter in correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-019: Skydart stage4 preserves large blue-white bird broad swept wings long jeweled feather tail and wind ribbons; Snowlet stage1 preserves small white-blue spotted cat curled tail ice crown and crystal necklace. Both compared to source cells, full bodies facing left three-quarter with correct stages and mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-020: Somni stage3 preserves purple tapir curled trunk gold crown armor dream-cloud mane and pale spiral flanks; Somnibun stage5 preserves lilac-white rabbit tall star-lined ears jeweled crown ornate star mantle and fluffy tail. Both original identities and stages reviewed, left three-quarter complete in correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-021: Noctyra stage3 preserves mature dark purple owl raised wings crescent breastplate violet spirit plumes and talons; Oakwarden stage5 preserves cream forest guardian massive green acorn crown leaf tail and ornate gold armor. Both source identities and stages compared, full bodies left-facing three-quarter correct mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-022: Orblet stage2 preserves lilac tentacled creature galaxy head mantle golden edging floating pink crystals and curl-tipped tentacles; Prismwyr stage4 preserves mature ivory dragon long horn crest broad iridescent wings gold armor and tail fins. Both source stages reviewed, complete left-facing three-quarter in correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-023: Pyrekit stage1 preserves small orange-white fox cub large dark ears chest ember gem flame tail and modest volcanic armor; Quetzelle stage3 preserves turquoise-rainbow feathered serpent dragon ornate crown pink markings chest orb and gold gem armor. Both source identities and stages compared, left-facing three-quarter full bodies correct cells. Native alpha padding and mapping QA passed.\nmaster-03-tile-024: Raijun stage5 preserves blue-white electric beast ornate gold armor thunder medallion tassels tall lightning crest and large blue-white tail; Riddlekit stage2 preserves white-purple cat long violet ears gold chain mantle pink crystals and curled galaxy tail. Both source stages compared, full-body left-facing three-quarter correct mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-025: Original source cells visually compared: rillkit stage4 column1; rimecalf stage1 column2. Left retains mature white aquatic fox, tall blue fin crest gold spines wave tails and bubbles. Right retains small shaggy ice calf curved short blue horns ice hooves gold crown and pale tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-026: Original source cells visually compared: rimeursa stage3 column1; ringcoil stage5 column2. Left retains white bear with growing blue crystal crown shoulder armor gold edging and claws. Right retains mature coiled white-blue sea serpent gold crown flowing large fin mantle water ribbons and bubbles. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-027: Original source cells visually compared: selendra stage2 column1; shadillo stage4 column2. Left retains upright ivory seal blue wave mane four flippers gold crescent crown and fluke tail. Right retains low dark armored mammal enormous gold-edged violet plates broad chest guard and curled spiked tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Lossless integer repositioning visually reviewed, native pixels preserved. Alpha padding QA passed.\nmaster-03-tile-028: Original source cells visually compared: simuriel stage1 column1; skadyr stage3 column2. Left retains small ivory pastel bird compact ornate crest gold-green inlaid tail feathers and bird legs. Right retains white-blue deer broad translucent antlers hanging blue crystals blue saddle ornate gold chains and ice hooves. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-029: Original source cells visually compared: skydart stage5 column1; snowlet stage2 column2. Left retains mature blue-white bird broad spread wings gold crown halo crystal long flowing ribbon tail. Right retains young white-blue spotted feline gold crown necklace ankle rings and curled plume tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-030: Original source cells visually compared: somni stage4 column1; somnibun stage1 column2. Left retains purple tapir curved trunk elaborate gold crystal crown dream-cloud mane and spiral flanks. Right retains small lilac rabbit long star-lined ears crescent forehead star necklace short mantle fluffy tail and orbiting stars. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-031: Compared original cells: Noctyra stage4 left retains purple owl anatomy two wings two taloned feet feather horns violet elemental crescents gold brow and crescent breast ornament. Oakwarden stage1 right retains small cream woodland quadruped green leaf tail acorn crown gold wooden armor and emerald gems. Both complete in left-facing three-quarter side view with original stage identities, native1536x1024 transparent cells; strict alpha>8 padding passed.\nmaster-03-tile-032: Original source cells visually compared: orblet stage3 column1; prismwyr stage5 column2. Left retains lilac tentacled psychic creature galaxy head mantle gold crown orbital crystals and long curl-tipped tentacles. Right retains final ivory-gold prismatic dragon broad spiked iridescent wings crystal halo and feathered tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-033: Original source cells visually compared: pyrekit stage2 column1; quetzelle stage4 column2. Left retains growing orange-white fox long dark ears ember chest gem black volcanic armor and large flame tail. Right retains ornate turquoise-rainbow feathered serpent quadruped gold crown magenta glyphs and many pink gems. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-034: Original source cells visually compared: raijun stage1 column1; riddlekit stage3 column2. Left retains young blue-white electric beast small gold thunder medallion tassels lightning crest and curled tail. Right retains tall white-purple feline long violet ears ornate gold crystal crown chain mantle and curled galaxy tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-035: Original source cells visually compared: rillkit stage5 column1; rimecalf stage2 column2. Left retains mature white aquatic fox long blue crest gold branch crown layered watery tails and blue-gold armor. Right retains shaggy white ice calf curved blue horns ice hooves gold brow jewelry icy shoulder plates and chains. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-036: Original source cells visually compared: rimeursa stage4 column1; ringcoil stage1 column2. Left retains large white bear blue crystal back and shoulder armor gold edging crown claws and frost crystals. Right retains young small white-blue coiled serpent gold crown blue crest necklace and surrounding water loops. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.\nmaster-03-tile-037: Original references compared cell by cell: Selendra stage3 left retains white seal-lion quadruped four flipper paws long curling blue mane crescent crown blue gems gold mantle and full forked fin tail. Shadillo stage5 right retains purple black armored quadruped one pointed mammal head four clawed feet huge serrated spinal plates gold ridges violet gems full armored tail and floating diamond. Both face left three-quarter side. Complete native sprites and current alpha>8 padding passed.\nmaster-03-tile-038: Compared original cells: Simuriel stage2 left retains pearl cream phoenix two golden taloned legs flowing curled feather crest tail and wings mint insets opal gems gold trim. Skadyr stage4 right retains ice deer quadruped four blue hooves blue-white fur vast branched crystal antlers dangling blue gems gold chains snowflake mantle and full plume tail. Both face left three-quarter side, complete native sprites; strict alpha>8 padding and mapping passed.\nmaster-03-tile-039: Compared original cells: Skydart stage1 left retains round blue-white chick two spread feather wings two talons pointed blue tail gold brow and blue diamond necklace with localized wind swirls. Snowlet stage3 right retains blue-spotted white snow leopard one head four paws curled thick spotted tail blue back crystals gold crown and chest ornaments localized icy ribbons. Both face left three-quarter side with all anatomy uncropped; native alpha>8 padding and mapping passed.\nmaster-03-tile-040: Original references compared: Somni stage5 left retains purple elephant-tapir four feet long curled trunk large ears gold crown violet forehead orb starry mane and orbital hip ornaments. Somnibun stage2 right retains white lavender bunny quadruped two long gold-tipped ears purple star markings gold crescent brow star necklace four paws and large curling plume tail with localized star ribbons. All heads limbs tails complete in left three-quarter side view, correct stage cells; native alpha>8 QA passed.\nmaster-03-tile-041: Original references and opaque gray alpha diagnostic compared: Noctyra stage5 left retains mature purple owl one head two taloned legs vast two feather wings violet spiral wing patterns gold branching brow crescent breast and eclipse orb. Oakwarden stage2 right retains cream woodland quadruped four paws elaborate green leaf tail acorn crown wooden gold armor and green gems. Both complete left-facing three-quarter side. Native integer translations only with body pixel hashes preserved; strict alpha>8 padding passed.\nmaster-03-tile-042: Original references compared: Orblet stage4 left retains one purple squid-like head enormous fin ears multiple curling tentacles with crystal tips gold lattice ornament violet eye and floating purple crystals. Prismwyr stage1 right retains small ivory opal dragon gold curved horns one head four-limbed seated anatomy two faceted wings gold claws and full crystalline tipped tail. Both complete left three-quarter side sprites with correct family-stage mapping; native1536x1024 alpha>8 padding passed.\nmaster-03-tile-043: Reference cells compared: Pyrekit stage3 left retains orange-white fox one head four gold-clawed feet black lava armor orange diamond chest large upright ears and complete flame mane and tail. Quetzelle stage5 right retains teal feathered serpent quadruped four golden clawed feet elongated neck one feline head colorful feather crown pink gold markings purple gems and complete curling feather tail. Correct stage-specific ornaments and left three-quarter side poses, all anatomy uncropped; current native alpha>8 QA passed.\nmaster-03-tile-044: Compared originals: Raijun stage2 left retains blue-white fox quadruped four paws tall blue flame crest gold lightning brow gold bell necklace and full white blue plume tail localized yellow lightning. Riddlekit stage4 right retains white lavender fox quadruped four paws towering ears gold crown purple diamonds flowing purple mane and full purple plume tail surrounded by localized gem ribbons. Both complete left three-quarter side view with native1536x1024 true alpha and padding; exact stage mapping passed.\nmaster-03-tile-045: Compared originals: Rillkit stage1 left retains small white aquatic fox four paw anatomy enormous blue fin ears simple gold crown blue diamond collar single curling watery tail and bubbles. Rimecalf stage3 right retains mature shaggy white ice bison quadruped two curved blue horns four blue crystal hooves gold brow and blue chest diamond chain harness crystal shoulder clusters full shaggy tail and localized icy ribbon. Both face left three-quarter side uncropped; native alpha>8 padding and stage mapping passed.\nmaster-03-tile-046: Compared originals: Rimeursa stage5 left retains mature white polar bear quadruped four blue-clawed paws gold crown large blue chest gem gold shoulder armor enormous branching blue crystal back fan and localized snow-orb ribbons. Ringcoil stage2 right retains limbless white-bellied blue sea serpent one head long coiled body blue fin ears gold brow neck harness full split flowing fin tail and bubbles. Both complete left three-quarter side silhouettes with correct stage details; native1536x1024 alpha>8 padding passed.\nmaster-03-tile-047: Compared source cells: Selendra stage4 left retains ornate white aquatic seal-lion four flipper paws flowing blue mane elaborate gold triple-crescent crown blue gems layered gold chest chains jeweled mantle and full split fin tail. Shadillo stage1 right retains small armored purple mammal one pointed head two ears four clawed feet rounded banded shell violet brow diamond and curled plated tail with localized purple wisps. Both complete left three-quarter side, correct stage identity; native1536x1024 alpha>8 padding passed.\nmaster-03-tile-048: Original source cells compared: Simuriel stage3 left retains cream pearl phoenix two feather wings two distinct golden taloned feet opal gem brow large curled crest mint-gold inset flowing tail and jeweled chest. Skadyr stage5 right retains white blue deer one head two ears four separately visible legs and four crystal hooves vast branched antlers with hanging gold-blue gems snowflake centerpiece full snowflake mantle and plume tail. Both complete left three-quarter side; failed prior three-leg candidate retained and rejected; exact native alpha>8 QA passed.\nmaster-03-tile-049: Compared source cells: Skydart stage2 left retains slender blue-white flying bird two complete raised wings two golden talons long blue tail gold brow and chest diamond with localized wind and blue crystals. Snowlet stage4 right retains mature white snow leopard four blue-clawed paws blue rosettes huge spotted curled tail gold crown shoulder and leg armor blue back crystals and local icy ribbons. Both face left three-quarter side complete uncropped correct stages; native1536x1024 alpha>8 padding passed.\nmaster-03-tile-050: Compared originals: Somni stage1 left retains small round purple dream calf long curled trunk large ears gold crescent brow violet eye simple diamond necklace four feet and short cloud mane with localized violet crystals. Somnibun stage3 right retains lavender white bunny quadruped four paws two long golden-tipped ears crescent brow purple star gems gold layered crescent mantle and complete curling plume tail with star orbit ribbons. Both complete left-facing three-quarter side with correct stage anatomy and identity; native alpha>8 padding passed.",
+        "identityReviewed": true,
+        "facingReviewed": true,
+        "mappingReviewed": true,
+        "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+      },
       "layout": {
         "columns": 10,
         "rows": 10,
@@ -31641,10 +32517,1920 @@
       },
       "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-native-reference.png",
       "promptPath": "tools/artwork/monster-batches/prompts/master-03.txt",
-      "generatedSheetPath": null,
-      "generatedSheetSha256": null,
-      "masterOrigin": null,
-      "qa": null,
+      "generatedSheetPath": "tools/artwork/monster-batches/masters/master-03.png",
+      "generatedSheetSha256": "a0349791d2ac5136b6fa45aba8f1e89b4adb00f7d16c2d28c978773f7424a06f",
+      "masterOrigin": "lossless-tiles",
+      "qa": {
+        "passed": true,
+        "sheetSha256": "a0349791d2ac5136b6fa45aba8f1e89b4adb00f7d16c2d28c978773f7424a06f",
+        "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+        "alphaNoiseThreshold": 8,
+        "visibleAlphaThreshold": 16,
+        "visualReviewRequired": true,
+        "cells": [
+          {
+            "spriteName": "Noctyra_Stage01",
+            "passed": true,
+            "transparentFraction": 0.760335,
+            "exactTransparentFraction": 0.720196,
+            "visibleBounds": [
+              118,
+              256,
+              654,
+              801
+            ],
+            "paddingBounds": [
+              117,
+              256,
+              654,
+              801
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Oakwarden_Stage03",
+            "passed": true,
+            "transparentFraction": 0.68336,
+            "exactTransparentFraction": 0.630473,
+            "visibleBounds": [
+              87,
+              189,
+              722,
+              837
+            ],
+            "paddingBounds": [
+              87,
+              189,
+              722,
+              837
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Orblet_Stage05",
+            "passed": true,
+            "transparentFraction": 0.743627,
+            "exactTransparentFraction": 0.690718,
+            "visibleBounds": [
+              94,
+              254,
+              674,
+              751
+            ],
+            "paddingBounds": [
+              94,
+              254,
+              674,
+              752
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Prismwyr_Stage02",
+            "passed": true,
+            "transparentFraction": 0.780371,
+            "exactTransparentFraction": 0.727566,
+            "visibleBounds": [
+              93,
+              226,
+              671,
+              758
+            ],
+            "paddingBounds": [
+              93,
+              226,
+              671,
+              758
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Pyrekit_Stage04",
+            "passed": true,
+            "transparentFraction": 0.70098,
+            "exactTransparentFraction": 0.636814,
+            "visibleBounds": [
+              101,
+              211,
+              696,
+              810
+            ],
+            "paddingBounds": [
+              101,
+              210,
+              698,
+              810
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Quetzelle_Stage01",
+            "passed": true,
+            "transparentFraction": 0.726491,
+            "exactTransparentFraction": 0.643925,
+            "visibleBounds": [
+              70,
+              194,
+              667,
+              825
+            ],
+            "paddingBounds": [
+              70,
+              194,
+              668,
+              825
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Raijun_Stage03",
+            "passed": true,
+            "transparentFraction": 0.66819,
+            "exactTransparentFraction": 0.605558,
+            "visibleBounds": [
+              102,
+              190,
+              720,
+              821
+            ],
+            "paddingBounds": [
+              102,
+              190,
+              720,
+              821
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Riddlekit_Stage05",
+            "passed": true,
+            "transparentFraction": 0.687767,
+            "exactTransparentFraction": 0.643889,
+            "visibleBounds": [
+              49,
+              261,
+              675,
+              792
+            ],
+            "paddingBounds": [
+              48,
+              260,
+              675,
+              792
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rillkit_Stage02",
+            "passed": true,
+            "transparentFraction": 0.777763,
+            "exactTransparentFraction": 0.720149,
+            "visibleBounds": [
+              96,
+              287,
+              682,
+              765
+            ],
+            "paddingBounds": [
+              96,
+              287,
+              682,
+              765
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimecalf_Stage04",
+            "passed": true,
+            "transparentFraction": 0.713779,
+            "exactTransparentFraction": 0.657879,
+            "visibleBounds": [
+              71,
+              236,
+              704,
+              767
+            ],
+            "paddingBounds": [
+              70,
+              236,
+              705,
+              767
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimeursa_Stage01",
+            "passed": true,
+            "transparentFraction": 0.811995,
+            "exactTransparentFraction": 0.335449,
+            "visibleBounds": [
+              139,
+              315,
+              624,
+              797
+            ],
+            "paddingBounds": [
+              139,
+              315,
+              624,
+              797
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Ringcoil_Stage03",
+            "passed": true,
+            "transparentFraction": 0.687285,
+            "exactTransparentFraction": 0.32887,
+            "visibleBounds": [
+              39,
+              189,
+              671,
+              840
+            ],
+            "paddingBounds": [
+              38,
+              189,
+              671,
+              840
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Selendra_Stage05",
+            "passed": true,
+            "transparentFraction": 0.694866,
+            "exactTransparentFraction": 0.645493,
+            "visibleBounds": [
+              89,
+              227,
+              716,
+              785
+            ],
+            "paddingBounds": [
+              89,
+              227,
+              717,
+              785
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Shadillo_Stage02",
+            "passed": true,
+            "transparentFraction": 0.767067,
+            "exactTransparentFraction": 0.734388,
+            "visibleBounds": [
+              45,
+              272,
+              698,
+              754
+            ],
+            "paddingBounds": [
+              45,
+              272,
+              698,
+              754
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Simuriel_Stage04",
+            "passed": true,
+            "transparentFraction": 0.599216,
+            "exactTransparentFraction": 0.599216,
+            "visibleBounds": [
+              52,
+              182,
+              713,
+              843
+            ],
+            "paddingBounds": [
+              51,
+              180,
+              716,
+              843
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skadyr_Stage01",
+            "passed": true,
+            "transparentFraction": 0.663474,
+            "exactTransparentFraction": 0.663474,
+            "visibleBounds": [
+              126,
+              138,
+              644,
+              884
+            ],
+            "paddingBounds": [
+              123,
+              136,
+              645,
+              888
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skydart_Stage03",
+            "passed": true,
+            "transparentFraction": 0.762689,
+            "exactTransparentFraction": 0.762689,
+            "visibleBounds": [
+              71,
+              175,
+              698,
+              848
+            ],
+            "paddingBounds": [
+              70,
+              175,
+              698,
+              848
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Snowlet_Stage05",
+            "passed": true,
+            "transparentFraction": 0.669126,
+            "exactTransparentFraction": 0.669126,
+            "visibleBounds": [
+              41,
+              236,
+              726,
+              788
+            ],
+            "paddingBounds": [
+              40,
+              236,
+              727,
+              788
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somni_Stage02",
+            "passed": true,
+            "transparentFraction": 0.782312,
+            "exactTransparentFraction": 0.748299,
+            "visibleBounds": [
+              136,
+              261,
+              659,
+              782
+            ],
+            "paddingBounds": [
+              134,
+              260,
+              661,
+              782
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somnibun_Stage04",
+            "passed": true,
+            "transparentFraction": 0.707232,
+            "exactTransparentFraction": 0.663428,
+            "visibleBounds": [
+              58,
+              209,
+              667,
+              812
+            ],
+            "paddingBounds": [
+              58,
+              209,
+              667,
+              812
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Noctyra_Stage02",
+            "passed": true,
+            "transparentFraction": 0.73059,
+            "exactTransparentFraction": 0.700634,
+            "visibleBounds": [
+              106,
+              214,
+              677,
+              819
+            ],
+            "paddingBounds": [
+              106,
+              214,
+              677,
+              819
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Oakwarden_Stage04",
+            "passed": true,
+            "transparentFraction": 0.663275,
+            "exactTransparentFraction": 0.617162,
+            "visibleBounds": [
+              51,
+              210,
+              702,
+              831
+            ],
+            "paddingBounds": [
+              50,
+              209,
+              702,
+              831
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Orblet_Stage01",
+            "passed": true,
+            "transparentFraction": 0.781904,
+            "exactTransparentFraction": 0.038638,
+            "visibleBounds": [
+              100,
+              243,
+              660,
+              787
+            ],
+            "paddingBounds": [
+              100,
+              242,
+              661,
+              787
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Prismwyr_Stage03",
+            "passed": true,
+            "transparentFraction": 0.738153,
+            "exactTransparentFraction": 0.037064,
+            "visibleBounds": [
+              48,
+              213,
+              689,
+              799
+            ],
+            "paddingBounds": [
+              48,
+              213,
+              689,
+              799
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Pyrekit_Stage05",
+            "passed": true,
+            "transparentFraction": 0.717581,
+            "exactTransparentFraction": 0.641661,
+            "visibleBounds": [
+              82,
+              246,
+              680,
+              795
+            ],
+            "paddingBounds": [
+              82,
+              246,
+              680,
+              796
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Quetzelle_Stage02",
+            "passed": true,
+            "transparentFraction": 0.712502,
+            "exactTransparentFraction": 0.647708,
+            "visibleBounds": [
+              79,
+              200,
+              685,
+              821
+            ],
+            "paddingBounds": [
+              79,
+              200,
+              685,
+              822
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Raijun_Stage04",
+            "passed": true,
+            "transparentFraction": 0.62735,
+            "exactTransparentFraction": 0.62735,
+            "visibleBounds": [
+              57,
+              183,
+              711,
+              841
+            ],
+            "paddingBounds": [
+              57,
+              183,
+              711,
+              841
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Riddlekit_Stage01",
+            "passed": true,
+            "transparentFraction": 0.735305,
+            "exactTransparentFraction": 0.735305,
+            "visibleBounds": [
+              87,
+              214,
+              681,
+              808
+            ],
+            "paddingBounds": [
+              86,
+              214,
+              682,
+              809
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rillkit_Stage03",
+            "passed": true,
+            "transparentFraction": 0.702045,
+            "exactTransparentFraction": 0.571835,
+            "visibleBounds": [
+              116,
+              239,
+              672,
+              785
+            ],
+            "paddingBounds": [
+              113,
+              239,
+              674,
+              786
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimecalf_Stage05",
+            "passed": true,
+            "transparentFraction": 0.654518,
+            "exactTransparentFraction": 0.517097,
+            "visibleBounds": [
+              94,
+              239,
+              693,
+              787
+            ],
+            "paddingBounds": [
+              92,
+              239,
+              698,
+              787
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimeursa_Stage02",
+            "passed": true,
+            "transparentFraction": 0.753482,
+            "exactTransparentFraction": 0.694875,
+            "visibleBounds": [
+              101,
+              277,
+              687,
+              784
+            ],
+            "paddingBounds": [
+              100,
+              277,
+              687,
+              784
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Ringcoil_Stage04",
+            "passed": true,
+            "transparentFraction": 0.689426,
+            "exactTransparentFraction": 0.633096,
+            "visibleBounds": [
+              77,
+              198,
+              691,
+              815
+            ],
+            "paddingBounds": [
+              76,
+              198,
+              691,
+              815
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Selendra_Stage01",
+            "passed": true,
+            "transparentFraction": 0.71682,
+            "exactTransparentFraction": 0.691249,
+            "visibleBounds": [
+              62,
+              235,
+              716,
+              788
+            ],
+            "paddingBounds": [
+              62,
+              235,
+              717,
+              788
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Shadillo_Stage03",
+            "passed": true,
+            "transparentFraction": 0.694642,
+            "exactTransparentFraction": 0.671752,
+            "visibleBounds": [
+              35,
+              242,
+              725,
+              782
+            ],
+            "paddingBounds": [
+              35,
+              242,
+              725,
+              783
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Simuriel_Stage05",
+            "passed": true,
+            "transparentFraction": 0.599013,
+            "exactTransparentFraction": 0.509804,
+            "visibleBounds": [
+              74,
+              209,
+              734,
+              873
+            ],
+            "paddingBounds": [
+              73,
+              208,
+              736,
+              874
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skadyr_Stage02",
+            "passed": true,
+            "transparentFraction": 0.617723,
+            "exactTransparentFraction": 0.458356,
+            "visibleBounds": [
+              50,
+              145,
+              704,
+              903
+            ],
+            "paddingBounds": [
+              49,
+              144,
+              705,
+              906
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skydart_Stage04",
+            "passed": true,
+            "transparentFraction": 0.736282,
+            "exactTransparentFraction": 0.034831,
+            "visibleBounds": [
+              93,
+              184,
+              700,
+              839
+            ],
+            "paddingBounds": [
+              92,
+              184,
+              702,
+              839
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Snowlet_Stage01",
+            "passed": true,
+            "transparentFraction": 0.752272,
+            "exactTransparentFraction": 0.046258,
+            "visibleBounds": [
+              68,
+              325,
+              684,
+              774
+            ],
+            "paddingBounds": [
+              67,
+              324,
+              686,
+              774
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somni_Stage03",
+            "passed": true,
+            "transparentFraction": 0.70719,
+            "exactTransparentFraction": 0.660453,
+            "visibleBounds": [
+              106,
+              214,
+              694,
+              818
+            ],
+            "paddingBounds": [
+              105,
+              211,
+              694,
+              818
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somnibun_Stage05",
+            "passed": true,
+            "transparentFraction": 0.662631,
+            "exactTransparentFraction": 0.607201,
+            "visibleBounds": [
+              64,
+              202,
+              693,
+              822
+            ],
+            "paddingBounds": [
+              64,
+              202,
+              693,
+              823
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Noctyra_Stage03",
+            "passed": true,
+            "transparentFraction": 0.697316,
+            "exactTransparentFraction": 0.555923,
+            "visibleBounds": [
+              77,
+              236,
+              703,
+              807
+            ],
+            "paddingBounds": [
+              76,
+              236,
+              703,
+              807
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Oakwarden_Stage05",
+            "passed": true,
+            "transparentFraction": 0.620594,
+            "exactTransparentFraction": 0.393252,
+            "visibleBounds": [
+              87,
+              219,
+              700,
+              820
+            ],
+            "paddingBounds": [
+              83,
+              217,
+              704,
+              823
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Orblet_Stage02",
+            "passed": true,
+            "transparentFraction": 0.749406,
+            "exactTransparentFraction": 0.714503,
+            "visibleBounds": [
+              74,
+              227,
+              679,
+              798
+            ],
+            "paddingBounds": [
+              74,
+              227,
+              679,
+              798
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Prismwyr_Stage04",
+            "passed": true,
+            "transparentFraction": 0.736721,
+            "exactTransparentFraction": 0.689508,
+            "visibleBounds": [
+              54,
+              246,
+              706,
+              797
+            ],
+            "paddingBounds": [
+              54,
+              245,
+              706,
+              797
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Pyrekit_Stage01",
+            "passed": true,
+            "transparentFraction": 0.713422,
+            "exactTransparentFraction": 0.680433,
+            "visibleBounds": [
+              100,
+              224,
+              673,
+              815
+            ],
+            "paddingBounds": [
+              99,
+              224,
+              673,
+              815
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Quetzelle_Stage03",
+            "passed": true,
+            "transparentFraction": 0.656455,
+            "exactTransparentFraction": 0.589076,
+            "visibleBounds": [
+              62,
+              172,
+              695,
+              854
+            ],
+            "paddingBounds": [
+              62,
+              172,
+              695,
+              855
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Raijun_Stage05",
+            "passed": true,
+            "transparentFraction": 0.667188,
+            "exactTransparentFraction": 0.614455,
+            "visibleBounds": [
+              115,
+              195,
+              721,
+              834
+            ],
+            "paddingBounds": [
+              115,
+              195,
+              722,
+              834
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Riddlekit_Stage02",
+            "passed": true,
+            "transparentFraction": 0.736273,
+            "exactTransparentFraction": 0.676912,
+            "visibleBounds": [
+              82,
+              230,
+              672,
+              824
+            ],
+            "paddingBounds": [
+              81,
+              228,
+              672,
+              824
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rillkit_Stage04",
+            "passed": true,
+            "transparentFraction": 0.688479,
+            "exactTransparentFraction": 0.596844,
+            "visibleBounds": [
+              74,
+              227,
+              689,
+              776
+            ],
+            "paddingBounds": [
+              74,
+              226,
+              691,
+              776
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimecalf_Stage01",
+            "passed": true,
+            "transparentFraction": 0.793284,
+            "exactTransparentFraction": 0.708069,
+            "visibleBounds": [
+              91,
+              321,
+              671,
+              735
+            ],
+            "paddingBounds": [
+              90,
+              321,
+              672,
+              735
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimeursa_Stage03",
+            "passed": true,
+            "transparentFraction": 0.732068,
+            "exactTransparentFraction": 0.658016,
+            "visibleBounds": [
+              88,
+              244,
+              690,
+              771
+            ],
+            "paddingBounds": [
+              88,
+              244,
+              690,
+              771
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Ringcoil_Stage05",
+            "passed": true,
+            "transparentFraction": 0.673396,
+            "exactTransparentFraction": 0.613145,
+            "visibleBounds": [
+              49,
+              256,
+              701,
+              761
+            ],
+            "paddingBounds": [
+              49,
+              256,
+              701,
+              761
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Selendra_Stage02",
+            "passed": true,
+            "transparentFraction": 0.713102,
+            "exactTransparentFraction": 0.713102,
+            "visibleBounds": [
+              80,
+              218,
+              688,
+              806
+            ],
+            "paddingBounds": [
+              80,
+              218,
+              688,
+              806
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Shadillo_Stage04",
+            "passed": true,
+            "transparentFraction": 0.724173,
+            "exactTransparentFraction": 0.724173,
+            "visibleBounds": [
+              40,
+              252,
+              727,
+              771
+            ],
+            "paddingBounds": [
+              40,
+              252,
+              727,
+              771
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Simuriel_Stage01",
+            "passed": true,
+            "transparentFraction": 0.703152,
+            "exactTransparentFraction": 0.635033,
+            "visibleBounds": [
+              97,
+              220,
+              686,
+              852
+            ],
+            "paddingBounds": [
+              97,
+              220,
+              686,
+              852
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skadyr_Stage03",
+            "passed": true,
+            "transparentFraction": 0.640132,
+            "exactTransparentFraction": 0.535198,
+            "visibleBounds": [
+              78,
+              157,
+              679,
+              885
+            ],
+            "paddingBounds": [
+              78,
+              157,
+              681,
+              885
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skydart_Stage05",
+            "passed": true,
+            "transparentFraction": 0.724799,
+            "exactTransparentFraction": 0.628747,
+            "visibleBounds": [
+              92,
+              219,
+              711,
+              819
+            ],
+            "paddingBounds": [
+              92,
+              218,
+              711,
+              819
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Snowlet_Stage02",
+            "passed": true,
+            "transparentFraction": 0.78876,
+            "exactTransparentFraction": 0.726199,
+            "visibleBounds": [
+              104,
+              302,
+              673,
+              768
+            ],
+            "paddingBounds": [
+              103,
+              302,
+              673,
+              768
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somni_Stage04",
+            "passed": true,
+            "transparentFraction": 0.679984,
+            "exactTransparentFraction": 0.632984,
+            "visibleBounds": [
+              90,
+              194,
+              718,
+              816
+            ],
+            "paddingBounds": [
+              89,
+              194,
+              718,
+              816
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somnibun_Stage01",
+            "passed": true,
+            "transparentFraction": 0.737975,
+            "exactTransparentFraction": 0.684177,
+            "visibleBounds": [
+              78,
+              205,
+              676,
+              828
+            ],
+            "paddingBounds": [
+              78,
+              205,
+              676,
+              828
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Noctyra_Stage04",
+            "passed": true,
+            "transparentFraction": 0.712126,
+            "exactTransparentFraction": 0.648076,
+            "visibleBounds": [
+              103,
+              218,
+              711,
+              812
+            ],
+            "paddingBounds": [
+              103,
+              217,
+              711,
+              812
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Oakwarden_Stage01",
+            "passed": true,
+            "transparentFraction": 0.743603,
+            "exactTransparentFraction": 0.696327,
+            "visibleBounds": [
+              136,
+              198,
+              707,
+              810
+            ],
+            "paddingBounds": [
+              136,
+              197,
+              707,
+              810
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Orblet_Stage03",
+            "passed": true,
+            "transparentFraction": 0.686642,
+            "exactTransparentFraction": 0.606569,
+            "visibleBounds": [
+              75,
+              184,
+              684,
+              830
+            ],
+            "paddingBounds": [
+              74,
+              184,
+              686,
+              831
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Prismwyr_Stage05",
+            "passed": true,
+            "transparentFraction": 0.669903,
+            "exactTransparentFraction": 0.591702,
+            "visibleBounds": [
+              64,
+              211,
+              692,
+              810
+            ],
+            "paddingBounds": [
+              62,
+              211,
+              692,
+              810
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Pyrekit_Stage02",
+            "passed": true,
+            "transparentFraction": 0.711184,
+            "exactTransparentFraction": 0.680459,
+            "visibleBounds": [
+              119,
+              192,
+              686,
+              816
+            ],
+            "paddingBounds": [
+              119,
+              192,
+              687,
+              816
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Quetzelle_Stage04",
+            "passed": true,
+            "transparentFraction": 0.681271,
+            "exactTransparentFraction": 0.638643,
+            "visibleBounds": [
+              58,
+              181,
+              691,
+              821
+            ],
+            "paddingBounds": [
+              58,
+              181,
+              691,
+              821
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Raijun_Stage01",
+            "passed": true,
+            "transparentFraction": 0.716007,
+            "exactTransparentFraction": 0.672283,
+            "visibleBounds": [
+              102,
+              199,
+              708,
+              821
+            ],
+            "paddingBounds": [
+              100,
+              199,
+              708,
+              821
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Riddlekit_Stage03",
+            "passed": true,
+            "transparentFraction": 0.703476,
+            "exactTransparentFraction": 0.6359,
+            "visibleBounds": [
+              77,
+              185,
+              677,
+              826
+            ],
+            "paddingBounds": [
+              76,
+              184,
+              678,
+              826
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rillkit_Stage05",
+            "passed": true,
+            "transparentFraction": 0.699357,
+            "exactTransparentFraction": 0.585496,
+            "visibleBounds": [
+              111,
+              264,
+              675,
+              757
+            ],
+            "paddingBounds": [
+              108,
+              263,
+              681,
+              759
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimecalf_Stage02",
+            "passed": true,
+            "transparentFraction": 0.75966,
+            "exactTransparentFraction": 0.628278,
+            "visibleBounds": [
+              119,
+              269,
+              636,
+              758
+            ],
+            "paddingBounds": [
+              114,
+              269,
+              638,
+              759
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimeursa_Stage04",
+            "passed": true,
+            "transparentFraction": 0.729309,
+            "exactTransparentFraction": 0.67543,
+            "visibleBounds": [
+              112,
+              228,
+              709,
+              781
+            ],
+            "paddingBounds": [
+              112,
+              227,
+              709,
+              781
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Ringcoil_Stage01",
+            "passed": true,
+            "transparentFraction": 0.794041,
+            "exactTransparentFraction": 0.744731,
+            "visibleBounds": [
+              93,
+              250,
+              655,
+              744
+            ],
+            "paddingBounds": [
+              92,
+              250,
+              655,
+              745
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Selendra_Stage03",
+            "passed": true,
+            "transparentFraction": 0.719652,
+            "exactTransparentFraction": 0.693497,
+            "visibleBounds": [
+              106,
+              242,
+              697,
+              798
+            ],
+            "paddingBounds": [
+              105,
+              241,
+              699,
+              798
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Shadillo_Stage05",
+            "passed": true,
+            "transparentFraction": 0.741823,
+            "exactTransparentFraction": 0.722197,
+            "visibleBounds": [
+              49,
+              252,
+              704,
+              786
+            ],
+            "paddingBounds": [
+              49,
+              252,
+              704,
+              787
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Simuriel_Stage02",
+            "passed": true,
+            "transparentFraction": 0.649265,
+            "exactTransparentFraction": 0.55466,
+            "visibleBounds": [
+              81,
+              162,
+              713,
+              876
+            ],
+            "paddingBounds": [
+              81,
+              162,
+              714,
+              876
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skadyr_Stage04",
+            "passed": true,
+            "transparentFraction": 0.611192,
+            "exactTransparentFraction": 0.504485,
+            "visibleBounds": [
+              37,
+              160,
+              726,
+              883
+            ],
+            "paddingBounds": [
+              37,
+              159,
+              727,
+              883
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skydart_Stage01",
+            "passed": true,
+            "transparentFraction": 0.795644,
+            "exactTransparentFraction": 0.586187,
+            "visibleBounds": [
+              104,
+              269,
+              679,
+              737
+            ],
+            "paddingBounds": [
+              99,
+              266,
+              684,
+              738
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Snowlet_Stage03",
+            "passed": true,
+            "transparentFraction": 0.686063,
+            "exactTransparentFraction": 0.522931,
+            "visibleBounds": [
+              68,
+              228,
+              686,
+              783
+            ],
+            "paddingBounds": [
+              67,
+              227,
+              690,
+              783
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somni_Stage05",
+            "passed": true,
+            "transparentFraction": 0.705914,
+            "exactTransparentFraction": 0.681454,
+            "visibleBounds": [
+              73,
+              278,
+              719,
+              780
+            ],
+            "paddingBounds": [
+              73,
+              278,
+              719,
+              780
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somnibun_Stage02",
+            "passed": true,
+            "transparentFraction": 0.732939,
+            "exactTransparentFraction": 0.686156,
+            "visibleBounds": [
+              84,
+              202,
+              691,
+              817
+            ],
+            "paddingBounds": [
+              83,
+              202,
+              691,
+              817
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Noctyra_Stage05",
+            "passed": true,
+            "transparentFraction": 0.65264,
+            "exactTransparentFraction": 0.65264,
+            "visibleBounds": [
+              63,
+              216,
+              705,
+              813
+            ],
+            "paddingBounds": [
+              62,
+              210,
+              706,
+              813
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Oakwarden_Stage02",
+            "passed": true,
+            "transparentFraction": 0.703587,
+            "exactTransparentFraction": 0.703587,
+            "visibleBounds": [
+              65,
+              172,
+              702,
+              851
+            ],
+            "paddingBounds": [
+              65,
+              172,
+              702,
+              851
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Orblet_Stage04",
+            "passed": true,
+            "transparentFraction": 0.74013,
+            "exactTransparentFraction": 0.688456,
+            "visibleBounds": [
+              90,
+              213,
+              693,
+              812
+            ],
+            "paddingBounds": [
+              90,
+              213,
+              693,
+              812
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Prismwyr_Stage01",
+            "passed": true,
+            "transparentFraction": 0.800014,
+            "exactTransparentFraction": 0.770274,
+            "visibleBounds": [
+              102,
+              257,
+              676,
+              759
+            ],
+            "paddingBounds": [
+              101,
+              257,
+              676,
+              759
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Pyrekit_Stage03",
+            "passed": true,
+            "transparentFraction": 0.716236,
+            "exactTransparentFraction": 0.674555,
+            "visibleBounds": [
+              83,
+              221,
+              691,
+              815
+            ],
+            "paddingBounds": [
+              83,
+              221,
+              691,
+              815
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Quetzelle_Stage05",
+            "passed": true,
+            "transparentFraction": 0.66301,
+            "exactTransparentFraction": 0.611748,
+            "visibleBounds": [
+              73,
+              224,
+              702,
+              834
+            ],
+            "paddingBounds": [
+              73,
+              223,
+              702,
+              834
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Raijun_Stage02",
+            "passed": true,
+            "transparentFraction": 0.661917,
+            "exactTransparentFraction": 0.595239,
+            "visibleBounds": [
+              121,
+              189,
+              703,
+              835
+            ],
+            "paddingBounds": [
+              118,
+              187,
+              705,
+              835
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Riddlekit_Stage04",
+            "passed": true,
+            "transparentFraction": 0.670769,
+            "exactTransparentFraction": 0.602926,
+            "visibleBounds": [
+              71,
+              194,
+              683,
+              828
+            ],
+            "paddingBounds": [
+              68,
+              193,
+              685,
+              828
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rillkit_Stage01",
+            "passed": true,
+            "transparentFraction": 0.803612,
+            "exactTransparentFraction": 0.76929,
+            "visibleBounds": [
+              138,
+              270,
+              682,
+              759
+            ],
+            "paddingBounds": [
+              138,
+              270,
+              683,
+              759
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimecalf_Stage03",
+            "passed": true,
+            "transparentFraction": 0.713711,
+            "exactTransparentFraction": 0.680644,
+            "visibleBounds": [
+              69,
+              241,
+              697,
+              784
+            ],
+            "paddingBounds": [
+              68,
+              241,
+              697,
+              784
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Rimeursa_Stage05",
+            "passed": true,
+            "transparentFraction": 0.666423,
+            "exactTransparentFraction": 0.594327,
+            "visibleBounds": [
+              95,
+              225,
+              701,
+              804
+            ],
+            "paddingBounds": [
+              95,
+              224,
+              703,
+              804
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Ringcoil_Stage02",
+            "passed": true,
+            "transparentFraction": 0.72008,
+            "exactTransparentFraction": 0.648754,
+            "visibleBounds": [
+              87,
+              256,
+              645,
+              798
+            ],
+            "paddingBounds": [
+              85,
+              254,
+              648,
+              800
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Selendra_Stage04",
+            "passed": true,
+            "transparentFraction": 0.673026,
+            "exactTransparentFraction": 0.624326,
+            "visibleBounds": [
+              89,
+              219,
+              719,
+              820
+            ],
+            "paddingBounds": [
+              88,
+              219,
+              719,
+              820
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Shadillo_Stage01",
+            "passed": true,
+            "transparentFraction": 0.766698,
+            "exactTransparentFraction": 0.725647,
+            "visibleBounds": [
+              55,
+              291,
+              684,
+              771
+            ],
+            "paddingBounds": [
+              55,
+              291,
+              684,
+              771
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Simuriel_Stage03",
+            "passed": true,
+            "transparentFraction": 0.701566,
+            "exactTransparentFraction": 0.645756,
+            "visibleBounds": [
+              114,
+              192,
+              709,
+              833
+            ],
+            "paddingBounds": [
+              114,
+              192,
+              709,
+              833
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skadyr_Stage05",
+            "passed": true,
+            "transparentFraction": 0.684361,
+            "exactTransparentFraction": 0.625214,
+            "visibleBounds": [
+              47,
+              177,
+              683,
+              831
+            ],
+            "paddingBounds": [
+              47,
+              177,
+              684,
+              831
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Skydart_Stage02",
+            "passed": true,
+            "transparentFraction": 0.809945,
+            "exactTransparentFraction": 0.749818,
+            "visibleBounds": [
+              137,
+              198,
+              669,
+              831
+            ],
+            "paddingBounds": [
+              136,
+              198,
+              669,
+              832
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Snowlet_Stage04",
+            "passed": true,
+            "transparentFraction": 0.71077,
+            "exactTransparentFraction": 0.641735,
+            "visibleBounds": [
+              66,
+              235,
+              676,
+              813
+            ],
+            "paddingBounds": [
+              66,
+              235,
+              676,
+              813
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somni_Stage01",
+            "passed": true,
+            "transparentFraction": 0.778211,
+            "exactTransparentFraction": 0.754191,
+            "visibleBounds": [
+              119,
+              257,
+              649,
+              784
+            ],
+            "paddingBounds": [
+              119,
+              257,
+              649,
+              784
+            ],
+            "issues": []
+          },
+          {
+            "spriteName": "Somnibun_Stage03",
+            "passed": true,
+            "transparentFraction": 0.645677,
+            "exactTransparentFraction": 0.599617,
+            "visibleBounds": [
+              46,
+              166,
+              684,
+              849
+            ],
+            "paddingBounds": [
+              46,
+              166,
+              685,
+              849
+            ],
+            "issues": []
+          }
+        ],
+        "errors": []
+      },
       "verifiedMasterSha256": null
     },
     {

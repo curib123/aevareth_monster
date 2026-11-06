@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-046",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-096308f9-8a20-4efe-b632-608661713d31.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-046/ed44251ae7eb/sheet.png",
+  "sheetSha256": "ed44251ae7ebd64c90203a59fa0849404893a2a45f80735e8c5e85fa5cea253b",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "ed44251ae7ebd64c90203a59fa0849404893a2a45f80735e8c5e85fa5cea253b",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Rimeursa_Stage05",
+        "passed": true,
+        "transparentFraction": 0.666423,
+        "exactTransparentFraction": 0.594327,
+        "visibleBounds": [
+          95,
+          225,
+          701,
+          804
+        ],
+        "paddingBounds": [
+          95,
+          224,
+          703,
+          804
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Ringcoil_Stage02",
+        "passed": true,
+        "transparentFraction": 0.72008,
+        "exactTransparentFraction": 0.648754,
+        "visibleBounds": [
+          87,
+          256,
+          645,
+          798
+        ],
+        "paddingBounds": [
+          85,
+          254,
+          648,
+          800
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-046/ed44251ae7eb/prompt.txt",
+  "promptSha256": "d30441a2702b28b62d660302b330904224d0afa62216e0f66c0d5e80a98a7fb2"
+}

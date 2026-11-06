@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-043",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-4ae948ff-f47d-447c-9c39-e83510aacaa9.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-043/35674ea29cb1/sheet.png",
+  "sheetSha256": "35674ea29cb111e52c3abb2183fc536e722aaf618a8fe23991250288887a4098",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "35674ea29cb111e52c3abb2183fc536e722aaf618a8fe23991250288887a4098",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Pyrekit_Stage03",
+        "passed": true,
+        "transparentFraction": 0.716236,
+        "exactTransparentFraction": 0.674555,
+        "visibleBounds": [
+          83,
+          221,
+          691,
+          815
+        ],
+        "paddingBounds": [
+          83,
+          221,
+          691,
+          815
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Quetzelle_Stage05",
+        "passed": true,
+        "transparentFraction": 0.66301,
+        "exactTransparentFraction": 0.611748,
+        "visibleBounds": [
+          73,
+          224,
+          702,
+          834
+        ],
+        "paddingBounds": [
+          73,
+          223,
+          702,
+          834
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-043/35674ea29cb1/prompt.txt",
+  "promptSha256": "559393b6aaffd857f645966550187f1252b65dd98553f5bb3d2b5b2dc04d072a"
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-050",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-e76d26a5-2ae3-4ffc-8466-bc692f886808.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-050/52778df7f983/sheet.png",
+  "sheetSha256": "52778df7f983939e235f8a4f5cc237bcb5bdf07dad06379f0321dbc9decda30e",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "52778df7f983939e235f8a4f5cc237bcb5bdf07dad06379f0321dbc9decda30e",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Somni_Stage01",
+        "passed": true,
+        "transparentFraction": 0.778211,
+        "exactTransparentFraction": 0.754191,
+        "visibleBounds": [
+          119,
+          257,
+          649,
+          784
+        ],
+        "paddingBounds": [
+          119,
+          257,
+          649,
+          784
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Somnibun_Stage03",
+        "passed": true,
+        "transparentFraction": 0.645677,
+        "exactTransparentFraction": 0.599617,
+        "visibleBounds": [
+          46,
+          166,
+          684,
+          849
+        ],
+        "paddingBounds": [
+          46,
+          166,
+          685,
+          849
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-050/52778df7f983/prompt.txt",
+  "promptSha256": "e6135d89280398900aaf334de4b9fa469da30c7a4b0af78a5542a645b95d27b0"
+}

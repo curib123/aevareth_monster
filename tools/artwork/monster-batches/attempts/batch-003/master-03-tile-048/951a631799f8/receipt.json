@@ -1,0 +1,64 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-048",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-02731bca-8f5b-470d-8ed2-62ca80e884fe.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-048/951a631799f8/sheet.png",
+  "sheetSha256": "951a631799f8682861bc3eb808c267171372e462bb73d8ef5cdf163995f3ef63",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "951a631799f8682861bc3eb808c267171372e462bb73d8ef5cdf163995f3ef63",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Simuriel_Stage03",
+        "passed": true,
+        "transparentFraction": 0.6726,
+        "exactTransparentFraction": 0.611215,
+        "visibleBounds": [
+          107,
+          193,
+          723,
+          855
+        ],
+        "paddingBounds": [
+          107,
+          193,
+          723,
+          855
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Skadyr_Stage05",
+        "passed": true,
+        "transparentFraction": 0.629658,
+        "exactTransparentFraction": 0.549362,
+        "visibleBounds": [
+          74,
+          157,
+          700,
+          860
+        ],
+        "paddingBounds": [
+          72,
+          156,
+          701,
+          861
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Visual review: Skadyr has only three visibly distinct legs and hooves; regenerate faithful four-legged anatomy"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-048/951a631799f8/prompt.txt",
+  "promptSha256": "89aafe2633e09a2fe0379e56e37a04250ed2da142e79318e36a51b8abe8f5e77"
+}
