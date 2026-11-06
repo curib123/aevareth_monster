@@ -1,0 +1,25 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-026/8b91e90282f2/raw.png",
+  "sourceSheetSha256": "8b91e90282f2b727ba839f5c7784e242fd935a1a6516c9ed86faf730d90b7552",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-026",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Coilfin_Stage03",
+      "sourceBounds": [
+        95,
+        229,
+        700,
+        807
+      ],
+      "offsetX": -14,
+      "offsetY": -6,
+      "bodySha256": "3823ba3b2c67ef8431f22384c1a04b418fea087fdfd09d0a93a4153f9c0fd707",
+      "nativePixelsVerified": true
+    }
+  ],
+  "error": "Native artwork cannot fit required padding without resizing: Dawnwarden_Stage05"
+}

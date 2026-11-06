@@ -76,7 +76,7 @@
       "5": 80
     },
     "acceptedBatches": 0,
-    "acceptedSprites": 230
+    "acceptedSprites": 264
   },
   "reviewPolicy": "Automated checks cannot establish anatomy, identity, three-quarter angle or facing. Explicit visual review is mandatory.",
   "families": [
@@ -17072,8 +17072,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-015/631a6292bdf0/Bronzeling_Stage03.png",
+          "acceptedSpriteSha256": "f4cb4448fcb0e6c59ee8e979a62df164742f3563579c593a9ee887e3b25b30f6"
         },
         {
           "familyId": "cindrake",
@@ -17097,8 +17097,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-015/631a6292bdf0/Cindrake_Stage05.png",
+          "acceptedSpriteSha256": "9dbff411a6f5dde87e79a90282fc5811112c8c8daa81b49e9433bf44ec8e0638"
         },
         {
           "familyId": "coilfin",
@@ -17122,8 +17122,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-016/c31b54469d2d/Coilfin_Stage02.png",
+          "acceptedSpriteSha256": "beed956c0487b0e01af4865e0586284ae34f15379b503967eade0719ac9e3f0b"
         },
         {
           "familyId": "dawnwarden",
@@ -17147,8 +17147,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-016/c31b54469d2d/Dawnwarden_Stage04.png",
+          "acceptedSpriteSha256": "c5d1b465e901f425f7213b9cf3b542caa6e169a809ef902e2816b3a0a6d6ecd6"
         },
         {
           "familyId": "dayfoal",
@@ -17172,8 +17172,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-017/077bc5f2e86a/Dayfoal_Stage01.png",
+          "acceptedSpriteSha256": "db579e50c82cd7ccc1ad830eaca0993fc409ab0d4ffcd339e5f1e4d9c063b220"
         },
         {
           "familyId": "duskmink",
@@ -17197,8 +17197,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-017/077bc5f2e86a/Duskmink_Stage03.png",
+          "acceptedSpriteSha256": "b8e4017c04550f663dc0633ffebc1bd31771d0895d31904aa32456e3869dbb6a"
         },
         {
           "familyId": "duskwarden",
@@ -17222,8 +17222,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-018/09fc0ce17df9/Duskwarden_Stage05.png",
+          "acceptedSpriteSha256": "53e2c9dc4d428d77731e29a1d6d913e2aff0bd8a975a5b9a30e487d0478d0ba1"
         },
         {
           "familyId": "emberlyn",
@@ -17247,8 +17247,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-018/09fc0ce17df9/Emberlyn_Stage02.png",
+          "acceptedSpriteSha256": "16c29bbc573ebbb8813aed0bddc51cb0695d8202d0a9f091195d80f9071fc130"
         },
         {
           "familyId": "emberwarden",
@@ -17272,8 +17272,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-019/d6b4e02ad10c/Emberwarden_Stage04.png",
+          "acceptedSpriteSha256": "ebfe073e5a903a11063910bbfe9f2650043e680f36866ee8d614467f0942dbb8"
         },
         {
           "familyId": "fengyra",
@@ -17297,8 +17297,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-019/d6b4e02ad10c/Fengyra_Stage01.png",
+          "acceptedSpriteSha256": "17f390ed26fe3677e05326f1cc39c0fe96e1345d4b8bba9451e698b31d697ea0"
         },
         {
           "familyId": "flampio",
@@ -17322,8 +17322,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-020/21b3d7dc7793/Flampio_Stage03.png",
+          "acceptedSpriteSha256": "fea15030db5ab70f8db453841f8e621b3cf3cc183febbfb47a3e6622c2a17066"
         },
         {
           "familyId": "frosthind",
@@ -17347,8 +17347,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-020/21b3d7dc7793/Frosthind_Stage05.png",
+          "acceptedSpriteSha256": "2df83c041cfa5406597c521dc25a53885123c86de0db59c4e0bb13ed9b700165"
         },
         {
           "familyId": "abysswarden",
@@ -17372,8 +17372,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-021/0649717f7844/Abysswarden_Stage03.png",
+          "acceptedSpriteSha256": "aceaf3fdb8f560714d6fa7f29ef05893cef8537f6e92e1ff148b7a92317e19bc"
         },
         {
           "familyId": "aerogryph",
@@ -17397,8 +17397,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-021/0649717f7844/Aerogryph_Stage05.png",
+          "acceptedSpriteSha256": "dec16a8492ffe81fb846f20f8cfa2642bf23206c50b4fdf9c4b882fde9f55afc"
         },
         {
           "familyId": "aquafin",
@@ -17422,8 +17422,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-022/657c6a9553c8/Aquafin_Stage02.png",
+          "acceptedSpriteSha256": "f87c094f2fca20e65f4d63e439aaa17330f91f0ca02c7216de6fa586ac7007c2"
         },
         {
           "familyId": "auram",
@@ -17447,8 +17447,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-022/657c6a9553c8/Auram_Stage04.png",
+          "acceptedSpriteSha256": "9abebccd1ecbc22308cb9287d03b2845b979190f7024baf33e61fb2b1fe08ebc"
         },
         {
           "familyId": "aurapaca",
@@ -17472,8 +17472,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-023/1333816964a7/Aurapaca_Stage01.png",
+          "acceptedSpriteSha256": "93d8239132b2540336e24dd6a2b68e3f88796c531bc5b61647419788e09f1b92"
         },
         {
           "familyId": "barkskip",
@@ -17497,8 +17497,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-023/1333816964a7/Barkskip_Stage03.png",
+          "acceptedSpriteSha256": "90d7d8c39b6a9b0b759579b021f9c9feba9fb2c00b2c9a1fc638444e8503f86d"
         },
         {
           "familyId": "bramblekin",
@@ -17522,8 +17522,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-024/408ac32d8b74/Bramblekin_Stage05.png",
+          "acceptedSpriteSha256": "ff39b3ff2a73644d35699633e49ef2db89137dee68327567d15b6b0a76086bb6"
         },
         {
           "familyId": "broncalf",
@@ -17547,8 +17547,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-024/408ac32d8b74/Broncalf_Stage02.png",
+          "acceptedSpriteSha256": "b8221adac659e56b0b1b49dfa5999352e37818dae21a3a0a27a43b7021dc2ba0"
         },
         {
           "familyId": "bronzeling",
@@ -17572,8 +17572,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-025/22c51379148c/Bronzeling_Stage04.png",
+          "acceptedSpriteSha256": "fbddc3ec6c931654a4876a0c27056c44f1e81169ee8d4702de7d9774374ea053"
         },
         {
           "familyId": "cindrake",
@@ -17597,8 +17597,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-025/22c51379148c/Cindrake_Stage01.png",
+          "acceptedSpriteSha256": "625f2dd2272bf3adde29260ab55f6d62f365059f7cdf13b6714c011556180acd"
         },
         {
           "familyId": "coilfin",
@@ -17622,8 +17622,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-026/6039f4f93df7/Coilfin_Stage03.png",
+          "acceptedSpriteSha256": "36f4c4d3b79e9d1ba14ce7a978cde80b6e9592f7179cbcf6f611f99a2d372a21"
         },
         {
           "familyId": "dawnwarden",
@@ -17647,8 +17647,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-026/6039f4f93df7/Dawnwarden_Stage05.png",
+          "acceptedSpriteSha256": "d0b59c268926825863c5c897a75300fe4d22172a90fd8359a0e82103f857bf25"
         },
         {
           "familyId": "dayfoal",
@@ -17672,8 +17672,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-027/08a54c78981d/Dayfoal_Stage02.png",
+          "acceptedSpriteSha256": "39ab279fde4e4c176282f8aae0d1348ff36e8405452f5116bae2ecd59b562dc0"
         },
         {
           "familyId": "duskmink",
@@ -17697,8 +17697,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-027/08a54c78981d/Duskmink_Stage04.png",
+          "acceptedSpriteSha256": "45d9985cbabe1b8bbba519725fb0f25e6440032641ec0b30a4a7b0d0fd8d40cb"
         },
         {
           "familyId": "duskwarden",
@@ -17722,8 +17722,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-028/3586a5ee4dce/Duskwarden_Stage01.png",
+          "acceptedSpriteSha256": "b8833503b3968d5a8e4fcdc1f09c83168d211cdc8babed49f38382c9769755a1"
         },
         {
           "familyId": "emberlyn",
@@ -17747,8 +17747,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-028/3586a5ee4dce/Emberlyn_Stage03.png",
+          "acceptedSpriteSha256": "05a094042943599839a0f2f1dd4d8a4b990f0bb3f623ebf696033bc9c8c84968"
         },
         {
           "familyId": "emberwarden",
@@ -17772,8 +17772,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-029/a81f40ef10e0/Emberwarden_Stage05.png",
+          "acceptedSpriteSha256": "c824f2fa46813fb38f931b98b04b106691e66d8ce34457fabbea4e27cbd17efb"
         },
         {
           "familyId": "fengyra",
@@ -17797,8 +17797,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-029/a81f40ef10e0/Fengyra_Stage02.png",
+          "acceptedSpriteSha256": "935ab36de0717a8a54737aafcfbd02585dfbcb1747e405a2fd4b5fe549abe536"
         },
         {
           "familyId": "flampio",
@@ -17872,8 +17872,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-031/7ca145bfbf59/Abysswarden_Stage04.png",
+          "acceptedSpriteSha256": "ed694e9e4bdb311e29463ff71a4384f3411c3aa30c06aaa0d425efc8d69f0e25"
         },
         {
           "familyId": "aerogryph",
@@ -17897,8 +17897,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-031/7ca145bfbf59/Aerogryph_Stage01.png",
+          "acceptedSpriteSha256": "821f2274bb4ffe3ee6354520ed7b5fb5bb59e820d52d81e477e51dc4f97f8451"
         },
         {
           "familyId": "aquafin",
@@ -17922,8 +17922,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-032/55f3a0208cca/Aquafin_Stage03.png",
+          "acceptedSpriteSha256": "e70f59ebc5d4c4068970f4501e40b74c5270065e1a933c4714e69d1e990fd051"
         },
         {
           "familyId": "auram",
@@ -17947,8 +17947,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-001/master-01-tile-032/55f3a0208cca/Auram_Stage05.png",
+          "acceptedSpriteSha256": "e348e0d43cec2ca3e835851f50dcd8b30d8c9d16a0157bd3d30897b53e913cf9"
         },
         {
           "familyId": "aurapaca",
@@ -19736,7 +19736,7 @@
         },
         {
           "id": "master-01-tile-015",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19748,14 +19748,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-015.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-015.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-015-631a6292bdf0.png",
+          "generatedSheetSha256": "631a6292bdf090d9fd4fbd263b01e656a7091491a5e06fb1032502aa9bdb2dd5",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Bronzeling3 retains cream bronze windbird, long beak, layered feather tail and blue gems; Cindrake5 retains original final fox-dragon crown, ruby ornaments, white red gold fur, batlike wings and flame tail. LEFT three-quarter poses preserved through spacing repair; complete native RGBA sprites pass unchanged QA.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "631a6292bdf090d9fd4fbd263b01e656a7091491a5e06fb1032502aa9bdb2dd5",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Bronzeling_Stage03",
+                "passed": true,
+                "transparentFraction": 0.765652,
+                "exactTransparentFraction": 0.699982,
+                "visibleBounds": [
+                  97,
+                  189,
+                  679,
+                  801
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Cindrake_Stage05",
+                "passed": true,
+                "transparentFraction": 0.72297,
+                "exactTransparentFraction": 0.694491,
+                "visibleBounds": [
+                  58,
+                  239,
+                  688,
+                  769
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-016",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19767,14 +19811,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-016.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-016.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-016-c31b54469d2d.png",
+          "generatedSheetSha256": "c31b54469d2dfcd8030641539e2c7163af1a97664387030686b2017e7e27885c",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Coilfin2 navy gold coiled eel retains long whiskers and fins; Dawnwarden4 keeps its authored stage4 white gold mane, armor and tail. Both LEFT three-quarter silhouettes, no missing anatomy or stage substitution. Regenerated spacing and transparency pass native1536x1024 QA.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "c31b54469d2dfcd8030641539e2c7163af1a97664387030686b2017e7e27885c",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Coilfin_Stage02",
+                "passed": true,
+                "transparentFraction": 0.817982,
+                "exactTransparentFraction": 0.774283,
+                "visibleBounds": [
+                  110,
+                  260,
+                  663,
+                  748
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Dawnwarden_Stage04",
+                "passed": true,
+                "transparentFraction": 0.740298,
+                "exactTransparentFraction": 0.712065,
+                "visibleBounds": [
+                  73,
+                  208,
+                  660,
+                  772
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-017",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19786,14 +19874,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-017.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-017.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-017-077bc5f2e86a.png",
+          "generatedSheetSha256": "077bc5f2e86ab894faae8f69323490a177b095f9a601fe6aed07ac4099f5878a",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Dayfoal1 small white gold winged foal retains juvenile horn, tiny wings, halo, mane and gold hooves; Duskmink3 retains exact dark mink form, violet armor and smoke tail. Both LEFT three-quarter body/head silhouettes and complete stage anatomy verified. Native1536x1024 alpha/padding/mapping QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "077bc5f2e86ab894faae8f69323490a177b095f9a601fe6aed07ac4099f5878a",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Dayfoal_Stage01",
+                "passed": true,
+                "transparentFraction": 0.778159,
+                "exactTransparentFraction": 0.747275,
+                "visibleBounds": [
+                  109,
+                  204,
+                  689,
+                  788
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Duskmink_Stage03",
+                "passed": true,
+                "transparentFraction": 0.733906,
+                "exactTransparentFraction": 0.707222,
+                "visibleBounds": [
+                  42,
+                  284,
+                  720,
+                  762
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-018",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19805,14 +19937,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-018.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-018.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-018-09fc0ce17df9.png",
+          "generatedSheetSha256": "09fc0ce17df953d0b90952de4aa1e742971494be2aad72e1350991da65042d66",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Duskwarden5 retains final violet white fox guardian, ornate armor and mane/cape/tail; Emberlyn2 keeps juvenile orange lava lynx anatomy, tall ears and firetail. Both LEFT three-quarter battle poses, complete and isolated. Lossless offsets/pixel hashes in packing/batch-001/master-01-tile-018/42d761145e18/receipt.json; native QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "09fc0ce17df953d0b90952de4aa1e742971494be2aad72e1350991da65042d66",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Duskwarden_Stage05",
+                "passed": true,
+                "transparentFraction": 0.607689,
+                "exactTransparentFraction": 0.607689,
+                "visibleBounds": [
+                  56,
+                  184,
+                  712,
+                  839
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Emberlyn_Stage02",
+                "passed": true,
+                "transparentFraction": 0.708961,
+                "exactTransparentFraction": 0.708961,
+                "visibleBounds": [
+                  87,
+                  170,
+                  681,
+                  854
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-019",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19824,14 +20000,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-019.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-019.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-019-d6b4e02ad10c.png",
+          "generatedSheetSha256": "d6b4e02ad10c22c692c0eeb87344d74d5ff8e522addeed84dd31e55de993b3f0",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Emberwarden4 preserves authored firelion stage with black red mane, gold armor and ember gems; Fengyra1 retains juvenile phoenix crest, shortwings and young flame-tail design. Both LEFT three-quarter battle silhouettes, complete and contained. Native1536x1024 RGBA QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "d6b4e02ad10c22c692c0eeb87344d74d5ff8e522addeed84dd31e55de993b3f0",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Emberwarden_Stage04",
+                "passed": true,
+                "transparentFraction": 0.642701,
+                "exactTransparentFraction": 0.602208,
+                "visibleBounds": [
+                  56,
+                  178,
+                  735,
+                  860
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Fengyra_Stage01",
+                "passed": true,
+                "transparentFraction": 0.713598,
+                "exactTransparentFraction": 0.661246,
+                "visibleBounds": [
+                  112,
+                  207,
+                  686,
+                  845
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-020",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19843,14 +20063,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-020.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-020.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-020-21b3d7dc7793.png",
+          "generatedSheetSha256": "21b3d7dc77930839df2db3b1cdc473704200908e92087fec6384cce3e1c8704f",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Flampio3 preserves orange firefox with dark armoredback and firetail; Frosthind5 retains final bluewhite stag, enormous ice antlers, crystal mantle and frost ribbons. Both LEFT three-quarter silhouettes, all native detail retained. Integerpacking only; rawhash/offset/pixelidentity receipt packing/batch-001/master-01-tile-020/553fa43cffc9/receipt.json. Unchanged RGBA QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "21b3d7dc77930839df2db3b1cdc473704200908e92087fec6384cce3e1c8704f",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Flampio_Stage03",
+                "passed": true,
+                "transparentFraction": 0.714104,
+                "exactTransparentFraction": 0.714104,
+                "visibleBounds": [
+                  53,
+                  217,
+                  713,
+                  806
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Frosthind_Stage05",
+                "passed": true,
+                "transparentFraction": 0.571185,
+                "exactTransparentFraction": 0.571185,
+                "visibleBounds": [
+                  45,
+                  180,
+                  724,
+                  843
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-021",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19862,14 +20126,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-021.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-021.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-021-0649717f7844.png",
+          "generatedSheetSha256": "0649717f78440c253bd8c6065e549a1e21a201817a35450d1191954a318a1fd5",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Abysswarden3 preserves coral crown, blue pearl shell and broad turtlefeet; Aerogryph5 final gryphon preserves star halo, wingcrest, bluegold armor and talons. Both LEFT three-quarter battle silhouettes, complete. Integerpacking offsets and exactpixel proof in packing/batch-001/master-01-tile-021/9ef1fe4da32a/receipt.json; native alpha/padding QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "0649717f78440c253bd8c6065e549a1e21a201817a35450d1191954a318a1fd5",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Abysswarden_Stage03",
+                "passed": true,
+                "transparentFraction": 0.62139,
+                "exactTransparentFraction": 0.62139,
+                "visibleBounds": [
+                  44,
+                  179,
+                  725,
+                  844
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Aerogryph_Stage05",
+                "passed": true,
+                "transparentFraction": 0.628287,
+                "exactTransparentFraction": 0.628287,
+                "visibleBounds": [
+                  39,
+                  190,
+                  729,
+                  833
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-022",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19881,14 +20189,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-022.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-022.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-022-657c6a9553c8.png",
+          "generatedSheetSha256": "657c6a9553c8df9fed6cf1d2747d3226633a800c95acd5b496662d77bb08b0fb",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Aquafin2 retains juvenile blue white waterdragon stage with fincrest, gold branches and water tail; Auram4 retains mature whitegold ram, huge curled horns, beard, sun armor and halo. Both turned LEFT with natural three-quarter bodies and complete silhouettes. Native1536x1024 RGBA QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "657c6a9553c8df9fed6cf1d2747d3226633a800c95acd5b496662d77bb08b0fb",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Aquafin_Stage02",
+                "passed": true,
+                "transparentFraction": 0.69563,
+                "exactTransparentFraction": 0.490757,
+                "visibleBounds": [
+                  55,
+                  194,
+                  720,
+                  828
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Auram_Stage04",
+                "passed": true,
+                "transparentFraction": 0.679312,
+                "exactTransparentFraction": 0.50326,
+                "visibleBounds": [
+                  55,
+                  183,
+                  730,
+                  827
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-023",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19900,14 +20252,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-023.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-023.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-023-1333816964a7.png",
+          "generatedSheetSha256": "1333816964a74ff454c8dc0d5924774057cdccc2adb3268d28bacd7e35a95720",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex",
+            "notes": "Aurapaca1 preserves youthful whitegold wool alpaca, simple saddle/bow and halo with no invented wings. Barkskip3 preserves bipedal antlered forest squirrel, emeralds, acornarmor and leafytail. Both LEFT three-quarter combat poses and all native stage anatomy retained. Exact RGBA padding/mapping QA passes.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "1333816964a74ff454c8dc0d5924774057cdccc2adb3268d28bacd7e35a95720",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Aurapaca_Stage01",
+                "passed": true,
+                "transparentFraction": 0.688104,
+                "exactTransparentFraction": 0.658962,
+                "visibleBounds": [
+                  126,
+                  124,
+                  663,
+                  888
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Barkskip_Stage03",
+                "passed": true,
+                "transparentFraction": 0.619648,
+                "exactTransparentFraction": 0.56695,
+                "visibleBounds": [
+                  56,
+                  152,
+                  721,
+                  881
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-024",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19919,14 +20315,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-024.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-024.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-024-408ac32d8b74.png",
+          "generatedSheetSha256": "408ac32d8b74ded28755a01bae901af5f7bb7d20211af538967e77b7d4a49dcb",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Bramblekin final stage retains full branching leafy antlers, dangling emeralds, brown-white coat, four gold hooves and leaf tail; Broncalf adolescent retains curved flame horns, brown lava-cracked body, gold-black armor and flame tail. Both compared against mapped original cells, complete LEFT three-quarter forms. Alpha-composited gray preview confirms clean cutout gaps. Integer centering only preserves all native pixels and repairs retained-alpha padding; receipt retained.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "408ac32d8b74ded28755a01bae901af5f7bb7d20211af538967e77b7d4a49dcb",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Bramblekin_Stage05",
+                "passed": true,
+                "transparentFraction": 0.607931,
+                "exactTransparentFraction": 0.607931,
+                "visibleBounds": [
+                  61,
+                  202,
+                  708,
+                  822
+                ],
+                "paddingBounds": [
+                  58,
+                  201,
+                  710,
+                  822
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Broncalf_Stage02",
+                "passed": true,
+                "transparentFraction": 0.697327,
+                "exactTransparentFraction": 0.697327,
+                "visibleBounds": [
+                  78,
+                  234,
+                  692,
+                  790
+                ],
+                "paddingBounds": [
+                  74,
+                  234,
+                  693,
+                  790
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-025",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19938,14 +20390,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-025.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-025.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-025-22c51379148c.png",
+          "generatedSheetSha256": "22c51379148c56d4a610990d911a32e68127d565d2348a303a7d87e74e617c95",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Bronzeling stage4 retains long dark curved beak, gold-blue feather crest, white-brown feathers, turquoise eye, two taloned legs and narrow wind ribbons. Cindrake stage1 retains small red-white fox-dragon proportions, large ears, two little gold wings, gold ornaments and curled flame tail. Both compared against exact mapped source cells; complete LEFT three-quarter. Alpha-composited gray preview confirms cutout transparency; lossless native packing and QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "22c51379148c56d4a610990d911a32e68127d565d2348a303a7d87e74e617c95",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Bronzeling_Stage04",
+                "passed": true,
+                "transparentFraction": 0.684289,
+                "exactTransparentFraction": 0.684289,
+                "visibleBounds": [
+                  33,
+                  205,
+                  734,
+                  819
+                ],
+                "paddingBounds": [
+                  33,
+                  205,
+                  734,
+                  819
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Cindrake_Stage01",
+                "passed": true,
+                "transparentFraction": 0.746334,
+                "exactTransparentFraction": 0.746334,
+                "visibleBounds": [
+                  83,
+                  242,
+                  684,
+                  782
+                ],
+                "paddingBounds": [
+                  83,
+                  241,
+                  684,
+                  782
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-026",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19957,14 +20465,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-026.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-026.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-026-6039f4f93df7.png",
+          "generatedSheetSha256": "6039f4f93df768f3f64b94d0f7954b8c998afa8bec52225242165ffd17d930a2",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Coilfin stage3 navy-white-gold long curled aquatic serpent with gold-blue crest and orange eye; Dawnwarden stage5 white-gold solar lion, sun crown/halo, huge gold mane, elaborate armor, four paws and feather-tail. Both compared against exact originals; complete LEFT three-quarter shapes, retained anatomy/stage details. Gray alpha composite confirms transparent gaps; native1536x1024 padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "6039f4f93df768f3f64b94d0f7954b8c998afa8bec52225242165ffd17d930a2",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Coilfin_Stage03",
+                "passed": true,
+                "transparentFraction": 0.705718,
+                "exactTransparentFraction": 0.589455,
+                "visibleBounds": [
+                  50,
+                  216,
+                  713,
+                  799
+                ],
+                "paddingBounds": [
+                  49,
+                  216,
+                  714,
+                  800
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Dawnwarden_Stage05",
+                "passed": true,
+                "transparentFraction": 0.667974,
+                "exactTransparentFraction": 0.619888,
+                "visibleBounds": [
+                  61,
+                  181,
+                  720,
+                  834
+                ],
+                "paddingBounds": [
+                  61,
+                  180,
+                  721,
+                  834
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-027",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19976,14 +20540,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-027.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-027.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-027-08a54c78981d.png",
+          "generatedSheetSha256": "08a54c78981d3628f5497aced4150047107eec8cb92eafb70c3bfa28e2712af9",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Dayfoal stage2 white-gold winged young equine retains forehead gold jewel, halo star, wing details, four hooves and pastel-white tail. Duskmink stage4 retains low elongated dark mink body, four paws, violet gems, silver ornate armor and large purple spectral tail. Original identities/maturity compared, complete LEFT three-quarter forms. Alpha composite cutouts and native padding QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "08a54c78981d3628f5497aced4150047107eec8cb92eafb70c3bfa28e2712af9",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Dayfoal_Stage02",
+                "passed": true,
+                "transparentFraction": 0.705672,
+                "exactTransparentFraction": 0.632572,
+                "visibleBounds": [
+                  70,
+                  169,
+                  698,
+                  842
+                ],
+                "paddingBounds": [
+                  69,
+                  167,
+                  698,
+                  842
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Duskmink_Stage04",
+                "passed": true,
+                "transparentFraction": 0.671237,
+                "exactTransparentFraction": 0.646581,
+                "visibleBounds": [
+                  48,
+                  257,
+                  719,
+                  789
+                ],
+                "paddingBounds": [
+                  48,
+                  256,
+                  719,
+                  789
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-028",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -19995,14 +20615,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-028.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-028.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-028-3586a5ee4dce.png",
+          "generatedSheetSha256": "3586a5ee4dce83ba31eeb4c98e19281817b70f1d561110b12814be491d008104",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Duskwarden stage1 retains purple-white baby fox proportions, large ears, violet gems, gold armor and curled fluffy tail. Emberlyn stage3 retains mature orange-cream lynx, enormous ear tufts, volcanic gold-black armor and orange fiery tail. Both mapped originals compared, complete LEFT three-quarter body/head and correct cell mapping; gray alpha composite confirms cutout background; native QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "3586a5ee4dce83ba31eeb4c98e19281817b70f1d561110b12814be491d008104",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Duskwarden_Stage01",
+                "passed": true,
+                "transparentFraction": 0.655566,
+                "exactTransparentFraction": 0.60073,
+                "visibleBounds": [
+                  81,
+                  185,
+                  727,
+                  875
+                ],
+                "paddingBounds": [
+                  81,
+                  184,
+                  727,
+                  875
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Emberlyn_Stage03",
+                "passed": true,
+                "transparentFraction": 0.612728,
+                "exactTransparentFraction": 0.55466,
+                "visibleBounds": [
+                  49,
+                  146,
+                  721,
+                  890
+                ],
+                "paddingBounds": [
+                  49,
+                  146,
+                  721,
+                  890
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-029",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -20014,10 +20690,66 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-029.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-029.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-029-a81f40ef10e0.png",
+          "generatedSheetSha256": "a81f40ef10e0589b1e88748242a81fc9bde5ab8f54b8c7a23ea1c6b80ad72dc1",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared Emberwarden final stage royal red-white fire lion with black-red lava mane, crown, red jewels, gold armor, four paws and flame tail; Fengyra stage2 red-white-gold phoenix with curled crest, gold red ornaments, two taloned feet and ornate feather tail against exact original cells. Both full LEFT three-quarter silhouettes retain stage maturity and all original anatomy. Native integer translation only repairs margins; gray alpha preview confirms transparent cutouts and native QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "a81f40ef10e0589b1e88748242a81fc9bde5ab8f54b8c7a23ea1c6b80ad72dc1",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Emberwarden_Stage05",
+                "passed": true,
+                "transparentFraction": 0.612141,
+                "exactTransparentFraction": 0.612141,
+                "visibleBounds": [
+                  51,
+                  151,
+                  717,
+                  873
+                ],
+                "paddingBounds": [
+                  51,
+                  151,
+                  717,
+                  873
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Fengyra_Stage02",
+                "passed": true,
+                "transparentFraction": 0.626188,
+                "exactTransparentFraction": 0.626188,
+                "visibleBounds": [
+                  51,
+                  163,
+                  716,
+                  860
+                ],
+                "paddingBounds": [
+                  51,
+                  163,
+                  716,
+                  860
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-030",
@@ -20040,7 +20772,7 @@
         },
         {
           "id": "master-01-tile-031",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -20052,14 +20784,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-031.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-031.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-031-7ca145bfbf59.png",
+          "generatedSheetSha256": "7ca145bfbf5913628a0db001138d93c8f7225720d2e85b47f5f5c4ccc2a08d76",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Abysswarden stage4 retains blue-white turtle anatomy, coral crown, pearl jewelry, blue gold wave shell and four stout feet. Aerogryph stage1 retains small blue-white gryphon hatchling proportions, crest, gold forehead/chest gems, feather wings, four little feet and wind tail. Both original cells compared, complete LEFT three-quarter and correct stages. Gray alpha composite confirms transparency; native padding dimensions mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "7ca145bfbf5913628a0db001138d93c8f7225720d2e85b47f5f5c4ccc2a08d76",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Abysswarden_Stage04",
+                "passed": true,
+                "transparentFraction": 0.595024,
+                "exactTransparentFraction": 0.553502,
+                "visibleBounds": [
+                  49,
+                  170,
+                  722,
+                  847
+                ],
+                "paddingBounds": [
+                  48,
+                  170,
+                  722,
+                  847
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Aerogryph_Stage01",
+                "passed": true,
+                "transparentFraction": 0.751945,
+                "exactTransparentFraction": 0.718569,
+                "visibleBounds": [
+                  44,
+                  281,
+                  719,
+                  774
+                ],
+                "paddingBounds": [
+                  43,
+                  281,
+                  719,
+                  774
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-032",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -20071,10 +20859,66 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-01-tile-032.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-01-tile-032.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-01-tile-032-55f3a0208cca.png",
+          "generatedSheetSha256": "55f3a0208cca3f2c275458531f27f4d2638cf73e48185167ef3b3bb29d49a075",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Aquafin stage3 white-blue aquatic dragon retains tall gold-edged fin crest, blue forehead/chest gems, four paws and flowing water tail. Auram final stage retains giant curled gold horns, white wool, solar medallion, gold ornaments, four golden hooves and fluffy tail with thin halo ribbons. Both exact original identities/stages compared, full LEFT three-quarter anatomy. Gray alpha preview and native padding mapping QA pass.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "55f3a0208cca3f2c275458531f27f4d2638cf73e48185167ef3b3bb29d49a075",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Aquafin_Stage03",
+                "passed": true,
+                "transparentFraction": 0.62811,
+                "exactTransparentFraction": 0.525546,
+                "visibleBounds": [
+                  52,
+                  186,
+                  719,
+                  835
+                ],
+                "paddingBounds": [
+                  52,
+                  186,
+                  719,
+                  835
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Auram_Stage05",
+                "passed": true,
+                "transparentFraction": 0.630407,
+                "exactTransparentFraction": 0.557858,
+                "visibleBounds": [
+                  48,
+                  243,
+                  729,
+                  798
+                ],
+                "paddingBounds": [
+                  46,
+                  241,
+                  732,
+                  799
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-01-tile-033",

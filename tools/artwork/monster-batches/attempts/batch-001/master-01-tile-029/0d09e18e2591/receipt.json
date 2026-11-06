@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-029",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-2606adc4-a286-4801-ae08-0eaeedf0e1db.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-029/0d09e18e2591/sheet.png",
+  "sheetSha256": "0d09e18e2591da4d39f8411d11c84c3bb1e61211583133b8c45ae3a677ca2ca4",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "0d09e18e2591da4d39f8411d11c84c3bb1e61211583133b8c45ae3a677ca2ca4",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Emberwarden_Stage05",
+        "passed": false,
+        "transparentFraction": 0.612141,
+        "exactTransparentFraction": 0.571796,
+        "visibleBounds": [
+          86,
+          145,
+          752,
+          867
+        ],
+        "paddingBounds": [
+          86,
+          145,
+          752,
+          867
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Fengyra_Stage02",
+        "passed": true,
+        "transparentFraction": 0.626188,
+        "exactTransparentFraction": 0.566579,
+        "visibleBounds": [
+          54,
+          165,
+          719,
+          862
+        ],
+        "paddingBounds": [
+          54,
+          165,
+          719,
+          862
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Emberwarden_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-029/0d09e18e2591/prompt.txt",
+  "promptSha256": "2d38bebdd1bbcd85682e212bf7402b27a6ba30d531603e74a4b31aefc254e840"
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-028",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-97cb30cf-3a26-4fd4-8f05-90c4fb405b92.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-028/3586a5ee4dce/sheet.png",
+  "sheetSha256": "3586a5ee4dce83ba31eeb4c98e19281817b70f1d561110b12814be491d008104",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "3586a5ee4dce83ba31eeb4c98e19281817b70f1d561110b12814be491d008104",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Duskwarden_Stage01",
+        "passed": true,
+        "transparentFraction": 0.655566,
+        "exactTransparentFraction": 0.60073,
+        "visibleBounds": [
+          81,
+          185,
+          727,
+          875
+        ],
+        "paddingBounds": [
+          81,
+          184,
+          727,
+          875
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Emberlyn_Stage03",
+        "passed": true,
+        "transparentFraction": 0.612728,
+        "exactTransparentFraction": 0.55466,
+        "visibleBounds": [
+          49,
+          146,
+          721,
+          890
+        ],
+        "paddingBounds": [
+          49,
+          146,
+          721,
+          890
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-028/3586a5ee4dce/prompt.txt",
+  "promptSha256": "a0b0792156726438ce5557eaf38765bb997bd74223a1b943b7584bf6234f1420"
+}

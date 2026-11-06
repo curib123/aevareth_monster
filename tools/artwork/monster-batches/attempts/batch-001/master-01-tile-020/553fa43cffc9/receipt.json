@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-020",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-020-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-020/553fa43cffc9/sheet.png",
+  "sheetSha256": "553fa43cffc97e9185111df69a6b0ff77d7c59c2491b6aa44a87233c83de40b5",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "553fa43cffc97e9185111df69a6b0ff77d7c59c2491b6aa44a87233c83de40b5",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Flampio_Stage03",
+        "passed": true,
+        "transparentFraction": 0.714104,
+        "exactTransparentFraction": 0.667393,
+        "visibleBounds": [
+          67,
+          225,
+          727,
+          814
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Frosthind_Stage05",
+        "passed": false,
+        "transparentFraction": 0.571185,
+        "exactTransparentFraction": 0.411839,
+        "visibleBounds": [
+          23,
+          162,
+          702,
+          825
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Frosthind_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-020/553fa43cffc9/prompt.txt",
+  "promptSha256": "09425ed3a4328b02994b44608b3cdc254199e58dbdfd96f2dbca053b8f49ec16"
+}

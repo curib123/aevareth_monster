@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-017",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-017-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-017/077bc5f2e86a/sheet.png",
+  "sheetSha256": "077bc5f2e86ab894faae8f69323490a177b095f9a601fe6aed07ac4099f5878a",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "077bc5f2e86ab894faae8f69323490a177b095f9a601fe6aed07ac4099f5878a",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Dayfoal_Stage01",
+        "passed": true,
+        "transparentFraction": 0.778159,
+        "exactTransparentFraction": 0.747275,
+        "visibleBounds": [
+          109,
+          204,
+          689,
+          788
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Duskmink_Stage03",
+        "passed": true,
+        "transparentFraction": 0.733906,
+        "exactTransparentFraction": 0.707222,
+        "visibleBounds": [
+          42,
+          284,
+          720,
+          762
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-017/077bc5f2e86a/prompt.txt",
+  "promptSha256": "94021d07110f51bd7e8f59075089803afabcce06f424224c22aa7277cde357cc"
+}

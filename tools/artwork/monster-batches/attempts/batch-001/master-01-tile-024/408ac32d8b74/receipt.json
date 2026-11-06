@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-024",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\packing\\batch-001\\master-01-tile-024\\69511978cc98\\sheet.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-024/408ac32d8b74/sheet.png",
+  "sheetSha256": "408ac32d8b74ded28755a01bae901af5f7bb7d20211af538967e77b7d4a49dcb",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "408ac32d8b74ded28755a01bae901af5f7bb7d20211af538967e77b7d4a49dcb",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bramblekin_Stage05",
+        "passed": true,
+        "transparentFraction": 0.607931,
+        "exactTransparentFraction": 0.607931,
+        "visibleBounds": [
+          61,
+          202,
+          708,
+          822
+        ],
+        "paddingBounds": [
+          58,
+          201,
+          710,
+          822
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Broncalf_Stage02",
+        "passed": true,
+        "transparentFraction": 0.697327,
+        "exactTransparentFraction": 0.697327,
+        "visibleBounds": [
+          78,
+          234,
+          692,
+          790
+        ],
+        "paddingBounds": [
+          74,
+          234,
+          693,
+          790
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-024/408ac32d8b74/prompt.txt",
+  "promptSha256": "cfe9b4c6fa82b10e8becc62a079c2a4867f9917bd96bc403f6c05fb3d0307e1a"
+}

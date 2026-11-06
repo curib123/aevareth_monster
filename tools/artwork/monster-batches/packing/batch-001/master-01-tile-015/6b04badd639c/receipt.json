@@ -1,0 +1,25 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-015/6b04badd639c/raw.png",
+  "sourceSheetSha256": "6b04badd639c7343221ddb14925d0dae9865fd0b2168de995f2f6131c3dcf535",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-015",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Bronzeling_Stage03",
+      "sourceBounds": [
+        44,
+        160,
+        717,
+        856
+      ],
+      "offsetX": 3,
+      "offsetY": 4,
+      "bodySha256": "537192ef5b04ac2c0b297ceb6971b73999f68de6b4d4b3723cea2a9de72a254b",
+      "nativePixelsVerified": true
+    }
+  ],
+  "error": "Native artwork cannot fit required padding without resizing: Cindrake_Stage05"
+}

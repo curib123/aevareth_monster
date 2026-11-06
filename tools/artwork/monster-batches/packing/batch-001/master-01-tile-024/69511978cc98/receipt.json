@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-024/69511978cc98/raw.png",
+  "sourceSheetSha256": "69511978cc98607f80d1a238ad747708961887b19fbce11d6f745a78fb8d6031",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-024",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Bramblekin_Stage05",
+      "sourceBounds": [
+        85,
+        189,
+        737,
+        810
+      ],
+      "offsetX": -27,
+      "offsetY": 12,
+      "bodySha256": "255171c1173871e53b60aee4f394ce0a4a092177f3aa7b76237b09006d1ea243",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Broncalf_Stage02",
+      "sourceBounds": [
+        67,
+        248,
+        686,
+        804
+      ],
+      "offsetX": 7,
+      "offsetY": -14,
+      "bodySha256": "aa8cc4798c5723fc56608f76b1458169c6ac3c910beea093a3a1d9d38462663f",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-024/69511978cc98/sheet.png",
+  "normalizedSheetSha256": "408ac32d8b74ded28755a01bae901af5f7bb7d20211af538967e77b7d4a49dcb",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "408ac32d8b74ded28755a01bae901af5f7bb7d20211af538967e77b7d4a49dcb",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bramblekin_Stage05",
+        "passed": true,
+        "transparentFraction": 0.607931,
+        "exactTransparentFraction": 0.607931,
+        "visibleBounds": [
+          61,
+          202,
+          708,
+          822
+        ],
+        "paddingBounds": [
+          58,
+          201,
+          710,
+          822
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Broncalf_Stage02",
+        "passed": true,
+        "transparentFraction": 0.697327,
+        "exactTransparentFraction": 0.697327,
+        "visibleBounds": [
+          78,
+          234,
+          692,
+          790
+        ],
+        "paddingBounds": [
+          74,
+          234,
+          693,
+          790
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

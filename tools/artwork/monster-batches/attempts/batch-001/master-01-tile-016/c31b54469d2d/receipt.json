@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-016",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-016-v2\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-016/c31b54469d2d/sheet.png",
+  "sheetSha256": "c31b54469d2dfcd8030641539e2c7163af1a97664387030686b2017e7e27885c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "c31b54469d2dfcd8030641539e2c7163af1a97664387030686b2017e7e27885c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Coilfin_Stage02",
+        "passed": true,
+        "transparentFraction": 0.817982,
+        "exactTransparentFraction": 0.774283,
+        "visibleBounds": [
+          110,
+          260,
+          663,
+          748
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Dawnwarden_Stage04",
+        "passed": true,
+        "transparentFraction": 0.740298,
+        "exactTransparentFraction": 0.712065,
+        "visibleBounds": [
+          73,
+          208,
+          660,
+          772
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-016/c31b54469d2d/prompt.txt",
+  "promptSha256": "96ebe6e18d9def6e2416cdea00a061738f7ff99169beca9aec6da24bac18bc7e"
+}

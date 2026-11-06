@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-025/569d8525ade8/raw.png",
+  "sourceSheetSha256": "569d8525ade81ea93d9abea4868c44a8d725d4f798aa76d589a615d97d1e47bc",
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-025",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Bronzeling_Stage04",
+      "sourceBounds": [
+        56,
+        201,
+        757,
+        815
+      ],
+      "offsetX": -23,
+      "offsetY": 4,
+      "bodySha256": "22488e66cd223fb9acfbef9f9720840760c5cd0ff7f020781b05c20f2bf6011e",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Cindrake_Stage01",
+      "sourceBounds": [
+        125,
+        261,
+        726,
+        802
+      ],
+      "offsetX": -42,
+      "offsetY": -20,
+      "bodySha256": "69e3ce3d0b3ebb7d287cafb85c36c158cc4096b60e6ca2717eb02f18eca03694",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-001/master-01-tile-025/569d8525ade8/sheet.png",
+  "normalizedSheetSha256": "22c51379148c56d4a610990d911a32e68127d565d2348a303a7d87e74e617c95",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "22c51379148c56d4a610990d911a32e68127d565d2348a303a7d87e74e617c95",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bronzeling_Stage04",
+        "passed": true,
+        "transparentFraction": 0.684289,
+        "exactTransparentFraction": 0.684289,
+        "visibleBounds": [
+          33,
+          205,
+          734,
+          819
+        ],
+        "paddingBounds": [
+          33,
+          205,
+          734,
+          819
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Cindrake_Stage01",
+        "passed": true,
+        "transparentFraction": 0.746334,
+        "exactTransparentFraction": 0.746334,
+        "visibleBounds": [
+          83,
+          242,
+          684,
+          782
+        ],
+        "paddingBounds": [
+          83,
+          241,
+          684,
+          782
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

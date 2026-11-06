@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-025",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-025-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-025/569d8525ade8/sheet.png",
+  "sheetSha256": "569d8525ade81ea93d9abea4868c44a8d725d4f798aa76d589a615d97d1e47bc",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "569d8525ade81ea93d9abea4868c44a8d725d4f798aa76d589a615d97d1e47bc",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Bronzeling_Stage04",
+        "passed": false,
+        "transparentFraction": 0.684289,
+        "exactTransparentFraction": 0.587083,
+        "visibleBounds": [
+          56,
+          201,
+          757,
+          815
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Cindrake_Stage01",
+        "passed": true,
+        "transparentFraction": 0.746334,
+        "exactTransparentFraction": 0.709479,
+        "visibleBounds": [
+          125,
+          262,
+          726,
+          802
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Bronzeling_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-025/569d8525ade8/prompt.txt",
+  "promptSha256": "6e1fe1d608c4da9d1abdb1947785ad0ac047d0ae439a9b9199396b9bf1f27d64"
+}

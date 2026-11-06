@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-032",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-233c9978-5abb-4f9f-9fc1-e3da73762c35.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-032/55f3a0208cca/sheet.png",
+  "sheetSha256": "55f3a0208cca3f2c275458531f27f4d2638cf73e48185167ef3b3bb29d49a075",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "55f3a0208cca3f2c275458531f27f4d2638cf73e48185167ef3b3bb29d49a075",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aquafin_Stage03",
+        "passed": true,
+        "transparentFraction": 0.62811,
+        "exactTransparentFraction": 0.525546,
+        "visibleBounds": [
+          52,
+          186,
+          719,
+          835
+        ],
+        "paddingBounds": [
+          52,
+          186,
+          719,
+          835
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Auram_Stage05",
+        "passed": true,
+        "transparentFraction": 0.630407,
+        "exactTransparentFraction": 0.557858,
+        "visibleBounds": [
+          48,
+          243,
+          729,
+          798
+        ],
+        "paddingBounds": [
+          46,
+          241,
+          732,
+          799
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-032/55f3a0208cca/prompt.txt",
+  "promptSha256": "87447271bcf18c77bf98fb64259b47b53a8c2d5ddda86d7db362e3730003a5a7"
+}

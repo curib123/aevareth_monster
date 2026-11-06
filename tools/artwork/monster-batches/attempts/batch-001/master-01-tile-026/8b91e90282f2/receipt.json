@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-026",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-026-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-026/8b91e90282f2/sheet.png",
+  "sheetSha256": "8b91e90282f2b727ba839f5c7784e242fd935a1a6516c9ed86faf730d90b7552",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "8b91e90282f2b727ba839f5c7784e242fd935a1a6516c9ed86faf730d90b7552",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Coilfin_Stage03",
+        "passed": true,
+        "transparentFraction": 0.738485,
+        "exactTransparentFraction": 0.673078,
+        "visibleBounds": [
+          96,
+          230,
+          700,
+          807
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Dawnwarden_Stage05",
+        "passed": false,
+        "transparentFraction": 0.650574,
+        "exactTransparentFraction": 0.607246,
+        "visibleBounds": [
+          21,
+          187,
+          726,
+          833
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Dawnwarden_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-026/8b91e90282f2/prompt.txt",
+  "promptSha256": "950293bf11129c93aed093a69de0da093c060248ec2275de35d4d008ca496a56"
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-031",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee5-f790-7b13-ad4a-212fb31114e0\\exec-d780a298-f60b-4610-a27d-cc050da81f0f.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-031/7ca145bfbf59/sheet.png",
+  "sheetSha256": "7ca145bfbf5913628a0db001138d93c8f7225720d2e85b47f5f5c4ccc2a08d76",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "7ca145bfbf5913628a0db001138d93c8f7225720d2e85b47f5f5c4ccc2a08d76",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Abysswarden_Stage04",
+        "passed": true,
+        "transparentFraction": 0.595024,
+        "exactTransparentFraction": 0.553502,
+        "visibleBounds": [
+          49,
+          170,
+          722,
+          847
+        ],
+        "paddingBounds": [
+          48,
+          170,
+          722,
+          847
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Aerogryph_Stage01",
+        "passed": true,
+        "transparentFraction": 0.751945,
+        "exactTransparentFraction": 0.718569,
+        "visibleBounds": [
+          44,
+          281,
+          719,
+          774
+        ],
+        "paddingBounds": [
+          43,
+          281,
+          719,
+          774
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-031/7ca145bfbf59/prompt.txt",
+  "promptSha256": "71247f1284162973e449c17803ad1c2afac8d8e44d54b5b5af0642c29c8e4372"
+}

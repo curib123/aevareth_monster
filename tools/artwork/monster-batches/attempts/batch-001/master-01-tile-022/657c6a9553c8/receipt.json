@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-001",
+  "sheetId": "master-01-tile-022",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\attempts\\master-01-tile-022-v1\\generated.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-022/657c6a9553c8/sheet.png",
+  "sheetSha256": "657c6a9553c8df9fed6cf1d2747d3226633a800c95acd5b496662d77bb08b0fb",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "657c6a9553c8df9fed6cf1d2747d3226633a800c95acd5b496662d77bb08b0fb",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Aquafin_Stage02",
+        "passed": true,
+        "transparentFraction": 0.69563,
+        "exactTransparentFraction": 0.490757,
+        "visibleBounds": [
+          55,
+          194,
+          720,
+          828
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Auram_Stage04",
+        "passed": true,
+        "transparentFraction": 0.679312,
+        "exactTransparentFraction": 0.50326,
+        "visibleBounds": [
+          55,
+          183,
+          730,
+          827
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-001/master-01-tile-022/657c6a9553c8/prompt.txt",
+  "promptSha256": "b5ecfadc40460269bca5199053eb04576601d43a9f9799969164b88e9e3b7cb6"
+}
