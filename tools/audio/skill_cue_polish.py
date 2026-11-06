@@ -3,6 +3,10 @@
 Keep the source Foley character, then reinforce brief launch/contact cues in the
 midrange that a phone speaker can reproduce. Each score owns its own resonators;
 charge and persistent-status cues pass through unchanged. Stdlib only.
+
+Impact finishing uses a forward transient, a short material body and quiet
+early reflections. The direct hit stays centred in stereo and survives mono
+fold-down. All of this is rendered offline into the existing cue assets.
 """
 import math
 import random
@@ -36,6 +40,8 @@ def polish(samples, rate, skill, phase):
 
 
 def _finish(samples, rate, skill, phase, channel):
+    if phase in ('impact', 'block'):
+        return _finish_contact(samples, rate, skill, phase, channel)
     modes, upper, sweep, strength, seed = PROFILES[skill]
     count = len(samples)
     duration = count / rate
@@ -69,29 +75,6 @@ def _finish(samples, rate, skill, phase, channel):
                 body = sum(.22 * math.sin(math.tau * f * t) * math.exp(-t * 10)
                            for f in (523.25, 659.25, 784))
 
-        elif phase in ('impact', 'block'):
-            # The block's higher, faster resonance distinguishes defence from damage.
-            pitch = 1.65 if phase == 'block' else 1.0
-            decay = 26 if phase == 'block' else (13 if skill == 'verdant-surge' else 22)
-            body = sum(weight * math.sin(math.tau * f * pitch * t) * math.exp(-t * decay)
-                       for f, weight in zip(modes, (.52, .28)))
-            body += .25 * math.sin(math.tau * upper * pitch * t) * math.exp(-t * 72)
-            body += grain * (.8 if phase == 'impact' else .45) * math.exp(-t * 85)
-            if skill == 'grove-focus':
-                # Support confirmation has a soft chord instead of a damage crack.
-                body = sum(.28 * math.sin(math.tau * f * t) * math.exp(-t * 11)
-                           for f in (261.63, 523.25, 784))
-            elif skill == 'thornbind':
-                for start in (.027, .061):
-                    age = t - start
-                    if age >= 0:
-                        body += .2 * math.sin(math.tau * upper * age) * math.exp(-age * 95)
-            elif skill == 'pressure-needle':
-                # A compact pressure pop and rising droplets; no woody overtone stack.
-                body = .52 * math.sin(math.tau * (205 * t - 90 * t * t)) * math.exp(-t * decay)
-                body += grain * .9 * math.exp(-t * 37)
-                body += .16 * math.sin(math.tau * (1100 * t + 2400 * t * t)) * math.exp(-t * 48)
-
         if phase == 'recovery':
             # Leave the falling leaves/chimes/drop texture, clearing space for the next cue.
             value = original * (.92 - .28 * min(1, t / duration))
@@ -110,3 +93,104 @@ def _finish(samples, rate, skill, phase, channel):
     assert result[0] == result[-1] == 0
     assert all(math.isfinite(value) for value in result)
     return result
+
+
+# Body frequency/decay, noise strength and reflection gain. The lower modes
+# have audible harmonics rather than relying on sub-bass on a phone speaker.
+CONTACTS = {
+    'leaf-dart': (530, 38, .68, .065),
+    'vine-lash': (180, 23, .87, .10),
+    'grove-focus': (523.25, 10, .04, .12),
+    'root-aegis': (154, 17, .31, .09),
+    'thornbind': (285, 29, .75, .075),
+    'verdant-surge': (124, 12, .61, .13),
+    'seed-lance': (430, 32, .79, .08),
+    'pressure-needle': (235, 25, .72, .095),
+}
+
+
+def _finish_contact(samples, rate, skill, phase, channel):
+    """One contact, with material detail and a distinctly lighter guard response."""
+    peak = max(abs(value) for value in samples)
+    if peak <= 0 or not all(math.isfinite(value) for value in samples):
+        raise ValueError('The original score must be finite and audible.')
+    frequency, decay, texture, reflection = CONTACTS[skill]
+    blocked = phase == 'block'
+    support = skill in ('grove-focus', 'root-aegis')
+    if blocked:
+        frequency *= 1.78
+        decay *= 1.45
+        texture *= .52
+        reflection *= .6
+    rng = random.Random(PROFILES[skill][-1] + channel * 17 + (401 if blocked else 701))
+    low = bright = previous = highpass = 0.0
+    dc_filter = math.exp(-math.tau * 30 / rate)
+    count = len(samples)
+    result = []
+    contacts = []
+    for index, original in enumerate(samples):
+        t = index / rate
+        white = rng.uniform(-1, 1)
+        low += .045 * (white - low)
+        bright += .38 * (white - bright)
+        grain = bright - low
+        # Integrated, fast pitch relaxation gives a firm impact without a long
+        # descending game-tone sweep. Its upper modes carry the body on mobile.
+        cycles = frequency * (t + .13 * (1 - math.exp(-t * 70)) / 70)
+        body = (.55 * math.sin(math.tau * cycles) +
+                .27 * math.sin(math.tau * cycles * 2.03) +
+                .13 * math.sin(math.tau * cycles * 3.87)) * math.exp(-t * decay)
+        crack = (grain * .85 + (white - bright) * .15) * texture * math.exp(-t * 105)
+        detail = 0.0
+        if skill == 'grove-focus':
+            # Warm confirmation, with a gentle opening chord rather than damage.
+            chord = ((659.25, .4), (987.77, .2)) if blocked else ((523.25, .43), (659.25, .24), (784, .18))
+            body = sum(gain * math.sin(math.tau * hz * t) * math.exp(-t * (17 if blocked else 9))
+                       for hz, gain in chord)
+            crack = grain * .05 * math.exp(-t * 24)
+        elif skill == 'root-aegis':
+            # A single planted wooden lock followed by a quiet sap resonance.
+            detail = .11 * math.sin(math.tau * frequency * 4.31 * t) * math.exp(-t * 56)
+        elif skill in ('thornbind', 'seed-lance', 'verdant-surge'):
+            # Tiny irregular debris ticks remain part of one hit, not repeated hits.
+            starts = (.018, .043, .078) if skill != 'verdant-surge' else (.026, .061, .104)
+            for number, start in enumerate(starts):
+                age = t - start
+                if age >= 0:
+                    detail += (.12 / (number + 1) *
+                               math.sin(math.tau * frequency * (4.7 + number * 1.31) * age) *
+                               math.exp(-age * 94) * min(1, age / .001))
+        elif skill == 'pressure-needle':
+            # Broad water slap, followed by small rising drops instead of wood.
+            body = .55 * math.sin(math.tau * cycles) * math.exp(-t * decay)
+            body += grain * .62 * math.exp(-t * 28)
+            for start, hz in ((.027, 1090), (.063, 1570), (.106, 2130)):
+                age = t - start
+                if age >= 0:
+                    detail += .075 * math.sin(math.tau * (hz * age + 1800 * age * age)) * math.exp(-age * 65) * min(1, age / .002)
+        elif skill == 'leaf-dart':
+            detail = grain * .15 * math.exp(-t * 36) * (1 + .35 * math.sin(math.tau * 43 * t))
+        elif skill == 'vine-lash':
+            detail = grain * .28 * math.exp(-abs(t - .013) * 180)
+        attack = min(1, t / (.005 if support else .0009))
+        contact = (body + crack + detail) * attack
+        contacts.append(contact)
+        # Short, low-level room response adds size without washing out contact.
+        for delay, gain in ((.019, reflection), (.037, reflection * .55)):
+            offset = index - round(delay * rate)
+            if offset >= 0:
+                contact += contacts[offset] * gain
+        # Keep the original material but focus its tail behind the new contact.
+        tail_start = .035 if blocked else (.18 if support else .11)
+        tail = math.exp(-max(0, t - tail_start) * (12 if blocked else 3))
+        value = original * .58 * tail + contact * peak * (.72 if support else 1.05)
+        # Mild parallel saturation adds harmonics, not a louder peak ceiling.
+        value = .82 * value + .18 * peak * math.tanh(value / peak * 1.8)
+        highpass = dc_filter * (highpass + value - previous)
+        previous = value
+        terminal = max(0, min(1, index / (rate * .0008), (count - 1 - index) / (rate * .025)))
+        result.append(highpass * terminal)
+    weights = [max(0, min(1, i / (rate * .008), (count - 1 - i) / (rate * .025)))
+               for i in range(count)]
+    bias = sum(result) / sum(weights)
+    return [value - bias * weight for value, weight in zip(result, weights)]
