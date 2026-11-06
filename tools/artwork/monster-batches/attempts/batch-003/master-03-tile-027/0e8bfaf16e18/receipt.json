@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-027",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\packing\\batch-003\\master-03-tile-027\\2de2436517b0\\sheet.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-027/0e8bfaf16e18/sheet.png",
+  "sheetSha256": "0e8bfaf16e182b5d2d7710fa8e65e98d33708518fd630c41996bf4bb73e025df",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "0e8bfaf16e182b5d2d7710fa8e65e98d33708518fd630c41996bf4bb73e025df",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Selendra_Stage02",
+        "passed": true,
+        "transparentFraction": 0.713102,
+        "exactTransparentFraction": 0.713102,
+        "visibleBounds": [
+          80,
+          218,
+          688,
+          806
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Shadillo_Stage04",
+        "passed": true,
+        "transparentFraction": 0.724173,
+        "exactTransparentFraction": 0.724173,
+        "visibleBounds": [
+          40,
+          252,
+          727,
+          771
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-027/0e8bfaf16e18/prompt.txt",
+  "promptSha256": "229295125bfd9c7aac3271a278b85eb45f249d6e1271f9f64ae9d28323d21927"
+}

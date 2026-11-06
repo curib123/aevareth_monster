@@ -1,0 +1,11 @@
+{
+  "status": "rejected",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-003/master-03-tile-031/3e851e05a2e5/raw.png",
+  "sourceSheetSha256": "3e851e05a2e510f2a1300a8fdad2d5fae2a0a16796136db186cacadfa5012967",
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-031",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [],
+  "error": "Packing refuses content touching a source cell boundary; regenerate clipped or overlapping artwork: Noctyra_Stage04"
+}

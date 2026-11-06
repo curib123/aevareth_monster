@@ -1,0 +1,57 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-031",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-1710877e-c7ea-4f78-a2ad-9b440aae7ac9.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-031/3e851e05a2e5/sheet.png",
+  "sheetSha256": "3e851e05a2e510f2a1300a8fdad2d5fae2a0a16796136db186cacadfa5012967",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "3e851e05a2e510f2a1300a8fdad2d5fae2a0a16796136db186cacadfa5012967",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Noctyra_Stage04",
+        "passed": false,
+        "transparentFraction": 0.670952,
+        "exactTransparentFraction": 0.610071,
+        "visibleBounds": [
+          0,
+          0,
+          760,
+          1024
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Oakwarden_Stage01",
+        "passed": false,
+        "transparentFraction": 0.70157,
+        "exactTransparentFraction": 0.64795,
+        "visibleBounds": [
+          15,
+          0,
+          768,
+          1024
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Noctyra_Stage04: silhouette crosses or approaches a cell boundary",
+      "Oakwarden_Stage01: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-031/3e851e05a2e5/prompt.txt",
+  "promptSha256": "010371c5838890af7723b475c41c258352b8dedbfc2f43472a2445e1ed7d3d22"
+}

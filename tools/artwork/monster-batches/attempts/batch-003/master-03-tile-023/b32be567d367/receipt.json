@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-023",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-1ef84270-f970-466e-addc-82131f3171b5.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-023/b32be567d367/sheet.png",
+  "sheetSha256": "b32be567d3679ac681f2389ab4244cc777ae9b419f921bbbdbf794ab1ac473c8",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "b32be567d3679ac681f2389ab4244cc777ae9b419f921bbbdbf794ab1ac473c8",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Pyrekit_Stage01",
+        "passed": true,
+        "transparentFraction": 0.713422,
+        "exactTransparentFraction": 0.680433,
+        "visibleBounds": [
+          100,
+          224,
+          673,
+          815
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Quetzelle_Stage03",
+        "passed": true,
+        "transparentFraction": 0.656455,
+        "exactTransparentFraction": 0.589076,
+        "visibleBounds": [
+          62,
+          172,
+          695,
+          854
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-023/b32be567d367/prompt.txt",
+  "promptSha256": "53a63d5574814299228a746a4a3f81a2af74295b73a2a979753713e8cba80f25"
+}

@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-041",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\Desktop\\Curib App\\aevareth_monster\\tools\\artwork\\monster-batches\\packing\\batch-003\\master-03-tile-041\\137014bb832e\\sheet.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-041/cd6506018b4a/sheet.png",
+  "sheetSha256": "cd6506018b4adb8de4df9d99375396ae93b25a737656946aa351847c17f0069c",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "cd6506018b4adb8de4df9d99375396ae93b25a737656946aa351847c17f0069c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Noctyra_Stage05",
+        "passed": true,
+        "transparentFraction": 0.65264,
+        "exactTransparentFraction": 0.65264,
+        "visibleBounds": [
+          63,
+          216,
+          705,
+          813
+        ],
+        "paddingBounds": [
+          62,
+          210,
+          706,
+          813
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Oakwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.703587,
+        "exactTransparentFraction": 0.703587,
+        "visibleBounds": [
+          65,
+          172,
+          702,
+          851
+        ],
+        "paddingBounds": [
+          65,
+          172,
+          702,
+          851
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-041/cd6506018b4a/prompt.txt",
+  "promptSha256": "44d4af0f37f537964a375e0567c8c45016c1f1626b86da416956b2823f7d6e30"
+}

@@ -1,0 +1,54 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-027",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-3fcd2df5-7735-469e-964f-391f3c24314d.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-027/2de2436517b0/sheet.png",
+  "sheetSha256": "2de2436517b0dedba11566be8c0956303837e525fd3f210fcc7fb5ae319e40fe",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "2de2436517b0dedba11566be8c0956303837e525fd3f210fcc7fb5ae319e40fe",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Selendra_Stage02",
+        "passed": true,
+        "transparentFraction": 0.713102,
+        "exactTransparentFraction": 0.677316,
+        "visibleBounds": [
+          98,
+          223,
+          706,
+          811
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Shadillo_Stage04",
+        "passed": false,
+        "transparentFraction": 0.724173,
+        "exactTransparentFraction": 0.697795,
+        "visibleBounds": [
+          12,
+          268,
+          699,
+          787
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Shadillo_Stage04: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-027/2de2436517b0/prompt.txt",
+  "promptSha256": "229295125bfd9c7aac3271a278b85eb45f249d6e1271f9f64ae9d28323d21927"
+}

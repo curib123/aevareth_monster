@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-029",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-6b419ca7-1e42-42be-9ea3-8d6c43119b61.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-029/fc025cd387e2/sheet.png",
+  "sheetSha256": "fc025cd387e2ec9449ff9d29304e77331db11588d701c0abb516a39e2011755f",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "fc025cd387e2ec9449ff9d29304e77331db11588d701c0abb516a39e2011755f",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Skydart_Stage05",
+        "passed": true,
+        "transparentFraction": 0.724799,
+        "exactTransparentFraction": 0.628747,
+        "visibleBounds": [
+          92,
+          219,
+          711,
+          819
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Snowlet_Stage02",
+        "passed": true,
+        "transparentFraction": 0.78876,
+        "exactTransparentFraction": 0.726199,
+        "visibleBounds": [
+          104,
+          302,
+          673,
+          768
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-029/fc025cd387e2/prompt.txt",
+  "promptSha256": "c3916db5b968933dbc429058ffc2dfe51e4151b7061253b701f4368e1c39dffd"
+}

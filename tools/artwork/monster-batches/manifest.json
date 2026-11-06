@@ -76,7 +76,7 @@
       "5": 80
     },
     "acceptedBatches": 0,
-    "acceptedSprites": 182
+    "acceptedSprites": 230
   },
   "reviewPolicy": "Automated checks cannot establish anatomy, identity, three-quarter angle or facing. Explicit visual review is mandatory.",
   "families": [
@@ -25804,8 +25804,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-019/d21affcfc9d0/Skydart_Stage04.png",
+          "acceptedSpriteSha256": "8c8c1d6f1ca6f2159816df257420a2a1dfb41d3bdc768a7d93a91aa7e876d926"
         },
         {
           "familyId": "snowlet",
@@ -25829,8 +25829,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-019/d21affcfc9d0/Snowlet_Stage01.png",
+          "acceptedSpriteSha256": "403005b438397cc99a5757804ba3797efde5107df59b386ef9cfcc5043b26f1c"
         },
         {
           "familyId": "somni",
@@ -25854,8 +25854,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-020/d59aefc977cc/Somni_Stage03.png",
+          "acceptedSpriteSha256": "04260eff34a135711f57909e92718f3044f270012eb4c66eefa5b54957b43f18"
         },
         {
           "familyId": "somnibun",
@@ -25879,8 +25879,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-020/d59aefc977cc/Somnibun_Stage05.png",
+          "acceptedSpriteSha256": "fe5e0e39f9311f61a7146e09a011c9fc73507ab6c465e5a38f9c5214ff4ec85c"
         },
         {
           "familyId": "noctyra",
@@ -25904,8 +25904,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-021/e9702bf52bf6/Noctyra_Stage03.png",
+          "acceptedSpriteSha256": "f47dfe8104a8f042345d77aee71db2f9a75f8ee8bbf9275037b94c6a3a30c41f"
         },
         {
           "familyId": "oakwarden",
@@ -25929,8 +25929,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-021/e9702bf52bf6/Oakwarden_Stage05.png",
+          "acceptedSpriteSha256": "bbd795ebde789c62a9804da1337d45c5f5a02f9f888f83e4c790899120b0e966"
         },
         {
           "familyId": "orblet",
@@ -25954,8 +25954,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-022/3a1f6819ba52/Orblet_Stage02.png",
+          "acceptedSpriteSha256": "2698da6216bdedc8a9e94bbbe41f079c7dd56b94224929b91385c5b44e8db1be"
         },
         {
           "familyId": "prismwyr",
@@ -25979,8 +25979,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-022/3a1f6819ba52/Prismwyr_Stage04.png",
+          "acceptedSpriteSha256": "7109ca09dd9a3e7f222cdd5158c4903f1d6747f84fa33f4e259cad37bd5af4a0"
         },
         {
           "familyId": "pyrekit",
@@ -26004,8 +26004,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-023/b32be567d367/Pyrekit_Stage01.png",
+          "acceptedSpriteSha256": "2606ac9a9a3d32d998ecc783e63969c331184a512aef023dbc7861e19647bd9b"
         },
         {
           "familyId": "quetzelle",
@@ -26029,8 +26029,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-023/b32be567d367/Quetzelle_Stage03.png",
+          "acceptedSpriteSha256": "b9daf4319d968c301b300ea89141650803ba6e5ff8888e47c30c19f8f609043f"
         },
         {
           "familyId": "raijun",
@@ -26054,8 +26054,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-024/bfe6a253cf06/Raijun_Stage05.png",
+          "acceptedSpriteSha256": "9920a85a924323a98d9f664a66338535f241060af36351a7ad978845eed40b49"
         },
         {
           "familyId": "riddlekit",
@@ -26079,8 +26079,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-024/bfe6a253cf06/Riddlekit_Stage02.png",
+          "acceptedSpriteSha256": "0bd49c143212884558e34e07f21d69901b7bdcd2b3fdc797c25fe9dedc84ae81"
         },
         {
           "familyId": "rillkit",
@@ -26104,8 +26104,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-025/59496e942a24/Rillkit_Stage04.png",
+          "acceptedSpriteSha256": "b92b348f436b61b7ab12475f001e912ca8c2c8e391568b5bb6bff8cec0d7e423"
         },
         {
           "familyId": "rimecalf",
@@ -26129,8 +26129,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-025/59496e942a24/Rimecalf_Stage01.png",
+          "acceptedSpriteSha256": "46b7c2cb53e7ac0c3dd7ca65e4f7d20a4ed9aa8dc083702d7b507fe02893a6fe"
         },
         {
           "familyId": "rimeursa",
@@ -26154,8 +26154,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-026/abaebe5ec59f/Rimeursa_Stage03.png",
+          "acceptedSpriteSha256": "1b5f7bb7b36388be3cd0b09a844480bf857fdca664227a14832069ae33da992a"
         },
         {
           "familyId": "ringcoil",
@@ -26179,8 +26179,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-026/abaebe5ec59f/Ringcoil_Stage05.png",
+          "acceptedSpriteSha256": "4ff058ba05bd4cbb3a56a4dc162c11115a094bcfa7402a312859ef058559766f"
         },
         {
           "familyId": "selendra",
@@ -26204,8 +26204,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-027/0e8bfaf16e18/Selendra_Stage02.png",
+          "acceptedSpriteSha256": "4235491a49e70d45b4d18397b6ceb8b3faffb81aab2c549af840e037759dd409"
         },
         {
           "familyId": "shadillo",
@@ -26229,8 +26229,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-027/0e8bfaf16e18/Shadillo_Stage04.png",
+          "acceptedSpriteSha256": "441180c79592edd0e27ca126240f63b5f2b2b3060e76f5c3d4949ec6bbefc99f"
         },
         {
           "familyId": "simuriel",
@@ -26254,8 +26254,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-028/4d05d782996b/Simuriel_Stage01.png",
+          "acceptedSpriteSha256": "a08e73e03e7b790a261c8e935ec5432c8b65771320711db703663b4094b81e04"
         },
         {
           "familyId": "skadyr",
@@ -26279,8 +26279,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-028/4d05d782996b/Skadyr_Stage03.png",
+          "acceptedSpriteSha256": "fc45e2ba0202deb16465ee2bc1b01d0f8b6a8cd3189f687c09abc1fab0b0db8a"
         },
         {
           "familyId": "skydart",
@@ -26304,8 +26304,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-029/fc025cd387e2/Skydart_Stage05.png",
+          "acceptedSpriteSha256": "0ef67fc99cea70f6ca1cf191601cefd4ce5608b42e9a809a46a5ac7cb6c8180d"
         },
         {
           "familyId": "snowlet",
@@ -26329,8 +26329,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-029/fc025cd387e2/Snowlet_Stage02.png",
+          "acceptedSpriteSha256": "388ecf7638785bc281833582f0706e787b2aa8bc3d33a3a80e8e9df12e40e8e6"
         },
         {
           "familyId": "somni",
@@ -26354,8 +26354,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-030/1396a1331ea0/Somni_Stage04.png",
+          "acceptedSpriteSha256": "45db83ed08ac637bdbdc488e2e30c4dc8f2578a8c6385ac0660234307518146f"
         },
         {
           "familyId": "somnibun",
@@ -26379,8 +26379,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-030/1396a1331ea0/Somnibun_Stage01.png",
+          "acceptedSpriteSha256": "35acf625cc096d75f2d8d14e406353aaa8afd423589ce80942e5fe2801c3e2df"
         },
         {
           "familyId": "noctyra",
@@ -26404,8 +26404,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-031/fd0e66fbd610/Noctyra_Stage04.png",
+          "acceptedSpriteSha256": "f56b1f06ca51f355d1bd91b8b14ceeb833824e9fbe83689cf435f7135933ea27"
         },
         {
           "familyId": "oakwarden",
@@ -26429,8 +26429,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-031/fd0e66fbd610/Oakwarden_Stage01.png",
+          "acceptedSpriteSha256": "79265fd460872f25f54b7bbe02211a1cf178087216387d5fbe5708ec3ad2b3ed"
         },
         {
           "familyId": "orblet",
@@ -26454,8 +26454,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-032/6ffeb7abc23e/Orblet_Stage03.png",
+          "acceptedSpriteSha256": "200dc5395669a7c22d88fa32dcb890d6d19bac78bf73b8a6a9054e3d86b76fe3"
         },
         {
           "familyId": "prismwyr",
@@ -26479,8 +26479,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-032/6ffeb7abc23e/Prismwyr_Stage05.png",
+          "acceptedSpriteSha256": "3d123f6d27dc66c4892c762cc93e5e9bfa38d6f2f6f78e37b3ed53267c194bc5"
         },
         {
           "familyId": "pyrekit",
@@ -26504,8 +26504,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-033/0ef518a0f01e/Pyrekit_Stage02.png",
+          "acceptedSpriteSha256": "0b97560a386f520cffaab89c43adc8e11167c30cc9e18eb3e9d8533b8bc04c7a"
         },
         {
           "familyId": "quetzelle",
@@ -26529,8 +26529,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-033/0ef518a0f01e/Quetzelle_Stage04.png",
+          "acceptedSpriteSha256": "86f11096c29dbe8bf9af7b378765d7a084936bae0ca16102cb8adad66e83e70d"
         },
         {
           "familyId": "raijun",
@@ -26554,8 +26554,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-034/096b1851772c/Raijun_Stage01.png",
+          "acceptedSpriteSha256": "bd99b9f10051c62b581cf520046a3f0e6a5a80a7dfa0f1155902d50d90d08dab"
         },
         {
           "familyId": "riddlekit",
@@ -26579,8 +26579,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-034/096b1851772c/Riddlekit_Stage03.png",
+          "acceptedSpriteSha256": "7ac2e419d24f46d311d3eb919e75ef3ce0a9a1c6c62e36c8634c88c801b2e960"
         },
         {
           "familyId": "rillkit",
@@ -26604,8 +26604,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-035/102c951c99a4/Rillkit_Stage05.png",
+          "acceptedSpriteSha256": "e35179dae4f723aff85da01e9ced9798296f0cdfaca5ef0f2d92ce2c257683a6"
         },
         {
           "familyId": "rimecalf",
@@ -26629,8 +26629,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-035/102c951c99a4/Rimecalf_Stage02.png",
+          "acceptedSpriteSha256": "a4692ca52bd994a90e9e0833189059fdc0fb6e227bd264a086b1c7bd48217a32"
         },
         {
           "familyId": "rimeursa",
@@ -26654,8 +26654,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-036/8e61a564b71a/Rimeursa_Stage04.png",
+          "acceptedSpriteSha256": "b8fdc7083026ad0f520032f04f35c1ea33e378144b7d81ee7d99908d987d08fd"
         },
         {
           "familyId": "ringcoil",
@@ -26679,8 +26679,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-036/8e61a564b71a/Ringcoil_Stage01.png",
+          "acceptedSpriteSha256": "ad39997091a6aed775c5d9dab29b21b145e33f048ab9a781b5f202350caab629"
         },
         {
           "familyId": "selendra",
@@ -26704,8 +26704,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-037/f1c1c7a6fd4d/Selendra_Stage03.png",
+          "acceptedSpriteSha256": "b3be4435581ee52547c13888ad99e02be8ad8036c8edb4a4eab752f1f1624ed0"
         },
         {
           "familyId": "shadillo",
@@ -26729,8 +26729,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-037/f1c1c7a6fd4d/Shadillo_Stage05.png",
+          "acceptedSpriteSha256": "3cf2254a3bbeb090102fcb43f28e1157b0f8ef55640d71fc635cfc75a9025e14"
         },
         {
           "familyId": "simuriel",
@@ -26754,8 +26754,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-038/2b6f3b6daa3f/Simuriel_Stage02.png",
+          "acceptedSpriteSha256": "58dd857d2cb86627170f396e64415bc4ded37f9341ef21e94ae8b548c046b114"
         },
         {
           "familyId": "skadyr",
@@ -26779,8 +26779,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-038/2b6f3b6daa3f/Skadyr_Stage04.png",
+          "acceptedSpriteSha256": "23981a82d4f6147f3ae83e516a71a15b53b95d154c847edadcc9454e133026ba"
         },
         {
           "familyId": "skydart",
@@ -26804,8 +26804,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-039/481c2af3717f/Skydart_Stage01.png",
+          "acceptedSpriteSha256": "bffca347b591dc77e8daf347e270524b12112dd284ef9eb927f63444ad2e9de1"
         },
         {
           "familyId": "snowlet",
@@ -26829,8 +26829,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_3/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-039/481c2af3717f/Snowlet_Stage03.png",
+          "acceptedSpriteSha256": "88c3bd8fd03386cb9d83e94a8b8d2e60294a840468bd44fb603a1c74a7d5627b"
         },
         {
           "familyId": "somni",
@@ -26854,8 +26854,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-040/30139e570221/Somni_Stage05.png",
+          "acceptedSpriteSha256": "a7d9f5e841a5e796f849f61c4848dd33e4a3cb061afd75d21816d608cfeb34ba"
         },
         {
           "familyId": "somnibun",
@@ -26879,8 +26879,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-040/30139e570221/Somnibun_Stage02.png",
+          "acceptedSpriteSha256": "18587d671dc6cb1752783ac73502094e4638cde4ed431e1b9cb53fef17636d3e"
         },
         {
           "familyId": "noctyra",
@@ -26904,8 +26904,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_5/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-041/cd6506018b4a/Noctyra_Stage05.png",
+          "acceptedSpriteSha256": "0f75dc4beb8aaf1ae2d91953a40a9d4600647ab785258cccaba5ef07407a9c9a"
         },
         {
           "familyId": "oakwarden",
@@ -26929,8 +26929,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-041/cd6506018b4a/Oakwarden_Stage02.png",
+          "acceptedSpriteSha256": "3afa90b45998381f224242295bcc7ec82f94bd71dc9f1fae9b62f3af4dfb0efe"
         },
         {
           "familyId": "orblet",
@@ -26954,8 +26954,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_4/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-042/30d682abe8c6/Orblet_Stage04.png",
+          "acceptedSpriteSha256": "a0df12b4ad190f7bab6bf42a9ed8f9292e315cf8f2e332db7d2b47501f9a036f"
         },
         {
           "familyId": "prismwyr",
@@ -26979,8 +26979,8 @@
             "height": 1024
           },
           "sourcePath": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_1/front.png",
-          "acceptedSpritePath": null,
-          "acceptedSpriteSha256": null
+          "acceptedSpritePath": "tools/artwork/monster-batches/accepted/batch-003/master-03-tile-042/30d682abe8c6/Prismwyr_Stage01.png",
+          "acceptedSpriteSha256": "069a2332d80ba7487825df13cebdaa641fdf41ddb3b66a70c3b00329a3fdcc32"
         },
         {
           "familyId": "pyrekit",
@@ -28520,7 +28520,7 @@
         },
         {
           "id": "master-03-tile-019",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28532,14 +28532,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-019.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-019.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-019-d21affcfc9d0.png",
+          "generatedSheetSha256": "d21affcfc9d0c24f2bce251fb379da0475d42c7ff2e258ea06b00c6a12c342bc",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Skydart stage4 preserves large blue-white bird broad swept wings long jeweled feather tail and wind ribbons; Snowlet stage1 preserves small white-blue spotted cat curled tail ice crown and crystal necklace. Both compared to source cells, full bodies facing left three-quarter with correct stages and mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "d21affcfc9d0c24f2bce251fb379da0475d42c7ff2e258ea06b00c6a12c342bc",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Skydart_Stage04",
+                "passed": true,
+                "transparentFraction": 0.736282,
+                "exactTransparentFraction": 0.034831,
+                "visibleBounds": [
+                  93,
+                  184,
+                  700,
+                  839
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Snowlet_Stage01",
+                "passed": true,
+                "transparentFraction": 0.752272,
+                "exactTransparentFraction": 0.046258,
+                "visibleBounds": [
+                  68,
+                  325,
+                  684,
+                  774
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-020",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28551,14 +28595,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-020.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-020.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-020-d59aefc977cc.png",
+          "generatedSheetSha256": "d59aefc977cc5e180dbcd87cc2899514d53fbca032c8e6c97fa2e40fd4c18b97",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Somni stage3 preserves purple tapir curled trunk gold crown armor dream-cloud mane and pale spiral flanks; Somnibun stage5 preserves lilac-white rabbit tall star-lined ears jeweled crown ornate star mantle and fluffy tail. Both original identities and stages reviewed, left three-quarter complete in correct cells. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "d59aefc977cc5e180dbcd87cc2899514d53fbca032c8e6c97fa2e40fd4c18b97",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Somni_Stage03",
+                "passed": true,
+                "transparentFraction": 0.70719,
+                "exactTransparentFraction": 0.660453,
+                "visibleBounds": [
+                  106,
+                  214,
+                  694,
+                  818
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Somnibun_Stage05",
+                "passed": true,
+                "transparentFraction": 0.662631,
+                "exactTransparentFraction": 0.607201,
+                "visibleBounds": [
+                  64,
+                  202,
+                  693,
+                  822
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-021",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28570,14 +28658,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-021.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-021.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-021-e9702bf52bf6.png",
+          "generatedSheetSha256": "e9702bf52bf6623fcbd00cb7c9dd238d036ee2bf333fea699174052978122261",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Noctyra stage3 preserves mature dark purple owl raised wings crescent breastplate violet spirit plumes and talons; Oakwarden stage5 preserves cream forest guardian massive green acorn crown leaf tail and ornate gold armor. Both source identities and stages compared, full bodies left-facing three-quarter correct mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "e9702bf52bf6623fcbd00cb7c9dd238d036ee2bf333fea699174052978122261",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Noctyra_Stage03",
+                "passed": true,
+                "transparentFraction": 0.697316,
+                "exactTransparentFraction": 0.555923,
+                "visibleBounds": [
+                  77,
+                  236,
+                  703,
+                  807
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Oakwarden_Stage05",
+                "passed": true,
+                "transparentFraction": 0.620594,
+                "exactTransparentFraction": 0.393252,
+                "visibleBounds": [
+                  87,
+                  219,
+                  700,
+                  820
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-022",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28589,14 +28721,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-022.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-022.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-022-3a1f6819ba52.png",
+          "generatedSheetSha256": "3a1f6819ba52b27dbbc9379f5db62a5ed57e8649be40386766d435718c8b8129",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Orblet stage2 preserves lilac tentacled creature galaxy head mantle golden edging floating pink crystals and curl-tipped tentacles; Prismwyr stage4 preserves mature ivory dragon long horn crest broad iridescent wings gold armor and tail fins. Both source stages reviewed, complete left-facing three-quarter in correct cells. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "3a1f6819ba52b27dbbc9379f5db62a5ed57e8649be40386766d435718c8b8129",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Orblet_Stage02",
+                "passed": true,
+                "transparentFraction": 0.749406,
+                "exactTransparentFraction": 0.714503,
+                "visibleBounds": [
+                  74,
+                  227,
+                  679,
+                  798
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Prismwyr_Stage04",
+                "passed": true,
+                "transparentFraction": 0.736721,
+                "exactTransparentFraction": 0.689508,
+                "visibleBounds": [
+                  54,
+                  246,
+                  706,
+                  797
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-023",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28608,14 +28784,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-023.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-023.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-023-b32be567d367.png",
+          "generatedSheetSha256": "b32be567d3679ac681f2389ab4244cc777ae9b419f921bbbdbf794ab1ac473c8",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Pyrekit stage1 preserves small orange-white fox cub large dark ears chest ember gem flame tail and modest volcanic armor; Quetzelle stage3 preserves turquoise-rainbow feathered serpent dragon ornate crown pink markings chest orb and gold gem armor. Both source identities and stages compared, left-facing three-quarter full bodies correct cells. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "b32be567d3679ac681f2389ab4244cc777ae9b419f921bbbdbf794ab1ac473c8",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Pyrekit_Stage01",
+                "passed": true,
+                "transparentFraction": 0.713422,
+                "exactTransparentFraction": 0.680433,
+                "visibleBounds": [
+                  100,
+                  224,
+                  673,
+                  815
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Quetzelle_Stage03",
+                "passed": true,
+                "transparentFraction": 0.656455,
+                "exactTransparentFraction": 0.589076,
+                "visibleBounds": [
+                  62,
+                  172,
+                  695,
+                  854
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-024",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28627,14 +28847,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-024.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-024.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-024-bfe6a253cf06.png",
+          "generatedSheetSha256": "bfe6a253cf06cef3321bfa5665ae92cdb0b434e30df8c978ab488d3949b0d1c0",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Raijun stage5 preserves blue-white electric beast ornate gold armor thunder medallion tassels tall lightning crest and large blue-white tail; Riddlekit stage2 preserves white-purple cat long violet ears gold chain mantle pink crystals and curled galaxy tail. Both source stages compared, full-body left-facing three-quarter correct mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "bfe6a253cf06cef3321bfa5665ae92cdb0b434e30df8c978ab488d3949b0d1c0",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Raijun_Stage05",
+                "passed": true,
+                "transparentFraction": 0.667188,
+                "exactTransparentFraction": 0.614455,
+                "visibleBounds": [
+                  115,
+                  195,
+                  721,
+                  834
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Riddlekit_Stage02",
+                "passed": true,
+                "transparentFraction": 0.736273,
+                "exactTransparentFraction": 0.676912,
+                "visibleBounds": [
+                  82,
+                  230,
+                  672,
+                  824
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-025",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28646,14 +28910,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-025.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-025.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-025-59496e942a24.png",
+          "generatedSheetSha256": "59496e942a24f110ce21e711aeb7dc447c4b56b28bf90104910ccc4bf5e57023",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: rillkit stage4 column1; rimecalf stage1 column2. Left retains mature white aquatic fox, tall blue fin crest gold spines wave tails and bubbles. Right retains small shaggy ice calf curved short blue horns ice hooves gold crown and pale tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "59496e942a24f110ce21e711aeb7dc447c4b56b28bf90104910ccc4bf5e57023",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Rillkit_Stage04",
+                "passed": true,
+                "transparentFraction": 0.688479,
+                "exactTransparentFraction": 0.596844,
+                "visibleBounds": [
+                  74,
+                  227,
+                  689,
+                  776
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Rimecalf_Stage01",
+                "passed": true,
+                "transparentFraction": 0.793284,
+                "exactTransparentFraction": 0.708069,
+                "visibleBounds": [
+                  91,
+                  321,
+                  671,
+                  735
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-026",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28665,14 +28973,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-026.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-026.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-026-abaebe5ec59f.png",
+          "generatedSheetSha256": "abaebe5ec59f43e6528430fa21442ba0a606ef53119deec5138a40742be38784",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: rimeursa stage3 column1; ringcoil stage5 column2. Left retains white bear with growing blue crystal crown shoulder armor gold edging and claws. Right retains mature coiled white-blue sea serpent gold crown flowing large fin mantle water ribbons and bubbles. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "abaebe5ec59f43e6528430fa21442ba0a606ef53119deec5138a40742be38784",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Rimeursa_Stage03",
+                "passed": true,
+                "transparentFraction": 0.732068,
+                "exactTransparentFraction": 0.658016,
+                "visibleBounds": [
+                  88,
+                  244,
+                  690,
+                  771
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Ringcoil_Stage05",
+                "passed": true,
+                "transparentFraction": 0.673396,
+                "exactTransparentFraction": 0.613145,
+                "visibleBounds": [
+                  49,
+                  256,
+                  701,
+                  761
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-027",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28684,14 +29036,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-027.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-027.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-027-0e8bfaf16e18.png",
+          "generatedSheetSha256": "0e8bfaf16e182b5d2d7710fa8e65e98d33708518fd630c41996bf4bb73e025df",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: selendra stage2 column1; shadillo stage4 column2. Left retains upright ivory seal blue wave mane four flippers gold crescent crown and fluke tail. Right retains low dark armored mammal enormous gold-edged violet plates broad chest guard and curled spiked tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Lossless integer repositioning visually reviewed, native pixels preserved. Alpha padding QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "0e8bfaf16e182b5d2d7710fa8e65e98d33708518fd630c41996bf4bb73e025df",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Selendra_Stage02",
+                "passed": true,
+                "transparentFraction": 0.713102,
+                "exactTransparentFraction": 0.713102,
+                "visibleBounds": [
+                  80,
+                  218,
+                  688,
+                  806
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Shadillo_Stage04",
+                "passed": true,
+                "transparentFraction": 0.724173,
+                "exactTransparentFraction": 0.724173,
+                "visibleBounds": [
+                  40,
+                  252,
+                  727,
+                  771
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-028",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28703,14 +29099,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-028.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-028.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-028-4d05d782996b.png",
+          "generatedSheetSha256": "4d05d782996b7768096d96e1f2063f88060bdfb2eab65ab64ae9f840a0970cb0",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: simuriel stage1 column1; skadyr stage3 column2. Left retains small ivory pastel bird compact ornate crest gold-green inlaid tail feathers and bird legs. Right retains white-blue deer broad translucent antlers hanging blue crystals blue saddle ornate gold chains and ice hooves. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "4d05d782996b7768096d96e1f2063f88060bdfb2eab65ab64ae9f840a0970cb0",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Simuriel_Stage01",
+                "passed": true,
+                "transparentFraction": 0.703152,
+                "exactTransparentFraction": 0.635033,
+                "visibleBounds": [
+                  97,
+                  220,
+                  686,
+                  852
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Skadyr_Stage03",
+                "passed": true,
+                "transparentFraction": 0.640132,
+                "exactTransparentFraction": 0.535198,
+                "visibleBounds": [
+                  78,
+                  157,
+                  679,
+                  885
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-029",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28722,14 +29162,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-029.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-029.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-029-fc025cd387e2.png",
+          "generatedSheetSha256": "fc025cd387e2ec9449ff9d29304e77331db11588d701c0abb516a39e2011755f",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: skydart stage5 column1; snowlet stage2 column2. Left retains mature blue-white bird broad spread wings gold crown halo crystal long flowing ribbon tail. Right retains young white-blue spotted feline gold crown necklace ankle rings and curled plume tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "fc025cd387e2ec9449ff9d29304e77331db11588d701c0abb516a39e2011755f",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Skydart_Stage05",
+                "passed": true,
+                "transparentFraction": 0.724799,
+                "exactTransparentFraction": 0.628747,
+                "visibleBounds": [
+                  92,
+                  219,
+                  711,
+                  819
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Snowlet_Stage02",
+                "passed": true,
+                "transparentFraction": 0.78876,
+                "exactTransparentFraction": 0.726199,
+                "visibleBounds": [
+                  104,
+                  302,
+                  673,
+                  768
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-030",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28741,14 +29225,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-030.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-030.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-030-1396a1331ea0.png",
+          "generatedSheetSha256": "1396a1331ea0f8eec01e08fd5dda57517af6422f7450d4282071173aaafdf4a7",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: somni stage4 column1; somnibun stage1 column2. Left retains purple tapir curved trunk elaborate gold crystal crown dream-cloud mane and spiral flanks. Right retains small lilac rabbit long star-lined ears crescent forehead star necklace short mantle fluffy tail and orbiting stars. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "1396a1331ea0f8eec01e08fd5dda57517af6422f7450d4282071173aaafdf4a7",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Somni_Stage04",
+                "passed": true,
+                "transparentFraction": 0.679984,
+                "exactTransparentFraction": 0.632984,
+                "visibleBounds": [
+                  90,
+                  194,
+                  718,
+                  816
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Somnibun_Stage01",
+                "passed": true,
+                "transparentFraction": 0.737975,
+                "exactTransparentFraction": 0.684177,
+                "visibleBounds": [
+                  78,
+                  205,
+                  676,
+                  828
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-031",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28760,14 +29288,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-031.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-031.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-031-fd0e66fbd610.png",
+          "generatedSheetSha256": "fd0e66fbd61024eea7f97cb251a5312982e2d50adb1ab303638cbfd81a8bc207",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original cells: Noctyra stage4 left retains purple owl anatomy two wings two taloned feet feather horns violet elemental crescents gold brow and crescent breast ornament. Oakwarden stage1 right retains small cream woodland quadruped green leaf tail acorn crown gold wooden armor and emerald gems. Both complete in left-facing three-quarter side view with original stage identities, native1536x1024 transparent cells; strict alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "fd0e66fbd61024eea7f97cb251a5312982e2d50adb1ab303638cbfd81a8bc207",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Noctyra_Stage04",
+                "passed": true,
+                "transparentFraction": 0.712126,
+                "exactTransparentFraction": 0.648076,
+                "visibleBounds": [
+                  103,
+                  218,
+                  711,
+                  812
+                ],
+                "paddingBounds": [
+                  103,
+                  217,
+                  711,
+                  812
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Oakwarden_Stage01",
+                "passed": true,
+                "transparentFraction": 0.743603,
+                "exactTransparentFraction": 0.696327,
+                "visibleBounds": [
+                  136,
+                  198,
+                  707,
+                  810
+                ],
+                "paddingBounds": [
+                  136,
+                  197,
+                  707,
+                  810
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-032",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28779,14 +29363,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-032.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-032.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-032-6ffeb7abc23e.png",
+          "generatedSheetSha256": "6ffeb7abc23e6fe67596cc4464d9937b118fc928389be64c5d098d87bb2c20cb",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: orblet stage3 column1; prismwyr stage5 column2. Left retains lilac tentacled psychic creature galaxy head mantle gold crown orbital crystals and long curl-tipped tentacles. Right retains final ivory-gold prismatic dragon broad spiked iridescent wings crystal halo and feathered tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "6ffeb7abc23e6fe67596cc4464d9937b118fc928389be64c5d098d87bb2c20cb",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Orblet_Stage03",
+                "passed": true,
+                "transparentFraction": 0.686642,
+                "exactTransparentFraction": 0.606569,
+                "visibleBounds": [
+                  75,
+                  184,
+                  684,
+                  830
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Prismwyr_Stage05",
+                "passed": true,
+                "transparentFraction": 0.669903,
+                "exactTransparentFraction": 0.591702,
+                "visibleBounds": [
+                  64,
+                  211,
+                  692,
+                  810
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-033",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28798,14 +29426,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-033.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-033.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-033-0ef518a0f01e.png",
+          "generatedSheetSha256": "0ef518a0f01e7e981571b0a0f6d8f18419690995fa15c016f20ac5d3de9ff2bd",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: pyrekit stage2 column1; quetzelle stage4 column2. Left retains growing orange-white fox long dark ears ember chest gem black volcanic armor and large flame tail. Right retains ornate turquoise-rainbow feathered serpent quadruped gold crown magenta glyphs and many pink gems. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "0ef518a0f01e7e981571b0a0f6d8f18419690995fa15c016f20ac5d3de9ff2bd",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Pyrekit_Stage02",
+                "passed": true,
+                "transparentFraction": 0.711184,
+                "exactTransparentFraction": 0.680459,
+                "visibleBounds": [
+                  119,
+                  192,
+                  686,
+                  816
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Quetzelle_Stage04",
+                "passed": true,
+                "transparentFraction": 0.681271,
+                "exactTransparentFraction": 0.638643,
+                "visibleBounds": [
+                  58,
+                  181,
+                  691,
+                  821
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-034",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28817,14 +29489,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-034.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-034.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-034-096b1851772c.png",
+          "generatedSheetSha256": "096b1851772c86d4a68a365b4f45b02b21c0380e99c5ac506dc4c650b0c79912",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: raijun stage1 column1; riddlekit stage3 column2. Left retains young blue-white electric beast small gold thunder medallion tassels lightning crest and curled tail. Right retains tall white-purple feline long violet ears ornate gold crystal crown chain mantle and curled galaxy tail. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "096b1851772c86d4a68a365b4f45b02b21c0380e99c5ac506dc4c650b0c79912",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Raijun_Stage01",
+                "passed": true,
+                "transparentFraction": 0.716007,
+                "exactTransparentFraction": 0.672283,
+                "visibleBounds": [
+                  102,
+                  199,
+                  708,
+                  821
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Riddlekit_Stage03",
+                "passed": true,
+                "transparentFraction": 0.703476,
+                "exactTransparentFraction": 0.6359,
+                "visibleBounds": [
+                  77,
+                  185,
+                  677,
+                  826
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-035",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28836,14 +29552,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-035.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-035.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-035-102c951c99a4.png",
+          "generatedSheetSha256": "102c951c99a41a98b2a78138f990c710b4bb171e9b9cebbb85ba11d1fc6ee805",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: rillkit stage5 column1; rimecalf stage2 column2. Left retains mature white aquatic fox long blue crest gold branch crown layered watery tails and blue-gold armor. Right retains shaggy white ice calf curved blue horns ice hooves gold brow jewelry icy shoulder plates and chains. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "102c951c99a41a98b2a78138f990c710b4bb171e9b9cebbb85ba11d1fc6ee805",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Rillkit_Stage05",
+                "passed": true,
+                "transparentFraction": 0.699357,
+                "exactTransparentFraction": 0.585496,
+                "visibleBounds": [
+                  111,
+                  264,
+                  675,
+                  757
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Rimecalf_Stage02",
+                "passed": true,
+                "transparentFraction": 0.75966,
+                "exactTransparentFraction": 0.628278,
+                "visibleBounds": [
+                  119,
+                  269,
+                  636,
+                  758
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-036",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28855,14 +29615,58 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-036.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-036.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-036-8e61a564b71a.png",
+          "generatedSheetSha256": "8e61a564b71a1649137ec392868199e3ac23b2241628cc7163c75e6f98d7447d",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original source cells visually compared: rimeursa stage4 column1; ringcoil stage1 column2. Left retains large white bear blue crystal back and shoulder armor gold edging crown claws and frost crystals. Right retains young small white-blue coiled serpent gold crown blue crest necklace and surrounding water loops. Both complete creatures face left three-quarter, with correct identities and stage mapping. Native alpha padding and mapping QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "8e61a564b71a1649137ec392868199e3ac23b2241628cc7163c75e6f98d7447d",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Rimeursa_Stage04",
+                "passed": true,
+                "transparentFraction": 0.729309,
+                "exactTransparentFraction": 0.67543,
+                "visibleBounds": [
+                  112,
+                  228,
+                  709,
+                  781
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Ringcoil_Stage01",
+                "passed": true,
+                "transparentFraction": 0.794041,
+                "exactTransparentFraction": 0.744731,
+                "visibleBounds": [
+                  93,
+                  250,
+                  655,
+                  744
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-037",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28874,14 +29678,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-037.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-037.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-037-f1c1c7a6fd4d.png",
+          "generatedSheetSha256": "f1c1c7a6fd4dfe4c71f8ecec5c953189b14fe41be1a7e793e719bc6fad853180",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original references compared cell by cell: Selendra stage3 left retains white seal-lion quadruped four flipper paws long curling blue mane crescent crown blue gems gold mantle and full forked fin tail. Shadillo stage5 right retains purple black armored quadruped one pointed mammal head four clawed feet huge serrated spinal plates gold ridges violet gems full armored tail and floating diamond. Both face left three-quarter side. Complete native sprites and current alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "f1c1c7a6fd4dfe4c71f8ecec5c953189b14fe41be1a7e793e719bc6fad853180",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Selendra_Stage03",
+                "passed": true,
+                "transparentFraction": 0.719652,
+                "exactTransparentFraction": 0.693497,
+                "visibleBounds": [
+                  106,
+                  242,
+                  697,
+                  798
+                ],
+                "paddingBounds": [
+                  105,
+                  241,
+                  699,
+                  798
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Shadillo_Stage05",
+                "passed": true,
+                "transparentFraction": 0.741823,
+                "exactTransparentFraction": 0.722197,
+                "visibleBounds": [
+                  49,
+                  252,
+                  704,
+                  786
+                ],
+                "paddingBounds": [
+                  49,
+                  252,
+                  704,
+                  787
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-038",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28893,14 +29753,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-038.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-038.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-038-2b6f3b6daa3f.png",
+          "generatedSheetSha256": "2b6f3b6daa3fee6d6ace0be5c8c9542634f61e07193e7fce7c53e668f8340ca4",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original cells: Simuriel stage2 left retains pearl cream phoenix two golden taloned legs flowing curled feather crest tail and wings mint insets opal gems gold trim. Skadyr stage4 right retains ice deer quadruped four blue hooves blue-white fur vast branched crystal antlers dangling blue gems gold chains snowflake mantle and full plume tail. Both face left three-quarter side, complete native sprites; strict alpha>8 padding and mapping passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "2b6f3b6daa3fee6d6ace0be5c8c9542634f61e07193e7fce7c53e668f8340ca4",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Simuriel_Stage02",
+                "passed": true,
+                "transparentFraction": 0.649265,
+                "exactTransparentFraction": 0.55466,
+                "visibleBounds": [
+                  81,
+                  162,
+                  713,
+                  876
+                ],
+                "paddingBounds": [
+                  81,
+                  162,
+                  714,
+                  876
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Skadyr_Stage04",
+                "passed": true,
+                "transparentFraction": 0.611192,
+                "exactTransparentFraction": 0.504485,
+                "visibleBounds": [
+                  37,
+                  160,
+                  726,
+                  883
+                ],
+                "paddingBounds": [
+                  37,
+                  159,
+                  727,
+                  883
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-039",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28912,14 +29828,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-039.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-039.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-039-481c2af3717f.png",
+          "generatedSheetSha256": "481c2af3717f7933e2ab1072e520c14314c36520d86d2eda663b3ab889938ff4",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Compared original cells: Skydart stage1 left retains round blue-white chick two spread feather wings two talons pointed blue tail gold brow and blue diamond necklace with localized wind swirls. Snowlet stage3 right retains blue-spotted white snow leopard one head four paws curled thick spotted tail blue back crystals gold crown and chest ornaments localized icy ribbons. Both face left three-quarter side with all anatomy uncropped; native alpha>8 padding and mapping passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "481c2af3717f7933e2ab1072e520c14314c36520d86d2eda663b3ab889938ff4",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Skydart_Stage01",
+                "passed": true,
+                "transparentFraction": 0.795644,
+                "exactTransparentFraction": 0.586187,
+                "visibleBounds": [
+                  104,
+                  269,
+                  679,
+                  737
+                ],
+                "paddingBounds": [
+                  99,
+                  266,
+                  684,
+                  738
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Snowlet_Stage03",
+                "passed": true,
+                "transparentFraction": 0.686063,
+                "exactTransparentFraction": 0.522931,
+                "visibleBounds": [
+                  68,
+                  228,
+                  686,
+                  783
+                ],
+                "paddingBounds": [
+                  67,
+                  227,
+                  690,
+                  783
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-040",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28931,14 +29903,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-040.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-040.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-040-30139e570221.png",
+          "generatedSheetSha256": "30139e5702214fa97d94dd0f62f1c7ee7e9f3b4c3d9a2f7bdd9ba111934fb3fb",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original references compared: Somni stage5 left retains purple elephant-tapir four feet long curled trunk large ears gold crown violet forehead orb starry mane and orbital hip ornaments. Somnibun stage2 right retains white lavender bunny quadruped two long gold-tipped ears purple star markings gold crescent brow star necklace four paws and large curling plume tail with localized star ribbons. All heads limbs tails complete in left three-quarter side view, correct stage cells; native alpha>8 QA passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "30139e5702214fa97d94dd0f62f1c7ee7e9f3b4c3d9a2f7bdd9ba111934fb3fb",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Somni_Stage05",
+                "passed": true,
+                "transparentFraction": 0.705914,
+                "exactTransparentFraction": 0.681454,
+                "visibleBounds": [
+                  73,
+                  278,
+                  719,
+                  780
+                ],
+                "paddingBounds": [
+                  73,
+                  278,
+                  719,
+                  780
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Somnibun_Stage02",
+                "passed": true,
+                "transparentFraction": 0.732939,
+                "exactTransparentFraction": 0.686156,
+                "visibleBounds": [
+                  84,
+                  202,
+                  691,
+                  817
+                ],
+                "paddingBounds": [
+                  83,
+                  202,
+                  691,
+                  817
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-041",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28950,14 +29978,70 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-041.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-041.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-041-cd6506018b4a.png",
+          "generatedSheetSha256": "cd6506018b4adb8de4df9d99375396ae93b25a737656946aa351847c17f0069c",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original references and opaque gray alpha diagnostic compared: Noctyra stage5 left retains mature purple owl one head two taloned legs vast two feather wings violet spiral wing patterns gold branching brow crescent breast and eclipse orb. Oakwarden stage2 right retains cream woodland quadruped four paws elaborate green leaf tail acorn crown wooden gold armor and green gems. Both complete left-facing three-quarter side. Native integer translations only with body pixel hashes preserved; strict alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "cd6506018b4adb8de4df9d99375396ae93b25a737656946aa351847c17f0069c",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Noctyra_Stage05",
+                "passed": true,
+                "transparentFraction": 0.65264,
+                "exactTransparentFraction": 0.65264,
+                "visibleBounds": [
+                  63,
+                  216,
+                  705,
+                  813
+                ],
+                "paddingBounds": [
+                  62,
+                  210,
+                  706,
+                  813
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Oakwarden_Stage02",
+                "passed": true,
+                "transparentFraction": 0.703587,
+                "exactTransparentFraction": 0.703587,
+                "visibleBounds": [
+                  65,
+                  172,
+                  702,
+                  851
+                ],
+                "paddingBounds": [
+                  65,
+                  172,
+                  702,
+                  851
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-042",
-          "status": "pending",
+          "status": "accepted",
           "layout": {
             "columns": 2,
             "rows": 1,
@@ -28969,10 +30053,66 @@
           },
           "referenceSheetPath": "tools/artwork/monster-batches/references/master-03-tile-042.png",
           "promptPath": "tools/artwork/monster-batches/prompts/master-03-tile-042.txt",
-          "generatedSheetPath": null,
-          "generatedSheetSha256": null,
-          "review": null,
-          "qa": null
+          "generatedSheetPath": "tools/artwork/monster-batches/generated/master-03-tile-042-30d682abe8c6.png",
+          "generatedSheetSha256": "30d682abe8c682242924e53bc307007edd21f1f72fc7905148e6fcc9ec80bee6",
+          "review": {
+            "approved": true,
+            "reviewer": "Codex visual review",
+            "notes": "Original references compared: Orblet stage4 left retains one purple squid-like head enormous fin ears multiple curling tentacles with crystal tips gold lattice ornament violet eye and floating purple crystals. Prismwyr stage1 right retains small ivory opal dragon gold curved horns one head four-limbed seated anatomy two faceted wings gold claws and full crystalline tipped tail. Both complete left three-quarter side sprites with correct family-stage mapping; native1536x1024 alpha>8 padding passed.",
+            "identityReviewed": true,
+            "facingReviewed": true,
+            "mappingReviewed": true,
+            "scope": "Every stage in this sheet compared with its original sprite; consistent three-quarter LEFT-facing pose"
+          },
+          "qa": {
+            "passed": true,
+            "sheetSha256": "30d682abe8c682242924e53bc307007edd21f1f72fc7905148e6fcc9ec80bee6",
+            "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+            "alphaNoiseThreshold": 8,
+            "visibleAlphaThreshold": 16,
+            "visualReviewRequired": true,
+            "cells": [
+              {
+                "spriteName": "Orblet_Stage04",
+                "passed": true,
+                "transparentFraction": 0.74013,
+                "exactTransparentFraction": 0.688456,
+                "visibleBounds": [
+                  90,
+                  213,
+                  693,
+                  812
+                ],
+                "paddingBounds": [
+                  90,
+                  213,
+                  693,
+                  812
+                ],
+                "issues": []
+              },
+              {
+                "spriteName": "Prismwyr_Stage01",
+                "passed": true,
+                "transparentFraction": 0.800014,
+                "exactTransparentFraction": 0.770274,
+                "visibleBounds": [
+                  102,
+                  257,
+                  676,
+                  759
+                ],
+                "paddingBounds": [
+                  101,
+                  257,
+                  676,
+                  759
+                ],
+                "issues": []
+              }
+            ],
+            "errors": []
+          }
         },
         {
           "id": "master-03-tile-043",

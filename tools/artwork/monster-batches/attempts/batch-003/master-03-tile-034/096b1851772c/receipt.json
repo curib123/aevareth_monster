@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-034",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-94c2ce25-1501-4990-bac5-a2062a33ad42.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-034/096b1851772c/sheet.png",
+  "sheetSha256": "096b1851772c86d4a68a365b4f45b02b21c0380e99c5ac506dc4c650b0c79912",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "096b1851772c86d4a68a365b4f45b02b21c0380e99c5ac506dc4c650b0c79912",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Raijun_Stage01",
+        "passed": true,
+        "transparentFraction": 0.716007,
+        "exactTransparentFraction": 0.672283,
+        "visibleBounds": [
+          102,
+          199,
+          708,
+          821
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Riddlekit_Stage03",
+        "passed": true,
+        "transparentFraction": 0.703476,
+        "exactTransparentFraction": 0.6359,
+        "visibleBounds": [
+          77,
+          185,
+          677,
+          826
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-034/096b1851772c/prompt.txt",
+  "promptSha256": "8443d0c134efef89786fed045ebac34000c7c2958fa4bf85fdca5e766ba25979"
+}

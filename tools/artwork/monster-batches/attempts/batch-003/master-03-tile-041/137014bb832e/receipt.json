@@ -1,0 +1,66 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-041",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-78beea94-523b-40c3-b695-dd1d8729260f.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-041/137014bb832e/sheet.png",
+  "sheetSha256": "137014bb832ef3be5f52240e524aa8167bcfd700d4041ad1d8ef73f5cc47ea0e",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "137014bb832ef3be5f52240e524aa8167bcfd700d4041ad1d8ef73f5cc47ea0e",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Noctyra_Stage05",
+        "passed": false,
+        "transparentFraction": 0.65264,
+        "exactTransparentFraction": 0.599672,
+        "visibleBounds": [
+          103,
+          232,
+          745,
+          829
+        ],
+        "paddingBounds": [
+          102,
+          226,
+          746,
+          829
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Oakwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.703587,
+        "exactTransparentFraction": 0.662484,
+        "visibleBounds": [
+          81,
+          177,
+          718,
+          856
+        ],
+        "paddingBounds": [
+          81,
+          177,
+          718,
+          856
+        ],
+        "issues": []
+      }
+    ],
+    "errors": [
+      "Noctyra_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-041/137014bb832e/prompt.txt",
+  "promptSha256": "44d4af0f37f537964a375e0567c8c45016c1f1626b86da416956b2823f7d6e30"
+}

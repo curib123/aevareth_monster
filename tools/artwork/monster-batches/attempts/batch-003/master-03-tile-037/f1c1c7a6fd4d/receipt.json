@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-037",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-46eaf7e9-c200-4812-87e8-ddc1e60731d2.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-037/f1c1c7a6fd4d/sheet.png",
+  "sheetSha256": "f1c1c7a6fd4dfe4c71f8ecec5c953189b14fe41be1a7e793e719bc6fad853180",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "f1c1c7a6fd4dfe4c71f8ecec5c953189b14fe41be1a7e793e719bc6fad853180",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Selendra_Stage03",
+        "passed": true,
+        "transparentFraction": 0.719652,
+        "exactTransparentFraction": 0.693497,
+        "visibleBounds": [
+          106,
+          242,
+          697,
+          798
+        ],
+        "paddingBounds": [
+          105,
+          241,
+          699,
+          798
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Shadillo_Stage05",
+        "passed": true,
+        "transparentFraction": 0.741823,
+        "exactTransparentFraction": 0.722197,
+        "visibleBounds": [
+          49,
+          252,
+          704,
+          786
+        ],
+        "paddingBounds": [
+          49,
+          252,
+          704,
+          787
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-037/f1c1c7a6fd4d/prompt.txt",
+  "promptSha256": "ae38d1037df459f47cf75a05d0469dd58833e4a4ee690736281c03ed016b5907"
+}

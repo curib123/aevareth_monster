@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-038",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-5303ccf4-6d19-4835-8040-40d4e47d105b.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-038/2b6f3b6daa3f/sheet.png",
+  "sheetSha256": "2b6f3b6daa3fee6d6ace0be5c8c9542634f61e07193e7fce7c53e668f8340ca4",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "2b6f3b6daa3fee6d6ace0be5c8c9542634f61e07193e7fce7c53e668f8340ca4",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Simuriel_Stage02",
+        "passed": true,
+        "transparentFraction": 0.649265,
+        "exactTransparentFraction": 0.55466,
+        "visibleBounds": [
+          81,
+          162,
+          713,
+          876
+        ],
+        "paddingBounds": [
+          81,
+          162,
+          714,
+          876
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Skadyr_Stage04",
+        "passed": true,
+        "transparentFraction": 0.611192,
+        "exactTransparentFraction": 0.504485,
+        "visibleBounds": [
+          37,
+          160,
+          726,
+          883
+        ],
+        "paddingBounds": [
+          37,
+          159,
+          727,
+          883
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-038/2b6f3b6daa3f/prompt.txt",
+  "promptSha256": "58362f3e8b1eacb915e73ccc014dfe277dcca9ad57acfcf36bbc9f12b2dea44d"
+}

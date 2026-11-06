@@ -1,0 +1,69 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-037",
+  "status": "rejected",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-9147a9cd-5e1c-48c0-b1ad-f6bc6d237d00.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-037/0a1c2dee084b/sheet.png",
+  "sheetSha256": "0a1c2dee084b543b3578ecbc1028dcfbc1d3b6266708729a6d4790dcc6759082",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": false,
+    "sheetSha256": "0a1c2dee084b543b3578ecbc1028dcfbc1d3b6266708729a6d4790dcc6759082",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Selendra_Stage03",
+        "passed": false,
+        "transparentFraction": 0.405921,
+        "exactTransparentFraction": 0.149048,
+        "visibleBounds": [
+          0,
+          178,
+          768,
+          864
+        ],
+        "paddingBounds": [
+          0,
+          165,
+          768,
+          878
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      },
+      {
+        "spriteName": "Shadillo_Stage05",
+        "passed": false,
+        "transparentFraction": 0.606412,
+        "exactTransparentFraction": 0.281283,
+        "visibleBounds": [
+          0,
+          226,
+          719,
+          807
+        ],
+        "paddingBounds": [
+          0,
+          223,
+          722,
+          809
+        ],
+        "issues": [
+          "silhouette crosses or approaches a cell boundary"
+        ]
+      }
+    ],
+    "errors": [
+      "Selendra_Stage03: silhouette crosses or approaches a cell boundary",
+      "Shadillo_Stage05: silhouette crosses or approaches a cell boundary"
+    ]
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-037/0a1c2dee084b/prompt.txt",
+  "promptSha256": "ae38d1037df459f47cf75a05d0469dd58833e4a4ee690736281c03ed016b5907"
+}

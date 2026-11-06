@@ -1,0 +1,88 @@
+{
+  "status": "packed-awaiting-visual-review",
+  "sourceSheetPath": "tools/artwork/monster-batches/packing/batch-003/master-03-tile-041/137014bb832e/raw.png",
+  "sourceSheetSha256": "137014bb832ef3be5f52240e524aa8167bcfd700d4041ad1d8ef73f5cc47ea0e",
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-041",
+  "alphaNoiseThreshold": 8,
+  "operation": "integer-cell-translation-without-resampling",
+  "cells": [
+    {
+      "spriteName": "Noctyra_Stage05",
+      "sourceBounds": [
+        102,
+        226,
+        746,
+        829
+      ],
+      "offsetX": -40,
+      "offsetY": -16,
+      "bodySha256": "b5e8e363ebbebc30d361fcfcb54b29e9924cb21f655248d19d8a86954a326c08",
+      "nativePixelsVerified": true
+    },
+    {
+      "spriteName": "Oakwarden_Stage02",
+      "sourceBounds": [
+        81,
+        177,
+        718,
+        856
+      ],
+      "offsetX": -16,
+      "offsetY": -5,
+      "bodySha256": "67da7bad32263de53c71d7a9a9e1f526b599d8e83db9b4b1f317715e7864f7d3",
+      "nativePixelsVerified": true
+    }
+  ],
+  "normalizedSheetPath": "tools/artwork/monster-batches/packing/batch-003/master-03-tile-041/137014bb832e/sheet.png",
+  "normalizedSheetSha256": "cd6506018b4adb8de4df9d99375396ae93b25a737656946aa351847c17f0069c",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "cd6506018b4adb8de4df9d99375396ae93b25a737656946aa351847c17f0069c",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Noctyra_Stage05",
+        "passed": true,
+        "transparentFraction": 0.65264,
+        "exactTransparentFraction": 0.65264,
+        "visibleBounds": [
+          63,
+          216,
+          705,
+          813
+        ],
+        "paddingBounds": [
+          62,
+          210,
+          706,
+          813
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Oakwarden_Stage02",
+        "passed": true,
+        "transparentFraction": 0.703587,
+        "exactTransparentFraction": 0.703587,
+        "visibleBounds": [
+          65,
+          172,
+          702,
+          851
+        ],
+        "paddingBounds": [
+          65,
+          172,
+          702,
+          851
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  }
+}

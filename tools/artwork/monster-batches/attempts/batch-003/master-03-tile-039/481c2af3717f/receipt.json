@@ -1,0 +1,62 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-039",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1aee7-c349-7ce0-a96e-b56d668fde5a\\exec-a2284ecb-19dd-471a-af34-f2f883066e67.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-039/481c2af3717f/sheet.png",
+  "sheetSha256": "481c2af3717f7933e2ab1072e520c14314c36520d86d2eda663b3ab889938ff4",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "481c2af3717f7933e2ab1072e520c14314c36520d86d2eda663b3ab889938ff4",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Skydart_Stage01",
+        "passed": true,
+        "transparentFraction": 0.795644,
+        "exactTransparentFraction": 0.586187,
+        "visibleBounds": [
+          104,
+          269,
+          679,
+          737
+        ],
+        "paddingBounds": [
+          99,
+          266,
+          684,
+          738
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Snowlet_Stage03",
+        "passed": true,
+        "transparentFraction": 0.686063,
+        "exactTransparentFraction": 0.522931,
+        "visibleBounds": [
+          68,
+          228,
+          686,
+          783
+        ],
+        "paddingBounds": [
+          67,
+          227,
+          690,
+          783
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-039/481c2af3717f/prompt.txt",
+  "promptSha256": "7458436f77b94da0ff15cce2b4d45aef1ab226234c6bf620f4e02807f9ad3e78"
+}

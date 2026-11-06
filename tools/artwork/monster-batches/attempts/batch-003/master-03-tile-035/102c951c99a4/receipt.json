@@ -1,0 +1,50 @@
+{
+  "batchId": "batch-003",
+  "sheetId": "master-03-tile-035",
+  "status": "awaiting-visual-review",
+  "originalPath": "C:\\Users\\PK\\.codex\\generated_images\\01a1ae98-9d6e-7523-8427-16f159a3fe68\\exec-33eb1434-9829-4f46-8c1f-69992574d139.png",
+  "preservedSheetPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-035/102c951c99a4/sheet.png",
+  "sheetSha256": "102c951c99a41a98b2a78138f990c710b4bb171e9b9cebbb85ba11d1fc6ee805",
+  "width": 1536,
+  "height": 1024,
+  "sourceSnapshotSha256": "fc2791fcc8934ed325edcb73079ecc07d1a151d0ded92abe00d1eedd9a4f6038",
+  "qa": {
+    "passed": true,
+    "sheetSha256": "102c951c99a41a98b2a78138f990c710b4bb171e9b9cebbb85ba11d1fc6ee805",
+    "checks": "exact-resolution, alpha, padding, coverage, duplicate-pixels, complete-stage-mapping",
+    "alphaNoiseThreshold": 8,
+    "visibleAlphaThreshold": 16,
+    "visualReviewRequired": true,
+    "cells": [
+      {
+        "spriteName": "Rillkit_Stage05",
+        "passed": true,
+        "transparentFraction": 0.699357,
+        "exactTransparentFraction": 0.585496,
+        "visibleBounds": [
+          111,
+          264,
+          675,
+          757
+        ],
+        "issues": []
+      },
+      {
+        "spriteName": "Rimecalf_Stage02",
+        "passed": true,
+        "transparentFraction": 0.75966,
+        "exactTransparentFraction": 0.628278,
+        "visibleBounds": [
+          119,
+          269,
+          636,
+          758
+        ],
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "promptPath": "tools/artwork/monster-batches/attempts/batch-003/master-03-tile-035/102c951c99a4/prompt.txt",
+  "promptSha256": "c6871d3a289f8f9fc0f8e6c4610c9cdfaaf1ff948a9f20b66a8f6a747dad25f2"
+}
