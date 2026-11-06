@@ -63,8 +63,8 @@
       "sha256": "63c482cf41d3ef6f5dfdc8fd653e131408e7c4764804e491f07b62788f417c00"
     }
   ],
-  "preparedCanonicalManifestPath": null,
-  "preparedCanonicalManifestSha256": null,
+  "preparedCanonicalManifestPath": "tools/artwork/monster-batches/prepared/manifest.json",
+  "preparedCanonicalManifestSha256": "fc4d9eac14d2c7ad674288cef9add0ffa1bd18f4c47cf60713c5c94153c20b4b",
   "summary": {
     "families": 80,
     "stages": 400,
@@ -24261,7 +24261,7 @@
         ],
         "errors": []
       },
-      "verifiedMasterSha256": null
+      "verifiedMasterSha256": "6176e3dfe66e1e741f4e439d7181c1d3664f1f32f8a174ac6b7fc4a7f04a7212"
     },
     {
       "id": "batch-002",
@@ -32178,7 +32178,7 @@
         ],
         "errors": []
       },
-      "verifiedMasterSha256": null
+      "verifiedMasterSha256": "0141187ce740e0da35103a09cc529888bf4fb462400db9daeb71d636acd3ce5a"
     },
     {
       "id": "batch-003",
@@ -40395,7 +40395,7 @@
         ],
         "errors": []
       },
-      "verifiedMasterSha256": null
+      "verifiedMasterSha256": "a0349791d2ac5136b6fa45aba8f1e89b4adb00f7d16c2d28c978773f7424a06f"
     },
     {
       "id": "batch-004",
@@ -48288,7 +48288,7 @@
         ],
         "errors": []
       },
-      "verifiedMasterSha256": null
+      "verifiedMasterSha256": "ad35dca3997e70d6e9f1c4c04720e6231cab966d320a2ee07fa5a676197f296a"
     }
   ]
 }
