@@ -31,14 +31,16 @@ namespace Aevareth.Editor
                 data.FindProperty("_referencePlayerContact").vector2Value = new Vector2(.27f, .15f);
                 data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.81f, .43f);
                 data.FindProperty("_referenceGroundClearance").floatValue = 72f;
+                data.FindProperty("_referenceSizeSoftLimit").floatValue = .95f;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
                 data.FindProperty("_referenceShadowOpacity").floatValue = 2.2f;
                 data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.04f, -.04f);
                 data.FindProperty("_referenceEnemyShadowOffset").vector2Value = new Vector2(.02f, -.025f);
-                data.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f);
-                data.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f);
-                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f);
-                if (!data.ApplyModifiedProperties()) { Debug.Log("Reference battle composition defaults already saved."); return; }
+                data.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f) * 3f;
+                data.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f;
+                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f;
+                bool missingSizeLimit = !before.Contains("  _referenceSizeSoftLimit:");
+                if (!data.ApplyModifiedProperties() && !missingSizeLimit) { Debug.Log("Reference battle composition defaults already saved."); return; }
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save reference battle composition.");
                 const string blocks = @"(?ms)^--- !u!114 &-?\d+\r?\n.*?(?=^--- !u!|\z)";

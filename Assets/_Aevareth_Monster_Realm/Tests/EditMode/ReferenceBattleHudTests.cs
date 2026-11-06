@@ -13,6 +13,38 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [Test]
+        public void SavedSmallFightersAreVisiblyLargerThanThePreviousFraming()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, 1080f, 1920f);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(1080f, 1920f);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset");
+                var images = content.GetComponentsInChildren<Image>(true);
+                var fighters = new[] { images.Single(image => image.name == "Player Back Art"), images.Single(image => image.name == "Enemy Front Art") };
+                stage.Configure(map, monster, monster);
+                float[] enlarged = fighters.Select(art => VisibleBounds(stage, content, art)).Select(body => Mathf.Max(body.width, body.height)).ToArray();
+                var baseline = new SerializedObject(stage);
+                baseline.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f);
+                baseline.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f);
+                baseline.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f);
+                baseline.ApplyModifiedPropertiesWithoutUndo();
+                stage.Configure(map, monster, monster);
+                for (int i = 0; i < fighters.Length; i++)
+                {
+                    Rect body = VisibleBounds(stage, content, fighters[i]);
+                    float previous = Mathf.Max(body.width, body.height);
+                    Assert.That(enlarged[i] / previous, Is.InRange(2.5f, 3.001f), fighters[i].name + " remains substantially larger after fitting.");
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCase("leafkit", "verdant-reach", 1080f, 1920f)]
         [TestCase("leafkit", "verdant-reach", 1080f, 2400f)]
         [TestCase("coilfin", "stormforge-reach", 1080f, 1920f)]

@@ -39,6 +39,8 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.27f, .15f);
         [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.81f, .43f);
         [SerializeField, Min(0f)] private float _referenceGroundClearance = 72f;
+        [Tooltip("Begin easing large silhouettes toward the available screen space at this fraction of its capacity.")]
+        [SerializeField, Range(.5f, .95f)] private float _referenceSizeSoftLimit = .95f;
         [SerializeField] private Vector2 _referenceShadowScale = new Vector2(1.15f, 1f);
         [SerializeField, Min(0f)] private float _referenceShadowOpacity = 2.2f;
         [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.04f, -.04f);
@@ -166,6 +168,16 @@ namespace Aevareth.UI
                 Mathf.Min(enemyBounds.yMin, playerBounds.yMin), Mathf.Max(enemyBounds.xMax, playerBounds.xMax),
                 Mathf.Max(enemyBounds.yMax, playerBounds.yMax));
             FitPresentation(arena, content, size, displayBounds, fighters);
+            if (_referenceComposition)
+            {
+                float referenceScale = ReferenceScale(size);
+                Rect allowed = Rect.MinMaxRect(6f * referenceScale,
+                    PanelEdge(content, _playerHealthPanel, true, 661f * referenceScale) + 12f * referenceScale,
+                    size.x - 6f * referenceScale,
+                    PanelEdge(content, _enemyHealthPanel, false, size.y - 260f * referenceScale) - 12f * referenceScale);
+                FitReferenceFighter(_enemyArt, enemyGround, content, allowed, _enemyShadow, _enemyHalo);
+                FitReferenceFighter(_playerArt, playerGround, content, allowed, _playerShadow, _playerHalo);
+            }
             PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
             _stageBackground.enabled=false;
             EnemyGround = enemyGround;
@@ -192,6 +204,60 @@ namespace Aevareth.UI
         private static bool IsArenaPoint(Vector2 point) =>
             !float.IsNaN(point.x) && !float.IsInfinity(point.x) && !float.IsNaN(point.y) && !float.IsInfinity(point.y) &&
             point.x >= 0f && point.x <= 1080f && point.y >= 0f && point.y <= 1920f;
+
+        private void FitReferenceFighter(Image art, Vector2 ground, RectTransform content, Rect allowed,
+            RectTransform shadow, RectTransform halo)
+        {
+            if (art == null || allowed.width <= 0f || allowed.height <= 0f ||
+                !TryFighterBounds(content, out Rect bounds, art)) return;
+            RectTransform rect = art.rectTransform;
+            var arena = (RectTransform)rect.parent;
+            Vector2 contact = (Vector2)content.InverseTransformPoint(arena.TransformPoint(arena.rect.min + ground)) - content.rect.min;
+            float extent = Mathf.Max(bounds.width, bounds.height);
+            Rect reserve = ReferenceFamilyBounds(art.sprite);
+            bounds = new Rect(contact + reserve.min * extent, reserve.size * extent);
+            float capacity = float.PositiveInfinity;
+            if (bounds.xMin < contact.x) capacity = Mathf.Min(capacity, (contact.x - allowed.xMin) / (contact.x - bounds.xMin));
+            if (bounds.xMax > contact.x) capacity = Mathf.Min(capacity, (allowed.xMax - contact.x) / (bounds.xMax - contact.x));
+            if (bounds.yMin < contact.y) capacity = Mathf.Min(capacity, (contact.y - allowed.yMin) / (contact.y - bounds.yMin));
+            if (bounds.yMax > contact.y) capacity = Mathf.Min(capacity, (allowed.yMax - contact.y) / (bounds.yMax - contact.y));
+            if (capacity <= 0f) return;
+            float usage = 1f / capacity;
+            float threshold = Mathf.Clamp(_referenceSizeSoftLimit, .5f, .95f);
+            if (usage <= threshold) return;
+            // Ease toward the edge instead of hard-clamping successive evolved forms to one size.
+            float excess = usage - threshold, headroom = 1f - threshold;
+            float scale = (threshold + headroom * excess / (headroom + excess)) / usage;
+            rect.sizeDelta *= scale;
+            rect.anchoredPosition = ground + Vector2.up * HoverHeight(art, Presentation(art));
+            if (shadow != null) shadow.sizeDelta *= scale;
+            if (halo != null) halo.sizeDelta *= scale;
+            Visual(art)?.Synchronize();
+        }
+
+        private Rect ReferenceFamilyBounds(Sprite sprite)
+        {
+            Rect reserve = new Rect(-.5f, 0f, 1f, 1f);
+            if (_monsterSizing == null || !_monsterSizing.TryGetForm(sprite, out MonsterDefinition family, out _)) return reserve;
+            foreach (var form in _monsterSizing.Forms)
+            {
+                if (form.Monster != family || form.Sprite == null) continue;
+                Rect visible = VisibleRect(form.Sprite);
+                Vector2 pixels = form.Sprite.rect.size, body = Vector2.Scale(pixels, visible.size);
+                float extent = Mathf.Max(body.x, body.y);
+                if (extent <= 0f) continue;
+                Vector2 contact = _monsterSizing.GroundContact(form.Sprite, visible);
+                Vector2 min = Vector2.Scale(visible.min - contact, pixels) / extent;
+                Vector2 max = Vector2.Scale(visible.max - contact, pixels) / extent;
+                float radius = Mathf.Max(Mathf.Abs(min.x), Mathf.Abs(max.x));
+                var presentations = family.BattlePresentation;
+                float hover = presentations != null && form.Stage > 0 && form.Stage <= presentations.Length && presentations[form.Stage - 1].IsValid
+                    ? presentations[form.Stage - 1].HoverHeight * body.y / extent : 0f;
+                reserve = Rect.MinMaxRect(Mathf.Min(reserve.xMin, -radius), Mathf.Min(reserve.yMin, min.y + hover),
+                    Mathf.Max(reserve.xMax, radius), Mathf.Max(reserve.yMax, max.y + hover));
+            }
+            return reserve;
+        }
 
         private static Rect DisplayBounds(RectTransform arena, Vector2 size)
         {
