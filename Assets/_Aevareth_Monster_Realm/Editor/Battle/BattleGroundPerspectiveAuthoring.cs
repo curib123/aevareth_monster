@@ -14,7 +14,7 @@ using UnityEngine.SceneManagement;
 namespace Aevareth.Editor
 {
     /// <summary>Adds editable contacts for newly authored continuous-ground battle paintings.</summary>
-    public static class BattleGroundPerspectiveAuthoring
+    public static partial class BattleGroundPerspectiveAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         private const string SelectionVariable = "AEVARETH_BATTLE_GROUND_ELEMENTS";

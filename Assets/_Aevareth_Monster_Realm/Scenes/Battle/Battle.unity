@@ -4360,10 +4360,19 @@ MonoBehaviour:
   _playerGround: {x: 315, y: 835}
   _elementalEnemyGround: {x: 832, y: 1210}
   _elementalPlayerGround: {x: 313, y: 768}
-  _nearCompanionSize: {x: 455, y: 430}
-  _farCompanionSize: {x: 365, y: 325}
-  _waterFarCompanionSize: {x: 350, y: 320}
+  _nearCompanionSize: {x: 428.5714, y: 420.7792}
+  _farCompanionSize: {x: 291.4286, y: 296.1039}
+  _waterFarCompanionSize: {x: 291.4286, y: 296.1039}
   _monsterSizing: {fileID: 11400000, guid: 735db44be26ec754aa5b300dfbead54c, type: 2}
+  _referenceComposition: 1
+  _referenceBattlefieldAspect: 1.1
+  _referencePlayerContact: {x: 0.27, y: 0.15}
+  _referenceEnemyContact: {x: 0.81, y: 0.43}
+  _referenceGroundClearance: 72
+  _referenceShadowScale: {x: 1.15, y: 1}
+  _referenceShadowOpacity: 2.2
+  _referencePlayerShadowOffset: {x: -0.04, y: -0.04}
+  _referenceEnemyShadowOffset: {x: 0.02, y: -0.025}
   _elementGroundAnchors:
   - Element: 0
     Player: {x: 285, y: 805}

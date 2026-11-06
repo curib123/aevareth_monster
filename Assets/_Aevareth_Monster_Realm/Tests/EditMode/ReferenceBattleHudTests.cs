@@ -13,6 +13,176 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [TestCase("leafkit", "verdant-reach", 1080f, 1920f)]
+        [TestCase("leafkit", "verdant-reach", 1080f, 2400f)]
+        [TestCase("coilfin", "stormforge-reach", 1080f, 1920f)]
+        public void PortraitFightersUseReferenceContactsAndVisibleDepth(string family, string world, float width, float height)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, width, height);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(width, height);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + family + ".asset");
+                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(5));
+                stage.Configure(map, monster, monster, 100, 100);
+                Canvas.ForceUpdateCanvases();
+                Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
+                Vector2 farContact = stage.ProjectToParent(stage.EnemyGround, content);
+                Rect health = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform);
+                var images = content.GetComponentsInChildren<Image>(true);
+                Rect near = VisibleBounds(stage, content, images.Single(image => image.name == "Player Back Art"));
+                Rect far = VisibleBounds(stage, content, images.Single(image => image.name == "Enemy Front Art"));
+                float depthRatio = Mathf.Max(near.width, near.height) / Mathf.Max(far.width, far.height);
+                Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.27f).Within(.015f), "The near ground contact occupies the left foreground.");
+                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.81f).Within(.015f), "The far ground contact occupies the right background.");
+                Assert.That(nearContact.y - health.yMax, Is.EqualTo(72f * content.rect.width / 1080f).Within(2f),
+                    "The near feet remain just above the existing player health panel.");
+                Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The same fifth form has a visibly stronger near/far depth difference.");
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void EveryCanonicalFormKeepsBothVisibleBodiesAtStableReferenceContactsAndPreservesGrowth()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, 1080f, 1920f);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(1080f, 1920f);
+                var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
+                    .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+                var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                    .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).OrderBy(monster => monster.Id).ToArray();
+                Assert.That(families.Length, Is.EqualTo(80));
+                var levels = Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(level => MonsterGrowth.EvolutionStageForLevel(level, 5))
+                    .Select(group => group.First()).ToArray();
+                Assert.That(levels.Length, Is.EqualTo(5));
+                var images = content.GetComponentsInChildren<Image>(true);
+                Image near = images.Single(image => image.name == "Player Back Art");
+                Image far = images.Single(image => image.name == "Enemy Front Art");
+                var sizing = MonsterStageSizing.Load();
+                foreach (var monster in families)
+                {
+                    Assert.That(monster.EvolutionFront.Length, Is.EqualTo(5), monster.Id);
+                    var preview = Object.Instantiate(monster);
+                    try
+                    {
+                        preview.EvolutionFront = (Sprite[])monster.EvolutionFront.Clone();
+                        preview.EvolutionBack = (Sprite[])monster.EvolutionBack.Clone();
+                        preview.BattlePresentation = (MonsterBattlePresentation[])monster.BattlePresentation.Clone();
+                        var map = maps.Single(candidate => candidate.Element == monster.Element);
+                        Vector2 firstNear = Vector2.zero, firstFar = Vector2.zero;
+                        float previousNear = 0f, previousFar = 0f;
+                        for (int form = 0; form < 5; form++)
+                        {
+                            Sprite source = monster.EvolutionFront[form];
+                            // A disposable visual slot exposes restricted forms without changing their gameplay type or lock.
+                            int slot = preview.GetEvolutionStage(levels[form]) - 1;
+                            preview.EvolutionFront[slot] = preview.EvolutionBack[slot] = source;
+                            preview.BattlePresentation[slot] = monster.BattlePresentation[form];
+                            stage.Configure(map, preview, preview, levels[form], levels[form]);
+                            string label = monster.Id + "/stage-" + (form + 1);
+                            Assert.That(near.sprite, Is.SameAs(source), label);
+                            Assert.That(far.sprite, Is.SameAs(source), label);
+                            foreach (Image art in new[] { near, far })
+                                Assert.That(art.GetComponent<BattleMonsterVisual>().Renderer.sprite, Is.SameAs(source), label);
+                            Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
+                            Vector2 farContact = stage.ProjectToParent(stage.EnemyGround, content);
+                            if (form == 0) { firstNear = nearContact; firstFar = farContact; }
+                            Assert.That(Vector2.Distance(nearContact, firstNear), Is.LessThan(.2f), label + " near contact stays fixed across growth.");
+                            Assert.That(Vector2.Distance(farContact, firstFar), Is.LessThan(.2f), label + " far contact stays fixed across growth.");
+                            Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.27f).Within(.015f), label);
+                            Assert.That(farContact.x / content.rect.width, Is.EqualTo(.81f).Within(.015f), label);
+                            float lower = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform).yMax;
+                            float upper = Bounds(content, (RectTransform)HealthPanel(content, "Enemy").transform).yMin;
+                            Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);
+                            foreach (Rect body in new[] { nearBody, farBody })
+                            {
+                                Assert.That(body.xMin, Is.GreaterThanOrEqualTo(0f), label);
+                                Assert.That(body.xMax, Is.LessThanOrEqualTo(content.rect.width), label);
+                                Assert.That(body.yMin, Is.GreaterThan(lower), label);
+                                Assert.That(body.yMax, Is.LessThan(upper), label);
+                            }
+                            Rect sourceBody = sizing.VisibleBounds(source, new Rect(0f, 0f, 1f, 1f));
+                            float aspect = source.rect.width * sourceBody.width / (source.rect.height * sourceBody.height);
+                            Assert.That(nearBody.width / nearBody.height, Is.EqualTo(aspect).Within(.01f), label + " preserves source proportions.");
+                            Assert.That(farBody.width / farBody.height, Is.EqualTo(aspect).Within(.01f), label + " preserves source proportions.");
+                            float nearExtent = Mathf.Max(nearBody.width, nearBody.height), farExtent = Mathf.Max(farBody.width, farBody.height);
+                            Assert.That(nearExtent, Is.GreaterThan(previousNear), label + " grows on the near side.");
+                            Assert.That(farExtent, Is.GreaterThan(previousFar), label + " grows on the far side.");
+                            Assert.That(nearExtent / farExtent, Is.InRange(1.35f, 1.6f), label + " retains visible depth.");
+                            previousNear = nearExtent; previousFar = farExtent;
+                        }
+                    }
+                    finally { Object.DestroyImmediate(preview); }
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [TestCase("leafkit", "verdant-reach", 1920f)]
+        [TestCase("coilfin", "stormforge-reach", 2400f)]
+        public void CinematicContainmentFitsTheSampledBodiesWithoutMovingTheHud(string family, string world, float height)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                PreparePreviewCanvas(stage, 1080f, height);
+                var content = (RectTransform)stage.transform.Find("Portrait Content");
+                content.sizeDelta = new Vector2(1080f, height);
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + family + ".asset");
+                var arena = (RectTransform)content.Find("Battle Arena");
+                var images = content.GetComponentsInChildren<Image>(true);
+                Image near = images.Single(image => image.name == "Player Back Art"), far = images.Single(image => image.name == "Enemy Front Art");
+                var ui = new[] { "Player Health Panel", "Enemy Health Panel", "Battle Skill Panel", "BattleItemsButton", "BattleRetreatButton", "BattleSwitchButton" }
+                    .Select(name => (RectTransform)content.Find(name)).ToArray();
+                stage.Configure(map, monster, monster, 100, 100);
+                Rect[] idleUi = ui.Select(rect => Bounds(content, rect)).ToArray();
+                foreach (bool enemyCaster in new[] { false, true })
+                foreach (float tilt in new[] { -8f, 8f })
+                {
+                    arena.localRotation = Quaternion.identity;
+                    near.rectTransform.localRotation = far.rectTransform.localRotation = Quaternion.identity;
+                    stage.Configure(map, monster, monster, 100, 100);
+                    Image caster = enemyCaster ? far : near, target = enemyCaster ? near : far;
+                    caster.rectTransform.anchoredPosition += stage.DirectStrikeDisplacement(caster, target);
+                    caster.rectTransform.localScale = new Vector3(1.06f, .94f, 1f);
+                    caster.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -12f);
+                    target.rectTransform.anchoredPosition += new Vector2(enemyCaster ? -28f : 28f, 10f);
+                    target.rectTransform.localScale = new Vector3(1.035f, .955f, 1f);
+                    target.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 13f);
+                    arena.localScale *= 1.16f;
+                    arena.localRotation = Quaternion.Euler(0f, 0f, tilt);
+                    arena.anchoredPosition += new Vector2(Mathf.Sign(tilt) * 80f, -160f);
+                    float lower = idleUi[0].yMax, upper = idleUi[1].yMin;
+                    Assert.That(new[] { near, far }.Select(art => VisibleBounds(stage, content, art)).Any(body =>
+                        body.xMin < 0f || body.xMax > content.rect.width || body.yMin <= lower || body.yMax >= upper),
+                        Is.True, "This sample must exercise containment rather than an already safe frame.");
+                    stage.ConstrainCinematicFrame();
+                    foreach (Image art in new[] { near, far })
+                    {
+                        Rect body = VisibleBounds(stage, content, art);
+                        Assert.That(body.xMin, Is.GreaterThanOrEqualTo(-.1f), art.name);
+                        Assert.That(body.xMax, Is.LessThanOrEqualTo(content.rect.width + .1f), art.name);
+                        Assert.That(body.yMin, Is.GreaterThan(lower), art.name);
+                        Assert.That(body.yMax, Is.LessThan(upper), art.name);
+                    }
+                    for (int i = 0; i < ui.Length; i++)
+                        Assert.That(Bounds(content, ui[i]), Is.EqualTo(idleUi[i]), ui[i].name + " stays at its idle layout during camera containment.");
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCase(1080f, 1760f)]
         [TestCase(1080f, 1920f)]
         [TestCase(1080f, 2400f)]
@@ -446,16 +616,13 @@ namespace Aevareth.Tests.EditMode
             Image enemy = images.Single(image => image.name == "Enemy Front Art");
             Image player = images.Single(image => image.name == "Player Back Art");
             enemy.rectTransform.localScale = player.rectTransform.localScale = Vector3.one;
-            Vector2 separation = stage.VisualCenter(enemy) - stage.VisualCenter(player);
-            float distance = separation.magnitude;
-            Vector2 strike = separation.normalized * Mathf.Min(distance * .78f, Mathf.Max(0f, distance - 150f));
             foreach (bool enemyCaster in new[] { false, true })
             foreach (float cameraDirection in new[] { -1f, 1f })
             {
                 Image caster = enemyCaster ? enemy : player;
                 Image target = enemyCaster ? player : enemy;
                 float facing = enemyCaster ? -1f : 1f;
-                caster.rectTransform.anchoredPosition += strike * facing;
+                caster.rectTransform.anchoredPosition += stage.DirectStrikeDisplacement(caster, target);
                 caster.rectTransform.localScale = new Vector3(1.025f, .975f, 1f);
                 caster.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -3.5f * facing);
                 target.rectTransform.anchoredPosition += new Vector2(28f * facing, 10f);
@@ -464,6 +631,7 @@ namespace Aevareth.Tests.EditMode
                 arena.localScale = arenaScale * 1.06f;
                 arena.localRotation = Quaternion.Euler(0f, 0f, .85f * cameraDirection);
                 arena.anchoredPosition = arenaPosition + new Vector2(24f * cameraDirection, 24f * cameraDirection);
+                stage.ConstrainCinematicFrame();
                 foreach (Image art in new[] { enemy, player })
                 {
                     Rect bounds = VisibleBounds(stage, content, art);
@@ -484,21 +652,16 @@ namespace Aevareth.Tests.EditMode
 
         private static Rect VisibleBounds(BattleStageLayout stage, RectTransform content, Image art)
         {
-            var serialized = new SerializedObject(stage);
-            var sprites = serialized.FindProperty("_sprites");
-            Rect visible = new Rect(0f, 0f, 1f, 1f);
-            for (int i = 0; i < sprites.arraySize; i++)
-                if (sprites.GetArrayElementAtIndex(i).objectReferenceValue == art.sprite)
-                {
-                    visible = serialized.FindProperty("_visibleRects").GetArrayElementAtIndex(i).rectValue;
-                    break;
-                }
+            var sizing = MonsterStageSizing.Load();
+            Rect visible = sizing != null ? sizing.VisibleBounds(art.sprite, new Rect(0f, 0f, 1f, 1f)) : new Rect(0f, 0f, 1f, 1f);
+            var visual = art.GetComponent<BattleMonsterVisual>();
             RectTransform rect = art.rectTransform;
             Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
             foreach (Vector2 point in new[] { visible.min, visible.max,
                 new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
             {
-                Vector2 projected = content.InverseTransformPoint(rect.TransformPoint(Vector2.Scale(point - rect.pivot, rect.rect.size)));
+                Vector2 faced = visual != null ? visual.FacingPoint(point) : point;
+                Vector2 projected = content.InverseTransformPoint(rect.TransformPoint(Vector2.Scale(faced - rect.pivot, rect.rect.size)));
                 min = Vector2.Min(min, projected);
                 max = Vector2.Max(max, projected);
             }

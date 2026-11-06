@@ -32,6 +32,17 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _farCompanionSize = new Vector2(350f, 285f);
         [SerializeField] private Vector2 _waterFarCompanionSize = new Vector2(320f, 255f);
         [SerializeField] private MonsterStageSizing _monsterSizing;
+        [Header("Authored battlefield composition")]
+        [SerializeField] private bool _referenceComposition;
+        [SerializeField, Min(.1f)] private float _referenceBattlefieldAspect = 1.1f;
+        [Tooltip("Ground contacts within the battlefield, measured from its bottom left.")]
+        [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.27f, .15f);
+        [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.81f, .43f);
+        [SerializeField, Min(0f)] private float _referenceGroundClearance = 72f;
+        [SerializeField] private Vector2 _referenceShadowScale = new Vector2(1.15f, 1f);
+        [SerializeField, Min(0f)] private float _referenceShadowOpacity = 2.2f;
+        [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.04f, -.04f);
+        [SerializeField] private Vector2 _referenceEnemyShadowOffset = new Vector2(.02f, -.025f);
         [Serializable]
         private struct ElementGroundAnchor
         {
@@ -119,6 +130,12 @@ namespace Aevareth.UI
             {
                 playerGround = authoredPlayer;
                 enemyGround = authoredEnemy;
+            }
+            if (_referenceComposition)
+            {
+                Vector2 field = new Vector2(1080f, 1080f / Mathf.Max(.1f, _referenceBattlefieldAspect));
+                playerGround = Vector2.Scale(_referencePlayerContact, field);
+                enemyGround = Vector2.Scale(_referenceEnemyContact, field);
             }
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
             float framingScale = _monsterSizing != null ? _monsterSizing.MaximumScale : 1f;
@@ -227,6 +244,20 @@ namespace Aevareth.UI
         private void FitPresentation(RectTransform arena, RectTransform content, Vector2 size,
             Rect displayBounds, Rect fighters)
         {
+            if (_referenceComposition)
+            {
+                float referenceScale = ReferenceScale(size);
+                float fieldHeight = 1080f / Mathf.Max(.1f, _referenceBattlefieldAspect);
+                float floor = PanelEdge(content, _playerHealthPanel, true, 661f * referenceScale) +
+                    _referenceGroundClearance * referenceScale;
+                float fieldBottom = floor - _referencePlayerContact.y * fieldHeight * referenceScale;
+                arena.anchorMin = arena.anchorMax = Vector2.zero;
+                arena.pivot = new Vector2(.5f, fieldHeight * .5f / 1920f);
+                arena.sizeDelta = new Vector2(1080f, 1920f);
+                arena.localScale = Vector3.one * referenceScale;
+                arena.anchoredPosition = new Vector2(size.x * .5f, fieldBottom + fieldHeight * .5f * referenceScale);
+                return;
+            }
             float scale = Mathf.Min(size.x / 1080f, size.y / 1760f);
             float padding = 24f;
             var names = new[] { "EnemyName", "Enemy HP Track", "EnemyHp" };
@@ -289,6 +320,76 @@ namespace Aevareth.UI
                 RectTransform rect = content.Find(name) as RectTransform;
                 if (rect != null) rect.anchoredPosition += Vector2.up * shift;
             }
+        }
+
+        /// <summary>Keeps the sampled cinematic pose inside the existing health plates without changing its timing.</summary>
+        public void ConstrainCinematicFrame()
+        {
+            if (!_referenceComposition || !_configured) return;
+            RectTransform arena = _stageBackground != null ? _stageBackground.transform.parent as RectTransform : null;
+            RectTransform content = arena != null ? arena.parent as RectTransform : null;
+            if (content == null || content.rect.width <= 0f || content.rect.height <= 0f) return;
+            Vector2 size = content.rect.size;
+            float scale = ReferenceScale(size);
+            Rect allowed = Rect.MinMaxRect(6f * scale,
+                PanelEdge(content, _playerHealthPanel, true, 661f * scale) + 12f * scale,
+                size.x - 6f * scale,
+                PanelEdge(content, _enemyHealthPanel, false, size.y - 260f * scale) - 12f * scale);
+            if (allowed.width <= 0f || allowed.height <= 0f || !TryFighterBounds(content, out Rect bounds)) return;
+            if (bounds.xMin >= allowed.xMin && bounds.xMax <= allowed.xMax &&
+                bounds.yMin >= allowed.yMin && bounds.yMax <= allowed.yMax) return;
+
+            float fit = Mathf.Min(1f, Mathf.Min(allowed.width / bounds.width, allowed.height / bounds.height));
+            if (fit < 1f)
+            {
+                arena.localScale *= fit;
+                if (!TryFighterBounds(content, out bounds)) return;
+            }
+            arena.anchoredPosition += new Vector2(
+                Mathf.Clamp(0f, allowed.xMin - bounds.xMin, allowed.xMax - bounds.xMax),
+                Mathf.Clamp(0f, allowed.yMin - bounds.yMin, allowed.yMax - bounds.yMax));
+        }
+
+        private bool TryFighterBounds(RectTransform content, out Rect bounds)
+        {
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            AccumulateFighterBounds(_enemyArt, content, ref min, ref max);
+            AccumulateFighterBounds(_playerArt, content, ref min, ref max);
+            bounds = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            return bounds.width > 0f && bounds.height > 0f;
+        }
+
+        private void AccumulateFighterBounds(Image art, RectTransform content, ref Vector2 min, ref Vector2 max)
+        {
+            if (art == null || art.sprite == null) return;
+            Rect visible = VisibleRect(art.sprite);
+            RectTransform rect = art.rectTransform;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                Vector2 point = new Vector2((corner & 1) == 0 ? visible.xMin : visible.xMax,
+                    (corner & 2) == 0 ? visible.yMin : visible.yMax);
+                Vector2 local = Vector2.Scale(FacingPoint(art, point) - rect.pivot, rect.rect.size);
+                Vector2 projected = (Vector2)content.InverseTransformPoint(rect.TransformPoint(local)) - content.rect.min;
+                min = Vector2.Min(min, projected);
+                max = Vector2.Max(max, projected);
+            }
+        }
+
+        private static float ReferenceScale(Vector2 size) => Mathf.Min(size.x, size.y * 1080f / 1760f) / 1080f;
+
+        private static float PanelEdge(RectTransform content, MonsterHealthPanel panel, bool top, float fallback)
+        {
+            if (panel == null) return fallback;
+            var rect = (RectTransform)panel.transform;
+            float edge = top ? float.NegativeInfinity : float.PositiveInfinity;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                Vector2 point = new Vector2((corner & 1) == 0 ? rect.rect.xMin : rect.rect.xMax,
+                    (corner & 2) == 0 ? rect.rect.yMin : rect.rect.yMax);
+                float y = content.InverseTransformPoint(rect.TransformPoint(point)).y - content.rect.yMin;
+                edge = top ? Mathf.Max(edge, y) : Mathf.Min(edge, y);
+            }
+            return edge;
         }
 
         /// <summary>Projects arena-local presentation points to another UI container without moving the painted contacts.</summary>
@@ -441,11 +542,13 @@ namespace Aevareth.UI
             art.color = Color.white;
 
             float width = rect.sizeDelta.x * visible.width;
-            PlaceGround(shadow, ground, Visual(art) != null ? presentation.ShadowScale * width : new Vector2(width * .76f, width * .16f));
-            if (Visual(art) != null && shadow != null && shadow.TryGetComponent(out BattleShadowGraphic shadowGraphic))
+            Vector2 shadowSize = Visual(art) != null ? presentation.ShadowScale * width : new Vector2(width * .76f, width * .16f);
+            if (_referenceComposition) shadowSize = Vector2.Scale(shadowSize, _referenceShadowScale);
+            PlaceGround(shadow, ground + ShadowOffset(art), shadowSize);
+            if ((Visual(art) != null || _referenceComposition) && shadow != null && shadow.TryGetComponent(out BattleShadowGraphic shadowGraphic))
             {
                 Color tint = shadowGraphic.color;
-                tint.a = presentation.ShadowOpacity;
+                tint.a = Mathf.Clamp01(presentation.ShadowOpacity * (_referenceComposition ? _referenceShadowOpacity : 1f));
                 shadowGraphic.color = tint;
             }
             PlaceGround(halo, ground, new Vector2(width * 0.92f, width * 0.21f));
@@ -539,10 +642,17 @@ namespace Aevareth.UI
             Vector3 scale = art.rectTransform.localScale;
             if (shadow != null)
             {
-                shadow.anchoredPosition = point;
+                shadow.anchoredPosition = point + ShadowOffset(art);
                 shadow.localScale = new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.x), 1f);
             }
             if (halo != null) halo.anchoredPosition = point;
+        }
+
+        private Vector2 ShadowOffset(Image art)
+        {
+            if (!_referenceComposition || art == null || art.sprite == null) return Vector2.zero;
+            float width = art.rectTransform.rect.width * VisibleRect(art.sprite).width * Mathf.Abs(art.rectTransform.localScale.x);
+            return (art == _playerArt ? _referencePlayerShadowOffset : _referenceEnemyShadowOffset) * width;
         }
 
         private Rect VisibleRect(Sprite sprite)

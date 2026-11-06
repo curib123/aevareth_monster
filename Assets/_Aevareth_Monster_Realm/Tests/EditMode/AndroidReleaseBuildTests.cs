@@ -13,6 +13,38 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class AndroidReleaseBuildTests
     {
+        private const string MonsterArt = "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png";
+        private const string MonsterAtlas = "Assets/_Aevareth_Monster_Realm/Art/Atlases/Monsters/batch-001.spriteatlas";
+        private const string GeneratedAtlasPage = "Built-in Texture2D: sactx-6-4096x4096-ASTC 4x4-batch-001-29fc5202";
+
+        [TestCase(MonsterArt, true, MonsterArt, false, false)]
+        [TestCase(MonsterAtlas, false, MonsterAtlas, false, false)]
+        [TestCase(GeneratedAtlasPage, true, MonsterAtlas, false, false)]
+        [TestCase("Built-in Texture2D: sactx-0-4096x4096-ASTC 4x4-batch-999-29fc5202", true, null, true, false)]
+        [TestCase("Built-in Texture2D: sactx-0-4096x4096-ASTC 4x4-batch-001-extra-29fc5202", true, null, true, false)]
+        [TestCase("", true, null, true, false)]
+        [TestCase(GeneratedAtlasPage, true, null, false, true)]
+        public void PackedMonsterAttributionRequiresCompleteNamesAndRetainsUnknownTextures(
+            string path, bool texture2D, string expectedPath, bool expectedUnknown, bool ambiguousAtlas)
+        {
+            var classifier = typeof(AndroidPlaytestBuild).GetMethod("ClassifyPackedPath", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(classifier, Is.Not.Null);
+            string[] atlases = ambiguousAtlas
+                ? new[] { MonsterAtlas, "Assets/Other/batch-001.spriteatlas" }
+                : new[] { MonsterAtlas, "Assets/Other/interface.spriteatlas" };
+            if (ambiguousAtlas)
+            {
+                var error = Assert.Throws<TargetInvocationException>(() => classifier.Invoke(null, new object[] { path, texture2D, atlases }));
+                Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
+                Assert.That(error.InnerException.Message, Does.Contain("unique"));
+                return;
+            }
+            object result = classifier.Invoke(null, new object[] { path, texture2D, atlases });
+            Type type = result.GetType();
+            Assert.That(type.GetField("monsterPath").GetValue(result), Is.EqualTo(expectedPath));
+            Assert.That(type.GetField("unclassifiedTexture").GetValue(result), Is.EqualTo(expectedUnknown));
+        }
+
         [Test]
         public void MissingOutputFailsBeforeChangingProjectSettings()
         {
