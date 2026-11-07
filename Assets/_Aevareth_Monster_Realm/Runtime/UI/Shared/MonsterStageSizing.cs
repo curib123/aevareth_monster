@@ -246,6 +246,18 @@ namespace Aevareth.UI
                 { error = "Stage sizes must be finite, increasing and between 0.1 and 2."; break; }
             if (error != null) return false;
             if (!Positive(WorldReferenceSize.x) || !Positive(WorldReferenceSize.y)) error = "World reference dimensions must be positive and finite.";
+            if (!Positive(HeroViewportWidth) || HeroViewportWidth > 1f ||
+                !Positive(HeroViewportHeight) || HeroViewportHeight > .8f)
+                error = "Hero viewport width and height must be finite, positive fractions.";
+            if (HeroStageBoosts == null || HeroStageBoosts.Length < 5)
+                error = "Author five positive hero portrait boosts.";
+            else
+                for (int i = 0; i < 5; i++)
+                {
+                    if (!Positive(HeroStageBoosts[i]) || HeroStageBoosts[i] > 3f ||
+                        (i > 0 && ForStage(i + 1) * HeroStageBoosts[i] <= ForStage(i) * HeroStageBoosts[i - 1]))
+                    { error = "Hero stage boosts must preserve visible evolution growth."; break; }
+                }
             var sprites = new HashSet<Sprite>();
             if (Forms == null || FamilyAdjustments == null || StageAdjustments == null || SpriteAdjustments == null || Contexts == null) error = "Sizing tables cannot be null.";
             if (error != null) return false;
