@@ -177,7 +177,7 @@ namespace Aevareth.UI
             // artist overrides can never push the silhouette outside its slot.
             float capacity = Mathf.Min(maximum.x / (fitted.x * body.width),
                 maximum.y / (fitted.y * body.height));
-            return fitted * Mathf.Max(.01f, Mathf.Min(boost, capacity));
+            return fitted * Mathf.Min(boost, Mathf.Max(0f, capacity));
         }
 
         private Vector2 Envelope(MonsterDefinition monster)
