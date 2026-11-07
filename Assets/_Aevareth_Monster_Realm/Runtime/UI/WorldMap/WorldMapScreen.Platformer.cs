@@ -195,6 +195,18 @@ namespace Aevareth.UI
 
         public WorldProgress PlatformerProgress => _session?.Progress;
 
+        /// <summary>Read-only next reachable story step; keeps existing quest and unlock authority.</summary>
+        public bool TryGetPlatformerGuideLocation(out string worldId, out string locationId)
+        {
+            worldId = _currentMap != null ? _currentMap.Id : null;
+            locationId = null;
+            if (_session == null || _currentMap == null) return false;
+            var next = ExplorationGuidance.NextStep(_session, _currentMap);
+            if (next == null || string.IsNullOrEmpty(next.Id)) return false;
+            locationId = next.Id;
+            return true;
+        }
+
         public bool HasCommittedPlatformerLegendaryEncounter(string worldId, string locationId)
         {
             var encounter = _session?.Encounter;
