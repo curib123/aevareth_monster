@@ -238,7 +238,7 @@ namespace Aevareth.UI
             if (_gildedLayout != null) { FitGildedHero(visible); return; }
             // Reserve the collection strip first; compact hosts reduce the hero rather than overlap HP/status text.
             float feet = _collection != null ? NameplateY(h) + 110f : h * .49f;
-            float height = _collection != null ? Mathf.Clamp(Mathf.Min(h - 330f, h * .815f - 48f) - feet, 160f, 430f) : 530f;
+            float height = _collection != null ? Mathf.Clamp(Mathf.Min(h - 180f, h * .905f - 28f) - feet, 160f, h * .36f) : h * .36f;
             Vector2 portraitMaximum = MonsterStageSizing.BattleReferencePortraitMaximum(
                 new Vector2(w, h), new Vector2(w - 80f, height));
             MonsterSilhouetteLayout.Fit(_hero, sprite, visible, new Vector2(w * .5f, feet), portraitMaximum, MonsterSizeContext.Home);
