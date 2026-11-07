@@ -25,6 +25,8 @@ namespace Aevareth.UI
             if (_chest != null) _chest.Bind(owner, _worldId, _locationId);
         }
 
+        public Vector2 GuidePosition => _checkpoint != null ? (Vector2)_checkpoint.position : (Vector2)transform.position;
+
         public bool Matches(string worldId, string locationId) =>
             string.Equals(_worldId, worldId, System.StringComparison.Ordinal) &&
             (string.Equals(_locationId, locationId, System.StringComparison.Ordinal) ||
