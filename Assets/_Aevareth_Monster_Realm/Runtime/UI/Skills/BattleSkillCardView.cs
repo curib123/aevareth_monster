@@ -36,14 +36,31 @@ namespace Aevareth.UI
             if(_rune!=null){_rune.sprite=SkillArtworkView.Resolve(skill);_rune.enabled=false;}
             if(_name!=null)_name.text=skill.DisplayName;
             if(_cost!=null)_cost.text=uses+"/"+skill.MaxUses;
-            UpdateEffectiveness(skill.Element,battle.EnemyElement);
+            UpdateEffectiveness(skill,battle.EnemyElement);
             BattleHudStyle.ApplyCard(GetComponent<Button>(),skill);
+        }
+
+        /// <summary>Self-targeted buffs and shields have no enemy effectiveness.</summary>
+        public static int EffectivenessFor(BattleSkill skill, MapElement defender)
+        {
+            if (skill == null || skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
+                return 100;
+            return Elements.EffectivenessPercent(skill.Element, defender);
+        }
+
+        public void UpdateEffectiveness(BattleSkill skill, MapElement defender)
+        {
+            SetEffectivenessIndicator(EffectivenessFor(skill, defender));
         }
 
         public void UpdateEffectiveness(MapElement attacker,MapElement defender)
         {
+            SetEffectivenessIndicator(Elements.EffectivenessPercent(attacker,defender));
+        }
+
+        private void SetEffectivenessIndicator(int percent)
+        {
             if(_effectivenessIcon==null)return;
-            int percent=Elements.EffectivenessPercent(attacker,defender);
             _effectivenessIcon.sprite=percent>100?_advantageIcon:percent<100?_disadvantageIcon:_neutralIcon;
             _effectivenessIcon.enabled=_effectivenessIcon.sprite!=null;
         }
