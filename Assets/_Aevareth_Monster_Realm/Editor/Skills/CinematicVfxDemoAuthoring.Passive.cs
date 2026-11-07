@@ -35,7 +35,7 @@ namespace Aevareth.Editor
                     view.ActivationCue=AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/Skills/Cinematic/Electric-Recovery.wav");
                     view.Clear();prefab=PrefabUtility.SaveAsPrefabAsset(root,path);
                 }
-                finally { Object.DestroyImmediate(root); }
+                finally { UnityEngine.Object.DestroyImmediate(root); }
             }
             // Explicit, additive prefab migration; never overwrite a complete Inspector palette.
             var required = Elements.All.Select(element =>
