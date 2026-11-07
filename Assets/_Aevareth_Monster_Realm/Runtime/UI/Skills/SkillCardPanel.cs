@@ -122,7 +122,7 @@ namespace Aevareth.UI
             _title.text=skill?.DisplayName??"Empty slot";
             _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Type+(!compact?" · "+(skill.CooldownTurns==0?"No cooldown":"Cooldown "+skill.CooldownTurns+" turns"):string.Empty):string.Empty;
             _role.gameObject.SetActive(skill!=null);
-            if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null);if(skill!=null)_roleIcon.SetRole(skill.Role);}
+            if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null&&!authoredBattleLayout);if(skill!=null)_roleIcon.SetRole(skill.Role);}
             if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetRole(skill.Role);}
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(_showLibraryLock&&locked&&skill!=null);
             _effect.text=skill?.Description??string.Empty;
@@ -146,11 +146,20 @@ namespace Aevareth.UI
             foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
         }
-        /// <summary>Show the battle move's role at the right while retaining meaningful status messages.</summary>
+        /// <summary>
+        /// Battle uses the Monster View's compact four-skill presentation: circular
+        /// artwork, skill name, remaining uses, and a separate effectiveness icon.
+        /// The saved Battle scene owns all static element positions and colors.
+        /// </summary>
         public void LayoutBattle()
         {
             _role.gameObject.SetActive(false);
-            if(_skill==null||_state.text=="Ready")_state.gameObject.SetActive(false);
+            _effect.gameObject.SetActive(false);
+            if (_roleIcon != null) _roleIcon.gameObject.SetActive(false);
+            if (_cornerRoleIcon != null) _cornerRoleIcon.gameObject.SetActive(false);
+            _uses.text = _skill == null ? string.Empty :
+                Mathf.Clamp(_shownUses, 0, _skill.MaxUses) + "/" + _skill.MaxUses;
+            if (_skill == null || _state.text == "Ready") _state.gameObject.SetActive(false);
         }
         /// <summary>Codex-only reading layout. Other skill surfaces keep their existing layout.</summary>
         public float LayoutArchive(float width,bool compact=false,bool showRole=false)
