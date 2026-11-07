@@ -103,7 +103,9 @@ namespace Aevareth.UI
             if (waypoints == null || waypoints.Length == 0) return 0;
             Transform entrance = waypoints[0];
             if (entrance == null) return 0;
-            if (player.y < entrance.position.y - verticalTolerance)
+            // The character's Rigidbody2D position is near its feet. Returning to
+            // the ground must re-route through the first accessible ledge.
+            if (player.y < entrance.position.y - Mathf.Min(.45f, verticalTolerance))
                 lastReached = -1;
             lastReached = Mathf.Clamp(lastReached, -1, waypoints.Length - 1);
             for (int i = 0; i < waypoints.Length; i++)
