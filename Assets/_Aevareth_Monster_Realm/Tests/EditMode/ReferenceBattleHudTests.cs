@@ -322,6 +322,42 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void FourBattleSkillCardsUseOneElementalFaceWithoutExtraPanels()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var cards = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<BattleSkillCardView>(true)).ToArray();
+                Assert.That(cards.Length, Is.EqualTo(4));
+                foreach (var card in cards)
+                {
+                    var button = card.GetComponent<Button>();
+                    var face = card.GetComponent<Image>();
+                    var panel = card.GetComponent<SkillCardPanel>();
+                    Assert.That(button.targetGraphic, Is.SameAs(face), card.name);
+                    Assert.That(face.enabled, Is.True, card.name);
+                    Assert.That(panel, Is.Not.Null);
+                    Assert.That(new SerializedObject(panel).FindProperty("_focus").objectReferenceValue,
+                        Is.Null, card.name + " must not have a second focus background.");
+                    foreach (var redundant in new[]
+                    {
+                        "Navy Glass", "Gold Inlay", "Gilded Frame",
+                        "Skill Focus", "Skill Parchment Face", "Battle Skill Frame"
+                    })
+                        Assert.That(card.GetComponentsInChildren<Transform>(true)
+                            .Any(child => child.name == redundant), Is.False,
+                            card.name + " still has an extra panel: " + redundant);
+                    Assert.That(card.transform.Find("Effectiveness Indicator"), Is.Not.Null, card.name);
+                    Assert.That(card.transform.Find("Skill Title"), Is.Not.Null, card.name);
+                    Assert.That(card.transform.Find("Skill Role"), Is.Not.Null, card.name);
+                    Assert.That(card.transform.Find("Skill Uses"), Is.Not.Null, card.name);
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void ReadyBattleCardsMatchMonsterViewWithEffectivenessAtRight()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
