@@ -56,33 +56,47 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(1080f, 1920f)]
         [TestCase(941f, 1672f)]
-        public void HomeAndMonsterViewShareBattleReferencePortraitFootprint(float width, float height)
+        public void HomeAndMonsterViewFitTheSameLargeBattleInspiredSilhouette(float width, float height)
         {
             var screen = new Vector2(width, height);
-            float monsterViewHeroHeight = Mathf.Min(height * .44f, 820f);
+            float monsterViewHeroHeight = Mathf.Min(height * .53f, 1000f);
             Vector2 home = MonsterStageSizing.BattleReferencePortraitMaximum(
-                screen, new Vector2(width * .75f, height * .36f));
+                screen, new Vector2(width * .90f, height * .42f));
             Vector2 detail = MonsterStageSizing.BattleReferencePortraitMaximum(
-                screen, new Vector2(width * .75f, monsterViewHeroHeight * .76f));
+                screen, new Vector2(width * .90f, monsterViewHeroHeight * .86f));
             Assert.That(Vector2.Distance(home, detail), Is.LessThan(.01f),
-                "Full Home and Monster View must use the same visible-body footprint at this resolution.");
-            Assert.That(home.x, Is.EqualTo(width * .61f).Within(.01f));
-            Assert.That(home.y, Is.EqualTo(height * .30f).Within(.01f));
+                "Home and Monster View should reserve identical full portrait silhouette space.");
+            Assert.That(home.x, Is.EqualTo(width * .86f).Within(.01f));
+            Assert.That(home.y, Is.EqualTo(height * .40f).Within(.01f));
 
             var sizing = MonsterStageSizing.Load();
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
             Assert.That(sizing, Is.Not.Null);
             Assert.That(monster, Is.Not.Null);
+            float earlierHeight = 0f;
             foreach (int level in new[] { 1, 80 })
             {
                 Sprite sprite = monster.GetFrontForLevel(level);
                 Assert.That(sprite, Is.Not.Null);
                 Rect visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
-                Vector2 homeArt = sizing.FitSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
-                Vector2 detailArt = sizing.FitSpriteSize(sprite, visible, detail, MonsterSizeContext.Detail);
+                Vector2 homeArt = sizing.FitHeroSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
+                Vector2 detailArt = sizing.FitHeroSpriteSize(sprite, visible, detail, MonsterSizeContext.Detail);
                 Assert.That(Vector2.Distance(homeArt, detailArt), Is.LessThan(.01f),
-                    "The same monster stage must be the same pixel size in Home and Monster View.");
+                    "The same form must have matching actual image dimensions across full screens.");
+                Vector2 standard = sizing.FitSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
+                Assert.That(homeArt.magnitude, Is.GreaterThanOrEqualTo(standard.magnitude - .01f));
+                Assert.That(homeArt.x * visible.width, Is.LessThanOrEqualTo(home.x + .01f));
+                Assert.That(homeArt.y * visible.height, Is.LessThanOrEqualTo(home.y + .01f));
+                float visibleHeight = homeArt.y * visible.height;
+                if (level == 1)
+                    Assert.That(homeArt.magnitude, Is.GreaterThan(standard.magnitude * 1.3f),
+                        "Stage 1 must no longer be tiny after reserving a full portrait band.");
+                else
+                    Assert.That(visibleHeight, Is.GreaterThan(earlierHeight),
+                        "An evolved form should still appear larger than the starting form.");
+                earlierHeight = visibleHeight;
             }
+
             Vector2 compact = MonsterStageSizing.BattleReferencePortraitMaximum(
                 screen, new Vector2(300f, 220f));
             Assert.That(compact.x, Is.LessThanOrEqualTo(300f));
