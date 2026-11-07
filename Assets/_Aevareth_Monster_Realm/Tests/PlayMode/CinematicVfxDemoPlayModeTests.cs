@@ -85,6 +85,42 @@ namespace Aevareth.Tests.PlayMode
             finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(host); }
         }
 
+        [Test]
+        public void PassiveIndicatorRecognizesAReplacementMonsterWithTheSameElementAndPassive()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            var host = new GameObject("Shared battle art",typeof(RectTransform),typeof(Canvas));
+            var actor = new GameObject("Reused art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            actor.transform.SetParent(host.transform,false);
+            var image = actor.GetComponent<Image>();
+            var presenter = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var first = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var second = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                first.Element = second.Element = MapElement.Electric;
+                first.Passive = second.Passive = PassiveKind.Precision;
+                presenter.Bind(first,100,100,image,null);
+                var activated = typeof(SkillPassivePresentation).GetField("_activatedAt",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                Assert.That(activated,Is.Not.Null);
+                activated.SetValue(presenter,float.NegativeInfinity);
+                presenter.Bind(second,100,100,image,null);
+                Assert.That((float)activated.GetValue(presenter),Is.GreaterThan(float.NegativeInfinity),
+                    "The newly deployed monster must get its own passive activation.");
+                activated.SetValue(presenter,float.NegativeInfinity);
+                presenter.Bind(second,100,100,image,null);
+                Assert.That((float)activated.GetValue(presenter),Is.EqualTo(float.NegativeInfinity),
+                    "Rebinding the same monster every frame must not replay the activation.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(second);
+                Object.DestroyImmediate(host);
+            }
+        }
+
         [UnityTest]
         public IEnumerator PersistentBudgetsOnlyChangeWhenTheGameplayOwnerSuppliesAnotherCount()
         {

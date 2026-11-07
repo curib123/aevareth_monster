@@ -27,6 +27,7 @@ namespace Aevareth.UI
             return Preset != null && Preset.Element == element ? Preset : null;
         }
 
+        private MonsterDefinition _monster;
         private Image _actor;
         private BattleStageLayout _layout;
         private PassiveKind _passive;
@@ -36,8 +37,12 @@ namespace Aevareth.UI
         public void Bind(MonsterDefinition monster, int hp, int maxHp, Image actor, BattleStageLayout layout)
         {
             var nextPreset = monster != null ? FindPreset(monster.Element) : null;
-            bool changed = _actor != actor || _passive != (monster != null ? monster.Passive : PassiveKind.None) ||
+            // Both sides reuse their Image component when a new monster enters.
+            // Identity must participate even if the next monster shares its element/passive.
+            bool changed = _monster != monster || _actor != actor ||
+                _passive != (monster != null ? monster.Passive : PassiveKind.None) ||
                 _selectedPreset != nextPreset;
+            _monster = monster;
             _actor = actor; _layout = layout;
             _passive = monster != null ? monster.Passive : PassiveKind.None;
             _selectedPreset = nextPreset;
@@ -89,7 +94,7 @@ namespace Aevareth.UI
 
         public void Clear()
         {
-            _visible = _active = false; _actor = null; _passive = PassiveKind.None; _selectedPreset = null;
+            _visible = _active = false; _monster = null; _actor = null; _passive = PassiveKind.None; _selectedPreset = null;
             if (Sigil != null) Sigil.enabled = false;
             if (Spark != null) Spark.enabled = false;
             if (Caption != null) Caption.enabled = false;
