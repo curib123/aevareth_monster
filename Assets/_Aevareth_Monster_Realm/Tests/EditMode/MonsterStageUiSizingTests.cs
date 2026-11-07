@@ -54,18 +54,35 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test]
-        public void HomeAndMonsterViewShareBattleReferencePortraitFootprint()
+        [TestCase(1080f, 1920f)]
+        [TestCase(941f, 1672f)]
+        public void HomeAndMonsterViewShareBattleReferencePortraitFootprint(float width, float height)
         {
-            Vector2 screen = new Vector2(1080f, 1920f);
+            var screen = new Vector2(width, height);
+            float monsterViewHeroHeight = Mathf.Min(height * .44f, 820f);
             Vector2 home = MonsterStageSizing.BattleReferencePortraitMaximum(
-                screen, new Vector2(1000f, 430f));
+                screen, new Vector2(width * .75f, height * .36f));
             Vector2 detail = MonsterStageSizing.BattleReferencePortraitMaximum(
-                screen, new Vector2(810f, 455f));
-            Assert.That(Vector2.Distance(home, detail), Is.LessThan(2.1f),
-                "Home and Monster View should render the same stage at essentially the same apparent size.");
-            Assert.That(home.x, Is.EqualTo(screen.x * .61f).Within(.01f));
-            Assert.That(home.y, Is.LessThanOrEqualTo(430f));
+                screen, new Vector2(width * .75f, monsterViewHeroHeight * .76f));
+            Assert.That(Vector2.Distance(home, detail), Is.LessThan(.01f),
+                "Full Home and Monster View must use the same visible-body footprint at this resolution.");
+            Assert.That(home.x, Is.EqualTo(width * .61f).Within(.01f));
+            Assert.That(home.y, Is.EqualTo(height * .30f).Within(.01f));
+
+            var sizing = MonsterStageSizing.Load();
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
+            Assert.That(sizing, Is.Not.Null);
+            Assert.That(monster, Is.Not.Null);
+            foreach (int level in new[] { 1, 80 })
+            {
+                Sprite sprite = monster.GetFrontForLevel(level);
+                Assert.That(sprite, Is.Not.Null);
+                Rect visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
+                Vector2 homeArt = sizing.FitSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
+                Vector2 detailArt = sizing.FitSpriteSize(sprite, visible, detail, MonsterSizeContext.Detail);
+                Assert.That(Vector2.Distance(homeArt, detailArt), Is.LessThan(.01f),
+                    "The same monster stage must be the same pixel size in Home and Monster View.");
+            }
             Vector2 compact = MonsterStageSizing.BattleReferencePortraitMaximum(
                 screen, new Vector2(300f, 220f));
             Assert.That(compact.x, Is.LessThanOrEqualTo(300f));
