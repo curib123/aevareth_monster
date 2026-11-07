@@ -62,6 +62,8 @@ namespace Aevareth.Tests.PlayMode
             actorObject.transform.SetParent(host.transform,false);
             var art = actorObject.GetComponent<Image>();
             var presenter = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var originalSigil = presenter.Sigil.sprite;
+            var originalSpark = presenter.Spark.sprite;
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             try
             {
@@ -75,12 +77,26 @@ namespace Aevareth.Tests.PlayMode
                     Assert.That(presenter.SelectedPreset.Element,Is.EqualTo(element));
                     Assert.That(presenter.Sigil.enabled,Is.True,element+" passive indicator must be visible.");
                     Assert.That(presenter.Spark.enabled,Is.True);
+                    var palette = presenter.FindPreset(element);
+                    Assert.That(presenter.Sigil.sprite,Is.SameAs(element == MapElement.Electric ?
+                        originalSigil : palette.ImpactMask),element+" must not show Electric artwork.");
+                    Assert.That(presenter.Spark.sprite,Is.SameAs(element == MapElement.Electric ?
+                        originalSpark : palette.DeliveryMask),element+" must use its authored element artwork.");
                 }
+                // Loop order finishes on Psychic; switching back to Electric restores its original design.
+                monster.Element = MapElement.Electric;
+                presenter.Bind(monster,100,100,art,null);
+                presenter.Sample(.2f,false,false);
+                Assert.That(presenter.Sigil.sprite,Is.SameAs(originalSigil));
+                Assert.That(presenter.Spark.sprite,Is.SameAs(originalSpark));
                 monster.Passive = PassiveKind.None;
                 presenter.Bind(monster,100,100,art,null);
                 presenter.Sample(.2f,false,false);
                 Assert.That(presenter.Sigil.enabled,Is.False);
                 Assert.That(presenter.Spark.enabled,Is.False);
+                presenter.Clear();
+                Assert.That(presenter.Sigil.sprite,Is.SameAs(originalSigil));
+                Assert.That(presenter.Spark.sprite,Is.SameAs(originalSpark));
             }
             finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(host); }
         }

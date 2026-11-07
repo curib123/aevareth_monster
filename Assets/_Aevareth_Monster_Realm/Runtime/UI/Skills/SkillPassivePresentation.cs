@@ -17,6 +17,8 @@ namespace Aevareth.UI
         public AudioClip ActivationCue;
         public float Clearance = 28;
         private ElementalVfxPreset _selectedPreset;
+        private Sprite _originalSigil, _originalSpark;
+        private bool _hasOriginalArtwork;
         public ElementalVfxPreset SelectedPreset => _selectedPreset;
 
         public ElementalVfxPreset FindPreset(MapElement element)
@@ -46,8 +48,28 @@ namespace Aevareth.UI
             _actor = actor; _layout = layout;
             _passive = monster != null ? monster.Passive : PassiveKind.None;
             _selectedPreset = nextPreset;
+            // Retain original Electric sprites when this reusable prefab is first bound.
+            // For other elements, use only already-authored sprite references from their presets.
+            if (!_hasOriginalArtwork)
+            {
+                _originalSigil = Sigil != null ? Sigil.sprite : null;
+                _originalSpark = Spark != null ? Spark.sprite : null;
+                _hasOriginalArtwork = true;
+            }
+            if (changed)
+            {
+                bool originalStyle = nextPreset == null || nextPreset == Preset;
+                if (Sigil != null)
+                    Sigil.sprite = originalStyle ? _originalSigil : nextPreset.ImpactMask != null ?
+                        nextPreset.ImpactMask : _originalSigil;
+                if (Spark != null)
+                    Spark.sprite = originalStyle ? _originalSpark : nextPreset.DeliveryMask != null ?
+                        nextPreset.DeliveryMask : _originalSpark;
+            }
             _visible = monster != null && _selectedPreset != null && _passive != PassiveKind.None && hp > 0;
             bool active = _visible && IsFunctionallyActive(_passive, hp, maxHp);
+            // A disappearing or replaced monster cannot leave its old passive cue playing.
+            if (Voice != null && (changed || (!active && _active))) Voice.Stop();
             if (active && (!_active || changed))
             {
                 _activatedAt = Time.unscaledTime;
@@ -95,8 +117,16 @@ namespace Aevareth.UI
         public void Clear()
         {
             _visible = _active = false; _monster = null; _actor = null; _passive = PassiveKind.None; _selectedPreset = null;
-            if (Sigil != null) Sigil.enabled = false;
-            if (Spark != null) Spark.enabled = false;
+            if (Sigil != null)
+            {
+                Sigil.enabled = false;
+                if (_hasOriginalArtwork) Sigil.sprite = _originalSigil;
+            }
+            if (Spark != null)
+            {
+                Spark.enabled = false;
+                if (_hasOriginalArtwork) Spark.sprite = _originalSpark;
+            }
             if (Caption != null) Caption.enabled = false;
             if (Voice != null) Voice.Stop();
         }
