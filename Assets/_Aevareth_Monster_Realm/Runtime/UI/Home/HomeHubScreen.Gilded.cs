@@ -42,7 +42,7 @@ namespace Aevareth.UI
             Vector2 size = _safeRoot.rect.size;
             MonsterSilhouetteLayout.Fit(_hero, _hero.sprite, visible,
                 new Vector2(size.x * .5f, size.y * (1f - 734f / 1672f)),
-                new Vector2(size.x * .59f, size.y * 405f / 1672f), MonsterSizeContext.Home);
+                MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .75f, size.y * .225f)), MonsterSizeContext.Home);
             if (_shadow != null) PortraitResponsiveLayout.Place(_shadow.rectTransform, size.x * .5f, size.y * .562f, size.x * .40f, size.y * .025f);
             _lastSprite = _hero.sprite;
         }
