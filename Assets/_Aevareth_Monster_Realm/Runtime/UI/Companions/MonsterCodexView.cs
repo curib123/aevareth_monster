@@ -476,7 +476,7 @@ namespace Aevareth.UI
             var root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             PortraitResponsiveLayout.Stretch((RectTransform)_monsterPresentation.transform);
             float width=size.x,height=size.y,inner=width-(_monsterTab==0?64f:96f);
-            float heroHeight=Mathf.Min(height*.31f,620f),heroBottom=height-heroHeight;
+            float heroHeight=Mathf.Min(height*.44f,820f),heroBottom=height-heroHeight;
             PortraitResponsiveLayout.Place(_monsterHeroSlot,width*.5f,height-heroHeight*.5f,width,heroHeight);
             float identityHeight=heroHeight*.26f,identityTop=height-heroHeight*.02f;
             float titleHeight=identityHeight*.60f,metadataHeight=identityHeight*.34f,identityGap=identityHeight*.06f;
