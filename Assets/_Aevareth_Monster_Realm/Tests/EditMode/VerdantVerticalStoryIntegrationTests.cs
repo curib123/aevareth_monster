@@ -46,7 +46,7 @@ namespace Aevareth.Tests.EditMode
                     float top = collider.transform.TransformPoint(
                         collider.offset + Vector2.up * (collider.size.y * .5f)).y;
                     Assert.That(checkpoint.position.y, Is.EqualTo(top + .03f).Within(.05f), location + " checkpoint feet");
-                    Assert.That(point.transform.position.y, Is.EqualTo(top + 1f).Within(.05f), location + " story trigger");
+                    Assert.That(point.transform.position.y, Is.EqualTo(top + 2.2f).Within(.05f), location + " story trigger");
                     Assert.That(checkpoint.position.x, Is.InRange(collider.bounds.min.x, collider.bounds.max.x),
                         location + " checkpoint must rest on an authored ledge");
                 }
@@ -91,7 +91,7 @@ namespace Aevareth.Tests.EditMode
                     float top = floor.transform.TransformPoint(
                         floor.offset + Vector2.up * (floor.size.y * .5f)).y;
                     Assert.That(checkpoint.position.y, Is.EqualTo(top + .03f).Within(.05f), location);
-                    Assert.That(point.transform.position.y, Is.EqualTo(top + 1f).Within(.05f), location);
+                    Assert.That(point.transform.position.y, Is.EqualTo(top + 2.2f).Within(.05f), location);
                     Assert.That(checkpoint.position.x, Is.InRange(floor.bounds.min.x, floor.bounds.max.x), location);
                 }
             }
