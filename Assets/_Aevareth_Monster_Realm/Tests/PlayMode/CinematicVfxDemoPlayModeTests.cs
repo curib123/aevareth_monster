@@ -64,7 +64,16 @@ namespace Aevareth.Tests.PlayMode
                     var source=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/"+id+".prefab").GetComponentInChildren<SkillStatusPresentation>(true);
                     var status=Object.Instantiate(source,host.transform,false);
                     status.SetStatus(3,100,0,1,120,true);
-                    status.Sample(1,false,false);status.Sample(500,false,false);status.ReactToHit();status.Sample(1000,false,false);
+                    var ambient = status.Aura.Systems.First();
+                    status.Sample(1,false,false);
+                    float beforeSeek = ambient.time;
+                    status.Sample(500,false,false);
+                    Assert.That(ambient.time - beforeSeek, Is.InRange(0f,.11f),
+                        id + " must bound persistent particle simulation on a large forward seek.");
+                    status.Sample(.25f,false,false);
+                    Assert.That(ambient.time, Is.LessThan(.02f),
+                        id + " must restart ambient particles on a backwards seek.");
+                    status.ReactToHit();status.Sample(1000,false,false);
                     Assert.That(status.RemainingHits,Is.EqualTo(3));Assert.That(status.Aura.ObservedHits,Is.EqualTo(3));
                     if(status.IsShield)Assert.That(status.Aura.Icons.Count(i=>i.enabled),Is.EqualTo(3));
                     status.SetStatus(2,80,0,1,120,true);status.Sample(1001,false,true);
