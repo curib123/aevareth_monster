@@ -196,7 +196,10 @@ namespace Aevareth.UI
                     time >= track.Start && time < track.End;
                 if (!visible)
                 {
-                    track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    // A held or inactive frame should not repeatedly reset an already
+                    // stopped emitter. Still clear any emitter Unity started externally.
+                    if (track.WasVisible || track.System.isPlaying)
+                        track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                     track.WasVisible = false;
                     continue;
                 }
@@ -209,7 +212,10 @@ namespace Aevareth.UI
                 float seconds = (time - (restart ? track.Start : _previousTime)) * duration;
                 // A burst at t=0 needs a simulation step to be visible during the contact hold.
                 if (restart && track.Impact) seconds += .001f;
-                track.System.Simulate(Mathf.Max(0, seconds), true, restart, false);
+                // Hit-stop samples the same timeline instant repeatedly; only
+                // rebuild on entry/rewind, or advance when the clock has moved.
+                if (restart || seconds > 0f)
+                    track.System.Simulate(Mathf.Max(0, seconds), true, restart, false);
                 track.WasVisible = true;
             }
         }

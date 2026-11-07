@@ -89,8 +89,12 @@ namespace Aevareth.UI
                 if (alpha <= 0 || reducedMotion || _exiting) { system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); continue; }
                 var transform = system.transform; transform.localScale = Vector3.one * _scale;
                 var main = system.main; var color = Preset.Primary; color.a = reducedFlash ? .16f : .42f; main.startColor = color;
+                // Auras are ambient visuals, not a gameplay clock. Large forward seeks
+                // (or a stalled Android frame) must not simulate hundreds of seconds.
+                const float maxParticleStep = 0.1f;
                 bool restart = _lastTime < 0 || time < _lastTime;
-                system.Simulate(restart ? .001f : Mathf.Max(0, time - _lastTime), true, restart, false);
+                float step = restart ? .001f : Mathf.Clamp(time - _lastTime, 0f, maxParticleStep);
+                system.Simulate(step, true, restart, false);
             }
             _lastTime = time;
             if (Voice != null) { Voice.mute = AevarethUiPreferences.Muted; Voice.volume = .25f * AevarethUiPreferences.WorldSfxVolume; }

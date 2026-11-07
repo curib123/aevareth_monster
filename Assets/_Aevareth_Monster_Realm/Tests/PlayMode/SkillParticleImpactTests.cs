@@ -47,6 +47,28 @@ namespace Aevareth.Tests.PlayMode
                         "Unity's automatic particle update cannot advance a held battle presentation.");
                     Assert.That(first.GetParticles(particles), Is.EqualTo(count));
                     Assert.That(particles[0].remainingLifetime, Is.EqualTo(lifetime).Within(.0001f));
+                    // Many identical hit-stop frames must leave the same burst frozen.
+                    for (int held = 0; held < 24; held++)
+                        score.Sample(new Vector2(300, 850), new Vector2(800, 1300), time, instance.Duration,
+                            instance.ReleaseTime, instance.ContactTime, false, false);
+                    Assert.That(score.ImpactParticles.Select(t => t.System.particleCount), Is.EqualTo(counts),
+                        "Repeated hit-stop samples cannot change particle counts.");
+                    Assert.That(first.GetParticles(particles), Is.EqualTo(count));
+                    Assert.That(particles[0].remainingLifetime, Is.EqualTo(lifetime).Within(.0001f),
+                        "Repeated hit-stop samples cannot advance particle lifetimes.");
+                    // Leaving the authored window clears once; repeated inactive frames stay quiet.
+                    for (int inactive = 0; inactive < 24; inactive++)
+                        score.Sample(new Vector2(300, 850), new Vector2(800, 1300), 1f, instance.Duration,
+                            instance.ReleaseTime, instance.ContactTime, false, false);
+                    Assert.That(score.Particles.Concat(score.ImpactParticles).Sum(t => t.System.particleCount),
+                        Is.Zero, "Expired particle tracks must remain empty.");
+                    Assert.That(score.Particles.Concat(score.ImpactParticles).All(t => !t.System.isPlaying),
+                        Is.True, "Inactive particle tracks cannot silently resume.");
+                    // Seek back into the impact without disabling the pooled view.
+                    score.Sample(new Vector2(300, 850), new Vector2(800, 1300), time, instance.Duration,
+                        instance.ReleaseTime, instance.ContactTime, false, false);
+                    Assert.That(score.ImpactParticles.Select(t => t.System.particleCount), Is.EqualTo(counts),
+                        "Rewinding from the ended track must rebuild the original impact.");
                     instance.gameObject.SetActive(false);
                     yield return null;
                     Assert.That(score.Particles.Concat(score.ImpactParticles).Sum(t => t.System.particleCount), Is.Zero,
