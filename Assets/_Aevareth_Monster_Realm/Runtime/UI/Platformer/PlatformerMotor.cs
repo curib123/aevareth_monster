@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 namespace Aevareth.UI
 {
@@ -17,12 +18,16 @@ namespace Aevareth.UI
         [SerializeField, Range(0f, .2f)] private float _coyoteSeconds = .1f;
         [SerializeField, Range(0f, .2f)] private float _jumpBufferSeconds = .12f;
         [SerializeField, Min(1f)] private float _maximumFallSpeed = 12f;
+        [SerializeField, Min(.1f)] private float _climbSpeed = 2.4f;
         [SerializeField, Min(0.001f)] private float _groundDistance = 0.08f;
         [SerializeField] private LayerMask _groundLayers = ~0;
 
         private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[8];
+        private readonly HashSet<Collider2D> _ladders = new HashSet<Collider2D>();
         private Collider2D _bodyCollider;
-        private float _move;
+        private float _move, _vertical;
+        private float _normalGravityScale;
+        private bool _climbing;
         private bool _running;
         private float _jumpExpiresAt = float.NegativeInfinity;
         private float _lastGroundedAt = float.NegativeInfinity;
@@ -31,17 +36,24 @@ namespace Aevareth.UI
 
         public bool Grounded => _body != null && _body.linearVelocity.y <= 0.05f && IsGrounded();
         public float MoveSpeed => _moveSpeed;
+        public bool NearLadder => _ladders.Count > 0;
+        public bool IsClimbing => _climbing;
         public bool IsSliding => _inputEnabled && _slideDirection != 0f && Time.time < _slideUntil;
         internal Rigidbody2D Body => _body != null ? _body : GetComponent<Rigidbody2D>();
 
         private void Awake()
         {
             if (_body == null) _body = GetComponent<Rigidbody2D>();
-            if (_body != null) _bodyCollider = _body.GetComponent<Collider2D>();
+            if (_body != null)
+            {
+                _bodyCollider = _body.GetComponent<Collider2D>();
+                _normalGravityScale = _body.gravityScale;
+            }
         }
 
         public void SetMove(float direction) => _move = _inputEnabled ? Mathf.Clamp(direction, -1f, 1f) : 0f;
         public void SetRunning(bool running) => _running = _inputEnabled && running;
+        public void SetVertical(float direction) => _vertical = _inputEnabled ? Mathf.Clamp(direction, -1f, 1f) : 0f;
         public void RequestSlide(float direction)
         {
             if (!_inputEnabled || !Grounded || Mathf.Abs(direction) < .01f) return;
@@ -60,6 +72,8 @@ namespace Aevareth.UI
         public void ClearInput()
         {
             _move = 0f;
+            _vertical = 0f;
+            ExitClimb();
             _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
             _running = false;
             _slideDirection = 0f;
@@ -70,6 +84,22 @@ namespace Aevareth.UI
         private void FixedUpdate()
         {
             if (_body == null) return;
+            _ladders.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy);
+            if (_ladders.Count == 0) ExitClimb();
+            if (_inputEnabled && _ladders.Count > 0 && Mathf.Abs(_vertical) > .1f) _climbing = true;
+            if (_climbing && _ladders.Count > 0)
+            {
+                _body.gravityScale = 0f;
+                if (_inputEnabled && Time.time <= _jumpExpiresAt)
+                {
+                    ExitClimb();
+                    _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
+                    _body.linearVelocity = new Vector2(_move * _moveSpeed, _jumpSpeed);
+                    return;
+                }
+                _body.linearVelocity = new Vector2(_move * _moveSpeed, _inputEnabled ? _vertical * _climbSpeed : 0f);
+                return;
+            }
             Vector2 velocity = _body.linearVelocity;
             float target = _move * _moveSpeed * (_running ? _runMultiplier : 1f);
             float rate = Mathf.Approximately(target, 0f) || Mathf.Sign(target) != Mathf.Sign(velocity.x) ? _braking : _acceleration;
@@ -102,9 +132,28 @@ namespace Aevareth.UI
             return false;
         }
 
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other != null && other.GetComponent<PlatformerLadder>() != null)
+                _ladders.Add(other);
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (other != null) _ladders.Remove(other);
+            if (_ladders.Count == 0) ExitClimb();
+        }
+
+        private void ExitClimb()
+        {
+            _climbing = false;
+            if (_body != null) _body.gravityScale = _normalGravityScale;
+        }
+
         private void OnDisable()
         {
             ClearInput();
+            _ladders.Clear();
         }
 
         private void StopHorizontal()
