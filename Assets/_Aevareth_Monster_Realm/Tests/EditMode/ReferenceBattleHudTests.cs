@@ -322,39 +322,61 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ReadyBattleCardsShowRoleAtRightWithoutElementOrReadyText()
+        public void ReadyBattleCardsMatchMonsterViewWithEffectivenessAtRight()
         {
-            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
             {
-                var screen=scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<BattleScreen>(true)).Single();
-                var cards=screen.GetComponentsInChildren<BattleSkillCardView>(true);
-                Assert.That(cards.Length,Is.EqualTo(4));
-                foreach(var card in cards)
+                var screen = scene.GetRootGameObjects()
+                    .SelectMany(go => go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var cards = screen.GetComponentsInChildren<BattleSkillCardView>(true);
+                Assert.That(cards.Length, Is.EqualTo(4));
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                    Root + "Data/Adventure/Maps/verdant-reach.asset");
+                screen.PreviewBattle(map, map.EncounterPool[0], map.EncounterPool[0], true,
+                    MonsterGrowth.ExperienceForLevel(15));
+
+                foreach (var card in cards)
                 {
-                    var title=card.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Title").rectTransform;
-                    var role=card.GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
-                    Assert.That(title.anchorMax.x,Is.LessThan(role.anchorMin.x),"The saved scene owns the battle card layout.");
-                    Assert.That((role.anchorMin.y+role.anchorMax.y)*.5f,Is.EqualTo(.5f).Within(.001f));
-                }
-                var map=AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"Data/Adventure/Maps/verdant-reach.asset");
-                screen.PreviewBattle(map,map.EncounterPool[0],map.EncounterPool[0],true,MonsterGrowth.ExperienceForLevel(15));
-                foreach(var card in cards)
-                {
-                    var labels=card.GetComponentsInChildren<Text>(true);
-                    Assert.That(labels.Single(t=>t.name=="Skill State").gameObject.activeSelf,Is.False);
-                    Assert.That(labels.Single(t=>t.name=="Skill Role").gameObject.activeSelf,Is.False);
-                    var art=card.GetComponentInChildren<SkillArtworkView>(true).transform as RectTransform;
-                    Assert.That(art.anchorMax.x,Is.LessThan(.3f));
-                    Assert.That(labels.Single(t=>t.name=="Skill Title").rectTransform.anchorMin.x,Is.GreaterThan(art.anchorMax.x));
-                    var role=card.GetComponentInChildren<SkillRoleIcon>(true);
-                    Assert.That(role.gameObject.activeSelf,Is.True);
-                    Assert.That(role.Role,Is.EqualTo(card.GetComponent<SkillCardPanel>().Skill.Role));
-                    Assert.That(role.rectTransform.anchorMin.x,Is.GreaterThan(labels.Single(t=>t.name=="Skill Title").rectTransform.anchorMax.x));
-                    Assert.That((role.rectTransform.anchorMin.y+role.rectTransform.anchorMax.y)*.5f,Is.EqualTo(.5f).Within(.001f));
+                    var labels = card.GetComponentsInChildren<Text>(true);
+                    var art = card.GetComponentInChildren<SkillArtworkView>(true).transform as RectTransform;
+                    var title = labels.Single(t => t.name == "Skill Title");
+                    var uses = labels.Single(t => t.name == "Skill Uses");
+                    var role = card.GetComponentInChildren<SkillRoleIcon>(true);
+                    var badge = card.transform.Find("Effectiveness Indicator").GetComponent<Image>();
+                    var stageSkill = card.GetComponent<SkillCardPanel>().Skill;
+
+                    Assert.That(role.gameObject.activeSelf, Is.False, "No battle skill-type icon.");
+                    Assert.That(labels.Single(t => t.name == "Skill Role").gameObject.activeSelf, Is.False);
+                    Assert.That(labels.Single(t => t.name == "Skill Effect").gameObject.activeSelf, Is.False);
+                    Assert.That(art.anchorMax.x, Is.LessThan(title.rectTransform.anchorMin.x));
+                    Assert.That(title.rectTransform.anchorMax.x, Is.LessThan(uses.rectTransform.anchorMin.x));
+                    Assert.That(uses.rectTransform.anchorMin.y, Is.GreaterThan(badge.rectTransform.anchorMax.y));
+                    Assert.That(uses.text, Does.Match(@"^\d+/\d+$"));
+                    Assert.That(title.color, Is.EqualTo(Color.white));
+                    Assert.That(uses.color, Is.EqualTo(Color.white));
+                    Assert.That(title.GetComponent<Shadow>(), Is.Not.Null);
+                    Assert.That(uses.GetComponent<Shadow>(), Is.Not.Null);
+                    Assert.That(badge.sprite, Is.Not.Null);
+                    Assert.That(badge.enabled, Is.True);
+                    Assert.That(stageSkill, Is.Not.Null);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void SelfTargetedSkillsUseNeutralEffectivenessAndAttacksUseElementMatchup()
+        {
+            foreach (var skill in BattleSkills.All.Where(skill =>
+                skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield))
+                foreach (MapElement defender in Elements.All)
+                    Assert.That(BattleSkillCardView.EffectivenessFor(skill, defender), Is.EqualTo(100));
+            var attack = BattleSkills.All.First(skill =>
+                skill.Kind != SkillKind.Buff && skill.Kind != SkillKind.Shield);
+            foreach (MapElement defender in Elements.All)
+                Assert.That(BattleSkillCardView.EffectivenessFor(attack, defender),
+                    Is.EqualTo(Elements.EffectivenessPercent(attack.Element, defender)));
         }
 
         [Test]
@@ -497,7 +519,7 @@ namespace Aevareth.Tests.EditMode
                     var art = (RectTransform)cards[i].GetComponentInChildren<SkillArtworkView>(true).transform;
                     var role = cards[i].GetComponentInChildren<SkillRoleIcon>(true).rectTransform;
                     Assert.That(indicatorBounds.Overlaps(Bounds(content, art)), Is.False, "artwork");
-                    Assert.That(indicatorBounds.Overlaps(Bounds(content, role)), Is.False, "role icon");
+                    Assert.That(role.gameObject.activeSelf, Is.False, "Battle uses effectiveness instead of a skill-type icon.");
                 }
                 foreach(string action in new[]{"BattleItemsButton","BattleRetreatButton","BattleSwitchButton"})
                     AssertInside(content, (RectTransform)content.Find(action));
