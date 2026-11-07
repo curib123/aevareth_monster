@@ -11,6 +11,7 @@ namespace Aevareth.UI
         [SerializeField] private WorldMapScreen _owner;
         [SerializeField] private PlatformerMotor _motor;
         [SerializeField] private PlatformerTouchButton _left, _right, _jump;
+        [SerializeField] private PlatformerTouchButton _up, _down;
         [SerializeField] private CanvasGroup _presentation;
         [SerializeField] private Camera _camera;
         [SerializeField, Min(.05f)] private float _holdSeconds = .4f;
@@ -21,7 +22,7 @@ namespace Aevareth.UI
         private sealed class Gesture
         {
             public Vector2 Start;
-            public float Started, Direction;
+            public float Started, Direction, Climb;
             public bool Jump, Swiped;
         }
         private readonly Dictionary<int, Gesture> _gestures = new Dictionary<int, Gesture>();
@@ -87,13 +88,16 @@ namespace Aevareth.UI
             if (_blocked) return;
             var keyboard = Keyboard.current;
             bool keyboardHeld = keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed ||
-                keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed || keyboard.spaceKey.isPressed || keyboard.upArrowKey.isPressed);
+                keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed || keyboard.spaceKey.isPressed ||
+                keyboard.upArrowKey.isPressed || keyboard.downArrowKey.isPressed || keyboard.wKey.isPressed || keyboard.sKey.isPressed);
             if (_waitForKeyboardRelease && !keyboardHeld) _waitForKeyboardRelease = false;
             bool keyboardEnabled = !_waitForKeyboardRelease && keyboard != null;
             float touchMove = 0f;
+            float touchClimb = 0f;
             bool running = _stepRunning && Time.unscaledTime < _stepUntil;
             foreach (var gesture in _gestures.Values)
             {
+                if (gesture.Climb != 0f) { touchClimb += gesture.Climb; continue; }
                 if (gesture.Swiped || gesture.Jump) continue;
                 touchMove += gesture.Direction;
                 if (Time.unscaledTime - gesture.Started >= _holdSeconds) running = true;
@@ -101,7 +105,16 @@ namespace Aevareth.UI
             if (touchMove == 0f && Time.unscaledTime < _stepUntil) touchMove = _stepDirection;
             _motor.SetMove(Mathf.Clamp(ReadMove(keyboard, keyboardEnabled) + touchMove, -1f, 1f));
             _motor.SetRunning(running);
-            if (_focused && keyboardEnabled && (keyboard.spaceKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
+            float vertical = (_up != null && _up.IsPressed ? 1f : 0f) -
+                             (_down != null && _down.IsPressed ? 1f : 0f);
+            if (_focused && keyboardEnabled)
+            {
+                if (keyboard.upArrowKey.isPressed || keyboard.wKey.isPressed) vertical += 1f;
+                if (keyboard.downArrowKey.isPressed || keyboard.sKey.isPressed) vertical -= 1f;
+            }
+            _motor.SetVertical(Mathf.Clamp(vertical + touchClimb, -1f, 1f));
+            if (_focused && keyboardEnabled && (keyboard.spaceKey.wasPressedThisFrame ||
+                (!_motor.NearLadder && keyboard.upArrowKey.wasPressedThisFrame)))
                 _motor.RequestJump();
         }
 
@@ -121,7 +134,7 @@ namespace Aevareth.UI
             _motor.SetMove(ReadMove(keyboard, !_waitForKeyboardRelease && keyboard != null));
             _motor.RequestJump();
         }
-        private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); }
+        private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); _up?.Clear(); _down?.Clear(); }
 
         public void OnPointerDown(PointerEventData eventData)
         {
@@ -147,6 +160,13 @@ namespace Aevareth.UI
         {
             if (!_focused || Blocked || _motor == null || !_gestures.TryGetValue(eventData.pointerId, out var gesture) || gesture.Swiped) return;
             Vector2 delta = eventData.position - gesture.Start;
+            if (_motor.NearLadder && Mathf.Abs(delta.y) > Screen.height * _swipeScreenFraction &&
+                Mathf.Abs(delta.y) > Mathf.Abs(delta.x))
+            {
+                gesture.Climb = Mathf.Sign(delta.y);
+                gesture.Swiped = true;
+                return;
+            }
             if (Mathf.Abs(delta.x) < Screen.width * _swipeScreenFraction || Mathf.Abs(delta.x) <= Mathf.Abs(delta.y)) return;
             gesture.Swiped = true;
             _motor.RequestSlide(delta.x);
