@@ -347,10 +347,18 @@ namespace Aevareth.Tests.EditMode
                     var stageSkill = card.GetComponent<SkillCardPanel>().Skill;
 
                     Assert.That(role.gameObject.activeSelf, Is.False, "No battle skill-type icon.");
-                    Assert.That(labels.Single(t => t.name == "Skill Role").gameObject.activeSelf, Is.False);
+                    var subtitle = labels.Single(t => t.name == "Skill Role");
+                    Assert.That(subtitle.gameObject.activeSelf, Is.True, "Equipped skills show type and element text.");
+                    Assert.That(subtitle.text, Is.EqualTo(
+                        stageSkill.Type + " · " + Elements.DisplayName(stageSkill.Element)));
                     Assert.That(labels.Single(t => t.name == "Skill Effect").gameObject.activeSelf, Is.False);
                     Assert.That(art.anchorMax.x, Is.LessThan(title.rectTransform.anchorMin.x));
                     Assert.That(title.rectTransform.anchorMax.x, Is.LessThan(uses.rectTransform.anchorMin.x));
+                    Assert.That(subtitle.rectTransform.anchorMax.y,
+                        Is.LessThan(title.rectTransform.anchorMin.y), "Subtitle must remain below the skill name.");
+                    Assert.That(subtitle.rectTransform.anchorMin.x,
+                        Is.GreaterThan(art.anchorMax.x), "Subtitle must not overlap the circular icon.");
+                    Assert.That(subtitle.GetComponent<Shadow>(), Is.Not.Null);
                     Assert.That(uses.rectTransform.anchorMin.y, Is.GreaterThan(badge.rectTransform.anchorMax.y));
                     Assert.That(uses.text, Does.Match(@"^\d+/\d+$"));
                     Assert.That(title.color, Is.EqualTo(Color.white));
@@ -511,7 +519,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(indicator, Is.Not.Null);
                     AssertInside(content, indicator);
                     Rect indicatorBounds = Bounds(content, indicator);
-                    foreach (string labelName in new[] { "Skill Title", "Skill Uses", "Skill State" })
+                    foreach (string labelName in new[] { "Skill Title", "Skill Role", "Skill Uses", "Skill State" })
                     {
                         var label = cards[i].GetComponentsInChildren<Text>(true).Single(t => t.name == labelName);
                         Assert.That(indicatorBounds.Overlaps(Bounds(content, label.rectTransform)), Is.False, labelName);
