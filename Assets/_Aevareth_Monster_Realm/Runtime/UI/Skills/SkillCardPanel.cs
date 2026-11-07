@@ -68,7 +68,10 @@ namespace Aevareth.UI
             if(_effect==null)_effect=CommerceUi.Text("Skill Effect",transform,"",theme,0,0,1,1,24);
             if(_uses==null)_uses=CommerceUi.Text("Skill Uses",transform,"",theme,0,0,1,1,26);
             if(_state==null)_state=CommerceUi.Text("Skill State",transform,"",theme,0,0,1,1,23);
-            if(_focus==null)
+            // The Battle World card is already one selectable elemental panel.
+            // Do not author an additional translucent focus panel over that face;
+            // Button ColorTint handles focus feedback without extra graphics.
+            if(_focus==null && GetComponent<BattleSkillCardView>()==null)
             {
                 var focus=CommerceUi.Surface("Skill Focus",transform,theme);focus.color=new Color(.64f,.51f,.25f,.18f);focus.raycastTarget=false;_focus=focus.gameObject;_focus.SetActive(false);
             }
