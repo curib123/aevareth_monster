@@ -55,6 +55,21 @@ namespace Aevareth.UI
         private Dictionary<MonsterDefinition, Vector2> _envelopes;
         private CommerceUiTheme _theme;
 
+        /// <summary>
+        /// Shared near-side Battle World silhouette footprint for large portrait displays.
+        /// Home and the full Monster View use the same target; individual panels may
+        /// reduce it only when their actual available artwork space is smaller.
+        /// Units are in the caller's responsive UI coordinate space.
+        /// </summary>
+        public static Vector2 BattleReferencePortraitMaximum(Vector2 viewport, Vector2 available)
+        {
+            if (viewport.x <= 0f || viewport.y <= 0f || available.x <= 0f || available.y <= 0f)
+                return Vector2.zero;
+            return new Vector2(
+                Mathf.Min(viewport.x * .61f, available.x),
+                Mathf.Min(viewport.y * .225f, available.y));
+        }
+
         public float ForStage(int stage) => StageScales != null && StageScales.Length > 0
             && Positive(StageScales[Mathf.Clamp(stage - 1, 0, StageScales.Length - 1)])
             ? Mathf.Clamp(StageScales[Mathf.Clamp(stage - 1, 0, StageScales.Length - 1)], .1f, 2f) : 1f;
