@@ -54,6 +54,24 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void HomeAndMonsterViewShareBattleReferencePortraitFootprint()
+        {
+            Vector2 screen = new Vector2(1080f, 1920f);
+            Vector2 home = MonsterStageSizing.BattleReferencePortraitMaximum(
+                screen, new Vector2(1000f, 430f));
+            Vector2 detail = MonsterStageSizing.BattleReferencePortraitMaximum(
+                screen, new Vector2(810f, 455f));
+            Assert.That(Vector2.Distance(home, detail), Is.LessThan(2.1f),
+                "Home and Monster View should render the same stage at essentially the same apparent size.");
+            Assert.That(home.x, Is.EqualTo(screen.x * .61f).Within(.01f));
+            Assert.That(home.y, Is.LessThanOrEqualTo(430f));
+            Vector2 compact = MonsterStageSizing.BattleReferencePortraitMaximum(
+                screen, new Vector2(300f, 220f));
+            Assert.That(compact.x, Is.LessThanOrEqualTo(300f));
+            Assert.That(compact.y, Is.LessThanOrEqualTo(220f));
+        }
+
         [TestCase(true, false)]
         [TestCase(false, true)]
         public void ResponsiveCardFittingDoesNotToggleBoundGraphics(bool compact, bool grid)
