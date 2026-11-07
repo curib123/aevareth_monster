@@ -147,13 +147,15 @@ namespace Aevareth.UI
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
         }
         /// <summary>
-        /// Battle uses the Monster View's compact four-skill presentation: circular
-        /// artwork, skill name, remaining uses, and a separate effectiveness icon.
-        /// The saved Battle scene owns all static element positions and colors.
+        /// Battle's authored four-skill layout shares Monster View's compact fields.
+        /// Skill type and element are a text subtitle under the name; the separate
+        /// elemental-effectiveness image remains the only right-side indicator.
         /// </summary>
         public void LayoutBattle()
         {
-            _role.gameObject.SetActive(false);
+            _role.text = _skill == null ? string.Empty :
+                _skill.Type + " · " + Elements.DisplayName(_skill.Element);
+            _role.gameObject.SetActive(_skill != null);
             _effect.gameObject.SetActive(false);
             if (_roleIcon != null) _roleIcon.gameObject.SetActive(false);
             if (_cornerRoleIcon != null) _cornerRoleIcon.gameObject.SetActive(false);
