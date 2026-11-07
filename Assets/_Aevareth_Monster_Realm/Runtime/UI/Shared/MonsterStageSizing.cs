@@ -15,6 +15,13 @@ namespace Aevareth.UI
         public float[] StageScales = { .5f, .67f, .85f, 1.1f, 1.4f };
         [Tooltip("Reference bounds in course world units, before the stage multiplier.")]
         public Vector2 WorldReferenceSize = new Vector2(2.5f, 2.5f);
+        [Header("Battle-inspired full-screen monster portraits")]
+        [Tooltip("Width of full Home and Monster View portrait artwork relative to the safe viewport.")]
+        [Range(.1f, 1f)] public float HeroViewportWidth = .86f;
+        [Tooltip("Height of full Home and Monster View portrait artwork relative to the safe viewport.")]
+        [Range(.1f, .8f)] public float HeroViewportHeight = .4f;
+        [Tooltip("Extra size for early forms on the large Home and Monster View portrait only. Battle and compact cards remain unchanged.")]
+        public float[] HeroStageBoosts = { 1.65f, 1.45f, 1.3f, 1.13f, 1f };
 
         [Serializable] public struct SpriteForm { public Sprite Sprite; public MonsterDefinition Monster; public int Stage; }
         [Serializable] public struct FamilyAdjustment
@@ -65,9 +72,14 @@ namespace Aevareth.UI
         {
             if (viewport.x <= 0f || viewport.y <= 0f || available.x <= 0f || available.y <= 0f)
                 return Vector2.zero;
+            // Reference sizing is authored in the shared Inspector policy, not
+            // separately hard-coded in each presentation screen.
+            var sizing = Load();
+            float width = sizing != null ? sizing.HeroViewportWidth : .86f;
+            float height = sizing != null ? sizing.HeroViewportHeight : .4f;
             return new Vector2(
-                Mathf.Min(viewport.x * .61f, available.x),
-                Mathf.Min(viewport.y * .30f, available.y));
+                Mathf.Min(viewport.x * Mathf.Clamp(width, .1f, 1f), available.x),
+                Mathf.Min(viewport.y * Mathf.Clamp(height, .1f, .8f), available.y));
         }
 
         public float ForStage(int stage) => StageScales != null && StageScales.Length > 0
@@ -145,6 +157,27 @@ namespace Aevareth.UI
             float extent = Mathf.Min(maximum.x / envelope.x, maximum.y / envelope.y);
             float stage = ForStage(form.Monster, form.Stage) / MaximumScaleFor(form.Monster);
             return pixels * (extent * stage * FamilyFill(form.Monster, context) / Mathf.Max(body.x, body.y));
+        }
+
+        /// <summary>
+        /// Full Home / Codex-detail artwork uses the battle family's shared visible
+        /// bounds, with an authored low-form readability boost. This does NOT change
+        /// evolution, smaller cards, exploration colliders, or actual battle sizing.
+        /// </summary>
+        public Vector2 FitHeroSpriteSize(Sprite sprite, Rect fallback, Vector2 maximum, MonsterSizeContext context)
+        {
+            Vector2 fitted = FitSpriteSize(sprite, fallback, maximum, context);
+            if (sprite == null || fitted.x <= 0f || fitted.y <= 0f ||
+                !TryGetForm(sprite, out SpriteForm form)) return fitted;
+            int index = form.Stage - 1;
+            float boost = HeroStageBoosts != null && index >= 0 && index < HeroStageBoosts.Length &&
+                Positive(HeroStageBoosts[index]) ? HeroStageBoosts[index] : 1f;
+            Rect body = VisibleBounds(sprite, fallback);
+            // Clamp after the stage-specific boost so unusual aspect ratios and
+            // artist overrides can never push the silhouette outside its slot.
+            float capacity = Mathf.Min(maximum.x / (fitted.x * body.width),
+                maximum.y / (fitted.y * body.height));
+            return fitted * Mathf.Max(.01f, Mathf.Min(boost, capacity));
         }
 
         private Vector2 Envelope(MonsterDefinition monster)
