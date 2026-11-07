@@ -497,7 +497,10 @@ namespace Aevareth.UI
             PortraitResponsiveLayout.Place((RectTransform)_detailScroll.transform,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             PortraitResponsiveLayout.Place(_monsterGrowth,width*.5f,(bodyTop+24f)*.5f,inner,bodyHeight);
             _detailArtGround=new Vector2(width*.5f,heroBottom+32f);
-            _detailArtMaximum=new Vector2(width*.61f,heroHeight*.62f);
+            // Match Home's near-side Battle World silhouette footprint while respecting
+            // the header and health strip inside the authored Monster View hero panel.
+            _detailArtMaximum=MonsterStageSizing.BattleReferencePortraitMaximum(
+                size,new Vector2(width*.75f,heroHeight*.76f));
             if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
             if(_detailScroll==null||_detailScroll.content==null)return;
             var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
