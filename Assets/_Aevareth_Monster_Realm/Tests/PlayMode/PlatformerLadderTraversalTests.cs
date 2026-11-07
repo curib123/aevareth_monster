@@ -1,0 +1,77 @@
+using System.Collections;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed class PlatformerLadderTraversalTests
+    {
+        private GameObject player;
+        private GameObject ladder;
+        private Rigidbody2D body;
+        private PlatformerMotor motor;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            ladder = new GameObject("Climbable Vine");
+            var trigger = ladder.AddComponent<BoxCollider2D>();
+            trigger.isTrigger = true;
+            trigger.size = new Vector2(2f, 9f);
+            ladder.AddComponent<PlatformerLadder>();
+            player = new GameObject("Platformer Player");
+            player.AddComponent<CapsuleCollider2D>();
+            body = player.AddComponent<Rigidbody2D>();
+            body.gravityScale = 3f;
+            body.freezeRotation = true;
+            motor = player.AddComponent<PlatformerMotor>();
+            Physics2D.SyncTransforms();
+            for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Object.Destroy(player);
+            Object.Destroy(ladder);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator MovesUpAndDownOnVineWithoutGravityThenRestoresGravity()
+        {
+            Assert.That(motor.NearLadder, Is.True, "Player must detect the authored climb trigger.");
+            motor.SetVertical(1f);
+            for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.True);
+            Assert.That(body.gravityScale, Is.EqualTo(0f));
+            Assert.That(body.linearVelocity.y, Is.GreaterThan(1f));
+            motor.SetVertical(-1f);
+            yield return new WaitForFixedUpdate();
+            Assert.That(body.linearVelocity.y, Is.LessThan(-1f));
+            motor.SetVertical(0f);
+            yield return new WaitForFixedUpdate();
+            Assert.That(Mathf.Abs(body.linearVelocity.y), Is.LessThan(.01f));
+
+            motor.SetInputEnabled(false);
+            yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.False);
+            Assert.That(body.gravityScale, Is.EqualTo(3f));
+        }
+
+        [UnityTest]
+        public IEnumerator JumpExitsClimbWithUpwardMotion()
+        {
+            motor.SetVertical(1f);
+            yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.True);
+            motor.RequestJump();
+            yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.False);
+            Assert.That(body.gravityScale, Is.EqualTo(3f));
+            Assert.That(body.linearVelocity.y, Is.GreaterThan(3f));
+        }
+    }
+}
