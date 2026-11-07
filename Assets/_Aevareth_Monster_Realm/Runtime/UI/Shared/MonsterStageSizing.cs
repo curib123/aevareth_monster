@@ -123,7 +123,9 @@ namespace Aevareth.UI
             Rect visible = VisibleBounds(sprite, fallback);
             Vector2 pixels = sprite.rect.size, body = Vector2.Scale(pixels, visible.size);
             if (!TryGetForm(sprite, out SpriteForm form))
-                return pixels * Mathf.Min(maximum.x / body.x, maximum.y / body.y);
+                // Unregistered preview/legacy sprites must obey the same slot fill as
+                // registered battle monsters instead of appearing oversized.
+                return pixels * (Mathf.Min(maximum.x / body.x, maximum.y / body.y) * FamilyFill(null, context));
             Vector2 envelope = Envelope(form.Monster);
             float extent = Mathf.Min(maximum.x / envelope.x, maximum.y / envelope.y);
             float stage = ForStage(form.Monster, form.Stage) / MaximumScaleFor(form.Monster);
@@ -155,9 +157,20 @@ namespace Aevareth.UI
 
         private float FamilyFill(MonsterDefinition monster, MonsterSizeContext context)
         {
+            // Battle World is the visual-size baseline for every monster UI socket.
+            // A screen can still opt into its own Inspector fill; exploration keeps
+            // a smaller world-space default for camera and collision clearance.
             float fill = context == MonsterSizeContext.World ? .8f : .9f;
             if (Contexts != null)
-                foreach (var setting in Contexts) if (setting.Context == context && Positive(setting.Fill)) { fill = setting.Fill; break; }
+            {
+                if (context != MonsterSizeContext.World)
+                    foreach (var setting in Contexts)
+                        if (setting.Context == MonsterSizeContext.Battle && Positive(setting.Fill))
+                        { fill = setting.Fill; break; }
+                foreach (var setting in Contexts)
+                    if (setting.Context == context && Positive(setting.Fill))
+                    { fill = setting.Fill; break; }
+            }
             float adjustment = 1f;
             if (FamilyAdjustments != null)
                 foreach (var setting in FamilyAdjustments) if (setting.Monster == monster && Positive(setting.Scale)) { adjustment = setting.Scale; break; }
