@@ -10,6 +10,20 @@ namespace Aevareth.UI
     /// </summary>
     public sealed class PlatformerQuestGuide : MonoBehaviour
     {
+        [Serializable]
+        private sealed class AuthoredRoute
+        {
+            public string LocationId;
+            // Order is physical travel order from the safe ground entrance to this location.
+            // These are prefab-authored references; never create navigation anchors at runtime.
+            public Transform[] Waypoints = Array.Empty<Transform>();
+        }
+
+        [Header("Physical route authoring (optional per location)")]
+        [SerializeField] private AuthoredRoute[] _routes = Array.Empty<AuthoredRoute>();
+        [SerializeField, Range(.5f, 2f)] private float _waypointReach = 1.15f;
+        [SerializeField, Range(.2f, 1.5f)] private float _waypointVerticalTolerance = .75f;
+
         [Header("Author the art and layout in the course prefab")]
         [SerializeField] private RectTransform _direction;
         [SerializeField] private CanvasGroup _fade;
@@ -29,6 +43,9 @@ namespace Aevareth.UI
         private float _nextRefreshAt;
         private string _worldId;
         private string _locationId;
+        private Transform[] _activeWaypoints = Array.Empty<Transform>();
+        private int _lastReachedWaypoint = -1;
+        public int NextWaypointIndex => Mathf.Min(_lastReachedWaypoint + 1, _activeWaypoints.Length);
 
         public string GuidedLocationId => _locationId;
         public bool HasTarget => _target != null;
@@ -40,24 +57,75 @@ namespace Aevareth.UI
             // Includes scene-only story points and authored prefab points.
             _points = course != null ? course.GetComponentsInChildren<PlatformerStoryPoint>(true) :
                 Array.Empty<PlatformerStoryPoint>();
+            _locationId = null;
+            _activeWaypoints = Array.Empty<Transform>();
+            _lastReachedWaypoint = -1;
             RefreshTarget();
         }
 
         public void RefreshTarget()
         {
             _nextRefreshAt = Time.unscaledTime + _refreshSeconds;
-            _target = null;
-            _worldId = _locationId = null;
-            if (_owner == null || _owner.CurrentMap == null || _course == null) return;
-            if (!_owner.TryGetPlatformerGuideLocation(out string world, out string location)) return;
-            foreach (var point in _points)
+            PlatformerStoryPoint candidate = null;
+            string world = null, location = null;
+            if (_owner != null && _owner.CurrentMap != null && _course != null &&
+                _owner.TryGetPlatformerGuideLocation(out world, out location))
             {
-                if (point == null || !point.Matches(world, location)) continue;
-                _target = point;
-                _worldId = world;
-                _locationId = location;
-                break;
+                foreach (var point in _points)
+                    if (point != null && point.Matches(world, location))
+                    { candidate = point; break; }
             }
+
+            if (candidate != _target || !string.Equals(location, _locationId, StringComparison.Ordinal))
+            {
+                _activeWaypoints = Array.Empty<Transform>();
+                _lastReachedWaypoint = -1;
+                foreach (var route in _routes ?? Array.Empty<AuthoredRoute>())
+                    if (route != null && string.Equals(route.LocationId, location, StringComparison.Ordinal))
+                    {
+                        _activeWaypoints = route.Waypoints ?? Array.Empty<Transform>();
+                        break;
+                    }
+            }
+            _target = candidate;
+            _worldId = world;
+            _locationId = candidate != null ? location : null;
+        }
+
+        /// <summary>
+        /// Advances only after physically reaching an authored ledge. Dropping below the
+        /// first ledge resets guidance to the safe entrance; returning to a saved upper
+        /// checkpoint recovers the correct waypoint without requiring earlier footsteps.
+        /// </summary>
+        public static int SuggestNextWaypoint(Vector2 player, Transform[] waypoints,
+            int lastReached, float horizontalTolerance, float verticalTolerance)
+        {
+            if (waypoints == null || waypoints.Length == 0) return 0;
+            Transform entrance = waypoints[0];
+            if (entrance == null) return 0;
+            if (player.y < entrance.position.y - verticalTolerance)
+                lastReached = -1;
+            lastReached = Mathf.Clamp(lastReached, -1, waypoints.Length - 1);
+            for (int i = 0; i < waypoints.Length; i++)
+            {
+                Transform point = waypoints[i];
+                if (point == null) continue;
+                if (Mathf.Abs(point.position.x - player.x) <= horizontalTolerance &&
+                    Mathf.Abs(point.position.y - player.y) <= verticalTolerance)
+                    lastReached = Mathf.Max(lastReached, i);
+            }
+            return lastReached + 1;
+        }
+
+        private Vector2 GuidancePosition(Vector2 player)
+        {
+            if (_activeWaypoints.Length == 0) return _target.GuidePosition;
+            int next = SuggestNextWaypoint(player, _activeWaypoints, _lastReachedWaypoint,
+                _waypointReach, _waypointVerticalTolerance);
+            _lastReachedWaypoint = next - 1;
+            if (next >= 0 && next < _activeWaypoints.Length && _activeWaypoints[next] != null)
+                return _activeWaypoints[next].position;
+            return _target.GuidePosition;
         }
 
         private void OnEnable()
@@ -82,7 +150,7 @@ namespace Aevareth.UI
                 return;
             }
 
-            Vector2 delta = _target.GuidePosition - _player.position;
+            Vector2 delta = GuidancePosition(_player.position) - _player.position;
             float magnitude = delta.magnitude;
             // Point toward the actual saved checkpoint, not toward distant quest text.
             float angle;
