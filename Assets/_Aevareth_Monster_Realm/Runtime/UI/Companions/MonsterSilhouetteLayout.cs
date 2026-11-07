@@ -30,6 +30,21 @@ namespace Aevareth.UI
             image.type = Image.Type.Simple; image.preserveAspect = true; image.color = tint;
         }
 
+        /// <summary>
+        /// Full Home and Monster View portraits get extra visible size for smaller
+        /// evolution stages. They still use the same authored family bounds and
+        /// ground pivot as Battle World. Compact cards keep the standard fit.
+        /// </summary>
+        public static void FitHero(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum,
+            MonsterSizeContext context)
+        {
+            Fit(image, sprite, visible, ground, maximum, context);
+            if (image == null || sprite == null) return;
+            var sizing = MonsterStageSizing.Load();
+            if (sizing == null) return;
+            image.rectTransform.sizeDelta = sizing.FitHeroSpriteSize(sprite, visible, maximum, context);
+        }
+
         /// <summary>Fits within a saved parent-local slot without changing tint, input or animation scale.</summary>
         public static void FitInRect(Image image, Sprite sprite, Rect visible, Rect slot,
             MonsterSizeContext context = MonsterSizeContext.Interface)
