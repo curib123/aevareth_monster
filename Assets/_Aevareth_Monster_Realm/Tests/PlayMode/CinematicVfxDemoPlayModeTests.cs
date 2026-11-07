@@ -138,6 +138,43 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [Test]
+        public void PassiveIndicatorReactivatesWhenPartySlotsShareOneMonsterDefinition()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(
+                Root+"Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            Assert.That(source, Is.Not.Null);
+            var host = new GameObject("Same-family switch host",typeof(RectTransform),typeof(Canvas));
+            var actor = new GameObject("Reused art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            actor.transform.SetParent(host.transform,false);
+            var view = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Element = MapElement.Electric;
+                monster.Passive = PassiveKind.Precision;
+                var image = actor.GetComponent<Image>();
+                var field = typeof(SkillPassivePresentation).GetField("_activatedAt",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                Assert.That(field, Is.Not.Null);
+                view.Bind(monster,100,100,image,null,0);
+                field.SetValue(view,float.NegativeInfinity);
+
+                view.Bind(monster,100,100,image,null,1);
+                Assert.That((float)field.GetValue(view),Is.GreaterThan(float.NegativeInfinity),
+                    "Switching party slots must activate the new fighter even when the definition is shared.");
+                field.SetValue(view,float.NegativeInfinity);
+
+                view.Bind(monster,100,100,image,null,1);
+                Assert.That((float)field.GetValue(view),Is.EqualTo(float.NegativeInfinity),
+                    "Per-frame refresh of the same party slot must stay quiet.");
+                view.Bind(monster,100,100,image,null,0);
+                Assert.That((float)field.GetValue(view),Is.GreaterThan(float.NegativeInfinity),
+                    "Switching back to the original slot must activate again.");
+            }
+            finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(host); }
+        }
+
+        [Test]
         public void AuthoredMeshOffsetsMirrorCorrectlyForBothCasterSides()
         {
             var source = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(

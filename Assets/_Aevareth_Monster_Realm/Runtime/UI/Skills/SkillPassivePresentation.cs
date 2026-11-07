@@ -30,21 +30,24 @@ namespace Aevareth.UI
         }
 
         private MonsterDefinition _monster;
+        private int _fighterSlot = -1;
         private Image _actor;
         private BattleStageLayout _layout;
         private PassiveKind _passive;
         private bool _visible, _active;
         private float _activatedAt = float.NegativeInfinity;
 
-        public void Bind(MonsterDefinition monster, int hp, int maxHp, Image actor, BattleStageLayout layout)
+        public void Bind(MonsterDefinition monster, int hp, int maxHp, Image actor, BattleStageLayout layout,
+            int fighterSlot = -1)
         {
             var nextPreset = monster != null ? FindPreset(monster.Element) : null;
-            // Both sides reuse their Image component when a new monster enters.
-            // Identity must participate even if the next monster shares its element/passive.
-            bool changed = _monster != monster || _actor != actor ||
+            // The same MonsterDefinition can occupy different party slots; sprite Images
+            // are reused when switching. Track slot identity as well as the definition.
+            bool changed = _monster != monster || _fighterSlot != fighterSlot || _actor != actor ||
                 _passive != (monster != null ? monster.Passive : PassiveKind.None) ||
                 _selectedPreset != nextPreset;
             _monster = monster;
+            _fighterSlot = fighterSlot;
             _actor = actor; _layout = layout;
             _passive = monster != null ? monster.Passive : PassiveKind.None;
             _selectedPreset = nextPreset;
@@ -116,7 +119,7 @@ namespace Aevareth.UI
 
         public void Clear()
         {
-            _visible = _active = false; _monster = null; _actor = null; _passive = PassiveKind.None; _selectedPreset = null;
+            _visible = _active = false; _monster = null; _fighterSlot = -1; _actor = null; _passive = PassiveKind.None; _selectedPreset = null;
             if (Sigil != null)
             {
                 Sigil.enabled = false;
