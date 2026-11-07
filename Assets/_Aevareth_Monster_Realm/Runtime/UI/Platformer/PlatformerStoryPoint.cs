@@ -25,7 +25,10 @@ namespace Aevareth.UI
             if (_chest != null) _chest.Bind(owner, _worldId, _locationId);
         }
 
-        public Vector2 GuidePosition => _checkpoint != null ? (Vector2)_checkpoint.position : (Vector2)transform.position;
+        // Aim horizontally at the real interaction trigger, but vertically at the
+        // saved landing height. Quest triggers sit above the player's feet.
+        public Vector2 GuidePosition => new Vector2(transform.position.x,
+            _checkpoint != null ? _checkpoint.position.y : transform.position.y);
 
         public bool Matches(string worldId, string locationId) =>
             string.Equals(_worldId, worldId, System.StringComparison.Ordinal) &&
