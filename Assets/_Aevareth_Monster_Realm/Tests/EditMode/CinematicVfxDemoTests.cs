@@ -17,6 +17,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(root.GetComponents<MonoBehaviour>().Any(b => b.GetType().Name == "SkillPassivePresentation"), Is.True);
         }
         [Test]
+        public void PassiveIndicatorHasExactlyOneSavedPaletteForEachElement()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            var presenter = prefab.GetComponent<SkillPassivePresentation>();
+            Assert.That(presenter, Is.Not.Null);
+            Assert.That(presenter.ElementPresets, Has.Length.EqualTo(Elements.All.Count));
+            foreach (MapElement element in Elements.All)
+            {
+                var matches = presenter.ElementPresets.Where(p => p != null && p.Element == element).ToArray();
+                Assert.That(matches, Has.Length.EqualTo(1), element + " must have one serialized visual palette.");
+                Assert.That(presenter.FindPreset(element), Is.SameAs(matches[0]));
+            }
+        }
+
+        [Test]
         public void ShieldUsesThreeAuthoredOrbitIconsAndBothAurasHavePersistentTemplates()
         {
             foreach (string id in new[] { "fire-kindle", "poison-virulent-bloom", "psychic-psycho-shield" })

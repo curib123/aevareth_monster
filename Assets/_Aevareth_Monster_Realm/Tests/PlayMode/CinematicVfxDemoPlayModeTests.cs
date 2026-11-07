@@ -53,6 +53,38 @@ namespace Aevareth.Tests.PlayMode
             finally {Object.DestroyImmediate(host);}
         }
 
+        [Test]
+        public void PassiveIndicatorChangesPaletteForAllElementsAndHidesWhenNoPassive()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            var host = new GameObject("Passive palette host",typeof(RectTransform),typeof(Canvas));
+            var actorObject = new GameObject("Actor art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            actorObject.transform.SetParent(host.transform,false);
+            var art = actorObject.GetComponent<Image>();
+            var presenter = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Passive = PassiveKind.Precision;
+                foreach (MapElement element in Elements.All)
+                {
+                    monster.Element = element;
+                    presenter.Bind(monster,100,100,art,null);
+                    presenter.Sample(.2f,false,false);
+                    Assert.That(presenter.SelectedPreset,Is.Not.Null,element+" passive palette must exist.");
+                    Assert.That(presenter.SelectedPreset.Element,Is.EqualTo(element));
+                    Assert.That(presenter.Sigil.enabled,Is.True,element+" passive indicator must be visible.");
+                    Assert.That(presenter.Spark.enabled,Is.True);
+                }
+                monster.Passive = PassiveKind.None;
+                presenter.Bind(monster,100,100,art,null);
+                presenter.Sample(.2f,false,false);
+                Assert.That(presenter.Sigil.enabled,Is.False);
+                Assert.That(presenter.Spark.enabled,Is.False);
+            }
+            finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(host); }
+        }
+
         [UnityTest]
         public IEnumerator PersistentBudgetsOnlyChangeWhenTheGameplayOwnerSuppliesAnotherCount()
         {
