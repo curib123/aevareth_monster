@@ -17,7 +17,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void UnregisteredArtworkInheritsBattleWorldFillWithScreenOverrides()
         {
-            var sizing = Object.CreateInstance<MonsterStageSizing>();
+            var sizing = ScriptableObject.CreateInstance<MonsterStageSizing>();
             var texture = new Texture2D(16, 16);
             Sprite sprite = null;
             try
