@@ -40,9 +40,9 @@ namespace Aevareth.UI
         private void FitGildedHero(Rect visible)
         {
             Vector2 size = _safeRoot.rect.size;
-            MonsterSilhouetteLayout.Fit(_hero, _hero.sprite, visible,
+            MonsterSilhouetteLayout.FitHero(_hero, _hero.sprite, visible,
                 new Vector2(size.x * .5f, size.y * (1f - 734f / 1672f)),
-                MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .75f, size.y * .36f)), MonsterSizeContext.Home);
+                MonsterStageSizing.BattleReferencePortraitMaximum(size, new Vector2(size.x * .90f, size.y * .42f)), MonsterSizeContext.Home);
             if (_shadow != null) PortraitResponsiveLayout.Place(_shadow.rectTransform, size.x * .5f, size.y * .562f, size.x * .40f, size.y * .025f);
             _lastSprite = _hero.sprite;
         }
