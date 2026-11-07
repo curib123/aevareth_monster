@@ -14,6 +14,46 @@ namespace Aevareth.Tests.EditMode
     {
         private const string MonsterPath = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset";
 
+        [Test]
+        public void UnregisteredArtworkInheritsBattleWorldFillWithScreenOverrides()
+        {
+            var sizing = Object.CreateInstance<MonsterStageSizing>();
+            var texture = new Texture2D(16, 16);
+            Sprite sprite = null;
+            try
+            {
+                sprite = Sprite.Create(texture, new Rect(0, 0, 16, 16), new Vector2(.5f, .5f));
+                sizing.Contexts = new[]
+                {
+                    new MonsterStageSizing.ContextSetting { Context = MonsterSizeContext.Battle, Fill = .7f },
+                    new MonsterStageSizing.ContextSetting { Context = MonsterSizeContext.World, Fill = .8f }
+                };
+                Vector2 slot = new Vector2(200f, 120f);
+                Vector2 battle = sizing.FitSpriteSize(sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Battle);
+                foreach (MonsterSizeContext context in new[] { MonsterSizeContext.Home, MonsterSizeContext.Detail,
+                    MonsterSizeContext.Card, MonsterSizeContext.Shop, MonsterSizeContext.Sanctuary,
+                    MonsterSizeContext.Progression, MonsterSizeContext.SkillCutIn })
+                {
+                    Vector2 actual = sizing.FitSpriteSize(sprite, new Rect(0, 0, 1, 1), slot, context);
+                    Assert.That(Vector2.Distance(actual, battle), Is.LessThan(.001f), context.ToString());
+                }
+                sizing.Contexts = new[]
+                {
+                    new MonsterStageSizing.ContextSetting { Context = MonsterSizeContext.Battle, Fill = .7f },
+                    new MonsterStageSizing.ContextSetting { Context = MonsterSizeContext.Home, Fill = .6f },
+                    new MonsterStageSizing.ContextSetting { Context = MonsterSizeContext.World, Fill = .8f }
+                };
+                Assert.That(sizing.FitSpriteSize(sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Home).y,
+                    Is.LessThan(battle.y), "Explicit screen tuning must be preserved.");
+            }
+            finally
+            {
+                if (sprite != null) Object.DestroyImmediate(sprite);
+                Object.DestroyImmediate(texture);
+                Object.DestroyImmediate(sizing);
+            }
+        }
+
         [TestCase(true, false)]
         [TestCase(false, true)]
         public void ResponsiveCardFittingDoesNotToggleBoundGraphics(bool compact, bool grid)
