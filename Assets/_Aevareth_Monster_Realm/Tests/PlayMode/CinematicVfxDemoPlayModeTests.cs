@@ -53,6 +53,44 @@ namespace Aevareth.Tests.PlayMode
             finally {Object.DestroyImmediate(host);}
         }
 
+        [Test]
+        public void AuthoredMeshOffsetsMirrorCorrectlyForBothCasterSides()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                Root+"Prefabs/Skills/grass-vine-lash.prefab");
+            Assert.That(source, Is.Not.Null);
+            var host = new GameObject("Mirrored mesh contract",typeof(RectTransform),typeof(Canvas));
+            ((RectTransform)host.transform).sizeDelta = new Vector2(1080,1920);
+            try
+            {
+                var view = Object.Instantiate(source,host.transform,false);
+                ((RectTransform)view.transform).sizeDelta = new Vector2(1080,1920);
+                var score = view.AuthoredSequence;
+                var mesh = score.Meshes.Single(t => t.Renderer != null);
+                // Existing sample prefabs currently author X=0. Exercise a nonzero
+                // offset so a future asymmetrical authored mesh cannot regress.
+                mesh.Offset = new Vector2(64,-90);
+                foreach (bool mirrored in new[]{false,true})
+                {
+                    var from = mirrored ? new Vector2(780,960) : new Vector2(300,960);
+                    var target = mirrored ? new Vector2(300,1260) : new Vector2(780,1260);
+                    score.ConfigureCasterMotion(Vector2.zero,Vector2.zero,mirrored);
+                    view.Sample(from,target,.8f,false,false);
+                    Assert.That(mesh.Renderer.enabled,Is.True);
+                    var rect = (RectTransform)view.transform;
+                    var expected = rect.rect.min + Vector2.Scale(
+                        (target + new Vector2(mirrored ? -64 : 64,-90)) /
+                        new Vector2(1080,1920),rect.rect.size);
+                    Assert.That(mesh.Renderer.transform.localPosition.x,
+                        Is.EqualTo(expected.x).Within(.01f), "Mirror the authored horizontal offset.");
+                    Assert.That(mesh.Renderer.transform.localPosition.y,
+                        Is.EqualTo(expected.y).Within(.01f), "Preserve the authored vertical offset.");
+                    view.ResetEffect();
+                }
+            }
+            finally { Object.DestroyImmediate(host); }
+        }
+
         [UnityTest]
         public IEnumerator PersistentBudgetsOnlyChangeWhenTheGameplayOwnerSuppliesAnotherCount()
         {
