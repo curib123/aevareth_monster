@@ -309,7 +309,10 @@ namespace Aevareth.UI
             }
             if(_bounds.Count==0)for(int i=0;i<Math.Min(_sprites.Length,_visibleRects.Length);i++)if(_sprites[i]!=null)_bounds[_sprites[i]]=_visibleRects[i];
             Rect bounds=sprite!=null&&_bounds.TryGetValue(sprite,out Rect value)?value:new Rect(0,0,1,1);
-            MonsterSilhouetteLayout.Fit(image,sprite,bounds,ground,maximum,image == _monsterArt ? MonsterSizeContext.Detail : MonsterSizeContext.Card);
+            if (image == _monsterArt)
+                MonsterSilhouetteLayout.FitHero(image, sprite, bounds, ground, maximum, MonsterSizeContext.Detail);
+            else
+                MonsterSilhouetteLayout.Fit(image, sprite, bounds, ground, maximum, MonsterSizeContext.Card);
         }
         public void ApplyLayout()
         {
@@ -476,7 +479,7 @@ namespace Aevareth.UI
             var root=(RectTransform)_detail.transform;PortraitResponsiveLayout.Stretch(root);
             PortraitResponsiveLayout.Stretch((RectTransform)_monsterPresentation.transform);
             float width=size.x,height=size.y,inner=width-(_monsterTab==0?64f:96f);
-            float heroHeight=Mathf.Min(height*.44f,820f),heroBottom=height-heroHeight;
+            float heroHeight=Mathf.Min(height*.53f,1000f),heroBottom=height-heroHeight;
             PortraitResponsiveLayout.Place(_monsterHeroSlot,width*.5f,height-heroHeight*.5f,width,heroHeight);
             float identityHeight=heroHeight*.26f,identityTop=height-heroHeight*.02f;
             float titleHeight=identityHeight*.60f,metadataHeight=identityHeight*.34f,identityGap=identityHeight*.06f;
@@ -500,7 +503,7 @@ namespace Aevareth.UI
             // Match Home's near-side Battle World silhouette footprint while respecting
             // the header and health strip inside the authored Monster View hero panel.
             _detailArtMaximum=MonsterStageSizing.BattleReferencePortraitMaximum(
-                size,new Vector2(width*.75f,heroHeight*.76f));
+                size,new Vector2(width*.90f,heroHeight*.86f));
             if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
             if(_detailScroll==null||_detailScroll.content==null)return;
             var content=_detailScroll.content;Canvas.ForceUpdateCanvases();float rowWidth=content.rect.width;
