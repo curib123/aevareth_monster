@@ -67,7 +67,7 @@ namespace Aevareth.UI
                 return Vector2.zero;
             return new Vector2(
                 Mathf.Min(viewport.x * .61f, available.x),
-                Mathf.Min(viewport.y * .225f, available.y));
+                Mathf.Min(viewport.y * .30f, available.y));
         }
 
         public float ForStage(int stage) => StageScales != null && StageScales.Length > 0
