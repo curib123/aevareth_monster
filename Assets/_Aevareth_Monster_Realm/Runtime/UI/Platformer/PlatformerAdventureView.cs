@@ -20,6 +20,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _pauseButton, _pauseBackdropButton, _codexButton;
         [SerializeField] private GameObject _pauseRoot;
         [SerializeField] private PlatformerObjectivePanel _objectivePanel;
+        [SerializeField] private PlatformerQuestGuide _questGuide;
         private bool _paused;
         private float _previousTimeScale;
 
@@ -45,6 +46,7 @@ namespace Aevareth.UI
             if (isActiveAndEnabled && owner != null) owner.RegisterPlatformerView(this);
             if (_controls != null) _controls.BindOwner(owner);
             if (_objectivePanel != null) _objectivePanel.Bind(owner);
+            if (_questGuide != null) _questGuide.Bind(owner, this);
             if (_storyPoints == null) return;
             foreach (var point in _storyPoints)
                 if (point != null) point.BindOwner(owner);
@@ -94,7 +96,11 @@ namespace Aevareth.UI
         private void OpenWorlds() { ClosePause(); _owner?.ShowWorldMap(); }
         private void OpenCodex() { ClosePause(); _owner?.OpenCodex(); }
         private void OpenJournal() => _owner?.ShowMapDetails();
-        public void RefreshObjective() => _objectivePanel?.Refresh();
+        public void RefreshObjective()
+        {
+            _objectivePanel?.Refresh();
+            _questGuide?.RefreshTarget();
+        }
 
         public void RestoreFocus()
         {
