@@ -1,4 +1,6 @@
+using System;
 using System.Linq;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -34,6 +36,23 @@ namespace Aevareth.Editor
                     view.Clear();prefab=PrefabUtility.SaveAsPrefabAsset(root,path);
                 }
                 finally { Object.DestroyImmediate(root); }
+            }
+            // Explicit, additive prefab migration; never overwrite a complete Inspector palette.
+            var required = Elements.All.Select(element =>
+                AssetDatabase.LoadAssetAtPath<ElementalVfxPreset>(
+                    CinematicVfxFoundationAuthoring.Root + "Presets/" + element + ".asset")).ToArray();
+            if (required.Any(p => p == null))
+                throw new InvalidOperationException("All ten elemental presets must exist before authoring passives.");
+            var existing = prefab.GetComponent<SkillPassivePresentation>().ElementPresets;
+            if (existing == null || existing.Length != required.Length || required.Any(p => !existing.Contains(p)))
+            {
+                var editing = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    editing.GetComponent<SkillPassivePresentation>().ElementPresets = required;
+                    PrefabUtility.SaveAsPrefabAsset(editing, path);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(editing); }
             }
             const string scenePath=Root+"Scenes/Battle/Battle.unity";
             var scene=SceneManager.GetSceneByPath(scenePath);bool opened=!scene.IsValid()||!scene.isLoaded;

@@ -53,6 +53,165 @@ namespace Aevareth.Tests.PlayMode
             finally {Object.DestroyImmediate(host);}
         }
 
+        [Test]
+        public void PassiveIndicatorChangesPaletteForAllElementsAndHidesWhenNoPassive()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            var host = new GameObject("Passive palette host",typeof(RectTransform),typeof(Canvas));
+            var actorObject = new GameObject("Actor art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            actorObject.transform.SetParent(host.transform,false);
+            var art = actorObject.GetComponent<Image>();
+            var presenter = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var originalSigil = presenter.Sigil.sprite;
+            var originalSpark = presenter.Spark.sprite;
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Passive = PassiveKind.Precision;
+                foreach (MapElement element in Elements.All)
+                {
+                    monster.Element = element;
+                    presenter.Bind(monster,100,100,art,null);
+                    presenter.Sample(.2f,false,false);
+                    Assert.That(presenter.SelectedPreset,Is.Not.Null,element+" passive palette must exist.");
+                    Assert.That(presenter.SelectedPreset.Element,Is.EqualTo(element));
+                    Assert.That(presenter.Sigil.enabled,Is.True,element+" passive indicator must be visible.");
+                    Assert.That(presenter.Spark.enabled,Is.True);
+                    var palette = presenter.FindPreset(element);
+                    Assert.That(presenter.Sigil.sprite,Is.SameAs(element == MapElement.Electric ?
+                        originalSigil : palette.ImpactMask),element+" must not show Electric artwork.");
+                    Assert.That(presenter.Spark.sprite,Is.SameAs(element == MapElement.Electric ?
+                        originalSpark : palette.DeliveryMask),element+" must use its authored element artwork.");
+                }
+                // Loop order finishes on Psychic; switching back to Electric restores its original design.
+                monster.Element = MapElement.Electric;
+                presenter.Bind(monster,100,100,art,null);
+                presenter.Sample(.2f,false,false);
+                Assert.That(presenter.Sigil.sprite,Is.SameAs(originalSigil));
+                Assert.That(presenter.Spark.sprite,Is.SameAs(originalSpark));
+                monster.Passive = PassiveKind.None;
+                presenter.Bind(monster,100,100,art,null);
+                presenter.Sample(.2f,false,false);
+                Assert.That(presenter.Sigil.enabled,Is.False);
+                Assert.That(presenter.Spark.enabled,Is.False);
+                presenter.Clear();
+                Assert.That(presenter.Sigil.sprite,Is.SameAs(originalSigil));
+                Assert.That(presenter.Spark.sprite,Is.SameAs(originalSpark));
+            }
+            finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(host); }
+        }
+
+        [Test]
+        public void PassiveIndicatorRecognizesAReplacementMonsterWithTheSameElementAndPassive()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            var host = new GameObject("Shared battle art",typeof(RectTransform),typeof(Canvas));
+            var actor = new GameObject("Reused art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            actor.transform.SetParent(host.transform,false);
+            var image = actor.GetComponent<Image>();
+            var presenter = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var first = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var second = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                first.Element = second.Element = MapElement.Electric;
+                first.Passive = second.Passive = PassiveKind.Precision;
+                presenter.Bind(first,100,100,image,null);
+                var activated = typeof(SkillPassivePresentation).GetField("_activatedAt",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                Assert.That(activated,Is.Not.Null);
+                activated.SetValue(presenter,float.NegativeInfinity);
+                presenter.Bind(second,100,100,image,null);
+                Assert.That((float)activated.GetValue(presenter),Is.GreaterThan(float.NegativeInfinity),
+                    "The newly deployed monster must get its own passive activation.");
+                activated.SetValue(presenter,float.NegativeInfinity);
+                presenter.Bind(second,100,100,image,null);
+                Assert.That((float)activated.GetValue(presenter),Is.EqualTo(float.NegativeInfinity),
+                    "Rebinding the same monster every frame must not replay the activation.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(second);
+                Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void PassiveIndicatorReactivatesWhenPartySlotsShareOneMonsterDefinition()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(
+                Root+"Prefabs/Skills/ElectricPassiveIndicator.prefab");
+            Assert.That(source, Is.Not.Null);
+            var host = new GameObject("Same-family switch host",typeof(RectTransform),typeof(Canvas));
+            var actor = new GameObject("Reused art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            actor.transform.SetParent(host.transform,false);
+            var view = Object.Instantiate(source.GetComponent<SkillPassivePresentation>(),host.transform,false);
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                monster.Element = MapElement.Electric;
+                monster.Passive = PassiveKind.Precision;
+                var image = actor.GetComponent<Image>();
+                var field = typeof(SkillPassivePresentation).GetField("_activatedAt",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                Assert.That(field, Is.Not.Null);
+                view.Bind(monster,100,100,image,null,0);
+                field.SetValue(view,float.NegativeInfinity);
+
+                view.Bind(monster,100,100,image,null,1);
+                Assert.That((float)field.GetValue(view),Is.GreaterThan(float.NegativeInfinity),
+                    "Switching party slots must activate the new fighter even when the definition is shared.");
+                field.SetValue(view,float.NegativeInfinity);
+
+                view.Bind(monster,100,100,image,null,1);
+                Assert.That((float)field.GetValue(view),Is.EqualTo(float.NegativeInfinity),
+                    "Per-frame refresh of the same party slot must stay quiet.");
+                view.Bind(monster,100,100,image,null,0);
+                Assert.That((float)field.GetValue(view),Is.GreaterThan(float.NegativeInfinity),
+                    "Switching back to the original slot must activate again.");
+            }
+            finally { Object.DestroyImmediate(monster); Object.DestroyImmediate(host); }
+        }
+
+        [Test]
+        public void AuthoredMeshOffsetsMirrorCorrectlyForBothCasterSides()
+        {
+            var source = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                Root+"Prefabs/Skills/grass-vine-lash.prefab");
+            Assert.That(source, Is.Not.Null);
+            var host = new GameObject("Mirrored mesh contract",typeof(RectTransform),typeof(Canvas));
+            ((RectTransform)host.transform).sizeDelta = new Vector2(1080,1920);
+            try
+            {
+                var view = Object.Instantiate(source,host.transform,false);
+                ((RectTransform)view.transform).sizeDelta = new Vector2(1080,1920);
+                var score = view.AuthoredSequence;
+                var mesh = score.Meshes.Single(t => t.Renderer != null);
+                // Existing sample prefabs currently author X=0. Exercise a nonzero
+                // offset so a future asymmetrical authored mesh cannot regress.
+                mesh.Offset = new Vector2(64,-90);
+                foreach (bool mirrored in new[]{false,true})
+                {
+                    var from = mirrored ? new Vector2(780,960) : new Vector2(300,960);
+                    var target = mirrored ? new Vector2(300,1260) : new Vector2(780,1260);
+                    score.ConfigureCasterMotion(Vector2.zero,Vector2.zero,mirrored);
+                    view.Sample(from,target,.8f,false,false);
+                    Assert.That(mesh.Renderer.enabled,Is.True);
+                    var rect = (RectTransform)view.transform;
+                    var expected = rect.rect.min + Vector2.Scale(
+                        (target + new Vector2(mirrored ? -64 : 64,-90)) /
+                        new Vector2(1080,1920),rect.rect.size);
+                    Assert.That(mesh.Renderer.transform.localPosition.x,
+                        Is.EqualTo(expected.x).Within(.01f), "Mirror the authored horizontal offset.");
+                    Assert.That(mesh.Renderer.transform.localPosition.y,
+                        Is.EqualTo(expected.y).Within(.01f), "Preserve the authored vertical offset.");
+                    view.ResetEffect();
+                }
+            }
+            finally { Object.DestroyImmediate(host); }
+        }
+
         [UnityTest]
         public IEnumerator PersistentBudgetsOnlyChangeWhenTheGameplayOwnerSuppliesAnotherCount()
         {
@@ -64,7 +223,16 @@ namespace Aevareth.Tests.PlayMode
                     var source=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/Skills/"+id+".prefab").GetComponentInChildren<SkillStatusPresentation>(true);
                     var status=Object.Instantiate(source,host.transform,false);
                     status.SetStatus(3,100,0,1,120,true);
-                    status.Sample(1,false,false);status.Sample(500,false,false);status.ReactToHit();status.Sample(1000,false,false);
+                    var ambient = status.Aura.Systems.First();
+                    status.Sample(1,false,false);
+                    float beforeSeek = ambient.time;
+                    status.Sample(500,false,false);
+                    Assert.That(ambient.time - beforeSeek, Is.InRange(0f,.11f),
+                        id + " must bound persistent particle simulation on a large forward seek.");
+                    status.Sample(.25f,false,false);
+                    Assert.That(ambient.time, Is.LessThan(.02f),
+                        id + " must restart ambient particles on a backwards seek.");
+                    status.ReactToHit();status.Sample(1000,false,false);
                     Assert.That(status.RemainingHits,Is.EqualTo(3));Assert.That(status.Aura.ObservedHits,Is.EqualTo(3));
                     if(status.IsShield)Assert.That(status.Aura.Icons.Count(i=>i.enabled),Is.EqualTo(3));
                     status.SetStatus(2,80,0,1,120,true);status.Sample(1001,false,true);

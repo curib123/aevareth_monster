@@ -157,6 +157,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillPassivePresentation
   Preset: {fileID: 11400000, guid: 89489399525e4ed48bcd80aab30658b7, type: 2}
+  ElementPresets:
+  - {fileID: 11400000, guid: de78ca2aa03b5f146afe6b2c91cdfc5e, type: 2}
+  - {fileID: 11400000, guid: abd10cf19a6c60349b45b34283398676, type: 2}
+  - {fileID: 11400000, guid: 7d6ff4a813d15fb4382a1d8bddcc5259, type: 2}
+  - {fileID: 11400000, guid: 13eef4095a6ef6e4e94a2aba6f6cb32c, type: 2}
+  - {fileID: 11400000, guid: 89489399525e4ed48bcd80aab30658b7, type: 2}
+  - {fileID: 11400000, guid: 2c728524859fc2c4cbbd86eeff87e403, type: 2}
+  - {fileID: 11400000, guid: fcd584aab9b997943b9bf52aeff29cf0, type: 2}
+  - {fileID: 11400000, guid: 49b33baa0097ee346896f42408b7c3a2, type: 2}
+  - {fileID: 11400000, guid: 386dcfee1bb581e43b188168d02fc500, type: 2}
+  - {fileID: 11400000, guid: 61ca645f0fb95ae4c8f1433e9a3ff54b, type: 2}
   Sigil: {fileID: 7154004049500678539}
   Spark: {fileID: 3129343093307359149}
   Caption: {fileID: 5189607501536048630}

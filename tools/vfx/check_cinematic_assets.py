@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Read-only Unity YAML/GUID preflight; not a substitute for Unity tests."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "Assets" / "_Aevareth_Monster_Realm"
+PRESETS = ASSETS / "Art" / "VFX" / "Cinematic" / "Presets"
+SKILLS = ASSETS / "Prefabs" / "Skills"
+
+ELEMENTS = (
+    ("Grass", 0), ("Water", 1), ("Fire", 2), ("Air", 3), ("Electric", 4),
+    ("Ice", 5), ("Light", 6), ("Dark", 7), ("Poison", 8), ("Psychic", 9),
+)
+DEMOS = (
+    ("grass-vine-lash", "Grass"), ("water-bubble-shot", "Water"),
+    ("fire-kindle", "Fire"), ("poison-virulent-bloom", "Poison"),
+    ("psychic-psycho-shield", "Psychic"),
+)
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def guid_for(path: Path) -> str:
+    metadata = read(Path(str(path) + ".meta"))
+    matches = re.findall(r"^guid: ([0-9a-f]{32})\s*$", metadata, re.MULTILINE)
+    require(len(matches) == 1, f"{path}: expected one valid .meta GUID")
+    return matches[0]
+
+
+def check() -> None:
+    palettes: dict[str, str] = {}
+    for name, index in ELEMENTS:
+        asset = PRESETS / f"{name}.asset"
+        content = read(asset)
+        require(re.search(rf"^  Element: {index}\s*$", content, re.MULTILINE) is not None,
+                f"{asset}: element index does not match the enum")
+        for field in ("Primary", "Secondary", "ImpactMask", "DeliveryMask"):
+            require(f"  {field}: " in content, f"{asset}: missing {field}")
+        palettes[name] = guid_for(asset)
+    require(len(set(palettes.values())) == len(ELEMENTS),
+            "Duplicate elemental preset GUIDs")
+
+    passive = SKILLS / "ElectricPassiveIndicator.prefab"
+    text = read(passive)
+    passive_guid = guid_for(passive)
+    original = re.search(
+        r"^  Preset: \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$",
+        text, re.MULTILINE,
+    )
+    require(original is not None and original.group(1) == palettes["Electric"],
+            "Passive prefab lost its original Electric palette")
+
+    marker = "  ElementPresets:\n"
+    require(text.count(marker) == 1,
+            "Passive prefab must contain one serialized ElementPresets list")
+    section = text.split(marker, 1)[1].split("\n  Sigil:", 1)
+    require(len(section) == 2, "Malformed passive prefab palette list")
+    refs = re.findall(
+        r"^  - \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$",
+        section[0], re.MULTILINE,
+    )
+    require(refs == [palettes[name] for name, _ in ELEMENTS],
+            "Passive palettes must reference all ten presets in enum order")
+    for field in ("Sigil", "Spark"):
+        require(re.search(rf"^  {field}: \{{fileID: [1-9][0-9]*\}}$", text, re.MULTILINE)
+                is not None, f"Passive prefab: missing {field} binding")
+
+    used = set(palettes.values())
+    require(passive_guid not in used, "Passive prefab reuses an elemental preset GUID")
+    used.add(passive_guid)
+    for skill_id, name in DEMOS:
+        asset = SKILLS / f"{skill_id}.prefab"
+        content = read(asset)
+        identifier = guid_for(asset)
+        require(identifier not in used, f"{asset}: duplicate GUID")
+        used.add(identifier)
+        binding = f"  ElementPreset: {{fileID: 11400000, guid: {palettes[name]}, type: 2}}"
+        require(binding in content, f"{asset}: incorrect elemental preset binding")
+        require("SkillAuthoredSequence" in content,
+                f"{asset}: missing authored sequence")
+    print("PASS: 10 presets, the passive indicator, and 5 cinematic prefabs.")
+
+
+if __name__ == "__main__":
+    try:
+        check()
+    except (ValueError, OSError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        sys.exit(1)

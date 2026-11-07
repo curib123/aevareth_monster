@@ -143,7 +143,11 @@ namespace Aevareth.UI
                 track.Renderer.enabled = visible;
                 if (!visible) continue;
                 float age = Mathf.InverseLerp(track.Start, track.End, time);
-                Vector2 local = Local(Point(track.Anchor, caster, target, projectile) + track.Offset);
+                // Like sprites and particle emitters, authored mesh offsets follow the
+                // caster's facing; a positive X offset must not stay screen-right
+                // when the same skill is cast from the enemy side.
+                Vector2 offset = new Vector2(track.Offset.x * direction, track.Offset.y);
+                Vector2 local = Local(Point(track.Anchor, caster, target, projectile) + offset);
                 var transform = track.Renderer.transform;
                 transform.localPosition = new Vector3(local.x, local.y, -.08f);
                 float scale = track.Scale.Evaluate(age);
