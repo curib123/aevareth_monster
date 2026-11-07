@@ -406,7 +406,7 @@ namespace Aevareth.UI
             if(rowWidth<=1)rowWidth=inner-26f;
             float top=10;
             DetailText(_detailElement,content,rowWidth,ref top,34,TextAnchor.MiddleLeft);
-            float artHeight=Mathf.Clamp(height*.21f,270f,380f),artTop=top;
+            float artHeight=Mathf.Clamp(height*.36f,360f,720f),artTop=top;
             PlaceTop(content.Find("Portrait Disc") as RectTransform,rowWidth*.5f,artTop,artHeight,artHeight);
             PlaceTop(content.Find("Codex Alchemy") as RectTransform,rowWidth*.5f,artTop+15,artHeight-30,artHeight-30);
             // Art fitting uses coordinates in the content's bottom-left space.
@@ -471,7 +471,7 @@ namespace Aevareth.UI
             if(_detailScroll.verticalScrollbar!=null)
                 _detailScroll.verticalScrollbar.gameObject.SetActive(top+24>_detailScroll.viewport.rect.height+1);
             _detailArtGround=new Vector2(rowWidth*.5f,content.rect.height-artBottomTop+6);
-            _detailArtMaximum=new Vector2(rowWidth*.70f,artHeight-12);
+            _detailArtMaximum=new Vector2(rowWidth*.86f,artHeight-12);
             if(_monsterArt!=null&&_monsterArt.sprite!=null){Color tint=_monsterArt.color;Art(_monsterArt,_monsterArt.sprite,_detailArtGround,_detailArtMaximum);_monsterArt.color=tint;}
         }
         private void LayoutMonsterPresentation(Vector2 size)
