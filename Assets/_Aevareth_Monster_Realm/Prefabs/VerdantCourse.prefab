@@ -41336,6 +41336,77 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bcd3274bba417cae867dd5b87d13a8, type: 3}
   m_Name:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerQuestGuide
+  _routes:
+  - LocationId: trail-path-bridge-wild-canopy-1
+    Waypoints:
+    - {fileID: 8001234567000000121}
+  - LocationId: wild-canopy
+    Waypoints:
+    - {fileID: 8001234567000000121}
+    - {fileID: 8001234567000000125}
+  - LocationId: trail-wild-canopy-lorekeeper-1
+    Waypoints:
+    - {fileID: 8001234567000000121}
+    - {fileID: 8001234567000000125}
+    - {fileID: 8001234567000000129}
+  - LocationId: lorekeeper
+    Waypoints:
+    - {fileID: 8001234567000000121}
+    - {fileID: 8001234567000000125}
+    - {fileID: 8001234567000000129}
+    - {fileID: 8001234567000000133}
+  - LocationId: trail-wild-ruins-lorekeeper-1
+    Waypoints:
+    - {fileID: 8001234567000000121}
+    - {fileID: 8001234567000000125}
+    - {fileID: 8001234567000000129}
+    - {fileID: 8001234567000000133}
+    - {fileID: 8001234567000000137}
+  - LocationId: wild-ruins
+    Waypoints:
+    - {fileID: 8001234567000000121}
+    - {fileID: 8001234567000000125}
+    - {fileID: 8001234567000000129}
+    - {fileID: 8001234567000000133}
+    - {fileID: 8001234567000000137}
+    - {fileID: 8001234567000000141}
+  - LocationId: secret-kodorei-canopy
+    Waypoints:
+    - {fileID: 8001234567000000121}
+    - {fileID: 8001234567000000125}
+    - {fileID: 8001234567000000129}
+    - {fileID: 8001234567000000133}
+  - LocationId: roaming-wild-4
+    Waypoints:
+    - {fileID: 8001234567000000005}
+    - {fileID: 8001234567000000009}
+    - {fileID: 8001234567000000013}
+    - {fileID: 8001234567000000017}
+  - LocationId: exploration-cache-4
+    Waypoints:
+    - {fileID: 8001234567000000034}
+    - {fileID: 8001234567000000038}
+    - {fileID: 8001234567000000042}
+    - {fileID: 8001234567000000046}
+  - LocationId: roaming-wild-2
+    Waypoints:
+    - {fileID: 8001234567000000063}
+    - {fileID: 8001234567000000067}
+    - {fileID: 8001234567000000071}
+    - {fileID: 8001234567000000075}
+  - LocationId: exploration-cache-3
+    Waypoints:
+    - {fileID: 8001234567000000092}
+    - {fileID: 8001234567000000096}
+  - LocationId: roaming-wild-3
+    Waypoints:
+    - {fileID: 8001234567000000092}
+    - {fileID: 8001234567000000096}
+    - {fileID: 8001234567000000100}
+    - {fileID: 8001234567000000104}
+    - {fileID: 8001234567000000108}
+  _waypointReach: 1.15
+  _waypointVerticalTolerance: 0.75
   _direction: {fileID: 8301234700000000006}
   _fade: {fileID: 8301234700000000003}
   _medallion: {fileID: 8301234700000000002}
