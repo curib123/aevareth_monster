@@ -1,0 +1,24 @@
+name: Android monster atlas preflight
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  atlas-references:
+    runs-on: ubuntu-latest
+    name: Android monster atlas settings (no Unity Editor)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check ASTC settings and sprite memberships
+        run: python tools/artwork/check_android_atlas_compression.py
+      - name: Syntax-check read-only build receipt comparer
+        run: python -m py_compile tools/artwork/compare_android_build_receipts.py
