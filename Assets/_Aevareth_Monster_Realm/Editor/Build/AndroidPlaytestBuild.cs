@@ -26,6 +26,9 @@ namespace Aevareth.Editor
             string output = NewPath("AEVARETH_PLAYTEST_APK", ".apk");
             string receiptPath = NewPath("AEVARETH_PLAYTEST_RECEIPT", ".json");
             string identifier = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
+            bool cheatBuild = string.Equals(Environment.GetEnvironmentVariable("AEVARETH_ANDROID_CHEAT_BUILD"), "1", StringComparison.Ordinal);
+            if (cheatBuild && !identifier.EndsWith(".test", StringComparison.Ordinal))
+                throw new InvalidOperationException("An Android cheat APK requires a separate .test application ID.");
             if (string.IsNullOrWhiteSpace(identifier))
                 throw new InvalidOperationException("The current Android application identifier is not configured.");
 
@@ -64,8 +67,8 @@ namespace Aevareth.Editor
                 PlayerSettings.Android.splitApplicationBinary = false;
                 EditorUserBuildSettings.buildAppBundle = false;
                 EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
-                EditorUserBuildSettings.development = false;
-                EditorUserBuildSettings.allowDebugging = false;
+                EditorUserBuildSettings.development = cheatBuild;
+                EditorUserBuildSettings.allowDebugging = cheatBuild;
                 EditorUserBuildSettings.connectProfiler = false;
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 Directory.CreateDirectory(Path.GetDirectoryName(receiptPath));
@@ -75,7 +78,8 @@ namespace Aevareth.Editor
                     locationPathName = output,
                     target = BuildTarget.Android,
                     // Android ZIP reduces download size without changing asset fidelity.
-                    options = BuildOptions.DetailedBuildReport
+                    options = BuildOptions.DetailedBuildReport | (cheatBuild ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None),
+                    extraScriptingDefines = cheatBuild ? new[] { "AEVARETH_ANDROID_CHEAT_TEST" } : Array.Empty<string>()
                 });
                 File.WriteAllText(receiptPath, JsonUtility.ToJson(CreateReceipt(report, output, scenes, false), true));
                 if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
