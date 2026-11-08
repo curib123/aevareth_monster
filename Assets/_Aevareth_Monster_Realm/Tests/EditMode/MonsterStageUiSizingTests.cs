@@ -54,6 +54,48 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void BattleSelectionAndResultPortraitsUseReadableStageAwareFitting()
+        {
+            var sizing=MonsterStageSizing.Load();
+            var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
+            Assert.That(sizing,Is.Not.Null);
+            Assert.That(monster,Is.Not.Null);
+            Sprite small=monster.GetFrontForLevel(1);
+            Rect visible=sizing.VisibleBounds(small,new Rect(0f,0f,1f,1f));
+            var card=new GameObject("Selection card well",typeof(RectTransform));
+            var child=new GameObject("Monster Art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+            try
+            {
+                card.GetComponent<RectTransform>().sizeDelta=new Vector2(420,350);
+                child.transform.SetParent(card.transform,false);
+                var art=child.GetComponent<Image>();
+                Rect slot=new Rect(-175,-110,350,250);
+                Vector2 old=sizing.FitSpriteSize(small,visible,slot.size,MonsterSizeContext.Card);
+                MonsterSilhouetteLayout.FitHeroInRect(art,small,visible,slot,MonsterSizeContext.Card);
+                Vector2 fit=art.rectTransform.sizeDelta;
+                Assert.That(fit.magnitude,Is.GreaterThan(old.magnitude*1.3f));
+                Assert.That(fit,Is.EqualTo(sizing.FitHeroSpriteSize(small,visible,slot.size,MonsterSizeContext.Card)));
+                Assert.That(fit.x*visible.width,Is.LessThanOrEqualTo(slot.width+.01f));
+                Assert.That(fit.y*visible.height,Is.LessThanOrEqualTo(slot.height+.01f));
+
+                Vector2 modal=new Vector2(630,310);
+                foreach(Sprite sprite in new[]{small,monster.GetFrontForLevel(80)})
+                {
+                    var bounds=sizing.VisibleBounds(sprite,new Rect(0,0,1,1));
+                    var boosted=sizing.FitHeroSpriteSize(sprite,bounds,modal,MonsterSizeContext.Result);
+                    var previous=sizing.FitSpriteSize(sprite,bounds,modal,MonsterSizeContext.Result);
+                    Assert.That(boosted.magnitude,Is.GreaterThanOrEqualTo(previous.magnitude-.01f));
+                    Assert.That(boosted.x*bounds.width,Is.LessThanOrEqualTo(modal.x+.01f));
+                    Assert.That(boosted.y*bounds.height,Is.LessThanOrEqualTo(modal.y+.01f));
+                }
+                Assert.That(sizing.FitHeroSpriteSize(small,visible,modal,MonsterSizeContext.Result).magnitude,
+                    Is.GreaterThan(sizing.FitSpriteSize(small,visible,modal,MonsterSizeContext.Result).magnitude*1.25f),
+                    "Victory, retreat and defeat need the same readable early-stage monster sizing.");
+            }
+            finally { Object.DestroyImmediate(child); Object.DestroyImmediate(card); }
+        }
+
         [TestCase(1080f, 1920f)]
         [TestCase(941f, 1672f)]
         public void HomeAndMonsterViewFitTheSameLargeBattleInspiredSilhouette(float width, float height)
