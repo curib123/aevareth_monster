@@ -45,6 +45,7 @@ namespace Aevareth.Editor
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
         [Serializable] private sealed class SkillRecord { public string monsterId; public string[] skillIds; }
+        [Serializable] private sealed class WorldPosition { public string mapId, nodeId; }
 
         [Serializable]
         private sealed class WorldFixture
@@ -56,6 +57,7 @@ namespace Aevareth.Editor
             public string[] capturedMonsterIds;
             public string[] seenMonsterIds;
             public string[] equippedMonsterIds;
+            public WorldPosition[] currentNodes;
             public ExperienceRecord[] monsterExperience;
             public SkillRecord[] learnedSkills;
             public SkillRecord[] equippedSkills;
@@ -89,9 +91,26 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Not all eight completed skill IDs are covered by the test party.");
             var monsters = Enumerable.Range(0, TestMonsterIds.Length).Select(LoadMonster).ToArray();
             foreach (int index in Enumerable.Range(0, monsters.Length)) Loadout(index);
+            var maps = AssetDatabase.FindAssets("t:MapDefinition", new[]
+                { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                .OrderBy(map => map.Id, StringComparer.Ordinal).ToArray();
+            if (maps.Length != 10 || maps.Any(map => map == null || map.Nodes == null ||
+                !map.Nodes.Any(node => node != null && !string.IsNullOrWhiteSpace(node.Id))) ||
+                maps.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != 10 ||
+                !maps.Any(map => map.Id == "verdant-reach"))
+                throw new InvalidOperationException("The skill test requires all ten canonical world entrances.");
 
             var data = new WorldFixture
             {
+                // A visited starting location unlocks the atlas without claiming guardians,
+                // completing quests, or changing production world progression.
+                currentNodes = maps.Select(map => new WorldPosition
+                {
+                    mapId = map.Id,
+                    nodeId = map.Nodes.First(node => node != null &&
+                        !string.IsNullOrWhiteSpace(node.Id)).Id
+                }).ToArray(),
                 capturedMonsterIds = (string[])TestMonsterIds.Clone(),
                 seenMonsterIds = (string[])TestMonsterIds.Clone(),
                 equippedMonsterIds = (string[])TestMonsterIds.Clone(),
@@ -164,11 +183,15 @@ namespace Aevareth.Editor
             new JourneyProfileStore(JourneySavePaths.ProfilePath).Save(
                 new JourneyProfile("wanderer", "leafkit", "Skill Tester", 20, JourneyOnboardingStage.Complete));
             var loaded = new WorldSession(JourneySavePaths.WorldPath);
-            if (loaded.LoadedSaveVersion != 14 || loaded.Progress.EquippedMonsterIds.Count != 3)
-                throw new InvalidOperationException("The isolated eight-skill cheat fixture could not be loaded.");
+            if (loaded.LoadedSaveVersion != 14 || loaded.Progress.EquippedMonsterIds.Count != 3 ||
+                AssetDatabase.FindAssets("t:MapDefinition", new[]
+                    { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .Any(map => !loaded.IsWorldUnlocked(map)))
+                throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
             EditorUtility.DisplayDialog("Eight Skill Showcase Ready",
-                "The three legal skill-test companions were installed in the isolated test session. " +
-                "Press Play from Home and select Leafkit, Barkskip, or Aquafin to test their equipped moves.",
+                "Three skill-test companions and all ten unlocked world entrances were installed in the isolated test session. " +
+                "Press Play from Home to inspect the Atlas and test the equipped moves.",
                 "OK");
         }
     }
