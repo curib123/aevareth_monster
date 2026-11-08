@@ -58,7 +58,7 @@ namespace Aevareth.Editor
                 var image=Track(status.gameObject,"Root Aegis Front Shield",frames.Skip(8).Take(4).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(350,430),Vector2.zero,5,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
                 art.Loops=new[]{FrontShieldLoop(image,frames.Skip(8).Take(4).ToArray())};
                 art.Reaction=Track(status.gameObject,"Splinter and retract",frames.Skip(12).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(350,430),Vector2.zero,6,false,false,Curve(0,1,1,1),Curve(0,1,1,0)).Image;
-                art.ReactionFrames=frames.Skip(12).ToArray(); art.HitFrameCount=2; art.ReactionOrigin=new Vector2(150,170); art.ReactionTravel=new Vector2(9,0); art.ExitTravel=new Vector2(0,-20); art.ExitStartFrame=2; art.ReactionDuration=.36f;
+                art.ReactionFrames=frames.Skip(12).ToArray(); art.HitFrameCount=2; art.ReactionOrigin=new Vector2(0,220); art.ReactionTravel=new Vector2(9,0); art.ExitTravel=new Vector2(0,-20); art.ExitStartFrame=2; art.ReactionDuration=.36f;
                 art.Voice=status.gameObject.AddComponent<AudioSource>(); art.Voice.playOnAwake=false; art.Voice.spatialBlend=0; art.Voice.loop=false;
                 art.HitCue=Cue("status-hit"); art.ExitCue=Cue("status-exit");
                 status.ConfigureArtwork(art); art.Stop(); status.gameObject.SetActive(false);
@@ -116,7 +116,7 @@ namespace Aevareth.Editor
                 surface.preserveAspect=true;
                 surface.raycastTarget=false;
                 art.Loops=new[]{FrontShieldLoop(surface,frames.Skip(8).Take(4).ToArray())};
-                art.ReactionOrigin=new Vector2(150,170);
+                art.ReactionOrigin=new Vector2(0,220);
                 art.ReactionFrames=frames.Skip(12).ToArray();
                 art.HitFrameCount=2;
                 art.ReactionTravel=new Vector2(9,0);
@@ -151,7 +151,7 @@ namespace Aevareth.Editor
                     track.Image.sprite=frames[0];
                     track.Anchor=SkillAuthoredSequence.Anchor.Caster;
                     track.Start=.152f;track.End=.72f;track.EndAtContact=true;
-                    track.Offset=new Vector2(150,170);track.Size=new Vector2(350,430);
+                    track.Offset=new Vector2(0,220);track.Size=new Vector2(350,430);
                     track.FramesPerSecond=5.6f;track.Loop=false;
                     track.Scale=Curve(0,1,1,1);
                     track.Opacity=Curve(0,1,1,1);
@@ -169,7 +169,7 @@ namespace Aevareth.Editor
         private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite[] frames)
             => new SkillPersistentArtwork.LoopTrack
             {
-                Image=image,Frames=frames,Position=new Vector2(150,170),
+                Image=image,Frames=frames,Position=new Vector2(0,220),
                 Size=new Vector2(350,430),MinimumHits=0,FramesPerSecond=5,
                 Bob=1,Sway=0,Opacity=.96f,ScalePulse=.018f,OpacityPulse=.07f,
                 CycleSeconds=.8f
