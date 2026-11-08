@@ -54,8 +54,8 @@ namespace Aevareth.Editor
                 var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
                 if(status==null)throw new InvalidOperationException("Preserve the existing Root Aegis status template.");
                 var art=status.gameObject.AddComponent<SkillPersistentArtwork>();
-                var image=Track(status.gameObject,"Root Aegis Front Shield",new[]{frames[7]},SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(350,430),Vector2.zero,1,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
-                art.Loops=new[]{FrontShieldLoop(image,frames[7])};
+                var image=Track(status.gameObject,"Root Aegis Front Shield",frames.Skip(8).Take(4).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(350,430),Vector2.zero,1,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
+                art.Loops=new[]{FrontShieldLoop(image,frames.Skip(8).Take(4).ToArray())};
                 art.Reaction=Track(status.gameObject,"Splinter and retract",frames.Skip(12).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(580,540),Vector2.zero,8,false,false,Curve(0,1,1,1),Curve(0,1,1,0)).Image;
                 art.ReactionFrames=frames.Skip(12).ToArray(); art.ReactionOrigin=new Vector2(150,170); art.ReactionTravel=new Vector2(12,0); art.ExitTravel=new Vector2(0,-130); art.ExitStartFrame=2; art.ReactionDuration=.65f;
                 art.Voice=status.gameObject.AddComponent<AudioSource>(); art.Voice.playOnAwake=false; art.Voice.spatialBlend=0; art.Voice.loop=false;
@@ -85,11 +85,11 @@ namespace Aevareth.Editor
                 ConfigureCastShield(owner.AuthoredSequence);
                 var surface=art.Loops[0].Image;
                 surface.name="Root Aegis Front Shield";
-                surface.sprite=frames[7];
+                surface.sprite=frames[8];
                 surface.color=Color.white;
                 surface.preserveAspect=true;
                 surface.raycastTarget=false;
-                art.Loops=new[]{FrontShieldLoop(surface,frames[7])};
+                art.Loops=new[]{FrontShieldLoop(surface,frames.Skip(8).Take(4).ToArray())};
                 art.ReactionOrigin=new Vector2(150,170);
                 art.ReactionTravel=new Vector2(12,0);
                 art.ExitTravel=new Vector2(0,-130);
@@ -130,11 +130,11 @@ namespace Aevareth.Editor
             }
         }
 
-        private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite sprite)
+        private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite[] frames)
             => new SkillPersistentArtwork.LoopTrack
             {
-                Image=image,Frames=new[]{sprite},Position=new Vector2(150,170),
-                Size=new Vector2(350,430),MinimumHits=0,FramesPerSecond=1,
+                Image=image,Frames=frames,Position=new Vector2(150,170),
+                Size=new Vector2(350,430),MinimumHits=0,FramesPerSecond=5,
                 Bob=2,Sway=0,Opacity=.86f,ScalePulse=.035f,OpacityPulse=.16f,
                 CycleSeconds=1.75f
             };
@@ -145,7 +145,7 @@ namespace Aevareth.Editor
             var status=owner.GetComponentInChildren<SkillStatusPresentation>(true);
             if(owner.AuthoredSequence==null || status?.Artwork==null || status.Artwork.Loops.Length!=1 ||
                 status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Length!=1 || t.Frames.Any(f=>f==null) ||
-                    t.Sway!=0 || t.ScalePulse<=0 || t.Position.x<=0) ||
+                    t.Sway!=0 || t.ScalePulse<=0 || t.Frames.Length!=4 || t.Position.x<=0) ||
                 status.Artwork.HitCue==null || status.Artwork.ExitCue==null)
                 throw new InvalidOperationException("Root Aegis frontal shield bindings incomplete.");
             Debug.Log("Root Aegis: anchored animated front shield, absorption/retraction and original audio validated.");
