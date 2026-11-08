@@ -58,6 +58,9 @@ namespace Aevareth.UI
             // Hide the obsolete authored Home page heading until the scene is rebuilt.
             if (_eyebrow != null && _eyebrow.TryGetComponent(out Text heading) && heading.text == "Home")
                 _eyebrow.gameObject.SetActive(false);
+            // Older authored Home scenes still contain the decorative divider.
+            Transform titleDivider = _hub != null ? _hub.Find("Gilded Home Divider") : null;
+            if (titleDivider != null) titleDivider.gameObject.SetActive(false);
             Bind();
             SetTab(false, false);
             ApplyLayout();
