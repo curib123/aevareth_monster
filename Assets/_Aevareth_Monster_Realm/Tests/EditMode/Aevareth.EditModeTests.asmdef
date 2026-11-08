@@ -1,9 +1,21 @@
 {
   "name": "Aevareth.EditModeTests",
   "rootNamespace": "Aevareth.Tests.EditMode",
-  "references": ["Aevareth.Runtime", "Aevareth.Editor", "Unity.InputSystem", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.2D.Sprite.Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "includePlatforms": ["Editor"],
+  "references": [
+    "Aevareth.Runtime",
+    "Aevareth.Editor",
+    "Unity.InputSystem",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Unity.2D.Sprite.Editor",
+    "Unity.Cinemachine"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": false,
