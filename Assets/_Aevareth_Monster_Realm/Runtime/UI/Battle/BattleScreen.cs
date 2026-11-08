@@ -368,7 +368,7 @@ namespace Aevareth.UI
         private IEnumerator PerformAction(BattleAction action, int skillIndex = -1)
         {
             _busy = true;
-            if (_message != null) _message.gameObject.SetActive(GetComponent<GildedBattleView>() != null);
+            // The status icons and HP panels replace the old caption below the monster.
             if (action == BattleAction.Skill && HasAuthoredSequence(_battle.Skills[skillIndex]))
             {
                 yield return PerformCinematicSkill(skillIndex);
@@ -1262,7 +1262,7 @@ namespace Aevareth.UI
         }
 
         private void SetText(Text target, string value)
-        {if(target==null)return;target.text=value;if(target==_message)GetComponent<GildedBattleView>()?.Apply();}
+        {if(target==null)return;target.text=value;}
         private void SetFighterIdentity(MonsterHealthPanel panel, Text name, Image element, MonsterDefinition monster, int level)
         {
             if (panel != null) { panel.SetIdentity(monster, level); return; }
