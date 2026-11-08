@@ -44,6 +44,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(shield.Frames[0],Is.EqualTo(shield.Image.sprite));
             Assert.That(shield.Position.x,Is.Zero,"The shield must hover above the monster, centered horizontally.");
             Assert.That(shield.Position.y,Is.InRange(395,445));
+            Assert.That(art.FollowMonsterHead,Is.True,
+                "Root Aegis is anchored above the visible head, not over the body.");
+            Assert.That(art.HeadGap,Is.GreaterThanOrEqualTo(20f));
+            Assert.That(owner.AuthoredSequence.AnchorCasterSpritesAboveMonster,Is.True,
+                "The casting frames must also stay clear of the monster.");
+            Assert.That(owner.AuthoredSequence.CasterTopGap,Is.GreaterThanOrEqualTo(20f));
             Assert.That(shield.Sway,Is.Zero,"No rotating shield icons.");
             Assert.That(shield.FramesPerSecond,Is.InRange(4f,7f));
             Assert.That(shield.ScalePulse,Is.InRange(.01f,.03f));
@@ -60,6 +66,30 @@ namespace Aevareth.Tests.EditMode
             Assert.That(art.Reaction.rectTransform.sizeDelta,Is.EqualTo(shield.Size));
             Assert.That(art.HitCue,Is.Not.Null); Assert.That(art.ExitCue,Is.Not.Null);
             Assert.That(AssetDatabase.LoadAllAssetsAtPath(RootAegisAuthoring.Sheet).OfType<Sprite>().Count(),Is.EqualTo(16));
+        }
+
+        [Test] public void RootAegisShieldKeepsGapAboveSmallAndLargeMonsterSilhouettes()
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(RootAegisAuthoring.Prefab);
+            var instance=Object.Instantiate(prefab.gameObject);
+            try
+            {
+                var artwork=instance.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
+                Assert.That(artwork.FollowMonsterHead,Is.True);
+                var shield=artwork.Loops[0];
+                foreach(var height in new[]{160f,400f,640f})
+                {
+                    float visualTop=height*.85f;
+                    artwork.Fit(height,false,visualTop);
+                    artwork.SetCounter(3);
+                    artwork.Sample(0f,false,false);
+                    float bottom=shield.Image.rectTransform.anchoredPosition.y-
+                        shield.Image.rectTransform.rect.height*shield.Image.rectTransform.localScale.y*.5f;
+                    Assert.That(bottom,Is.GreaterThan(visualTop+5f),
+                        "Root Aegis must float above the silhouette at every evolution size.");
+                }
+            }
+            finally { Object.DestroyImmediate(instance); }
         }
     }
 }
