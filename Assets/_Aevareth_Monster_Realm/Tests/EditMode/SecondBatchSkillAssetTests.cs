@@ -142,8 +142,15 @@ namespace Aevareth.Tests.EditMode
                 "The imported atlas supplies build-up, charge, activation and fade tracks.");
             Assert.That(score.Sprites.All(t=>t.Frames.Length==4),Is.True,
                 "All 16 generated frames must be connected and used.");
-            Assert.That(AssetDatabase.LoadAllAssetsAtPath(SecondBatchSkillAuthoring.Atlas(id))
-                .OfType<Sprite>().Count(),Is.EqualTo(16));
+            var atlas=AssetDatabase.LoadAssetAtPath<Texture2D>(SecondBatchSkillAuthoring.Atlas(id));
+            var frames=AssetDatabase.LoadAllAssetsAtPath(SecondBatchSkillAuthoring.Atlas(id))
+                .OfType<Sprite>().ToArray();
+            Assert.That(frames.Length,Is.EqualTo(16));
+            Assert.That(atlas,Is.Not.Null);
+            Assert.That(frames.All(frame=>
+                Mathf.Abs(frame.rect.width-atlas.width/4f)<1f &&
+                Mathf.Abs(frame.rect.height-atlas.height/4f)<1f),Is.True,
+                "Reimporting HD artwork must resize all 16 cells, not keep 320px legacy slices.");
             Assert.That(score.Sprites.All(t=>t.Image!=null && t.Image.raycastTarget==false),Is.True);
             Assert.That(score.Sprites.Any(t=>t.Anchor==SkillAuthoredSequence.Anchor.Caster),Is.True);
             Assert.That(score.Sprites.Any(t=>t.Anchor==SkillAuthoredSequence.Anchor.Target ||
