@@ -50,6 +50,44 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        [Test]
+        public void VictoryAndDefeatUseTheLargeStageAwareResultPortrait()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen=scene.GetRootGameObjects().SelectMany(go=>
+                    go.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                    Root+"Data/Adventure/Monsters/leafkit.asset");
+                var sizing=MonsterStageSizing.Load();
+                Assert.That(monster,Is.Not.Null);
+                Assert.That(sizing,Is.Not.Null);
+                var data=new SerializedObject(screen);
+                var art=(Image)data.FindProperty("_resultMonsterArt").objectReferenceValue;
+                var viewport=(RectTransform)data.FindProperty("_resultArtViewport").objectReferenceValue;
+                float fit=data.FindProperty("_resultMonsterFit").floatValue;
+                foreach (bool victory in new[]{true,false})
+                {
+                    screen.PreviewResultModal(monster,1,victory);
+                    var sprite=art.sprite;
+                    Assert.That(sprite,Is.Not.Null);
+                    Assert.That(viewport.rect.width,Is.GreaterThan(0f));
+                    Assert.That(viewport.rect.height,Is.GreaterThan(0f));
+                    var theme=data.FindProperty("_resultArtTheme").objectReferenceValue as CommerceUiTheme;
+                    Rect visible=theme!=null?theme.VisibleBounds(sprite):new Rect(0,0,1,1);
+                    visible=sizing.VisibleBounds(sprite,visible);
+                    Vector2 limit=viewport.rect.size*fit;
+                    Vector2 expected=sizing.FitHeroSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
+                    Vector2 earlier=sizing.FitSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
+                    Assert.That(Vector2.Distance(art.rectTransform.sizeDelta,expected),Is.LessThan(.1f));
+                    Assert.That(expected.magnitude,Is.GreaterThan(earlier.magnitude*1.25f),
+                        "Early-stage monsters should remain readable in both result outcomes.");
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCase(540, 960)]
         [TestCase(810, 1080)]
         public void NativeCapturePreviewRendersTheSavedCard(int width, int height)
