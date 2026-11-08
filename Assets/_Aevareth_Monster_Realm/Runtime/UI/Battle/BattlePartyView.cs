@@ -89,7 +89,7 @@ namespace Aevareth.UI
                     // The older elemental PNG includes a circular badge. The authored
                     // MapElementGraphic draws only the inner elemental symbol, so no
                     // duplicate disc/ring is rendered behind the type icon.
-                    var glyph = slot.Element.GetComponent<MapElementGraphic>();
+                    var glyph = slot.Element.GetComponentInChildren<MapElementGraphic>(true);
                     if (glyph != null)
                     {
                         slot.Element.enabled = false;
