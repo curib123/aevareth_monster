@@ -16,6 +16,31 @@ status counters, capture rules, and save IDs do not change.
 | Tide Focus | Buff | Three asynchronous tidal harmonics, persistent overhead ripples |
 | Aqua Wall | Shield | Rising wall sheets, compact floating protective crest |
 
+## HD sprite redraw — 2048 by 2048, 16 frames per skill
+
+The polished asset package `Aevareth_Skill_Batch_02_HD_Polished_2048.zip`
+contains eight transparent RGBA sprite sheets. Each has 4 columns and 4
+rows of **512-by-512 frames** (2048-by-2048 overall); names and 16-frame
+sequence order match the earlier 1280-by-1280 atlases.
+
+This pack redraws Bramble Feast, Earthguard, Cleansing Grove, Eroding
+Roots (cursed magenta), Worldroot Rupture, and Aqua Slash; it enhances
+the original Tide Focus and Aqua Wall sheets with sharper highlights,
+particles, and bloom. The last four frames visibly dissipate and the
+effect clips retain transparency without colored background panels.
+
+After pulling main, use
+**Tools > Aevareth > Skills > Import Batch 02 Animation ZIP** and choose
+the new HD ZIP. The importer accepts either 1280 or 2048 dimensions.
+The shared Unity sprite slicer now resizes the saved rectangles from
+320 to 512 pixels on upgrade while **reusing existing sprite GUIDs**.
+Do not manually delete or regenerate PNG .meta files.
+
+Android ASTC_6x6 is used by the existing importer. Review sprite
+compression, mobile memory, pixel scaling, and frame animation timing
+in the Unity Editor after installation; GitHub source checks are not
+equivalent to an on-device visual test.
+
 ## Cinematic polish (source-controlled, safe to apply repeatedly)
 
 The 8 Batch 02 skills now receive a distinct, non-gameplay polish pass
