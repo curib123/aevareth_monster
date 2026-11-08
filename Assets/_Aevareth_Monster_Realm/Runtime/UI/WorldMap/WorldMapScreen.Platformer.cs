@@ -94,12 +94,17 @@ namespace Aevareth.UI
 
         public bool CanEnterPlatformerWorld(MapDefinition map)
         {
-            var entry = FindCourseScene(map);
-            var template = entry != null ? entry.Template : _verdantCourse;
-            if (map == null || map.Nodes == null || map.Nodes.Length == 0 || template == null ||
-                template.CourseCamera == null || (entry != null && string.IsNullOrWhiteSpace(entry.ScenePath))) return false;
+            if (map == null || map.Nodes == null || map.Nodes.Length == 0) return false;
             string location = PlatformerLocationId(map);
-            return location != null && template.SupportsLocation(map.Id, location);
+            if (location == null) return false;
+            var entry = FindCourseScene(map);
+            // The first world may already have its authored course attached to the
+            // atlas. A stale/incomplete scene entry must not make that course unplayable.
+            if (_verdantCourse != null && _verdantCourse.CourseCamera != null &&
+                _verdantCourse.SupportsLocation(map.Id, location)) return true;
+            return entry != null && entry.Template != null && entry.Template.CourseCamera != null &&
+                   !string.IsNullOrWhiteSpace(entry.ScenePath) &&
+                   entry.Template.SupportsLocation(map.Id, location);
         }
 
         public void OpenPlatformerCourse()
