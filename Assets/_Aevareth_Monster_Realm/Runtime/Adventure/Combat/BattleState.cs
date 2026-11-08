@@ -435,6 +435,11 @@ namespace Aevareth.Adventure
             target.Shield -= absorbed;
             if (target.Shield == 0) target.ShieldTurns = target.ShieldHits = 0;
             int dealt = Math.Min(target.Hp, damage - absorbed);
+#if AEVARETH_ANDROID_CHEAT_TEST
+            // Device-only immortal arena: both caster and defender still take
+            // real damage/hit reactions, but their HP can never reach zero.
+            dealt = Math.Min(dealt, Math.Max(0, target.Hp - 1));
+#endif
             target.Hp -= dealt;
             return dealt;
         }
