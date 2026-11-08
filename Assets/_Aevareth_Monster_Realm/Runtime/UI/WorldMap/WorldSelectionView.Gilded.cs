@@ -16,7 +16,6 @@ namespace Aevareth.UI
         [SerializeField] private Button _realmJournalButton;
         [SerializeField] private RectTransform _gildedHeader;
         [SerializeField] private float _atlasMapTop = 152f;
-        private MonsterArtworkSlot[] _guidePortraitSlots;
         private static void GildedLink(Button button,Selectable left,Selectable right,Selectable up,Selectable down)
         {if(button!=null)button.navigation=new Navigation{mode=Navigation.Mode.Explicit,selectOnLeft=left,selectOnRight=right,selectOnUp=up,selectOnDown=down};}
         private void ConfigureGildedNavigation()
@@ -42,23 +41,24 @@ namespace Aevareth.UI
         }
         private void FitGildedGuidePortraits()
         {
-            if (_guidePortraitSlots == null || _guidePortraitSlots.Length != _portraits.Length)
-                _guidePortraitSlots = new MonsterArtworkSlot[_portraits.Length];
+            // World Selection has five small discovery wells. Use their full
+            // portrait area instead of the generic small-card / legacy art slot,
+            // which reduced the stage-one silhouettes to only a few pixels.
             for (int index = 0; index < _portraits.Length; index++)
             {
                 var image = _portraits[index];
-                if(image==null||image.sprite==null)continue;
-                if (!_gilded)
-                {
-                    MonsterSilhouetteLayout.FitInRect(image, image.sprite, new Rect(0, 0, 1, 1),
-                        _guidePortraitSlots[index].Resolve(image.rectTransform), MonsterSizeContext.Card);
-                    continue;
-                }
-                Rect bounds=new Rect(0,0,1,1);
-                if(_gildedGuideSprites!=null&&_gildedGuideRects!=null)
-                    for(int i=0;i<Mathf.Min(_gildedGuideSprites.Length,_gildedGuideRects.Length);i++)if(_gildedGuideSprites[i]==image.sprite){bounds=_gildedGuideRects[i];break;}
-                var well=(RectTransform)image.transform.parent;Vector2 size=well.rect.size;
-                MonsterSilhouetteLayout.FitTinted(image,image.sprite,bounds,new Vector2(size.x*.5f,size.y*.10f),new Vector2(size.x*.80f,size.y*.80f),image.color,MonsterSizeContext.Card);
+                if (image == null || image.sprite == null) continue;
+                Rect bounds = new Rect(0f, 0f, 1f, 1f);
+                if (_gildedGuideSprites != null && _gildedGuideRects != null)
+                    for (int i = 0; i < Mathf.Min(_gildedGuideSprites.Length, _gildedGuideRects.Length); i++)
+                        if (_gildedGuideSprites[i] == image.sprite) { bounds = _gildedGuideRects[i]; break; }
+                if (!(image.transform.parent is RectTransform well)) continue;
+                Vector2 size = well.rect.size;
+                if (size.x <= 0f || size.y <= 0f) continue;
+                MonsterSilhouetteLayout.FitHeroTinted(
+                    image, image.sprite, bounds, new Vector2(size.x * .5f, size.y * .075f),
+                    new Vector2(size.x * .94f, size.y * .88f),
+                    image.color, MonsterSizeContext.Card);
             }
         }
         private void ApplyGildedAtlasLayout(Vector2 size, bool preserveCenter, Vector2 inspectedPoint)
