@@ -103,8 +103,13 @@ namespace Aevareth.UI
         {
             int start = enemy ? SlotsPerFighter : 0;
             int count = 0;
+            int activeSupportSlot = -1;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
-                if (Turns(battle, enemy, slot, playerPhase) > 0) count++;
+            {
+                if (Turns(battle, enemy, slot, playerPhase) <= 0) continue;
+                count++;
+                if (slot <= (int)StatusKind.Focus) activeSupportSlot = slot;
+            }
             int badge = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
             {
@@ -112,7 +117,12 @@ namespace Aevareth.UI
                 int index = start + slot, turns = Turns(battle, enemy, slot, playerPhase);
                 if (turns <= 0 || art == null)
                 {
-                    Hide(index, true);
+                    // An expired support may play its normal exit. A REPLACED
+                    // support disappears immediately instead of overlapping the
+                    // new buff/shield (including replacements caused by items).
+                    bool replacedSupport = activeSupportSlot >= 0 &&
+                        slot <= (int)StatusKind.Focus && slot != activeSupportSlot;
+                    Hide(index, !replacedSupport);
                     if (turns <= 0) _sources[index] = null;
                     continue;
                 }
