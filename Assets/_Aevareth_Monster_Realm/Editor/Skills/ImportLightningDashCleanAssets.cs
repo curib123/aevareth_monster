@@ -26,7 +26,7 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Skills/Apply Clean Lightning Dash ZIP")]
         public static void Apply()
         {
-            string zipPath = EditorUtility.OpenFilePanel("Select Clean Lightning Dash ZIP", "", "zip");
+            string zipPath = EditorUtility.OpenFilePanel("Select Golden Lightning Dash ZIP (original or Unity-ready)", "", "zip");
             if (string.IsNullOrEmpty(zipPath)) return;
             if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab) == null)
                 throw new InvalidOperationException("Missing existing Lightning Dash skill prefab.");
@@ -81,9 +81,9 @@ namespace Aevareth.Editor
                 throw;
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("AEVARETH_LIGHTNING_DASH_ART_APPLIED: 16 frames + icon, original GUIDs preserved.");
+            Debug.Log("AEVARETH_GOLDEN_LIGHTNING_DASH_APPLIED: 16 frames + gold skill icon, existing GUIDs preserved.");
             EditorUtility.DisplayDialog("Lightning Dash artwork applied",
-                "Both cleaned PNGs now replace the original images in the existing Lightning Dash prefab. " +
+                "The yellow lightning atlas and icon now replace the original art in the existing Lightning Dash prefab. " +
                 "Play a battle using Motion: Full to verify the character actually dashes.", "OK");
         }
 
