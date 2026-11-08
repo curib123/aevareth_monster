@@ -18,27 +18,14 @@ MonoBehaviour:
     mane, associated with the light realm.
   Element: 6
   SkillProgression:
-  - light-dawn-strike
-  - light-prismatic-needle
-  - light-halo-shield
-  - electric-grounding-ward
-  - electric-battery-bite
-  - light-revealing-ray
-  - light-radiant-ray
-  - light-dazzle
-  - electric-static-barrier
-  - electric-circuit-guard
-  - light-dawn-renewal
-  - electric-arc-needle
-  - electric-thunder-claw
-  - light-beacon-focus
-  - electric-overcharge
-  - light-sunward-guard
-  - light-purifying-halo
-  - electric-ion-corrosion
-  - electric-thunderbreak
-  - light-daybreak-judgment
-  - light-solar-chorus
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
   Back: {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
   EvolutionFront:

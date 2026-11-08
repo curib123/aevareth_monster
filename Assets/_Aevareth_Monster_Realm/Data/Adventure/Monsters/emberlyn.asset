@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Emberlyns curl up in warm hollows and share their warmth with the companions they trust."
   Element: 2
   SkillProgression:
-  - fire-ember-shot
-  - fire-cinder-lance
-  - fire-furnace-focus
-  - light-dawn-renewal
-  - fire-molten-armor
-  - fire-flame-ward
-  - light-beacon-focus
-  - light-radiant-ray
-  - fire-ash-renewal
-  - light-dawn-strike
-  - light-purifying-halo
-  - light-dazzle
-  - fire-kindle
-  - fire-scorch
-  - fire-blazing-claw
-  - fire-phoenix-fang
-  - light-solar-chorus
-  - fire-caldera-rupture
-  - light-halo-shield
-  - light-revealing-ray
-  - fire-inferno-wave
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
   Back: {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
   EvolutionFront:

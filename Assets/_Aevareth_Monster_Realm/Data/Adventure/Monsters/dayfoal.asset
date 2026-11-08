@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Dayfoals greet the morning with bright, eager steps, running across sunlit fields as the mist lifts."
   Element: 6
   SkillProgression:
-  - light-dawn-strike
-  - air-vacuum-needle
-  - air-tailwind
-  - light-prismatic-needle
-  - air-shearing-gust
-  - light-dazzle
-  - light-purifying-halo
-  - light-dawn-renewal
-  - air-siphon-talon
-  - light-beacon-focus
-  - light-sunward-guard
-  - light-revealing-ray
-  - air-gale-dart
-  - light-radiant-ray
-  - light-solar-chorus
-  - air-wind-veil
-  - air-cloudguard
-  - air-clear-skies
-  - air-tempest-spiral
-  - light-halo-shield
-  - light-daybreak-judgment
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
   EvolutionFront:
