@@ -20,6 +20,9 @@ namespace Aevareth.UI
         private int _turns, _shieldHp;
         private bool _hitBased;
         private Vector2 _badge;
+        private float _headTop;
+        private int _badgeIndex, _badgeCount=1;
+        private const float HeadBadgeGap=12f;
         private float _radius = 115f, _phase;
         private float _lastHitTime = float.NegativeInfinity;
         private bool _quiet;
@@ -105,12 +108,25 @@ namespace Aevareth.UI
             SetVerticesDirty();
         }
 
+        /// <summary>Follow the visible monster head while preserving badge rows and text.</summary>
+        public void SetHeadAnchor(float visibleTop)
+        {
+            if (Mathf.Abs(_headTop - visibleTop) < .1f) return;
+            _headTop = visibleTop;
+            SetBadgeLayout(_badgeIndex,_badgeCount);
+        }
+
         public void SetBadgeLayout(int badgeIndex,int badgeCount)
         {
-            int row = badgeIndex / 4;
-            int rowCount = Mathf.Min(4, badgeCount - row * 4);
-            _badge = new Vector2((badgeIndex % 4 - (rowCount - 1) * .5f) * 98f, -42f - row * 38f);
-            if (_counter != null) _counter.rectTransform.anchoredPosition = _badge;
+            _badgeIndex=badgeIndex;
+            _badgeCount=Mathf.Max(1,badgeCount);
+            int row=badgeIndex/4;
+            int rowCount=Mathf.Min(4,_badgeCount-row*4);
+            // The badge's bottom edge is only 12 pixels above the silhouette.
+            // Additional rows rise upward, never into the monster's body.
+            _badge=new Vector2((badgeIndex%4-(rowCount-1)*.5f)*98f,
+                _headTop+HeadBadgeGap+15f+row*38f);
+            if(_counter!=null)_counter.rectTransform.anchoredPosition=_badge;
             SetVerticesDirty();
         }
 
