@@ -33,6 +33,27 @@ namespace Aevareth.Tests.EditMode
                 Is.EqualTo(SecondBatchSkillAuthoring.Atlas("water-aqua-slash")));
         }
 
+        [Test]
+        public void OriginalFourMenuRecognizesShootingZipAndDoesNotReportMissingVineLash()
+        {
+            var ranged=FourShootingSkillAtlasImport.SkillIds
+                .Select(id=>id+".png").ToArray();
+            Assert.That(CleanOriginalSkillAtlasImport.IsShootingSkillPackage(ranged),
+                Is.True,"The four-shooting ZIP should be routed to the proper importer.");
+
+            var original=CleanOriginalSkillAtlasImport.SkillIds
+                .Select(id=>id+".png").ToArray();
+            Assert.That(CleanOriginalSkillAtlasImport.IsShootingSkillPackage(original),
+                Is.False,"Original-four atlas pack must still use its existing importer.");
+
+            var allTwelve=AllTwelveCleanSkillAtlasImport.SkillIds
+                .Select(id=>id+".png").ToArray();
+            Assert.That(CleanOriginalSkillAtlasImport.IsShootingSkillPackage(allTwelve),
+                Is.False,"The complete 12-skill ZIP must not be misidentified.");
+            Assert.That(CleanOriginalSkillAtlasImport.IsShootingSkillPackage(
+                ranged.Concat(new[]{"extra.png"})),Is.False);
+        }
+
         [TestCaseSource(typeof(FourShootingSkillAtlasImport),
             nameof(FourShootingSkillAtlasImport.SkillIds))]
         public void AllSixteenFramesReachCorrectProjectileAndTargetPhases(string id)
