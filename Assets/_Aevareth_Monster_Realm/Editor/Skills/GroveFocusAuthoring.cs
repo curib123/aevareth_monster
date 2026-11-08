@@ -53,6 +53,7 @@ namespace Aevareth.Editor
                 var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
                 if(status==null)throw new InvalidOperationException("Preserve the existing status template.");
                 var art=status.gameObject.AddComponent<SkillPersistentArtwork>();
+                art.FollowMonsterHead=true; art.HeadGap=12f;
                 var loops=new SkillPersistentArtwork.LoopTrack[6];
                 for(int i=0;i<6;i++)
                 {
