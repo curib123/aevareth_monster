@@ -11,13 +11,13 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator VineLashCancelsThenCommitsAtContactAndRestoresProductionBattle()
+        public IEnumerator LightningDashCancelsThenCommitsAtContactAndRestoresProductionBattle()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", "grass-vine-lash", 25);
+            yield return OpenAuthoredSkillBattle("bramblekin", "electric-lightning-dash", 25);
             var screen = CurrentBattleScreen(); var battle = screen.State;
-            int slot = Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-vine-lash");
+            int slot = Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="electric-lightning-dash");
             var player = SceneComponent<BattleCinematicPlayer>();
-            float contact = player.Catalog.Find("grass-vine-lash").ContactTime;
+            float contact = player.Catalog.Find("electric-lightning-dash").ContactTime;
             var arena = NativeField<RectTransform>(player,"_arena");
             var caster = FindImage("Player Back Art").rectTransform;
             var target = FindImage("Enemy Front Art").rectTransform;
@@ -35,8 +35,8 @@ namespace Aevareth.Tests.PlayMode
 
             yield return Click(FindButton("BattleMoveButton"+slot));
             string directory=Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
-            string[] phases={"windup","coil","sweep","impact","recoil"};
-            float[] marks={.13f,.32f,.57f,.73f,.86f}; bool[] seen=new bool[5];
+            string[] phases={"charge","dash","strike","impact","return"};
+            float[] marks={.13f,.32f,.47f,.60f,.86f}; bool[] seen=new bool[5];
             bool advanced=false; int commits=0, previous=turn;
             double deadline=Time.realtimeSinceStartupAsDouble+10;
             while(player.IsPlaying && Time.realtimeSinceStartupAsDouble<deadline)
@@ -50,7 +50,7 @@ namespace Aevareth.Tests.PlayMode
                 for(int i=0;i<5;i++) if(!seen[i] && t>=marks[i])
                 {
                     seen[i]=true;
-                    if(!string.IsNullOrEmpty(directory)) CaptureSkillFrame(player,directory,"vine-lash",phases[i]);
+                    if(!string.IsNullOrEmpty(directory)) CaptureSkillFrame(player,directory,"lightning-dash",phases[i]);
                 }
                 yield return null;
             }
@@ -63,12 +63,12 @@ namespace Aevareth.Tests.PlayMode
             foreach(var track in arena.GetComponentsInChildren<SkillAuthoredSequence>(true).SelectMany(s=>s.Particles))
                 Assert.That(track.System.particleCount,Is.Zero);
 
-            Assert.That(battle.IsOver,Is.False,"The fixture survives one lash for consecutive-cast coverage.");
+            Assert.That(battle.IsOver,Is.False,"The fixture survives one direct hit for consecutive-cast coverage.");
             yield return Click(FindButton("BattleMoveButton"+slot));
             yield return WaitForBattleAction();
             Assert.That(battle.GetSkillUses(slot),Is.EqualTo(uses-2));
             Assert.That(battle.TurnNumber,Is.EqualTo(turn+2));
-            Assert.That(battle.IsOver,Is.True,"The second authored lash completes this encounter.");
+            Assert.That(battle.IsOver,Is.True,"The second authored dash completes this encounter.");
             Assert.That(player.IsPlaying,Is.False);
             Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
             Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));

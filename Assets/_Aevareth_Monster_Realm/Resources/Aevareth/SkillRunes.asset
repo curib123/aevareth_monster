@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillRuneLibrary
   _ids:
   - grass-leaf-dart
-  - grass-vine-lash
+  - electric-lightning-dash
   - grass-grove-focus
   - grass-root-aegis
   - grass-thornbind

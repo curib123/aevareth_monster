@@ -30,7 +30,8 @@ namespace Aevareth.Adventure
                 {
                     var valid=new List<string>();
                     foreach (string id in record.Value)
-                        if (BattleSkills.IsAvailable(id) && !valid.Contains(id)) valid.Add(id);
+                        { string current = BattleSkills.MigrateRetiredId(id);
+                            if (BattleSkills.IsAvailable(current) && !valid.Contains(current)) valid.Add(current); }
                     _learnedSkills.Add(record.Key,valid);
                 }
             if (equipped != null)
@@ -38,7 +39,8 @@ namespace Aevareth.Adventure
                 {
                     var valid=(string[])record.Value.Clone();
                     for(int i=0;i<valid.Length;i++)
-                        if(!BattleSkills.IsAvailable(valid[i])) valid[i]=string.Empty;
+                        { valid[i]=BattleSkills.MigrateRetiredId(valid[i]);
+                            if(!BattleSkills.IsAvailable(valid[i])) valid[i]=string.Empty; }
                     _equippedSkills.Add(record.Key,valid);
                 }
         }

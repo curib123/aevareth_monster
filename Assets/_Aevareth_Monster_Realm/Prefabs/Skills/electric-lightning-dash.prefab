@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 563196348778172281}
   - component: {fileID: 750604453967908277}
   m_Layer: 5
-  m_Name: Thorn crosscut 0
+  m_Name: Contact thunderburst
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -320,7 +320,7 @@ GameObject:
   - component: {fileID: 6635819259693952175}
   - component: {fileID: 2234236358022484973}
   m_Layer: 5
-  m_Name: Thorn crosscut 1
+  m_Name: Electric secondary sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -366,7 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.783, g: 0.979, b: 0.8145, a: 1}
+  m_Color: {r: 0.75, g: 0.95, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -606,7 +606,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.783, g: 0.979, b: 0.8145, a: 1}
+      maxColor: {r: 0.75, g: 0.95, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -1750,7 +1750,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0.7}
-        key1: {r: 0.38, g: 0.94, b: 0.47, a: 0}
+        key1: {r: 0.26, g: 0.78, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -5575,7 +5575,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -6661,7 +6661,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0.7}
-        key1: {r: 0.38, g: 0.94, b: 0.47, a: 0}
+        key1: {r: 0.26, g: 0.78, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -10200,7 +10200,7 @@ GameObject:
   - component: {fileID: 3295361105791221061}
   - component: {fileID: 2644147220088111824}
   m_Layer: 5
-  m_Name: Thorn crosscut 2
+  m_Name: Electric contact flares
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10246,7 +10246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10486,7 +10486,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -11572,7 +11572,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0.7}
-        key1: {r: 0.38, g: 0.94, b: 0.47, a: 0}
+        key1: {r: 0.26, g: 0.78, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -15111,7 +15111,7 @@ GameObject:
   - component: {fileID: 5164224311269035892}
   - component: {fileID: 2445267515483756547}
   m_Layer: 5
-  m_Name: Briar crescent windup
+  m_Name: Electric dash wake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15157,7 +15157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15397,7 +15397,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -16541,7 +16541,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0.7}
-        key1: {r: 0.38, g: 0.94, b: 0.47, a: 0}
+        key1: {r: 0.26, g: 0.78, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -20217,7 +20217,7 @@ GameObject:
   - component: {fileID: 5196261223429639564}
   - component: {fileID: 6981835549536788785}
   m_Layer: 5
-  m_Name: Anticipation ground seal
+  m_Name: Lightning charge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20263,7 +20263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20338,7 +20338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.783, g: 0.979, b: 0.8145, a: 1}
+  m_Color: {r: 0.75, g: 0.95, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20367,7 +20367,7 @@ GameObject:
   - component: {fileID: 6261494102289049582}
   - component: {fileID: 1757764059439015560}
   m_Layer: 5
-  m_Name: grass-vine-lash
+  m_Name: electric-lightning-dash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20420,8 +20420,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af7056b778fa437fb6be2e7c12f088ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleSkillPresentation
-  _skillId: grass-vine-lash
-  _element: 0
+  _skillId: electric-lightning-dash
+  _element: 4
   _kind: 1
   _powerPercent: 200
   _duration: 2.45
@@ -20462,20 +20462,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec95bc70a78c46e4c9441e5ef7b4d4df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillAuthoredSequence
-  ElementPreset: {fileID: 11400000, guid: de78ca2aa03b5f146afe6b2c91cdfc5e, type: 2}
+  ElementPreset: {fileID: 11400000, guid: 89489399525e4ed48bcd80aab30658b7, type: 2}
   QualityProfiles:
   - {fileID: 11400000, guid: dc07fccee3360964ea8123fd64182592, type: 2}
   - {fileID: 11400000, guid: 9b6ae578e5040784e80104a7dadc188b, type: 2}
   - {fileID: 11400000, guid: c160887bd41f8a441ab0c4dc2b3df29c, type: 2}
   Trails:
   - Line: {fileID: 5361385017424173754}
-    Anchor: 2
+    Anchor: 0
     Start: 0.34
     End: 0.54499996
     History: 0.06
     Width: 10
     OrbitRadius: 70
-    Tint: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+    Tint: {r: 0.26, g: 0.78, b: 1, a: 1}
   Meshes:
   - Renderer: {fileID: 8973803334430130017}
     Anchor: 1
@@ -20484,7 +20484,7 @@ MonoBehaviour:
     Start: 0.52
     End: 0.94
     Spin: 0
-    Tint: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+    Tint: {r: 0.26, g: 0.78, b: 1, a: 1}
     Scale:
       serializedVersion: 2
       m_Curve:
@@ -21408,14 +21408,17 @@ MonoBehaviour:
     Suppressed: 0
     EndAtContact: 0
     Frames:
-    - {fileID: 21300000, guid: f99af41bf1c3e8642af296c6858ff90b, type: 3}
+    - {fileID: 539137271, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 631197213, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: -1109914910, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 363711163, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
     Anchor: 0
-    Offset: {x: -28, y: -195}
+    Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 310, y: 105}
-    Start: 0.035
-    End: 0.38
-    FramesPerSecond: 1
+    Size: {x: 360, y: 360}
+    Start: .04
+    End: .34
+    FramesPerSecond: 11
     Loop: 0
     Aim: 0
     Scale:
@@ -21608,14 +21611,17 @@ MonoBehaviour:
     Suppressed: 0
     EndAtContact: 0
     Frames:
-    - {fileID: 21300000, guid: f484442d19312a14db160170f1eb5420, type: 3}
+    - {fileID: -1469918748, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 1615820281, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: -803130220, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 2146353739, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
     Anchor: 0
-    Offset: {x: 30, y: 8}
+    Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 245, y: 210}
-    Start: 0.15
-    End: 0.52
-    FramesPerSecond: 1
+    Size: {x: 430, y: 430}
+    Start: .34
+    End: .53
+    FramesPerSecond: 11
     Loop: 0
     Aim: 0
     Scale:
@@ -21808,14 +21814,17 @@ MonoBehaviour:
     Suppressed: 0
     EndAtContact: 0
     Frames:
-    - {fileID: 21300000, guid: f484442d19312a14db160170f1eb5420, type: 3}
+    - {fileID: 892821357, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: -1695957871, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 769705096, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 904314194, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
     Anchor: 1
-    Offset: {x: 0, y: -24}
+    Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 350, y: 170}
-    Start: 0.52
-    End: 0.71
-    FramesPerSecond: 1
+    Size: {x: 460, y: 460}
+    Start: .52
+    End: .77
+    FramesPerSecond: 11
     Loop: 0
     Aim: 0
     Scale:
@@ -22005,7 +22014,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 2234236358022484973}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 0
     Frames:
     - {fileID: 21300000, guid: f484442d19312a14db160170f1eb5420, type: 3}
@@ -22205,7 +22214,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 2644147220088111824}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 0
     Frames:
     - {fileID: 21300000, guid: f484442d19312a14db160170f1eb5420, type: 3}
@@ -22405,7 +22414,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 8586258777968286726}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 0
     Frames:
     - {fileID: 21300000, guid: fc6a757a45f8a00408d4175937ead67f, type: 3}
@@ -22608,14 +22617,17 @@ MonoBehaviour:
     Suppressed: 0
     EndAtContact: 0
     Frames:
-    - {fileID: 21300000, guid: f484442d19312a14db160170f1eb5420, type: 3}
-    Anchor: 1
-    Offset: {x: 0, y: -25}
+    - {fileID: 940832572, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 131393534, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: 1642277586, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    - {fileID: -1198680067, guid: a0cd239b51183d940a26b3be85fdfd3d, type: 3}
+    Anchor: 0
+    Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 310, y: 210}
-    Start: 0.61
-    End: 0.98
-    FramesPerSecond: 1
+    Size: {x: 340, y: 340}
+    Start: .74
+    End: .98
+    FramesPerSecond: 11
     Loop: 0
     Aim: 0
     Scale:
@@ -22875,7 +22887,7 @@ GameObject:
   - component: {fileID: 917654455502776472}
   - component: {fileID: 7123612933114261926}
   m_Layer: 5
-  m_Name: Delivery filament
+  m_Name: Lightning slipstream
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23086,7 +23098,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -24172,7 +24184,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0.7}
-        key1: {r: 0.38, g: 0.94, b: 0.47, a: 0}
+        key1: {r: 0.26, g: 0.78, b: 1, a: 0}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -27711,7 +27723,7 @@ GameObject:
   - component: {fileID: 1403423840700042067}
   - component: {fileID: 5448127039916330171}
   m_Layer: 5
-  m_Name: Elemental dissipating aftermath
+  m_Name: Residual sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27757,7 +27769,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38, g: 0.94, b: 0.47, a: 1}
+  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

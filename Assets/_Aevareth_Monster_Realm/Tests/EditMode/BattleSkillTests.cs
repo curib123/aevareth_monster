@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SurvivingOriginalMovesKeepTheirSaveIds()
         {
-            foreach (string id in new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus",
+            foreach (string id in new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus",
                 "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
                 "grass-seed-lance", "water-pressure-needle" })
                 Assert.That(BattleSkills.Find(id), Is.Not.Null, id);

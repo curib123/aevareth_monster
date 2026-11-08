@@ -48,9 +48,10 @@ namespace Aevareth.Editor
                     var score = owner.AuthoredSequence;
                     bool water = id == "water-pressure-needle", heavy = id == "grass-verdant-surge";
                     bool support = BattleSkills.Find(id).Kind == SkillKind.Buff || BattleSkills.Find(id).Kind == SkillKind.Shield;
-                    bool wood = id == "grass-root-aegis" || id == "grass-vine-lash" || id == "grass-seed-lance";
-                    Color tint = water ? new Color(.22f,.78f,1) : wood ? new Color(.75f,.60f,.24f) : new Color(.45f,.88f,.25f);
-                    float size = heavy ? 1.45f : support ? .9f : id == "grass-vine-lash" ? 1.15f : 1;
+                    bool wood = id == "grass-root-aegis" || id == "grass-seed-lance";
+                    bool electric = id == "electric-lightning-dash";
+                    Color tint = electric ? new Color(.24f,.80f,1) : water ? new Color(.22f,.78f,1) : wood ? new Color(.75f,.60f,.24f) : new Color(.45f,.88f,.25f);
+                    float size = heavy ? 1.45f : support ? .9f : id == "electric-lightning-dash" ? 1.15f : 1;
                     foreach (var track in score.Sprites)
                     {
                         // Preserve original source references and windup/flight; contact is now particles.
@@ -195,7 +196,7 @@ namespace Aevareth.Editor
                     ShapeSize(debris.System, .55f, 1.3f);
                     ShapeSize(flash.System, 1.3f, .65f);
                     break;
-                case "grass-vine-lash":
+                case "electric-lightning-dash":
                     ShapeSize(flash.System, 1.8f, .38f);
                     ShapeSize(ring.System, 1.35f, .7f);
                     ShapeSize(debris.System, .28f, 1.5f);

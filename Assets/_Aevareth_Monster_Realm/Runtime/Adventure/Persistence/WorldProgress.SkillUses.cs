@@ -14,7 +14,9 @@ namespace Aevareth.Adventure
     {
         private readonly Dictionary<string,SkillUseRecord> _skillUses = new Dictionary<string,SkillUseRecord>(StringComparer.Ordinal);
         private void InitializeSkillUses(IEnumerable<SkillUseRecord> records)
-        { if(records!=null) foreach(var r in records) _skillUses.Add(NodeKey(r.MonsterId,r.SkillId),r); }
+        { if(records!=null) foreach(var r in records)
+            { string current=BattleSkills.MigrateRetiredId(r.SkillId);
+              _skillUses[NodeKey(r.MonsterId,current)]=new SkillUseRecord(r.MonsterId,current,r.Spent); } }
         public int GetSkillUses(string monsterId,BattleSkill skill)
         {
             if(string.IsNullOrEmpty(monsterId) || skill==null) return 0;

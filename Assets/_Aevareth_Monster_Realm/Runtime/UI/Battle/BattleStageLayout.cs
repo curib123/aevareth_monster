@@ -690,7 +690,9 @@ namespace Aevareth.UI
             // VisualCenter includes an authored contact offset, so asymmetrical body/foot
             // overrides retain the same gap as ordinary centered sprites.
             float clearance = (casterWidth + targetWidth) * .5f + 16f;
-            float fraction = Mathf.Min(.78f, Mathf.Max(0f, horizontal - clearance) / horizontal);
+            // Come up to the opposing silhouette but never cross its visible clearance.
+            // The prior 78% cap left small direct attackers visibly short of contact.
+            float fraction = Mathf.Min(.95f, Mathf.Max(0f, horizontal - clearance) / horizontal);
             return separation * fraction;
         }
 

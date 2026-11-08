@@ -23,7 +23,7 @@ namespace Aevareth.Editor
 
         public static readonly string[] CompletedSkillIds =
         {
-            "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
             "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle"
         };
 
@@ -31,16 +31,16 @@ namespace Aevareth.Editor
 
         public static readonly string[][] EquippedLoadouts =
         {
-            new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis" },
+            new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
             new[] { "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "grass-leaf-dart" },
-            new[] { "water-pressure-needle", "grass-leaf-dart", "grass-vine-lash", "grass-root-aegis" }
+            new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis" }
         };
 
         public static readonly string[] Labels =
         {
-            "Leafkit — Leaf Dart, Vine Lash, Grove Focus, Root Aegis",
+            "Leafkit — Leaf Dart, Lightning Dash, Grove Focus, Root Aegis",
             "Barkskip — Thornbind, Verdant Surge, Seed Lance",
-            "Aquafin — Pressure Needle, Leaf Dart, Vine Lash, Root Aegis"
+            "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Root Aegis"
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
