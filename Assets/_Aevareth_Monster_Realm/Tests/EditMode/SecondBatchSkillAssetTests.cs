@@ -1,4 +1,7 @@
+using System;
+using System.IO;
 using System.Linq;
+using Aevareth.Core;
 using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
@@ -48,6 +51,65 @@ namespace Aevareth.Tests.EditMode
             }
             Assert.That(MonsterSkillShowcaseCheatData.BuildFixtureJson(true),
                 Does.Contain("grass-worldroot-rupture"));
+        }
+
+        [Test]
+        public void CurrentThreeMonsterShowcaseDefaultsToSecondBatch()
+        {
+            Assert.That(MonsterSkillShowcaseCheatData.TestMonsterIds,
+                Is.EqualTo(new[]{"leafkit","barkskip","aquafin"}));
+            Assert.That(MonsterSkillShowcaseCheatData.BuildFixtureJson(),
+                Is.EqualTo(MonsterSkillShowcaseCheatData.BuildFixtureJson(true)));
+            for(int index=0;index<3;index++)
+                Assert.That(MonsterSkillShowcaseCheatData.Loadout(index)
+                    .Select(skill=>skill.Id),Is.EqualTo(
+                        MonsterSkillShowcaseCheatData.SecondBatchLoadouts[index]));
+            Assert.That(SecondBatchSkillAuthoring.SkillIds.Except(
+                MonsterSkillShowcaseCheatData.Loadout(0)
+                    .Concat(MonsterSkillShowcaseCheatData.Loadout(1))
+                    .Concat(MonsterSkillShowcaseCheatData.Loadout(2))
+                    .Select(skill=>skill.Id)),Is.Empty);
+        }
+
+        [Test]
+        public void CurrentThreeMonsterFixtureLoadsEquippedBatchTwoSkillsInAnIsolatedSession()
+        {
+            string directory=Path.Combine(
+                Path.GetFullPath(Path.Combine(Application.dataPath,"..")),
+                "Temp","AevarethBatch02FixtureTests");
+            Directory.CreateDirectory(directory);
+            string path=Path.Combine(directory,Guid.NewGuid().ToString("N")+".json");
+            try
+            {
+                File.WriteAllText(path,MonsterSkillShowcaseCheatData.BuildFixtureJson());
+                var world=new WorldSession(path);
+                Assert.That(world.LastError,Is.Empty);
+                Assert.That(world.LoadedSaveVersion,Is.EqualTo(14));
+                Assert.That(world.Progress.EquippedMonsterIds,
+                    Is.EquivalentTo(MonsterSkillShowcaseCheatData.TestMonsterIds));
+                for(int i=0;i<3;i++)
+                {
+                    var monster=MonsterSkillShowcaseCheatData.LoadMonster(i);
+                    var expected=MonsterSkillShowcaseCheatData.SecondBatchLoadouts[i];
+                    Assert.That(world.Progress.GetMonsterLevel(monster.Id),Is.EqualTo(100));
+                    Assert.That(world.Progress.GetEquippedSkills(monster)
+                        .Select(skill=>skill?.Id),Is.EqualTo(expected));
+                    var battle=new BattleState(monster,monster,false,2407,100,100,
+                        equippedSkills:MonsterSkillShowcaseCheatData.Loadout(i));
+                    Assert.That(battle.Skills.Select(skill=>skill.Id),Is.EqualTo(expected));
+                    for(int slot=0;slot<4;slot++)
+                        Assert.That(battle.GetSkillUses(slot),
+                            Is.EqualTo(battle.Skills[slot].MaxUses));
+                }
+                Assert.That(world.Progress.CompletedNodes,Is.Empty,
+                    "Skill testing must not auto-complete the story.");
+                Assert.That(Path.GetFullPath(path),
+                    Is.Not.EqualTo(Path.GetFullPath(JourneySavePaths.WorldPath)));
+            }
+            finally
+            {
+                if(File.Exists(path))File.Delete(path);
+            }
         }
 
         [TestCaseSource(typeof(SecondBatchSkillAuthoring),nameof(SecondBatchSkillAuthoring.SkillIds))]
