@@ -17,7 +17,21 @@ namespace Aevareth.Tests.EditMode
             Assert.That(owner.AuthoredSequence.CasterScaleY.Evaluate(1),Is.EqualTo(1));
             Assert.That(owner.AuthoredSequence.Particles.Sum(p=>p.System.main.maxParticles),Is.LessThanOrEqualTo(40));
             var art=owner.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
-            Assert.That(art.Loops[0].Frames.Length,Is.EqualTo(4)); Assert.That(art.Loops[0].Opacity,Is.InRange(.6f,.8f));
+            Assert.That(art.Loops,Has.Length.EqualTo(1),"Root Aegis must show a single shield instead of rotating plates.");
+            var shield=art.Loops[0];
+            Assert.That(shield.Image.name,Is.EqualTo("Root Aegis Front Shield"));
+            Assert.That(shield.Frames,Has.Length.EqualTo(1));
+            Assert.That(shield.Frames[0],Is.EqualTo(shield.Image.sprite));
+            Assert.That(shield.Position.x,Is.GreaterThan(0),"The barrier must stand ahead of its caster.");
+            Assert.That(shield.Position.y,Is.InRange(100,250));
+            Assert.That(shield.Sway,Is.Zero,"No rotating shield icons.");
+            Assert.That(shield.ScalePulse,Is.InRange(.02f,.06f));
+            Assert.That(shield.OpacityPulse,Is.GreaterThan(0));
+            Assert.That(shield.CycleSeconds,Is.InRange(1.2f,2.5f));
+            Assert.That(shield.Opacity,Is.InRange(.8f,.9f));
+            Assert.That(shield.Image.raycastTarget,Is.False);
+            Assert.That(art.ReactionOrigin,Is.EqualTo(shield.Position),
+                "Absorbed-hit art must break on the visible front shield.");
             Assert.That(art.ExitStartFrame,Is.EqualTo(2)); Assert.That(art.ExitTravel.y,Is.LessThan(0));
             Assert.That(art.HitCue,Is.Not.Null); Assert.That(art.ExitCue,Is.Not.Null);
             Assert.That(AssetDatabase.LoadAllAssetsAtPath(RootAegisAuthoring.Sheet).OfType<Sprite>().Count(),Is.EqualTo(16));
