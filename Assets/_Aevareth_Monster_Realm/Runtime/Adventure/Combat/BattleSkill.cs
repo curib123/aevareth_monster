@@ -142,10 +142,35 @@ namespace Aevareth.Adventure
         // Migrate retired save identifiers only; the old move is not playable.
         public static string MigrateRetiredId(string id) =>
             id == "grass-vine-lash" ? "electric-lightning-dash" : id;
+        // Only the isolated Editor skill_showcase may try the unfinished ninth
+        // skill. Do not alter the eight production moves, learnsets or Android build.
+#if UNITY_EDITOR
+        public const string LightningStrikeTestId = "electric-lightning-strike";
+        private static readonly BattleSkill LightningStrikeTest =
+            new BattleSkill(LightningStrikeTestId, "Lightning Strike",
+                MapElement.Electric, 0, 180, SkillKind.Ranged);
+        public static bool LightningStrikeTestSession =>
+            string.Equals(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"),
+                "skill_showcase", StringComparison.Ordinal);
+        private static bool IsShowcaseLightningStrike(string id) =>
+            LightningStrikeTestSession && string.Equals(id, LightningStrikeTestId, StringComparison.Ordinal);
+#else
+        public static bool LightningStrikeTestSession => false;
+#endif
         public static bool IsAvailable(string id) =>
-            !string.IsNullOrEmpty(id) && ById.ContainsKey(id);
-        public static BattleSkill Find(string id) =>
-            id!=null && ById.TryGetValue(id,out var skill)?skill:null;
+            !string.IsNullOrEmpty(id) && (ById.ContainsKey(id)
+#if UNITY_EDITOR
+            || IsShowcaseLightningStrike(id)
+#endif
+            );
+        public static BattleSkill Find(string id)
+        {
+            if (id != null && ById.TryGetValue(id, out var skill)) return skill;
+#if UNITY_EDITOR
+            if (IsShowcaseLightningStrike(id)) return LightningStrikeTest;
+#endif
+            return null;
+        }
         public static IReadOnlyList<BattleSkill> NativeLearnset(MapElement element) =>
             Native.TryGetValue(element,out var skills)?skills:
             throw new ArgumentOutOfRangeException(nameof(element));
