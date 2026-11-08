@@ -14,6 +14,10 @@ namespace Aevareth.UI
         public ParticleSystem[] Systems = Array.Empty<ParticleSystem>();
         public float OrbitRadius = 145, OrbitHeight = 210, OrbitSpeed = .9f;
         public float ReferenceHeight = 400;
+        [Tooltip("Place buffs and debuffs just above the visible monster head.")]
+        public bool FollowMonsterHead;
+        [Min(0f)] public float HeadGap = 12f;
+        private float _visibleTop;
         public AudioSource Voice;
         public AudioClip HitCue, ExitCue;
         private int _hits;
@@ -23,8 +27,12 @@ namespace Aevareth.UI
         public int ObservedHits => _hits;
         public bool IsExiting => _exiting;
 
-        public void Fit(float height, bool enemy)
-        { _scale = Mathf.Clamp(height / Mathf.Max(1, ReferenceHeight), .6f, 1.8f); _direction = enemy ? -1 : 1; }
+        public void Fit(float height, bool enemy, float visibleTop = 0f)
+        {
+            _scale = Mathf.Clamp(height / Mathf.Max(1f, ReferenceHeight), .6f, 1.8f);
+            _direction = enemy ? -1f : 1f;
+            _visibleTop = visibleTop;
+        }
 
         public void SetCounter(int hits)
         {
@@ -60,8 +68,19 @@ namespace Aevareth.UI
                 bool fire = Preset.Element == MapElement.Fire;
                 Vector2 point = fire ? new Vector2(Mathf.Sin(phase) * 50, 30 + rise * 260) :
                     new Vector2(Mathf.Cos(phase) * 45, 35 + i * 54 + Mathf.Sin(phase * .7f) * 14);
-                band.rectTransform.anchoredPosition = point * _scale;
-                band.rectTransform.localScale = Vector3.one * (_scale * (1 + recoil * .12f + exit * .35f));
+                float bandScale = _scale * (1 + recoil * .12f + exit * .35f);
+                if (FollowMonsterHead)
+                {
+                    var rect=band.rectTransform;
+                    bandScale=Mathf.Min(bandScale,
+                        Mathf.Min(160f/Mathf.Max(1f,rect.rect.width),
+                            105f/Mathf.Max(1f,rect.rect.height)));
+                    point=new Vector2(Mathf.Sin(phase)*14f*_scale,
+                        _visibleTop+HeadGap*_scale+rect.rect.height*bandScale*.5f+5f);
+                    rect.anchoredPosition=point;
+                }
+                else band.rectTransform.anchoredPosition=point*_scale;
+                band.rectTransform.localScale=Vector3.one*bandScale;
                 band.rectTransform.localRotation = Quaternion.Euler(0, 0, fire ? -12 + Mathf.Sin(phase) * 15 : clock * Preset.Spin * .12f + i * 30);
                 var color = Color.Lerp(Preset.Primary, Preset.Secondary, i % 2 * .45f);
                 color.a = alpha * (fire ? Mathf.Sin(rise * Mathf.PI) * .55f : .19f + .04f * Mathf.Sin(phase));
@@ -73,9 +92,22 @@ namespace Aevareth.UI
                 float phase = clock * OrbitSpeed + i * Mathf.PI * 2 / Mathf.Max(1, Icons.Length);
                 float depth = Mathf.Sin(phase);
                 float kick = recoil * (i == _hits % Mathf.Max(1, Icons.Length) ? 24 : 6);
-                icon.rectTransform.anchoredPosition = new Vector2(Mathf.Cos(phase) * (OrbitRadius + kick) * _direction,
-                    OrbitHeight + depth * OrbitRadius * .25f) * _scale;
-                icon.rectTransform.localScale = Vector3.one * (_scale * (.86f + depth * .14f + recoil * .16f));
+                float iconScale=_scale*(.86f+depth*.14f+recoil*.16f);
+                if(FollowMonsterHead)
+                {
+                    iconScale=Mathf.Min(iconScale,
+                        70f/Mathf.Max(1f,icon.rectTransform.rect.height));
+                    icon.rectTransform.anchoredPosition=new Vector2(
+                        Mathf.Cos(phase)*(36f+kick*.3f)*_scale*_direction,
+                        _visibleTop+HeadGap*_scale+
+                        icon.rectTransform.rect.height*iconScale*.5f+5f+
+                        (depth+1f)*5f*_scale);
+                }
+                else
+                    icon.rectTransform.anchoredPosition=new Vector2(
+                        Mathf.Cos(phase)*(OrbitRadius+kick)*_direction,
+                        OrbitHeight+depth*OrbitRadius*.25f)*_scale;
+                icon.rectTransform.localScale=Vector3.one*iconScale;
                 icon.rectTransform.localRotation = Quaternion.Euler(0, 0, reducedMotion ? 0 : Mathf.Sin(phase) * 8);
                 // Separate authored canvases allow the rear arc to pass behind the sprite.
                 var canvas = icon.canvas;
@@ -87,7 +119,11 @@ namespace Aevareth.UI
             {
                 if (system == null) continue;
                 if (alpha <= 0 || reducedMotion || _exiting) { system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); continue; }
-                var transform = system.transform; transform.localScale = Vector3.one * _scale;
+                var transform = system.transform;
+                transform.localScale=Vector3.one*(FollowMonsterHead?Mathf.Min(_scale*.6f,1f):_scale);
+                if(FollowMonsterHead)
+                    transform.localPosition=new Vector3(0f,
+                        _visibleTop+HeadGap*_scale+45f,transform.localPosition.z);
                 var main = system.main; var color = Preset.Primary; color.a = reducedFlash ? .16f : .42f; main.startColor = color;
                 // Auras are ambient visuals, not a gameplay clock. Large forward seeks
                 // (or a stalled Android frame) must not simulate hundreds of seconds.
