@@ -327,7 +327,12 @@ namespace Aevareth.UI
             rect.anchorMin = rect.anchorMax = Vector2.zero;
             rect.pivot = sizing != null ? sizing.GroundContact(sprite, visible) : new Vector2(visible.center.x, visible.yMin);
             rect.anchoredPosition = new Vector2(area.x * .5f, area.y * .04f);
-            rect.sizeDelta = sizing != null ? sizing.FitSpriteSize(sprite, visible, area * fit, MonsterSizeContext.Result) : pixels * scale;
+            // Victory, defeat, safe retreat and capture share this artwork fitter.
+            // Use the Battle World family's visible bounds and readable early-form
+            // boost instead of reducing stage-one monsters to tiny result thumbnails.
+            rect.sizeDelta = sizing != null ?
+                sizing.FitHeroSpriteSize(sprite, visible, area * fit, MonsterSizeContext.Result) :
+                pixels * scale;
         }
 
         private void OnRectTransformDimensionsChange()
