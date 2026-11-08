@@ -33,25 +33,20 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ShieldUsesThreeAuthoredOrbitIconsAndBothAurasHavePersistentTemplates()
+        public void AllStatusTemplatesAreFromTheEightCompletedSkills()
         {
-            foreach (string id in new[] { "fire-kindle", "poison-virulent-bloom", "psychic-psycho-shield" })
+            foreach(string id in new[]{"grass-grove-focus","grass-root-aegis","grass-thornbind"})
             {
-                var root = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/Skills/" + id + ".prefab");
-                var status = root.GetComponentInChildren<SkillStatusPresentation>(true);
-                Assert.That(status, Is.Not.Null);
-                var aura = status.GetComponentsInChildren<MonoBehaviour>(true).FirstOrDefault(b => b.GetType().Name == "SkillAuraPresentation");
-                Assert.That(aura, Is.Not.Null, "The selected status must replace its old artwork loop.");
-                if (id == "psychic-psycho-shield")
-                    Assert.That(new SerializedObject(aura).FindProperty("Icons").arraySize, Is.EqualTo(3));
+                var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                    "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/"+id+".prefab");
+                Assert.That(prefab,Is.Not.Null,id);
+                var view=prefab.GetComponentInChildren<SkillStatusPresentation>(true);
+                Assert.That(view,Is.Not.Null,id);
+                Assert.That(view.Artwork!=null || view.Aura!=null,Is.True,id);
             }
         }
 
         [TestCase("grass-vine-lash")]
-        [TestCase("water-bubble-shot")]
-        [TestCase("fire-kindle")]
-        [TestCase("poison-virulent-bloom")]
-        [TestCase("psychic-psycho-shield")]
         public void DemonstrationsReplaceOldDrawableOwnersAndHaveAuthoredDepthTracks(string id)
         {
             var owner = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(

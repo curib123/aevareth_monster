@@ -13,14 +13,14 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Narrow explicit replacement of five cast prefabs; never runs on import or Play entry.</summary>
+    /// <summary>Narrow explicit authoring of one completed skill prefab; never runs on import or Play entry.</summary>
     public static partial class CinematicVfxDemoAuthoring
     {
         public const string Root = "Assets/_Aevareth_Monster_Realm/";
-        public static readonly string[] Ids = { "grass-vine-lash", "water-bubble-shot", "fire-kindle", "poison-virulent-bloom", "psychic-psycho-shield" };
+        public static readonly string[] Ids = { "grass-vine-lash" };
         private const string Label = "aevareth-cinematic-six-demo";
 
-        [MenuItem("Tools/Aevareth/Skills/Author Six Cinematic Demonstrations")]
+        [MenuItem("Tools/Aevareth/Skills/Polish Vine Lash Cinematic")]
         public static void Author()
         {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession) throw new InvalidOperationException("Use a closed scoped batch Editor.");
@@ -45,7 +45,7 @@ namespace Aevareth.Editor
             EnsureCameraScores();
             AuthorPassive();
             AssetDatabase.SaveAssets();
-            Debug.Log("CINEMATIC_DEMOS_AUTHORED: five canonical cast GUIDs preserved; other 115 cast prefabs untouched.");
+            Debug.Log("CINEMATIC_DEMOS_AUTHORED: Vine Lash cinematic refined; other seven production skills untouched.");
         }
 
         private static void Replace(GameObject root, BattleSkill skill)
