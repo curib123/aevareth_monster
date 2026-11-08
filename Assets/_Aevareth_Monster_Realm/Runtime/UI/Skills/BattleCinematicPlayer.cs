@@ -168,6 +168,10 @@ namespace Aevareth.UI
             _active.gameObject.SetActive(true);
             _active.BeginCast(_generation,critical);
             _active.BeginCinematicCaster(caster, enemyCaster);
+            // Support activation belongs over the casting monster's visible head.
+            // Ranged/direct/debuff contact art is instead drawn at the target.
+            _active.ConfigureImpactHeadOffset(layout!=null?
+                layout.VisualTop(caster).y-from.y:0f);
             if (_active.AuthoredSequence != null)
                 _active.AuthoredSequence.ConfigureCasterMotion(_strikeDelta,
                     from - caster.rectTransform.anchoredPosition, enemyCaster,
