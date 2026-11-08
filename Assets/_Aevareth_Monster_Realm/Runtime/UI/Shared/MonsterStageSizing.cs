@@ -21,7 +21,7 @@ namespace Aevareth.UI
         [Tooltip("Height of full Home and Monster View portrait artwork relative to the safe viewport.")]
         [Range(.1f, .8f)] public float HeroViewportHeight = .4f;
         [Tooltip("Extra size for early forms on the large Home and Monster View portrait only. Battle and compact cards remain unchanged.")]
-        public float[] HeroStageBoosts = { 1.65f, 1.45f, 1.3f, 1.13f, 1f };
+        public float[] HeroStageBoosts = { 2.25f, 1.85f, 1.55f, 1.25f, 1f };
 
         [Serializable] public struct SpriteForm { public Sprite Sprite; public MonsterDefinition Monster; public int Stage; }
         [Serializable] public struct FamilyAdjustment
@@ -172,6 +172,14 @@ namespace Aevareth.UI
             int index = form.Stage - 1;
             float boost = HeroStageBoosts != null && index >= 0 && index < HeroStageBoosts.Length &&
                 Positive(HeroStageBoosts[index]) ? HeroStageBoosts[index] : 1f;
+            // A three-stage family reaches its last form sooner than a five-stage
+            // family. Relative growth, not a fixed five-stage multiplier, must
+            // limit card enlargement or early forms would become larger than
+            // their evolved forms. Keep compact collection portraits readable.
+            float relativeStage = Mathf.Clamp01(
+                ForStage(form.Monster, form.Stage) / Mathf.Max(.001f, MaximumScaleFor(form.Monster)));
+            float readableFraction = Mathf.Lerp(.70f, 1f, relativeStage);
+            boost = Mathf.Min(boost, readableFraction / Mathf.Max(.001f, relativeStage));
             Rect body = VisibleBounds(sprite, fallback);
             // Clamp after the stage-specific boost so unusual aspect ratios and
             // artist overrides can never push the silhouette outside its slot.
