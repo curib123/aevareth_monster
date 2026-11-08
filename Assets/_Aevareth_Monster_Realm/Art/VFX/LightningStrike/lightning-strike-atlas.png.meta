@@ -1,0 +1,646 @@
+fileFormatVersion: 2
+guid: 57a4d3e629355fc40adf33ad89f9da88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6174118149968177880
+    second: lightning-strike-atlas_0
+  - first:
+      213: 4521724562358737584
+    second: lightning-strike-atlas_1
+  - first:
+      213: 3146669338115541825
+    second: lightning-strike-atlas_2
+  - first:
+      213: -5932487158136634468
+    second: lightning-strike-atlas_3
+  - first:
+      213: 4184229162043350135
+    second: lightning-strike-atlas_4
+  - first:
+      213: -4537132495770169751
+    second: lightning-strike-atlas_5
+  - first:
+      213: 2025000224950199307
+    second: lightning-strike-atlas_6
+  - first:
+      213: -2145230395173011107
+    second: lightning-strike-atlas_7
+  - first:
+      213: -7776649862492376192
+    second: lightning-strike-atlas_8
+  - first:
+      213: 1890185696818575626
+    second: lightning-strike-atlas_9
+  - first:
+      213: -7194650838979869907
+    second: lightning-strike-atlas_10
+  - first:
+      213: -307842368903030159
+    second: lightning-strike-atlas_11
+  - first:
+      213: -4504301466966909272
+    second: lightning-strike-atlas_12
+  - first:
+      213: -446474795052740214
+    second: lightning-strike-atlas_13
+  - first:
+      213: -3996550581487444961
+    second: lightning-strike-atlas_14
+  - first:
+      213: 1738554782437740688
+    second: lightning-strike-atlas_15
+  - first:
+      213: 5203512235310402574
+    second: lightning-strike-atlas_16
+  - first:
+      213: -5538573204793597612
+    second: lightning-strike-atlas_17
+  - first:
+      213: 8336147864603063900
+    second: lightning-strike-atlas_18
+  - first:
+      213: -1190464043042123892
+    second: lightning-strike-atlas_19
+  - first:
+      213: -8371491297795003163
+    second: lightning-strike-atlas_20
+  - first:
+      213: -4511242024359814707
+    second: lightning-strike-atlas_21
+  - first:
+      213: -9061335853192630467
+    second: lightning-strike-atlas_22
+  - first:
+      213: 5833974105371489465
+    second: lightning-strike-atlas_23
+  - first:
+      213: 6248374497753383456
+    second: lightning-strike-atlas_24
+  - first:
+      213: -4270334735501069463
+    second: lightning-strike-atlas_25
+  - first:
+      213: -4729847703576926979
+    second: lightning-strike-atlas_26
+  - first:
+      213: -8616405018122395244
+    second: lightning-strike-atlas_27
+  - first:
+      213: -9186188318939204136
+    second: lightning-strike-atlas_28
+  - first:
+      213: -8821903689286837048
+    second: lightning-strike-atlas_29
+  - first:
+      213: -823650128628887221
+    second: lightning-strike-atlas_30
+  - first:
+      213: -6679843617433161577
+    second: lightning-strike-atlas_31
+  - first:
+      213: -4927094816997284082
+    second: lightning-strike-atlas_32
+  - first:
+      213: 4753237220293771414
+    second: lightning-strike-atlas_33
+  - first:
+      213: 1712775313062644860
+    second: lightning-strike-atlas_34
+  - first:
+      213: 4641539803634324525
+    second: lightning-strike-atlas_35
+  - first:
+      213: -386563737750406159
+    second: lightning-strike-atlas_36
+  - first:
+      213: 8204760601958879347
+    second: lightning-strike-atlas_37
+  - first:
+      213: 7392795075604637719
+    second: lightning-strike-atlas_38
+  - first:
+      213: 2275857891817254554
+    second: lightning-strike-atlas_39
+  - first:
+      213: -7552088954729955416
+    second: lightning-strike-atlas_40
+  - first:
+      213: 3940948381645142568
+    second: lightning-strike-atlas_41
+  - first:
+      213: -8552114566277138772
+    second: lightning-strike-atlas_42
+  - first:
+      213: -1773569566880160329
+    second: lightning-strike-atlas_43
+  - first:
+      213: -1479448945997789980
+    second: lightning-strike-atlas_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lightning-strike-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91bad08f6d075ea4c856c3176b93400c
+      internalID: -790143607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25023e0f90e2f134da47dd216eca1215
+      internalID: 394995972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7521e3a1d0130f4ababc87b5aa8cf3f
+      internalID: -1351480561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 847224b988a14164b8ce337880a57381
+      internalID: -935022169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf304ba234ae3404d8825c2301f893fe
+      internalID: 293033565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dda41c8ca8604ef41939af55d4d907a0
+      internalID: -273760125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6601c25cd028524db0015e72481003c
+      internalID: -880660421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51a0813e8869ca9488a63de61816662a
+      internalID: -1928136984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 179421c828d0f0244bff8dcdc7f16d2a
+      internalID: 773747751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08b5afc821530640b361d2da997bf54
+      internalID: -130257500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1208a942e94b0b044b5da64d90bba64b
+      internalID: -1934349234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2e24cbd41c0d6c4c88ca9ce58210104
+      internalID: 1623387358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e3f59181e13e4b4d800d9d31ca1a48f
+      internalID: 314615289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c77257d9c8143c4bb7614bb0eaf4559
+      internalID: -1176062954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: badd58996b0724244af327756edae18d
+      internalID: -379246325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning-strike-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d754c9fb36cc17040b5e7f6bb1e90a63
+      internalID: -309862975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c9dd680d6fce2104399e90e397400c00
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lightning-strike-00: -790143607
+      lightning-strike-01: 394995972
+      lightning-strike-02: -1351480561
+      lightning-strike-03: -935022169
+      lightning-strike-04: 293033565
+      lightning-strike-05: -273760125
+      lightning-strike-06: -880660421
+      lightning-strike-07: -1928136984
+      lightning-strike-08: 773747751
+      lightning-strike-09: -130257500
+      lightning-strike-10: -1934349234
+      lightning-strike-11: 1623387358
+      lightning-strike-12: 314615289
+      lightning-strike-13: -1176062954
+      lightning-strike-14: -379246325
+      lightning-strike-15: -309862975
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
