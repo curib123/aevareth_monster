@@ -28,6 +28,8 @@ namespace Aevareth.UI
         public Sprite[] ReactionFrames = Array.Empty<Sprite>();
         [Tooltip("How many reaction frames play on a normal absorb hit; zero retains the legacy full sequence.")]
         public int HitFrameCount;
+        [Tooltip("Hide the persistent loop briefly while its hit reaction plays, to avoid stacked artwork.")]
+        public bool HideLoopDuringReaction;
         public Vector2 ReactionTravel = new Vector2(150,-100);
         public Vector2 ReactionOrigin = new Vector2(0,400);
         public Vector2 ExitTravel = new Vector2(0,-160);
@@ -109,7 +111,9 @@ namespace Aevareth.UI
             foreach(var t in Loops)
             {
                 if(t.Image==null)continue;
-                t.Image.enabled=!_exiting && _hits>=t.MinimumHits && !(reacting && t.MinimumHits==_reactingHit) && t.Frames.Length>0;
+                t.Image.enabled=!_exiting && _hits>=t.MinimumHits &&
+                    !(reacting && (HideLoopDuringReaction || t.MinimumHits==_reactingHit)) &&
+                    t.Frames.Length>0;
                 if(!t.Image.enabled)continue;
                 int frame=reducedMotion?0:Mathf.FloorToInt((time+t.Phase)*t.FramesPerSecond)%t.Frames.Length;
                 t.Image.sprite=t.Frames[Mathf.Max(0,frame)];
