@@ -401,26 +401,76 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(uses.color, Is.EqualTo(Color.white));
                     Assert.That(title.GetComponent<Shadow>(), Is.Not.Null);
                     Assert.That(uses.GetComponent<Shadow>(), Is.Not.Null);
-                    Assert.That(badge.sprite, Is.Not.Null);
-                    Assert.That(badge.enabled, Is.True);
                     Assert.That(stageSkill, Is.Not.Null);
+                    Assert.That(badge.enabled, Is.EqualTo(stageSkill.DealsDamage),
+                        "Only skills that resolve elemental damage should show a matchup badge.");
+                    if (stageSkill.DealsDamage) Assert.That(badge.sprite, Is.Not.Null);
+                    else Assert.That(badge.sprite, Is.Null);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
-        public void SelfTargetedSkillsUseNeutralEffectivenessAndAttacksUseElementMatchup()
+        public void OnlyDamagingSkillsShowMatchupIconsAndAllUseTheSkillElement()
         {
-            foreach (var skill in BattleSkills.All.Where(skill =>
-                skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield))
+            Assert.That(BattleSkillCardView.ShouldShowEffectiveness(null), Is.False);
+            foreach (BattleSkill skill in BattleSkills.All)
+            {
+                Assert.That(BattleSkillCardView.ShouldShowEffectiveness(skill),
+                    Is.EqualTo(skill.DealsDamage), skill.Id);
                 foreach (MapElement defender in Elements.All)
-                    Assert.That(BattleSkillCardView.EffectivenessFor(skill, defender), Is.EqualTo(100));
-            var attack = BattleSkills.All.First(skill =>
-                skill.Kind != SkillKind.Buff && skill.Kind != SkillKind.Shield);
-            foreach (MapElement defender in Elements.All)
-                Assert.That(BattleSkillCardView.EffectivenessFor(attack, defender),
-                    Is.EqualTo(Elements.EffectivenessPercent(attack.Element, defender)));
+                {
+                    int expected = skill.DealsDamage ?
+                        Elements.EffectivenessPercent(skill.Element, defender) : 100;
+                    Assert.That(BattleSkillCardView.EffectivenessFor(skill, defender),
+                        Is.EqualTo(expected), skill.Id + " vs " + defender);
+                }
+            }
+
+            // Leafkit is Nature, but can learn the Light attack Radiant Ray:
+            // its matchup must be Light vs Water, never Nature vs Water.
+            var leafkit = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                Root + "Data/Adventure/Monsters/leafkit.asset");
+            var crossElementSkill = BattleSkills.Find("light-radiant-ray");
+            Assert.That(leafkit, Is.Not.Null);
+            Assert.That(crossElementSkill, Is.Not.Null);
+            Assert.That(leafkit.Element, Is.Not.EqualTo(crossElementSkill.Element));
+            Assert.That(BattleSkillCardView.EffectivenessFor(crossElementSkill, MapElement.Water),
+                Is.EqualTo(Elements.EffectivenessPercent(MapElement.Light, MapElement.Water)));
+        }
+
+        [Test]
+        public void BattleBadgeClearsOnBuffAndReturnsWhenNextDamageSkillIsShown()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var card = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<BattleSkillCardView>(true)).First();
+                var badge = card.transform.Find("Effectiveness Indicator").GetComponent<Image>();
+                var attack = BattleSkills.All.First(skill => skill.DealsDamage);
+                var buff = BattleSkills.All.First(skill => skill.Kind == SkillKind.Buff);
+                var shield = BattleSkills.All.First(skill => skill.Kind == SkillKind.Shield);
+
+                card.UpdateEffectiveness(attack, MapElement.Water);
+                Assert.That(badge.enabled, Is.True);
+                Assert.That(badge.sprite, Is.Not.Null);
+
+                foreach (var support in new[] { buff, shield })
+                {
+                    card.UpdateEffectiveness(support, MapElement.Water);
+                    Assert.That(badge.enabled, Is.False, support.Id);
+                    Assert.That(badge.sprite, Is.Null, "No stale advantage icon on support skills.");
+                }
+                card.UpdateEffectiveness(attack, MapElement.Fire);
+                Assert.That(badge.enabled, Is.True);
+                Assert.That(badge.sprite, Is.Not.Null);
+                card.UpdateEffectiveness((BattleSkill)null, MapElement.Fire);
+                Assert.That(badge.enabled, Is.False);
+                Assert.That(badge.sprite, Is.Null);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]
