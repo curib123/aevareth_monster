@@ -75,8 +75,10 @@ namespace Aevareth.Tests.EditMode
                 var portrait=(Image)slot.FindPropertyRelative("Portrait").objectReferenceValue;
                 Assert.That(portrait.rectTransform.anchorMax.x-portrait.rectTransform.anchorMin.x,Is.GreaterThan(.9f),"The monster art must occupy the card width.");
                 var element=(Image)slot.FindPropertyRelative("Element").objectReferenceValue;
-                var glyph=element.GetComponent<MapElementGraphic>();
+                var glyph=element.GetComponentInChildren<MapElementGraphic>(true);
                 Assert.That(glyph,Is.Not.Null,"Each saved card must have one glyph-only element graphic.");
+                Assert.That(glyph.transform.parent,Is.SameAs(element.transform),
+                    "Keep the glyph on a separate authored child to avoid two Graphic components on one object.");
                 Assert.That(element.enabled,Is.False,"Hide the medallion sprite's extra circle.");
                 Assert.That(glyph.enabled,Is.True);
                 Assert.That(glyph.raycastTarget,Is.False);
