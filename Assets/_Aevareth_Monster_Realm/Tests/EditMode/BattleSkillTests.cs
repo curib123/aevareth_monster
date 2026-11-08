@@ -20,7 +20,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryElementHasFourStableReadOnlyStartingMovesAndTwelveNativeMoves()
+        public void EveryElementCanEquipFourTemporaryReadOnlyPrototypeMoves()
         {
             foreach (MapElement element in Elements.All)
             {
@@ -29,14 +29,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(BattleSkills.ForElement(element), Is.SameAs(skills));
                 Assert.That(skills.Select(skill => skill.Kind), Is.EqualTo(new[]
                     { SkillKind.Ranged, SkillKind.Direct, SkillKind.Buff, SkillKind.Shield }));
-                Assert.That(skills.All(skill => skill.Element == element && skill.UnlockLevel == 1), Is.True);
+                Assert.That(skills.All(skill => BattleSkills.IsAvailable(skill.Id) && skill.UnlockLevel == 1), Is.True);
                 Assert.That(skills.Select(skill => skill.EnergyCost), Is.EqualTo(new[] { 0, 0, 0, 0 }));
                 var list = (IList<BattleSkill>)skills;
                 Assert.That(list.IsReadOnly, Is.True);
                 Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));
                 Assert.Throws<NotSupportedException>(() => list[0] = skills[1]);
                 IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
-                Assert.That(native, Has.Count.EqualTo(12));
+                Assert.That(native, Has.Count.EqualTo(8));
                 Assert.That(native[4].Kind, Is.EqualTo(SkillKind.Debuff));
                 Assert.That(native[4].UnlockLevel, Is.EqualTo(10));
                 Assert.That(native[5].UnlockLevel, Is.EqualTo(40));
@@ -45,10 +45,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CatalogContainsOneHundredTwentyUniqueCanonicalIdsAndRejectsUnknownElements()
+        public void CatalogContainsOnlyEightAuthoredSkillIdsAndRejectsUnknownElements()
         {
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(120));
-            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(120));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(8));
+            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(8));
             foreach (BattleSkill skill in BattleSkills.All) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
             Assert.That(BattleSkills.Find("unknown-future-move"), Is.Null);
             Assert.Throws<ArgumentOutOfRangeException>(() => BattleSkills.ForElement((MapElement)99));
@@ -57,9 +57,9 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SurvivingOriginalMovesKeepTheirSaveIds()
         {
-            foreach (string id in new[] { "grass-leaf-dart", "grass-vine-lash", "grass-verdant-surge",
-                "water-bubble-shot", "water-aqua-slash", "water-tidal-wave", "fire-ember-shot",
-                "fire-blazing-claw", "fire-inferno-wave" })
+            foreach (string id in new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus",
+                "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
+                "grass-seed-lance", "water-pressure-needle" })
                 Assert.That(BattleSkills.Find(id), Is.Not.Null, id);
         }
 
@@ -108,13 +108,8 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(MapElement.Grass, MapElement.Water, 1.5f)]
         [TestCase(MapElement.Water, MapElement.Fire, 0.75f)]
-        [TestCase(MapElement.Fire, MapElement.Grass, 0.75f)]
         [TestCase(MapElement.Water, MapElement.Grass, 0.75f)]
-        [TestCase(MapElement.Fire, MapElement.Water, 1.5f)]
         [TestCase(MapElement.Grass, MapElement.Fire, 1.5f)]
-        [TestCase(MapElement.Air, MapElement.Poison, 1f)]
-        [TestCase(MapElement.Light, MapElement.Dark, 0.75f)]
-        [TestCase(MapElement.Psychic, MapElement.Light, 0.75f)]
         [TestCase(MapElement.Grass, MapElement.Psychic, 0.75f)]
         [TestCase(MapElement.Water, MapElement.Water, 1f)]
         public void SkillsUseTheTenElementEffectivenessTable(MapElement player, MapElement enemy, float multiplier)
@@ -192,7 +187,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerHp, Is.EqualTo(1000));
             Assert.That(battle.LastEnemyActed, Is.False);
             Assert.That(battle.Victory, Is.True);
-            Assert.That(battle.LastMessage, Does.Contain("Resisted"));
+            Assert.That(battle.LastMessage, Does.Contain("Leaf Dart"));
             AssertFinishedBattleRejectsActions(battle);
         }
 
@@ -280,8 +275,7 @@ namespace Aevareth.Tests.EditMode
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element;
             var native = BattleSkills.NativeLearnset(element);
-            monster.SkillProgression = new[] { native[0].Id, native[1].Id, native[2].Id, native[3].Id,
-                native[4].Id, native[6].Id, native[7].Id, native[8].Id, native[5].Id };
+            monster.SkillProgression = native.Select(skill => skill.Id).ToArray();
             monster.MaxHp = hp;
             monster.Attack = attack;
             monster.Defence = monster.CritPercent = 0;

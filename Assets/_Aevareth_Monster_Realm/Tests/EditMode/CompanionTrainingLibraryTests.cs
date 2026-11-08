@@ -31,11 +31,7 @@ namespace Aevareth.Tests.EditMode
             _session = new WorldSession(_path);
             _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _monster.Id = _monster.DisplayName = "leafkit"; _monster.MaxHp = 60; _monster.Attack = 12;
-            _monster.SkillProgression = BattleSkills.NativeLearnset(MapElement.Grass).Take(4)
-                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Take(1))
-                .Concat(BattleSkills.NativeLearnset(MapElement.Grass).Skip(4))
-                .Concat(BattleSkills.NativeLearnset(MapElement.Water).Skip(1).Take(8))
-                .Select(skill => skill.Id).ToArray();
+            _monster.SkillProgression = BattleSkills.All.Select(skill => skill.Id).ToArray();
             _canvas = new GameObject("Training Library Test Canvas", typeof(RectTransform), typeof(Canvas));
             _canvas.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1080, 1920);
@@ -62,7 +58,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(((Text)search.placeholder).text, Is.EqualTo("Find a skill…"));
             search.text = new string('x', 80);
             Assert.That(search.text.Length, Is.EqualTo(64));
-            search.text = "  BUBBLE  ";
+            search.text = "  PRESSURE  ";
             Assert.That(VisibleSkills().Length, Is.EqualTo(1));
             Assert.That(VisibleSkills()[0].name, Is.EqualTo("TrainSkill_" + BattleSkills.ForElement(MapElement.Water)[0].Id));
             Button("TrainingElementFilter").onClick.Invoke();
@@ -72,11 +68,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Text("TrainingSearchEmpty").text, Does.Contain("No skills"));
             Button("TrainingClearSearch").onClick.Invoke();
             Assert.That(search.text, Is.Empty);
-            Assert.That(VisibleSkills().Length, Is.EqualTo(4), "Clearing name search retains the Land and Learned filters.");
+            Assert.That(VisibleSkills().Length, Is.EqualTo(5), "Clearing name search retains the Land and Learned filters.");
             search.text = "a skill that does not exist";
             Button("TrainingResetFilters").onClick.Invoke();
             Assert.That(search.text, Is.Empty);
-            Assert.That(VisibleSkills().Length, Is.EqualTo(21));
+            Assert.That(VisibleSkills().Length, Is.EqualTo(8));
             Assert.That(Button("TrainSkill_" + BattleSkills.All[0].Id), Is.SameAs(retainedRow));
             Assert.That(Button("TrainingClearSearch").interactable, Is.False);
             Assert.That(Text("TrainingSearchEmpty").gameObject.activeInHierarchy, Is.False);

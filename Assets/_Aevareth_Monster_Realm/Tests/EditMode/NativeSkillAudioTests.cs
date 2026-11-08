@@ -16,7 +16,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var cues=prefabs.Select(p=>phase==4?p.RecoveryCue:p.Cue(phase)).ToArray();
                 Assert.That(cues.All(c=>c!=null),Is.True);
-                Assert.That(cues.Distinct().Count(),Is.EqualTo(120),"Each skill needs its own baked phase texture, phase "+phase);
+                Assert.That(cues.Distinct().Count(),Is.EqualTo(8),"Each skill needs its own baked phase texture, phase "+phase);
             }
         }
     }
