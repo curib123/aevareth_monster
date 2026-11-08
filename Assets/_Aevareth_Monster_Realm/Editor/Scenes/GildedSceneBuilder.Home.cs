@@ -22,7 +22,7 @@ namespace Aevareth.Editor
             Hide(content,"Hub Lower Shade");
             foreach(var header in canvas.GetComponentsInChildren<CelestialHeader>(true))GildedChromeBuilder.Header(header);
             foreach(var dock in canvas.GetComponentsInChildren<CelestialNavigation>(true))GildedChromeBuilder.Dock(dock,dock.GetComponentInParent<MonsterCodexView>()!=null?2:0);
-            var heading=Read<RectTransform>(hub,"_eyebrow");heading.GetComponent<Text>().text="Home";GildedArtBuilder.Format(heading.GetComponent<Text>(),60,true);
+            var heading=Read<RectTransform>(hub,"_eyebrow");Hide(heading);
             var divider=CreateImage("Gilded Home Divider",content,GildedArtBuilder.Sprite("Divider"));divider.preserveAspect=true;
             var plate=Read<RectTransform>(hub,"_nameplate");GildedArtBuilder.StyleSurface(plate.GetComponent<Image>());
             foreach(Transform child in plate.Cast<Transform>().Where(t=>t.name=="Surface"||t.name=="Hub Health Track").ToArray())Object.DestroyImmediate(child.gameObject);
