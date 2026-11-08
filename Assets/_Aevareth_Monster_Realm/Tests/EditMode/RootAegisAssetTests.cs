@@ -30,20 +30,20 @@ namespace Aevareth.Tests.EditMode
             Assert.That(seal.Suppressed,Is.True);
             Assert.That(owner.AuthoredSequence.UseParticleImpacts,Is.False,
                 "The defensive shield must not explode a legacy attack effect on the enemy.");
-            Assert.That(formation.Offset,Is.EqualTo(new Vector2(0,220)));
+            Assert.That(formation.Offset,Is.EqualTo(new Vector2(0,420)));
             Assert.That(seal.Offset,Is.EqualTo(formation.Offset));
-            Assert.That(formation.Size,Is.EqualTo(new Vector2(350,430)));
+            Assert.That(formation.Size,Is.EqualTo(new Vector2(225,270)));
             Assert.That(formation.Start,Is.LessThan(seal.Start));
             Assert.That(formation.EndAtContact,Is.True);
             var art=owner.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
             Assert.That(art.Loops,Has.Length.EqualTo(1),"Root Aegis must show a single shield instead of rotating plates.");
             var shield=art.Loops[0];
-            Assert.That(shield.Image.name,Is.EqualTo("Root Aegis Front Shield"));
+            Assert.That(shield.Image.name,Is.EqualTo("Root Aegis Overhead Shield"));
             Assert.That(shield.Frames,Has.Length.EqualTo(4),"The shield should animate four unique active frames.");
             Assert.That(shield.Frames.Select(f=>f.name),Is.EqualTo(new[]{"aegis-08","aegis-09","aegis-10","aegis-11"}));
             Assert.That(shield.Frames[0],Is.EqualTo(shield.Image.sprite));
-            Assert.That(shield.Position.x,Is.Zero,"The shield must cover the monster, not hover beside it.");
-            Assert.That(shield.Position.y,Is.InRange(200,250));
+            Assert.That(shield.Position.x,Is.Zero,"The shield must hover above the monster, centered horizontally.");
+            Assert.That(shield.Position.y,Is.InRange(395,445));
             Assert.That(shield.Sway,Is.Zero,"No rotating shield icons.");
             Assert.That(shield.FramesPerSecond,Is.InRange(4f,7f));
             Assert.That(shield.ScalePulse,Is.InRange(.01f,.03f));
