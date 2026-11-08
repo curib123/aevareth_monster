@@ -170,10 +170,13 @@ namespace Aevareth.UI
                 // Authored maps are assigned by the builder before the first open.
                 if (map == null) continue;
                 bool unlocked = IsUnlocked(map);
-                string state = !unlocked ? "LOCKED" : current != null && current.Id == map.Id ? "CURRENT" :
-                    _session != null && _session.IsWorldCompleted(map) ? "COMPLETED" : "AVAILABLE";
                 bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
-                node.Configure(this, map, state, !unlocked || !ready);
+                string state = !unlocked ? "LOCKED" : !ready ? "COMING SOON" :
+                    current != null && current.Id == map.Id ? "CURRENT" :
+                    _session != null && _session.IsWorldCompleted(map) ? "COMPLETED" : "AVAILABLE";
+                // A missing course is not a story lock. Keep its continent visible and
+                // report course availability separately from the saved unlock state.
+                node.Configure(this, map, state, !unlocked);
                 node.SetGuided(unlocked && ready && current != null && current.Id == map.Id);
             }
             SetFade(0f);
