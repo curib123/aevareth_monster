@@ -174,7 +174,26 @@ namespace Aevareth.UI
         {
             if(view.Artwork==null && view.Aura==null)return;
             float height=_layout!=null?(_layout.VisualCenter(art).y-art.rectTransform.anchoredPosition.y)*2:art.rectTransform.rect.height;
-            if(view.Artwork!=null)view.Artwork.Fit(height,art==_enemy);
+            if(view.Artwork!=null)
+            {
+                float visibleTop=0f;
+                if(view.Artwork.FollowMonsterHead)
+                {
+                    if(_layout!=null && art.rectTransform.parent!=null)
+                    {
+                        // VisualTop excludes transparent sprite padding and respects each
+                        // evolution stage. Transform the top relative to the art pivot into
+                        // the persistent artwork's own canvas coordinates.
+                        Vector2 delta=_layout.VisualTop(art)-art.rectTransform.anchoredPosition;
+                        Vector3 worldTop=art.rectTransform.position+
+                            art.rectTransform.parent.TransformVector(new Vector3(delta.x,delta.y,0f));
+                        visibleTop=view.rectTransform.InverseTransformPoint(worldTop).y;
+                    }
+                    else
+                        visibleTop=art.rectTransform.rect.height*(1f-art.rectTransform.pivot.y);
+                }
+                view.Artwork.Fit(height,art==_enemy,visibleTop);
+            }
             if(view.Aura!=null)view.Aura.Fit(height,art==_enemy);
         }
 
