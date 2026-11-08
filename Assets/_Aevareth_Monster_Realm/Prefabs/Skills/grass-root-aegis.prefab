@@ -39627,6 +39627,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec95bc70a78c46e4c9441e5ef7b4d4df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillAuthoredSequence
+  ElementPreset: {fileID: 0}
+  QualityProfiles: []
+  Trails: []
+  Meshes: []
+  Director: {fileID: 0}
+  CameraRig: {fileID: 0}
+  CameraReferenceSize: 960
   CasterLift:
     serializedVersion: 2
     m_Curve:
@@ -40469,15 +40476,6 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.85
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.8
         value: 1
         inSlope: 0
         outSlope: 0
@@ -40604,24 +40602,6 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.8
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.9
         value: 1
         inSlope: 0
         outSlope: 0
@@ -40631,7 +40611,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -46971,6 +46951,7 @@ MonoBehaviour:
   _accent: {r: 0.4, g: 0.95, b: 0.2, a: 1}
   _counter: {fileID: 4503065902277265475}
   _artwork: {fileID: 2021336793510799641}
+  _aura: {fileID: 0}
 --- !u!114 &2021336793510799641
 MonoBehaviour:
   m_ObjectHideFlags: 0
