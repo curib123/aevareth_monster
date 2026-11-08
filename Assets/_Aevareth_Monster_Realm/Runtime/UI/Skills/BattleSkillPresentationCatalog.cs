@@ -25,6 +25,11 @@ namespace Aevareth.UI
                 return UnityEditor.AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
                     "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/electric-lightning-strike.prefab");
 #endif
+#if AEVARETH_ANDROID_CHEAT_TEST
+            if (Aevareth.Adventure.BattleSkills.LightningStrikeTestSession &&
+                skillId == "electric-lightning-strike")
+                return Resources.Load<BattleSkillPresentation>("AevarethTestData/electric-lightning-strike");
+#endif
             return null;
         }
 
