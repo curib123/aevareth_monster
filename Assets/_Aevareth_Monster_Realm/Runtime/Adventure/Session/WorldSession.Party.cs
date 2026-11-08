@@ -6,8 +6,14 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         public const int PartyCapacity = 4;
+#if AEVARETH_ANDROID_CHEAT_TEST
+        // All 80 species are preloaded in the separate Android test APK.
+        public const int CollectionCapacity = 1000;
+        public const int ElementCollectionCapacity = 1000;
+#else
         public const int CollectionCapacity = 50;
         public const int ElementCollectionCapacity = 5;
+#endif
         private MonsterDefinition[] _battleCollectionCatalog;
 
         private static bool ValidEquippedParty(string[] ids)
