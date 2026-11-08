@@ -1,3 +1,54 @@
+## Single-ZIP import for both rounds (recommended)
+
+Download the verified package
+`Aevareth_12_Clean_Skills_One_Click_Unity_Import.zip`. The root of the ZIP
+contains **exactly 12 PNGs**, each 2048×2048 (4×4 cells of 512×512).
+The six Round 1 PNGs are byte-for-byte preserved from the earlier Round 1
+archive; all six Round 2 PNGs are present, too.
+
+After pulling main in Unity 6, select:
+
+**Tools > Aevareth > Skills > Import All 12 Clean Skill Animations**
+
+Choose that one ZIP. The importer validates all 12 image dimensions, original
+reference skill dependencies, and existing canonical prefabs before writing
+the files. It preserves PNG meta files and reuses sprite subasset IDs when
+reslicing, with Android ASTC 6×6. It applies the original four non-reference
+art replacements, authors the eight Batch 02 prefabs, and applies the latest
+cinematic polish in one Editor operation. Running the command does **not**
+modify normal player saves or combat definitions.
+
+The same operation also installs the original four reference-skill
+**contact-frame playback repair** without replacing their PNGs:
+
+- **Leaf Dart, Pressure Needle, Seed Lance:** buildup/delivery artwork remains
+  on the caster or moving projectile; original atlas frames 9–16 become a
+  dedicated contact-and-fade overlay **on the enemy monster**.
+- **Grove Focus:** its original leaf and pollen buildup remains unchanged;
+  frames 9–16 play as buff activation **above the casting monster**, not the
+  enemy. Persistent buff status remains hit-based.
+
+At the actual contact marker, the first impact image is already visible.
+Frame playback uses the skill's real local contact clock (not a fixed .53
+canonical timestamp), progressing through all 8 contact/recovery images
+before fading. The old overlapping target contact track is suppressed to
+avoid duplicate visual layers. Existing runtime particle impacts are
+decorative only; they do not create extra gameplay hits.
+
+The separate repair command,
+**Tools > Aevareth > Skills > Repair Original Four Contact Animations**,
+is available for someone who wants only to correct those four impact
+overlays and leave the 12 redesigned sprite sheets as they are.
+
+### Verification required in Unity
+
+Run EditMode tests `AllTwelveSkillImportTests` and
+`SecondBatchSkillAssetTests`, then native PlayMode battles in the isolated
+three-monster showcase. Check projectile contacts on both player-to-enemy
+and enemy-to-player, support activation placement, sprite sorting, and
+Android device framerate. GitHub source checks and ZIP validation cannot
+establish that native tests or actual on-device combat rendering passed.
+
 # Aevareth — 12 clean/minimal skill sprite redrafts (two rounds)
 
 The user-supplied reference animations are **protected and unchanged**:
