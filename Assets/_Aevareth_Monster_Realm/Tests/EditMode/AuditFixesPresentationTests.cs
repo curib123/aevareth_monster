@@ -15,6 +15,41 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm";
 
         [Test]
+        public void BattleMessagesNeverReopenTheCaptionBelowTheMonster()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "/Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var gilded = screen.GetComponent<GildedBattleView>();
+                Assert.That(gilded, Is.Not.Null);
+                var serialized = new SerializedObject(gilded);
+                var caption = serialized.FindProperty("_message").objectReferenceValue as Text;
+                var plate = serialized.FindProperty("_feedbackPlate").objectReferenceValue as Image;
+                Assert.That(caption, Is.Not.Null);
+                if (plate != null) plate.gameObject.SetActive(true);
+                caption.gameObject.SetActive(true);
+                caption.text = "Root Aegis";
+                gilded.Apply();
+                Assert.That(caption.gameObject.activeSelf, Is.False,
+                    "A new skill name must not show an extra caption beneath the monster.");
+                if (plate != null)
+                    Assert.That(plate.gameObject.activeSelf, Is.False,
+                        "The abandoned caption panel must remain hidden.");
+                var setText = typeof(BattleScreen).GetMethod("SetText",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(setText, Is.Not.Null);
+                setText.Invoke(screen, new object[] { caption, "Root Aegis absorbed a hit" });
+                gilded.Apply();
+                Assert.That(caption.gameObject.activeSelf, Is.False,
+                    "Further battle guidance cannot reactivate the caption.");
+                if (plate != null) Assert.That(plate.gameObject.activeSelf, Is.False);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void LegacyBattlePreviewRestoresOneOpaqueFullscreenBackdropAndKeepsItBehindTheItemDrawer()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "/Scenes/Battle/Battle.unity");
