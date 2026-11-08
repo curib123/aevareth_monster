@@ -78,6 +78,9 @@ namespace Aevareth.UI
             _shield = skill != null && skill.Kind == SkillKind.Shield;
             _status = skill != null ? skill.Status : StatusKind.None;
             _accent = accent; _counter = counter; raycastTarget = false;
+            // Remaining-hit text belongs in the Battle HUD, not on top of or
+            // underneath the buff, debuff and shield animations.
+            if (_counter != null) _counter.enabled = false;
             ClearStatus();
         }
 
@@ -89,6 +92,7 @@ namespace Aevareth.UI
                 status == StatusKind.Poison ? new Color(.69f, .84f, .32f) :
                 status >= StatusKind.Weaken ? new Color(.85f, .51f, .7f) : new Color(.83f, .77f, .45f);
             raycastTarget = false;
+            if (_counter != null) _counter.enabled = false;
         }
 
         public void SetStatus(int turns, int shieldHp, int badgeIndex, int badgeCount, float radius, bool hitBased = false)
@@ -176,11 +180,10 @@ namespace Aevareth.UI
 
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
-            mesh.Clear(); if (_turns <= 0 || (_shield && _shieldHp <= 0)) return;
-            Color faint = _accent; faint.a = _quiet ? .25f : .36f;
-            Color ink = new Color(.025f, .065f, .065f, .86f);
-            Quad(mesh, _badge + new Vector2(-48, -15), _badge + new Vector2(48, 15), ink);
-            Stroke(mesh, _badge + new Vector2(-45, -14), _badge + new Vector2(45, -14), 1.3f, _accent);
+            // Only the original animation artwork remains above the monster.
+            // The text and badge background have moved to the shared HUD above
+            // Retreat/Switch. No duplicate badge or second circle is rendered.
+            mesh.Clear();
 
         }
 

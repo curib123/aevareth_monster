@@ -421,6 +421,7 @@ namespace Aevareth.UI
                             feedbackStart = Time.unscaledTime;
                             ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter);
                             _statusPresentation?.PresentActivation(_battle,skill,false);
+                            RefreshStatusHud();
                         }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                         SetInterpolatedHp(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend),
@@ -520,6 +521,7 @@ namespace Aevareth.UI
                                 feedbackStart = Time.unscaledTime;
                                 ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
                                 _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
+                                RefreshStatusHud();
                             }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                             SetInterpolatedHp(Mathf.Lerp(oldPlayer, playerHp, blend), Mathf.Lerp(oldEnemy, enemyHp, blend));
@@ -989,8 +991,9 @@ namespace Aevareth.UI
             if (updateHealth)
             {
                 SetText(_enemyIntent, "INTENT: " + _battle.EnemyIntent);
-                SetText(_enemyStatus,_battle.EnemyStatusSummary);
-                SetText(_playerStatus, _battle.PlayerStatusSummary);
+                // The legacy monster captions are deliberately hidden. Active
+                // buff/debuff/shield counters instead appear over Retreat/Switch.
+                SetText(_enemyStatus, string.Empty);
                 if (_statusPresentation == null)
                     _statusPresentation = GetComponent<SkillStatusController>();
                 if(_statusPresentation==null){Debug.LogError("Battle requires its authored skill status controller.",this);return;}
@@ -998,6 +1001,7 @@ namespace Aevareth.UI
                 // Reconcile the completed atomic turn with the final HUD. Authored activations
                 // can already have revealed their own view at the confirmed activation marker.
                 _statusPresentation.Synchronize(_battle);
+                RefreshStatusHud();
                 RefreshPassiveIndicators();
             }
             SetText(_energyText, $"{_battle.PlayerEnergy} / {_battle.PlayerMaxEnergy}");
@@ -1010,6 +1014,20 @@ namespace Aevareth.UI
                     "PRISMS";
             }
             SetControls(isActiveAndEnabled && !_busy && !_loading && !_battle.IsOver);
+        }
+
+        private void RefreshStatusHud()
+        {
+            if (_playerStatus == null) return;
+            string player = _statusPresentation != null ?
+                _statusPresentation.HudSummary(false) : string.Empty;
+            string enemy = _statusPresentation != null ?
+                _statusPresentation.HudSummary(true) : string.Empty;
+            string label = string.IsNullOrEmpty(player) ? string.Empty : "YOU  " + player;
+            if (!string.IsNullOrEmpty(enemy))
+                label += (label.Length > 0 ? "\n" : string.Empty) + "FOE  " + enemy;
+            SetText(_playerStatus, label);
+            _playerStatus.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
         }
 
         private void SetDisplayedHp(int playerHp, int enemyHp)

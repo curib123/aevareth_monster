@@ -61,6 +61,39 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void BuffShieldAndDebuffCountersUseHudTextNotMonsterOverlays()
+        {
+            var buff=Battle();
+            Assert.That(buff.TryUseSkill(2),Is.True);
+            _view.Synchronize(buff);
+            var marker=_view.Find(false,StatusKind.Empower);
+            Assert.That(marker,Is.Not.Null);
+            var label=marker.GetComponentInChildren<Text>(true);
+            Assert.That(label,Is.Not.Null);
+            Assert.That(label.enabled,Is.False,
+                "Do not draw status text under or over the monster's buff VFX.");
+            Assert.That(_view.HudSummary(false),Does.Contain(marker.CounterText));
+            Assert.That(_view.HudSummary(true),Is.Empty);
+
+            var shield=Battle();
+            Assert.That(shield.TryUseSkill(3),Is.True);
+            _view.Synchronize(shield);
+            var shieldView=_view.Find(false,StatusKind.None);
+            Assert.That(shieldView,Is.Not.Null);
+            Assert.That(shieldView.GetComponentInChildren<Text>(true).enabled,Is.False);
+            Assert.That(_view.HudSummary(false),Does.Contain("HP"));
+
+            var corrosion=BattleSkills.Find("electric-ion-corrosion");
+            var debuff=Battle(playerSkill:corrosion);
+            Assert.That(debuff.TryUseSkill(0),Is.True);
+            _view.Synchronize(debuff);
+            var affected=_view.Find(true,StatusKind.Sunder);
+            Assert.That(affected,Is.Not.Null);
+            Assert.That(affected.GetComponentInChildren<Text>(true).enabled,Is.False);
+            Assert.That(_view.HudSummary(true),Does.Contain("DEF-"));
+        }
+
+        [Test]
         public void BuffDebuffAndShieldMarkersStayCloseAboveTheVisibleHead()
         {
             void Check(SkillStatusPresentation marker, Image art)

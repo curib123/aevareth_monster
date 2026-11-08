@@ -33,21 +33,6 @@ namespace Aevareth.Editor
             "vine", "aegis", "thorn", "verdant-surge"
         };
 
-        /// <summary>
-        /// Detect the separate four-shooting-skill ZIP by its actual image names.
-        /// The original-four importer historically failed with a misleading
-        /// "grass-vine-lash missing" error when this ZIP was selected.
-        /// </summary>
-        public static bool IsShootingSkillPackage(IEnumerable<string> pngNames)
-        {
-            if(pngNames==null)return false;
-            var names=pngNames.ToArray();
-            return names.Length==FourShootingSkillAtlasImport.SkillIds.Length &&
-                names.Distinct(StringComparer.Ordinal).Count()==names.Length &&
-                FourShootingSkillAtlasImport.SkillIds.All(id=>
-                    names.Contains(id+".png",StringComparer.Ordinal));
-        }
-
         [MenuItem("Tools/Aevareth/Skills/Import Clean Original Four Animation ZIP")]
         public static void ImportZip()
         {
@@ -57,38 +42,6 @@ namespace Aevareth.Editor
             var file=EditorUtility.OpenFilePanel(
                 "Choose Clean Minimal Round 1 skill atlas ZIP",string.Empty,"zip");
             if(string.IsNullOrEmpty(file))return;
-
-            // The shooting redesign package is different from the Round 1
-            // original-four pack. Offer to import it with its own validated
-            // workflow instead of throwing a missing Vine Lash exception.
-            string[] suppliedPngNames;
-            using(var input=File.OpenRead(file))
-            using(var package=new ZipArchive(input,ZipArchiveMode.Read))
-                suppliedPngNames=package.Entries
-                    .Where(entry=>entry.Name.EndsWith(".png",
-                        StringComparison.OrdinalIgnoreCase))
-                    .Select(entry=>entry.Name).ToArray();
-
-            if(IsShootingSkillPackage(suppliedPngNames))
-            {
-                if(EditorUtility.DisplayDialog("Shooting animation ZIP detected",
-                    "This ZIP contains Verdant Surge, Bramble Feast, " +
-                    "Worldroot Rupture and Aqua Slash, not the original " +
-                    "four-skill pack. Import these four shooting animations now " +
-                    "using their correct installer?",
-                    "Import shooting animations","Cancel"))
-                    FourShootingSkillAtlasImport.ImportFromZipPath(file);
-                return;
-            }
-            if(!SkillIds.All(id=>suppliedPngNames.Contains(
-                id+".png",StringComparer.Ordinal)))
-                throw new InvalidOperationException(
-                    "Selected ZIP does not include the four original skill sheets " +
-                    "(Vine Lash, Root Aegis, Thornbind, Verdant Surge). " +
-                    "Found: "+string.Join(", ",suppliedPngNames)+". " +
-                    "For the shooting-skill package use Tools > Aevareth > Skills > " +
-                    "Import 4 Redesigned Shooting Animations. For the 12-skill " +
-                    "package use Import All 12 Clean Skill Animations.");
 
             // Validate every byte and canonical prefab before writing anything.
             var images=new Dictionary<string,byte[]>(StringComparer.Ordinal);

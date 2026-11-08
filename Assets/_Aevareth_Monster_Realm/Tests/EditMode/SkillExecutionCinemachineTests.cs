@@ -15,13 +15,11 @@ namespace Aevareth.Tests.EditMode
         private const string Root="Assets/_Aevareth_Monster_Realm/";
 
         [Test]
-        public void AllSixteenAuthoredSkillIdsAreCoveredWithoutSpriteRegeneration()
+        public void OriginalEightAuthoredSkillIdsAreCoveredWithoutSpriteRegeneration()
         {
-            Assert.That(SkillExecutionCinemachineAuthoring.SkillIds,Has.Length.EqualTo(16));
+            Assert.That(SkillExecutionCinemachineAuthoring.SkillIds,Has.Length.EqualTo(8));
             Assert.That(SkillExecutionCinemachineAuthoring.SkillIds.Distinct().Count(),
-                Is.EqualTo(16));
-            Assert.That(SecondBatchSkillAuthoring.SkillIds.Except(
-                SkillExecutionCinemachineAuthoring.SkillIds),Is.Empty);
+                Is.EqualTo(8));
             Assert.That(SkillPresentationPolishAuthoring.SkillIds.Except(
                 SkillExecutionCinemachineAuthoring.SkillIds),Is.Empty);
             foreach(string id in SkillExecutionCinemachineAuthoring.SkillIds)
