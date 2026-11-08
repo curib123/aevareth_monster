@@ -13,7 +13,7 @@ unknown skills:
 | --- | --- |
 | Leafkit (Nature) | Leaf Dart; Vine Lash; Grove Focus; Root Aegis |
 | Barkskip (Nature) | Thornbind; Verdant Surge; Seed Lance; Leaf Dart (repeat) |
-| Aquafin (Water) | Pressure Needle; Bubble Shot; Aqua Slash; Aqua Wall |
+| Aquafin (Water) | Pressure Needle; Bubble Shot; Purifying Tide; Leeching Current |
 
 All three start at **level 100**, with full skill uses, and the temporary test
 save contains **100,000 coins**. All seven Nature skills are covered by two

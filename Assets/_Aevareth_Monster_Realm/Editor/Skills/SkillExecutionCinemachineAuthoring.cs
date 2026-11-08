@@ -11,7 +11,7 @@ using static Aevareth.Editor.CinematicAssetAuthoring;
 namespace Aevareth.Editor
 {
     /// <summary>
-    /// Explicit 16-skill cinematic execution polish. Each virtual Cinemachine
+    /// Explicit eight-skill cinematic execution polish. Each virtual Cinemachine
     /// camera lives inside the canonical skill prefab and is sampled manually
     /// by the battle arena. It never renders another Camera or moves the HUD.
     /// Absolutely no sprite sheets, frame assignments, damage, skill uses,
@@ -22,10 +22,9 @@ namespace Aevareth.Editor
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         private const string Label="aevareth-skill-execution-cinemachine-v1";
         public static readonly string[] SkillIds=
-            SkillPresentationPolishAuthoring.SkillIds
-                .Concat(SecondBatchSkillAuthoring.SkillIds).Distinct().ToArray();
+            SkillPresentationPolishAuthoring.SkillIds.Distinct().ToArray();
 
-        [MenuItem("Tools/Aevareth/Skills/Polish 16 Skill Executions and Cinemachine")]
+        [MenuItem("Tools/Aevareth/Skills/Polish Eight Skill Executions and Cinemachine")]
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -61,7 +60,7 @@ namespace Aevareth.Editor
                 "all original sprite assets, cast-count rules and combat preserved.");
             EditorUtility.DisplayDialog("Skill Executions Polished",
                 "Cinemachine 3 virtual camera rigs and refined monster/camera/impact " +
-                "sequences are installed on all 16 completed skills. The original " +
+                "sequences are installed on the eight original completed skills. The original " +
                 "sprite sheets are unchanged. Test the skill showcase in Battle World.",
                 "OK");
         }
@@ -71,7 +70,7 @@ namespace Aevareth.Editor
         public static void ValidatePrerequisites()
         {
             if(SkillIds.Length!=16)
-                throw new InvalidOperationException("Expected sixteen completed skill IDs.");
+                throw new InvalidOperationException("Expected eight completed skill IDs.");
             foreach(var id in SkillIds)
             {
                 var owner=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab(id));
@@ -81,7 +80,7 @@ namespace Aevareth.Editor
                     owner.AuthoredSequence.Sprites.Any(track=>track.Image==null ||
                         track.Frames.Length==0 || track.Frames.Any(sprite=>sprite==null)))
                     throw new InvalidOperationException(
-                        "Install/author the original and Batch 02 sprite prefabs first: "+id);
+                        "Author the original eight sprite prefabs first: "+id);
             }
         }
 

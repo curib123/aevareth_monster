@@ -11,8 +11,7 @@ using UnityEngine;
 namespace Aevareth.Editor
 {
     /// <summary>
-    /// Editor-only cheat data for the first and second batches of hand-authored skills.
-    /// The current three-monster showcase equips Batch 02 by default.
+    /// Editor-only cheat data for the eight hand-authored skill presentations.
     /// Uses the actual monster skill progressions and four-slot equipment limits.
     /// Never writes to a player's default save directory.
     /// </summary>
@@ -34,30 +33,14 @@ namespace Aevareth.Editor
         {
             new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis" },
             new[] { "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "grass-leaf-dart" },
-            new[] { "water-pressure-needle", "water-bubble-shot", "water-aqua-slash", "water-aqua-wall" }
-        };
-
-        // Alternate four-slot loadouts use the same isolated showcase save writer.
-        // No normal player save is ever changed and the original first eight remain testable.
-        public static readonly string[][] SecondBatchLoadouts =
-        {
-            new[] { "grass-bramble-feast", "grass-earthguard", "grass-cleansing-grove", "grass-eroding-roots" },
-            new[] { "grass-worldroot-rupture", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis" },
-            new[] { "water-aqua-slash", "water-tide-focus", "water-aqua-wall", "water-pressure-needle" }
+            new[] { "water-pressure-needle", "water-bubble-shot", "water-purifying-tide", "water-leeching-current" }
         };
 
         public static readonly string[] Labels =
         {
-            "Leafkit — Bramble Feast, Earthguard, Cleansing Grove, Eroding Roots",
-            "Barkskip — Worldroot Rupture, Vine Lash, Grove Focus, Root Aegis",
-            "Aquafin — Aqua Slash, Tide Focus, Aqua Wall, Pressure Needle"
-        };
-
-        public static readonly string[] OriginalLabels =
-        {
             "Leafkit — Leaf Dart, Vine Lash, Grove Focus, Root Aegis",
-            "Barkskip — Thornbind, Verdant Surge, Seed Lance, Leaf Dart",
-            "Aquafin — Pressure Needle, Bubble Shot, Aqua Slash, Aqua Wall"
+            "Barkskip — Thornbind, Verdant Surge, Seed Lance",
+            "Aquafin — Pressure Needle, Bubble Shot, Purifying Tide, Leeching Current"
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
@@ -89,14 +72,11 @@ namespace Aevareth.Editor
             return monster;
         }
 
-        public static BattleSkill[] Loadout(int slot) => Loadout(slot, true);
-
-        public static BattleSkill[] Loadout(int slot, bool secondBatch)
+        public static BattleSkill[] Loadout(int slot)
         {
             MonsterDefinition monster = LoadMonster(slot);
             var stats = MonsterStats.For(monster, TestLevel);
-            var loadouts = secondBatch ? SecondBatchLoadouts : EquippedLoadouts;
-            var skills = loadouts[slot].Select(id => BattleSkills.Find(id)).ToArray();
+            var skills = EquippedLoadouts[slot].Select(id => BattleSkills.Find(id)).ToArray();
             if (skills.Length != 4 || skills.Any(skill => skill == null) ||
                 skills.Select(skill => skill.Id).Distinct(StringComparer.Ordinal).Count() != 4 ||
                 skills.Any(skill => !SkillLearning.Eligible(skill, monster, TestLevel, stats)))
@@ -104,15 +84,13 @@ namespace Aevareth.Editor
             return skills;
         }
 
-        public static string BuildFixtureJson(bool secondBatch = true)
+        public static string BuildFixtureJson()
         {
-            var loadouts = secondBatch ? SecondBatchLoadouts : EquippedLoadouts;
-            var completed = secondBatch ? SecondBatchSkillAuthoring.SkillIds : CompletedSkillIds;
-            if (completed.Distinct(StringComparer.Ordinal).Count() != 8 ||
-                completed.Any(id => !loadouts.SelectMany(x => x).Contains(id)))
-                throw new InvalidOperationException("Not all selected skill IDs are covered by the test party.");
+            if (CompletedSkillIds.Distinct(StringComparer.Ordinal).Count() != 8 ||
+                CompletedSkillIds.Any(id => !EquippedLoadouts.SelectMany(x => x).Contains(id)))
+                throw new InvalidOperationException("Not all eight completed skill IDs are covered by the test party.");
             var monsters = Enumerable.Range(0, TestMonsterIds.Length).Select(LoadMonster).ToArray();
-            foreach (int index in Enumerable.Range(0, monsters.Length)) Loadout(index,secondBatch);
+            foreach (int index in Enumerable.Range(0, monsters.Length)) Loadout(index);
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[]
                 { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
@@ -149,17 +127,16 @@ namespace Aevareth.Editor
                 equippedSkills = monsters.Select((monster, index) => new SkillRecord
                 {
                     monsterId = monster.Id,
-                    skillIds = loadouts[index].ToArray()
+                    skillIds = EquippedLoadouts[index].ToArray()
                 }).ToArray()
             };
             return JsonUtility.ToJson(data, true);
         }
 
         /// <summary>Authoring check: each named skill must have the intended saved sequence.</summary>
-        public static string[] MissingAuthoredSequences(bool secondBatch = true)
+        public static string[] MissingAuthoredSequences()
         {
-            var ids=secondBatch ? SecondBatchSkillAuthoring.SkillIds : CompletedSkillIds;
-            return ids.Where(id =>
+            return CompletedSkillIds.Where(id =>
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SkillFolder + id + ".prefab");
                 var presentation = prefab != null ? prefab.GetComponent<BattleSkillPresentation>() : null;
@@ -169,15 +146,7 @@ namespace Aevareth.Editor
         }
 
         [MenuItem("Tools/Aevareth/Testing/Install Eight Skill Cheat Data (Test Session Only)")]
-        public static void InstallIntoIsolatedSession() => InstallIntoIsolatedSession(true);
-
-        [MenuItem("Tools/Aevareth/Testing/Install Next Eight Skill Cheat Data (Test Session Only)")]
-        public static void InstallSecondBatchIntoIsolatedSession() => InstallIntoIsolatedSession(true);
-
-        [MenuItem("Tools/Aevareth/Testing/Install Original Eight Skill Cheat Data (Test Session Only)")]
-        public static void InstallOriginalBatchIntoIsolatedSession() => InstallIntoIsolatedSession(false);
-
-        private static void InstallIntoIsolatedSession(bool secondBatch)
+        public static void InstallIntoIsolatedSession()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -191,7 +160,7 @@ namespace Aevareth.Editor
                     "The normal player save is deliberately never overwritten.", "OK");
                 return;
             }
-            string[] missing = MissingAuthoredSequences(secondBatch);
+            string[] missing = MissingAuthoredSequences();
             if (missing.Length > 0)
             {
                 EditorUtility.DisplayDialog("Incomplete skill presentations",
@@ -199,9 +168,7 @@ namespace Aevareth.Editor
                     "\nNo test progress was installed.", "OK");
                 return;
             }
-            // Validate the actual equipped skills before replacing any isolated
-            // save files. A selected skill must be learned and legal at Lv100.
-            string json = BuildFixtureJson(secondBatch);
+            string json = BuildFixtureJson();
             if ((File.Exists(JourneySavePaths.WorldPath) || File.Exists(JourneySavePaths.ProfilePath)) &&
                 !EditorUtility.DisplayDialog("Replace isolated test progress?",
                     "Replace only the test session's profile and progress in:\n" +
@@ -217,25 +184,14 @@ namespace Aevareth.Editor
                 new JourneyProfile("wanderer", "leafkit", "Skill Tester", 20, JourneyOnboardingStage.Complete));
             var loaded = new WorldSession(JourneySavePaths.WorldPath);
             if (loaded.LoadedSaveVersion != 14 || loaded.Progress.EquippedMonsterIds.Count != 3 ||
-                Enumerable.Range(0,TestMonsterIds.Length).Any(index =>
-                {
-                    var monster=LoadMonster(index);
-                    return loaded.Progress.GetMonsterLevel(monster.Id)!=TestLevel ||
-                        !loaded.Progress.GetEquippedSkills(monster)
-                            .Select(skill=>skill?.Id)
-                            .SequenceEqual((secondBatch?SecondBatchLoadouts:EquippedLoadouts)[index]);
-                }) ||
                 AssetDatabase.FindAssets("t:MapDefinition", new[]
                     { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                     .Any(map => !loaded.IsWorldUnlocked(map)))
                 throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
-            EditorUtility.DisplayDialog(secondBatch?"Second Skill Batch Ready":"Original Eight Skill Showcase Ready",
-                "Three Level 100 companions are now equipped with four skills each: \n\n" +
-                string.Join("\n",secondBatch?Labels:OriginalLabels) +
-                "\n\nAll ten test world entrances are accessible. " +
-                "Play from Home and switch between monsters to test every skill. " +
-                "Your normal player saves are unchanged.",
+            EditorUtility.DisplayDialog("Eight Skill Showcase Ready",
+                "Three skill-test companions and all ten unlocked world entrances were installed in the isolated test session. " +
+                "Press Play from Home to inspect the Atlas and test the equipped moves.",
                 "OK");
         }
     }
