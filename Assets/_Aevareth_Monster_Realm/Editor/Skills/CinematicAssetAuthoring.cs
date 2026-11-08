@@ -18,21 +18,27 @@ namespace Aevareth.Editor
             var importer = AssetImporter.GetAtPath(sheet) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("Missing cinematic artwork.");
             var found = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().OrderBy(s => s.name).ToArray();
-            if (found.Length == 16) return found;
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            // Reimport a 2048 HD atlas with enlarged 512px cells without
+            // invalidating sprite GUIDs referenced by saved skill prefabs.
+            if (found.Length == 16 && found.All(sprite =>
+                Mathf.Abs(sprite.rect.width - width / 4f) < 1f &&
+                Mathf.Abs(sprite.rect.height - height / 4f) < 1f)) return found;
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
             importer.alphaIsTransparency = true; importer.mipmapEnabled = false;
             importer.spritePixelsPerUnit = 1; importer.maxTextureSize = 2048;
             importer.npotScale = TextureImporterNPOTScale.None; importer.wrapMode = TextureWrapMode.Clamp;
             importer.textureCompression = TextureImporterCompression.Compressed;
-            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
             var factory = new SpriteDataProviderFactories(); factory.Init();
             var provider = factory.GetSpriteEditorDataProviderFromObject(importer); provider.InitSpriteEditorDataProvider();
+            var savedRects = provider.GetSpriteRects().OrderBy(rect => rect.name, StringComparer.Ordinal).ToArray();
             var rects = new SpriteRect[16];
             for (int i = 0; i < 16; i++)
             {
                 int x = Mathf.RoundToInt(i % 4 * width / 4f), y = Mathf.RoundToInt((3 - i / 4) * height / 4f);
-                rects[i] = new SpriteRect { name = prefix + "-" + i.ToString("00"), spriteID = GUID.Generate(),
+                rects[i] = new SpriteRect { name = prefix + "-" + i.ToString("00"),
+                    spriteID = savedRects.Length == 16 ? savedRects[i].spriteID : GUID.Generate(),
                     rect = new Rect(x, y, Mathf.RoundToInt((i % 4 + 1) * width / 4f) - x, Mathf.RoundToInt((4 - i / 4) * height / 4f) - y),
                     alignment = SpriteAlignment.Center, pivot = Vector2.one * .5f };
             }
