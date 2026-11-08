@@ -53,11 +53,10 @@ namespace Aevareth.Editor
                 var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
                 if(status==null)throw new InvalidOperationException("Preserve the existing Root Aegis status template.");
                 var art=status.gameObject.AddComponent<SkillPersistentArtwork>();
-                var loop=frames.Skip(8).Take(4).ToArray();
-                var image=Track(status.gameObject,"Living four-plate wreath",loop,SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(580,540),Vector2.zero,3,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
-                art.Loops=new[]{new SkillPersistentArtwork.LoopTrack { Image=image,Frames=loop,Position=new Vector2(0,220),Size=new Vector2(580,540),MinimumHits=0,FramesPerSecond=3,Bob=3,Sway=2,Opacity=.72f }};
+                var image=Track(status.gameObject,"Root Aegis Front Shield",new[]{frames[7]},SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(350,430),Vector2.zero,1,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
+                art.Loops=new[]{FrontShieldLoop(image,frames[7])};
                 art.Reaction=Track(status.gameObject,"Splinter and retract",frames.Skip(12).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(580,540),Vector2.zero,8,false,false,Curve(0,1,1,1),Curve(0,1,1,0)).Image;
-                art.ReactionFrames=frames.Skip(12).ToArray(); art.ReactionOrigin=new Vector2(0,220); art.ReactionTravel=new Vector2(12,0); art.ExitTravel=new Vector2(0,-130); art.ExitStartFrame=2; art.ReactionDuration=.65f;
+                art.ReactionFrames=frames.Skip(12).ToArray(); art.ReactionOrigin=new Vector2(150,170); art.ReactionTravel=new Vector2(12,0); art.ExitTravel=new Vector2(0,-130); art.ExitStartFrame=2; art.ReactionDuration=.65f;
                 art.Voice=status.gameObject.AddComponent<AudioSource>(); art.Voice.playOnAwake=false; art.Voice.spatialBlend=0; art.Voice.loop=false;
                 art.HitCue=Cue("status-hit"); art.ExitCue=Cue("status-exit");
                 status.ConfigureArtwork(art); art.Stop(); status.gameObject.SetActive(false);
@@ -66,14 +65,60 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
             AssetDatabase.SaveAssets(); Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab));
         }
+        /// <summary>Explicit editor-first migration of the existing skill prefab, preserving combat data.</summary>
+        [MenuItem("Tools/Aevareth/Skills/Redesign Root Aegis Front Shield")]
+        public static void RedesignFrontShield()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession:true);
+            var frames=ImportFrames(Sheet,"aegis");
+            var root=PrefabUtility.LoadPrefabContents(Prefab);
+            try
+            {
+                var owner=root.GetComponent<BattleSkillPresentation>();
+                var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
+                var art=status!=null?status.Artwork:null;
+                if(owner==null || owner.SkillId!=Id || owner.AuthoredSequence==null ||
+                    art==null || art.Loops.Length!=1 || art.Loops[0].Image==null)
+                    throw new InvalidOperationException("The original Root Aegis prefab bindings are required.");
+                var surface=art.Loops[0].Image;
+                surface.name="Root Aegis Front Shield";
+                surface.sprite=frames[7];
+                surface.color=Color.white;
+                surface.preserveAspect=true;
+                surface.raycastTarget=false;
+                art.Loops=new[]{FrontShieldLoop(surface,frames[7])};
+                art.ReactionOrigin=new Vector2(150,170);
+                art.ReactionTravel=new Vector2(12,0);
+                art.ExitTravel=new Vector2(0,-130);
+                art.Stop();
+                if(PrefabUtility.SaveAsPrefabAsset(root,Prefab)==null)
+                    throw new InvalidOperationException("Could not save the frontal Root Aegis barrier.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+            Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab));
+        }
+
+        private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite sprite)
+            => new SkillPersistentArtwork.LoopTrack
+            {
+                Image=image,Frames=new[]{sprite},Position=new Vector2(150,170),
+                Size=new Vector2(350,430),MinimumHits=0,FramesPerSecond=1,
+                Bob=2,Sway=0,Opacity=.86f,ScalePulse=.035f,OpacityPulse=.16f,
+                CycleSeconds=1.75f
+            };
+
         private static void Validate(BattleSkillPresentation owner)
         {
             SkillPresentationPolishAuthoring.RequireOriginalTrackBindings(owner);
             var status=owner.GetComponentInChildren<SkillStatusPresentation>(true);
             if(owner.AuthoredSequence==null || status?.Artwork==null || status.Artwork.Loops.Length!=1 ||
-                status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Any(f=>f==null)) || status.Artwork.HitCue==null || status.Artwork.ExitCue==null)
-                throw new InvalidOperationException("Root Aegis cast and persistent bindings incomplete.");
-            Debug.Log("Root Aegis: original interlocking bark, persistent wreath, absorption/retraction and original audio validated.");
+                status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Length!=1 || t.Frames.Any(f=>f==null) ||
+                    t.Sway!=0 || t.ScalePulse<=0 || t.Position.x<=0) ||
+                status.Artwork.HitCue==null || status.Artwork.ExitCue==null)
+                throw new InvalidOperationException("Root Aegis frontal shield bindings incomplete.");
+            Debug.Log("Root Aegis: anchored animated front shield, absorption/retraction and original audio validated.");
         }
     }
 }
