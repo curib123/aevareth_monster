@@ -170,7 +170,8 @@ namespace Aevareth.UI
             _active.BeginCinematicCaster(caster, enemyCaster);
             if (_active.AuthoredSequence != null)
                 _active.AuthoredSequence.ConfigureCasterMotion(_strikeDelta,
-                    from - caster.rectTransform.anchoredPosition, enemyCaster);
+                    from - caster.rectTransform.anchoredPosition, enemyCaster,
+                    layout != null ? layout.VisualTop(caster).y - from.y : 0f);
             IsPlaying = true;
             int generation = _generation;
             float elapsed = 0f;
