@@ -526,7 +526,12 @@ namespace Aevareth.UI
                     if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null&&_monsterFormArt[i].sprite!=null)
                     {
                         var sprite=_monsterFormArt[i].sprite;Rect visible=_bounds.TryGetValue(sprite,out Rect b)?b:new Rect(0,0,1,1);
-                        MonsterSilhouetteLayout.FitTinted(_monsterFormArt[i],sprite,visible,new Vector2(formWidth*.5f,labelHeight+4f),new Vector2(formWidth*.72f,formHeight-labelHeight-16f),_monsterFormArt[i].color,MonsterSizeContext.Card);
+                        // Stage thumbnails are a Codex preview, not a tiny battle HUD
+                        // icon: reserve nearly all space above the stage label.
+                        MonsterSilhouetteLayout.FitHeroTinted(_monsterFormArt[i],sprite,visible,
+                            new Vector2(formWidth*.5f,labelHeight+4f),
+                            new Vector2(formWidth*.91f,formHeight-labelHeight-16f),
+                            _monsterFormArt[i].color,MonsterSizeContext.Card);
                     }
                 }
                 if(count>0)top+=formHeight+16f;
