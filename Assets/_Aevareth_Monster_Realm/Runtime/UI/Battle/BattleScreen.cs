@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEngine;
@@ -1129,12 +1130,13 @@ namespace Aevareth.UI
 
         /// <summary>Samples a real battle presentation for editor captures without sessions, saves, or turns.</summary>
         public void PreviewBattle(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, bool showSkills,
-            int playerExperience = 0, int enemyLevel = 1)
+            int playerExperience = 0, int enemyLevel = 1, IReadOnlyList<BattleSkill> previewSkills = null)
         {
             if (Application.isPlaying || enemy == null || player == null) return;
             if (_skillPanel != null) _skillPanel.Close(false);
             _battle = new BattleState(player, enemy, false, 0,
-                MonsterGrowth.LevelFromExperience(playerExperience), enemyLevel);
+                MonsterGrowth.LevelFromExperience(playerExperience), enemyLevel,
+                equippedSkills: previewSkills);
             PreparePresentation(map);
             SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
             SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
