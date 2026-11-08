@@ -52,6 +52,7 @@ namespace Aevareth.Editor
                 var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
                 if(status==null)throw new InvalidOperationException("Preserve the existing Thornbind status template.");
                 var art=status.gameObject.AddComponent<SkillPersistentArtwork>();
+                art.FollowMonsterHead=true; art.HeadGap=12f;
                 var loop=frames.Skip(8).Take(4).ToArray();
                 var image=Track(status.gameObject,"Flexing ankle briars",loop,SkillAuthoredSequence.Anchor.Target,0,1,new Vector2(500,280),Vector2.zero,4,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
                 art.Loops=new[]{new SkillPersistentArtwork.LoopTrack { Image=image,Frames=loop,Position=new Vector2(0,85),Size=new Vector2(500,280),MinimumHits=0,FramesPerSecond=4,Bob=3,Sway=1.5f }};
