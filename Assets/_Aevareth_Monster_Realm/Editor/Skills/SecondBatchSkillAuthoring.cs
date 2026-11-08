@@ -54,12 +54,23 @@ namespace Aevareth.Editor
         };
 
         [MenuItem("Tools/Aevareth/Skills/Author Next Eight Skill Cinematics")]
-        public static void Author()
+        public static void Author() => AuthorScores(Scores);
+
+        /// <summary>Author only the selected Batch 02 skills; other prefab art is untouched.</summary>
+        public static void AuthorSelected(params string[] ids)
+        {
+            if(ids==null || ids.Length==0 || ids.Distinct().Count()!=ids.Length ||
+                ids.Any(id=>!Scores.Any(score=>score.Id==id)))
+                throw new ArgumentException("Invalid Batch 02 skill selection.",nameof(ids));
+            AuthorScores(Scores.Where(score=>ids.Contains(score.Id)).ToArray());
+        }
+
+        private static void AuthorScores(Score[] selected)
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             CommerceShellBuilder.Guard(allowScopedSession:true);
             // Preflight every identity and required shared asset before touching a prefab.
-            foreach(var score in Scores)
+            foreach(var score in selected)
             {
                 var skill=BattleSkills.Find(score.Id);
                 var owner=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab(score.Id));
@@ -80,7 +91,7 @@ namespace Aevareth.Editor
                 if(CinematicVfxFoundationAuthoring.Sprite(name)==null)
                     throw new InvalidOperationException("Missing foundation mask "+name);
             Directory.CreateDirectory(AudioRoot);
-            foreach(var score in Scores)
+            foreach(var score in selected)
             {
                 var asset=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab(score.Id));
                 if(AssetDatabase.GetLabels(asset).Contains(Label))
@@ -119,6 +130,57 @@ namespace Aevareth.Editor
             }
             AssetDatabase.SaveAssets();
             Debug.Log("AEVARETH_BATCH_02_AUTHORED: eight canonical prefabs, distinct cast scores, per-skill audio and head-anchored persistent status effects.");
+        }
+
+        /// <summary>
+        /// Refresh four existing 4-frame tracks from a new 16-frame artwork.
+        /// Preserve editor-authored timing, Cinemachine, audio, and combat data.
+        /// Crucially, the impact frames remain visible on the target at contact.
+        /// </summary>
+        public static void RefreshAtlasSprites(string id)
+        {
+            var spec=Scores.SingleOrDefault(entry=>entry.Id==id);
+            if(spec==null)throw new ArgumentOutOfRangeException(nameof(id));
+            var frames=ImportFrames(Atlas(id),"b02-"+id);
+            if(frames.Length!=16 || frames.Any(frame=>frame==null))
+                throw new InvalidOperationException("Expected 16 animated frames: "+id);
+            var prefab=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab(id));
+            if(prefab==null || prefab.AuthoredSequence==null ||
+                prefab.AuthoredSequence.Sprites.Length!=4 ||
+                prefab.AuthoredSequence.Sprites.Any(track=>track.Image==null))
+                throw new InvalidOperationException(
+                    "Author this skill before replacing its sprite frames: "+id);
+            var contents=PrefabUtility.LoadPrefabContents(Prefab(id));
+            try
+            {
+                var owner=contents.GetComponent<BattleSkillPresentation>();
+                var sequence=owner.AuthoredSequence;
+                for(int phase=0;phase<4;phase++)
+                {
+                    var track=sequence.Sprites[phase];
+                    track.Frames=frames.Skip(phase*4).Take(4).ToArray();
+                    track.Image.sprite=track.Frames[0];
+                    track.Image.raycastTarget=false;
+                    track.Image.preserveAspect=true;
+                    track.Suppressed=false;
+                    track.EndAtContact=false;
+                }
+                // Even after changes to the camera or VFX, frames 9–12 must
+                // be visible at the enemy on the actual damage contact marker.
+                var impact=sequence.Sprites[2];
+                impact.Anchor=SkillAuthoredSequence.Anchor.Target;
+                impact.Start=Mathf.Min(impact.Start,owner.ContactTime);
+                impact.End=Mathf.Max(impact.End,owner.ContactTime+.10f);
+                var recovery=sequence.Sprites[3];
+                recovery.Anchor=SkillAuthoredSequence.Anchor.Target;
+                recovery.Start=Mathf.Max(owner.ContactTime+.03f,recovery.Start);
+                recovery.End=Mathf.Max(recovery.End,recovery.Start+.06f);
+                sequence.ResetEffect();
+                if(PrefabUtility.SaveAsPrefabAsset(contents,Prefab(id))==null)
+                    throw new InvalidOperationException("Cannot save new sprite frames for "+id);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(contents); }
+            Validate(spec);
         }
 
         public static string Atlas(string id)=>AtlasRoot+id+".png";
