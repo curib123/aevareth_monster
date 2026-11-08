@@ -19,6 +19,11 @@ namespace Aevareth.UI
                 return UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
                     "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-lightning-strike.png");
 #endif
+#if AEVARETH_ANDROID_CHEAT_TEST
+            if (Aevareth.Adventure.BattleSkills.LightningStrikeTestSession &&
+                skillId == "electric-lightning-strike")
+                return Resources.Load<Sprite>("AevarethTestData/rune_electric-lightning-strike");
+#endif
             return null;
         }
 
