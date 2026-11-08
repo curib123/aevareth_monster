@@ -54,6 +54,38 @@ namespace Aevareth.UI
             image.rectTransform.sizeDelta = sizing.FitHeroSpriteSize(sprite, visible, maximum, context);
         }
 
+        /// <summary>
+        /// Large readable early evolution forms inside an editor-authored card well.
+        /// This preserves its original anchoring, visible feet and input hitboxes.
+        /// Unlike scaling the card root, the monster never overlaps its HP or badges.
+        /// </summary>
+        public static void FitHeroInRect(Image image, Sprite sprite, Rect visible, Rect slot,
+            MonsterSizeContext context = MonsterSizeContext.Card)
+        {
+            if (image == null || sprite == null || slot.width <= 0f || slot.height <= 0f) return;
+            var sizing = MonsterStageSizing.Load();
+            if (sizing == null || !sizing.TryGetForm(sprite, out _))
+            {
+                FitInRect(image, sprite, visible, slot, context);
+                return;
+            }
+            visible = sizing.VisibleBounds(sprite, visible);
+            Vector2 size = sizing.FitHeroSpriteSize(sprite, visible, slot.size, context);
+            Vector2 contact = sizing.GroundContact(sprite, visible);
+            var parent = image.rectTransform.parent as RectTransform;
+            Vector2 ground = new Vector2(
+                slot.center.x + size.x * (contact.x - visible.center.x),
+                slot.yMin + size.y * (contact.y - visible.yMin));
+            var rect = image.rectTransform;
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            rect.pivot = contact;
+            rect.anchoredPosition = ground - (parent != null ? parent.rect.min : Vector2.zero);
+            rect.sizeDelta = size;
+            image.sprite = sprite;
+            image.type = Image.Type.Simple;
+            image.preserveAspect = true;
+        }
+
         /// <summary>Fits within a saved parent-local slot without changing tint, input or animation scale.</summary>
         public static void FitInRect(Image image, Sprite sprite, Rect visible, Rect slot,
             MonsterSizeContext context = MonsterSizeContext.Interface)
