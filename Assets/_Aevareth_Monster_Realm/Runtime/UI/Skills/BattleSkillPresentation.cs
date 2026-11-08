@@ -178,6 +178,9 @@ namespace Aevareth.UI
         /// Index zero is the real impact frame, held at the actual damage marker
         /// even on slow frames and during the short impact freeze.
         /// </summary>
+        public static bool ContactEffectTargetsCaster(SkillKind kind) =>
+            kind==SkillKind.Buff || kind==SkillKind.Shield;
+
         public static int ContactAtlasFrameIndex(float time,float contact,float end,int count)
         {
             if(count<=0 || time<contact || time>=end || end<=contact)return -1;
@@ -203,7 +206,7 @@ namespace Aevareth.UI
             _impactFrameImage.sprite=_impactFrames[index];
             var root=(RectTransform)transform;
             var rect=_impactFrameImage.rectTransform;
-            bool self=_kind==SkillKind.Buff || _kind==SkillKind.Shield;
+            bool self=ContactEffectTargetsCaster(_kind);
             Vector2 size=new Vector2(Mathf.Max(1f,_impactFrameSize.x),Mathf.Max(1f,_impactFrameSize.y));
             Vector2 point=self?from:to;
             if(self)point.y+=_impactHeadOffset+size.y*.5f+12f;
