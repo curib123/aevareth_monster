@@ -16,6 +16,41 @@ status counters, capture rules, and save IDs do not change.
 | Tide Focus | Buff | Three asynchronous tidal harmonics, persistent overhead ripples |
 | Aqua Wall | Shield | Rising wall sheets, compact floating protective crest |
 
+## Cinematic polish (source-controlled, safe to apply repeatedly)
+
+The 8 Batch 02 skills now receive a distinct, non-gameplay polish pass
+during **Import Batch 02 Animation ZIP**. Each 16-frame atlas uses short
+overlapping phase windows and eased opacity/scale for transitions:
+gathering, charging, activation/contact, then fading fragments.
+There is no extra full-screen background or duplicate icon layer.
+Direct skills keep their gathering art with the caster before contact;
+ranged delivery follows the projectile; debuffs target the enemy.
+
+Impact animation is paired with small, clamped CPU particle bursts and
+contact-only camera recoil. The Worldroot Rupture ultimate receives the
+largest (but still bounded) reaction, while buffs and shields use quieter
+camera motion. Particle maxima are 40 per skill across all three emitters.
+
+Persistent buff/debuff/shield artwork stays just above the visible
+monster head, with a 12-unit gap. On a qualifying hit, its animated
+loop briefly yields to a dedicated two-frame reaction, preventing
+overlapping shields/auras; the fade uses the remaining two frames.
+These effects **do not create gameplay hits** and do not change
+hit-based status durations or per-skill cast uses.
+
+If the 8 prefabs are **already imported**, apply the same idempotent
+polish once with **Tools > Aevareth > Skills > Polish Next Eight Skill
+Animations**. Repeated commands skip prefabs already labeled
+`aevareth-skill-batch-02-cinematic-polish-v1`, preserving Inspector
+tuning. This action refuses to run when atlas bindings are incomplete.
+For new imports, the same polish runs automatically during initial
+authoring, so there is no second required step.
+
+The native EditMode suite `SecondBatchSkillAssetTests` now includes
+checks for overlapping phases, non-blank frame bindings, restrained
+camera shake/zoom, overhead status placement, and Android particle caps.
+This is source evidence only until tests are executed in Unity.
+
 ## Import all eight animated PNGs from one ZIP
 
 Download `Aevareth_Skill_Batch_02_16Frame_Atlases.zip` from the ChatGPT
