@@ -92,6 +92,9 @@ namespace Aevareth.UI
         public AnimationCurve TargetScaleX = AnimationCurve.Linear(0, 1, 1, 1);
         public AnimationCurve TargetScaleY = AnimationCurve.Linear(0, 1, 1, 1);
         public Vector2 EmissionOffset;
+        [Tooltip("Keeps the lower edge of caster-anchored cast sprites clear of the monster's visible head.")]
+        public bool AnchorCasterSpritesAboveMonster;
+        [Min(0f)] public float CasterTopGap = 32f;
         public SpriteTrack[] Sprites = Array.Empty<SpriteTrack>();
         public ParticleTrack[] Particles = Array.Empty<ParticleTrack>();
         [Tooltip("Contact effects use procedural particle materials instead of animated impact sheets.")]
@@ -102,12 +105,15 @@ namespace Aevareth.UI
         private float _previousTime = -1;
         private Vector2 _strikeDelta, _pivotToCenter;
         private float _facing;
+        private float _casterTopFromHitPoint;
 
-        public void ConfigureCasterMotion(Vector2 strikeDelta, Vector2 pivotToCenter, bool enemyCaster)
+        public void ConfigureCasterMotion(Vector2 strikeDelta, Vector2 pivotToCenter,
+            bool enemyCaster, float casterTopFromHitPoint = 0f)
         {
             _strikeDelta = strikeDelta;
             _pivotToCenter = pivotToCenter;
             _facing = enemyCaster ? -1 : 1;
+            _casterTopFromHitPoint = Mathf.Max(0f, casterTopFromHitPoint);
         }
 
         public Vector2 ProjectilePoint(Vector2 from, Vector2 to, float time, float release, float contact)
@@ -153,6 +159,13 @@ namespace Aevareth.UI
                 frame = track.Loop ? frame % track.Frames.Length : Mathf.Min(frame, track.Frames.Length - 1);
                 track.Image.sprite = track.Frames[frame];
                 Vector2 offset = track.Offset + track.Travel * age;
+                if (AnchorCasterSpritesAboveMonster && track.Anchor == Anchor.Caster)
+                {
+                    float halfHeight = track.Size.y * _rect.rect.height / 1920f * .5f *
+                        Mathf.Max(1f, track.Scale != null ? track.Scale.Evaluate(age) : 1f);
+                    offset.y = Mathf.Max(offset.y, _casterTopFromHitPoint +
+                        Mathf.Max(0f, CasterTopGap) + halfHeight + 3f);
+                }
                 Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(offset.x * direction, offset.y);
                 var rect = track.Image.rectTransform;
                 rect.anchoredPosition = Local(point);
