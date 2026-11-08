@@ -24460,7 +24460,7 @@ GameObject:
   - component: {fileID: 177721790276754616}
   - component: {fileID: 837073196481441979}
   m_Layer: 5
-  m_Name: Root Aegis Front Shield
+  m_Name: Root Aegis Overhead Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29598,7 +29598,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 350, y: 430}
+  m_SizeDelta: {x: 175, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5754839514209968985
 CanvasRenderer:
@@ -40264,6 +40264,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   EmissionOffset: {x: 0, y: 0}
+  AnchorCasterSpritesAboveMonster: 1
+  CasterTopGap: 32
   Sprites:
   - Image: {fileID: 4424171550109080960}
     Suppressed: 1
@@ -40274,7 +40276,7 @@ MonoBehaviour:
     - {fileID: 1956112728, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -688453508, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 1
-    Offset: {x: 0, y: -65}
+    Offset: {x: 0, y: 420}
     Travel: {x: 0, y: 0}
     Size: {x: 610, y: 420}
     Start: 0.152
@@ -40463,9 +40465,9 @@ MonoBehaviour:
     - {fileID: 971182960, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 0
-    Offset: {x: 0, y: 220}
+    Offset: {x: 0, y: 420}
     Travel: {x: 0, y: 0}
-    Size: {x: 350, y: 430}
+    Size: {x: 225, y: 270}
     Start: 0.152
     End: 0.72
     FramesPerSecond: 5.6
@@ -40627,7 +40629,7 @@ MonoBehaviour:
     Frames:
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 1
-    Offset: {x: 0, y: 220}
+    Offset: {x: 0, y: 420}
     Travel: {x: 0, y: 0}
     Size: {x: 350, y: 430}
     Start: 0.72
@@ -40830,7 +40832,7 @@ MonoBehaviour:
     - {fileID: 971182960, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 1
-    Offset: {x: 2, y: -4}
+    Offset: {x: 0, y: 420}
     Travel: {x: 0, y: 0}
     Size: {x: 647.89996, y: 616.55}
     Start: 0.468
@@ -41021,7 +41023,7 @@ MonoBehaviour:
     Frames:
     - {fileID: 9027134516013434627, guid: ee6e6d7a6a3774849bbf5779062d6b8b, type: 3}
     Anchor: 1
-    Offset: {x: 0, y: -180}
+    Offset: {x: 0, y: 420}
     Travel: {x: 0, y: 0}
     Size: {x: 590, y: 150}
     Start: 0.3042
@@ -41221,7 +41223,7 @@ MonoBehaviour:
     Frames:
     - {fileID: 921814317744349580, guid: ee6e6d7a6a3774849bbf5779062d6b8b, type: 3}
     Anchor: 1
-    Offset: {x: 165, y: 75}
+    Offset: {x: 0, y: 420}
     Travel: {x: 0, y: 0}
     Size: {x: 125, y: 125}
     Start: 0.72
@@ -46971,8 +46973,8 @@ MonoBehaviour:
     - {fileID: 1832686451, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -35750833, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -361007844, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
-    Position: {x: 0, y: 220}
-    Size: {x: 350, y: 430}
+    Position: {x: 0, y: 420}
+    Size: {x: 175, y: 225}
     MinimumHits: 0
     FramesPerSecond: 5
     Phase: 0
@@ -46991,7 +46993,7 @@ MonoBehaviour:
   - {fileID: 1618407503, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   HitFrameCount: 2
   ReactionTravel: {x: 9, y: 0}
-  ReactionOrigin: {x: 0, y: 220}
+  ReactionOrigin: {x: 0, y: 420}
   ExitTravel: {x: 0, y: -20}
   ExitStartFrame: 2
   ReactionDuration: 0.36
@@ -47000,6 +47002,8 @@ MonoBehaviour:
   ExitCue: {fileID: 8300000, guid: d0a3ea74d751ab64bbcdb343a55d4c24, type: 3}
   Volume: 0.35
   ReferenceHeight: 400
+  FollowMonsterHead: 1
+  HeadGap: 32
 --- !u!82 &5049792515993247305
 AudioSource:
   m_ObjectHideFlags: 0
