@@ -15,11 +15,14 @@ ELEMENTS = (
     ("Grass", 0), ("Water", 1), ("Fire", 2), ("Air", 3), ("Electric", 4),
     ("Ice", 5), ("Light", 6), ("Dark", 7), ("Poison", 8), ("Psychic", 9),
 )
-DEMOS = (
-    ("grass-leaf-dart", "Grass"), ("grass-vine-lash", "Grass"),
-    ("grass-grove-focus", "Grass"), ("grass-root-aegis", "Grass"),
-    ("grass-thornbind", "Grass"), ("grass-verdant-surge", "Grass"),
-    ("grass-seed-lance", "Grass"), ("water-pressure-needle", "Water"),
+# Only Vine Lash uses this legacy prototype's exact preset binding.
+# Other seven completed skills have distinct authoring layouts; inspect
+# their real sprite/audio bindings with Unity's eight-skill baseline audit.
+DEMOS = (("grass-vine-lash", "Grass"),)
+PRODUCTION_IDS = (
+    "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus",
+    "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
+    "grass-seed-lance", "water-pressure-needle",
 )
 
 
@@ -80,17 +83,24 @@ def check() -> None:
     used = set(palettes.values())
     require(passive_guid not in used, "Passive prefab reuses an elemental preset GUID")
     used.add(passive_guid)
-    for skill_id, name in DEMOS:
+    finished = {path.stem for path in SKILLS.glob("*.prefab")
+                if path.stem != "ElectricPassiveIndicator"}
+    require(finished == set(PRODUCTION_IDS),
+            "The skill prefab directory must contain exactly the eight finished skills.")
+    for skill_id in PRODUCTION_IDS:
         asset = SKILLS / f"{skill_id}.prefab"
-        content = read(asset)
         identifier = guid_for(asset)
         require(identifier not in used, f"{asset}: duplicate GUID")
         used.add(identifier)
+
+    for skill_id, name in DEMOS:
+        asset = SKILLS / f"{skill_id}.prefab"
+        content = read(asset)
         binding = f"  ElementPreset: {{fileID: 11400000, guid: {palettes[name]}, type: 2}}"
         require(binding in content, f"{asset}: incorrect elemental preset binding")
         require("SkillAuthoredSequence" in content,
                 f"{asset}: missing authored sequence")
-    print("PASS: 10 reusable presets, the passive indicator, and 8 completed cinematic prefabs.")
+    print("PASS: 10 reusable presets, 8 canonical skill prefabs, and the retained Vine Lash cinematic prototype.")
 
 
 if __name__ == "__main__":
