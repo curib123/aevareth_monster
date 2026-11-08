@@ -55,11 +55,11 @@ namespace Aevareth.Editor
                 var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
                 if(status==null)throw new InvalidOperationException("Preserve the existing Root Aegis status template.");
                 var art=status.gameObject.AddComponent<SkillPersistentArtwork>();
-                art.FollowMonsterHead=true; art.HeadGap=32f;
+                art.FollowMonsterHead=true; art.HeadGap=12f;
                 var image=Track(status.gameObject,"Root Aegis Overhead Shield",frames.Skip(8).Take(4).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(175,225),Vector2.zero,5,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
                 art.Loops=new[]{FrontShieldLoop(image,frames.Skip(8).Take(4).ToArray())};
                 art.Reaction=Track(status.gameObject,"Splinter and retract",frames.Skip(12).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(175,225),Vector2.zero,6,false,false,Curve(0,1,1,1),Curve(0,1,1,0)).Image;
-                art.ReactionFrames=frames.Skip(12).ToArray(); art.HitFrameCount=2; art.ReactionOrigin=new Vector2(0,420); art.ReactionTravel=new Vector2(9,0); art.ExitTravel=new Vector2(0,-20); art.ExitStartFrame=2; art.ReactionDuration=.36f;
+                art.ReactionFrames=frames.Skip(12).ToArray(); art.HitFrameCount=2; art.ReactionOrigin=Vector2.zero; art.ReactionTravel=new Vector2(9,0); art.ExitTravel=new Vector2(0,-20); art.ExitStartFrame=2; art.ReactionDuration=.36f;
                 art.Voice=status.gameObject.AddComponent<AudioSource>(); art.Voice.playOnAwake=false; art.Voice.spatialBlend=0; art.Voice.loop=false;
                 art.HitCue=Cue("status-hit"); art.ExitCue=Cue("status-exit");
                 status.ConfigureArtwork(art); art.Stop(); status.gameObject.SetActive(false);
@@ -117,8 +117,8 @@ namespace Aevareth.Editor
                 surface.preserveAspect=true;
                 surface.raycastTarget=false;
                 art.Loops=new[]{FrontShieldLoop(surface,frames.Skip(8).Take(4).ToArray())};
-                art.FollowMonsterHead=true; art.HeadGap=32f;
-                art.ReactionOrigin=new Vector2(0,420);
+                art.FollowMonsterHead=true; art.HeadGap=12f;
+                art.ReactionOrigin=Vector2.zero;
                 art.ReactionFrames=frames.Skip(12).ToArray();
                 art.HitFrameCount=2;
                 art.ReactionTravel=new Vector2(9,0);
@@ -141,7 +141,7 @@ namespace Aevareth.Editor
         private static void ConfigureCastShield(SkillAuthoredSequence score,Sprite[] frames)
         {
             score.AnchorCasterSpritesAboveMonster=true;
-            score.CasterTopGap=32f;
+            score.CasterTopGap=12f;
             // The provided atlas has eight formation frames, four active loop frames,
             // two absorbed-hit frames and two final-discharge frames. Show the
             // formation ABOVE the caster, not at the enemy's target anchor.
@@ -155,12 +155,12 @@ namespace Aevareth.Editor
                     track.Image.sprite=frames[0];
                     track.Anchor=SkillAuthoredSequence.Anchor.Caster;
                     track.Start=.152f;track.End=.72f;track.EndAtContact=true;
-                    track.Offset=new Vector2(0,420);track.Size=new Vector2(225,270);
+                    track.Offset=Vector2.zero;track.Size=new Vector2(225,270);
                     track.FramesPerSecond=5.6f;track.Loop=false;
                     track.Scale=Curve(0,1,1,1);
                     track.Opacity=Curve(0,1,1,1);
                 }
-                else { track.Suppressed=true; track.Offset=new Vector2(0,420); }
+                else { track.Suppressed=true; track.Offset=Vector2.zero; }
             }
             // The atlas already paints its arcs, leaf motes and contact light.
             // Legacy particle impacts used the TARGET anchor and wrongly exploded
@@ -173,7 +173,7 @@ namespace Aevareth.Editor
         private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite[] frames)
             => new SkillPersistentArtwork.LoopTrack
             {
-                Image=image,Frames=frames,Position=new Vector2(0,420),
+                Image=image,Frames=frames,Position=Vector2.zero,
                 Size=new Vector2(175,225),MinimumHits=0,FramesPerSecond=5,
                 Bob=1,Sway=0,Opacity=.96f,ScalePulse=.018f,OpacityPulse=.07f,
                 CycleSeconds=.8f
@@ -185,9 +185,9 @@ namespace Aevareth.Editor
             var status=owner.GetComponentInChildren<SkillStatusPresentation>(true);
             if(owner.AuthoredSequence==null || status?.Artwork==null || status.Artwork.Loops.Length!=1 ||
                 status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Length!=4 || t.Frames.Any(f=>f==null) ||
-                    t.Sway!=0 || t.ScalePulse<=0 || Mathf.Abs(t.Position.x)>.01f || t.Position.y<390) ||
+                    t.Sway!=0 || t.ScalePulse<=0 || t.Position.sqrMagnitude>.01f) ||
                 status.Artwork.HitFrameCount!=2 || status.Artwork.ReactionFrames.Length!=4 ||
-                !status.Artwork.FollowMonsterHead || status.Artwork.HeadGap<20 ||
+                !status.Artwork.FollowMonsterHead || status.Artwork.HeadGap<8 || status.Artwork.HeadGap>18 ||
                 !owner.AuthoredSequence.AnchorCasterSpritesAboveMonster ||
                 owner.AuthoredSequence.Sprites.Count(t=>!t.Suppressed)!=1 ||
                 owner.AuthoredSequence.Sprites.Single(t=>!t.Suppressed).Frames.Length!=8 ||

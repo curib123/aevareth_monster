@@ -39,7 +39,7 @@ namespace Aevareth.UI
         public float ReferenceHeight = 400;
         [Tooltip("Position this artwork entirely above the monster silhouette, rather than over its body.")]
         public bool FollowMonsterHead;
-        [Min(0f)] public float HeadGap = 32f;
+        [Min(0f)] public float HeadGap = 12f;
         private float _visibleTop;
         private int _hits, _reactingHit;
         private float _hitAt = float.NegativeInfinity, _scale = 1, _direction = 1;
@@ -56,14 +56,15 @@ namespace Aevareth.UI
             _visibleTop = visibleTop;
         }
 
-        // Head-anchored visuals retain their editor-authored horizontal offsets.
-        // The lower edge remains above the silhouette even when monster stages grow.
+        // Place head-anchored effects directly above the visible silhouette.
+        // Do not take the maximum of the authored Y and the head: that makes
+        // smaller monsters' shields hover far too high above their heads.
         private Vector2 DisplayPosition(Vector2 authored, Vector2 size)
         {
             Vector2 position = authored * _scale;
             if (FollowMonsterHead)
-                position.y = Mathf.Max(position.y,
-                    _visibleTop + Mathf.Max(0f, HeadGap) * _scale + size.y * _scale * .5f + 3f);
+                position.y = _visibleTop + Mathf.Max(0f, HeadGap) * _scale +
+                    size.y * _scale * .5f + 3f;
             return position;
         }
         public void React()
