@@ -18,27 +18,14 @@ MonoBehaviour:
     halo, associated with the light realm.
   Element: 6
   SkillProgression:
-  - light-dawn-strike
-  - light-prismatic-needle
-  - light-halo-shield
-  - electric-grounding-ward
-  - electric-battery-bite
-  - light-revealing-ray
-  - light-radiant-ray
-  - light-dazzle
-  - electric-circuit-guard
-  - electric-arc-needle
-  - light-dawn-renewal
-  - electric-static-barrier
-  - electric-thunder-claw
-  - light-beacon-focus
-  - electric-overcharge
-  - light-sunward-guard
-  - light-purifying-halo
-  - electric-ion-corrosion
-  - electric-thunderbreak
-  - light-daybreak-judgment
-  - light-solar-chorus
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
   Back: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
   EvolutionFront:

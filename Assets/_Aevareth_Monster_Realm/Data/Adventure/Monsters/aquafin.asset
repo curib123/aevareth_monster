@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Aquafins play in clear shallows and follow the turning tide, their bright fins glimmering beneath the water."
   Element: 1
   SkillProgression:
-  - water-bubble-shot
   - water-pressure-needle
-  - ice-crystal-focus
-  - ice-rime-leech
-  - ice-glacier-fang
-  - water-purifying-tide
-  - water-leeching-current
-  - ice-rime-guard
-  - water-undertow
-  - water-aqua-wall
-  - ice-cold-snap
-  - water-tidal-wave
-  - ice-permafrost-lance
-  - ice-frost-shard
-  - water-tide-focus
-  - ice-glacial-rupture
-  - water-aqua-slash
-  - ice-brittle-armor
-  - water-eroding-rain
-  - water-deepwater-guard
-  - water-abyssal-rupture
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
   Front: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   Back: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   EvolutionFront:
