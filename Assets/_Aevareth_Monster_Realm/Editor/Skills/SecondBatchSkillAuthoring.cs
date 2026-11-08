@@ -24,6 +24,7 @@ namespace Aevareth.Editor
         private const string AudioRoot = Root + "Audio/Skills/SecondBatch/";
         private const string AtlasRoot = Root + "Art/VFX/SecondBatch/";
         private const string Label = "aevareth-skill-batch-02";
+        private const string PolishLabel = "aevareth-skill-batch-02-cinematic-polish-v1";
         public static readonly string[] SkillIds =
         {
             "grass-bramble-feast", "grass-earthguard", "grass-cleansing-grove",
@@ -318,7 +319,8 @@ namespace Aevareth.Editor
                     false,false,Curve(0,.55f,.8f,1,1,1.04f),
                     Curve(0,0,.16f,.82f,.9f,1,1,.94f)),
                 Track(root,"Atlas - growing power",frames.Skip(4).Take(4).ToArray(),
-                    self?caster:skill.Kind==SkillKind.Ranged?projectile:target,
+                    self || skill.Kind==SkillKind.Direct ? caster :
+                        skill.Kind==SkillKind.Ranged?projectile:target,
                     spec.Release,spec.Contact,castSize,
                     skill.Kind==SkillKind.Debuff?new Vector2(0,155):Vector2.zero,
                     4f/Mathf.Max(.1f,(spec.Contact-spec.Release)*spec.Duration),
@@ -336,6 +338,7 @@ namespace Aevareth.Editor
             };
             if(SkillStatusPresentation.Supports(skill))
                 InstallStatusAtlas(root,skill,frames,owner);
+            Polish(root,spec);
             score.ResetEffect();
         }
 
@@ -385,6 +388,193 @@ namespace Aevareth.Editor
             art.Voice.playOnAwake=false;art.Voice.loop=false;art.Voice.spatialBlend=0;
             art.HitCue=owner.Cue(3);art.ExitCue=owner.RecoveryCue;
             status.ConfigureArtwork(art);art.Stop();status.gameObject.SetActive(false);
+        }
+
+        [MenuItem("Tools/Aevareth/Skills/Polish Next Eight Skill Animations")]
+        public static void PolishExisting()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession:true);
+            // Validate the complete batch before editing the first canonical prefab.
+            foreach(var spec in Scores)
+            {
+                Validate(spec);
+                var asset=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab(spec.Id));
+                if(asset==null || !AssetDatabase.GetLabels(asset).Contains(Label))
+                    throw new InvalidOperationException(
+                        "Import Batch 02 Animation ZIP first: "+spec.Id);
+            }
+            int polished=0;
+            foreach(var spec in Scores)
+            {
+                var asset=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab(spec.Id));
+                if(AssetDatabase.GetLabels(asset).Contains(PolishLabel))continue;
+                var root=PrefabUtility.LoadPrefabContents(Prefab(spec.Id));
+                try
+                {
+                    Polish(root,spec);
+                    if(PrefabUtility.SaveAsPrefabAsset(root,Prefab(spec.Id))==null)
+                        throw new InvalidOperationException("Cannot save polished skill "+spec.Id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+                asset=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab(spec.Id));
+                AssetDatabase.SetLabels(asset,AssetDatabase.GetLabels(asset)
+                    .Concat(new[]{PolishLabel}).Distinct().ToArray());
+                polished++;
+                Validate(spec);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_BATCH_02_POLISH: "+polished+
+                " prefabs updated; eight original skills and gameplay data untouched.");
+        }
+
+        /// <summary>
+        /// Idempotent animation-only polish; safe for initial atlas import and
+        /// explicit reauthoring. Preserves gameplay rules and sprite references.
+        /// </summary>
+        private static void Polish(GameObject root,Score spec)
+        {
+            var owner=root.GetComponent<BattleSkillPresentation>();
+            var score=owner.AuthoredSequence;
+            var skill=BattleSkills.Find(spec.Id);
+            if(score==null || skill==null || score.Sprites.Length!=4 ||
+                score.Sprites.Any(track=>track.Image==null || track.Frames.Length!=4))
+                throw new InvalidOperationException("Missing Batch 02 atlas bindings: "+spec.Id);
+
+            bool support=skill.Kind==SkillKind.Shield || skill.Kind==SkillKind.Buff;
+            bool direct=skill.Kind==SkillKind.Direct;
+            bool debuff=skill.Kind==SkillKind.Debuff;
+            bool ultimate=spec.Style==4;
+            float release=spec.Release,contact=spec.Contact;
+            float[] starts={.045f,release-.03f,contact-.012f,.855f};
+            float[] ends={release+.035f,contact+.024f,.885f,.995f};
+            var phases=score.Sprites;
+            for(int i=0;i<4;i++)
+            {
+                var track=phases[i];
+                track.Start=starts[i];track.End=ends[i];
+                track.FramesPerSecond=4f/(Mathf.Max(.08f,ends[i]-starts[i])*spec.Duration);
+                track.Loop=false;track.Suppressed=false;track.EndAtContact=false;
+                track.Image.raycastTarget=false;
+                track.Image.preserveAspect=true;
+                track.Image.color=Color.white; // preserve the original painted palette
+                track.Scale=i==0 ? Curve(0,.58f,.22f,.78f,.72f,1,1,1.03f):
+                    i==1 ? Curve(0,.88f,.24f,1.02f,.75f,1.07f,1,1.10f):
+                    i==2 ? Curve(0,.78f,.17f,1.045f,.65f,1.015f,1,1.075f):
+                    Curve(0,1.07f,.35f,1.0f,1,.78f);
+                track.Opacity=i==0?Curve(0,0,.16f,.96f,.80f,.92f,1,0):
+                    i==1?Curve(0,0,.14f,.96f,.83f,1,1,0):
+                    i==2?Curve(0,0,.14f,1,.82f,.92f,1,0):
+                    Curve(0,0,.19f,.86f,.55f,.68f,1,0);
+                // Keep floating status artwork close to the head. Do not offset
+                // every frame upward and inadvertently reintroduce old gap bugs.
+                track.Travel=support?Vector2.zero:i==0?
+                    new Vector2(0,10):i==2?
+                    new Vector2(0,ultimate?20:9):
+                    i==3?new Vector2(0,8):Vector2.zero;
+            }
+            phases[1].Anchor=support || direct ? SkillAuthoredSequence.Anchor.Caster :
+                debuff ? SkillAuthoredSequence.Anchor.Target :
+                SkillAuthoredSequence.Anchor.Projectile;
+            score.AnchorCasterSpritesAboveMonster=support;
+            score.CasterTopGap=12f;
+            score.ProjectileProgress=new AnimationCurve(
+                new Keyframe(0f,0f,0f,0f),
+                new Keyframe(.23f,.075f,.40f,.40f),
+                new Keyframe(.74f,.79f,1.32f,1.32f),
+                new Keyframe(1f,1f,0f,0f));
+            score.ProjectileArc=ultimate?55f:spec.Style==3?36f:0f;
+            score.TargetRecoil=skill.DealsDamage?
+                Curve(0,0,contact-.001f,0,contact,ultimate?44f:direct?27f:19f,
+                    contact+.055f,ultimate?18f:7f,.87f,0,1,0):
+                Curve(0,0,1,0);
+            score.TargetLift=skill.DealsDamage?
+                Curve(0,0,contact-.001f,0,contact,ultimate?15f:8f,
+                    contact+.10f,3f,.88f,0,1,0):Curve(0,0,1,0);
+            score.TargetLean=skill.DealsDamage?
+                Curve(0,0,contact-.001f,0,contact,ultimate?-5f:-3f,
+                    contact+.09f,1f,.88f,0,1,0):Curve(0,0,1,0);
+            score.TargetScaleX=skill.DealsDamage?
+                Curve(0,1,contact-.001f,1,contact,1.055f,
+                    contact+.07f,.985f,.89f,1,1,1):Curve(0,1,1,1);
+            score.TargetScaleY=skill.DealsDamage?
+                Curve(0,1,contact-.001f,1,contact,.955f,
+                    contact+.07f,1.012f,.89f,1,1,1):Curve(0,1,1,1);
+            score.CameraShake=skill.DealsDamage?
+                Curve(0,0,contact-.001f,0,contact,ultimate?5.5f:direct?3.3f:2f,
+                    contact+.07f,1f,.88f,0,1,0):Curve(0,0,1,0);
+            score.CameraZoom=Curve(0,1,release*.55f,1.015f,release,1.035f,
+                contact,support?1.045f:ultimate?1.105f:1.07f,
+                .89f,1.015f,1,1);
+            score.CameraPanX=Curve(0,0,release,8,contact,
+                support?5:ultimate?-14:-9,.89f,0,1,0);
+            score.CameraPanY=Curve(0,0,release,support?-12:-8,
+                contact,support?-12:5,.89f,0,1,0);
+            score.CameraTilt=skill.DealsDamage?
+                Curve(0,0,release,-.25f,contact,.40f,.88f,0,1,0):
+                Curve(0,0,1,0);
+            if(direct)
+            {
+                // Direct strikes accelerate toward their target only at release;
+                // the charge artwork stays with the attacking monster.
+                score.CasterAdvance=Curve(0,0,release*.6f,-.05f,release,-.095f,
+                    contact-.06f,.35f,contact,.90f,.83f,.12f,1,0);
+                score.CasterLean=Curve(0,0,release,-8,contact-.055f,10,
+                    contact,6,.85f,-1,1,0);
+            }
+            if(score.Particles.Length==2 && score.ImpactParticles.Length==1)
+            {
+                score.Particles[1].Anchor=direct?
+                    SkillAuthoredSequence.Anchor.Caster:
+                    debuff?SkillAuthoredSequence.Anchor.Target:
+                    support?SkillAuthoredSequence.Anchor.Caster:
+                    SkillAuthoredSequence.Anchor.Projectile;
+                for(int i=0;i<score.Particles.Length+score.ImpactParticles.Length;i++)
+                {
+                    var track=i<score.Particles.Length?
+                        score.Particles[i]:score.ImpactParticles[0];
+                    if(track.System==null)continue;
+                    var main=track.System.main;
+                    main.maxParticles=i==2?16:12;
+                    main.startSize=new ParticleSystem.MinMaxCurve(
+                        i==2?9f:6f,ultimate&&i==2?22f:16f);
+                    main.startLifetime=new ParticleSystem.MinMaxCurve(
+                        i==2?.16f:.20f,i==2?.38f:.48f);
+                    var shape=track.System.shape;
+                    shape.radius=i==0?32f:i==2?9f:18f;
+                    var size=track.System.sizeOverLifetime;
+                    size.enabled=true;
+                    size.size=new ParticleSystem.MinMaxCurve(1f,
+                        Curve(0,.60f,.2f,1f,.7f,.66f,1,0));
+                    var renderer=track.System.GetComponent<ParticleSystemRenderer>();
+                    if(renderer!=null)renderer.maxParticleSize=.09f;
+                }
+                score.ImpactParticles[0].Essential=true;
+                score.ImpactParticles[0].Impact=true;
+                score.ImpactParticles[0].SuppressWhenBlocked=skill.DealsDamage;
+            }
+            if(SkillStatusPresentation.Supports(skill))
+            {
+                var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
+                if(status?.Artwork==null)
+                    throw new InvalidOperationException("Missing Batch 02 status artwork: "+spec.Id);
+                var art=status.Artwork;
+                art.FollowMonsterHead=true;art.HeadGap=12f;
+                art.HideLoopDuringReaction=true;
+                art.HitFrameCount=2;art.ExitStartFrame=2;
+                art.ReactionDuration=.29f;
+                art.ReactionTravel=new Vector2(3,3);
+                art.ExitTravel=new Vector2(0,9);
+                foreach(var loop in art.Loops)
+                {
+                    loop.MinimumHits=1;
+                    loop.Bob=.75f;loop.Sway=0;
+                    loop.FramesPerSecond=support?7f:6f;
+                    loop.ScalePulse=.012f;loop.OpacityPulse=.04f;
+                    loop.Opacity=.95f;
+                }
+            }
+            score.ResetEffect();
         }
 
         private static SkillAuthoredSequence.SpriteTrack Layer(GameObject root,string name,Sprite sprite,
