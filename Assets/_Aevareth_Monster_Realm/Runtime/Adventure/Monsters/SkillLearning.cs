@@ -11,6 +11,15 @@ namespace Aevareth.Adventure
         public static IReadOnlyList<BattleSkill> Progression(MonsterDefinition monster)
         {
             var skills = new List<BattleSkill>();
+#if AEVARETH_ANDROID_CHEAT_TEST
+            // Test APK only: every monster can learn every implemented skill,
+            // including Lightning Strike, without modifying any production asset.
+            if (monster == null) return skills.AsReadOnly();
+            skills.AddRange(BattleSkills.All);
+            var extra = BattleSkills.Find("electric-lightning-strike");
+            if (extra != null) skills.Add(extra);
+            return skills.AsReadOnly();
+#endif
             if (monster?.SkillProgression == null) return skills.AsReadOnly();
             for (int i = 0; i < Math.Min(monster.SkillProgression.Length, MaximumAutomaticSkills); i++)
             {
@@ -38,6 +47,10 @@ namespace Aevareth.Adventure
         // Zero means this skill does not belong to the monster's authored progression.
         public static int UnlockLevel(MonsterDefinition monster, BattleSkill skill)
         {
+#if AEVARETH_ANDROID_CHEAT_TEST
+            if (monster != null && skill != null && BattleSkills.Find(skill.Id) == skill)
+                return 1; // All moves unlocked in the test-only APK.
+#endif
             if (monster?.SkillProgression == null || skill == null || BattleSkills.Find(skill.Id) != skill) return 0;
 #if UNITY_EDITOR
             if (BattleSkills.LightningStrikeTestSession &&
