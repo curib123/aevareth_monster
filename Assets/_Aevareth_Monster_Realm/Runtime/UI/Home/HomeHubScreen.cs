@@ -55,6 +55,9 @@ namespace Aevareth.UI
         private void OnEnable()
         {
             if (_heroSleepZzz != null) _heroZzzPosition = _heroSleepZzz.rectTransform.anchoredPosition;
+            // Hide the obsolete authored Home page heading until the scene is rebuilt.
+            if (_eyebrow != null && _eyebrow.TryGetComponent(out Text heading) && heading.text == "Home")
+                _eyebrow.gameObject.SetActive(false);
             Bind();
             SetTab(false, false);
             ApplyLayout();
