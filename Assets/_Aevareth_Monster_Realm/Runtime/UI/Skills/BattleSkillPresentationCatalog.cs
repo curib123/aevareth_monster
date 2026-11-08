@@ -28,7 +28,10 @@ namespace Aevareth.UI
 #if AEVARETH_ANDROID_CHEAT_TEST
             if (Aevareth.Adventure.BattleSkills.LightningStrikeTestSession &&
                 skillId == "electric-lightning-strike")
-                return Resources.Load<BattleSkillPresentation>("AevarethTestData/electric-lightning-strike");
+            {
+                var prefab = Resources.Load<GameObject>("AevarethTestData/electric-lightning-strike");
+                return prefab != null ? prefab.GetComponent<BattleSkillPresentation>() : null;
+            }
 #endif
             return null;
         }
