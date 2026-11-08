@@ -14,6 +14,33 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
         [Test]
+        public void BuffDebuffShieldTextHasDedicatedHudPositionAboveRetreatAndSwitch()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
+            try
+            {
+                var content=scene.GetRootGameObjects()
+                    .SelectMany(go=>go.GetComponentsInChildren<RectTransform>(true))
+                    .Single(rect=>rect.name=="Portrait Content");
+                var all=content.GetComponentsInChildren<RectTransform>(true);
+                var hud=all.Single(rect=>rect.name=="PlayerBattleStatus");
+                var retreat=all.Single(rect=>rect.name=="BattleRetreatButton");
+                var swap=all.Single(rect=>rect.name=="BattleSwitchButton");
+                float actionsTop=Mathf.Max(
+                    retreat.anchoredPosition.y+retreat.rect.height*.5f,
+                    swap.anchoredPosition.y+swap.rect.height*.5f);
+                Assert.That(hud.anchoredPosition.y-hud.rect.height*.5f,
+                    Is.GreaterThan(actionsTop),
+                    "Status text belongs above the Retreat and Switch icons.");
+                Assert.That(hud.anchoredPosition.x,Is.InRange(690f,865f),
+                    "The label should be beside the right-hand action controls.");
+                Assert.That(hud.GetComponent<Text>().raycastTarget,Is.False);
+                Assert.That(hud.GetComponent<Text>().alignment,Is.EqualTo(TextAnchor.MiddleRight));
+            }
+            finally {EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
         public void SavedSmallFightersAreVisiblyLargerThanThePreviousFraming()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
