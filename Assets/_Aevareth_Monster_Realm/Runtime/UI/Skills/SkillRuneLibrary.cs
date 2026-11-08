@@ -13,6 +13,12 @@ namespace Aevareth.UI
         {
             for (int i = 0; i < _ids.Length && i < _sprites.Length; i++)
                 if (string.Equals(_ids[i], skillId, StringComparison.Ordinal)) return _sprites[i];
+#if UNITY_EDITOR
+            if (Aevareth.Adventure.BattleSkills.LightningStrikeTestSession &&
+                skillId == "electric-lightning-strike")
+                return UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
+                    "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-lightning-strike.png");
+#endif
             return null;
         }
 
