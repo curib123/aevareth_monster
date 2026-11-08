@@ -22,6 +22,7 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string AudioRoot = Root + "Audio/Skills/SecondBatch/";
+        private const string AtlasRoot = Root + "Art/VFX/SecondBatch/";
         private const string Label = "aevareth-skill-batch-02";
         public static readonly string[] SkillIds =
         {
@@ -66,6 +67,8 @@ namespace Aevareth.Editor
                 if(owner.AuthoredSequence!=null &&
                     !AssetDatabase.GetLabels(owner.gameObject).Contains(Label))
                     throw new InvalidOperationException("Preserving existing custom animation: "+score.Id);
+                if(AssetDatabase.LoadAssetAtPath<Texture2D>(Atlas(score.Id))==null)
+                    throw new InvalidOperationException("Import the 16-frame Batch 02 ZIP before authoring: "+score.Id);
                 var preset=Preset(skill);
                 if(preset==null || preset.ParticleMaterial==null ||
                     preset.ChargeMask==null || preset.DeliveryMask==null ||
@@ -81,6 +84,21 @@ namespace Aevareth.Editor
                 var asset=AssetDatabase.LoadAssetAtPath<GameObject>(Prefab(score.Id));
                 if(AssetDatabase.GetLabels(asset).Contains(Label))
                 {
+                    // Upgrade the first draft's procedural masks to the new artist
+                    // supplied 16-frame atlas without replacing combat/prefab IDs.
+                    var prior=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab(score.Id));
+                    if(prior.AuthoredSequence==null || prior.AuthoredSequence.Sprites.Length!=4 ||
+                        !prior.AuthoredSequence.Sprites.All(t=>t.Frames.Length==4))
+                    {
+                        var existingRoot=PrefabUtility.LoadPrefabContents(Prefab(score.Id));
+                        try
+                        {
+                            InstallAtlas(existingRoot,score);
+                            if(PrefabUtility.SaveAsPrefabAsset(existingRoot,Prefab(score.Id))==null)
+                                throw new InvalidOperationException("Could not upgrade "+score.Id);
+                        }
+                        finally { PrefabUtility.UnloadPrefabContents(existingRoot); }
+                    }
                     Validate(score);
                     continue;
                 }
@@ -89,6 +107,7 @@ namespace Aevareth.Editor
                 try
                 {
                     Build(root,score,cues);
+                    InstallAtlas(root,score);
                     if(PrefabUtility.SaveAsPrefabAsset(root,Prefab(score.Id))==null)
                         throw new InvalidOperationException("Failed to save "+score.Id);
                 }
@@ -101,6 +120,7 @@ namespace Aevareth.Editor
             Debug.Log("AEVARETH_BATCH_02_AUTHORED: eight canonical prefabs, distinct cast scores, per-skill audio and head-anchored persistent status effects.");
         }
 
+        public static string Atlas(string id)=>AtlasRoot+id+".png";
         private static string Prefab(string id)=>Root+"Prefabs/Skills/"+id+".prefab";
         private static ElementalVfxPreset Preset(BattleSkill skill)=>
             AssetDatabase.LoadAssetAtPath<ElementalVfxPreset>(
@@ -256,6 +276,117 @@ namespace Aevareth.Editor
             score.ResetEffect();
         }
 
+        /// <summary>
+        /// Replace batch-02 procedural sample masks with the sixteen original
+        /// atlas frames. Existing particle and camera tracks remain Inspector-owned.
+        /// Reauthoring is permitted only on the batch-02 labeled prefabs.
+        /// </summary>
+        private static void InstallAtlas(GameObject root,Score spec)
+        {
+            var owner=root.GetComponent<BattleSkillPresentation>();
+            var score=owner.AuthoredSequence;
+            if(score==null)throw new InvalidOperationException("Author the sequence first: "+spec.Id);
+            var skill=BattleSkills.Find(spec.Id);
+            var frames=ImportFrames(Atlas(spec.Id),"b02-"+spec.Id);
+            if(frames.Length!=16 || frames.Any(frame=>frame==null))
+                throw new InvalidOperationException("Expected 16 frames for "+spec.Id);
+            foreach(var previous in score.Sprites)
+                if(previous!=null && previous.Image!=null)
+                    UnityEngine.Object.DestroyImmediate(previous.Image.gameObject);
+            bool self=skill.Kind==SkillKind.Shield || skill.Kind==SkillKind.Buff;
+            bool ultimate=spec.Style==4;
+            var caster=SkillAuthoredSequence.Anchor.Caster;
+            var target=SkillAuthoredSequence.Anchor.Target;
+            var projectile=SkillAuthoredSequence.Anchor.Projectile;
+            var receiver=self?caster:target;
+            Vector2 castSize= self?new Vector2(190,185):ultimate?
+                new Vector2(420,395):new Vector2(345,325);
+            Vector2 impactSize=ultimate?new Vector2(565,490):
+                self?new Vector2(205,198):new Vector2(410,370);
+            // The first 8 frames build energy, then contact peaks for 4
+            // frames and the final 4 dissipate. Buff/shield cast sprites use
+            // the same visible-head anchor as their persistent effect icons.
+            score.AnchorCasterSpritesAboveMonster=self;
+            score.CasterTopGap=12;
+            var initial=skill.Kind==SkillKind.Debuff?target:caster;
+            score.Sprites=new[]
+            {
+                Track(root,"Atlas - gather",frames.Take(4).ToArray(),initial,
+                    .045f,spec.Release,castSize,
+                    skill.Kind==SkillKind.Debuff?new Vector2(0,160):Vector2.zero,
+                    4f/Mathf.Max(.1f,(spec.Release-.045f)*spec.Duration),
+                    false,false,Curve(0,.55f,.8f,1,1,1.04f),
+                    Curve(0,0,.16f,.82f,.9f,1,1,.94f)),
+                Track(root,"Atlas - growing power",frames.Skip(4).Take(4).ToArray(),
+                    self?caster:skill.Kind==SkillKind.Ranged?projectile:target,
+                    spec.Release,spec.Contact,castSize,
+                    skill.Kind==SkillKind.Debuff?new Vector2(0,155):Vector2.zero,
+                    4f/Mathf.Max(.1f,(spec.Contact-spec.Release)*spec.Duration),
+                    false,false,Curve(0,.82f,.6f,1.04f,1,1.12f),Curve(0,.9f,1,1)),
+                Track(root,"Atlas - full activation",frames.Skip(8).Take(4).ToArray(),
+                    receiver,spec.Contact,.87f,impactSize,
+                    self?Vector2.zero:skill.Kind==SkillKind.Debuff?new Vector2(0,155):Vector2.zero,
+                    4f/Mathf.Max(.1f,(.87f-spec.Contact)*spec.Duration),
+                    false,false,Curve(0,.78f,.4f,1.04f,1,1.1f),Curve(0,1,.85f,1,1,.9f)),
+                Track(root,"Atlas - dissipating fragments",frames.Skip(12).Take(4).ToArray(),
+                    receiver,.87f,.995f,impactSize*.93f,
+                    self?Vector2.zero:skill.Kind==SkillKind.Debuff?new Vector2(0,155):Vector2.zero,
+                    4f/Mathf.Max(.1f,.125f*spec.Duration),false,false,
+                    Curve(0,1,1,.78f),Curve(0,.86f,.42f,.6f,1,0))
+            };
+            if(SkillStatusPresentation.Supports(skill))
+                InstallStatusAtlas(root,skill,frames,owner);
+            score.ResetEffect();
+        }
+
+        private static void InstallStatusAtlas(GameObject root,BattleSkill skill,
+            Sprite[] frames,BattleSkillPresentation owner)
+        {
+            var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
+            if(status==null)throw new InvalidOperationException("Missing persistent status prefab "+skill.Id);
+            if(status.Aura!=null)
+            {
+                var oldAura=status.Aura;
+                status.ConfigureAura(null);
+                UnityEngine.Object.DestroyImmediate(oldAura.gameObject);
+            }
+            var art=status.Artwork;
+            if(art!=null)
+            {
+                foreach(var loop in art.Loops)
+                    if(loop.Image!=null)UnityEngine.Object.DestroyImmediate(loop.Image.gameObject);
+                if(art.Reaction!=null)UnityEngine.Object.DestroyImmediate(art.Reaction.gameObject);
+            }
+            else art=status.gameObject.AddComponent<SkillPersistentArtwork>();
+            art.FollowMonsterHead=true;art.HeadGap=12f;
+            var active=frames.Skip(8).Take(4).ToArray();
+            Vector2 size=skill.Kind==SkillKind.Debuff?new Vector2(165,158):
+                skill.Kind==SkillKind.Shield?new Vector2(165,175):
+                new Vector2(155,155);
+            var icon=Track(status.gameObject,"Batch 02 overhead status",active,
+                SkillAuthoredSequence.Anchor.Caster,0,1,size,Vector2.zero,6,true,false,
+                Curve(0,1,1,1),Curve(0,1,1,1)).Image;
+            art.Loops=new[]{new SkillPersistentArtwork.LoopTrack
+            {
+                Image=icon,Frames=active,Position=Vector2.zero,Size=size,
+                MinimumHits=0,FramesPerSecond=6,Bob=1,Sway=0,
+                ScalePulse=.014f,OpacityPulse=.05f,Opacity=.96f,CycleSeconds=.75f
+            }};
+            art.Reaction=Track(status.gameObject,"Batch 02 consumed hit and exit",
+                frames.Skip(12).Take(4).ToArray(),
+                SkillAuthoredSequence.Anchor.Caster,0,1,size,Vector2.zero,9,
+                false,false,Curve(0,1,1,1),Curve(0,1,1,0)).Image;
+            art.ReactionFrames=frames.Skip(12).Take(4).ToArray();
+            art.ReactionOrigin=Vector2.zero;art.ReactionTravel=new Vector2(5,4);
+            art.ExitTravel=new Vector2(0,12);art.ExitStartFrame=2;
+            art.HitFrameCount=2;art.ReactionDuration=.34f;
+            if(art.Voice==null)
+                art.Voice=status.gameObject.AddComponent<AudioSource>();
+            art.Voice.playOnAwake=false;art.Voice.loop=false;art.Voice.spatialBlend=0;
+            art.HitCue=owner.Cue(3);art.ExitCue=owner.RecoveryCue;
+            status.ConfigureArtwork(art);art.Stop();status.gameObject.SetActive(false);
+        }
+
         private static SkillAuthoredSequence.SpriteTrack Layer(GameObject root,string name,Sprite sprite,
             SkillAuthoredSequence.Anchor anchor,float start,float end,Vector2 size,Vector2 offset,
             Color tint,float alpha,float rotation)
@@ -383,8 +514,9 @@ namespace Aevareth.Editor
             var sequence=owner!=null?owner.AuthoredSequence:null;
             if(owner==null || skill==null || owner.SkillId!=skill.Id ||
                 sequence==null || owner.Artwork==null ||
-                sequence.Sprites.Length<5 || sequence.Sprites.Any(t=>t.Image==null ||
-                    t.Frames.Length==0 || t.Frames.Any(f=>f==null)) ||
+                sequence.Sprites.Length!=4 || sequence.Sprites.Any(t=>t.Image==null ||
+                    t.Frames.Length!=4 || t.Frames.Any(f=>f==null)) ||
+                AssetDatabase.LoadAllAssetsAtPath(Atlas(spec.Id)).OfType<Sprite>().Count()!=16 ||
                 sequence.Particles.Length!=2 || sequence.ImpactParticles.Length!=1 ||
                 sequence.Particles.Any(t=>t.System==null) ||
                 !sequence.ImpactParticles[0].Essential ||

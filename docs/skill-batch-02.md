@@ -16,25 +16,46 @@ status counters, capture rules, and save IDs do not change.
 | Tide Focus | Buff | Three asynchronous tidal harmonics, persistent overhead ripples |
 | Aqua Wall | Shield | Rising wall sheets, compact floating protective crest |
 
-## How to materialize the editor-authored prefabs
+## Import all eight animated PNGs from one ZIP
 
-In a clean, idle Unity 6 Editor, with the shared Cinematic Foundation assets
-already present, select:
+Download `Aevareth_Skill_Batch_02_16Frame_Atlases.zip` from the ChatGPT
+conversation containing the sprite creation output. This ZIP contains
+eight transparent 1280 x 1280 RGBA PNGs, each cut into four columns and
+four rows (16 equal 320 x 320 frames). Individual names match the
+canonical skill IDs.
 
-**Tools > Aevareth > Skills > Author Next Eight Skill Cinematics**
+Pull the current `main` branch, open Unity 6 with no unsaved scenes,
+and use the **single Tools command**:
 
-This explicit action modifies only the existing skill prefabs in the table,
-using their original GUIDs, and generates original WAV phase cues under
-`Assets/_Aevareth_Monster_Realm/Audio/Skills/SecondBatch/`.
-It is repeat-safe: it validates already-labeled prefabs and refuses to overwrite
-existing unrecognized custom sequences. No import hook or Play Mode handler
-silently rewrites art.
+**Tools > Aevareth > Skills > Import Batch 02 Animation ZIP**
 
-All status visuals are authored above each monster's visible head, near the top
-(12-unit gap), through the shared SkillStatusController and SkillAuraPresentation.
-Only qualified combat hits reduce their counters; visual particles do not count.
+Choose the downloaded ZIP. The importer validates all eight files,
+preserves existing sprite .meta GUIDs, imports the PNGs, slices 16
+frames for each skill, and authors/upgrades the original eight canonical
+skill prefabs. This also creates five small, unique synthesized WAV
+cues per skill in `Audio/Skills/SecondBatch/`. The first eight fully
+authored skills are untouched.
 
-Run EditMode `SecondBatchSkillAssetTests`, then the related native battle
-PlayMode tests and Android device checks. Save/commit the generated Unity
-prefab, material, audio and .meta changes after those checks. The present code
-commit alone is not proof that those native tests have passed.
+Each four-track skill cast uses frames 0–3 for buildup, 4–7 for energy
+growth, 8–11 for activation or impact, and 12–15 for fade. Buff,
+debuff, and shield skills also loop frames 8–11 above the monster's
+visible head and react/exit using frames 12–15. Combat status
+durations remain based on qualifying hits; visual particles do not
+count as gameplay hits.
+
+The lower-level **Author Next Eight Skill Cinematics** command is
+still available but requires the atlases to have been imported first.
+
+The importer uses ASTC 6x6 compression for Android and preserves
+the game's fixed portrait layout. No import hooks, Play Mode entry
+logic, normal save files, or game-balance definitions are modified.
+
+Use **Tools > Aevareth > Testing > Install Next Eight Skill Cheat Data
+(Test Session Only)** in an isolated test session and run the
+`SecondBatchSkillAssetTests` EditMode suite before checking battle
+animations, FPS, and skill status lifetimes on Android.
+
+The committed importer source alone is not proof that native Unity
+compilation, prefab generation, EditMode, PlayMode, or Android-device
+tests have passed. The image assets are supplied separately as a ZIP
+because binary sprites aren't included in this GitHub source commit.
