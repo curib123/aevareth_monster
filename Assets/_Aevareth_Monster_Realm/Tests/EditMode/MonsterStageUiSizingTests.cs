@@ -103,6 +103,87 @@ namespace Aevareth.Tests.EditMode
             Assert.That(compact.y, Is.LessThanOrEqualTo(220f));
         }
 
+        [TestCase(150f, 128f)]
+        [TestCase(175f, 170f)]
+        [TestCase(400f, 380f)]
+        public void CodexAndWorldSelectionCardPortraitsAreLargerWithoutClipping(float width, float height)
+        {
+            var sizing = MonsterStageSizing.Load();
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
+            Assert.That(sizing, Is.Not.Null);
+            Assert.That(monster, Is.Not.Null);
+            Assert.That(sizing.IsValid(out string error), Is.True, error);
+            var bounds = new Rect(0f, 0f, 1f, 1f);
+            var maximum = new Vector2(width * .94f, height * .88f);
+            var first = monster.GetFrontForLevel(1);
+            var last = monster.GetFrontForLevel(80);
+            Assert.That(first, Is.Not.Null);
+            Assert.That(last, Is.Not.Null);
+
+            Vector2 oldFirst = sizing.FitSpriteSize(first, bounds, maximum, MonsterSizeContext.Card);
+            Vector2 newFirst = sizing.FitHeroSpriteSize(first, bounds, maximum, MonsterSizeContext.Card);
+            Assert.That(newFirst.magnitude, Is.GreaterThan(oldFirst.magnitude * 1.5f),
+                "The early monster must not remain tiny in World Selection and Codex.");
+            foreach (Sprite sprite in new[] { first, last })
+            {
+                Rect visible = sizing.VisibleBounds(sprite, bounds);
+                Vector2 actual = sizing.FitHeroSpriteSize(sprite, bounds, maximum, MonsterSizeContext.Card);
+                Assert.That(actual.x * visible.width, Is.LessThanOrEqualTo(maximum.x + .01f));
+                Assert.That(actual.y * visible.height, Is.LessThanOrEqualTo(maximum.y + .01f));
+            }
+
+            // A shorter evolution family must still show progressive visual growth.
+            foreach (var family in new[]
+            {
+                monster, AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                    "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/barkskip.asset")
+            })
+            {
+                Assert.That(family, Is.Not.Null);
+                float previous = 0f;
+                int count = family.EvolutionFront.Length;
+                for (int stage = 1; stage <= count; stage++)
+                {
+                    float relative = sizing.ForStage(family, stage) / sizing.MaximumScaleFor(family);
+                    float boost = sizing.HeroStageBoosts[Mathf.Min(stage - 1, sizing.HeroStageBoosts.Length - 1)];
+                    float fraction = Mathf.Min(relative * boost, Mathf.Lerp(.70f, 1f, relative));
+                    Assert.That(fraction, Is.GreaterThan(previous + .0001f),
+                        family.Id + " stage " + stage + " must remain larger than the previous form.");
+                    previous = fraction;
+                }
+            }
+        }
+
+        [Test]
+        public void EnlargedWorldSelectionSilhouettePreservesUndiscoveredTintAndPivot()
+        {
+            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
+            var sizing = MonsterStageSizing.Load();
+            var root = new GameObject("Guide portrait well", typeof(RectTransform));
+            var art = new GameObject("Monster silhouette", typeof(RectTransform),
+                typeof(CanvasRenderer), typeof(Image));
+            try
+            {
+                art.transform.SetParent(root.transform, false);
+                var image = art.GetComponent<Image>();
+                Sprite sprite = monster.GetFrontForLevel(1);
+                var visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
+                Vector2 maximum = new Vector2(150f, 128f);
+                Vector2 ground = new Vector2(80f, 12f);
+                MonsterSilhouetteLayout.FitHeroTinted(image, sprite, visible, ground,
+                    maximum, Color.black, MonsterSizeContext.Card);
+                Assert.That(image.enabled, Is.True);
+                Assert.That(image.color, Is.EqualTo(Color.black),
+                    "Undiscovered monsters must remain black silhouettes.");
+                Assert.That(image.rectTransform.pivot,
+                    Is.EqualTo(sizing.GroundContact(sprite, visible)));
+                Assert.That(image.rectTransform.sizeDelta,
+                    Is.EqualTo(sizing.FitHeroSpriteSize(sprite, visible, maximum, MonsterSizeContext.Card)));
+                Assert.That(image.rectTransform.localScale, Is.EqualTo(Vector3.one));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         [TestCase(true, false)]
         [TestCase(false, true)]
         public void ResponsiveCardFittingDoesNotToggleBoundGraphics(bool compact, bool grid)
