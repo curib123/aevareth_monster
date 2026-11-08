@@ -158,11 +158,12 @@ namespace Aevareth.Editor
                 }
                 else track.Suppressed=true;
             }
-            // The new sheet already paints its own motes and shielding arcs.
-            // Suppress the old chunky amber debris without touching combat impact
-            // systems or the authored layered audio.
+            // The atlas already paints its arcs, leaf motes and contact light.
+            // Legacy particle impacts used the TARGET anchor and wrongly exploded
+            // over the enemy when casting this defensive shield.
             foreach(var particles in score.Particles)
                 if(particles!=null)particles.Suppressed=true;
+            score.UseParticleImpacts=false;
         }
 
         private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite[] frames)
