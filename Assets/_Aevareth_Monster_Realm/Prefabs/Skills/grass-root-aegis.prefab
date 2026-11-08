@@ -40456,7 +40456,7 @@ MonoBehaviour:
     - {fileID: 971182960, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 0
-    Offset: {x: 150, y: 170}
+    Offset: {x: 0, y: 220}
     Travel: {x: 0, y: 0}
     Size: {x: 350, y: 430}
     Start: 0.152
@@ -40647,7 +40647,7 @@ MonoBehaviour:
     Frames:
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 1
-    Offset: {x: 150, y: 170}
+    Offset: {x: 0, y: 220}
     Travel: {x: 0, y: 0}
     Size: {x: 350, y: 430}
     Start: 0.72
@@ -46990,7 +46990,7 @@ MonoBehaviour:
     - {fileID: 1832686451, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -35750833, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -361007844, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
-    Position: {x: 150, y: 170}
+    Position: {x: 0, y: 220}
     Size: {x: 350, y: 430}
     MinimumHits: 0
     FramesPerSecond: 5
@@ -47010,7 +47010,7 @@ MonoBehaviour:
   - {fileID: 1618407503, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   HitFrameCount: 2
   ReactionTravel: {x: 9, y: 0}
-  ReactionOrigin: {x: 150, y: 170}
+  ReactionOrigin: {x: 0, y: 220}
   ExitTravel: {x: 0, y: -20}
   ExitStartFrame: 2
   ReactionDuration: 0.36
