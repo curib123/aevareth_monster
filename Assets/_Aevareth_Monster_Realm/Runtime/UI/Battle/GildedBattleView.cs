@@ -23,16 +23,17 @@ namespace Aevareth.UI
         private void OnEnable()=>Apply();
         public void Apply()
         {
+            // Monster identities already live in the HP panels. Keep the legacy
+            // narration caption hidden even when skill messages are refreshed.
+            if(_message!=null)_message.gameObject.SetActive(false);
+            if(_feedbackPlate!=null)_feedbackPlate.gameObject.SetActive(false);
+            if(_content!=null)
+            {
+                var legacy=_content.Find("Battle Message Panel");
+                if(legacy!=null)legacy.gameObject.SetActive(false);
+            }
             if(_content==null||_content.rect.width<=0)return;
             ApplyHealthPlates();
-            if(_feedbackPlate!=null)
-            {
-                _feedbackPlate.gameObject.SetActive(_message!=null&&!string.IsNullOrWhiteSpace(_message.text));
-                float width=_content.rect.width,height=_content.rect.height;
-                float scale=Mathf.Min(width,height*1080f/1760f)/1080f;
-                PortraitResponsiveLayout.Place(_feedbackPlate.rectTransform,width*.5f,584f*scale,984f*scale,48f*scale);
-            }
-            if(_message!=null){_message.gameObject.SetActive(!string.IsNullOrWhiteSpace(_message.text));_message.enabled=true;}
         }
         public void ApplyHealthPlates()
         {
