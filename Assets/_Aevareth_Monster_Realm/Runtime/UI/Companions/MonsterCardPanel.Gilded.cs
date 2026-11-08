@@ -85,12 +85,13 @@ namespace Aevareth.UI
                 {
                     Rect visible=new Rect(0,0,1,1);
                     for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
-                    // Codex cards still fit their smaller authored slots, but early
-                    // forms receive the same readability boost as full Monster View.
-                    MonsterSilhouetteLayout.FitHero(_portrait,_portrait.sprite,visible,
+                    // Use the full width of the Codex art well, leaving the
+                    // authored name bar clear below the silhouette's feet.
+                    // Readability boosts are capped by the remaining slot size.
+                    MonsterSilhouetteLayout.FitHeroTinted(_portrait,_portrait.sprite,visible,
                         new Vector2(size.x*.5f,size.y*_gridPortraitBottom),
-                        new Vector2(size.x*.86f,size.y*(.94f-_gridPortraitBottom)),MonsterSizeContext.Card);
-                    _portrait.color=_gildedDiscovered?Color.white:Color.black;
+                        new Vector2(size.x*.94f,size.y*(.98f-_gridPortraitBottom)),
+                        _gildedDiscovered?Color.white:Color.black,MonsterSizeContext.Card);
                 }
                 return;
             }
