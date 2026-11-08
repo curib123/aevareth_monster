@@ -16,7 +16,7 @@ unknown skills:
 | Aquafin (Water) | Pressure Needle; Bubble Shot; Aqua Slash; Aqua Wall |
 
 All three start at **level 100**, with full skill uses, and the temporary test
-save contains **100,000 coins**. Six of the Nature skills are covered by two
+save contains **100,000 coins**. All seven Nature skills are covered by two
 different companions, with a repeated Leaf Dart filling Barkskip's fourth
 slot; Pressure Needle is on the Water companion.
 
