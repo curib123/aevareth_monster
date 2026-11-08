@@ -163,8 +163,11 @@ namespace Aevareth.UI
             Vector2 to = self ? from : layout != null ? layout.HitPoint(target) : Center(target, null);
             Vector2 separation = to - from;
             float distance = separation.magnitude;
-            _strikeDelta = layout != null ? layout.DirectStrikeDisplacement(caster, target) :
-                separation.normalized * Mathf.Min(distance * 0.78f, Mathf.Max(0f, distance - 150f));
+            // Only a direct physical strike moves the monster across the battlefield.
+            // Ranged shooting casts keep the caster at home and animate their projectile instead.
+            _strikeDelta = skill.Kind != SkillKind.Direct ? Vector2.zero :
+                layout != null ? layout.DirectStrikeDisplacement(caster, target) :
+                separation.normalized * Mathf.Min(distance * .95f, Mathf.Max(0f, distance - 150f));
             _active.gameObject.SetActive(true);
             _active.BeginCast(_generation,critical);
             _active.BeginCinematicCaster(caster, enemyCaster);
