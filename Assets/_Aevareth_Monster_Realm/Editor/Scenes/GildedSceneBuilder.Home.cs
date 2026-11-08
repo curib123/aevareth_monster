@@ -23,7 +23,6 @@ namespace Aevareth.Editor
             foreach(var header in canvas.GetComponentsInChildren<CelestialHeader>(true))GildedChromeBuilder.Header(header);
             foreach(var dock in canvas.GetComponentsInChildren<CelestialNavigation>(true))GildedChromeBuilder.Dock(dock,dock.GetComponentInParent<MonsterCodexView>()!=null?2:0);
             var heading=Read<RectTransform>(hub,"_eyebrow");Hide(heading);
-            var divider=CreateImage("Gilded Home Divider",content,GildedArtBuilder.Sprite("Divider"));divider.preserveAspect=true;
             var plate=Read<RectTransform>(hub,"_nameplate");GildedArtBuilder.StyleSurface(plate.GetComponent<Image>());
             foreach(Transform child in plate.Cast<Transform>().Where(t=>t.name=="Surface"||t.name=="Hub Health Track").ToArray())Object.DestroyImmediate(child.gameObject);
             var monsterName=Read<Text>(home,"_starterName");GildedArtBuilder.Format(monsterName,47,true);SanctuaryUi.Region(monsterName.rectTransform,.06f,.51f,.94f,.94f);
@@ -64,7 +63,7 @@ namespace Aevareth.Editor
             var layout=Layout(canvas,safe,true,
                 (background,new Rect(0,0,941,1672)),(Read<RectTransform>(hub,"_header"),new Rect(0,0,941,152)),
                 (Read<RectTransform>(hub,"_dock"),new Rect(0,1504,941,168)),(heading,new Rect(130,172,681,70)),
-                (divider.rectTransform,new Rect(301,239,337,23)),(plate,new Rect(82,789,777,156)),
+                (plate,new Rect(82,789,777,156)),
                 (collection,new Rect(32,970,877,278)),(quest,new Rect(32,1264,877,105)),
                 (RectOf(continueButton),new Rect(32,1382,877,106)),(error,new Rect(54,1485,833,20)));
             Set(hub,"_gildedLayout",layout);
