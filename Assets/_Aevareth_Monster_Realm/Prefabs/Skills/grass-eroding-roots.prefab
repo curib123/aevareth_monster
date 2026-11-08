@@ -341,8 +341,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.65
-      minScalar: 0.25
+      scalar: 0.38
+      minScalar: 0.16
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -512,8 +512,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 32
-      minScalar: 14
+      scalar: 16
+      minScalar: 9
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -976,7 +976,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 4
+      value: 9
       mode: 0
       spread: 0
       speed:
@@ -1259,7 +1259,7 @@ ParticleSystem:
       repeatInterval: 0.01
       probability: 1
   SizeModule:
-    enabled: 0
+    enabled: 1
     curve:
       serializedVersion: 2
       minMaxState: 1
@@ -1270,22 +1270,40 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
+          value: 0.6
           inSlope: 0
-          outSlope: 1
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
-        - serializedVersion: 3
-          time: 1
-          value: 1
-          inSlope: 1
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.7
+          value: 0.66
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -5092,7 +5110,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.1
+  m_MaxParticleSize: 0.09
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -5614,8 +5632,17 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
+      time: 0.209
+      value: 1.015
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
       time: 0.38
-      value: 1.04
+      value: 1.035
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5624,7 +5651,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: 1.075
+      value: 1.07
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5632,8 +5659,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.88
-      value: 1.02
+      time: 0.89
+      value: 1.015
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5666,7 +5693,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.38
-      value: 10
+      value: 8
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5675,7 +5702,16 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: -14
+      value: -9
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.89
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5708,7 +5744,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.38
-      value: -14
+      value: -8
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5717,7 +5753,16 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: 9
+      value: 5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.89
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5750,7 +5795,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.38
-      value: -0.3
+      value: -0.25
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5759,7 +5804,16 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: 0.6
+      value: 0.4
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.88
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5801,7 +5855,16 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: 3
+      value: 2
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.76
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5842,19 +5905,19 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.25
-      value: 0.08
-      inSlope: 0
-      outSlope: 0
+      time: 0.23
+      value: 0.075
+      inSlope: 0.4
+      outSlope: 0.4
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.7
-      value: 0.74
-      inSlope: 0
-      outSlope: 0
+      time: 0.74
+      value: 0.79
+      inSlope: 1.32
+      outSlope: 1.32
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -5871,7 +5934,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  ProjectileArc: 50
+  ProjectileArc: 36
   AuthoredTargetReaction: 1
   TargetRecoil:
     serializedVersion: 2
@@ -5896,7 +5959,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: 42
+      value: 19
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5904,7 +5967,16 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.83
+      time: 0.745
+      value: 7
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.87
       value: 0
       inSlope: 0
       outSlope: 0
@@ -5947,7 +6019,16 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.69
-      value: 16
+      value: 8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.79
+      value: 3
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5988,6 +6069,42 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
+      time: 0.689
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.69
+      value: -3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.78
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.88
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
       time: 1
       value: 0
       inSlope: 0
@@ -6012,6 +6129,42 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
+      time: 0.689
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.69
+      value: 1.055
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.76
+      value: 0.985
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.89
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
       time: 1
       value: 1
       inSlope: 0
@@ -6028,6 +6181,42 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.689
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.69
+      value: 0.955
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.76
+      value: 1.012
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.89
       value: 1
       inSlope: 0
       outSlope: 0
@@ -6061,11 +6250,11 @@ MonoBehaviour:
     - {fileID: -43407758, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
     Anchor: 1
     Offset: {x: 0, y: 160}
-    Travel: {x: 0, y: 0}
+    Travel: {x: 0, y: 10}
     Size: {x: 345, y: 325}
     Start: 0.045
-    End: 0.38
-    FramesPerSecond: 3.9148521
+    End: 0.415
+    FramesPerSecond: 3.5445282
     Loop: 0
     Aim: 0
     Scale:
@@ -6073,7 +6262,7 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.55
+        value: 0.58
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6081,7 +6270,16 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.8
+        time: 0.22
+        value: 0.78
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.72
         value: 1
         inSlope: 0
         outSlope: 0
@@ -6091,7 +6289,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 1.04
+        value: 1.03
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6217,7 +6415,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 0.16
-        value: 0.82
+        value: 0.96
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6225,8 +6423,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.9
-        value: 1
+        time: 0.8
+        value: 0.92
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6235,7 +6433,7 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0.94
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6257,9 +6455,9 @@ MonoBehaviour:
     Offset: {x: 0, y: 155}
     Travel: {x: 0, y: 0}
     Size: {x: 345, y: 325}
-    Start: 0.38
-    End: 0.69
-    FramesPerSecond: 4.2305655
+    Start: 0.35
+    End: 0.714
+    FramesPerSecond: 3.6029546
     Loop: 0
     Aim: 0
     Scale:
@@ -6267,7 +6465,7 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.82
+        value: 0.88
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6275,8 +6473,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.6
-        value: 1.04
+        time: 0.24
+        value: 1.02
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6284,175 +6482,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1
-        value: 1.12
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    ScaleX:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    ScaleY:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    Rotation:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    ColorOverLife:
-      serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: -1
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    Opacity:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0.9
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-  - Image: {fileID: 160391160909475465}
-    Suppressed: 0
-    EndAtContact: 0
-    Frames:
-    - {fileID: 2051154676, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
-    - {fileID: 768101009, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
-    - {fileID: 705268109, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
-    - {fileID: 516985742, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
-    Anchor: 1
-    Offset: {x: 0, y: 155}
-    Travel: {x: 0, y: 0}
-    Size: {x: 410, y: 370}
-    Start: 0.69
-    End: 0.87
-    FramesPerSecond: 7.285974
-    Loop: 0
-    Aim: 0
-    Scale:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0.78
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.4
-        value: 1.04
+        time: 0.75
+        value: 1.07
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6578,7 +6609,7 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6586,7 +6617,16 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.85
+        time: 0.14
+        value: 0.96
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.83
         value: 1
         inSlope: 0
         outSlope: 0
@@ -6596,7 +6636,210 @@ MonoBehaviour:
         outWeight: 0
       - serializedVersion: 3
         time: 1
-        value: 0.9
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  - Image: {fileID: 160391160909475465}
+    Suppressed: 0
+    EndAtContact: 0
+    Frames:
+    - {fileID: 2051154676, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
+    - {fileID: 768101009, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
+    - {fileID: 705268109, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
+    - {fileID: 516985742, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
+    Anchor: 1
+    Offset: {x: 0, y: 155}
+    Travel: {x: 0, y: 9}
+    Size: {x: 410, y: 370}
+    Start: 0.678
+    End: 0.885
+    FramesPerSecond: 6.3356295
+    Loop: 0
+    Aim: 0
+    Scale:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.78
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.17
+        value: 1.045
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.65
+        value: 1.015
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.075
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ScaleX:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ScaleY:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Rotation:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ColorOverLife:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    Opacity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.14
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.82
+        value: 0.92
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -6616,11 +6859,11 @@ MonoBehaviour:
     - {fileID: -568518389, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
     Anchor: 1
     Offset: {x: 0, y: 155}
-    Travel: {x: 0, y: 0}
+    Travel: {x: 0, y: 8}
     Size: {x: 381.3, y: 344.1}
-    Start: 0.87
+    Start: 0.855
     End: 0.995
-    FramesPerSecond: 10.491803
+    FramesPerSecond: 9.367682
     Loop: 0
     Aim: 0
     Scale:
@@ -6628,6 +6871,15 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
+        value: 1.07
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.35
         value: 1
         inSlope: 0
         outSlope: 0
@@ -6754,6 +7006,15 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.19
         value: 0.86
         inSlope: 0
         outSlope: 0
@@ -6762,8 +7023,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.42
-        value: 0.6
+        time: 0.55
+        value: 0.68
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -7150,16 +7411,16 @@ MonoBehaviour:
     - {fileID: 516985742, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
     Position: {x: 0, y: 0}
     Size: {x: 165, y: 158}
-    MinimumHits: 0
+    MinimumHits: 1
     FramesPerSecond: 6
     Phase: 0
-    Bob: 1
+    Bob: 0.75
     Sway: 0
     Drift: {x: 0, y: 0}
     CycleSeconds: 0.75
-    Opacity: 0.96
-    ScalePulse: 0.014
-    OpacityPulse: 0.05
+    Opacity: 0.95
+    ScalePulse: 0.012
+    OpacityPulse: 0.04
   Reaction: {fileID: 736599121420893450}
   ReactionFrames:
   - {fileID: 1790986125, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
@@ -7167,11 +7428,12 @@ MonoBehaviour:
   - {fileID: -530469976, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
   - {fileID: -568518389, guid: e0e26a26f2cd3fc42ad0fc245144e1c1, type: 3}
   HitFrameCount: 2
-  ReactionTravel: {x: 5, y: 4}
+  HideLoopDuringReaction: 1
+  ReactionTravel: {x: 3, y: 3}
   ReactionOrigin: {x: 0, y: 0}
-  ExitTravel: {x: 0, y: 12}
+  ExitTravel: {x: 0, y: 9}
   ExitStartFrame: 2
-  ReactionDuration: 0.34
+  ReactionDuration: 0.29
   Voice: {fileID: 3211987855129464909}
   HitCue: {fileID: 8300000, guid: 6f3a906984543f64b896965e8000eafa, type: 3}
   ExitCue: {fileID: 8300000, guid: 5f276d6a09a7d3349ba0e5097318023f, type: 3}
@@ -7467,8 +7729,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.65
-      minScalar: 0.25
+      scalar: 0.48
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -7638,8 +7900,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 32
-      minScalar: 14
+      scalar: 16
+      minScalar: 6
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -8102,7 +8364,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 62
+      value: 32
       mode: 0
       spread: 0
       speed:
@@ -8327,7 +8589,7 @@ ParticleSystem:
     m_BurstCount: 0
     m_Bursts: []
   SizeModule:
-    enabled: 0
+    enabled: 1
     curve:
       serializedVersion: 2
       minMaxState: 1
@@ -8338,22 +8600,40 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
+          value: 0.6
           inSlope: 0
-          outSlope: 1
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
-        - serializedVersion: 3
-          time: 1
-          value: 1
-          inSlope: 1
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.7
+          value: 0.66
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -12160,7 +12440,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.1
+  m_MaxParticleSize: 0.09
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -12303,8 +12583,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.65
-      minScalar: 0.25
+      scalar: 0.48
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -12474,8 +12754,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 32
-      minScalar: 14
+      scalar: 16
+      minScalar: 6
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -12938,7 +13218,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 62
+      value: 18
       mode: 0
       spread: 0
       speed:
@@ -13163,7 +13443,7 @@ ParticleSystem:
     m_BurstCount: 0
     m_Bursts: []
   SizeModule:
-    enabled: 0
+    enabled: 1
     curve:
       serializedVersion: 2
       minMaxState: 1
@@ -13174,22 +13454,40 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
+          value: 0.6
           inSlope: 0
-          outSlope: 1
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
-        - serializedVersion: 3
-          time: 1
-          value: 1
-          inSlope: 1
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.2
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.7
+          value: 0.66
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -16996,7 +17294,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.1
+  m_MaxParticleSize: 0.09
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2

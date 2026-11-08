@@ -1,5 +1,80 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &21016627698544221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2736545730050703113}
+  - component: {fileID: 7062503865753926659}
+  - component: {fileID: 3122615942808830003}
+  m_Layer: 5
+  m_Name: Original contact frames - target or caster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2736545730050703113
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21016627698544221}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3809366195199635867}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7062503865753926659
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21016627698544221}
+  m_CullTransparentMesh: 1
+--- !u!114 &3122615942808830003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21016627698544221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &288156610570438255
 GameObject:
   m_ObjectHideFlags: 0
@@ -19742,6 +19817,7 @@ RectTransform:
   - {fileID: 8432910570021380675}
   - {fileID: 1039922205584354402}
   - {fileID: 1769545785164801616}
+  - {fileID: 2736545730050703113}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -19778,10 +19854,18 @@ MonoBehaviour:
   _recoveryCue: {fileID: 8300000, guid: ec6268c8be0cd964ebf467c495774bf6, type: 3}
   _nativeVfx: {fileID: 0}
   _cinematicCutIn: {fileID: 0}
-  _impactFrameImage: {fileID: 0}
+  _impactFrameImage: {fileID: 3122615942808830003}
   _impactFrameAnimator: {fileID: 0}
-  _impactFrames: []
-  _impactFrameSize: {x: 420, y: 420}
+  _impactFrames:
+  - {fileID: -382352016, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: 1593806218, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: 692671129, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: 2065976169, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: -240649421, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: 1452623515, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: 110371650, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  - {fileID: -1693483162, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  _impactFrameSize: {x: 190, y: 195}
   _impactFrameTint: {r: 1, g: 1, b: 1, a: 1}
   _behavior: 0
   _anticipation: {fileID: 0}
@@ -19803,6 +19887,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec95bc70a78c46e4c9441e5ef7b4d4df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillAuthoredSequence
+  ElementPreset: {fileID: 0}
+  QualityProfiles: []
+  Trails: []
+  Meshes: []
+  Director: {fileID: 0}
+  CameraRig: {fileID: 0}
+  CameraReferenceSize: 960
   CasterLift:
     serializedVersion: 2
     m_Curve:
@@ -20451,6 +20542,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   EmissionOffset: {x: 0, y: 240}
+  AnchorCasterSpritesAboveMonster: 0
+  CasterTopGap: 12
   Sprites:
   - Image: {fileID: 1023504393288795708}
     Suppressed: 0
@@ -21606,7 +21699,7 @@ MonoBehaviour:
     Bright: 0
     SuppressWhenBlocked: 0
     OnlyWhenBlocked: 0
-    Anchor: 1
+    Anchor: 0
     Offset: {x: 0, y: 0}
     Start: 0.7478261
     End: 1
@@ -21846,6 +21939,7 @@ MonoBehaviour:
   _accent: {r: 0.4, g: 0.95, b: 0.2, a: 1}
   _counter: {fileID: 2390658012183212145}
   _artwork: {fileID: 1175742078433170912}
+  _aura: {fileID: 0}
 --- !u!114 &1175742078433170912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21875,6 +21969,8 @@ MonoBehaviour:
     Drift: {x: 0, y: 0}
     CycleSeconds: 2.3
     Opacity: 1
+    ScalePulse: 0
+    OpacityPulse: 0
   - Image: {fileID: 7774796553930609965}
     Frames:
     - {fileID: -382352016, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
@@ -21891,6 +21987,8 @@ MonoBehaviour:
     Drift: {x: 0, y: 0}
     CycleSeconds: 2.3
     Opacity: 1
+    ScalePulse: 0
+    OpacityPulse: 0
   - Image: {fileID: 5130891057858063606}
     Frames:
     - {fileID: -382352016, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
@@ -21907,6 +22005,8 @@ MonoBehaviour:
     Drift: {x: 0, y: 0}
     CycleSeconds: 2.3
     Opacity: 1
+    ScalePulse: 0
+    OpacityPulse: 0
   - Image: {fileID: 3376615398633576996}
     Frames:
     - {fileID: -1693483162, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
@@ -21920,6 +22020,8 @@ MonoBehaviour:
     Drift: {x: 20, y: -360}
     CycleSeconds: 2.3
     Opacity: 1
+    ScalePulse: 0
+    OpacityPulse: 0
   - Image: {fileID: 232166844376713900}
     Frames:
     - {fileID: -1693483162, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
@@ -21933,6 +22035,8 @@ MonoBehaviour:
     Drift: {x: 20, y: -360}
     CycleSeconds: 2.3
     Opacity: 1
+    ScalePulse: 0
+    OpacityPulse: 0
   - Image: {fileID: 2397902524462389814}
     Frames:
     - {fileID: -1693483162, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
@@ -21946,12 +22050,16 @@ MonoBehaviour:
     Drift: {x: 20, y: -360}
     CycleSeconds: 2.3
     Opacity: 1
+    ScalePulse: 0
+    OpacityPulse: 0
   Reaction: {fileID: 8942141036323461975}
   ReactionFrames:
   - {fileID: -240649421, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
   - {fileID: 1452623515, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
   - {fileID: 110371650, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
   - {fileID: -1693483162, guid: 28042970e474cad4baf8b51d425cfc5a, type: 3}
+  HitFrameCount: 0
+  HideLoopDuringReaction: 0
   ReactionTravel: {x: 170, y: -160}
   ReactionOrigin: {x: 0, y: 400}
   ExitTravel: {x: 0, y: -160}
@@ -21962,6 +22070,8 @@ MonoBehaviour:
   ExitCue: {fileID: 8300000, guid: 0021d12fa21e9ed40b0a8c471f2564ef, type: 3}
   Volume: 0.35
   ReferenceHeight: 400
+  FollowMonsterHead: 0
+  HeadGap: 12
 --- !u!82 &2052116052849512795
 AudioSource:
   m_ObjectHideFlags: 0

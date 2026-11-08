@@ -124,12 +124,12 @@ TextureImporter:
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 50
     textureCompression: 1
-    compressionQuality: 50
+    compressionQuality: 65
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -154,13 +154,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 899
-        width: 328
-        height: 300
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -168,21 +168,21 @@ TextureImporter:
       spriteID: 6edf739b937a7ca41bcfa8116c72935f
       internalID: 1685424404
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-01
       rect:
         serializedVersion: 2
-        x: 328
-        y: 899
-        width: 328
-        height: 300
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -190,21 +190,21 @@ TextureImporter:
       spriteID: e9a7ed2762788fa48b20a5e6286b7b69
       internalID: -382637382
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-02
       rect:
         serializedVersion: 2
-        x: 656
-        y: 899
-        width: 328
-        height: 300
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -212,21 +212,21 @@ TextureImporter:
       spriteID: 7d1b980d577abfe43b615c1a966932ce
       internalID: 1956112728
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-03
       rect:
         serializedVersion: 2
-        x: 984
-        y: 899
-        width: 328
-        height: 300
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -234,7 +234,7 @@ TextureImporter:
       spriteID: eea10ec1de10f454c867ea25be2ad581
       internalID: -688453508
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -242,13 +242,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 600
-        width: 328
-        height: 299
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -256,21 +256,21 @@ TextureImporter:
       spriteID: 6f3e064b8b4c8b34d9406661ddd766d2
       internalID: -583396566
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-05
       rect:
         serializedVersion: 2
-        x: 328
-        y: 600
-        width: 328
-        height: 299
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -278,21 +278,21 @@ TextureImporter:
       spriteID: 812b9626782f51e40aee74edfd0ae32c
       internalID: -904755672
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-06
       rect:
         serializedVersion: 2
-        x: 656
-        y: 600
-        width: 328
-        height: 299
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -300,21 +300,21 @@ TextureImporter:
       spriteID: e276f06f760bf8e44bcfcf965459167c
       internalID: 971182960
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-07
       rect:
         serializedVersion: 2
-        x: 984
-        y: 600
-        width: 328
-        height: 299
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -322,7 +322,7 @@ TextureImporter:
       spriteID: a3aa2afc37b5ee042862d346e6e414b7
       internalID: 1630477741
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -330,13 +330,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 300
-        width: 328
-        height: 300
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -344,21 +344,21 @@ TextureImporter:
       spriteID: 7e3bc6bc5a6fe804cb6b03df95cd791f
       internalID: -123931093
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-09
       rect:
         serializedVersion: 2
-        x: 328
-        y: 300
-        width: 328
-        height: 300
+        x: 512
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -366,21 +366,21 @@ TextureImporter:
       spriteID: 12517b3303d50ef4591c24a1f040b8a3
       internalID: 1832686451
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-10
       rect:
         serializedVersion: 2
-        x: 656
-        y: 300
-        width: 328
-        height: 300
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -388,21 +388,21 @@ TextureImporter:
       spriteID: 26fc65d3593a5b74cad947acc8582c29
       internalID: -35750833
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-11
       rect:
         serializedVersion: 2
-        x: 984
-        y: 300
-        width: 328
-        height: 300
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -410,7 +410,7 @@ TextureImporter:
       spriteID: 3d73bc1b775129b429dcb1326b9e5788
       internalID: -361007844
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -419,12 +419,12 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 328
-        height: 300
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -432,21 +432,21 @@ TextureImporter:
       spriteID: bde9d386b4072ec499139578b0b35f92
       internalID: -2067024078
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-13
       rect:
         serializedVersion: 2
-        x: 328
+        x: 512
         y: 0
-        width: 328
-        height: 300
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -454,21 +454,21 @@ TextureImporter:
       spriteID: d9f62f44c11187c4e88eac62c5afc2cd
       internalID: 822485439
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-14
       rect:
         serializedVersion: 2
-        x: 656
+        x: 1024
         y: 0
-        width: 328
-        height: 300
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -476,21 +476,21 @@ TextureImporter:
       spriteID: e0202b7cc51b21b4a9ce0ff84ab97cd3
       internalID: 2026913212
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: aegis-15
       rect:
         serializedVersion: 2
-        x: 984
+        x: 1536
         y: 0
-        width: 328
-        height: 300
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -498,17 +498,17 @@ TextureImporter:
       spriteID: 3a39c9d96c3bd524fbc84aa35c6c0b7a
       internalID: 1618407503
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
     spriteID: b75c3829185331143a2640bbdd05d068
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
@@ -531,8 +531,8 @@ TextureImporter:
       aegis-13: 822485439
       aegis-14: 2026913212
       aegis-15: 1618407503
-  mipmapLimitGroupName:
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

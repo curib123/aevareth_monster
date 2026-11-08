@@ -261,6 +261,7 @@ RectTransform:
   - {fileID: 2697826049824667761}
   - {fileID: 6730545537914488290}
   - {fileID: 4225058466114492468}
+  - {fileID: 6932790830870130504}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -297,10 +298,18 @@ MonoBehaviour:
   _recoveryCue: {fileID: 8300000, guid: 90ee9c1b22f2bf6469f4ed42958420c8, type: 3}
   _nativeVfx: {fileID: 0}
   _cinematicCutIn: {fileID: 0}
-  _impactFrameImage: {fileID: 0}
+  _impactFrameImage: {fileID: 3376824361583159905}
   _impactFrameAnimator: {fileID: 0}
-  _impactFrames: []
-  _impactFrameSize: {x: 420, y: 420}
+  _impactFrames:
+  - {fileID: -1620117211, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: 1826266666, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: 55936032, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: 786995787, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: -1006916197, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: -223800680, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: 567923635, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  - {fileID: 651529920, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  _impactFrameSize: {x: 415, y: 410}
   _impactFrameTint: {r: 1, g: 1, b: 1, a: 1}
   _behavior: 1
   _anticipation: {fileID: 0}
@@ -322,6 +331,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec95bc70a78c46e4c9441e5ef7b4d4df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.SkillAuthoredSequence
+  ElementPreset: {fileID: 0}
+  QualityProfiles: []
+  Trails: []
+  Meshes: []
+  Director: {fileID: 0}
+  CameraRig: {fileID: 0}
+  CameraReferenceSize: 960
   CasterLift:
     serializedVersion: 2
     m_Curve:
@@ -1267,6 +1283,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   EmissionOffset: {x: 118, y: 165}
+  AnchorCasterSpritesAboveMonster: 0
+  CasterTopGap: 12
   Sprites:
   - Image: {fileID: 8903076732043864194}
     Suppressed: 0
@@ -32490,6 +32508,81 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: -1620117211, guid: 366a61e576dedbb4287f909f0eb3064c, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &4920836427689423006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6932790830870130504}
+  - component: {fileID: 7985073392065650357}
+  - component: {fileID: 3376824361583159905}
+  m_Layer: 5
+  m_Name: Original contact frames - target or caster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6932790830870130504
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4920836427689423006}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3268374633466819154}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7985073392065650357
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4920836427689423006}
+  m_CullTransparentMesh: 1
+--- !u!114 &3376824361583159905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4920836427689423006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

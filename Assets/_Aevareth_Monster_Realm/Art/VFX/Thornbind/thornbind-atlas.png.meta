@@ -247,12 +247,12 @@ TextureImporter:
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 50
     textureCompression: 1
-    compressionQuality: 50
+    compressionQuality: 65
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -277,13 +277,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 969
-        width: 304
-        height: 323
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -291,21 +291,21 @@ TextureImporter:
       spriteID: 736ec7ffabd3dd649a4ea8743d1dfa84
       internalID: 220185559
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-01
       rect:
         serializedVersion: 2
-        x: 304
-        y: 969
-        width: 305
-        height: 323
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -313,21 +313,21 @@ TextureImporter:
       spriteID: 88e51a5f8647a664a9126fb81134c36f
       internalID: -869700541
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-02
       rect:
         serializedVersion: 2
-        x: 609
-        y: 969
-        width: 305
-        height: 323
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -335,21 +335,21 @@ TextureImporter:
       spriteID: 0f384380a5aa21c439369977fdf2bbda
       internalID: -323329950
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-03
       rect:
         serializedVersion: 2
-        x: 914
-        y: 969
-        width: 304
-        height: 323
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,7 +357,7 @@ TextureImporter:
       spriteID: 12237f409dd37f34c9d060dfa9fef984
       internalID: 371418114
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -365,13 +365,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 646
-        width: 304
-        height: 323
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -379,21 +379,21 @@ TextureImporter:
       spriteID: b5bedc1b5cf2d3049a5e60a1ac7485f4
       internalID: -2111907275
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-05
       rect:
         serializedVersion: 2
-        x: 304
-        y: 646
-        width: 305
-        height: 323
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -401,21 +401,21 @@ TextureImporter:
       spriteID: bf620841a828c1749887f3f9a4104212
       internalID: -2130338158
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-06
       rect:
         serializedVersion: 2
-        x: 609
-        y: 646
-        width: 305
-        height: 323
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -423,21 +423,21 @@ TextureImporter:
       spriteID: 189ef7cd66d0f1644985e9882cf4f7fd
       internalID: 1454426237
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-07
       rect:
         serializedVersion: 2
-        x: 914
-        y: 646
-        width: 304
-        height: 323
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -445,7 +445,7 @@ TextureImporter:
       spriteID: 576af349cc589294e9321d3204c9bd43
       internalID: 1411341595
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -453,13 +453,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 323
-        width: 304
-        height: 323
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -467,21 +467,21 @@ TextureImporter:
       spriteID: c753280dfb99c6e4e8673179bfaaf291
       internalID: 2000184062
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-09
       rect:
         serializedVersion: 2
-        x: 304
-        y: 323
-        width: 305
-        height: 323
+        x: 512
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -489,21 +489,21 @@ TextureImporter:
       spriteID: 6e20e33fa9526464dbb3cf478604b145
       internalID: 224930477
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-10
       rect:
         serializedVersion: 2
-        x: 609
-        y: 323
-        width: 305
-        height: 323
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -511,21 +511,21 @@ TextureImporter:
       spriteID: 49aa4e310016fab478a90c67ecebcac8
       internalID: 206246361
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-11
       rect:
         serializedVersion: 2
-        x: 914
-        y: 323
-        width: 304
-        height: 323
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -533,7 +533,7 @@ TextureImporter:
       spriteID: 2a840589de27bc74cb56f08101e32256
       internalID: -782913925
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -542,12 +542,12 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 304
-        height: 323
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -555,21 +555,21 @@ TextureImporter:
       spriteID: 3a5dc26dcaacefe41aff7d0ace67aa32
       internalID: -1191076582
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-13
       rect:
         serializedVersion: 2
-        x: 304
+        x: 512
         y: 0
-        width: 305
-        height: 323
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -577,21 +577,21 @@ TextureImporter:
       spriteID: 08ad14cea12bd374f90e85b6c96f76ad
       internalID: -1098149387
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-14
       rect:
         serializedVersion: 2
-        x: 609
+        x: 1024
         y: 0
-        width: 305
-        height: 323
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -599,21 +599,21 @@ TextureImporter:
       spriteID: 4c9fad71bd196114d9135f7d88276c8c
       internalID: -586405394
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: thorn-15
       rect:
         serializedVersion: 2
-        x: 914
+        x: 1536
         y: 0
-        width: 304
-        height: 323
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -621,17 +621,17 @@ TextureImporter:
       spriteID: dc371f13ea3c6854bb95cd238f41cf8a
       internalID: -1367741224
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 791eb7e5f374a82499d6bbb4b66c41ff
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
@@ -654,8 +654,8 @@ TextureImporter:
       thorn-13: -1098149387
       thorn-14: -586405394
       thorn-15: -1367741224
-  mipmapLimitGroupName:
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
