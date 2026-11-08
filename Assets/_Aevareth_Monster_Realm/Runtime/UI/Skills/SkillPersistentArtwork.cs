@@ -19,7 +19,7 @@ namespace Aevareth.UI
             public Vector2 Drift;
             public float CycleSeconds = 2;
             [Range(0,1)] public float Opacity = 1;
-            // Authored frontal barriers may breathe gently without spinning or changing hit logic.
+            // Authored barriers may breathe gently without spinning or changing hit logic.
             [Range(0, .15f)] public float ScalePulse;
             [Range(0, .5f)] public float OpacityPulse;
         }
@@ -37,6 +37,10 @@ namespace Aevareth.UI
         public AudioClip HitCue, ExitCue;
         [Range(0,1)] public float Volume = .35f;
         public float ReferenceHeight = 400;
+        [Tooltip("Position this artwork entirely above the monster silhouette, rather than over its body.")]
+        public bool FollowMonsterHead;
+        [Min(0f)] public float HeadGap = 32f;
+        private float _visibleTop;
         private int _hits, _reactingHit;
         private float _hitAt = float.NegativeInfinity, _scale = 1, _direction = 1;
         private bool _exiting;
@@ -45,8 +49,23 @@ namespace Aevareth.UI
         public bool IsExiting => _exiting;
 
         public void SetCounter(int hits) { if(hits>_hits)_hitAt=float.NegativeInfinity; _hits=hits; _exiting=false; }
-        public void Fit(float height, bool enemy = false)
-        { _scale = Mathf.Clamp(height / Mathf.Max(1,ReferenceHeight),.6f,1.5f); _direction=enemy?-1:1; }
+        public void Fit(float height, bool enemy = false, float visibleTop = 0f)
+        {
+            _scale = Mathf.Clamp(height / Mathf.Max(1, ReferenceHeight), .6f, 1.5f);
+            _direction = enemy ? -1 : 1;
+            _visibleTop = visibleTop;
+        }
+
+        // Head-anchored visuals retain their editor-authored horizontal offsets.
+        // The lower edge remains above the silhouette even when monster stages grow.
+        private Vector2 DisplayPosition(Vector2 authored, Vector2 size)
+        {
+            Vector2 position = authored * _scale;
+            if (FollowMonsterHead)
+                position.y = Mathf.Max(position.y,
+                    _visibleTop + Mathf.Max(0f, HeadGap) * _scale + size.y * _scale * .5f + 3f);
+            return position;
+        }
         public void React()
         {
             if(_hits<=0)return;
@@ -82,7 +101,8 @@ namespace Aevareth.UI
                 float wave=reducedMotion?0:Mathf.Sin((time+t.Phase)*2);
                 var rect=t.Image.rectTransform;
                 float drift=reducedMotion?0:Mathf.Repeat((time+t.Phase)/Mathf.Max(.1f,t.CycleSeconds),1);
-                Vector2 position=(t.Position+Vector2.up*(wave*t.Bob)+t.Drift*drift)*_scale;
+                Vector2 position=DisplayPosition(t.Position,t.Size)+
+                    (Vector2.up*(wave*t.Bob)+t.Drift*drift)*_scale;
                 rect.anchoredPosition=new Vector2(position.x*_direction,position.y);
                 rect.sizeDelta=t.Size*_scale;
                 rect.localRotation=Quaternion.Euler(0,0,wave*t.Sway);
@@ -105,7 +125,10 @@ namespace Aevareth.UI
                     int limit=_exiting?ReactionFrames.Length:
                         (HitFrameCount>0?Mathf.Clamp(HitFrameCount,1,ReactionFrames.Length):ReactionFrames.Length);
                     Reaction.sprite=ReactionFrames[Mathf.Min(limit-1,first+(int)(u*(limit-first)))];
-                    Vector2 position=(_reactionOrigin+(reducedMotion?Vector2.zero:(_exiting?ExitTravel:ReactionTravel)*u))*_scale;
+                    Vector2 size=Loops.Length>0?Loops[0].Size:Reaction.rectTransform.sizeDelta;
+                    Vector2 position=DisplayPosition(_reactionOrigin,size)+
+                        (reducedMotion?Vector2.zero:(_exiting?ExitTravel:ReactionTravel)*u)*_scale;
+                    if(FollowMonsterHead)Reaction.rectTransform.sizeDelta=size*_scale;
                     Reaction.rectTransform.anchoredPosition=new Vector2(position.x*_direction,position.y);
                     var tint=Reaction.color; tint.a=(1-u)*(reducedFlash?.5f:1); Reaction.color=tint;
                 }
