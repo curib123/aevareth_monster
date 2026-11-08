@@ -18,27 +18,14 @@ MonoBehaviour:
     and floating runic feathers, associated with the psychic realm.
   Element: 9
   SkillProgression:
-  - psychic-mind-bolt
-  - dark-night-feast
-  - psychic-lucid-ward
-  - psychic-mind-fracture
-  - psychic-clairvoyance
-  - psychic-essence-palm
-  - psychic-astral-palm
-  - dark-veiled-guard
-  - dark-night-mantle
-  - dark-dark-sphere
-  - psychic-fractured-armor
-  - dark-night-slash
-  - dark-umbral-focus
-  - psychic-psycho-shield
-  - psychic-mindguard
-  - dark-void-cleansing
-  - psychic-astral-singularity
-  - psychic-thought-needle
-  - dark-shadow-needle
-  - dark-eclipse-collapse
-  - psychic-reality-break
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
   Back: {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
   EvolutionFront:

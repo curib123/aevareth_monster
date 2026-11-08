@@ -18,26 +18,13 @@ MonoBehaviour:
   Element: 0
   SkillProgression:
   - grass-leaf-dart
-  - light-dawn-renewal
-  - light-sunward-guard
-  - light-radiant-ray
-  - light-dazzle
-  - grass-earthguard
-  - grass-eroding-roots
-  - grass-seed-lance
-  - light-beacon-focus
   - grass-vine-lash
   - grass-grove-focus
-  - light-dawn-strike
-  - grass-bramble-feast
   - grass-root-aegis
-  - light-daybreak-judgment
-  - grass-cleansing-grove
-  - light-revealing-ray
-  - grass-worldroot-rupture
   - grass-thornbind
-  - light-purifying-halo
   - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   Back: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   EvolutionFront:
