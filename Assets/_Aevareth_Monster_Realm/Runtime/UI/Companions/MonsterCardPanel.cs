@@ -23,6 +23,14 @@ namespace Aevareth.UI
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
         private MapElement _element;
         private RectTransform _rect;
+        private bool _codexLibraryCard;
+
+        /// <summary>Opt-in for the classic Codex list, without enlarging unrelated shop or Home cards.</summary>
+        public void SetCodexLibraryCard(bool enabled)
+        {
+            _codexLibraryCard = enabled;
+            FitPortrait();
+        }
         public Image Portrait => _portrait;
         public Button Button => _button;
         public MapElement Element => _element;
@@ -84,8 +92,16 @@ namespace Aevareth.UI
             for (int i = 0; i < _sprites.Length && i < _visibleRects.Length; i++)
                 if (_sprites[i] == _portrait.sprite) { visible = _visibleRects[i]; break; }
             float ground = _healthRoot != null && _healthRoot.activeSelf ? .39f : .23f;
-            MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
-                new Vector2(size.x * .60f, size.y * ground), new Vector2(size.x * .73f, size.y * (.97f - ground)), _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
+            if (_codexLibraryCard && (_healthRoot == null || !_healthRoot.activeSelf))
+                MonsterSilhouetteLayout.FitHeroTinted(_portrait, _portrait.sprite, visible,
+                    new Vector2(size.x * .56f, size.y * ground),
+                    new Vector2(size.x * .90f, size.y * (.97f - ground)),
+                    _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
+            else
+                MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
+                    new Vector2(size.x * .60f, size.y * ground),
+                    new Vector2(size.x * .73f, size.y * (.97f - ground)),
+                    _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
         }
 
         private void FitTypography(Vector2 size)
