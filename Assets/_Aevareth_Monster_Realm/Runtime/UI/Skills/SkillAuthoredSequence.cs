@@ -94,7 +94,7 @@ namespace Aevareth.UI
         public Vector2 EmissionOffset;
         [Tooltip("Keeps the lower edge of caster-anchored cast sprites clear of the monster's visible head.")]
         public bool AnchorCasterSpritesAboveMonster;
-        [Min(0f)] public float CasterTopGap = 32f;
+        [Min(0f)] public float CasterTopGap = 12f;
         public SpriteTrack[] Sprites = Array.Empty<SpriteTrack>();
         public ParticleTrack[] Particles = Array.Empty<ParticleTrack>();
         [Tooltip("Contact effects use procedural particle materials instead of animated impact sheets.")]
@@ -163,8 +163,10 @@ namespace Aevareth.UI
                 {
                     float halfHeight = track.Size.y * _rect.rect.height / 1920f * .5f *
                         Mathf.Max(1f, track.Scale != null ? track.Scale.Evaluate(age) : 1f);
-                    offset.y = Mathf.Max(offset.y, _casterTopFromHitPoint +
-                        Mathf.Max(0f, CasterTopGap) + halfHeight + 3f);
+                    // Follow the caster's visible head precisely rather than
+                    // retaining the old fixed 420px offset on smaller stages.
+                    offset.y = _casterTopFromHitPoint +
+                        Mathf.Max(0f, CasterTopGap) + halfHeight + 3f;
                 }
                 Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(offset.x * direction, offset.y);
                 var rect = track.Image.rectTransform;
