@@ -16,6 +16,17 @@ namespace Aevareth.Tests.EditMode
             Assert.That(owner.AuthoredSequence.CasterScaleY.Evaluate(.5f),Is.LessThan(1));
             Assert.That(owner.AuthoredSequence.CasterScaleY.Evaluate(1),Is.EqualTo(1));
             Assert.That(owner.AuthoredSequence.Particles.Sum(p=>p.System.main.maxParticles),Is.LessThanOrEqualTo(40));
+            var cast=owner.AuthoredSequence.Sprites;
+            var formation=cast.Single(t=>t.Image.name=="Interlocking bark plates");
+            var seal=cast.Single(t=>t.Image.name=="Amber sap seal");
+            Assert.That(cast.Where(t=>!t.Suppressed).Select(t=>t.Image.name),
+                Is.EquivalentTo(new[]{"Interlocking bark plates","Amber sap seal"}),
+                "The cast should display only the frontal shield, not roots or orbiting decorations.");
+            Assert.That(formation.Offset,Is.EqualTo(new Vector2(150,170)));
+            Assert.That(seal.Offset,Is.EqualTo(formation.Offset));
+            Assert.That(formation.Size,Is.EqualTo(new Vector2(350,430)));
+            Assert.That(formation.Start,Is.LessThan(seal.Start));
+            Assert.That(seal.EndAtContact,Is.False);
             var art=owner.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
             Assert.That(art.Loops,Has.Length.EqualTo(1),"Root Aegis must show a single shield instead of rotating plates.");
             var shield=art.Loops[0];
