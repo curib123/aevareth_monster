@@ -5290,6 +5290,7 @@ GameObject:
   - component: {fileID: 116690976}
   - component: {fileID: 116690978}
   - component: {fileID: 116690977}
+  - component: {fileID: 5317000901}
   m_Layer: 5
   m_Name: Element
   m_TagString: Untagged
@@ -7275,7 +7276,6 @@ RectTransform:
   - {fileID: 294544014}
   - {fileID: 1832554567}
   - {fileID: 1964335862}
-  - {fileID: 1867426980}
   - {fileID: 635021339}
   - {fileID: 2136383656}
   - {fileID: 1709272999}
@@ -7283,6 +7283,7 @@ RectTransform:
   - {fileID: 1669394875}
   - {fileID: 1018196855}
   - {fileID: 1391489661}
+  - {fileID: 1867426980}
   m_Father: {fileID: 899553605}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -12975,6 +12976,7 @@ GameObject:
   - component: {fileID: 647538790}
   - component: {fileID: 647538792}
   - component: {fileID: 647538791}
+  - component: {fileID: 5317000902}
   m_Layer: 5
   m_Name: Element
   m_TagString: Untagged
@@ -16223,6 +16225,7 @@ GameObject:
   - component: {fileID: 914906190}
   - component: {fileID: 914906192}
   - component: {fileID: 914906191}
+  - component: {fileID: 5317000903}
   m_Layer: 5
   m_Name: Element
   m_TagString: Untagged
@@ -24120,6 +24123,7 @@ GameObject:
   - component: {fileID: 1445325431}
   - component: {fileID: 1445325433}
   - component: {fileID: 1445325432}
+  - component: {fileID: 5317000904}
   m_Layer: 5
   m_Name: Element
   m_TagString: Untagged
@@ -26986,8 +26990,8 @@ RectTransform:
   - {fileID: 1045562847}
   m_Father: {fileID: 1335493355}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.1, y: 0.645}
-  m_AnchorMax: {x: 0.9, y: 0.865}
+  m_AnchorMin: {x: 0.06, y: 0.64}
+  m_AnchorMax: {x: 0.94, y: 0.865}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -34846,3 +34850,91 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.94}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
+--- !u!114 &5317000901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116690975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d58efcd6ade411e83c83cae02057ca9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MapElementGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.49, g: 0.9, b: 0.51, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _element: 0
+  _symbol: 0
+--- !u!114 &5317000902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647538789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d58efcd6ade411e83c83cae02057ca9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MapElementGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.49, g: 0.9, b: 0.51, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _element: 0
+  _symbol: 0
+--- !u!114 &5317000903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914906189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d58efcd6ade411e83c83cae02057ca9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MapElementGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.49, g: 0.9, b: 0.51, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _element: 0
+  _symbol: 0
+--- !u!114 &5317000904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445325430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d58efcd6ade411e83c83cae02057ca9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MapElementGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.49, g: 0.9, b: 0.51, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _element: 0
+  _symbol: 0
