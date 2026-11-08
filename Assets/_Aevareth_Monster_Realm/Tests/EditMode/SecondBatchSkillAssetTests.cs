@@ -26,6 +26,22 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void CleanOriginalFourImporterPreservesTheProtectedReferenceSkills()
+        {
+            Assert.That(CleanOriginalSkillAtlasImport.SkillIds,
+                Is.EquivalentTo(new[]{"grass-vine-lash","grass-root-aegis",
+                    "grass-thornbind","grass-verdant-surge"}));
+            Assert.That(CleanOriginalSkillAtlasImport.SkillIds,
+                Has.Length.EqualTo(4));
+            var protectedSkills=new[]{"grass-leaf-dart","water-pressure-needle",
+                "grass-grove-focus","grass-seed-lance"};
+            Assert.That(CleanOriginalSkillAtlasImport.SkillIds.Intersect(protectedSkills),
+                Is.Empty,"Protected user reference animations must not be replaced.");
+            Assert.That(SecondBatchSkillAuthoring.SkillIds.Intersect(protectedSkills),
+                Is.Empty);
+        }
+
+        [Test]
         public void NextEightSkillsAreCanonicalAndDoNotOverlapFirstBatch()
         {
             Assert.That(SecondBatchSkillAuthoring.SkillIds,Has.Length.EqualTo(8));
