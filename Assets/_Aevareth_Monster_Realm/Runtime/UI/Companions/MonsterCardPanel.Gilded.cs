@@ -18,9 +18,11 @@ namespace Aevareth.UI
         private void RefreshGildedVisibility()
         {
             // Binding owns visibility. Responsive layout must not disable graphics during a canvas rebuild.
-            bool sigil = _starterCarouselCard || (!_compactGilded && !_commerceCodexGrid);
-            GildedActive(_sigil != null ? _sigil.gameObject : null, sigil);
-            GildedActive(_sigilGlyph != null ? _sigilGlyph.gameObject : null, sigil);
+            bool showBadge = _starterCarouselCard || (!_compactGilded && !_commerceCodexGrid);
+            // The starter's elemental sprite already contains a circle. Do not
+            // draw the separate ornamental sigil panel behind that same circle.
+            GildedActive(_sigil != null ? _sigil.gameObject : null, showBadge && !_starterCarouselCard);
+            GildedActive(_sigilGlyph != null ? _sigilGlyph.gameObject : null, showBadge);
             if (_sigilGlyph != null) _sigilGlyph.enabled = _gildedDiscovered && _sigilGlyph.sprite != null;
             GildedActive(_elementGlyph != null ? _elementGlyph.gameObject : null,
                 !_starterCarouselCard && (_compactGilded || _commerceCodexGrid) && _gildedDiscovered && _elementGlyph != null && _elementGlyph.sprite != null);
@@ -41,13 +43,15 @@ namespace Aevareth.UI
             _sigilGlyph.color = Color.white;
             if(_starterCarouselCard)
             {
-                Region(_sigil.rectTransform,.055f,.79f,.24f,.97f);Region(_sigilGlyph.rectTransform,.10f,.835f,.195f,.93f);
+                Region(_sigilGlyph.rectTransform,.055f,.79f,.24f,.97f);
                 Region(_name.rectTransform,.06f,.12f,.94f,.25f);Region(_elementLabel.rectTransform,.06f,.035f,.94f,.12f);
                 _name.alignment=_elementLabel.alignment=TextAnchor.MiddleCenter;_name.fontSize=_name.resizeTextMaxSize=44;_elementLabel.fontSize=_elementLabel.resizeTextMaxSize=30;
                 if(_portrait!=null&&_portrait.sprite!=null)
                 {
                     Rect visible=new Rect(0,0,1,1);for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
-                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,new Vector2(size.x*.5f,size.y*.27f),new Vector2(size.x*.85f,size.y*.57f),Color.white,MonsterSizeContext.Card);
+                    MonsterSilhouetteLayout.FitHeroTinted(_portrait,_portrait.sprite,visible,
+                        new Vector2(size.x*.5f,size.y*.26f),
+                        new Vector2(size.x*.90f,size.y*.62f),Color.white,MonsterSizeContext.Card);
                 }
                 return;
             }
