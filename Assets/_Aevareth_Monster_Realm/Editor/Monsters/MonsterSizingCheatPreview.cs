@@ -112,6 +112,19 @@ namespace Aevareth.Editor
             if (GUILayout.Button("Preview Home (cheat monster)")) Preview(Screen.Home, selected, previewLevel);
             if (GUILayout.Button("Preview Codex / Monster View")) Preview(Screen.MonsterView, selected, previewLevel);
             if (GUILayout.Button("Preview Battle World (both sides)")) Preview(Screen.Battle, selected, previewLevel);
+            EditorGUILayout.Space(12f);
+            EditorGUILayout.LabelField("Eight Completed Skill Showcase", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox(
+                "The eight authored skills require three legal loadouts: Leafkit (4 Nature), " +
+                "Barkskip (3 more Nature + one repeat), and Aquafin (Pressure Needle + Water moves). " +
+                "All are level 100 with full uses; choose a battle preview below.",
+                MessageType.Info);
+            for (int i = 0; i < MonsterSkillShowcaseCheatData.Labels.Length; i++)
+            {
+                int preset = i;
+                if (GUILayout.Button("Preview: " + MonsterSkillShowcaseCheatData.Labels[i]))
+                    PreviewShowcase(preset);
+            }
             using (new EditorGUI.DisabledScope(!_previewOpen))
                 if (GUILayout.Button("Close cheat preview and restore scenes")) RestorePreview();
             if (_previewOpen)
@@ -159,7 +172,15 @@ namespace Aevareth.Editor
             return JsonUtility.ToJson(data);
         }
 
-        private void Preview(Screen screen, MonsterDefinition monster, int level)
+        private void PreviewShowcase(int slot)
+        {
+            var monster = MonsterSkillShowcaseCheatData.LoadMonster(slot);
+            var skills = MonsterSkillShowcaseCheatData.Loadout(slot);
+            Preview(Screen.Battle, monster, MonsterSkillShowcaseCheatData.TestLevel, skills);
+        }
+
+        private void Preview(Screen screen, MonsterDefinition monster, int level,
+            IReadOnlyList<BattleSkill> previewSkills = null)
         {
             if (_previewOpen) RestorePreview();
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -170,7 +191,19 @@ namespace Aevareth.Editor
                 _previewScene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
                 _previewOpen = true;
                 if (screen == Screen.Battle)
-                    PreviewBattle(monster, level);
+                {
+                    if (previewSkills != null)
+                    {
+                        _fixturePath = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
+                            "Temp", "AevarethCheatSizing", Guid.NewGuid().ToString("N") + ".json");
+                        Directory.CreateDirectory(Path.GetDirectoryName(_fixturePath));
+                        File.WriteAllText(_fixturePath, MonsterSkillShowcaseCheatData.BuildFixtureJson());
+                        var testWorld = new WorldSession(_fixturePath);
+                        if (testWorld.LoadedSaveVersion != 14)
+                            throw new InvalidOperationException("The eight-skill cheat data did not load: " + testWorld.LastError);
+                    }
+                    PreviewBattle(monster, level, previewSkills);
+                }
                 else
                     PreviewHomeOrCodex(monster, level, screen == Screen.MonsterView);
                 SceneView.RepaintAll();
@@ -224,7 +257,8 @@ namespace Aevareth.Editor
             view.ApplyLayout();
         }
 
-        private void PreviewBattle(MonsterDefinition monster, int level)
+        private void PreviewBattle(MonsterDefinition monster, int level,
+            IReadOnlyList<BattleSkill> previewSkills = null)
         {
             var screen = _previewScene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
@@ -232,7 +266,8 @@ namespace Aevareth.Editor
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)));
             var map = maps.FirstOrDefault(item => item != null && item.Element == monster.Element);
             if (map == null) throw new InvalidOperationException("No authored battle map for " + monster.Element);
-            screen.PreviewBattle(map, monster, monster, true, MonsterGrowth.ExperienceForLevel(level), level);
+            screen.PreviewBattle(map, monster, monster, true, MonsterGrowth.ExperienceForLevel(level),
+                level, previewSkills);
             screen.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();
         }
 
