@@ -40259,7 +40259,7 @@ MonoBehaviour:
   EmissionOffset: {x: 0, y: 0}
   Sprites:
   - Image: {fileID: 4424171550109080960}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 1
     Frames:
     - {fileID: 1685424404, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
@@ -40452,12 +40452,12 @@ MonoBehaviour:
     - {fileID: 971182960, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 1
-    Offset: {x: 0, y: 0}
+    Offset: {x: 150, y: 170}
     Travel: {x: 0, y: 0}
-    Size: {x: 620, y: 590}
-    Start: 0.468
-    End: 0.74
-    FramesPerSecond: 6.35
+    Size: {x: 350, y: 430}
+    Start: 0.152
+    End: 0.72
+    FramesPerSecond: 4
     Loop: 0
     Aim: 0
     Scale:
@@ -40638,16 +40638,16 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 2214901084112010535}
-    Suppressed: 1
-    EndAtContact: 1
+    Suppressed: 0
+    EndAtContact: 0
     Frames:
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Anchor: 1
-    Offset: {x: 0, y: 0}
+    Offset: {x: 150, y: 170}
     Travel: {x: 0, y: 0}
-    Size: {x: 691.2, y: 658.80005}
+    Size: {x: 350, y: 430}
     Start: 0.72
-    End: 0.87
+    End: 0.88
     FramesPerSecond: 1
     Loop: 0
     Aim: 0
@@ -40838,7 +40838,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 3571765159240796580}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 1
     Frames:
     - {fileID: -583396566, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
@@ -41032,7 +41032,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 6090644452091625927}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 1
     Frames:
     - {fileID: 9027134516013434627, guid: ee6e6d7a6a3774849bbf5779062d6b8b, type: 3}
