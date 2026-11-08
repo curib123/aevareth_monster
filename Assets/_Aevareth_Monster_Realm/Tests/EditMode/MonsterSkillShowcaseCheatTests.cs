@@ -5,6 +5,7 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -48,6 +49,23 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void FreshNormalSaveStartsWithVerdantReachUnlocked()
+        {
+            var first = AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
+            Assert.That(first, Is.Not.Null);
+            Assert.That(first.RequiredWorldId, Is.Empty);
+            string folder = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
+                "Temp", "AevarethSkillShowcaseTests");
+            Directory.CreateDirectory(folder);
+            string file = Path.Combine(folder, Guid.NewGuid().ToString("N") + ".json");
+            var fresh = new WorldSession(file);
+            Assert.That(fresh.IsWorldUnlocked(first), Is.True,
+                "The opening realm must never require a guardian or an installed cheat.");
+            Assert.That(fresh.Progress.CurrentMapId, Is.Empty);
+        }
+
+        [Test]
         public void IsolatedShowcaseSaveLoadsThreeEquippedLevelOneHundredCompanions()
         {
             string folder = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
@@ -61,6 +79,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(world.LoadedSaveVersion, Is.EqualTo(14), world.LastError);
                 Assert.That(world.Progress.ActiveMonsterId, Is.EqualTo("leafkit"));
                 Assert.That(world.Progress.Coins, Is.EqualTo(100000));
+                var maps = AssetDatabase.FindAssets("t:MapDefinition", new[]
+                    { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .ToArray();
+                Assert.That(maps.Length, Is.EqualTo(10));
+                foreach (var map in maps)
+                {
+                    Assert.That(world.IsWorldUnlocked(map), Is.True, map.Id + " should be open for testing.");
+                    Assert.That(world.Progress.GetCurrentNodeId(map.Id), Is.Not.Empty,
+                        map.Id + " needs an existing test-session starting location.");
+                }
+                Assert.That(world.Progress.CompletedNodes, Is.Empty,
+                    "The cheat must not automatically complete the main story.");
                 Assert.That(world.Progress.EquippedMonsterIds,
                     Is.EquivalentTo(MonsterSkillShowcaseCheatData.TestMonsterIds));
                 for (int slot = 0; slot < MonsterSkillShowcaseCheatData.TestMonsterIds.Length; slot++)
