@@ -63,6 +63,7 @@ namespace Aevareth.Editor
             try
             {
                 Directory.CreateDirectory(ResourcesFolder);
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 CreateTestSave();
                 AuthorLightningStrikePrefab();
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -198,7 +199,10 @@ namespace Aevareth.Editor
                     AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "charge.wav"),
                     AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "release.wav"),
                     AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "impact.wav"),
-                    2.6f, null,
+                    2.6f,
+                    // Reuse the original impact clip for blocked strikes until a
+                    // dedicated fifth block SFX is authored.
+                    AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "impact.wav"),
                     AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "recovery.wav"));
                 view.ConfigureSequence(null, .10f, .49f, .74f, .86f, 1f, .05f);
                 view.ConfigureAuthoredSequence(sequence);
