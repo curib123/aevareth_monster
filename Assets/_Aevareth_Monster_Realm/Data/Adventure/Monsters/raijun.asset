@@ -18,27 +18,14 @@ MonoBehaviour:
     little wolf with sapphire lightning tufts, associated with the electric realm.
   Element: 4
   SkillProgression:
-  - electric-battery-bite
-  - electric-spark-bolt
-  - electric-grounding-ward
-  - water-bubble-shot
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
   - water-pressure-needle
-  - electric-thunder-claw
-  - water-tide-focus
-  - water-leeching-current
-  - electric-overcharge
-  - electric-circuit-guard
-  - water-undertow
-  - water-aqua-wall
-  - water-purifying-tide
-  - water-eroding-rain
-  - electric-static-barrier
-  - electric-ion-corrosion
-  - electric-thunderbreak
-  - electric-arc-needle
-  - electric-storm-lance
-  - electric-voltage-drain
-  - water-tidal-wave
   Front: {fileID: 21300000, guid: 55d5daa2bf7aac044a0a8bb711f00b6b, type: 3}
   Back: {fileID: 21300000, guid: 55d5daa2bf7aac044a0a8bb711f00b6b, type: 3}
   EvolutionFront:

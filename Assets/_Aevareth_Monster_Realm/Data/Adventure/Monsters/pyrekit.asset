@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Pyrekits are drawn to warmth and light. Their little flames flicker with every curious step into the wider world."
   Element: 2
   SkillProgression:
-  - fire-phoenix-fang
-  - fire-ember-shot
-  - fire-flame-ward
-  - light-revealing-ray
-  - light-sunward-guard
-  - fire-ash-renewal
-  - light-dazzle
-  - fire-scorch
-  - fire-furnace-focus
-  - fire-kindle
-  - light-dawn-renewal
-  - light-dawn-strike
-  - fire-cinder-lance
-  - light-purifying-halo
-  - light-halo-shield
-  - light-beacon-focus
-  - fire-inferno-wave
-  - fire-blazing-claw
-  - fire-molten-armor
-  - fire-caldera-rupture
-  - light-daybreak-judgment
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
   Back: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
   EvolutionFront:

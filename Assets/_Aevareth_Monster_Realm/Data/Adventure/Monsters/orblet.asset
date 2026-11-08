@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Orblets drift through peaceful places, turning slowly as though listening to thoughts carried on the breeze."
   Element: 9
   SkillProgression:
-  - psychic-astral-palm
-  - air-siphon-talon
-  - psychic-clairvoyance
-  - air-vacuum-needle
-  - psychic-psycho-shield
-  - psychic-mind-fracture
-  - air-tailwind
-  - air-wind-veil
-  - air-shearing-gust
-  - air-sky-talon
-  - psychic-astral-singularity
-  - psychic-mind-bolt
-  - psychic-fractured-armor
-  - psychic-lucid-ward
-  - psychic-reality-break
-  - psychic-mindguard
-  - air-cloudguard
-  - air-vacuum-bind
-  - psychic-thought-needle
-  - psychic-essence-palm
-  - air-tempest-spiral
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -143640507430623617, guid: 5c278416d356236489b9d644c19c1e3f, type: 3}
   Back: {fileID: -143640507430623617, guid: 5c278416d356236489b9d644c19c1e3f, type: 3}
   EvolutionFront:
