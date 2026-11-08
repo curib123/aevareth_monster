@@ -82,7 +82,21 @@ namespace Aevareth.UI
             if (!SkillStatusPresentation.Supports(skill)) return;
             bool receiver = skill.Kind == SkillKind.Debuff ? !enemyCaster : enemyCaster;
             int slot = skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
-            _sources[(receiver ? SlotsPerFighter : 0) + slot] = skill;
+            int start = receiver ? SlotsPerFighter : 0;
+            if (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
+            {
+                // Combat uses one shared buff-or-shield slot per monster. Discard
+                // any previous protective animation at the confirmed cast marker,
+                // before the new effect is revealed (not after the next turn).
+                // Indices 0..3 are Shield, Empower, Guard and Focus.
+                for (int previous = 0; previous <= (int)StatusKind.Focus; previous++)
+                {
+                    if (previous == slot) continue;
+                    Hide(start + previous);
+                    _sources[start + previous] = null;
+                }
+            }
+            _sources[start + slot] = skill;
         }
 
         private void SynchronizeFighter(BattleState battle, bool enemy, Image art, int onlySlot = -1, bool playerPhase = false)
