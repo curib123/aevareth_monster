@@ -24513,7 +24513,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+  m_Sprite: {fileID: -123931093, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -46982,11 +46982,14 @@ MonoBehaviour:
   Loops:
   - Image: {fileID: 837073196481441979}
     Frames:
-    - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: -123931093, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: 1832686451, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: -35750833, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: -361007844, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     Position: {x: 150, y: 170}
     Size: {x: 350, y: 430}
     MinimumHits: 0
-    FramesPerSecond: 1
+    FramesPerSecond: 5
     Phase: 0
     Bob: 2
     Sway: 0
