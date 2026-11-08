@@ -18,7 +18,12 @@ namespace Aevareth.Editor
     {
         private const string AtlasFolder="Assets/_Aevareth_Monster_Realm/Art/VFX/SecondBatch";
         private const string OwnedLabel="aevareth-skill-batch-02";
-        private const int Size=1280;
+        private const int LegacySize=1280;
+        private const int HdSize=2048;
+
+        // Keep support for the original sprite ZIP while accepting 512px HD frames.
+        public static bool SupportedAtlasDimensions(int width,int height) =>
+            (width==LegacySize || width==HdSize) && height==width;
 
         [MenuItem("Tools/Aevareth/Skills/Import Batch 02 Animation ZIP")]
         public static void ImportZip()
@@ -48,10 +53,10 @@ namespace Aevareth.Editor
                     try
                     {
                         if(!ImageConversion.LoadImage(preview,bytes,false) ||
-                            preview.width!=Size || preview.height!=Size ||
+                            !SupportedAtlasDimensions(preview.width,preview.height) ||
                             preview.GetPixel(0,0).a>.12f)
                             throw new InvalidOperationException(
-                                "Expected transparent 1280x1280, 4x4 PNG: "+id);
+                                "Expected transparent 1280x1280 or 2048x2048, 4x4 PNG: "+id);
                     }
                     finally { UnityEngine.Object.DestroyImmediate(preview); }
                     imported[id]=bytes;
@@ -65,7 +70,7 @@ namespace Aevareth.Editor
                 }
             }
             if(!EditorUtility.DisplayDialog("Install eight animated skills?",
-                "Import 8 transparent 16-frame sprite atlases and update only the " +
+                "Import 8 transparent 16-frame (legacy or 2048 HD) atlases and update only the " +
                 "8 canonical Batch 02 prefabs. Existing atlas PNGs will be replaced " +
                 "without deleting their .meta files or GUIDs. Normal saves and the " +
                 "original first 8 skills are untouched.",
