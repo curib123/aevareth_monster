@@ -30,6 +30,7 @@ namespace Aevareth.UI
             string state=entry.Owned?"BONDED · Lv. "+entry.CompanionLevel:entry.Discovered?"DISCOVERED":"UNDISCOVERED";
             if(_panel!=null)
             {
+                _panel.SetCodexLibraryCard(true);
                 _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.Discovered,false,"No. "+entry.Number.ToString("000")+" · "+state);
                 _panel.HideHealth();
             }
@@ -72,7 +73,7 @@ namespace Aevareth.UI
             if(_clicked!=null&&_button!=null)_button.onClick.RemoveListener(_clicked);
             _clicked=null;gameObject.name="CodexPoolSlot_"+poolSlot;
             if(_partyState!=null)_partyState.gameObject.SetActive(false);
-            if(_panel!=null)_panel.Show(null,1,false,false);
+            if(_panel!=null){_panel.SetCodexLibraryCard(false);_panel.Show(null,1,false,false);}
             else
             {
                 if(_art!=null){_art.sprite=null;_art.enabled=false;}
