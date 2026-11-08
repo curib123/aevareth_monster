@@ -83,6 +83,10 @@ namespace Aevareth.Editor
             // The authoring step imports 16 equal SpriteRects and wires the
             // phase tracks, original SFX, camera, and persistent status loops.
             SecondBatchSkillAuthoring.Author();
+            // Existing imported four-track prefabs may predate the polish pass.
+            // This explicit idempotent step also marks freshly authored prefabs,
+            // so a future ZIP re-import preserves any Inspector tuning.
+            SecondBatchSkillAuthoring.PolishExisting();
             foreach(string id in SecondBatchSkillAuthoring.SkillIds)
             {
                 string target=SecondBatchSkillAuthoring.Atlas(id);
