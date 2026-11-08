@@ -640,8 +640,7 @@ namespace Aevareth.Adventure
             return result.AsReadOnly();
         }
 
-        private static bool IsDamaging(BattleSkill skill) => skill.Kind == SkillKind.Ranged || skill.Kind == SkillKind.Direct ||
-            skill.Kind == SkillKind.Debuff && skill.PowerPercent > 0;
+        private static bool IsDamaging(BattleSkill skill) => skill != null && skill.DealsDamage;
         private static int Saturate(long value) => (int)Math.Max(0L, Math.Min(int.MaxValue, value));
 
         private static void ValidateMonster(MonsterDefinition monster, string parameter)
