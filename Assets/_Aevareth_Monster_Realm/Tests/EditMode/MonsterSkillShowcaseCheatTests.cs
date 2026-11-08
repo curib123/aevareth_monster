@@ -41,6 +41,13 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void EveryCompletedSkillHasAnAuthoredSequence()
+        {
+            Assert.That(MonsterSkillShowcaseCheatData.MissingAuthoredSequences(),
+                Is.Empty, "The cheat should not advertise an unimplemented skill animation.");
+        }
+
+        [Test]
         public void IsolatedShowcaseSaveLoadsThreeEquippedLevelOneHundredCompanions()
         {
             string folder = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
