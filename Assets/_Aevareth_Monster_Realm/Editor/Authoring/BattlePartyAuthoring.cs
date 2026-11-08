@@ -149,8 +149,16 @@ namespace Aevareth.Editor
             // The saved element PNG is a medallion with its own circular face.
             // Author a glyph-only symbol on this same existing art socket,
             // rather than stacking another circle texture around it.
-            var elementalGlyph = element.GetComponent<MapElementGraphic>();
-            if (elementalGlyph == null) elementalGlyph = element.gameObject.AddComponent<MapElementGraphic>();
+            var elementalGlyph = element.transform.Find("Element Inner Glyph")?.GetComponent<MapElementGraphic>();
+            if (elementalGlyph == null)
+            {
+                var glyphObject = new GameObject("Element Inner Glyph", typeof(RectTransform),
+                    typeof(CanvasRenderer), typeof(MapElementGraphic));
+                glyphObject.layer = element.gameObject.layer;
+                glyphObject.transform.SetParent(element.transform, false);
+                elementalGlyph = glyphObject.GetComponent<MapElementGraphic>();
+            }
+            CommerceUi.Region(elementalGlyph.rectTransform, 0f, 0f, 1f, 1f);
             elementalGlyph.Symbol = MapNodeSymbol.Element;
             elementalGlyph.raycastTarget = false;
             element.enabled = false;
