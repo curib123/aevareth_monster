@@ -27,7 +27,7 @@ namespace Aevareth.UI
         {
             bool exists=battle!=null&&slot>=0&&slot<battle.Skills.Count;
             var shared=SkillCardPanel.Attach(GetComponent<Button>());
-            if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;if(_effectivenessIcon!=null)_effectivenessIcon.enabled=false;return;}
+            if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;ClearEffectivenessIndicator();return;}
             BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot),cooldown=battle.GetSkillCooldown(slot);
             string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":cooldown>0?"Cooldown · "+cooldown+" turns":"Ready";
             shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true,true);
@@ -40,22 +40,33 @@ namespace Aevareth.UI
             BattleHudStyle.ApplyCard(GetComponent<Button>(),skill);
         }
 
-        /// <summary>Self-targeted buffs and shields have no enemy effectiveness.</summary>
+        /// <summary>
+        /// The selected damaging move's element, not the attacker's native element,
+        /// determines matchup. Nondamaging moves display no matchup badge.
+        /// </summary>
+        public static bool ShouldShowEffectiveness(BattleSkill skill) => skill != null && skill.DealsDamage;
+
         public static int EffectivenessFor(BattleSkill skill, MapElement defender)
         {
-            if (skill == null || skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
-                return 100;
-            return Elements.EffectivenessPercent(skill.Element, defender);
+            return ShouldShowEffectiveness(skill) ? Elements.EffectivenessPercent(skill.Element, defender) : 100;
         }
 
         public void UpdateEffectiveness(BattleSkill skill, MapElement defender)
         {
+            if (!ShouldShowEffectiveness(skill)) { ClearEffectivenessIndicator(); return; }
             SetEffectivenessIndicator(EffectivenessFor(skill, defender));
         }
 
         public void UpdateEffectiveness(MapElement attacker,MapElement defender)
         {
             SetEffectivenessIndicator(Elements.EffectivenessPercent(attacker,defender));
+        }
+
+        private void ClearEffectivenessIndicator()
+        {
+            if (_effectivenessIcon == null) return;
+            _effectivenessIcon.sprite = null;
+            _effectivenessIcon.enabled = false;
         }
 
         private void SetEffectivenessIndicator(int percent)
@@ -103,7 +114,8 @@ namespace Aevareth.UI
             if (skill == null) return string.Empty;
             if (skill.Kind == SkillKind.Buff) return "SELF SUPPORT";
             if (skill.Kind == SkillKind.Shield) return "SELF SHIELD";
-            int effectiveness = Elements.EffectivenessPercent(skill.Element, defender);
+            if (!ShouldShowEffectiveness(skill)) return "STATUS ONLY";
+            int effectiveness = EffectivenessFor(skill, defender);
             return effectiveness > 100 ? "ADVANTAGE +" + (effectiveness-100) + "%" :
                 effectiveness < 100 ? "RESISTED −" + (100-effectiveness) + "%" : "NEUTRAL";
         }
