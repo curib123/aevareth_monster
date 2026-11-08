@@ -13,6 +13,18 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SecondBatchSkillAssetTests
     {
+        [TestCase(1280,1280,true)]
+        [TestCase(2048,2048,true)]
+        [TestCase(1024,1024,false)]
+        [TestCase(2048,1280,false)]
+        [TestCase(4096,4096,false)]
+        public void AtlasImporterAcceptsLegacyAndHdFourByFourFrames(
+            int width,int height,bool expected)
+        {
+            Assert.That(SecondBatchAtlasImport.SupportedAtlasDimensions(width,height),
+                Is.EqualTo(expected));
+        }
+
         [Test]
         public void NextEightSkillsAreCanonicalAndDoNotOverlapFirstBatch()
         {
