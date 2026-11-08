@@ -165,6 +165,7 @@ namespace Aevareth.Editor
             var root = new GameObject("Lightning Strike Test Presentation",
                 typeof(RectTransform), typeof(BattleSkillPresentation));
             root.layer = 5;
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(1080, 1920);
             try
             {
                 var view = root.GetComponent<BattleSkillPresentation>();
