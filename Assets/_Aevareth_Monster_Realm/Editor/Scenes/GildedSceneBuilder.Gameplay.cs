@@ -57,6 +57,7 @@ namespace Aevareth.Editor
             if((enemyHealth==null)!=(playerHealth==null))throw new InvalidOperationException("Both shared battle health panels are required.");
             bool sharedHealth=enemyHealth!=null;
             var message=Read<Text>(screen,"_message");message.transform.SetParent(root,false);
+            message.gameObject.SetActive(false);
             RemoveOwned(root,"Gilded Battle Feedback");
             Image enemy=null,player=null;
             if(!sharedHealth)
@@ -65,10 +66,8 @@ namespace Aevareth.Editor
                 enemy=GildedArtBuilder.Surface("Gilded Enemy Readability",root);player=GildedArtBuilder.Surface("Gilded Player Readability",root);
                 enemy.raycastTarget=player.raycastTarget=false;enemy.transform.SetSiblingIndex(1);player.transform.SetSiblingIndex(2);
             }
-            var feedback=GildedArtBuilder.Surface("Gilded Battle Feedback",root);feedback.raycastTarget=false;message.transform.SetParent(feedback.transform,false);
-            feedback.transform.SetSiblingIndex(root.Find("Battle Result Content").GetSiblingIndex());
-            SanctuaryUi.Region(message.rectTransform,.025f,.04f,.975f,.96f);GildedArtBuilder.Format(message,24);
-            Set(style,"_content",root);if(!sharedHealth){Set(style,"_enemyPlate",enemy);Set(style,"_playerPlate",player);}Set(style,"_feedbackPlate",feedback);
+            // Future authored scenes do not need the old under-monster caption plate.
+            Set(style,"_content",root);if(!sharedHealth){Set(style,"_enemyPlate",enemy);Set(style,"_playerPlate",player);}Set(style,"_feedbackPlate",null);
             Set(style,"_paper",GildedArtBuilder.Sprite("Paper"));Set(style,"_button",GildedArtBuilder.Sprite("CleanButton"));Set(style,"_headingFont",GildedArtBuilder.Heading);
             Set(style,"_capture",Read<Button>(screen,"_captureButton"));Set(style,"_retreat",Read<Button>(screen,"_retreatButton"));Set(style,"_message",message);
             var result=Read<GameObject>(screen,"_resultPanel");
