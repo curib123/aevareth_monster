@@ -41,6 +41,7 @@ namespace Aevareth.Editor
                     Track(root,"Interlocking bark plates",frames.Skip(4).Take(4).ToArray(),SkillAuthoredSequence.Anchor.Target,.468f,.74f,new Vector2(620,590),Vector2.zero,6.35f,false,false,Curve(0,.85f,.8f,1,1,1),Curve(0,.8f,.1f,1,.9f,1,1,0)),
                     Track(root,"Amber sap seal",new[]{frames[7]},SkillAuthoredSequence.Anchor.Target,.72f,.87f,new Vector2(640,610),Vector2.zero,1,false,false,Curve(0,1,.3f,1.04f,1,1),Curve(0,.8f,1,0))
                 };
+                ConfigureCastShield(score);
                 score.Particles=new[]
                 {
                     Particles(root,"Rising root chips",material,frames[15],SkillAuthoredSequence.Anchor.Target,.152f,.468f,16,18,30,true,new Color(.8f,.65f,.3f)),
@@ -81,6 +82,7 @@ namespace Aevareth.Editor
                 if(owner==null || owner.SkillId!=Id || owner.AuthoredSequence==null ||
                     art==null || art.Loops.Length!=1 || art.Loops[0].Image==null)
                     throw new InvalidOperationException("The original Root Aegis prefab bindings are required.");
+                ConfigureCastShield(owner.AuthoredSequence);
                 var surface=art.Loops[0].Image;
                 surface.name="Root Aegis Front Shield";
                 surface.sprite=frames[7];
@@ -98,6 +100,34 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
             AssetDatabase.SaveAssets();
             Validate(AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab));
+        }
+
+        private static void ConfigureCastShield(SkillAuthoredSequence score)
+        {
+            // Preserve source sprites as editable tracks; show only the new shield
+            // materializing in front of the caster, then hand off to its status loop.
+            foreach(var track in score.Sprites)
+            {
+                if(track?.Image==null)continue;
+                if(track.Image.name=="Interlocking bark plates")
+                {
+                    track.Suppressed=false;
+                    track.Start=.152f;track.End=.72f;track.EndAtContact=true;
+                    track.Offset=new Vector2(150,170);track.Size=new Vector2(350,430);
+                    track.FramesPerSecond=4f;track.Loop=false;
+                    track.Scale=Curve(0,.72f,.22f,1.05f,.6f,.98f,1,1);
+                    track.Opacity=Curve(0,0,.14f,.88f,.8f,1,1,.86f);
+                }
+                else if(track.Image.name=="Amber sap seal")
+                {
+                    track.Suppressed=false;track.EndAtContact=false;
+                    track.Start=.72f;track.End=.88f;
+                    track.Offset=new Vector2(150,170);track.Size=new Vector2(350,430);
+                    track.Scale=Curve(0,.98f,.5f,1.04f,1,1);
+                    track.Opacity=Curve(0,.75f,.2f,1,.7f,.65f,1,0);
+                }
+                else track.Suppressed=true;
+            }
         }
 
         private static SkillPersistentArtwork.LoopTrack FrontShieldLoop(UnityEngine.UI.Image image,Sprite sprite)
