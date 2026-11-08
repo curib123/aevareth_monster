@@ -11,7 +11,8 @@ using UnityEngine;
 namespace Aevareth.Editor
 {
     /// <summary>
-    /// Editor-only cheat data for the eight hand-authored skill presentations.
+    /// Editor-only cheat data for the first and second batches of hand-authored skills.
+    /// The current three-monster showcase equips Batch 02 by default.
     /// Uses the actual monster skill progressions and four-slot equipment limits.
     /// Never writes to a player's default save directory.
     /// </summary>
@@ -47,9 +48,16 @@ namespace Aevareth.Editor
 
         public static readonly string[] Labels =
         {
+            "Leafkit — Bramble Feast, Earthguard, Cleansing Grove, Eroding Roots",
+            "Barkskip — Worldroot Rupture, Vine Lash, Grove Focus, Root Aegis",
+            "Aquafin — Aqua Slash, Tide Focus, Aqua Wall, Pressure Needle"
+        };
+
+        public static readonly string[] OriginalLabels =
+        {
             "Leafkit — Leaf Dart, Vine Lash, Grove Focus, Root Aegis",
-            "Barkskip — Thornbind, Verdant Surge, Seed Lance",
-            "Aquafin — Pressure Needle"
+            "Barkskip — Thornbind, Verdant Surge, Seed Lance, Leaf Dart",
+            "Aquafin — Pressure Needle, Bubble Shot, Aqua Slash, Aqua Wall"
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
@@ -81,7 +89,7 @@ namespace Aevareth.Editor
             return monster;
         }
 
-        public static BattleSkill[] Loadout(int slot) => Loadout(slot, false);
+        public static BattleSkill[] Loadout(int slot) => Loadout(slot, true);
 
         public static BattleSkill[] Loadout(int slot, bool secondBatch)
         {
@@ -96,7 +104,7 @@ namespace Aevareth.Editor
             return skills;
         }
 
-        public static string BuildFixtureJson(bool secondBatch = false)
+        public static string BuildFixtureJson(bool secondBatch = true)
         {
             var loadouts = secondBatch ? SecondBatchLoadouts : EquippedLoadouts;
             var completed = secondBatch ? SecondBatchSkillAuthoring.SkillIds : CompletedSkillIds;
@@ -148,7 +156,7 @@ namespace Aevareth.Editor
         }
 
         /// <summary>Authoring check: each named skill must have the intended saved sequence.</summary>
-        public static string[] MissingAuthoredSequences(bool secondBatch = false)
+        public static string[] MissingAuthoredSequences(bool secondBatch = true)
         {
             var ids=secondBatch ? SecondBatchSkillAuthoring.SkillIds : CompletedSkillIds;
             return ids.Where(id =>
@@ -161,10 +169,13 @@ namespace Aevareth.Editor
         }
 
         [MenuItem("Tools/Aevareth/Testing/Install Eight Skill Cheat Data (Test Session Only)")]
-        public static void InstallIntoIsolatedSession() => InstallIntoIsolatedSession(false);
+        public static void InstallIntoIsolatedSession() => InstallIntoIsolatedSession(true);
 
         [MenuItem("Tools/Aevareth/Testing/Install Next Eight Skill Cheat Data (Test Session Only)")]
         public static void InstallSecondBatchIntoIsolatedSession() => InstallIntoIsolatedSession(true);
+
+        [MenuItem("Tools/Aevareth/Testing/Install Original Eight Skill Cheat Data (Test Session Only)")]
+        public static void InstallOriginalBatchIntoIsolatedSession() => InstallIntoIsolatedSession(false);
 
         private static void InstallIntoIsolatedSession(bool secondBatch)
         {
@@ -188,6 +199,8 @@ namespace Aevareth.Editor
                     "\nNo test progress was installed.", "OK");
                 return;
             }
+            // Validate the actual equipped skills before replacing any isolated
+            // save files. A selected skill must be learned and legal at Lv100.
             string json = BuildFixtureJson(secondBatch);
             if ((File.Exists(JourneySavePaths.WorldPath) || File.Exists(JourneySavePaths.ProfilePath)) &&
                 !EditorUtility.DisplayDialog("Replace isolated test progress?",
@@ -204,14 +217,25 @@ namespace Aevareth.Editor
                 new JourneyProfile("wanderer", "leafkit", "Skill Tester", 20, JourneyOnboardingStage.Complete));
             var loaded = new WorldSession(JourneySavePaths.WorldPath);
             if (loaded.LoadedSaveVersion != 14 || loaded.Progress.EquippedMonsterIds.Count != 3 ||
+                Enumerable.Range(0,TestMonsterIds.Length).Any(index =>
+                {
+                    var monster=LoadMonster(index);
+                    return loaded.Progress.GetMonsterLevel(monster.Id)!=TestLevel ||
+                        !loaded.Progress.GetEquippedSkills(monster)
+                            .Select(skill=>skill?.Id)
+                            .SequenceEqual((secondBatch?SecondBatchLoadouts:EquippedLoadouts)[index]);
+                }) ||
                 AssetDatabase.FindAssets("t:MapDefinition", new[]
                     { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                     .Any(map => !loaded.IsWorldUnlocked(map)))
                 throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
-            EditorUtility.DisplayDialog(secondBatch?"Second Skill Batch Ready":"Eight Skill Showcase Ready",
-                "Three skill-test companions and all ten unlocked world entrances were installed in the isolated test session. " +
-                "Press Play from Home to inspect the Atlas and test the equipped moves.",
+            EditorUtility.DisplayDialog(secondBatch?"Second Skill Batch Ready":"Original Eight Skill Showcase Ready",
+                "Three Level 100 companions are now equipped with four skills each: \n\n" +
+                string.Join("\n",secondBatch?Labels:OriginalLabels) +
+                "\n\nAll ten test world entrances are accessible. " +
+                "Play from Home and switch between monsters to test every skill. " +
+                "Your normal player saves are unchanged.",
                 "OK");
         }
     }

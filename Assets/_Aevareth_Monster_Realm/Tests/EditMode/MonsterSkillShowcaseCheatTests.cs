@@ -13,13 +13,13 @@ namespace Aevareth.Tests.EditMode
     public sealed class MonsterSkillShowcaseCheatTests
     {
         [Test]
-        public void ThreeEligibleMonstersCoverAllEightAuthoredSkillsWithoutBreakingFourSlotLimit()
+        public void OriginalEightRemainAvailableInThreeLegalFourSkillLoadouts()
         {
             var all = new HashSet<string>(StringComparer.Ordinal);
             for (int slot = 0; slot < MonsterSkillShowcaseCheatData.TestMonsterIds.Length; slot++)
             {
                 MonsterDefinition monster = MonsterSkillShowcaseCheatData.LoadMonster(slot);
-                BattleSkill[] skills = MonsterSkillShowcaseCheatData.Loadout(slot);
+                BattleSkill[] skills = MonsterSkillShowcaseCheatData.Loadout(slot, false);
                 Assert.That(skills.Length, Is.EqualTo(4));
                 foreach (BattleSkill skill in skills)
                 {
@@ -44,7 +44,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EveryCompletedSkillHasAnAuthoredSequence()
         {
-            Assert.That(MonsterSkillShowcaseCheatData.MissingAuthoredSequences(),
+            Assert.That(MonsterSkillShowcaseCheatData.MissingAuthoredSequences(false),
                 Is.Empty, "The cheat should not advertise an unimplemented skill animation.");
         }
 
@@ -74,7 +74,7 @@ namespace Aevareth.Tests.EditMode
             Directory.CreateDirectory(folder);
             try
             {
-                File.WriteAllText(file, MonsterSkillShowcaseCheatData.BuildFixtureJson());
+                File.WriteAllText(file, MonsterSkillShowcaseCheatData.BuildFixtureJson(false));
                 var world = new WorldSession(file);
                 Assert.That(world.LoadedSaveVersion, Is.EqualTo(14), world.LastError);
                 Assert.That(world.Progress.ActiveMonsterId, Is.EqualTo("leafkit"));

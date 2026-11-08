@@ -50,6 +50,23 @@ The importer uses ASTC 6x6 compression for Android and preserves
 the game's fixed portrait layout. No import hooks, Play Mode entry
 logic, normal save files, or game-balance definitions are modified.
 
+For the temporary three-monster test game data, use **Tools > Aevareth >
+Testing > Install Next Eight Skill Cheat Data (Test Session Only)**.
+The existing **Install Eight Skill Cheat Data (Test Session Only)** command
+also loads Batch 02 by default. For the original eight instead, select
+**Install Original Eight Skill Cheat Data (Test Session Only)**.
+
+Start the Unity Editor with `AEVARETH_TEST_SESSION=skill_showcase`.
+The new test party is Level 100 with four equipped moves per monster:
+
+- Leafkit: Bramble Feast, Earthguard, Cleansing Grove, Eroding Roots
+- Barkskip: Worldroot Rupture, Vine Lash, Grove Focus, Root Aegis
+- Aquafin: Aqua Slash, Tide Focus, Aqua Wall, Pressure Needle
+
+That covers all eight Batch 02 skills while retaining four original skills
+for quick comparisons. It unlocks the ten test atlas entrances without marking
+any campaign objectives complete and writes only to the isolated test session.
+
 Use **Tools > Aevareth > Testing > Install Next Eight Skill Cheat Data
 (Test Session Only)** in an isolated test session and run the
 `SecondBatchSkillAssetTests` EditMode suite before checking battle
