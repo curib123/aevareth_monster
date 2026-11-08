@@ -18,27 +18,14 @@ MonoBehaviour:
     moonlit silver wave motifs, associated with the water realm.
   Element: 1
   SkillProgression:
-  - water-bubble-shot
   - water-pressure-needle
-  - ice-crystal-focus
-  - ice-rime-leech
-  - ice-glacier-fang
-  - water-purifying-tide
-  - water-leeching-current
-  - ice-rime-guard
-  - ice-cold-snap
-  - water-aqua-wall
-  - water-undertow
-  - water-tidal-wave
-  - ice-permafrost-lance
-  - ice-frost-shard
-  - water-tide-focus
-  - ice-glacial-rupture
-  - water-aqua-slash
-  - ice-brittle-armor
-  - water-eroding-rain
-  - water-deepwater-guard
-  - water-abyssal-rupture
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
   Front: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
   Back: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
   EvolutionFront:

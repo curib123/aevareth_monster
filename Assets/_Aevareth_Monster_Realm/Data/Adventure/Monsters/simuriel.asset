@@ -18,27 +18,14 @@ MonoBehaviour:
     simurgh folklore, with gentle eyes, associated with the light realm.
   Element: 6
   SkillProgression:
-  - light-dawn-strike
-  - light-prismatic-needle
-  - light-halo-shield
-  - electric-grounding-ward
-  - electric-battery-bite
-  - light-revealing-ray
-  - light-radiant-ray
-  - light-dazzle
-  - light-dawn-renewal
-  - electric-circuit-guard
-  - electric-arc-needle
-  - electric-static-barrier
-  - electric-thunder-claw
-  - light-beacon-focus
-  - electric-overcharge
-  - light-sunward-guard
-  - light-purifying-halo
-  - electric-ion-corrosion
-  - electric-thunderbreak
-  - light-daybreak-judgment
-  - light-solar-chorus
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
   Back: {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
   EvolutionFront:

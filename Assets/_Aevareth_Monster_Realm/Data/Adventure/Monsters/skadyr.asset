@@ -18,27 +18,14 @@ MonoBehaviour:
     antlers and silver frost, associated with the ice realm.
   Element: 5
   SkillProgression:
-  - ice-glacier-fang
-  - grass-seed-lance
-  - ice-rime-guard
-  - ice-crystal-focus
-  - grass-bramble-feast
-  - ice-rime-leech
-  - ice-brittle-armor
-  - grass-eroding-roots
-  - grass-cleansing-grove
   - grass-leaf-dart
-  - ice-frost-shard
-  - ice-glacial-rupture
-  - ice-thawing-ward
-  - ice-cold-snap
-  - grass-root-aegis
   - grass-vine-lash
-  - ice-permafrost-lance
   - grass-grove-focus
-  - grass-worldroot-rupture
-  - ice-ice-shield
-  - ice-frost-destruction
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: 10c1d00cc28b7204d87ca59d6364c268, type: 3}
   Back: {fileID: 21300000, guid: 10c1d00cc28b7204d87ca59d6364c268, type: 3}
   EvolutionFront:
