@@ -146,6 +146,15 @@ namespace Aevareth.Editor
             var track = fill.transform.parent.GetComponent<Image>();
             CommerceUi.Region(portrait.rectTransform, .04f, .23f, .96f, .90f); portrait.preserveAspect = true;
             CommerceUi.Region(element.rectTransform, .04f, .85f, .16f, .98f);
+            // The saved element PNG is a medallion with its own circular face.
+            // Author a glyph-only symbol on this same existing art socket,
+            // rather than stacking another circle texture around it.
+            var elementalGlyph = element.GetComponent<MapElementGraphic>();
+            if (elementalGlyph == null) elementalGlyph = element.gameObject.AddComponent<MapElementGraphic>();
+            elementalGlyph.Symbol = MapNodeSymbol.Element;
+            elementalGlyph.raycastTarget = false;
+            element.enabled = false;
+            element.raycastTarget = false;
             CommerceUi.Region(name.rectTransform, .17f, .84f, .97f, .99f);
             CommerceUi.Region(health.rectTransform, .08f, .155f, .92f, .255f);
             CommerceUi.Region(track.rectTransform, .08f, .075f, .92f, .155f);
