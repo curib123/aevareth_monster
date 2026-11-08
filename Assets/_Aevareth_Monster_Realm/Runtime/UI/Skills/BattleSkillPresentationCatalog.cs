@@ -17,6 +17,14 @@ namespace Aevareth.UI
             for (int i = 0; i < _prefabs.Length; i++)
                 if (_prefabs[i] != null && string.Equals(_prefabs[i].SkillId, skillId, StringComparison.Ordinal))
                     return _prefabs[i];
+#if UNITY_EDITOR
+            // The isolated skill showcase can resolve its own prefab without
+            // modifying the eight-entry production presentation asset.
+            if (Aevareth.Adventure.BattleSkills.LightningStrikeTestSession &&
+                skillId == "electric-lightning-strike")
+                return UnityEditor.AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                    "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/electric-lightning-strike.prefab");
+#endif
             return null;
         }
 
