@@ -453,8 +453,20 @@ namespace Aevareth.UI
                 Quaternion.Euler(0,0,Mathf.Clamp(cameraFrame.Tilt,-1.5f,1.5f)*strength);
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
-            _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,
-                new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(t),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(t),.85f,1.15f),1));
+            // Subtle animated anticipation is added to each existing bespoke
+            // monster motion curve. It does not overwrite authored leaps or dashes.
+            float chargePhase=Mathf.SmoothStep(0f,1f,
+                Mathf.InverseLerp(0f,_active.ReleaseTime,t)) *
+                (1f-Mathf.SmoothStep(0f,1f,
+                    Mathf.InverseLerp(_active.ReleaseTime,_active.ContactTime,t)));
+            float squeeze=skill.Kind==SkillKind.Direct?.024f:
+                skill.Kind==SkillKind.Buff || skill.Kind==SkillKind.Shield?.012f:.017f;
+            float anticipationX=1f+chargePhase*squeeze;
+            float anticipationY=1f-chargePhase*squeeze*.8f;
+            _caster.rectTransform.localScale=Vector3.Scale(_casterPose.Scale,
+                new Vector3(
+                    Mathf.Clamp(score.CasterScaleX.Evaluate(t)*anticipationX,.85f,1.15f),
+                    Mathf.Clamp(score.CasterScaleY.Evaluate(t)*anticipationY,.85f,1.15f),1f));
             if (HasImpacted && attacking)
             {
                 // Target pose is driven by the entire authored recoil curve.
@@ -701,8 +713,18 @@ namespace Aevareth.UI
                 if (_voices[i] == null) continue;
                 // Preparation and release make room for the contact transient; impact owns its
                 // independent voice through recovery, even when the recovery cue overlaps it.
-                float gain = _voicePhases[i] == 0 ? 1f - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.27f, .53f, canonicalTime)) :
-                    _voicePhases[i] == 1 ? Mathf.Lerp(1f, .2f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.53f, .72f, canonicalTime))) : 1f;
+                // Layered SFX: windup gives way to release, release ducks
+                // as the contact transient lands, while the actual hit rings
+                // through recovery. Never restart sounds during hit-stop.
+                float gain = _voicePhases[i] == 0 ?
+                    1f-Mathf.SmoothStep(0f,1f,
+                        Mathf.InverseLerp(.24f,.53f,canonicalTime)) :
+                    _voicePhases[i] == 1 ?
+                    Mathf.Lerp(1f,.12f,Mathf.SmoothStep(0f,1f,
+                        Mathf.InverseLerp(.49f,.65f,canonicalTime))) :
+                    _voicePhases[i] == 2 || _voicePhases[i] == 3 ?
+                    1f-.24f*Mathf.SmoothStep(0f,1f,
+                        Mathf.InverseLerp(.72f,.95f,canonicalTime)) : 1f;
                 _voices[i].volume = _voiceLevels[i] * gain * _worldSfxVolume;
             }
         }
