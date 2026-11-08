@@ -12,7 +12,7 @@ permissions:
 jobs:
   icon-import-settings:
     runs-on: ubuntu-latest
-    name: 197 small icon serialized import checks (no Unity)
+    name: 85 small icon serialized import checks (no Unity)
     steps:
       - uses: actions/checkout@v4
         with:

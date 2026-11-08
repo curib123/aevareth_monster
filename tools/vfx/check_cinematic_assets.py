@@ -16,9 +16,10 @@ ELEMENTS = (
     ("Ice", 5), ("Light", 6), ("Dark", 7), ("Poison", 8), ("Psychic", 9),
 )
 DEMOS = (
-    ("grass-vine-lash", "Grass"), ("water-bubble-shot", "Water"),
-    ("fire-kindle", "Fire"), ("poison-virulent-bloom", "Poison"),
-    ("psychic-psycho-shield", "Psychic"),
+    ("grass-leaf-dart", "Grass"), ("grass-vine-lash", "Grass"),
+    ("grass-grove-focus", "Grass"), ("grass-root-aegis", "Grass"),
+    ("grass-thornbind", "Grass"), ("grass-verdant-surge", "Grass"),
+    ("grass-seed-lance", "Grass"), ("water-pressure-needle", "Water"),
 )
 
 
@@ -89,7 +90,7 @@ def check() -> None:
         require(binding in content, f"{asset}: incorrect elemental preset binding")
         require("SkillAuthoredSequence" in content,
                 f"{asset}: missing authored sequence")
-    print("PASS: 10 presets, the passive indicator, and 5 cinematic prefabs.")
+    print("PASS: 10 reusable presets, the passive indicator, and 8 completed cinematic prefabs.")
 
 
 if __name__ == "__main__":

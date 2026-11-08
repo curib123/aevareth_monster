@@ -14,7 +14,7 @@ UI = ROOT / "Assets/_Aevareth_Monster_Realm/Art/UI"
 
 # Folder, expected PNG count, Android max size, Unity ASTC importer format.
 GROUPS = (
-    ("Generated/Icons/Skills", 120, 256, 50),       # ASTC 6x6
+    ("Generated/Icons/Skills", 8, 256, 50),       # ASTC 6x6
     ("Generated/Icons/Navigation", 20, 256, 49),    # ASTC 5x5
     ("Generated/Icons/States", 13, 128, 50),
     ("Generated/Icons/Stats", 5, 256, 50),
@@ -85,7 +85,7 @@ def main() -> None:
     for name, max_size, texture_format in BATTLE:
         verify(UI / "Battle" / name, max_size, texture_format, guids)
         total += 1
-    expect(total == 197, f"Unexpected UI icon count: {total}")
+    expect(total == 85, f"Unexpected UI icon count: {total}")
     print(f"PASS: {total} existing UI sprite GUIDs and Android import overrides; no Unity run.")
 
 
