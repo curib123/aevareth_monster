@@ -21,6 +21,12 @@ namespace Aevareth.Adventure
         public int MaxUses => UnlockLevel >= 40 ? 5 : Kind == SkillKind.Direct ? 15 : Kind == SkillKind.Ranged ? 25 : 10;
         public int PowerPercent { get; }
         public SkillKind Kind { get; }
+        /// <summary>
+        /// Uses the same resolved-hit classification in combat and the battle HUD.
+        /// Self-support and status-only moves have no elemental damage matchup.
+        /// </summary>
+        public bool DealsDamage => Kind == SkillKind.Ranged || Kind == SkillKind.Direct ||
+            Kind == SkillKind.Debuff && PowerPercent > 0;
         public SkillType Type => Kind == SkillKind.Buff ? SkillType.Buff : Kind == SkillKind.Debuff ? SkillType.Debuff :
             Kind == SkillKind.Shield ? SkillType.Shield : SkillType.Attack;
         public StatusKind Status { get; }
