@@ -421,6 +421,7 @@ namespace Aevareth.UI
                             feedbackStart = Time.unscaledTime;
                             ReactToHit(false, _battle.LastPlayerDamage, skill.Behavior == SkillBehavior.Shatter);
                             _statusPresentation?.PresentActivation(_battle,skill,false);
+                            RefreshStatusHud();
                         }
                         float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                         SetInterpolatedHp(Mathf.Lerp(oldPlayerHp, _battle.PlayerHpAfterPlayerAction, blend),
@@ -520,6 +521,7 @@ namespace Aevareth.UI
                                 feedbackStart = Time.unscaledTime;
                                 ReactToHit(enemyCaster, damage, skill.Behavior == SkillBehavior.Shatter);
                                 _statusPresentation?.PresentActivation(_battle,skill,enemyCaster);
+                                RefreshStatusHud();
                             }
                             float blend = Mathf.SmoothStep(0, 1, (Time.unscaledTime - feedbackStart) / .4f);
                             SetInterpolatedHp(Mathf.Lerp(oldPlayer, playerHp, blend), Mathf.Lerp(oldEnemy, enemyHp, blend));
@@ -1023,7 +1025,7 @@ namespace Aevareth.UI
                 _statusPresentation.HudSummary(true) : string.Empty;
             string label = string.IsNullOrEmpty(player) ? string.Empty : "YOU  " + player;
             if (!string.IsNullOrEmpty(enemy))
-                label += (label.Length > 0 ? "\\n" : string.Empty) + "FOE  " + enemy;
+                label += (label.Length > 0 ? "\n" : string.Empty) + "FOE  " + enemy;
             SetText(_playerStatus, label);
             _playerStatus.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
         }
