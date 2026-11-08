@@ -86,7 +86,20 @@ namespace Aevareth.UI
                 if (slot.Element != null)
                 {
                     slot.Element.sprite = element >= 0 && element < _elementIcons.Length ? _elementIcons[element] : null;
-                    slot.Element.enabled = slot.Element.sprite != null;
+                    // The older elemental PNG includes a circular badge. The authored
+                    // MapElementGraphic draws only the inner elemental symbol, so no
+                    // duplicate disc/ring is rendered behind the type icon.
+                    var glyph = slot.Element.GetComponent<MapElementGraphic>();
+                    if (glyph != null)
+                    {
+                        slot.Element.enabled = false;
+                        glyph.Symbol = MapNodeSymbol.Element;
+                        glyph.Element = member.Definition != null ? member.Definition.Element : MapElement.Grass;
+                        glyph.color = MapElementGraphic.ElementColor(glyph.Element);
+                        glyph.raycastTarget = false;
+                        glyph.enabled = element >= 0;
+                    }
+                    else slot.Element.enabled = slot.Element.sprite != null;
                 }
                 if (slot.Type != null)
                 {
@@ -115,7 +128,7 @@ namespace Aevareth.UI
         private static void FitPortrait(Slot slot)
         {
             if (slot?.Portrait == null || slot.Portrait.sprite == null) return;
-            MonsterSilhouetteLayout.FitInRect(slot.Portrait, slot.Portrait.sprite, new Rect(0, 0, 1, 1),
+            MonsterSilhouetteLayout.FitHeroInRect(slot.Portrait, slot.Portrait.sprite, new Rect(0, 0, 1, 1),
                 slot.PortraitSlot.Resolve(slot.Portrait.rectTransform), MonsterSizeContext.Card);
         }
         private void OnRectTransformDimensionsChange()
