@@ -55,6 +55,7 @@ namespace Aevareth.Editor
                 var status=root.GetComponentInChildren<SkillStatusPresentation>(true);
                 if(status==null)throw new InvalidOperationException("Preserve the existing Root Aegis status template.");
                 var art=status.gameObject.AddComponent<SkillPersistentArtwork>();
+                art.FollowMonsterHead=true; art.HeadGap=32f;
                 var image=Track(status.gameObject,"Root Aegis Overhead Shield",frames.Skip(8).Take(4).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(175,225),Vector2.zero,5,true,false,Curve(0,1,1,1),Curve(0,1,1,1)).Image;
                 art.Loops=new[]{FrontShieldLoop(image,frames.Skip(8).Take(4).ToArray())};
                 art.Reaction=Track(status.gameObject,"Splinter and retract",frames.Skip(12).ToArray(),SkillAuthoredSequence.Anchor.Caster,0,1,new Vector2(175,225),Vector2.zero,6,false,false,Curve(0,1,1,1),Curve(0,1,1,0)).Image;
@@ -116,6 +117,7 @@ namespace Aevareth.Editor
                 surface.preserveAspect=true;
                 surface.raycastTarget=false;
                 art.Loops=new[]{FrontShieldLoop(surface,frames.Skip(8).Take(4).ToArray())};
+                art.FollowMonsterHead=true; art.HeadGap=32f;
                 art.ReactionOrigin=new Vector2(0,420);
                 art.ReactionFrames=frames.Skip(12).ToArray();
                 art.HitFrameCount=2;
@@ -138,6 +140,8 @@ namespace Aevareth.Editor
 
         private static void ConfigureCastShield(SkillAuthoredSequence score,Sprite[] frames)
         {
+            score.AnchorCasterSpritesAboveMonster=true;
+            score.CasterTopGap=32f;
             // The provided atlas has eight formation frames, four active loop frames,
             // two absorbed-hit frames and two final-discharge frames. Show the
             // formation ABOVE the caster, not at the enemy's target anchor.
@@ -183,6 +187,8 @@ namespace Aevareth.Editor
                 status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Length!=4 || t.Frames.Any(f=>f==null) ||
                     t.Sway!=0 || t.ScalePulse<=0 || Mathf.Abs(t.Position.x)>.01f || t.Position.y<390) ||
                 status.Artwork.HitFrameCount!=2 || status.Artwork.ReactionFrames.Length!=4 ||
+                !status.Artwork.FollowMonsterHead || status.Artwork.HeadGap<20 ||
+                !owner.AuthoredSequence.AnchorCasterSpritesAboveMonster ||
                 owner.AuthoredSequence.Sprites.Count(t=>!t.Suppressed)!=1 ||
                 owner.AuthoredSequence.Sprites.Single(t=>!t.Suppressed).Frames.Length!=8 ||
                 owner.AuthoredSequence.Sprites.Single(t=>!t.Suppressed).Anchor!=SkillAuthoredSequence.Anchor.Caster ||
