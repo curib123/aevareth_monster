@@ -1,0 +1,643 @@
+fileFormatVersion: 2
+guid: 14b08c944563dc549b3b4de2ebc1edf7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7987650432837811895
+    second: water-tide-focus_0
+  - first:
+      213: 8648676597330930464
+    second: water-tide-focus_1
+  - first:
+      213: -6514981665614084926
+    second: water-tide-focus_2
+  - first:
+      213: -7396531151693863779
+    second: water-tide-focus_3
+  - first:
+      213: -1681719968556236760
+    second: water-tide-focus_4
+  - first:
+      213: -3348744171827071725
+    second: water-tide-focus_5
+  - first:
+      213: -8821739209401303538
+    second: water-tide-focus_6
+  - first:
+      213: -667483947395701312
+    second: water-tide-focus_7
+  - first:
+      213: -7455355914713487323
+    second: water-tide-focus_8
+  - first:
+      213: 9144822169079033013
+    second: water-tide-focus_9
+  - first:
+      213: -2862970600572214974
+    second: water-tide-focus_10
+  - first:
+      213: -30178093150348770
+    second: water-tide-focus_11
+  - first:
+      213: 8352082061043916620
+    second: water-tide-focus_12
+  - first:
+      213: -7829406654058760547
+    second: water-tide-focus_13
+  - first:
+      213: -5393878690433660504
+    second: water-tide-focus_14
+  - first:
+      213: 7899933046156890503
+    second: water-tide-focus_15
+  - first:
+      213: 4602957067337915333
+    second: water-tide-focus_16
+  - first:
+      213: 8206648264962144983
+    second: water-tide-focus_17
+  - first:
+      213: -4222038456262679186
+    second: water-tide-focus_18
+  - first:
+      213: -6338040761686861740
+    second: water-tide-focus_19
+  - first:
+      213: -6591254975124984050
+    second: water-tide-focus_20
+  - first:
+      213: -1157213848927231786
+    second: water-tide-focus_21
+  - first:
+      213: -3321550145027073313
+    second: water-tide-focus_22
+  - first:
+      213: -4951564544926099886
+    second: water-tide-focus_23
+  - first:
+      213: -1260704212546116784
+    second: water-tide-focus_24
+  - first:
+      213: 8951789382263706394
+    second: water-tide-focus_25
+  - first:
+      213: -7480226494117205898
+    second: water-tide-focus_26
+  - first:
+      213: -4990154077353534938
+    second: water-tide-focus_27
+  - first:
+      213: 7375850163452390111
+    second: water-tide-focus_28
+  - first:
+      213: -9161195044375876746
+    second: water-tide-focus_29
+  - first:
+      213: -8364427791992570612
+    second: water-tide-focus_30
+  - first:
+      213: 6488220495482763112
+    second: water-tide-focus_31
+  - first:
+      213: 5519224356759463504
+    second: water-tide-focus_32
+  - first:
+      213: -600786216570452728
+    second: water-tide-focus_33
+  - first:
+      213: 240720352437157971
+    second: water-tide-focus_34
+  - first:
+      213: 3112470929952580106
+    second: water-tide-focus_35
+  - first:
+      213: -6247038588800646326
+    second: water-tide-focus_36
+  - first:
+      213: 3257103026610344972
+    second: water-tide-focus_37
+  - first:
+      213: 4405173556469021521
+    second: water-tide-focus_38
+  - first:
+      213: -919265788564364919
+    second: water-tide-focus_39
+  - first:
+      213: -7361413245427811383
+    second: water-tide-focus_40
+  - first:
+      213: 614307782485558298
+    second: water-tide-focus_41
+  - first:
+      213: 1120749964965333564
+    second: water-tide-focus_42
+  - first:
+      213: 5684243015856873563
+    second: water-tide-focus_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: b02-water-tide-focus-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2347eaf2b81139d4189dfc5a87b9172a
+      internalID: -1502694940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-01
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dffb31fe64b32614893fed6d9f83f112
+      internalID: -1546549642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-02
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ad5705d4260d434487764e8f52581c4
+      internalID: 306312606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-03
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c6aad1e7688ec44893d8e0723c0a55
+      internalID: 1793855676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 210caea76f002d447ae80f7926fc23d4
+      internalID: -280993363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb172cfdb78f4824e9b6335ba239d035
+      internalID: 596699540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-06
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d594b6b408fdca64aabcd0b143792564
+      internalID: -1168576841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-07
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c3aebba2dcff86459429cd1f59ddde8
+      internalID: 1135828453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2c3abe17f60aa34ea353e652d94d1cd
+      internalID: -1724480351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-09
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a26318aed5f7774d8ccc5d1cb09ecdf
+      internalID: -849381568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fe34e45d731e7e45979b317edc9a92c
+      internalID: -113029995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-11
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 773e1b42864d7ef47bb9da890c072c52
+      internalID: -1506827216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb9558b6401e67f4cb5a95566feb8894
+      internalID: 1694806737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93abeffce8eff3a44be50ddefd5cea4f
+      internalID: -1180988352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-14
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a179ee01f1968d418fcd90ca5c5f240
+      internalID: 254298315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-tide-focus-15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 823083b4ba1dd6941841813ea2e4a4e9
+      internalID: 1270865572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f003f2ee85c66e44f8903a4253e7b303
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      b02-water-tide-focus-00: -1502694940
+      b02-water-tide-focus-01: -1546549642
+      b02-water-tide-focus-02: 306312606
+      b02-water-tide-focus-03: 1793855676
+      b02-water-tide-focus-04: -280993363
+      b02-water-tide-focus-05: 596699540
+      b02-water-tide-focus-06: -1168576841
+      b02-water-tide-focus-07: 1135828453
+      b02-water-tide-focus-08: -1724480351
+      b02-water-tide-focus-09: -849381568
+      b02-water-tide-focus-10: -113029995
+      b02-water-tide-focus-11: -1506827216
+      b02-water-tide-focus-12: 1694806737
+      b02-water-tide-focus-13: -1180988352
+      b02-water-tide-focus-14: 254298315
+      b02-water-tide-focus-15: 1270865572
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

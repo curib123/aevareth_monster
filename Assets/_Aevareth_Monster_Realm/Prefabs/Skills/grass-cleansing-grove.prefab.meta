@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: c719617c9526f2043b79b1687757d837
+labels:
+- aevareth-skill-batch-02
 PrefabImporter:
   externalObjects: {}
   userData: 

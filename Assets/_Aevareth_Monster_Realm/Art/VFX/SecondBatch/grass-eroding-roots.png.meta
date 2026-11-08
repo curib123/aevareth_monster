@@ -1,0 +1,655 @@
+fileFormatVersion: 2
+guid: e0e26a26f2cd3fc42ad0fc245144e1c1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8350809626243385227
+    second: grass-eroding-roots_0
+  - first:
+      213: -7748605440644167706
+    second: grass-eroding-roots_1
+  - first:
+      213: 7989347987817676542
+    second: grass-eroding-roots_2
+  - first:
+      213: 6209326410293286837
+    second: grass-eroding-roots_3
+  - first:
+      213: 8603202564766145280
+    second: grass-eroding-roots_4
+  - first:
+      213: -161991353425559396
+    second: grass-eroding-roots_5
+  - first:
+      213: 7937232291614116802
+    second: grass-eroding-roots_6
+  - first:
+      213: -2968754932994152775
+    second: grass-eroding-roots_7
+  - first:
+      213: 7284421306570860493
+    second: grass-eroding-roots_8
+  - first:
+      213: -5182520104295232751
+    second: grass-eroding-roots_9
+  - first:
+      213: -6205161376176515968
+    second: grass-eroding-roots_10
+  - first:
+      213: -2115613274687908242
+    second: grass-eroding-roots_11
+  - first:
+      213: 3372702174726396228
+    second: grass-eroding-roots_12
+  - first:
+      213: -2642620165536518509
+    second: grass-eroding-roots_13
+  - first:
+      213: 9104038524202071830
+    second: grass-eroding-roots_14
+  - first:
+      213: -1444365592550583025
+    second: grass-eroding-roots_15
+  - first:
+      213: 4858795580864618092
+    second: grass-eroding-roots_16
+  - first:
+      213: -8226486904528864225
+    second: grass-eroding-roots_17
+  - first:
+      213: -6179252775507821009
+    second: grass-eroding-roots_18
+  - first:
+      213: -8943055651457335811
+    second: grass-eroding-roots_19
+  - first:
+      213: -6472275411522634022
+    second: grass-eroding-roots_20
+  - first:
+      213: 3127364930459965038
+    second: grass-eroding-roots_21
+  - first:
+      213: -7463299976445592747
+    second: grass-eroding-roots_22
+  - first:
+      213: 6791705481930022600
+    second: grass-eroding-roots_23
+  - first:
+      213: -7576182325016490434
+    second: grass-eroding-roots_24
+  - first:
+      213: 876715641737293825
+    second: grass-eroding-roots_25
+  - first:
+      213: -9175225256750976486
+    second: grass-eroding-roots_26
+  - first:
+      213: 8087148042480941869
+    second: grass-eroding-roots_27
+  - first:
+      213: -3453075209307269568
+    second: grass-eroding-roots_28
+  - first:
+      213: 6477457447660188671
+    second: grass-eroding-roots_29
+  - first:
+      213: 7245524934269859313
+    second: grass-eroding-roots_30
+  - first:
+      213: 8511778784503977946
+    second: grass-eroding-roots_31
+  - first:
+      213: 6509371959757848406
+    second: grass-eroding-roots_32
+  - first:
+      213: 1109441214091218739
+    second: grass-eroding-roots_33
+  - first:
+      213: 5039001010931267939
+    second: grass-eroding-roots_34
+  - first:
+      213: 2194209461693866900
+    second: grass-eroding-roots_35
+  - first:
+      213: -7251088454537458257
+    second: grass-eroding-roots_36
+  - first:
+      213: -7637722548471135837
+    second: grass-eroding-roots_37
+  - first:
+      213: -5959371400461605849
+    second: grass-eroding-roots_38
+  - first:
+      213: -7706030504956071709
+    second: grass-eroding-roots_39
+  - first:
+      213: 8301935491687152220
+    second: grass-eroding-roots_40
+  - first:
+      213: 5033959955146112506
+    second: grass-eroding-roots_41
+  - first:
+      213: -6140331424449146533
+    second: grass-eroding-roots_42
+  - first:
+      213: -5720770745503129213
+    second: grass-eroding-roots_43
+  - first:
+      213: 756887408250622104
+    second: grass-eroding-roots_44
+  - first:
+      213: -1983491601808605278
+    second: grass-eroding-roots_45
+  - first:
+      213: 5165886505844122239
+    second: grass-eroding-roots_46
+  - first:
+      213: 2547678654891088573
+    second: grass-eroding-roots_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea9ee0f19ebf4414ebefbd80c18933e1
+      internalID: 1739134005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-01
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02d1b35cb0dcd2c4c81b112771c9b744
+      internalID: -916033072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-02
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f1d7480ebf64c64a8c0507dd1008ba3
+      internalID: 1978761993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-03
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c91bcfe49fd464799cfa858c05f5ef
+      internalID: -43407758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77ae0f2ec5e192e4896df5b875e5e8e8
+      internalID: 438812032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 036822e87659fef4d9c24d1c3b89c82f
+      internalID: -231593203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-06
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd111b3f2fcd5d447af761b58e7b01dd
+      internalID: 83925024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-07
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f98d372fc0e6414d851b99109994413
+      internalID: -405890646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3429eac54ce172746acf505b91ffd0c1
+      internalID: 2051154676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-09
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c87fb149f27ce4f96de9d94fe07f3d
+      internalID: 768101009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd04b97237c45e54a9fa05c283b89497
+      internalID: 705268109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-11
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fc56697bfe738e42a9793c44ed780e2
+      internalID: 516985742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea3464a63614dc47aa327be7b426cd2
+      internalID: 1790986125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bfdc93e7df016047abb6b9129726612
+      internalID: -979210521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-14
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0e4d6870b5b378439980910bc872747
+      internalID: -530469976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-eroding-roots-15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f6da51070af8e84489bccd580c4edf7
+      internalID: -568518389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3105ebf4e1133e043b5e181fc61ee3b3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      b02-grass-eroding-roots-00: 1739134005
+      b02-grass-eroding-roots-01: -916033072
+      b02-grass-eroding-roots-02: 1978761993
+      b02-grass-eroding-roots-03: -43407758
+      b02-grass-eroding-roots-04: 438812032
+      b02-grass-eroding-roots-05: -231593203
+      b02-grass-eroding-roots-06: 83925024
+      b02-grass-eroding-roots-07: -405890646
+      b02-grass-eroding-roots-08: 2051154676
+      b02-grass-eroding-roots-09: 768101009
+      b02-grass-eroding-roots-10: 705268109
+      b02-grass-eroding-roots-11: 516985742
+      b02-grass-eroding-roots-12: 1790986125
+      b02-grass-eroding-roots-13: -979210521
+      b02-grass-eroding-roots-14: -530469976
+      b02-grass-eroding-roots-15: -568518389
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

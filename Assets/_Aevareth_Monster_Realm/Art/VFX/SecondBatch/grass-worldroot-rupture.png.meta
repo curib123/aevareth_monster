@@ -1,0 +1,640 @@
+fileFormatVersion: 2
+guid: f4939daca87928f4db114ec83ebb8f8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2390418723792160554
+    second: grass-worldroot-rupture_0
+  - first:
+      213: 4408084032598420731
+    second: grass-worldroot-rupture_1
+  - first:
+      213: -6084212620001366056
+    second: grass-worldroot-rupture_2
+  - first:
+      213: 7983966382444754959
+    second: grass-worldroot-rupture_3
+  - first:
+      213: -817012449118334928
+    second: grass-worldroot-rupture_4
+  - first:
+      213: 2394683355774371576
+    second: grass-worldroot-rupture_5
+  - first:
+      213: -5675915451377141687
+    second: grass-worldroot-rupture_6
+  - first:
+      213: 2207190602190418004
+    second: grass-worldroot-rupture_7
+  - first:
+      213: 7218497655076291630
+    second: grass-worldroot-rupture_8
+  - first:
+      213: 2065861422639034496
+    second: grass-worldroot-rupture_9
+  - first:
+      213: 6550384142959712583
+    second: grass-worldroot-rupture_10
+  - first:
+      213: -7371542864250436453
+    second: grass-worldroot-rupture_11
+  - first:
+      213: 1832764700759609876
+    second: grass-worldroot-rupture_12
+  - first:
+      213: -956902875597387400
+    second: grass-worldroot-rupture_13
+  - first:
+      213: 2072181231565195028
+    second: grass-worldroot-rupture_14
+  - first:
+      213: 1311867860795086253
+    second: grass-worldroot-rupture_15
+  - first:
+      213: 7445324480234964252
+    second: grass-worldroot-rupture_16
+  - first:
+      213: 3276117611304135282
+    second: grass-worldroot-rupture_17
+  - first:
+      213: -7762683508219514459
+    second: grass-worldroot-rupture_18
+  - first:
+      213: -1699961112499508276
+    second: grass-worldroot-rupture_19
+  - first:
+      213: 6265632869797139775
+    second: grass-worldroot-rupture_20
+  - first:
+      213: 1964922507449556053
+    second: grass-worldroot-rupture_21
+  - first:
+      213: -6973592447359127747
+    second: grass-worldroot-rupture_22
+  - first:
+      213: 7268307553756522337
+    second: grass-worldroot-rupture_23
+  - first:
+      213: 5104104393058261832
+    second: grass-worldroot-rupture_24
+  - first:
+      213: 6597965301546109324
+    second: grass-worldroot-rupture_25
+  - first:
+      213: 5956547549641873947
+    second: grass-worldroot-rupture_26
+  - first:
+      213: -6288842186438421351
+    second: grass-worldroot-rupture_27
+  - first:
+      213: 4267754130934789378
+    second: grass-worldroot-rupture_28
+  - first:
+      213: 2032076845792017718
+    second: grass-worldroot-rupture_29
+  - first:
+      213: 2672626299758074619
+    second: grass-worldroot-rupture_30
+  - first:
+      213: -3951268385005656875
+    second: grass-worldroot-rupture_31
+  - first:
+      213: -5788042326898126489
+    second: grass-worldroot-rupture_32
+  - first:
+      213: 943801208477871652
+    second: grass-worldroot-rupture_33
+  - first:
+      213: 4877007882744507572
+    second: grass-worldroot-rupture_34
+  - first:
+      213: 7777495492797932659
+    second: grass-worldroot-rupture_35
+  - first:
+      213: -4748152213279392248
+    second: grass-worldroot-rupture_36
+  - first:
+      213: 1120675771179483472
+    second: grass-worldroot-rupture_37
+  - first:
+      213: -7823642598045741036
+    second: grass-worldroot-rupture_38
+  - first:
+      213: -3357690052362319198
+    second: grass-worldroot-rupture_39
+  - first:
+      213: -7136995634703217870
+    second: grass-worldroot-rupture_40
+  - first:
+      213: 1927759116799637000
+    second: grass-worldroot-rupture_41
+  - first:
+      213: -7999798541380182339
+    second: grass-worldroot-rupture_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a066dec84d8411b49b17324e87611619
+      internalID: 444847939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-01
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ebd572183cf034080fdd949cfcdcf7
+      internalID: -478972098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-02
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd1d518a0d9f484c9397ea5d601b09a
+      internalID: -255557654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-03
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11881d931c464474c862be581aebab57
+      internalID: -1277540543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f97c3e8fa0b634c869d5dbb989acd7
+      internalID: -1718863851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa3caacdcd7cacf41a70294f76637ac4
+      internalID: -1032115699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-06
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 700d305bec7b2064a89e5cfd53a99db2
+      internalID: -1109085206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-07
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66a30aee0ea521a48bdfbba0f7760ef0
+      internalID: -892933111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 539dd19cfede9f6488c21c241fbb7d95
+      internalID: -1619601785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-09
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 034f4032d64bbd9468709a550939ef0a
+      internalID: 1825765987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6c54ea2005ba244a6ca993bd4d6d56
+      internalID: 1345311781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-11
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb480ecc05bbd9f4380b4360c502e281
+      internalID: 1234942568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ee2a682393cc7a489d0c12a6b5cc4c9
+      internalID: -969705648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec89ab982261a249a0ad0629055029e
+      internalID: 460827045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-14
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b157b8fd83970414683d4a9144c851cb
+      internalID: -1053735075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-grass-worldroot-rupture-15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec49cafb0f47401408a105f86e16c5e8
+      internalID: 176462096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e58a809ebe4e4874cb0ceebb5192bbc4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      b02-grass-worldroot-rupture-00: 444847939
+      b02-grass-worldroot-rupture-01: -478972098
+      b02-grass-worldroot-rupture-02: -255557654
+      b02-grass-worldroot-rupture-03: -1277540543
+      b02-grass-worldroot-rupture-04: -1718863851
+      b02-grass-worldroot-rupture-05: -1032115699
+      b02-grass-worldroot-rupture-06: -1109085206
+      b02-grass-worldroot-rupture-07: -892933111
+      b02-grass-worldroot-rupture-08: -1619601785
+      b02-grass-worldroot-rupture-09: 1825765987
+      b02-grass-worldroot-rupture-10: 1345311781
+      b02-grass-worldroot-rupture-11: 1234942568
+      b02-grass-worldroot-rupture-12: -969705648
+      b02-grass-worldroot-rupture-13: 460827045
+      b02-grass-worldroot-rupture-14: -1053735075
+      b02-grass-worldroot-rupture-15: 176462096
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

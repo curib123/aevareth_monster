@@ -1,0 +1,643 @@
+fileFormatVersion: 2
+guid: b6bb5cdfcc5a271459801946c548d235
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2343994636241501654
+    second: water-aqua-slash_0
+  - first:
+      213: -8609786777683854081
+    second: water-aqua-slash_1
+  - first:
+      213: -4911954003154273851
+    second: water-aqua-slash_2
+  - first:
+      213: 2134947611283040798
+    second: water-aqua-slash_3
+  - first:
+      213: -7842943462552151018
+    second: water-aqua-slash_4
+  - first:
+      213: -7203849449014982202
+    second: water-aqua-slash_5
+  - first:
+      213: 8940092709097117253
+    second: water-aqua-slash_6
+  - first:
+      213: -3905500283680086059
+    second: water-aqua-slash_7
+  - first:
+      213: 1276124018400017525
+    second: water-aqua-slash_8
+  - first:
+      213: 488752401217275648
+    second: water-aqua-slash_9
+  - first:
+      213: -5196812344982108605
+    second: water-aqua-slash_10
+  - first:
+      213: -7830220381480710220
+    second: water-aqua-slash_11
+  - first:
+      213: 2088662488252770851
+    second: water-aqua-slash_12
+  - first:
+      213: 3216860659296902098
+    second: water-aqua-slash_13
+  - first:
+      213: 219413834896669998
+    second: water-aqua-slash_14
+  - first:
+      213: 6620756861943314618
+    second: water-aqua-slash_15
+  - first:
+      213: 8170364258343878537
+    second: water-aqua-slash_16
+  - first:
+      213: 6085288082733318930
+    second: water-aqua-slash_17
+  - first:
+      213: 628962202474353686
+    second: water-aqua-slash_18
+  - first:
+      213: 7773698092069874296
+    second: water-aqua-slash_19
+  - first:
+      213: -7720371890525556290
+    second: water-aqua-slash_20
+  - first:
+      213: -3598328243137674289
+    second: water-aqua-slash_21
+  - first:
+      213: -5130143368673239298
+    second: water-aqua-slash_22
+  - first:
+      213: 3518295525863200213
+    second: water-aqua-slash_23
+  - first:
+      213: -6824502695838621340
+    second: water-aqua-slash_24
+  - first:
+      213: -5363808055109658541
+    second: water-aqua-slash_25
+  - first:
+      213: -586118471238101121
+    second: water-aqua-slash_26
+  - first:
+      213: 5279057173568947311
+    second: water-aqua-slash_27
+  - first:
+      213: 7961514268202145863
+    second: water-aqua-slash_28
+  - first:
+      213: 5176478380499948884
+    second: water-aqua-slash_29
+  - first:
+      213: 8776010515303766807
+    second: water-aqua-slash_30
+  - first:
+      213: -8064894382253465913
+    second: water-aqua-slash_31
+  - first:
+      213: -8390095354152959889
+    second: water-aqua-slash_32
+  - first:
+      213: -4361422922785840327
+    second: water-aqua-slash_33
+  - first:
+      213: 3152923242040100656
+    second: water-aqua-slash_34
+  - first:
+      213: 6529500457177605004
+    second: water-aqua-slash_35
+  - first:
+      213: 769691009625243301
+    second: water-aqua-slash_36
+  - first:
+      213: -4339532366965424750
+    second: water-aqua-slash_37
+  - first:
+      213: 5331786933974984707
+    second: water-aqua-slash_38
+  - first:
+      213: -614616410832516750
+    second: water-aqua-slash_39
+  - first:
+      213: -6075147857106384141
+    second: water-aqua-slash_40
+  - first:
+      213: -8776875062674016389
+    second: water-aqua-slash_41
+  - first:
+      213: -929401607107209868
+    second: water-aqua-slash_42
+  - first:
+      213: -272161459518778370
+    second: water-aqua-slash_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d620ade26ab446f419b30ccf272dc605
+      internalID: -1096744648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-01
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79fe1b22c929bcc47bf1d3c2812bdf2b
+      internalID: -66580652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-02
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c91b715265b5859478e84112b8529987
+      internalID: -109745286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-03
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ffe677f42345fc4093d194bdb573e95
+      internalID: 1874972369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81c644cc084323b46979b69fe5da264a
+      internalID: 1465682216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12e19510fe7b3740afa46b1c00868a5
+      internalID: -1288591907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-06
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234d8a6688177b445b836d992e8d5506
+      internalID: 1879930497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-07
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 518d4e57d6e84694cb99f5a07b50e16c
+      internalID: 963232519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37430aa9e96bc8445bd6c31f8c49b5d3
+      internalID: -157079864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-09
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1dda1c0e0bcdf44bbf179ac4fc608c6
+      internalID: -1863303676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eee991086d2e95f4285d9706165fa5b4
+      internalID: 218692667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-11
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a442719b85f5642a7e844a71d1ebe5
+      internalID: 1120530020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33195dc70683ceb419914349bac53b45
+      internalID: 439244281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 650e0251ac8211a418c0d241cdecc686
+      internalID: 1849241373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-14
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edf183591f354e34884df1591a85db01
+      internalID: 168999494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: b02-water-aqua-slash-15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11ec1c09ae6e530468cc77d981ff0d1e
+      internalID: 1274820465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a6b4ed1b5177d544f86647ccc173b7a3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      b02-water-aqua-slash-00: -1096744648
+      b02-water-aqua-slash-01: -66580652
+      b02-water-aqua-slash-02: -109745286
+      b02-water-aqua-slash-03: 1874972369
+      b02-water-aqua-slash-04: 1465682216
+      b02-water-aqua-slash-05: -1288591907
+      b02-water-aqua-slash-06: 1879930497
+      b02-water-aqua-slash-07: 963232519
+      b02-water-aqua-slash-08: -157079864
+      b02-water-aqua-slash-09: -1863303676
+      b02-water-aqua-slash-10: 218692667
+      b02-water-aqua-slash-11: 1120530020
+      b02-water-aqua-slash-12: 439244281
+      b02-water-aqua-slash-13: 1849241373
+      b02-water-aqua-slash-14: 168999494
+      b02-water-aqua-slash-15: 1274820465
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
