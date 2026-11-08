@@ -29598,7 +29598,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 580, y: 540}
+  m_SizeDelta: {x: 350, y: 430}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5754839514209968985
 CanvasRenderer:
@@ -40447,17 +40447,21 @@ MonoBehaviour:
     Suppressed: 0
     EndAtContact: 1
     Frames:
+    - {fileID: 1685424404, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: -382637382, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: 1956112728, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+    - {fileID: -688453508, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -583396566, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: -904755672, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: 971182960, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
-    Anchor: 1
+    Anchor: 0
     Offset: {x: 150, y: 170}
     Travel: {x: 0, y: 0}
     Size: {x: 350, y: 430}
     Start: 0.152
     End: 0.72
-    FramesPerSecond: 4
+    FramesPerSecond: 5.6
     Loop: 0
     Aim: 0
     Scale:
@@ -40638,7 +40642,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   - Image: {fileID: 2214901084112010535}
-    Suppressed: 0
+    Suppressed: 1
     EndAtContact: 0
     Frames:
     - {fileID: 1630477741, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
@@ -41433,7 +41437,7 @@ MonoBehaviour:
       m_RotationOrder: 4
   Particles:
   - System: {fileID: 6866985969706443463}
-    Suppressed: 0
+    Suppressed: 1
     Impact: 0
     Essential: 0
     Bright: 0
@@ -41454,7 +41458,7 @@ MonoBehaviour:
     Offset: {x: 0, y: 0}
     Start: 0.72
     End: 1
-  UseParticleImpacts: 1
+  UseParticleImpacts: 0
   ImpactParticles:
   - System: {fileID: 1533461101265592659}
     Suppressed: 0
@@ -41674,7 +41678,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -583396566, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
+  m_Sprite: {fileID: 1685424404, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -46991,24 +46995,25 @@ MonoBehaviour:
     MinimumHits: 0
     FramesPerSecond: 5
     Phase: 0
-    Bob: 2
+    Bob: 1
     Sway: 0
     Drift: {x: 0, y: 0}
-    CycleSeconds: 1.75
-    Opacity: 0.86
-    ScalePulse: 0.035
-    OpacityPulse: 0.16
+    CycleSeconds: 0.8
+    Opacity: 0.96
+    ScalePulse: 0.018
+    OpacityPulse: 0.07
   Reaction: {fileID: 614295163251656301}
   ReactionFrames:
   - {fileID: -2067024078, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   - {fileID: 822485439, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   - {fileID: 2026913212, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
   - {fileID: 1618407503, guid: 85ba4d8aa2d5f8948bb936bb977e6f98, type: 3}
-  ReactionTravel: {x: 12, y: 0}
+  HitFrameCount: 2
+  ReactionTravel: {x: 9, y: 0}
   ReactionOrigin: {x: 150, y: 170}
-  ExitTravel: {x: 0, y: -130}
+  ExitTravel: {x: 0, y: -20}
   ExitStartFrame: 2
-  ReactionDuration: 0.65
+  ReactionDuration: 0.36
   Voice: {fileID: 5049792515993247305}
   HitCue: {fileID: 8300000, guid: 68c5af4c7f7b2e84cb5c3de3ba09e5ca, type: 3}
   ExitCue: {fileID: 8300000, guid: d0a3ea74d751ab64bbcdb343a55d4c24, type: 3}
