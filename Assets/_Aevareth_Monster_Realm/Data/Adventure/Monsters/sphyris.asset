@@ -18,27 +18,14 @@ MonoBehaviour:
     with midnight wings and starlit accents, associated with the dark realm.
   Element: 7
   SkillProgression:
-  - dark-night-slash
-  - dark-night-feast
-  - dark-veiled-guard
-  - dark-dark-sphere
-  - dark-shadow-needle
-  - grass-grove-focus
-  - grass-earthguard
-  - dark-night-mantle
-  - dark-umbral-focus
-  - grass-thornbind
-  - grass-seed-lance
-  - grass-worldroot-rupture
-  - dark-dread-mark
-  - dark-void-cleansing
   - grass-leaf-dart
-  - dark-hollow-armor
-  - dark-eclipse-collapse
-  - grass-root-aegis
   - grass-vine-lash
-  - grass-cleansing-grove
-  - dark-oblivion-rupture
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
   Back: {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
   EvolutionFront:

@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Inquisitive Sparkits play wherever storms have passed. Tiny sparks dance around them when their excitement grows."
   Element: 4
   SkillProgression:
-  - electric-spark-bolt
-  - fire-ember-shot
-  - fire-furnace-focus
-  - electric-voltage-drain
-  - fire-scorch
-  - fire-molten-armor
-  - electric-battery-bite
-  - electric-ion-corrosion
-  - electric-overcharge
-  - fire-blazing-claw
-  - fire-phoenix-fang
-  - electric-grounding-ward
-  - fire-kindle
-  - electric-circuit-guard
-  - electric-static-barrier
-  - fire-ash-renewal
-  - fire-inferno-wave
-  - electric-arc-needle
-  - electric-thunder-claw
-  - electric-thunderbreak
-  - electric-storm-lance
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   Back: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   EvolutionFront:

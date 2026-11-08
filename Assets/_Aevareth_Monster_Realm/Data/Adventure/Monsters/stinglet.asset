@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Stinglets make their homes among the marsh plants, keeping to sheltered leaves while they grow."
   Element: 8
   SkillProgression:
-  - poison-toxic-fang
-  - poison-parasitic-fang
-  - grass-earthguard
-  - poison-spore-shield
-  - poison-venom-focus
-  - poison-caustic-needle
-  - poison-corrosive-bloom
-  - grass-thornbind
-  - grass-seed-lance
-  - poison-plague-rupture
-  - poison-fungal-guard
-  - poison-antidote-ward
-  - grass-cleansing-grove
+  - grass-leaf-dart
   - grass-vine-lash
-  - poison-venom-dart
-  - grass-bramble-feast
-  - grass-root-aegis
-  - poison-virulent-bloom
   - grass-grove-focus
-  - grass-worldroot-rupture
-  - poison-miasma-burst
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
   Back: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
   EvolutionFront:

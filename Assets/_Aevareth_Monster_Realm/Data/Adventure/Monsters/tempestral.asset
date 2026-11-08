@@ -17,27 +17,14 @@ MonoBehaviour:
   FamilyDescription: "Tempestrals face the wind with fearless curiosity, gathering close to watch the great storms roll across the sky."
   Element: 4
   SkillProgression:
-  - electric-thunder-claw
-  - electric-battery-bite
-  - electric-grounding-ward
-  - electric-spark-bolt
-  - air-shearing-gust
-  - electric-overcharge
-  - air-cloudguard
-  - air-siphon-talon
-  - air-gale-dart
-  - electric-arc-needle
-  - air-vacuum-needle
-  - electric-ion-corrosion
-  - air-tempest-spiral
-  - electric-storm-lance
-  - air-clear-skies
-  - air-tailwind
-  - electric-static-barrier
-  - air-wind-veil
-  - electric-circuit-guard
-  - electric-voltage-drain
-  - electric-thunderbreak
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: e6a80ab90af1eae49a58cf3764f6678f, type: 3}
   Back: {fileID: -2690792559708188323, guid: e6a80ab90af1eae49a58cf3764f6678f, type: 3}
   EvolutionFront:

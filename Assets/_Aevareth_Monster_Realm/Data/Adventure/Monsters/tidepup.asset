@@ -18,27 +18,14 @@ MonoBehaviour:
     ornaments, associated with the water realm.
   Element: 1
   SkillProgression:
-  - water-bubble-shot
   - water-pressure-needle
-  - ice-crystal-focus
-  - ice-rime-leech
-  - ice-glacier-fang
-  - water-purifying-tide
-  - water-leeching-current
-  - ice-rime-guard
-  - water-aqua-wall
-  - water-undertow
-  - ice-cold-snap
-  - water-tidal-wave
-  - ice-permafrost-lance
-  - ice-frost-shard
-  - water-tide-focus
-  - ice-glacial-rupture
-  - water-aqua-slash
-  - ice-brittle-armor
-  - water-eroding-rain
-  - water-deepwater-guard
-  - water-abyssal-rupture
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
   Front: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
   Back: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
   EvolutionFront:

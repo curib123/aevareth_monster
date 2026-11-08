@@ -18,27 +18,14 @@ MonoBehaviour:
     violet thorn crest, associated with the poison realm.
   Element: 8
   SkillProgression:
-  - poison-toxic-fang
-  - dark-dark-sphere
-  - dark-umbral-focus
-  - poison-corrosive-bloom
-  - dark-night-feast
-  - dark-dread-mark
-  - dark-hollow-armor
-  - dark-void-cleansing
-  - poison-spore-shield
-  - poison-fungal-guard
-  - dark-night-mantle
-  - poison-miasma-burst
-  - poison-caustic-needle
-  - poison-venom-focus
-  - poison-antidote-ward
-  - poison-virulent-bloom
-  - poison-plague-rupture
-  - dark-veiled-guard
-  - poison-parasitic-fang
-  - poison-venom-dart
-  - dark-oblivion-rupture
+  - grass-leaf-dart
+  - grass-vine-lash
+  - grass-grove-focus
+  - grass-root-aegis
+  - grass-thornbind
+  - grass-verdant-surge
+  - grass-seed-lance
+  - water-pressure-needle
   Front: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
   Back: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
   EvolutionFront:
