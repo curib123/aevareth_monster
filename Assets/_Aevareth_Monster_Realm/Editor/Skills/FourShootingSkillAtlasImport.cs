@@ -50,6 +50,18 @@ namespace Aevareth.Editor
                 "Choose the four redesigned shooting skill atlases ZIP",
                 string.Empty,"zip");
             if(string.IsNullOrEmpty(file))return;
+            ImportFromZipPath(file);
+        }
+
+        /// <summary>
+        /// Import a user-selected shooting ZIP directly, including when it was
+        /// accidentally opened from another skill importer. Avoid a second file dialog.
+        /// </summary>
+        public static void ImportFromZipPath(string file)
+        {
+            if(string.IsNullOrWhiteSpace(file))return;
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession:true);
             var files=ReadZip(file);
             Preflight();
             if(!EditorUtility.DisplayDialog("Apply four shooting animation sheets?",
