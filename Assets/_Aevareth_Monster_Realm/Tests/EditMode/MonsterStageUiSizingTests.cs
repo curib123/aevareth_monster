@@ -255,6 +255,42 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void StarterMonsterSelectionUsesOneElementCircleAndLargePortrait()
+        {
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/UI/Components/AevarethGildedMonsterCard.prefab");
+            var root=Object.Instantiate(prefab);
+            try
+            {
+                var panel=root.GetComponent<MonsterCardPanel>();
+                var fields=new SerializedObject(panel);
+                fields.FindProperty("_starterCarouselCard").boolValue=true;
+                fields.FindProperty("_compactGilded").boolValue=false;
+                fields.FindProperty("_commerceCodexGrid").boolValue=false;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                root.GetComponent<RectTransform>().sizeDelta=new Vector2(620f,730f);
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
+                panel.Show(monster,1,true,false);
+                panel.FitPortrait();
+                var ornamental=(CelestialPanelGraphic)fields.FindProperty("_sigil").objectReferenceValue;
+                var icon=(Image)fields.FindProperty("_sigilGlyph").objectReferenceValue;
+                Assert.That(ornamental.gameObject.activeSelf,Is.False,
+                    "The element sprite already includes a circle; never stack an extra badge panel.");
+                Assert.That(icon.gameObject.activeSelf,Is.True);
+                Assert.That(icon.enabled,Is.True);
+                var portrait=panel.Portrait;
+                var sizing=MonsterStageSizing.Load();
+                Rect visible=sizing.VisibleBounds(portrait.sprite,new Rect(0,0,1,1));
+                Vector2 maximum=new Vector2(620f*.90f,730f*.62f);
+                Vector2 expected=sizing.FitHeroSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card);
+                Assert.That(Vector2.Distance(portrait.rectTransform.sizeDelta,expected),Is.LessThan(.1f));
+                Assert.That(expected.magnitude,Is.GreaterThan(
+                    sizing.FitSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card).magnitude*1.25f));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
         public void RestCardRefreshAndRebindingKeepTheAuthoredMotionBase()
         {
             var root = new GameObject("Rest sizing", typeof(RectTransform), typeof(Canvas));
