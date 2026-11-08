@@ -181,7 +181,7 @@ namespace Aevareth.Editor
             var status=owner.GetComponentInChildren<SkillStatusPresentation>(true);
             if(owner.AuthoredSequence==null || status?.Artwork==null || status.Artwork.Loops.Length!=1 ||
                 status.Artwork.Loops.Any(t=>t.Image==null || t.Frames.Length!=4 || t.Frames.Any(f=>f==null) ||
-                    t.Sway!=0 || t.ScalePulse<=0 || t.Position.x<=0) ||
+                    t.Sway!=0 || t.ScalePulse<=0 || Mathf.Abs(t.Position.x)>.01f || t.Position.y<190) ||
                 status.Artwork.HitFrameCount!=2 || status.Artwork.ReactionFrames.Length!=4 ||
                 owner.AuthoredSequence.Sprites.Count(t=>!t.Suppressed)!=1 ||
                 owner.AuthoredSequence.Sprites.Single(t=>!t.Suppressed).Frames.Length!=8 ||
