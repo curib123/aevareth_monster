@@ -24,6 +24,28 @@ namespace Aevareth.UI
         {
             get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null && _views[i].gameObject.activeSelf && _views[i].HasStatus) count++; return count; }
         }
+        /// <summary>
+        /// HUD-only, compact summary of the active combat statuses. The source
+        /// counters still come from the authoritative hit-based battle state.
+        /// No more counter text is drawn beside the monster VFX.
+        /// </summary>
+        public string HudSummary(bool enemy)
+        {
+            int start = enemy ? SlotsPerFighter : 0;
+            var labels = new System.Collections.Generic.List<string>(3);
+            int overflow = 0;
+            for (int i = start; i < start + SlotsPerFighter; i++)
+            {
+                var view = _views[i];
+                if (view == null || !view.gameObject.activeSelf || !view.HasStatus ||
+                    string.IsNullOrWhiteSpace(view.CounterText)) continue;
+                if (labels.Count < 2) labels.Add(view.CounterText);
+                else overflow++;
+            }
+            if (overflow > 0) labels.Add("+" + overflow);
+            return string.Join("  ·  ", labels);
+        }
+
         public int PooledCount
         {
             get { int count = 0; for (int i = 0; i < _views.Length; i++) if (_views[i] != null) count++; return count; }
