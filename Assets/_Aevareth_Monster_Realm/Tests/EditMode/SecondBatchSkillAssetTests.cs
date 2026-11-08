@@ -155,6 +155,53 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCaseSource(typeof(SecondBatchSkillAuthoring),nameof(SecondBatchSkillAuthoring.SkillIds))]
+        public void PolishedAtlasFramesHaveSmoothPhaseCrossFadesAndAndroidParticleBudget(string id)
+        {
+            var owner=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(
+                "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/"+id+".prefab");
+            Assert.That(owner,Is.Not.Null);
+            if(owner.AuthoredSequence==null)
+                Assert.Inconclusive("Import Batch 02 ZIP before validating saved cinematic polish.");
+            var score=owner.AuthoredSequence;
+            Assert.That(score.Sprites,Has.Length.EqualTo(4));
+            for(int i=0;i<4;i++)
+            {
+                var track=score.Sprites[i];
+                Assert.That(track.Frames,Has.Length.EqualTo(4));
+                Assert.That(track.FramesPerSecond,Is.GreaterThan(0));
+                Assert.That(track.Opacity.Evaluate(0f),Is.LessThan(.12f),
+                    "No hard pop at a sprite phase entry.");
+                Assert.That(track.Opacity.Evaluate(1f),Is.LessThan(.12f),
+                    "The previous phase should fade out cleanly.");
+                if(i>0)Assert.That(score.Sprites[i-1].End,Is.GreaterThan(track.Start),
+                    "Adjacent sprite phases need a short overlap for smooth handoff.");
+            }
+            Assert.That(score.Sprites[3].End,Is.LessThanOrEqualTo(1f));
+            Assert.That(score.Particles.Sum(track=>track.System.main.maxParticles)
+                +score.ImpactParticles.Sum(track=>track.System.main.maxParticles),
+                Is.LessThanOrEqualTo(40),"Android particle cap must remain bounded.");
+            Assert.That(score.CameraZoom.Evaluate(owner.ContactTime),Is.InRange(1f,1.12f));
+            Assert.That(score.CameraShake.Evaluate(owner.ContactTime),Is.LessThanOrEqualTo(6f));
+            Assert.That(score.ImpactParticles[0].Essential,Is.True,
+                "The impact stays legible at reduced Android quality.");
+            var skill=BattleSkills.Find(id);
+            if(skill.Kind==SkillKind.Direct)
+                Assert.That(score.Sprites[1].Anchor,
+                    Is.EqualTo(SkillAuthoredSequence.Anchor.Caster),
+                    "Direct attack buildup follows the attacking monster.");
+            if(SkillStatusPresentation.Supports(skill))
+            {
+                var art=owner.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
+                Assert.That(art,Is.Not.Null);
+                Assert.That(art.HideLoopDuringReaction,Is.True);
+                Assert.That(art.HeadGap,Is.InRange(8f,18f));
+                Assert.That(art.Loops.Length,Is.EqualTo(1));
+                Assert.That(art.Loops[0].MinimumHits,Is.EqualTo(1));
+                Assert.That(art.Loops[0].Frames,Has.Length.EqualTo(4));
+            }
+        }
+
         [Test]
         public void NextBatchUsesEightDistinctCameraAndStatusScores()
         {
