@@ -36,9 +36,18 @@ namespace Aevareth.UI
         /// ground pivot as Battle World. Compact cards keep the standard fit.
         /// </summary>
         public static void FitHero(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum,
-            MonsterSizeContext context)
+            MonsterSizeContext context) =>
+            FitHeroTinted(image, sprite, visible, ground, maximum, Color.white, context);
+
+        /// <summary>
+        /// Readable, stage-aware art fitting for World Selection and Codex portraits.
+        /// Preserves black undiscovered silhouettes and authored feet/pivots.
+        /// The maximum remains the containing card's reserved art region.
+        /// </summary>
+        public static void FitHeroTinted(Image image, Sprite sprite, Rect visible, Vector2 ground,
+            Vector2 maximum, Color tint, MonsterSizeContext context)
         {
-            Fit(image, sprite, visible, ground, maximum, context);
+            FitTinted(image, sprite, visible, ground, maximum, tint, context);
             if (image == null || sprite == null) return;
             var sizing = MonsterStageSizing.Load();
             if (sizing == null) return;
