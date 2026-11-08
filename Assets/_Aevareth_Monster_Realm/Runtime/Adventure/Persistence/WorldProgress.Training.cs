@@ -22,10 +22,25 @@ namespace Aevareth.Adventure
         {
             if (allocations != null)
                 foreach (var record in allocations) _statAllocations.Add(record.Key, record.Value);
+            // Older saves may contain retired placeholder skill IDs. Accept the
+            // save and discard obsolete slots in memory; legal learned skills
+            // automatically fill equipment gaps on the next battle.
             if (learned != null)
-                foreach (var record in learned) _learnedSkills.Add(record.Key, new List<string>(record.Value));
+                foreach (var record in learned)
+                {
+                    var valid=new List<string>();
+                    foreach (string id in record.Value)
+                        if (BattleSkills.IsAvailable(id) && !valid.Contains(id)) valid.Add(id);
+                    _learnedSkills.Add(record.Key,valid);
+                }
             if (equipped != null)
-                foreach (var record in equipped) _equippedSkills.Add(record.Key, (string[])record.Value.Clone());
+                foreach (var record in equipped)
+                {
+                    var valid=(string[])record.Value.Clone();
+                    for(int i=0;i<valid.Length;i++)
+                        if(!BattleSkills.IsAvailable(valid[i])) valid[i]=string.Empty;
+                    _equippedSkills.Add(record.Key,valid);
+                }
         }
 
         public StatAllocation GetAllocation(string monsterId) => !string.IsNullOrEmpty(monsterId) &&

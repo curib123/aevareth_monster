@@ -33,14 +33,14 @@ namespace Aevareth.Editor
         {
             new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis" },
             new[] { "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "grass-leaf-dart" },
-            new[] { "water-pressure-needle", "water-bubble-shot", "water-purifying-tide", "water-leeching-current" }
+            new[] { "water-pressure-needle", "grass-leaf-dart", "grass-vine-lash", "grass-root-aegis" }
         };
 
         public static readonly string[] Labels =
         {
             "Leafkit — Leaf Dart, Vine Lash, Grove Focus, Root Aegis",
             "Barkskip — Thornbind, Verdant Surge, Seed Lance",
-            "Aquafin — Pressure Needle, Bubble Shot, Purifying Tide, Leeching Current"
+            "Aquafin — Pressure Needle, Leaf Dart, Vine Lash, Root Aegis"
         };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }

@@ -32,7 +32,7 @@ namespace Aevareth.Adventure
         {
             int unlockLevel = UnlockLevel(monster, skill);
             return unlockLevel > 0 && unlockLevel <= MonsterGrowth.ClampLevel(level) &&
-                (!nativeOnly || skill.Element == monster.Element);
+                (!nativeOnly || BattleSkills.IsAvailable(skill.Id)); // shared temporary eight-skill set
         }
 
         // Retained for save and encounter identity compatibility; it does not select skills.

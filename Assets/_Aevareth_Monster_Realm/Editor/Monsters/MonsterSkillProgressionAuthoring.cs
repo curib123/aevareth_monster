@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using UnityEditor;
@@ -7,109 +6,41 @@ using UnityEngine;
 
 namespace Aevareth.Editor
 {
-    /// <summary>One-time, explicit authoring of the catalog's individual skill sequences.</summary>
+    /// <summary>Editor-first authoring for the eight completed prototype skills.</summary>
     public static class MonsterSkillProgressionAuthoring
     {
-        // Choices are deliberately recorded as stable library IDs. The secondary element reflects
-        // each family's habitat or abilities; ordering favours its combat profile.
-        private static readonly Dictionary<string, string> Progressions = new Dictionary<string, string>(StringComparer.Ordinal)
+        public static string[] For(MonsterDefinition monster)
         {
-            { "aerogryph", "air-sky-talon,air-siphon-talon,electric-static-barrier,electric-ion-corrosion,air-shearing-gust,electric-battery-bite,electric-circuit-guard,electric-overcharge,electric-voltage-drain,electric-storm-lance,air-clear-skies,electric-spark-bolt,air-vacuum-needle,air-wind-veil,air-tempest-spiral,air-vacuum-bind,electric-arc-needle,air-cloudguard,air-tailwind,air-gale-dart,air-heavens-divide" },
-            { "aquafin", "water-bubble-shot,water-pressure-needle,ice-crystal-focus,ice-rime-leech,ice-glacier-fang,water-purifying-tide,water-leeching-current,ice-rime-guard,water-undertow,water-aqua-wall,ice-cold-snap,water-tidal-wave,ice-permafrost-lance,ice-frost-shard,water-tide-focus,ice-glacial-rupture,water-aqua-slash,ice-brittle-armor,water-eroding-rain,water-deepwater-guard,water-abyssal-rupture" },
-            { "auram", "light-dawn-strike,light-prismatic-needle,light-halo-shield,electric-grounding-ward,electric-battery-bite,light-revealing-ray,light-radiant-ray,light-dazzle,electric-arc-needle,electric-circuit-guard,light-dawn-renewal,electric-static-barrier,electric-thunder-claw,light-beacon-focus,electric-overcharge,light-sunward-guard,light-purifying-halo,electric-ion-corrosion,electric-thunderbreak,light-daybreak-judgment,light-solar-chorus" },
-            { "barkskip", "grass-leaf-dart,air-vacuum-needle,grass-root-aegis,grass-cleansing-grove,grass-grove-focus,grass-seed-lance,air-sky-talon,grass-bramble-feast,air-vacuum-bind,air-tempest-spiral,grass-verdant-surge,grass-vine-lash,air-wind-veil,grass-thornbind,air-cloudguard,air-siphon-talon,grass-earthguard,air-tailwind,air-shearing-gust,grass-eroding-roots,grass-worldroot-rupture" },
-            { "bramblekin", "grass-bramble-feast,poison-caustic-needle,poison-fungal-guard,grass-leaf-dart,grass-earthguard,grass-vine-lash,grass-root-aegis,poison-antidote-ward,grass-grove-focus,grass-seed-lance,grass-cleansing-grove,poison-venom-dart,grass-eroding-roots,grass-thornbind,poison-toxic-fang,poison-spore-shield,poison-virulent-bloom,poison-plague-rupture,poison-corrosive-bloom,grass-verdant-surge,grass-worldroot-rupture" },
-            { "broncalf", "fire-ember-shot,fire-phoenix-fang,fire-flame-ward,light-revealing-ray,fire-furnace-focus,light-prismatic-needle,light-beacon-focus,fire-cinder-lance,fire-ash-renewal,fire-blazing-claw,fire-scorch,light-sunward-guard,light-dawn-strike,fire-molten-armor,fire-kindle,fire-caldera-rupture,fire-inferno-wave,light-radiant-ray,light-dazzle,light-halo-shield,light-daybreak-judgment" },
-            { "bronzeling", "air-sky-talon,air-gale-dart,air-tailwind,air-cloudguard,air-clear-skies,fire-scorch,fire-flame-ward,air-wind-veil,fire-kindle,air-shearing-gust,fire-ember-shot,air-heavens-divide,fire-phoenix-fang,air-siphon-talon,air-vacuum-bind,fire-blazing-claw,fire-ash-renewal,air-vacuum-needle,fire-caldera-rupture,fire-molten-armor,air-tempest-spiral" },
-            { "coilfin", "electric-battery-bite,electric-spark-bolt,electric-grounding-ward,water-bubble-shot,water-pressure-needle,electric-thunder-claw,water-tide-focus,water-leeching-current,water-undertow,electric-circuit-guard,electric-overcharge,water-aqua-wall,water-purifying-tide,water-eroding-rain,electric-static-barrier,electric-ion-corrosion,electric-thunderbreak,electric-arc-needle,electric-storm-lance,electric-voltage-drain,water-tidal-wave" },
-            { "dayfoal", "light-dawn-strike,air-vacuum-needle,air-tailwind,light-prismatic-needle,air-shearing-gust,light-dazzle,light-purifying-halo,light-dawn-renewal,air-siphon-talon,light-beacon-focus,light-sunward-guard,light-revealing-ray,air-gale-dart,light-radiant-ray,light-solar-chorus,air-wind-veil,air-cloudguard,air-clear-skies,air-tempest-spiral,light-halo-shield,light-daybreak-judgment" },
-            { "duskmink", "dark-night-slash,dark-night-feast,dark-veiled-guard,dark-dark-sphere,dark-shadow-needle,grass-grove-focus,grass-earthguard,dark-night-mantle,grass-seed-lance,grass-thornbind,dark-umbral-focus,grass-worldroot-rupture,dark-dread-mark,dark-void-cleansing,grass-leaf-dart,dark-hollow-armor,dark-eclipse-collapse,grass-root-aegis,grass-vine-lash,grass-cleansing-grove,dark-oblivion-rupture" },
-            { "emberlyn", "fire-ember-shot,fire-cinder-lance,fire-furnace-focus,light-dawn-renewal,fire-molten-armor,fire-flame-ward,light-beacon-focus,light-radiant-ray,fire-ash-renewal,light-dawn-strike,light-purifying-halo,light-dazzle,fire-kindle,fire-scorch,fire-blazing-claw,fire-phoenix-fang,light-solar-chorus,fire-caldera-rupture,light-halo-shield,light-revealing-ray,fire-inferno-wave" },
-            { "flampio", "electric-battery-bite,electric-thunder-claw,electric-circuit-guard,fire-ember-shot,fire-kindle,electric-overcharge,electric-ion-corrosion,electric-voltage-drain,fire-cinder-lance,fire-flame-ward,fire-scorch,fire-molten-armor,fire-caldera-rupture,fire-inferno-wave,electric-static-barrier,electric-grounding-ward,fire-phoenix-fang,fire-ash-renewal,fire-furnace-focus,fire-blazing-claw,electric-storm-lance" },
-            { "frosthind", "ice-glacier-fang,grass-seed-lance,ice-rime-guard,ice-crystal-focus,grass-bramble-feast,ice-rime-leech,ice-brittle-armor,grass-eroding-roots,ice-frost-shard,grass-leaf-dart,grass-cleansing-grove,ice-glacial-rupture,ice-thawing-ward,ice-cold-snap,grass-root-aegis,grass-vine-lash,ice-permafrost-lance,grass-grove-focus,grass-worldroot-rupture,ice-ice-shield,ice-frost-destruction" },
-            { "frostpin", "ice-rime-leech,water-aqua-slash,ice-ice-shield,water-undertow,water-tide-focus,water-deepwater-guard,water-leeching-current,ice-cold-snap,ice-crystal-focus,ice-thawing-ward,ice-rime-guard,water-aqua-wall,ice-permafrost-lance,ice-frost-shard,ice-brittle-armor,ice-glacier-fang,water-eroding-rain,water-abyssal-rupture,water-pressure-needle,ice-frost-destruction,ice-glacial-rupture" },
-            { "galesaker", "air-gale-dart,electric-thunder-claw,electric-circuit-guard,air-cloudguard,air-wind-veil,air-tailwind,air-shearing-gust,air-vacuum-bind,air-clear-skies,air-vacuum-needle,electric-ion-corrosion,air-heavens-divide,electric-static-barrier,air-siphon-talon,electric-overcharge,electric-grounding-ward,electric-voltage-drain,air-sky-talon,electric-arc-needle,electric-storm-lance,air-tempest-spiral" },
-            { "glimbug", "light-dawn-renewal,light-dawn-strike,light-halo-shield,air-vacuum-needle,light-revealing-ray,air-cloudguard,light-prismatic-needle,air-vacuum-bind,air-tailwind,light-beacon-focus,light-radiant-ray,air-siphon-talon,light-dazzle,light-purifying-halo,air-wind-veil,light-solar-chorus,air-shearing-gust,light-sunward-guard,light-daybreak-judgment,air-clear-skies,air-heavens-divide" },
-            { "glovik", "fire-blazing-claw,fire-ember-shot,poison-fungal-guard,poison-antidote-ward,fire-flame-ward,fire-furnace-focus,poison-venom-dart,fire-cinder-lance,poison-parasitic-fang,poison-caustic-needle,fire-scorch,fire-ash-renewal,poison-miasma-burst,fire-inferno-wave,fire-molten-armor,poison-virulent-bloom,poison-corrosive-bloom,fire-kindle,poison-toxic-fang,fire-phoenix-fang,fire-caldera-rupture" },
-            { "hoardlet", "poison-toxic-fang,dark-dark-sphere,dark-umbral-focus,poison-corrosive-bloom,dark-night-feast,dark-dread-mark,dark-hollow-armor,dark-void-cleansing,poison-caustic-needle,poison-fungal-guard,dark-night-mantle,poison-miasma-burst,poison-spore-shield,poison-venom-focus,poison-antidote-ward,poison-virulent-bloom,poison-plague-rupture,dark-veiled-guard,poison-parasitic-fang,poison-venom-dart,dark-oblivion-rupture" },
-            { "leafkit", "grass-leaf-dart,light-dawn-renewal,light-sunward-guard,light-radiant-ray,light-dazzle,grass-earthguard,grass-eroding-roots,grass-seed-lance,light-beacon-focus,grass-vine-lash,grass-grove-focus,light-dawn-strike,grass-bramble-feast,grass-root-aegis,light-daybreak-judgment,grass-cleansing-grove,light-revealing-ray,grass-worldroot-rupture,grass-thornbind,light-purifying-halo,grass-verdant-surge" },
-            { "lumink", "light-dawn-strike,grass-leaf-dart,light-halo-shield,grass-bramble-feast,light-dazzle,grass-earthguard,grass-vine-lash,grass-thornbind,light-prismatic-needle,light-radiant-ray,grass-eroding-roots,grass-worldroot-rupture,light-sunward-guard,grass-root-aegis,light-purifying-halo,light-dawn-renewal,light-daybreak-judgment,light-beacon-focus,light-revealing-ray,grass-cleansing-grove,light-solar-chorus" },
-            { "lunabun", "psychic-mind-bolt,dark-night-feast,psychic-lucid-ward,psychic-mind-fracture,psychic-clairvoyance,psychic-essence-palm,psychic-astral-palm,dark-veiled-guard,dark-night-slash,dark-dark-sphere,psychic-fractured-armor,dark-night-mantle,dark-umbral-focus,psychic-psycho-shield,psychic-mindguard,dark-void-cleansing,psychic-astral-singularity,psychic-thought-needle,dark-shadow-needle,dark-eclipse-collapse,psychic-reality-break" },
-            { "mantarill", "water-leeching-current,light-radiant-ray,water-aqua-wall,light-dazzle,light-dawn-renewal,light-halo-shield,light-sunward-guard,water-aqua-slash,light-beacon-focus,water-abyssal-rupture,water-bubble-shot,light-solar-chorus,water-tide-focus,water-eroding-rain,water-undertow,light-prismatic-needle,water-deepwater-guard,light-revealing-ray,water-pressure-needle,water-purifying-tide,water-tidal-wave" },
-            { "mirecoil", "poison-toxic-fang,water-aqua-slash,water-purifying-tide,poison-virulent-bloom,water-leeching-current,poison-spore-shield,water-pressure-needle,water-aqua-wall,water-undertow,poison-corrosive-bloom,water-tide-focus,water-bubble-shot,poison-fungal-guard,poison-parasitic-fang,poison-miasma-burst,poison-venom-focus,poison-antidote-ward,poison-caustic-needle,poison-venom-dart,water-tidal-wave,poison-plague-rupture" },
-            { "mistfoal", "psychic-astral-palm,psychic-essence-palm,psychic-mindguard,water-deepwater-guard,water-eroding-rain,psychic-clairvoyance,water-bubble-shot,water-purifying-tide,psychic-psycho-shield,psychic-lucid-ward,water-tide-focus,psychic-fractured-armor,water-tidal-wave,psychic-thought-needle,psychic-mind-bolt,psychic-mind-fracture,psychic-astral-singularity,water-pressure-needle,water-undertow,water-leeching-current,psychic-reality-break" },
-            { "mosshellet", "grass-leaf-dart,grass-seed-lance,water-purifying-tide,grass-grove-focus,grass-cleansing-grove,water-deepwater-guard,grass-vine-lash,water-undertow,grass-bramble-feast,water-pressure-needle,grass-thornbind,grass-worldroot-rupture,water-tide-focus,water-bubble-shot,water-leeching-current,grass-root-aegis,grass-earthguard,grass-eroding-roots,grass-verdant-surge,water-aqua-wall,water-tidal-wave" },
-            { "noctyra", "dark-dark-sphere,dark-night-slash,dark-veiled-guard,air-cloudguard,dark-void-cleansing,air-siphon-talon,air-shearing-gust,air-gale-dart,dark-umbral-focus,dark-night-feast,dark-eclipse-collapse,air-sky-talon,air-vacuum-bind,dark-dread-mark,air-clear-skies,air-heavens-divide,dark-night-mantle,dark-hollow-armor,air-vacuum-needle,dark-shadow-needle,dark-oblivion-rupture" },
-            { "orblet", "psychic-astral-palm,air-siphon-talon,psychic-clairvoyance,air-vacuum-needle,psychic-psycho-shield,psychic-mind-fracture,air-tailwind,air-wind-veil,air-shearing-gust,air-sky-talon,psychic-astral-singularity,psychic-mind-bolt,psychic-fractured-armor,psychic-lucid-ward,psychic-reality-break,psychic-mindguard,air-cloudguard,air-vacuum-bind,psychic-thought-needle,psychic-essence-palm,air-tempest-spiral" },
-            { "prismwyr", "light-radiant-ray,psychic-essence-palm,psychic-lucid-ward,light-halo-shield,psychic-fractured-armor,light-beacon-focus,psychic-mind-fracture,light-prismatic-needle,psychic-clairvoyance,psychic-astral-palm,light-dawn-strike,psychic-thought-needle,light-solar-chorus,light-revealing-ray,psychic-mind-bolt,light-dazzle,light-dawn-renewal,light-purifying-halo,light-daybreak-judgment,light-sunward-guard,psychic-reality-break" },
-            { "pyrekit", "fire-phoenix-fang,fire-ember-shot,fire-flame-ward,light-revealing-ray,light-sunward-guard,fire-ash-renewal,light-dazzle,fire-scorch,fire-furnace-focus,fire-kindle,light-dawn-renewal,light-dawn-strike,fire-cinder-lance,light-purifying-halo,light-halo-shield,light-beacon-focus,fire-inferno-wave,fire-blazing-claw,fire-molten-armor,fire-caldera-rupture,light-daybreak-judgment" },
-            { "riddlekit", "psychic-essence-palm,dark-night-feast,dark-night-mantle,dark-night-slash,dark-dread-mark,dark-dark-sphere,dark-veiled-guard,psychic-thought-needle,psychic-fractured-armor,dark-void-cleansing,psychic-psycho-shield,dark-oblivion-rupture,psychic-reality-break,psychic-clairvoyance,psychic-mindguard,psychic-astral-palm,psychic-mind-bolt,psychic-mind-fracture,dark-umbral-focus,psychic-lucid-ward,psychic-astral-singularity" },
-            { "rillkit", "water-aqua-slash,water-bubble-shot,water-tide-focus,grass-grove-focus,water-leeching-current,grass-cleansing-grove,grass-eroding-roots,grass-seed-lance,water-undertow,water-abyssal-rupture,water-pressure-needle,water-tidal-wave,water-deepwater-guard,grass-bramble-feast,water-purifying-tide,water-aqua-wall,water-eroding-rain,grass-earthguard,grass-vine-lash,grass-thornbind,grass-worldroot-rupture" },
-            { "rimecalf", "ice-rime-leech,ice-glacier-fang,ice-thawing-ward,ice-crystal-focus,light-beacon-focus,ice-rime-guard,ice-brittle-armor,light-revealing-ray,light-purifying-halo,light-dazzle,light-sunward-guard,light-dawn-strike,ice-cold-snap,ice-permafrost-lance,light-dawn-renewal,ice-ice-shield,ice-glacial-rupture,light-prismatic-needle,ice-frost-shard,light-solar-chorus,ice-frost-destruction" },
-            { "rimeursa", "ice-glacier-fang,water-leeching-current,water-aqua-wall,ice-brittle-armor,water-aqua-slash,ice-ice-shield,water-bubble-shot,ice-rime-guard,water-deepwater-guard,ice-frost-shard,ice-rime-leech,water-abyssal-rupture,ice-glacial-rupture,ice-permafrost-lance,ice-thawing-ward,ice-crystal-focus,water-tide-focus,water-eroding-rain,ice-cold-snap,water-pressure-needle,ice-frost-destruction" },
-            { "ringcoil", "water-bubble-shot,water-aqua-slash,water-aqua-wall,water-deepwater-guard,electric-static-barrier,electric-overcharge,electric-thunder-claw,electric-grounding-ward,water-tide-focus,water-purifying-tide,electric-spark-bolt,electric-ion-corrosion,water-pressure-needle,electric-battery-bite,water-eroding-rain,water-leeching-current,water-tidal-wave,electric-arc-needle,water-abyssal-rupture,water-undertow,electric-thunderbreak" },
-            { "shadillo", "dark-dark-sphere,grass-seed-lance,grass-cleansing-grove,grass-eroding-roots,grass-root-aegis,grass-grove-focus,dark-hollow-armor,dark-void-cleansing,dark-dread-mark,dark-shadow-needle,grass-vine-lash,dark-night-feast,dark-night-mantle,grass-verdant-surge,grass-thornbind,dark-oblivion-rupture,grass-bramble-feast,dark-veiled-guard,dark-umbral-focus,dark-night-slash,dark-eclipse-collapse" },
-            { "skydart", "air-siphon-talon,water-aqua-slash,air-tailwind,air-cloudguard,water-aqua-wall,water-pressure-needle,air-vacuum-bind,air-sky-talon,water-undertow,water-tidal-wave,air-gale-dart,water-purifying-tide,air-heavens-divide,air-vacuum-needle,water-eroding-rain,air-shearing-gust,water-deepwater-guard,air-wind-veil,air-clear-skies,water-tide-focus,air-tempest-spiral" },
-            { "snowlet", "ice-glacier-fang,air-vacuum-needle,ice-ice-shield,ice-rime-guard,ice-brittle-armor,air-gale-dart,ice-cold-snap,ice-crystal-focus,air-siphon-talon,ice-permafrost-lance,ice-glacial-rupture,ice-rime-leech,air-sky-talon,ice-frost-shard,air-tailwind,air-vacuum-bind,ice-frost-destruction,air-cloudguard,ice-thawing-ward,air-clear-skies,air-tempest-spiral" },
-            { "somni", "psychic-astral-palm,psychic-essence-palm,grass-cleansing-grove,psychic-mindguard,grass-grove-focus,psychic-mind-bolt,psychic-thought-needle,psychic-fractured-armor,grass-root-aegis,grass-worldroot-rupture,psychic-mind-fracture,psychic-astral-singularity,psychic-psycho-shield,grass-bramble-feast,grass-vine-lash,grass-thornbind,psychic-lucid-ward,psychic-clairvoyance,grass-eroding-roots,grass-seed-lance,psychic-reality-break" },
-            { "sparkit", "electric-spark-bolt,fire-ember-shot,fire-furnace-focus,electric-voltage-drain,fire-scorch,fire-molten-armor,electric-battery-bite,electric-ion-corrosion,electric-overcharge,fire-blazing-claw,fire-phoenix-fang,electric-grounding-ward,fire-kindle,electric-circuit-guard,electric-static-barrier,fire-ash-renewal,fire-inferno-wave,electric-arc-needle,electric-thunder-claw,electric-thunderbreak,electric-storm-lance" },
-            { "stinglet", "poison-toxic-fang,poison-parasitic-fang,grass-earthguard,poison-spore-shield,poison-venom-focus,poison-caustic-needle,poison-corrosive-bloom,grass-thornbind,grass-seed-lance,poison-plague-rupture,poison-fungal-guard,poison-antidote-ward,grass-cleansing-grove,grass-vine-lash,poison-venom-dart,grass-bramble-feast,grass-root-aegis,poison-virulent-bloom,grass-grove-focus,grass-worldroot-rupture,poison-miasma-burst" },
-            { "stormkid", "electric-spark-bolt,electric-thunder-claw,air-clear-skies,electric-static-barrier,electric-voltage-drain,electric-arc-needle,electric-grounding-ward,air-tailwind,electric-ion-corrosion,air-vacuum-bind,air-siphon-talon,electric-battery-bite,electric-overcharge,electric-circuit-guard,air-gale-dart,air-vacuum-needle,electric-thunderbreak,air-shearing-gust,air-heavens-divide,air-cloudguard,electric-storm-lance" },
-            { "tempestral", "electric-thunder-claw,electric-battery-bite,electric-grounding-ward,electric-spark-bolt,air-shearing-gust,electric-overcharge,air-cloudguard,air-siphon-talon,air-gale-dart,electric-arc-needle,air-vacuum-needle,electric-ion-corrosion,air-tempest-spiral,electric-storm-lance,air-clear-skies,air-tailwind,electric-static-barrier,air-wind-veil,electric-circuit-guard,electric-voltage-drain,electric-thunderbreak" },
-            { "tideclaw", "water-bubble-shot,water-aqua-slash,ice-rime-guard,ice-permafrost-lance,water-undertow,water-purifying-tide,ice-rime-leech,ice-cold-snap,ice-frost-shard,water-tidal-wave,water-deepwater-guard,water-tide-focus,ice-brittle-armor,water-abyssal-rupture,water-pressure-needle,ice-crystal-focus,water-eroding-rain,ice-thawing-ward,water-leeching-current,water-aqua-wall,ice-glacial-rupture" },
-            { "toxitoad", "poison-toxic-fang,water-pressure-needle,poison-spore-shield,water-eroding-rain,water-purifying-tide,poison-virulent-bloom,water-leeching-current,water-undertow,water-aqua-wall,poison-venom-focus,poison-corrosive-bloom,poison-antidote-ward,water-aqua-slash,poison-parasitic-fang,water-abyssal-rupture,poison-caustic-needle,poison-fungal-guard,poison-venom-dart,poison-miasma-burst,water-bubble-shot,poison-plague-rupture" },
-            { "tuskroot", "grass-leaf-dart,poison-toxic-fang,poison-antidote-ward,grass-eroding-roots,poison-spore-shield,grass-vine-lash,grass-earthguard,grass-bramble-feast,grass-grove-focus,poison-corrosive-bloom,poison-virulent-bloom,grass-thornbind,poison-plague-rupture,grass-worldroot-rupture,poison-venom-focus,poison-venom-dart,grass-cleansing-grove,poison-fungal-guard,grass-root-aegis,grass-seed-lance,grass-verdant-surge" },
-            { "twilup", "dark-dark-sphere,psychic-thought-needle,psychic-lucid-ward,dark-shadow-needle,dark-umbral-focus,psychic-clairvoyance,dark-veiled-guard,dark-dread-mark,dark-hollow-armor,dark-eclipse-collapse,psychic-mindguard,psychic-reality-break,dark-void-cleansing,psychic-psycho-shield,dark-night-feast,dark-night-mantle,dark-night-slash,psychic-fractured-armor,psychic-essence-palm,psychic-astral-palm,dark-oblivion-rupture" },
-            { "venslug", "poison-parasitic-fang,poison-toxic-fang,poison-venom-focus,poison-venom-dart,water-eroding-rain,poison-caustic-needle,poison-antidote-ward,water-undertow,poison-corrosive-bloom,water-deepwater-guard,water-aqua-slash,water-bubble-shot,poison-fungal-guard,water-pressure-needle,water-leeching-current,poison-virulent-bloom,poison-plague-rupture,water-abyssal-rupture,poison-spore-shield,water-aqua-wall,poison-miasma-burst" },
-            { "vesperbat", "dark-dark-sphere,air-sky-talon,dark-umbral-focus,air-vacuum-bind,dark-dread-mark,dark-night-feast,dark-void-cleansing,air-siphon-talon,dark-hollow-armor,dark-night-slash,dark-night-mantle,air-shearing-gust,air-heavens-divide,dark-oblivion-rupture,air-tailwind,air-cloudguard,dark-shadow-needle,dark-veiled-guard,air-wind-veil,air-gale-dart,dark-eclipse-collapse" },
-            { "voltalet", "electric-spark-bolt,light-prismatic-needle,electric-grounding-ward,light-beacon-focus,electric-static-barrier,light-sunward-guard,electric-thunder-claw,light-radiant-ray,light-revealing-ray,electric-arc-needle,electric-circuit-guard,light-halo-shield,electric-ion-corrosion,electric-voltage-drain,light-solar-chorus,electric-thunderbreak,electric-battery-bite,electric-overcharge,light-dazzle,light-purifying-halo,electric-storm-lance" },
-            { "zephmoth", "air-gale-dart,grass-leaf-dart,air-clear-skies,air-tailwind,air-sky-talon,air-siphon-talon,grass-earthguard,air-shearing-gust,air-vacuum-needle,air-vacuum-bind,grass-cleansing-grove,air-wind-veil,air-cloudguard,grass-root-aegis,air-tempest-spiral,grass-eroding-roots,grass-seed-lance,grass-grove-focus,grass-thornbind,grass-verdant-surge,air-heavens-divide" },
-        };
-
-        [MenuItem("Tools/Aevareth/Project/Balance Flampio Opening")]
-        public static void BalanceFlampioOpening()
-        {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            const string path = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/flampio.asset";
-            var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-            if (monster == null) throw new InvalidOperationException("Flampio definition is missing.");
-            var updated = Progressions["flampio"].Split(',');
-            var previous = (string[])updated.Clone();
-            previous[0] = "electric-thunder-claw";
-            previous[1] = "electric-battery-bite";
-            var original = (string[])previous.Clone();
-            original[0] = "fire-ember-shot";
-            original[3] = "electric-thunder-claw";
-            if (monster.SkillProgression.SequenceEqual(updated)) return;
-            if (!monster.SkillProgression.SequenceEqual(previous) && !monster.SkillProgression.SequenceEqual(original))
-                throw new InvalidOperationException("Flampio's progression has changed; preserve the Inspector edits for review.");
-            Undo.RecordObject(monster, "Balance Flampio Opening");
-            monster.SkillProgression = updated;
-            EditorUtility.SetDirty(monster);
-            AssetDatabase.SaveAssets();
+            if(monster==null)throw new ArgumentNullException(nameof(monster));
+            var ids=BattleSkills.All.Select(skill=>skill.Id).ToArray();
+            if(monster.Element==MapElement.Water)
+            {
+                string water=ids[7];
+                Array.Copy(ids,0,ids,1,7);
+                ids[0]=water;
+            }
+            return ids;
         }
 
         [MenuItem("Tools/Aevareth/Project/Author Monster Skill Progressions")]
+        [MenuItem("Tools/Aevareth/Skills/Apply Eight-Skill Prototype Progressions")]
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            string[] guids = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" });
-            var monsters = guids.Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            if (monsters.Length != Progressions.Count || monsters.Any(monster => monster == null || !Progressions.ContainsKey(monster.Id)))
-                throw new InvalidOperationException("Monster catalog does not match the authored skill progression table.");
-            foreach (MonsterDefinition monster in monsters)
+            var guids=AssetDatabase.FindAssets("t:MonsterDefinition",
+                new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"});
+            if(guids.Length!=80)throw new InvalidOperationException("Expected 80 monster families.");
+            foreach(string guid in guids)
             {
-                string[] ids = Progressions[monster.Id].Split(',');
-                if (ids.Length != 21 || ids.Distinct(StringComparer.Ordinal).Count() != 21 || ids.Any(id => BattleSkills.Find(id) == null))
-                    throw new InvalidOperationException("Invalid skill progression for " + monster.Id);
-                if (monster.SkillProgression != null && monster.SkillProgression.Length != 0 && !monster.SkillProgression.SequenceEqual(ids))
-                    throw new InvalidOperationException("Refusing to replace existing progression for " + monster.Id);
-            }
-            foreach (MonsterDefinition monster in monsters)
-            {
-                if (monster.SkillProgression != null && monster.SkillProgression.Length != 0) continue;
-                Undo.RecordObject(monster, "Author Monster Skill Progression");
-                monster.SkillProgression = Progressions[monster.Id].Split(',');
+                var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                if(monster==null)throw new InvalidOperationException("Missing monster asset.");
+                var selected=For(monster);
+                if(selected.Length!=8 || selected.Distinct().Count()!=8 ||
+                    selected.Any(id=>!BattleSkills.IsAvailable(id)))
+                    throw new InvalidOperationException("Invalid eight-skill progression.");
+                if(monster.SkillProgression.SequenceEqual(selected))continue;
+                Undo.RecordObject(monster,"Apply Eight Authored Skills");
+                monster.SkillProgression=selected;
                 EditorUtility.SetDirty(monster);
             }
             AssetDatabase.SaveAssets();
