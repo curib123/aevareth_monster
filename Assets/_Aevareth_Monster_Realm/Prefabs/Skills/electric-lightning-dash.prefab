@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -366,7 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.75, g: 0.95, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -606,7 +606,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.75, g: 0.95, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.82, b: 0.28, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -5575,7 +5575,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.82, b: 0.28, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -10246,7 +10246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10486,7 +10486,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.82, b: 0.28, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -15157,7 +15157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15397,7 +15397,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.82, b: 0.28, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -20263,7 +20263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20338,7 +20338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.75, g: 0.95, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20475,7 +20475,7 @@ MonoBehaviour:
     History: 0.06
     Width: 10
     OrbitRadius: 70
-    Tint: {r: 0.26, g: 0.78, b: 1, a: 1}
+    Tint: {r: 1, g: 0.8, b: 0.18, a: 1}
   Meshes:
   - Renderer: {fileID: 8973803334430130017}
     Anchor: 1
@@ -21403,6 +21403,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   EmissionOffset: {x: 28, y: 60}
+  AnchorCasterSpritesAboveMonster: 0
+  CasterTopGap: 12
   Sprites:
   - Image: {fileID: 6981835549536788785}
     Suppressed: 0
@@ -21416,8 +21418,8 @@ MonoBehaviour:
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
     Size: {x: 360, y: 360}
-    Start: .04
-    End: .34
+    Start: 0.04
+    End: 0.34
     FramesPerSecond: 11
     Loop: 0
     Aim: 0
@@ -21619,8 +21621,8 @@ MonoBehaviour:
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
     Size: {x: 430, y: 430}
-    Start: .34
-    End: .53
+    Start: 0.34
+    End: 0.53
     FramesPerSecond: 11
     Loop: 0
     Aim: 0
@@ -21822,8 +21824,8 @@ MonoBehaviour:
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
     Size: {x: 460, y: 460}
-    Start: .52
-    End: .77
+    Start: 0.52
+    End: 0.77
     FramesPerSecond: 11
     Loop: 0
     Aim: 0
@@ -22625,8 +22627,8 @@ MonoBehaviour:
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
     Size: {x: 340, y: 340}
-    Start: .74
-    End: .98
+    Start: 0.74
+    End: 0.98
     FramesPerSecond: 11
     Loop: 0
     Aim: 0
@@ -23098,7 +23100,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.26, g: 0.78, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.82, b: 0.28, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -27769,7 +27771,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.26, g: 0.78, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
