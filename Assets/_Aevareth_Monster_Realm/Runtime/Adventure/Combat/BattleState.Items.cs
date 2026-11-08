@@ -244,6 +244,9 @@ namespace Aevareth.Adventure
             }
             else if(item.Effect==ItemEffect.Empower)
             {
+                // Empower items must also respect the same single support slot;
+                // otherwise an item could stack a buff on top of a skill shield.
+                ClearProtectiveSupport(target);
                 target.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
                 target.StatusHits[(int)StatusKind.Empower]=0;
                 LastMessage+=" "+target.Name+" gained Empower.";
