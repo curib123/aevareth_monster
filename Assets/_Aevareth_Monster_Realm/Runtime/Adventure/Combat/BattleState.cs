@@ -373,6 +373,10 @@ namespace Aevareth.Adventure
             int duration = Math.Max(1, Math.Min(5, skill.DurationTurns));
             if (skill.Kind == SkillKind.Shield)
             {
+                // A monster can sustain only one protective support skill at a time.
+                // Recasting any buff or shield replaces the prior buff/shield rather
+                // than stacking protection. Debuffs and attack skills are unaffected.
+                ClearProtectiveSupport(caster);
                 bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
                 if (cleansing)
                 {
@@ -391,12 +395,23 @@ namespace Aevareth.Adventure
             else
             {
                 Fighter receiver = skill.Kind == SkillKind.Buff ? caster : target;
+                if (skill.Kind == SkillKind.Buff) ClearProtectiveSupport(receiver);
                 if (skill.Status != StatusKind.None)
                 {
                     receiver.StatusHits[(int)skill.Status] = skill.DurationHits;
                     receiver.StatusTurns[(int)skill.Status] = skill.DurationHits > 0 ? 1 : duration;
                 }
                 LastMessage += " " + receiver.Name + " gained " + skill.Status + " for " + (skill.DurationHits > 0 ? skill.DurationHits + " qualifying hits." : duration + " turns.");
+            }
+        }
+
+        private static void ClearProtectiveSupport(Fighter fighter)
+        {
+            fighter.Shield = fighter.ShieldHits = fighter.ShieldTurns = 0;
+            foreach (StatusKind status in new[] { StatusKind.Empower, StatusKind.Guard, StatusKind.Focus })
+            {
+                fighter.StatusTurns[(int)status] = 0;
+                fighter.StatusHits[(int)status] = 0;
             }
         }
 

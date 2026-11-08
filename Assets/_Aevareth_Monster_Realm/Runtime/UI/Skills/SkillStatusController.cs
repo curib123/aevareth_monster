@@ -82,15 +82,34 @@ namespace Aevareth.UI
             if (!SkillStatusPresentation.Supports(skill)) return;
             bool receiver = skill.Kind == SkillKind.Debuff ? !enemyCaster : enemyCaster;
             int slot = skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
-            _sources[(receiver ? SlotsPerFighter : 0) + slot] = skill;
+            int start = receiver ? SlotsPerFighter : 0;
+            if (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
+            {
+                // Combat uses one shared buff-or-shield slot per monster. Discard
+                // any previous protective animation at the confirmed cast marker,
+                // before the new effect is revealed (not after the next turn).
+                // Indices 0..3 are Shield, Empower, Guard and Focus.
+                for (int previous = 0; previous <= (int)StatusKind.Focus; previous++)
+                {
+                    if (previous == slot) continue;
+                    Hide(start + previous);
+                    _sources[start + previous] = null;
+                }
+            }
+            _sources[start + slot] = skill;
         }
 
         private void SynchronizeFighter(BattleState battle, bool enemy, Image art, int onlySlot = -1, bool playerPhase = false)
         {
             int start = enemy ? SlotsPerFighter : 0;
             int count = 0;
+            int activeSupportSlot = -1;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
-                if (Turns(battle, enemy, slot, playerPhase) > 0) count++;
+            {
+                if (Turns(battle, enemy, slot, playerPhase) <= 0) continue;
+                count++;
+                if (slot <= (int)StatusKind.Focus) activeSupportSlot = slot;
+            }
             int badge = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
             {
@@ -98,7 +117,12 @@ namespace Aevareth.UI
                 int index = start + slot, turns = Turns(battle, enemy, slot, playerPhase);
                 if (turns <= 0 || art == null)
                 {
-                    Hide(index, true);
+                    // An expired support may play its normal exit. A REPLACED
+                    // support disappears immediately instead of overlapping the
+                    // new buff/shield (including replacements caused by items).
+                    bool replacedSupport = activeSupportSlot >= 0 &&
+                        slot <= (int)StatusKind.Focus && slot != activeSupportSlot;
+                    Hide(index, !replacedSupport);
                     if (turns <= 0) _sources[index] = null;
                     continue;
                 }

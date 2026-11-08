@@ -165,6 +165,29 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(catalog); }
         }
 
+        [Test] public void EmpowerSupportItemReplacesActiveShieldRatherThanStacking()
+        {
+            var catalog = CommerceCatalog.CreateDefaults();
+            try
+            {
+                var battle = Party();
+                Assert.That(battle.TryUseSkill(3), Is.True);
+                Assert.That(battle.PlayerShield, Is.GreaterThan(0));
+                var item = catalog.FindItem(ItemIds.EmpowerTonic);
+                Assert.That(battle.ItemUseError(item, 0), Is.Empty);
+                var use = typeof(BattleState).GetMethod("TryUseItem",
+                    BindingFlags.Instance | BindingFlags.NonPublic, null,
+                    new[] { typeof(ItemDefinition), typeof(int) }, null);
+                Assert.That((bool)use.Invoke(battle, new object[] { item, 0 }), Is.True);
+                Assert.That(battle.PlayerShield, Is.Zero);
+                Assert.That(battle.PlayerShieldHits, Is.Zero);
+                Assert.That(battle.GetStatusTurns(false, StatusKind.Empower), Is.GreaterThan(0));
+                Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.Zero);
+                Assert.That(battle.GetStatusHits(false, StatusKind.Focus), Is.Zero);
+            }
+            finally { Object.DestroyImmediate(catalog); }
+        }
+
         [Test] public void ContributionCountsRealOutcomesAndSurvivesCheckpoint()
         {
             var battle = Party();

@@ -61,6 +61,39 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void SupportRecastHidesPreviousShieldOrBuffAtTheActivationMarker()
+        {
+            var battle = Battle();
+            Assert.That(battle.TryUseSkill(2), Is.True);
+            _view.Synchronize(battle);
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.Not.Null);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+
+            Assert.That(battle.TryUseSkill(3), Is.True);
+            _view.PresentActivation(battle, battle.Skills[3], false);
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.Null,
+                "Do not leave the old aura visible while the replacement shield forms.");
+            Assert.That(_view.Find(false, StatusKind.None), Is.Not.Null);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+            _view.Synchronize(battle);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+
+            // The reverse direction must immediately remove the shield art too.
+            var reverse = Battle();
+            Assert.That(reverse.TryUseSkill(3), Is.True);
+            _view.Synchronize(reverse);
+            Assert.That(_view.Find(false, StatusKind.None), Is.Not.Null);
+            Assert.That(reverse.TryUseSkill(2), Is.True);
+            _view.PresentActivation(reverse, reverse.Skills[2], false);
+            Assert.That(_view.Find(false, StatusKind.None), Is.Null,
+                "The former shield must disappear when a buff replaces it.");
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.Not.Null);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+            _view.Synchronize(reverse);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+        }
+
+        [Test]
         public void ShieldShowsAbsorbableHpAndHitsThenClearsOnBreakOrExpiry()
         {
             BattleState battle = Battle(); battle.TryUseSkill(3); _view.Synchronize(battle);

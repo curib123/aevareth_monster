@@ -26,6 +26,8 @@ namespace Aevareth.UI
         public LoopTrack[] Loops = Array.Empty<LoopTrack>();
         public Image Reaction;
         public Sprite[] ReactionFrames = Array.Empty<Sprite>();
+        [Tooltip("How many reaction frames play on a normal absorb hit; zero retains the legacy full sequence.")]
+        public int HitFrameCount;
         public Vector2 ReactionTravel = new Vector2(150,-100);
         public Vector2 ReactionOrigin = new Vector2(0,400);
         public Vector2 ExitTravel = new Vector2(0,-160);
@@ -97,8 +99,12 @@ namespace Aevareth.UI
                 if(Reaction.enabled)
                 {
                     float u=Mathf.Clamp01(age/ReactionDuration);
+                    // Shield hits should play the impact portion only; reserve the
+                    // shattered/fading frames for the final consumed shield charge.
                     int first=_exiting?Mathf.Clamp(ExitStartFrame,0,ReactionFrames.Length-1):0;
-                    Reaction.sprite=ReactionFrames[Mathf.Min(ReactionFrames.Length-1,first+(int)(u*(ReactionFrames.Length-first)))];
+                    int limit=_exiting?ReactionFrames.Length:
+                        (HitFrameCount>0?Mathf.Clamp(HitFrameCount,1,ReactionFrames.Length):ReactionFrames.Length);
+                    Reaction.sprite=ReactionFrames[Mathf.Min(limit-1,first+(int)(u*(limit-first)))];
                     Vector2 position=(_reactionOrigin+(reducedMotion?Vector2.zero:(_exiting?ExitTravel:ReactionTravel)*u))*_scale;
                     Reaction.rectTransform.anchoredPosition=new Vector2(position.x*_direction,position.y);
                     var tint=Reaction.color; tint.a=(1-u)*(reducedFlash?.5f:1); Reaction.color=tint;

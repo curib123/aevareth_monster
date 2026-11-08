@@ -20,31 +20,44 @@ namespace Aevareth.Tests.EditMode
             var formation=cast.Single(t=>t.Image.name=="Interlocking bark plates");
             var seal=cast.Single(t=>t.Image.name=="Amber sap seal");
             Assert.That(cast.Where(t=>!t.Suppressed).Select(t=>t.Image.name),
-                Is.EquivalentTo(new[]{"Interlocking bark plates","Amber sap seal"}),
-                "The cast should display only the frontal shield, not roots or orbiting decorations.");
+                Is.EquivalentTo(new[]{"Interlocking bark plates"}),
+                "Only the eight-frame shield formation should render during casting.");
+            Assert.That(formation.Frames,Has.Length.EqualTo(8));
+            Assert.That(formation.Frames.First().name,Is.EqualTo("aegis-00"));
+            Assert.That(formation.Frames.Last().name,Is.EqualTo("aegis-07"));
+            Assert.That(formation.Anchor,Is.EqualTo(SkillAuthoredSequence.Anchor.Caster));
+            Assert.That(formation.FramesPerSecond,Is.EqualTo(5.6f).Within(.01f));
+            Assert.That(seal.Suppressed,Is.True);
+            Assert.That(owner.AuthoredSequence.UseParticleImpacts,Is.False,
+                "The defensive shield must not explode a legacy attack effect on the enemy.");
             Assert.That(formation.Offset,Is.EqualTo(new Vector2(150,170)));
             Assert.That(seal.Offset,Is.EqualTo(formation.Offset));
             Assert.That(formation.Size,Is.EqualTo(new Vector2(350,430)));
             Assert.That(formation.Start,Is.LessThan(seal.Start));
-            Assert.That(seal.EndAtContact,Is.False);
+            Assert.That(formation.EndAtContact,Is.True);
             var art=owner.GetComponentInChildren<SkillStatusPresentation>(true).Artwork;
             Assert.That(art.Loops,Has.Length.EqualTo(1),"Root Aegis must show a single shield instead of rotating plates.");
             var shield=art.Loops[0];
             Assert.That(shield.Image.name,Is.EqualTo("Root Aegis Front Shield"));
             Assert.That(shield.Frames,Has.Length.EqualTo(4),"The shield should animate four unique active frames.");
+            Assert.That(shield.Frames.Select(f=>f.name),Is.EqualTo(new[]{"aegis-08","aegis-09","aegis-10","aegis-11"}));
             Assert.That(shield.Frames[0],Is.EqualTo(shield.Image.sprite));
             Assert.That(shield.Position.x,Is.GreaterThan(0),"The barrier must stand ahead of its caster.");
             Assert.That(shield.Position.y,Is.InRange(100,250));
             Assert.That(shield.Sway,Is.Zero,"No rotating shield icons.");
             Assert.That(shield.FramesPerSecond,Is.InRange(4f,7f));
-            Assert.That(shield.ScalePulse,Is.InRange(.02f,.06f));
+            Assert.That(shield.ScalePulse,Is.InRange(.01f,.03f));
             Assert.That(shield.OpacityPulse,Is.GreaterThan(0));
-            Assert.That(shield.CycleSeconds,Is.InRange(1.2f,2.5f));
-            Assert.That(shield.Opacity,Is.InRange(.8f,.9f));
+            Assert.That(shield.CycleSeconds,Is.EqualTo(.8f).Within(.001f));
+            Assert.That(shield.Opacity,Is.InRange(.93f,.98f));
             Assert.That(shield.Image.raycastTarget,Is.False);
             Assert.That(art.ReactionOrigin,Is.EqualTo(shield.Position),
                 "Absorbed-hit art must break on the visible front shield.");
-            Assert.That(art.ExitStartFrame,Is.EqualTo(2)); Assert.That(art.ExitTravel.y,Is.LessThan(0));
+            Assert.That(art.ReactionFrames.Select(f=>f.name),Is.EqualTo(new[]{"aegis-12","aegis-13","aegis-14","aegis-15"}));
+            Assert.That(art.HitFrameCount,Is.EqualTo(2),"On absorb, never show the shattering frames.");
+            Assert.That(art.ReactionDuration,Is.EqualTo(.36f).Within(.001f));
+            Assert.That(art.ExitStartFrame,Is.EqualTo(2)); Assert.That(art.ExitTravel.y,Is.InRange(-30f,-10f));
+            Assert.That(art.Reaction.rectTransform.sizeDelta,Is.EqualTo(shield.Size));
             Assert.That(art.HitCue,Is.Not.Null); Assert.That(art.ExitCue,Is.Not.Null);
             Assert.That(AssetDatabase.LoadAllAssetsAtPath(RootAegisAuthoring.Sheet).OfType<Sprite>().Count(),Is.EqualTo(16));
         }
