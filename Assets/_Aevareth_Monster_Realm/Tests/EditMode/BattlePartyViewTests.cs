@@ -74,7 +74,34 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(track.type,Is.EqualTo(Image.Type.Sliced));
                 var portrait=(Image)slot.FindPropertyRelative("Portrait").objectReferenceValue;
                 Assert.That(portrait.rectTransform.anchorMax.x-portrait.rectTransform.anchorMin.x,Is.GreaterThan(.9f),"The monster art must occupy the card width.");
+                var element=(Image)slot.FindPropertyRelative("Element").objectReferenceValue;
+                var glyph=element.GetComponent<MapElementGraphic>();
+                Assert.That(glyph,Is.Not.Null,"Each saved card must have one glyph-only element graphic.");
+                Assert.That(element.enabled,Is.False,"Hide the medallion sprite's extra circle.");
+                Assert.That(glyph.enabled,Is.True);
+                Assert.That(glyph.raycastTarget,Is.False);
+                Assert.That(glyph.Symbol,Is.EqualTo(MapNodeSymbol.Element));
             }
+        }
+
+        [Test]
+        public void StatusAurasAndShieldsAreLayeredOverBothMonsterSprites()
+        {
+            var screen=_scene.GetRootGameObjects()
+                .SelectMany(root=>root.GetComponentsInChildren<BattleScreen>(true)).Single();
+            var fields=new SerializedObject(screen);
+            var player=(Image)fields.FindProperty("_playerArt").objectReferenceValue;
+            var enemy=(Image)fields.FindProperty("_enemyArt").objectReferenceValue;
+            var controller=screen.GetComponent<SkillStatusController>();
+            var status=(RectTransform)new SerializedObject(controller)
+                .FindProperty("_statusRoot").objectReferenceValue;
+            Assert.That(status,Is.Not.Null);
+            Assert.That(status.parent,Is.SameAs(player.transform.parent));
+            Assert.That(status.parent,Is.SameAs(enemy.transform.parent));
+            Assert.That(status.GetSiblingIndex(),Is.GreaterThan(player.transform.GetSiblingIndex()));
+            Assert.That(status.GetSiblingIndex(),Is.GreaterThan(enemy.transform.GetSiblingIndex()));
+            Assert.That(status.GetSiblingIndex(),Is.EqualTo(status.parent.childCount-1),
+                "Debuff/buff auras and the Root Aegis shield must remain above the fighter art.");
         }
 
         [Test]
