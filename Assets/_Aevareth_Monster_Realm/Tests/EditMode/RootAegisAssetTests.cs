@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(seal.Suppressed,Is.True);
             Assert.That(owner.AuthoredSequence.UseParticleImpacts,Is.False,
                 "The defensive shield must not explode a legacy attack effect on the enemy.");
-            Assert.That(formation.Offset,Is.EqualTo(new Vector2(0,420)));
+            Assert.That(formation.Offset,Is.EqualTo(Vector2.zero));
             Assert.That(seal.Offset,Is.EqualTo(formation.Offset));
             Assert.That(formation.Size,Is.EqualTo(new Vector2(225,270)));
             Assert.That(formation.Start,Is.LessThan(seal.Start));
@@ -43,13 +43,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(shield.Frames.Select(f=>f.name),Is.EqualTo(new[]{"aegis-08","aegis-09","aegis-10","aegis-11"}));
             Assert.That(shield.Frames[0],Is.EqualTo(shield.Image.sprite));
             Assert.That(shield.Position.x,Is.Zero,"The shield must hover above the monster, centered horizontally.");
-            Assert.That(shield.Position.y,Is.InRange(395,445));
+            Assert.That(shield.Position.y,Is.Zero);
             Assert.That(art.FollowMonsterHead,Is.True,
                 "Root Aegis is anchored above the visible head, not over the body.");
-            Assert.That(art.HeadGap,Is.GreaterThanOrEqualTo(20f));
+            Assert.That(art.HeadGap,Is.InRange(8f,18f));
             Assert.That(owner.AuthoredSequence.AnchorCasterSpritesAboveMonster,Is.True,
                 "The casting frames must also stay clear of the monster.");
-            Assert.That(owner.AuthoredSequence.CasterTopGap,Is.GreaterThanOrEqualTo(20f));
+            Assert.That(owner.AuthoredSequence.CasterTopGap,Is.InRange(8f,18f));
             Assert.That(shield.Sway,Is.Zero,"No rotating shield icons.");
             Assert.That(shield.FramesPerSecond,Is.InRange(4f,7f));
             Assert.That(shield.ScalePulse,Is.InRange(.01f,.03f));
@@ -85,8 +85,9 @@ namespace Aevareth.Tests.EditMode
                     artwork.Sample(0f,false,false);
                     float bottom=shield.Image.rectTransform.anchoredPosition.y-
                         shield.Image.rectTransform.rect.height*shield.Image.rectTransform.localScale.y*.5f;
-                    Assert.That(bottom,Is.GreaterThan(visualTop+5f),
-                        "Root Aegis must float above the silhouette at every evolution size.");
+                    float gap=bottom-visualTop;
+                    Assert.That(gap,Is.InRange(4f,30f),
+                        "Root Aegis must hover close to the head without touching it at every evolution size.");
                 }
             }
             finally { Object.DestroyImmediate(instance); }
