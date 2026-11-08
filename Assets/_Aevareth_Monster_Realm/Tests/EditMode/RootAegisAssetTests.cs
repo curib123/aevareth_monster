@@ -31,11 +31,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(art.Loops,Has.Length.EqualTo(1),"Root Aegis must show a single shield instead of rotating plates.");
             var shield=art.Loops[0];
             Assert.That(shield.Image.name,Is.EqualTo("Root Aegis Front Shield"));
-            Assert.That(shield.Frames,Has.Length.EqualTo(1));
+            Assert.That(shield.Frames,Has.Length.EqualTo(4),"The shield should animate four unique active frames.");
             Assert.That(shield.Frames[0],Is.EqualTo(shield.Image.sprite));
             Assert.That(shield.Position.x,Is.GreaterThan(0),"The barrier must stand ahead of its caster.");
             Assert.That(shield.Position.y,Is.InRange(100,250));
             Assert.That(shield.Sway,Is.Zero,"No rotating shield icons.");
+            Assert.That(shield.FramesPerSecond,Is.InRange(4f,7f));
             Assert.That(shield.ScalePulse,Is.InRange(.02f,.06f));
             Assert.That(shield.OpacityPulse,Is.GreaterThan(0));
             Assert.That(shield.CycleSeconds,Is.InRange(1.2f,2.5f));
