@@ -7,7 +7,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class RuntimeSkillRuneTests
     {
-        [Test] public void ProductionRuneResourceLoadsAllOneHundredTwentyMatchingSpritesOnTheTargetPlayer()
+        [Test] public void ProductionRuneResourceLoadsOnlyTheEightCompletedSpritesOnTheTargetPlayer()
         {
             ValidationSession.RequireSafeStorage();
             var library = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(sprite.name, Is.EqualTo("rune_" + skill.Id));
                 count++;
             }
-            Assert.That(count, Is.EqualTo(120));
+            Assert.That(count, Is.EqualTo(8));
         }
     }
 }

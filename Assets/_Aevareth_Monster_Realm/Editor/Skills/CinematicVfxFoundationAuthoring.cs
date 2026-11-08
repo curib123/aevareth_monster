@@ -83,7 +83,7 @@ namespace Aevareth.Editor
                 settings.sampleRateOverride = 24000; importer.defaultSampleSettings = settings; importer.SaveAndReimport();
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("CINEMATIC_FOUNDATION_AUTHORED: 8 masks, 10 elemental presets, 3 Android tiers, 30 original phase cues.");
+            Debug.Log("CINEMATIC_FOUNDATION_AUTHORED: 8 masks, 10 elemental presets, 3 Android tiers, 10 retained Grass/Water phase cues.");
         }
 
         private static void ImportMask(string name)
