@@ -54,21 +54,31 @@ namespace Aevareth.UI
             EvaluateDirector(normalizedTime, duration);
             var frame = SkillCinematicFrame.Neutral;
             float direction = mirrored ? -1 : 1;
-            if (CameraRig == null)
+            // Cinemachine 3 is sampled as a manually evaluated virtual rig.
+            // Its state contributes to the existing inspector-authored curves,
+            // rather than replacing their release/contact timing. Screen-space
+            // portrait HUD remains on its own canvas.
+            float rigZoom=1f;
+            Vector2 rigPan=Vector2.zero;
+            float rigTilt=0f;
+            if(CameraRig!=null)
             {
-                frame.Zoom = Mathf.Clamp(CameraZoom.Evaluate(normalizedTime), .9f, 1.16f);
-                frame.Pan = new Vector2(CameraPanX.Evaluate(normalizedTime) * direction, CameraPanY.Evaluate(normalizedTime));
-                frame.Tilt = CameraTilt.Evaluate(normalizedTime) * direction;
-                return frame;
+                CameraRig.PreviousStateIsValid=false;
+                CameraRig.InternalUpdateCameraState(Vector3.up,-1);
+                var state=CameraRig.State;
+                rigZoom=CameraReferenceSize/Mathf.Max(1f,state.Lens.OrthographicSize);
+                var position=transform.InverseTransformPoint(state.GetFinalPosition());
+                rigPan=new Vector2(-position.x*direction,-position.y);
+                rigTilt=-Mathf.DeltaAngle(0f,
+                    (Quaternion.Inverse(transform.rotation)*
+                        state.GetFinalOrientation()).eulerAngles.z)*direction;
             }
-            // A virtual camera computes state without rendering a second camera or moving screen-space HUD.
-            CameraRig.PreviousStateIsValid = false;
-            CameraRig.InternalUpdateCameraState(Vector3.up, -1);
-            var state = CameraRig.State;
-            frame.Zoom = Mathf.Clamp(CameraReferenceSize / Mathf.Max(1, state.Lens.OrthographicSize), .9f, 1.16f);
-            var position = transform.InverseTransformPoint(state.GetFinalPosition());
-            frame.Pan = new Vector2(-position.x * direction, -position.y);
-            frame.Tilt = -Mathf.DeltaAngle(0, (Quaternion.Inverse(transform.rotation) * state.GetFinalOrientation()).eulerAngles.z) * direction;
+            frame.Zoom=Mathf.Clamp(rigZoom*CameraZoom.Evaluate(normalizedTime),.94f,1.13f);
+            frame.Pan=Vector2.ClampMagnitude(rigPan+
+                new Vector2(CameraPanX.Evaluate(normalizedTime)*direction,
+                    CameraPanY.Evaluate(normalizedTime)),64f);
+            frame.Tilt=Mathf.Clamp(rigTilt+CameraTilt.Evaluate(normalizedTime)*direction,
+                -1.5f,1.5f);
             return frame;
         }
 

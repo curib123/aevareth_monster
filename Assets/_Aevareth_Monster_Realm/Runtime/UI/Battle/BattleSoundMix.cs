@@ -18,7 +18,21 @@ namespace Aevareth.UI
             if (support) gain *= .82f;
             if (finisher) gain += phase == 2 ? .10f : .05f;
             if (critical && phase == 2 && !support) gain += .06f;
-            return new Vector2(Mathf.Clamp(pitch,.8f,1.15f),Mathf.Clamp(gain,.2f,.8f));
+            // Preserve every original skill SFX clip. A restrained, repeatable
+            // element/role variation gives each cast a recognizable timbre without
+            // random playback pitch jumps or loudness spikes on mobile speakers.
+            float elementAccent = (((int)skill.Element % 5) - 2) * .009f;
+            pitch += elementAccent;
+            if (phase == 2)
+            {
+                pitch += support ? -.018f :
+                    skill.Kind == SkillKind.Direct ? -.035f : .016f;
+                gain += support ? -.025f : .045f;
+            }
+            else if (phase == 1) gain += .018f;
+            // Reserve headroom for overlapping release and impact transients.
+            return new Vector2(Mathf.Clamp(pitch,.82f,1.13f),
+                Mathf.Clamp(gain,.2f,.76f));
         }
     }
 }
