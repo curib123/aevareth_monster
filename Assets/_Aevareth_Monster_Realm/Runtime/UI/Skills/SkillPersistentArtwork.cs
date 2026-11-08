@@ -19,6 +19,9 @@ namespace Aevareth.UI
             public Vector2 Drift;
             public float CycleSeconds = 2;
             [Range(0,1)] public float Opacity = 1;
+            // Authored frontal barriers may breathe gently without spinning or changing hit logic.
+            [Range(0, .15f)] public float ScalePulse;
+            [Range(0, .5f)] public float OpacityPulse;
         }
         public LoopTrack[] Loops = Array.Empty<LoopTrack>();
         public Image Reaction;
@@ -81,7 +84,12 @@ namespace Aevareth.UI
                 rect.anchoredPosition=new Vector2(position.x*_direction,position.y);
                 rect.sizeDelta=t.Size*_scale;
                 rect.localRotation=Quaternion.Euler(0,0,wave*t.Sway);
-                var tint=t.Image.color; tint.a=t.Opacity*(reducedFlash?.5f:1); t.Image.color=tint;
+                if(t.ScalePulse>0)rect.localScale=Vector3.one*
+                    (1f+(reducedMotion?0f:t.ScalePulse*Mathf.Sin((time+t.Phase)*2f*Mathf.PI/Mathf.Max(.1f,t.CycleSeconds))));
+                float shimmer=reducedMotion?0f:Mathf.Sin((time+t.Phase)*2f*Mathf.PI/Mathf.Max(.1f,t.CycleSeconds));
+                var tint=t.Image.color;
+                tint.a=Mathf.Clamp01(t.Opacity*(1f-t.OpacityPulse*.5f+shimmer*t.OpacityPulse*.5f))*(reducedFlash?.5f:1);
+                t.Image.color=tint;
             }
             if(Reaction!=null)
             {
