@@ -61,6 +61,42 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void BuffDebuffAndShieldMarkersStayCloseAboveTheVisibleHead()
+        {
+            void Check(SkillStatusPresentation marker, Image art)
+            {
+                Assert.That(marker, Is.Not.Null);
+                var label=marker.GetComponentInChildren<Text>(true);
+                Assert.That(label, Is.Not.Null);
+                float top=art.rectTransform.rect.height*(1f-art.rectTransform.pivot.y);
+                float bottom=label.rectTransform.anchoredPosition.y-15f;
+                Assert.That(bottom-top, Is.InRange(10f,14f),
+                    "Every status marker should sit just above, not under or far from, the monster.");
+            }
+
+            var buff=Battle();
+            Assert.That(buff.TryUseSkill(2),Is.True);
+            _view.Synchronize(buff);
+            Check(_view.Find(false,StatusKind.Empower),_player);
+
+            // Changing silhouette height repositions an already-active status on refresh.
+            _player.rectTransform.sizeDelta=new Vector2(350f,480f);
+            _view.Sample(1f,false,false);
+            Check(_view.Find(false,StatusKind.Empower),_player);
+
+            var shield=Battle();
+            Assert.That(shield.TryUseSkill(3),Is.True);
+            _view.Synchronize(shield);
+            Check(_view.Find(false,StatusKind.None),_player);
+
+            var corrosion=BattleSkills.Find("electric-ion-corrosion");
+            var debuff=Battle(playerSkill:corrosion);
+            Assert.That(debuff.TryUseSkill(0),Is.True);
+            _view.Synchronize(debuff);
+            Check(_view.Find(true,StatusKind.Sunder),_enemy);
+        }
+
+        [Test]
         public void SupportRecastHidesPreviousShieldOrBuffAtTheActivationMarker()
         {
             var battle = Battle();
