@@ -30,6 +30,26 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void IsolatedShowcaseProvidesAllEightInValidFourSkillLoadouts()
+        {
+            var testIds=MonsterSkillShowcaseCheatData.SecondBatchLoadouts
+                .SelectMany(loadout=>loadout).Distinct().ToArray();
+            Assert.That(SecondBatchSkillAuthoring.SkillIds.Except(testIds),Is.Empty);
+            for(int i=0;i<MonsterSkillShowcaseCheatData.TestMonsterIds.Length;i++)
+            {
+                var monster=MonsterSkillShowcaseCheatData.LoadMonster(i);
+                var loadout=MonsterSkillShowcaseCheatData.Loadout(i,true);
+                Assert.That(loadout,Has.Length.EqualTo(4));
+                Assert.That(loadout.Select(skill=>skill.Id).Distinct().Count(),Is.EqualTo(4));
+                Assert.That(loadout.All(skill=>SkillLearning.Eligible(skill,monster,
+                    MonsterSkillShowcaseCheatData.TestLevel,
+                    MonsterStats.For(monster,MonsterSkillShowcaseCheatData.TestLevel))),Is.True);
+            }
+            Assert.That(MonsterSkillShowcaseCheatData.BuildFixtureJson(true),
+                Does.Contain("grass-worldroot-rupture"));
+        }
+
         [TestCaseSource(typeof(SecondBatchSkillAuthoring),nameof(SecondBatchSkillAuthoring.SkillIds))]
         public void AuthoredPrefabsHaveSavedIndependentCinematicsAndSound(string id)
         {
