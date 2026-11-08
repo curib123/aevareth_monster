@@ -111,7 +111,7 @@ namespace Aevareth.Adventure
             var active = new[]
             {
                 new BattleSkill("grass-leaf-dart","Leaf Dart",MapElement.Grass,0,125),
-                new BattleSkill("grass-vine-lash","Vine Lash",MapElement.Grass,0,200,SkillKind.Direct),
+                new BattleSkill("electric-lightning-dash","Lightning Dash",MapElement.Electric,0,200,SkillKind.Direct),
                 new BattleSkill("grass-grove-focus","Grove Focus",MapElement.Grass,0,0,
                     SkillKind.Buff,StatusKind.Empower,3,3),
                 new BattleSkill("grass-root-aegis","Root Aegis",MapElement.Grass,0,0,
@@ -139,6 +139,9 @@ namespace Aevareth.Adventure
             }
         }
 
+        // Migrate retired save identifiers only; the old move is not playable.
+        public static string MigrateRetiredId(string id) =>
+            id == "grass-vine-lash" ? "electric-lightning-dash" : id;
         public static bool IsAvailable(string id) =>
             !string.IsNullOrEmpty(id) && ById.ContainsKey(id);
         public static BattleSkill Find(string id) =>

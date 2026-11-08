@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
                 Assert.Ignore("Impact pixel visibility requires a graphics-enabled Unity test run.");
-            string[] ids = { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+            string[] ids = { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
                 "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" };
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (!string.IsNullOrWhiteSpace(directory))

@@ -15,7 +15,7 @@ namespace Aevareth.Tests.PlayMode
     {
         [UnityTest]
         public IEnumerator RepresentativeLiveSkillCastsRenderAndRestoreTheirBattlePoses()
-            => CaptureLiveSkillCasts(new[] { "grass-vine-lash", "fire-ember-shot", "ice-rime-guard", "water-aqua-wall", "psychic-reality-break" });
+            => CaptureLiveSkillCasts(new[] { "electric-lightning-dash", "fire-ember-shot", "ice-rime-guard", "water-aqua-wall", "psychic-reality-break" });
 
         [UnityTest]
         public IEnumerator GrassPlaytestSkillsRenderAndRestoreTheirBattlePoses()
@@ -23,12 +23,12 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator EightPolishedPlayerSkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
-            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
                 "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0);
 
         [UnityTest]
         public IEnumerator EightPolishedEnemySkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
-            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
                 "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 1);
 
         [UnityTest]

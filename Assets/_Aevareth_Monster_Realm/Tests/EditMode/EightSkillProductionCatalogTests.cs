@@ -15,7 +15,7 @@ namespace Aevareth.Tests.EditMode
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         private static readonly string[] OriginalEight =
         {
-            "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus",
             "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
             "grass-seed-lance", "water-pressure-needle"
         };

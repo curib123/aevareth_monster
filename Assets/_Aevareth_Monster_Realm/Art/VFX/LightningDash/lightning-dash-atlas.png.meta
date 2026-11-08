@@ -4,19 +4,19 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 1982545989240631374
-    second: vine-lash-atlas_0
+    second: lightning-dash-atlas_0
   - first:
       213: 5273350902748539764
-    second: vine-lash-atlas_1
+    second: lightning-dash-atlas_1
   - first:
       213: -369044314647434742
-    second: vine-lash-atlas_2
+    second: lightning-dash-atlas_2
   - first:
       213: -4791646243701189052
-    second: vine-lash-atlas_3
+    second: lightning-dash-atlas_3
   - first:
       213: -3689345342881843580
-    second: vine-lash-atlas_4
+    second: lightning-dash-atlas_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -138,7 +138,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: vine-00
+      name: lightning-00
       rect:
         serializedVersion: 2
         x: 0
@@ -160,7 +160,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-01
+      name: lightning-01
       rect:
         serializedVersion: 2
         x: 512
@@ -182,7 +182,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-02
+      name: lightning-02
       rect:
         serializedVersion: 2
         x: 1024
@@ -204,7 +204,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-03
+      name: lightning-03
       rect:
         serializedVersion: 2
         x: 1536
@@ -226,7 +226,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-04
+      name: lightning-04
       rect:
         serializedVersion: 2
         x: 0
@@ -248,7 +248,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-05
+      name: lightning-05
       rect:
         serializedVersion: 2
         x: 512
@@ -270,7 +270,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-06
+      name: lightning-06
       rect:
         serializedVersion: 2
         x: 1024
@@ -292,7 +292,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-07
+      name: lightning-07
       rect:
         serializedVersion: 2
         x: 1536
@@ -314,7 +314,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-08
+      name: lightning-08
       rect:
         serializedVersion: 2
         x: 0
@@ -336,7 +336,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-09
+      name: lightning-09
       rect:
         serializedVersion: 2
         x: 512
@@ -358,7 +358,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-10
+      name: lightning-10
       rect:
         serializedVersion: 2
         x: 1024
@@ -380,7 +380,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-11
+      name: lightning-11
       rect:
         serializedVersion: 2
         x: 1536
@@ -402,7 +402,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-12
+      name: lightning-12
       rect:
         serializedVersion: 2
         x: 0
@@ -424,7 +424,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-13
+      name: lightning-13
       rect:
         serializedVersion: 2
         x: 512
@@ -446,7 +446,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-14
+      name: lightning-14
       rect:
         serializedVersion: 2
         x: 1024
@@ -468,7 +468,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: vine-15
+      name: lightning-15
       rect:
         serializedVersion: 2
         x: 1536
@@ -503,22 +503,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      vine-00: 539137271
-      vine-01: 631197213
-      vine-02: -1109914910
-      vine-03: 363711163
-      vine-04: -1469918748
-      vine-05: 1615820281
-      vine-06: -803130220
-      vine-07: 2146353739
-      vine-08: 892821357
-      vine-09: -1695957871
-      vine-10: 769705096
-      vine-11: 904314194
-      vine-12: 940832572
-      vine-13: 131393534
-      vine-14: 1642277586
-      vine-15: -1198680067
+      lightning-00: 539137271
+      lightning-01: 631197213
+      lightning-02: -1109914910
+      lightning-03: 363711163
+      lightning-04: -1469918748
+      lightning-05: 1615820281
+      lightning-06: -803130220
+      lightning-07: 2146353739
+      lightning-08: 892821357
+      lightning-09: -1695957871
+      lightning-10: 769705096
+      lightning-11: 904314194
+      lightning-12: 940832572
+      lightning-13: 131393534
+      lightning-14: 1642277586
+      lightning-15: -1198680067
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

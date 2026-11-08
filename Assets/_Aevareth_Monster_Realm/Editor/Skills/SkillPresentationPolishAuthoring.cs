@@ -15,7 +15,7 @@ namespace Aevareth.Editor
         public const string Label = "aevareth-authored-skill-polish";
         public static readonly string[] SkillIds =
         {
-            "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
             "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle"
         };
 
@@ -69,7 +69,7 @@ namespace Aevareth.Editor
             bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
             bool binding = owner.SkillId == "grass-thornbind";
             bool heavy = owner.SkillId == "grass-verdant-surge";
-            bool melee = owner.SkillId == "grass-vine-lash";
+            bool melee = owner.SkillId == "electric-lightning-dash";
             float settle = Mathf.Min(.97f, Mathf.Max(recovery, contact + .16f));
             float recoil = heavy ? 42 : melee ? 32 : owner.SkillId == "water-pressure-needle" ? 22 : 25;
             float shake = support ? 0 : binding ? 1.5f : heavy ? 8 : melee ? 5 : 3.5f;
@@ -102,7 +102,7 @@ namespace Aevareth.Editor
             if (melee)
             {
                 score.CasterAdvance = Curve(0, 0, release * .65f, -.06f, release, -.10f,
-                    contact - .045f, .78f, contact, .82f, recovery, .12f, 1, 0);
+                    contact - .045f, .85f, contact, 1f, recovery, .12f, 1, 0);
                 score.CasterLean = Curve(0, 0, release, -9, contact - .035f, 12, contact, 8, recovery, -3, 1, 0);
             }
             else if (!support && !binding)

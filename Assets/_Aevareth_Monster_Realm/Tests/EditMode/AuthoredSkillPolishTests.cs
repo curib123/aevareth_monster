@@ -92,7 +92,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(peakTime, Is.InRange(.045f, .10f), "The single accent develops promptly even when its tail is long.");
                 }
             }
-            int maximum = id == "grass-vine-lash" ? 64 : id == "water-pressure-needle" ? 96 :
+            int maximum = id == "electric-lightning-dash" ? 64 : id == "water-pressure-needle" ? 96 :
                 id == "grass-verdant-surge" || id == "grass-seed-lance" ? 100 : 40;
             Assert.That(score.Particles.Sum(p => p.System.main.maxParticles), Is.LessThanOrEqualTo(maximum));
             foreach (var particle in score.Particles.Where(p => p.Anchor == SkillAuthoredSequence.Anchor.Projectile))

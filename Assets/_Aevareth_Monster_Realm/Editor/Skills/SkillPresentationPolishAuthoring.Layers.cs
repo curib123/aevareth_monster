@@ -23,7 +23,7 @@ namespace Aevareth.Editor
             switch (id)
             {
                 case "grass-leaf-dart": return new[] { "Six leaves gathering", "Sharpened leaf held", "Leaf dart rising slip", "Leaf dart curved crest", "Leaf dart descending point", "Pinpoint botanical star", "Falling leaf chips" };
-                case "grass-vine-lash": return new[] { "Knotted windup", "Living whip sweep", "Splintered lash mark", "Recoiling vine" };
+                case "electric-lightning-dash": return new[] { "Lightning charge", "Electric dash wake", "Contact thunderburst", "Residual sparks" };
                 case "grass-grove-focus": return new[] { "Seed canopy gathering", "Descending leaf blessing", "Warm petal activation" };
                 case "grass-root-aegis": return new[] { "Roots taking hold", "Interlocking bark plates", "Amber sap seal" };
                 case "grass-thornbind": return new[] { "Creeping ground briars", "Asymmetric thorn clasp", "Prickly knot impact" };
@@ -264,7 +264,7 @@ namespace Aevareth.Editor
             float release = owner.ReleaseTime, contact = owner.ContactTime, recovery = owner.RecoveryTime;
             string[] names = IllustratedLayerNames(id);
             string heroName = id == "grass-leaf-dart" ? "Pinpoint botanical star" :
-                id == "grass-vine-lash" ? "Living whip sweep" : id == "grass-grove-focus" ? "Descending leaf blessing" :
+                id == "electric-lightning-dash" ? "Living whip sweep" : id == "grass-grove-focus" ? "Descending leaf blessing" :
                 id == "grass-root-aegis" ? "Interlocking bark plates" : id == "grass-thornbind" ? "Asymmetric thorn clasp" :
                 id == "grass-verdant-surge" ? "Flooding leaf crest" : id == "grass-seed-lance" ? "Narrow puncture ring" : "Precision splash";
             var hero = score.Sprites.Single(t => t.Image.name == heroName);
@@ -295,7 +295,7 @@ namespace Aevareth.Editor
                     tail = Layer(owner, names[2], star, target, contact, contact + .105f, new Vector2(155, 155), Vector2.zero, .75f, ivory, gold);
                     tail.Rotation = Curve(0, -12, 1, 32);
                     break;
-                case "grass-vine-lash":
+                case "electric-lightning-dash":
                     accent = Layer(owner, names[1], star, target, contact, contact + .085f, new Vector2(240, 65), new Vector2(0, 16), .68f, ivory, gold);
                     accent.Rotation = Curve(0, -28, 1, -12);
                     tail = Layer(owner, names[2], ring, target, contact + .012f, Mathf.Min(.98f, recovery + .09f), new Vector2(350, 110), new Vector2(0, -125), .32f, gold, leaf);

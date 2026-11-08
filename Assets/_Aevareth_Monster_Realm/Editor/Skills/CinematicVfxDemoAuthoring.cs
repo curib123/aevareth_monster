@@ -17,10 +17,10 @@ namespace Aevareth.Editor
     public static partial class CinematicVfxDemoAuthoring
     {
         public const string Root = "Assets/_Aevareth_Monster_Realm/";
-        public static readonly string[] Ids = { "grass-vine-lash" };
+        public static readonly string[] Ids = { "electric-lightning-dash" };
         private const string Label = "aevareth-cinematic-six-demo";
 
-        [MenuItem("Tools/Aevareth/Skills/Polish Vine Lash Cinematic")]
+        [MenuItem("Tools/Aevareth/Skills/Polish Lightning Dash Cinematic")]
         public static void Author()
         {
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession) throw new InvalidOperationException("Use a closed scoped batch Editor.");
@@ -45,7 +45,7 @@ namespace Aevareth.Editor
             EnsureCameraScores();
             AuthorPassive();
             AssetDatabase.SaveAssets();
-            Debug.Log("CINEMATIC_DEMOS_AUTHORED: Vine Lash cinematic refined; other seven production skills untouched.");
+            Debug.Log("CINEMATIC_DEMOS_AUTHORED: Lightning Dash cinematic refined; other seven production skills untouched.");
         }
 
         private static void Replace(GameObject root, BattleSkill skill)

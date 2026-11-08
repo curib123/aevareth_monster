@@ -19,7 +19,7 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         public static readonly string[] CompletedIds =
         {
-            "grass-leaf-dart", "grass-vine-lash",
+            "grass-leaf-dart", "electric-lightning-dash",
             "grass-grove-focus", "grass-root-aegis",
             "grass-thornbind", "grass-verdant-surge",
             "grass-seed-lance", "water-pressure-needle"
