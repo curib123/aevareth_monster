@@ -207,9 +207,14 @@ namespace Aevareth.Editor
                 Text energyText = BattleLabel("PlayerEnergy", content,
                     "60 / 60", 623, 686, 132, 34, 25);
                 energyText.color = Cyan; energyCaption.gameObject.SetActive(false); energyFill.parent.gameObject.SetActive(false); energyText.gameObject.SetActive(false);
+                // Status counters live beside the action row, directly above
+                // Retreat/Switch rather than underneath the monster or skill cards.
                 Text playerStatus = BattleLabel("PlayerBattleStatus", content,
-                    string.Empty, 388, 667, 610, 24, 19);
-                playerStatus.color = Gold;
+                    string.Empty, 800, 601, 540, 58, 21);
+                playerStatus.alignment = TextAnchor.MiddleRight;
+                playerStatus.color = Ivory;
+                playerStatus.raycastTarget = false;
+                playerStatus.gameObject.SetActive(false);
 
                 Image hitFlash = CreateImage("Battle Hit Flash", content, null);
                 Stretch(hitFlash.rectTransform);
