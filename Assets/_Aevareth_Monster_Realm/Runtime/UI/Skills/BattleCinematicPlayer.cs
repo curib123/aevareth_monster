@@ -314,16 +314,51 @@ namespace Aevareth.UI
                 (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.3f, 1f, progress)));
         }
 
+        /// <summary>
+        /// The authored Cinemachine/Timeline camera has a gentle windup, a clear
+        /// contact accent, then a smooth return. This is visual only; it never
+        /// changes the battle clock, camera component, or portrait HUD.
+        /// </summary>
+        public static float CinematicCameraWeight(float time, float release, float contact,
+            float recovery, bool attacking, bool authored)
+        {
+            time = Mathf.Clamp01(time);
+            if (time <= 0f || time >= 1f) return 0f;
+            if (!authored) return ContactCameraWeight(time, contact, 2.6f, attacking);
+            if (time < contact)
+            {
+                float charge = Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(0f, Mathf.Max(.01f,release), time));
+                float anticipation = Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(release, contact, time));
+                return (attacking ? .33f : .23f) * charge +
+                    (attacking ? .37f : .22f) * anticipation;
+            }
+            float returnStart = Mathf.Max(contact + .02f, recovery);
+            if (time <= returnStart) return attacking ? 1f : .52f;
+            return (attacking ? 1f : .52f) *
+                (1f-Mathf.SmoothStep(0f,1f,
+                    Mathf.InverseLerp(returnStart,1f,time)));
+        }
+
         private void ApplyContactCamera(bool attacking)
         {
-            // Both actors inherit this transform. Keep it still during preparation,
-            // flight and self-effects so a caster jump cannot drag the waiting actor.
-            float weight = HasImpacted && !_reducedMotion ?
-                ContactCameraWeight(NormalizedTime, _active.ContactTime, _active.Duration, attacking) : 0f;
+            if (_reducedMotion) { _arenaPose.Restore(_arena); return; }
+            bool authored = _active != null && _active.AuthoredSequence != null;
+            float weight = authored ?
+                CinematicCameraWeight(NormalizedTime, _active.ReleaseTime,
+                    _active.ContactTime, _active.RecoveryTime, attacking, true) :
+                HasImpacted ? ContactCameraWeight(NormalizedTime, _active.ContactTime,
+                    _active.Duration, attacking) : 0f;
             if (weight <= 0f) { _arenaPose.Restore(_arena); return; }
-            _arena.anchoredPosition = Vector2.Lerp(_arenaPose.Position, _arena.anchoredPosition, weight);
-            _arena.localScale = Vector3.Lerp(_arenaPose.Scale, _arena.localScale, weight);
-            _arena.localRotation = Quaternion.Slerp(_arenaPose.Rotation, _arena.localRotation, weight);
+            // Subtle 2D arena motion, not a separate rendering camera.
+            // The pre-contact move never pushes a monster out of portrait framing.
+            _arena.anchoredPosition = Vector2.Lerp(_arenaPose.Position,
+                _arena.anchoredPosition, weight);
+            _arena.localScale = Vector3.Lerp(_arenaPose.Scale,
+                _arena.localScale, weight);
+            _arena.localRotation = Quaternion.Slerp(_arenaPose.Rotation,
+                _arena.localRotation, weight);
         }
 
         private void ApplyChoreography(BattleSkill skill, float time, bool enemyCaster, bool attacking, bool critical, bool blocked)
@@ -410,16 +445,24 @@ namespace Aevareth.UI
             float t = NormalizedTime, direction = enemyCaster ? -1 : 1;
             float strength = _active.CameraStrength;
             var cameraFrame = score.EvaluateCamera(t, _active.Duration, enemyCaster);
-            _arena.localScale = _arenaPose.Scale * Mathf.Lerp(1, cameraFrame.Zoom, strength);
-            _arena.anchoredPosition = _arenaPose.Position + cameraFrame.Pan * strength;
-            _arena.localRotation = _arenaPose.Rotation * Quaternion.Euler(0, 0, cameraFrame.Tilt * strength);
+            _arena.localScale = _arenaPose.Scale *
+                Mathf.Lerp(1f, Mathf.Clamp(cameraFrame.Zoom,.94f,1.13f),strength);
+            _arena.anchoredPosition = _arenaPose.Position +
+                Vector2.ClampMagnitude(cameraFrame.Pan,64f)*strength;
+            _arena.localRotation = _arenaPose.Rotation *
+                Quaternion.Euler(0,0,Mathf.Clamp(cameraFrame.Tilt,-1.5f,1.5f)*strength);
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
             _caster.rectTransform.localScale = Vector3.Scale(_casterPose.Scale,
                 new Vector3(Mathf.Clamp(score.CasterScaleX.Evaluate(t),.85f,1.15f),Mathf.Clamp(score.CasterScaleY.Evaluate(t),.85f,1.15f),1));
             if (HasImpacted && attacking)
             {
-                float kick = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(_active.ContactTime, _active.ContactTime + .08f, t));
+                // Target pose is driven by the entire authored recoil curve.
+                // Previously an extra .08-second kick clipped that curve before
+                // the original impact animation finished playing.
+                float kick = 1f-Mathf.SmoothStep(0,1,
+                    Mathf.InverseLerp(_active.ContactTime,
+                        Mathf.Min(1f,_active.ContactTime+.17f),t));
                 if (score.AuthoredTargetReaction)
                 {
                     float weight = blocked ? .18f : critical ? 1.2f : 1f;
@@ -433,9 +476,14 @@ namespace Aevareth.UI
                         Mathf.Clamp(1 + (score.TargetScaleY.Evaluate(t) - 1) * weight, .85f, 1.15f), 1));
                 }
                 else _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5 : critical ? 26 : 18), 4) * kick;
-                float shake = Mathf.Clamp(score.CameraShake.Evaluate(t), 0, 12) * strength * (blocked ? .25f : critical ? 1.2f : 1);
-                float phase = (t - _active.ContactTime) * _active.Duration * 80;
-                _arena.anchoredPosition += new Vector2(Mathf.Cos(phase) * direction, Mathf.Sin(phase * .73f) * .6f) * shake;
+                float shake = Mathf.Clamp(score.CameraShake.Evaluate(t),0,7f) *
+                    strength * (blocked ? .2f : critical ? 1.13f : 1f);
+                // Deterministic bounded oscillation: no random camera jumps or
+                // noise accumulation during hit-stop, even at low Android FPS.
+                float phase = (t-_active.ContactTime)*_active.Duration*68f;
+                _arena.anchoredPosition +=
+                    new Vector2(Mathf.Sin(phase)*direction,
+                        Mathf.Sin(phase*.71f)*.65f)*shake;
                 if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
             }
             if (_layout != null)
