@@ -383,7 +383,7 @@ namespace Aevareth.Editor
             ResultRule("Result Title Rule Right", card, .522f, .885f, .80f, gold, 2f);
             var diamond = ResultRule("Result Title Diamond", card, .5f, .885f, .5f, gold, 14f);
             diamond.sizeDelta = new Vector2(14f, 14f);diamond.localEulerAngles = new Vector3(0, 0, 45f);
-            CommerceUi.Region(viewport, .10f, .645f, .90f, .865f);
+            CommerceUi.Region(viewport, .06f, .64f, .94f, .865f);
             var cue = (Text)data.FindProperty("_resultProgressionCue").objectReferenceValue;
             ResultText(cue, theme.Heading, 36, TextAnchor.MiddleCenter);cue.color = new Color(.55f, .36f, .07f);
             var name = (Text)data.FindProperty("_resultMonsterName").objectReferenceValue;
