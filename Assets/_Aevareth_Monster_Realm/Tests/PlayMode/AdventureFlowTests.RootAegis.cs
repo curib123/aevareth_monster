@@ -12,7 +12,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator RootAegisLastUseProtectsThroughThreeAbsorbedHitsThenRetracts()
+        public IEnumerator RootAegisCannotStackWithGroveFocusOrEarthguard()
         {
             yield return OpenAuthoredSkillBattle("bramblekin","grass-root-aegis",40,9,false,new[]{"grass-grove-focus","grass-earthguard"});
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
@@ -46,31 +46,34 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.8f);
             Assert.That(view.Artwork.Loops[0].Image.enabled,Is.True); Assert.That(battle.PlayerShieldHits,Is.EqualTo(2));
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis","persistent");
-            foreach(string supportId in new[]{"grass-grove-focus","grass-earthguard"})
-            {
-                int before=battle.PlayerShield;
-                int support=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id==supportId);
-                yield return Click(FindButton("BattleMoveButton"+support));
-                yield return WaitFor(()=>view.Artwork.Reaction.enabled,"An absorbed hit must splinter the bark.");
-                var buff=statuses.Find(false,StatusKind.Empower);
-                if(buff!=null)
-                {
-                    float shieldX=NativeField<UnityEngine.UI.Text>(view,"_counter").rectTransform.anchoredPosition.x;
-                    float buffX=NativeField<UnityEngine.UI.Text>(buff,"_counter").rectTransform.anchoredPosition.x;
-                    Assert.That(Mathf.Abs(shieldX-buffX),Is.GreaterThanOrEqualTo(98),"Newly activated effects must reflow existing badges before the next impact.");
-                }
-                if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis","absorb-"+supportId);
-                yield return WaitForBattleAction();
-                Assert.That(battle.PlayerHp,Is.EqualTo(hp)); Assert.That(battle.LastEnemyShieldAbsorbed,Is.GreaterThan(0));
-                Assert.That(before,Is.GreaterThan(battle.LastEnemyShieldAbsorbed),"This fixture expires by hit cap before shield HP can run out.");
-            }
-            Assert.That(battle.PlayerShieldHits,Is.Zero); Assert.That(battle.PlayerShield,Is.Zero);
-            Assert.That(statuses.Find(false,StatusKind.None),Is.Null); Assert.That(view.Artwork.IsExiting,Is.True);
-            yield return new WaitForSecondsRealtime(.2f);
-            if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"root-aegis","retract");
-            yield return new WaitForSecondsRealtime(.7f);
-            Assert.That(view.gameObject.activeSelf,Is.False); Assert.That(view.Artwork.Voice.isPlaying,Is.False);
-            Assert.That(caster.anchoredPosition,Is.EqualTo(origin)); Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
+            int grove=Enumerable.Range(0,battle.Skills.Count)
+                .Single(i=>battle.Skills[i].Id=="grass-grove-focus");
+            yield return Click(FindButton("BattleMoveButton"+grove));
+            yield return WaitForBattleAction();
+            Assert.That(battle.PlayerShieldHits,Is.Zero);
+            Assert.That(battle.PlayerShield,Is.Zero,
+                "A newly cast buff replaces the previous Root Aegis shield.");
+            Assert.That(statuses.Find(false,StatusKind.None),Is.Null);
+            Assert.That(view.gameObject.activeSelf,Is.False,
+                "The previous shield VFX must disappear rather than overlap the buff.");
+            var groveView=statuses.Find(false,StatusKind.Empower);
+            Assert.That(groveView,Is.Not.Null);
+            Assert.That(statuses.ActiveCount,Is.EqualTo(1));
+            if(!string.IsNullOrEmpty(directory))
+                CaptureSkillFrame(cinematic,directory,"root-aegis","replaced-by-grove-focus");
+
+            int earthguard=Enumerable.Range(0,battle.Skills.Count)
+                .Single(i=>battle.Skills[i].Id=="grass-earthguard");
+            yield return Click(FindButton("BattleMoveButton"+earthguard));
+            yield return WaitForBattleAction();
+            Assert.That(battle.GetStatusHits(false,StatusKind.Empower),Is.Zero);
+            Assert.That(statuses.Find(false,StatusKind.Empower),Is.Null);
+            Assert.That(groveView.gameObject.activeSelf,Is.False,
+                "The previous buff must disappear when another buff is activated.");
+            Assert.That(statuses.Find(false,StatusKind.Focus),Is.Not.Null);
+            Assert.That(statuses.ActiveCount,Is.EqualTo(1));
+            Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
+            Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
         }
 
         [UnityTest]
