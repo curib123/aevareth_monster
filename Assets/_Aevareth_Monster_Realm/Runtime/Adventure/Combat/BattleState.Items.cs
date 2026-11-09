@@ -205,6 +205,9 @@ namespace Aevareth.Adventure
             {var random=new BattleRandom(seed);for(int i=0;i<position;i++)random.NextDouble();return random;}
         }
 
+        public const string NotFaintedError="This companion has not fainted.";
+        public const string SkillsFullError="This companion's skills already have full uses.";
+        public const string NoHarmfulEffectError="This companion has no harmful effect to remove.";
         public string ItemUseError(ItemDefinition item) => ItemUseError(item,ActivePlayerIndex);
         public string ItemUseError(ItemDefinition item,int targetPartyIndex)
         {
@@ -212,14 +215,19 @@ namespace Aevareth.Adventure
             if(IsOver) return "This battle has ended.";
             if(NeedsPlayerReplacement) return "Choose another companion first.";
             Fighter target=null;
-            if(item.Effect==ItemEffect.Heal||item.Effect==ItemEffect.Empower)
+            if(item.TargetsCompanion)
             {
                 if(targetPartyIndex<0||targetPartyIndex>=PlayerPartyCount)return "Choose an equipped companion.";
                 target=_playerParty!=null?_playerParty[targetPartyIndex].Fighter:_player;
-                if(target.Hp<=0)return "This item cannot revive a fainted monster.";
+                if(item.Effect==ItemEffect.Revive){if(target.Hp>0)return NotFaintedError;}
+                else if(target.Hp<=0)return "This item cannot revive a fainted monster.";
             }
             switch(item.Effect)
             {
+                case ItemEffect.Revive:return string.Empty;
+                case ItemEffect.RestoreSkills:return HasFullSkillUses(targetPartyIndex)?SkillsFullError:string.Empty;
+                case ItemEffect.Cleanse:return HasHarmfulStatus(target)?string.Empty:NoHarmfulEffectError;
+                case ItemEffect.Shield:return target.Shield>0?"A shield is already active.":string.Empty;
                 case ItemEffect.Heal:return target.Hp>=target.Stats.MaxHp?"Your companion already has full HP.":string.Empty;
                 case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":IsAncientGuardian?"Ancient guardians cannot be captured with a Prism.":LegendaryNeedsOneHp?"Reduce this Legendary monster to exactly 1 HP before capture.":string.Empty;
                 case ItemEffect.Empower:return target.StatusTurns[(int)StatusKind.Empower]>0?"Empower is already active.":string.Empty;
@@ -235,12 +243,38 @@ namespace Aevareth.Adventure
             if(item.Effect==ItemEffect.Capture)
             { ResolveCapture(PrismChance(item.PrismElement));RecordPartyOutcome(actor,false,0);RecordSuccessfulCapture(actor);return true; }
             BeginTurn();LastMessage=_player.Name+" used "+item.DisplayName+".";
-            Fighter target=(item.Effect==ItemEffect.Heal||item.Effect==ItemEffect.Empower)?
+            Fighter target=item.TargetsCompanion?
                 (_playerParty!=null?_playerParty[targetPartyIndex].Fighter:_player):null;
             if(item.Effect==ItemEffect.Heal)
             {
                 int amount=(int)Math.Min(target.Stats.MaxHp-target.Hp,Math.Max(1L,((long)target.Stats.MaxHp*item.Percent+99)/100));
                 target.Hp+=amount;LastPlayerHealing=amount;LastMessage+=" Restored "+amount+" HP to "+target.Name+".";
+            }
+            else if(item.Effect==ItemEffect.Revive)
+            {
+                // A revived companion returns at the item's full percentage with no lingering effects, and counts as healing.
+                int amount=(int)Math.Min(target.Stats.MaxHp,Math.Max(1L,((long)target.Stats.MaxHp*item.Percent+99)/100));
+                target.ClearStatuses();target.Hp=amount;target.Energy=MaximumEnergy;
+                LastPlayerHealing=amount;LastMessage+=" "+target.Name+" was revived with "+amount+" HP.";
+            }
+            else if(item.Effect==ItemEffect.RestoreSkills)
+            {
+                RestoreSkillUses(targetPartyIndex,item);
+                LastMessage+=" "+target.Name+"'s skills were fully restored.";
+            }
+            else if(item.Effect==ItemEffect.Cleanse)
+            {
+                foreach(var status in new[]{StatusKind.Poison,StatusKind.Weaken,StatusKind.Sunder})
+                {target.StatusTurns[(int)status]=0;target.StatusHits[(int)status]=0;}
+                LastMessage+=" "+target.Name+" was cleansed.";
+            }
+            else if(item.Effect==ItemEffect.Shield)
+            {
+                // Like every protective support, a shield replaces the previous buff or shield rather than stacking.
+                ClearProtectiveSupport(target);
+                target.Shield=Saturate(Math.Max(1L,(long)target.Stats.MaxHp*item.Percent/100));
+                target.ShieldHits=0;target.ShieldTurns=item.DurationTurns;
+                LastMessage+=" A shield protects "+target.Name+" for "+item.DurationTurns+(item.DurationTurns==1?" turn.":" turns.");
             }
             else if(item.Effect==ItemEffect.Empower)
             {
@@ -252,9 +286,24 @@ namespace Aevareth.Adventure
                 LastMessage+=" "+target.Name+" gained Empower.";
             }
             else if(item.Effect==ItemEffect.Weaken){_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
-            int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:0;
+            int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:item.Effect==ItemEffect.Shield?1:0;
             CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }
+        private bool HasFullSkillUses(int partyIndex)
+        {
+            var skills=_playerParty!=null?_playerParty[partyIndex].Skills:Skills;
+            var uses=_playerParty!=null?_playerParty[partyIndex].Uses:_playerUses;
+            foreach(var skill in skills)if(uses[skill.Id]<skill.MaxUses)return false;
+            return true;
+        }
+        private void RestoreSkillUses(int partyIndex,ItemDefinition item)
+        {
+            var skills=_playerParty!=null?_playerParty[partyIndex].Skills:Skills;
+            var uses=_playerParty!=null?_playerParty[partyIndex].Uses:_playerUses;
+            foreach(var skill in skills)uses[skill.Id]=Math.Min(skill.MaxUses,uses[skill.Id]+item.SkillUsesRestored(skill));
+        }
+        private static bool HasHarmfulStatus(Fighter fighter)=>fighter.StatusTurns[(int)StatusKind.Poison]>0||
+            fighter.StatusTurns[(int)StatusKind.Weaken]>0||fighter.StatusTurns[(int)StatusKind.Sunder]>0;
         internal BattleState CopyForTransaction()
         {
             var copy=(BattleState)MemberwiseClone();copy._player=CopyFighter(_player);copy._enemy=CopyFighter(_enemy);copy._random=_random.Copy();

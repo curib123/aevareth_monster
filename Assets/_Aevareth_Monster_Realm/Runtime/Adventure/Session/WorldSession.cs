@@ -39,6 +39,7 @@ namespace Aevareth.Adventure
             public string[] commerceClaims;
             public ItemBattleCheckpoint pendingItemBattle;
             public bool hasPendingItemBattle;
+            public PeriodicRewardData periodicRewards;
         }
 
         [Serializable]
@@ -150,7 +151,7 @@ namespace Aevareth.Adventure
                     (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))) ||
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
-                    (data.version >= 14 && !ValidEquippedParty(data.equippedMonsterIds)))
+                    (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -185,6 +186,7 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? data.commerceClaims : null,
                     data.version >= 12 ? ReadPendingItemBattle(data) : null,
                     data.version >= 14 ? data.equippedMonsterIds : null);
+                Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
@@ -1053,7 +1055,8 @@ namespace Aevareth.Adventure
                     commerceTransactions = ToCommerceTransactions(progress),
                     commerceClaims = new List<string>(progress.CommerceClaims).ToArray(),
                     pendingItemBattle = progress.PendingItemBattle?.Copy(),
-                    hasPendingItemBattle = progress.PendingItemBattle != null
+                    hasPendingItemBattle = progress.PendingItemBattle != null,
+                    periodicRewards = ToPeriodicData(progress.Periodic)
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
                            FileShare.None))

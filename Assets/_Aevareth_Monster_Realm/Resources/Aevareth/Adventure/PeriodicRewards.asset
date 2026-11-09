@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65015b84c16adc14b942c4c4ee525ace, type: 3}
+  m_Name: PeriodicRewards
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.PeriodicRewardTable
+  _daily:
+  - Coins: 20
+    ItemId: 
+    ItemCount: 0
+  - Coins: 0
+    ItemId: vital-draught
+    ItemCount: 1
+  - Coins: 0
+    ItemId: prism-land
+    ItemCount: 1
+  - Coins: 30
+    ItemId: 
+    ItemCount: 0
+  - Coins: 0
+    ItemId: skill-renewal-tonic
+    ItemCount: 1
+  - Coins: 0
+    ItemId: greater-vital-draught
+    ItemCount: 1
+  - Coins: 20
+    ItemId: revival-draught
+    ItemCount: 1
+  _weekly:
+    Coins: 50
+    ItemId: aegis-tonic
+    ItemCount: 1
+  _weeklyRequiredClaims: 5
+  _resetHourUtc: 0

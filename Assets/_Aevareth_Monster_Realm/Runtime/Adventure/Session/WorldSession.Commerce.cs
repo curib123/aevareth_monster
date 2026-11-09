@@ -21,6 +21,9 @@ namespace Aevareth.Adventure
             long cost=(long)item.Price*quantity;
             var updated=Progress.Copy();
             if(cost>int.MaxValue || !updated.SpendCoins(cost)) return CommerceFail("Not enough coins for this purchase.");
+            // The bag holds a limited stack of each item; older, larger stacks are kept but cannot grow.
+            if((long)updated.GetItemCount(itemId)+quantity>GameBalance.Current.MaxItemStack)
+                return CommerceFail("Your bag can carry at most "+GameBalance.Current.MaxItemStack+" of each item.");
             if(!updated.ChangeItem(itemId,quantity)) return CommerceFail("This item quantity is too large.");
             updated.RecordCommerceReceipt(transactionId,operation);
             return CommitCommerce(updated);
@@ -80,12 +83,15 @@ namespace Aevareth.Adventure
 
         public string InventoryItemUseError(ItemDefinition item,string monsterId,string starterId,MonsterDefinition[] monsters)
         {
-            if(item==null || !item.IsValid || item.Effect!=ItemEffect.Heal) return "Use this item during battle.";
+            if(item==null || !item.IsValid || item.Effect!=ItemEffect.Heal&&item.Effect!=ItemEffect.Revive&&item.Effect!=ItemEffect.RestoreSkills) return "Use this item during battle.";
             if(Progress.GetItemCount(item.Id)<=0) return "No items remaining.";
             if(IsTravelling || Encounter!=null || HasPendingItemBattle) return "Finish the current journey action first.";
             MonsterDefinition target=OwnedCommerceMonster(monsterId,starterId,monsters);
             if(target==null) return "Choose an owned monster.";
             int hp=Progress.GetMonsterHp(target);
+            if(item.Effect==ItemEffect.Revive) return hp>0?"This monster has not fainted.":string.Empty;
+            if(item.Effect==ItemEffect.RestoreSkills)
+                return hp<=0?"Revive this monster before restoring its skills.":HasFullSkillUses(target)?"All of this monster's skills already have full uses.":string.Empty;
             return hp<=0?"This potion cannot revive a fainted monster.":hp>=Progress.GetMonsterStats(target).MaxHp?"This monster already has full HP.":string.Empty;
         }
 
@@ -99,14 +105,29 @@ namespace Aevareth.Adventure
             if(error.Length>0) return CommerceFail(error);
             var monster=OwnedCommerceMonster(monsterId,starterId,monsters);
             var updated=Progress.Copy();int maximum=updated.GetMonsterStats(monster).MaxHp;
-            int healing=(int)Math.Max(1L,((long)maximum*item.Percent+99L)/100L);
-            updated.SetMonsterHp(monsterId,(int)Math.Min(maximum,(long)updated.GetMonsterHp(monster)+healing));
+            if(item.Effect==ItemEffect.RestoreSkills)
+            {
+                foreach(var skill in updated.GetEquippedSkills(monster)) if(skill!=null)
+                    updated.SetSkillSpent(monsterId,skill,Math.Max(0,skill.MaxUses-updated.GetSkillUses(monsterId,skill)-item.SkillUsesRestored(skill)));
+                if(item.Percent>=100) updated.RestoreSkillUses(monsterId);   // a full renewal also clears learned skills that are not equipped
+            }
+            else
+            {
+                int healing=(int)Math.Max(1L,((long)maximum*item.Percent+99L)/100L);
+                long restored=item.Effect==ItemEffect.Revive?healing:(long)updated.GetMonsterHp(monster)+healing;
+                updated.SetMonsterHp(monsterId,(int)Math.Min(maximum,restored));
+            }
             if(!updated.ChangeItem(itemId,-1)) return CommerceFail("No items remaining.");
             ResumeRecovery(updated,monster);
             updated.RecordCommerceReceipt(transactionId,operation);
             return CommitCommerce(updated);
         }
 
+        private bool HasFullSkillUses(MonsterDefinition monster)
+        {
+            foreach(var skill in Progress.GetEquippedSkills(monster)) if(skill!=null&&Progress.GetSkillUses(monster.Id,skill)<skill.MaxUses) return false;
+            return true;
+        }
         private MonsterDefinition OwnedCommerceMonster(string id,string starterId,MonsterDefinition[] monsters)
         { foreach(var monster in GetOwnedMonsters(starterId,monsters)) if(monster.Id==id) return monster; return null; }
         private bool CanManageCommerce()

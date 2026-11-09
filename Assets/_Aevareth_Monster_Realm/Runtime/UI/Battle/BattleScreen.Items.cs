@@ -19,14 +19,17 @@ namespace Aevareth.UI
         public string ItemUseError(ItemDefinition item)
         {
             if (_world == null || _battle == null) return "This battle is unavailable.";
-            if (item != null && (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower))
+            if (item != null && item.TargetsCompanion)
             {
                 string error = "No eligible companion can use this item.";
                 for (int i = 0; i < _battle.PlayerPartyCount; i++)
                 {
                     string candidate = _world.BattleItemUseError(_battle, item, i);
                     if (string.IsNullOrEmpty(candidate)) return string.Empty;
-                    error = candidate;
+                    // With a whole party the guidance names the party, not the one companion that was checked last.
+                    error = candidate == BattleState.NotFaintedError ? "No companion has fainted." :
+                        candidate == BattleState.SkillsFullError ? "No companion needs its skills restored." :
+                        candidate == BattleState.NoHarmfulEffectError ? "No companion has a harmful effect to remove." : candidate;
                 }
                 return error;
             }
@@ -57,7 +60,7 @@ namespace Aevareth.UI
         {
             if(item==null)yield break;
             // A reserve is not shown in the arena; avoid implying that the active monster received its item.
-            if ((item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower) &&
+            if (item.TargetsCompanion &&
                 _battle != null && _itemTargetIndex != _battle.ActivePlayerIndex) yield break;
             Image target=item.Effect==ItemEffect.Weaken?_enemyArt:_playerArt;
             if(target==null)yield break;

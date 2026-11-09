@@ -145,8 +145,10 @@ namespace Aevareth.UI
             }
             CommerceUi.Focus(close);
         }
+        /// <summary>How many more of the selected item the bag can take (at most 99 per purchase).</summary>
+        private int PurchaseRoom=>_item==null||_session==null?99:(int)Math.Max(0L,Math.Min(99L,(long)GameBalance.Current.MaxItemStack-_session.Progress.GetItemCount(_item.Id)));
         public void ChangeQuantity(int delta)
-        { _quantity=(int)Math.Max(1L,Math.Min(99L,(long)_quantity+delta));_confirmation=false;_transaction=Guid.NewGuid().ToString("N");ShowDetail(); }
+        { _quantity=(int)Math.Max(1L,Math.Min(Math.Max(1,PurchaseRoom),(long)_quantity+delta));_confirmation=false;_transaction=Guid.NewGuid().ToString("N");ShowDetail(); }
         private void RefreshProducts()
         {
             if(_shopBackdrop!=null)_shopBackdrop.SetActive(_shop);
@@ -285,7 +287,7 @@ namespace Aevareth.UI
             if(_unifiedShop)LayoutShopDescription();
             FitEffectText();_effectScroll.verticalNormalizedPosition=1;
             var decrease=BindButton(parent,"Decrease Quantity",()=>ChangeQuantity(-1));decrease.gameObject.SetActive(_shop&&_item!=null);decrease.interactable=_quantity>1;
-            var increase=BindButton(parent,"Increase Quantity",()=>ChangeQuantity(1));increase.gameObject.SetActive(_shop&&_item!=null);increase.interactable=_quantity<99;
+            var increase=BindButton(parent,"Increase Quantity",()=>ChangeQuantity(1));increase.gameObject.SetActive(_shop&&_item!=null);increase.interactable=_quantity<PurchaseRoom;
             var quantity=parent.Find("Purchase Quantity").GetComponent<Text>();quantity.gameObject.SetActive(_shop&&(_item!=null||_unifiedShop&&_monster!=null));quantity.text=_unifiedShop&&_monster!=null?_catalog.MonsterPurchaseLevelFor(_monster).ToString():_quantity.ToString();
             if(_shopQuantityLabel!=null)_shopQuantityLabel.text=_item!=null?"Quantity":"Level";
             var total=parent.Find("Purchase Total").GetComponent<Text>();total.gameObject.SetActive(_shop);
@@ -305,8 +307,9 @@ namespace Aevareth.UI
                 buy.GetComponentInChildren<Text>().text=_confirmation?(_unifiedShop?"Confirm":"Confirm purchase"):"Buy";
                 if(!UsesShopModal)CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
                 string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
-                buy.interactable=_session.Progress.Coins>=price&&string.IsNullOrEmpty(reason);
-                if(!buy.interactable)_status.text=!string.IsNullOrEmpty(reason)?reason:"Not enough coins.";else if(_status.text=="Not enough coins.")_status.text=string.Empty;
+                string bagFull=_item!=null&&PurchaseRoom<_quantity?"Your bag is full: it carries at most "+GameBalance.Current.MaxItemStack+" of each item.":string.Empty;
+                buy.interactable=_session.Progress.Coins>=price&&string.IsNullOrEmpty(reason)&&bagFull.Length==0;
+                if(!buy.interactable)_status.text=!string.IsNullOrEmpty(reason)?reason:bagFull.Length>0?bagFull:"Not enough coins.";else if(_status.text=="Not enough coins.")_status.text=string.Empty;
             }
             else owned.text=(_cleanInventory?string.Empty:"Owned\n")+_session.Progress.GetItemCount(_item.Id);
             if(UsesShopModal&&_shopModalStatus!=null)_shopModalStatus.text=_status.text;

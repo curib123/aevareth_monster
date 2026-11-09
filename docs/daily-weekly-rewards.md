@@ -1,0 +1,51 @@
+# Daily and weekly rewards
+
+A quiet reason to visit Home each day, in the existing Wayfarer style: a **Rewards** tile on Home (with a gold badge when
+something can be claimed) opens a parchment panel with seven day tiles, a Claim button and a Weekly Chest.
+
+## Rules
+
+* **Daily**: one gift per day, on a seven-day cycle (day 8 is day 1 again). Claiming on consecutive days keeps the run;
+  a missed day starts it over at day 1.
+* **Weekly chest**: claim five dailies in a Monday-to-Sunday week to open it once that week.
+* **Reset**: 00:00 UTC (`ResetHourUtc` in the table). The panel shows the time left as a countdown.
+* **Gifts** (`PeriodicRewards.asset`): coins, an item, or both, in one saved transaction through the existing commerce
+  receipts, so a repeated tap or retry never pays twice. A gift that does not fit the 99-per-item bag becomes coins.
+* Defaults: day 1 20 coins, day 2 Vital Draught, day 3 Land Prism, day 4 30 coins, day 5 Skill Renewal Tonic, day 6 Greater
+  Vital Draught, day 7 Revival Draught + 20 coins; weekly chest 50 coins + Aegis Tonic.
+
+## Protecting it from the phone's date and time
+
+Rewards never read the phone's date directly. `TrustedClock` (Runtime/Adventure/Rewards) keeps a protected game clock:
+
+1. While the device stays on, protected time advances with **device uptime** (Android `SystemClock.elapsedRealtime`, which
+   counts while the screen is off and ignores date changes). Moving the date forward or back is ignored, and the panel says
+   "Your phone's clock changed".
+2. The protected clock **never goes earlier than the latest time the game has seen**, so setting the date back, with or without
+   a restart, cannot reopen a claimed day.
+3. After a **restart** (a different Android boot count, or uptime that went backwards) the phone's date is used again, but only
+   forward of what the game has already seen, so an honest day away is honoured.
+4. Claims, the streak, the week count and the clock anchor are saved with the world progress in an optional block, so they
+   survive restarts, ride along in `.aevsave` exports and are covered by the existing backups. Older saves start with nothing
+   claimed; the world format version is unchanged.
+
+**Limit, stated plainly:** with no server, someone who restarts the phone with the date moved forward can still collect one day
+at a time (each time costs a restart). They cannot repeat a day, go backwards, or skip ahead without restarting. A server or
+network time source would be needed to close that, and the game deliberately needs no network.
+
+## Where things are
+
+| Piece | File |
+| --- | --- |
+| Protected clock, device time source | `Runtime/Adventure/Rewards/TrustedClock.cs` |
+| Reward table, saved state, day and week rules | `Runtime/Adventure/Rewards/PeriodicRewardTable.cs`, `PeriodicRewards.cs` |
+| Saved block, status and claim command | `Runtime/Adventure/Session/WorldSession.PeriodicRewards.cs` |
+| Screen presenter | `Runtime/UI/Rewards/PeriodicRewardsView.cs` |
+| Authoring (table, Home tile and panel) | `Tools/Aevareth/Rewards/Author Daily and Weekly Rewards` |
+
+## Tests
+
+`PeriodicRewardTests` (19) cover the clock (back, forward, restart, unknown boot), day and week numbering, the cycle, missed days,
+the weekly chest, idempotent claims, persistence and a corrupted block. `PeriodicRewardsAuthoringTests` pins the saved scene
+bindings and the table. `AdventureFlowTests.Rewards` taps through the real screen: open, claim, change the phone clock, close,
+and claim again a real day later. Camera previews are camera evidence, not device evidence; no physical Android device was used.

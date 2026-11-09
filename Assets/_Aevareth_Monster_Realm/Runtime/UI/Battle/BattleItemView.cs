@@ -119,11 +119,12 @@ namespace Aevareth.UI
             if(_selectedPrism!=null){_selectedPrism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)_selectedPrism.Element=item.PrismElement;}
             _selectedIcon.gameObject.SetActive(item.Icon!=null);_selectedIcon.sprite=item.Icon;_selectedIcon.enabled=item.Icon!=null;
             _selectedName.text=item.DisplayName+" \u00b7 "+Count(item)+" remaining";
-            string target=item.Effect==ItemEffect.Capture||item.Effect==ItemEffect.Weaken?"enemy":"active companion";
+            string target=item.Effect==ItemEffect.Capture||item.Effect==ItemEffect.Weaken?"enemy":
+                item.Effect==ItemEffect.Revive||item.Effect==ItemEffect.RestoreSkills?"companion":"active companion";
             _selectedEffect.text=item.IsPrism?Mathf.RoundToInt((float)(_previewSession!=null?_previewBattle.PrismChance(item.PrismElement):_owner.PrismCaptureChance(item))*100f)+"% capture chance \u00b7 Works on every legal wild":item.Description;
             string error=_previewSession!=null?(Count(item)<=0?"No items remaining.":_previewBattle.ItemUseError(item)):_owner.ItemUseError(item);
             bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
-                (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower);
+                item.TargetsCompanion;
             _use.GetComponentInChildren<Text>(true).text=item.IsPrism?"Use this Prism":chooseTarget?"Choose companion":"Use on "+target;
             _use.interactable=string.IsNullOrEmpty(error);_use.gameObject.SetActive(_use.interactable);
             _rejection.text=error??string.Empty;_rejection.gameObject.SetActive(!string.IsNullOrEmpty(error));
@@ -134,8 +135,7 @@ namespace Aevareth.UI
             if(_previewSession!=null||!IsOpen||_selected==null||_usedFrame==Time.frameCount)return;
             var item=_selected;if(!string.IsNullOrEmpty(_owner.ItemUseError(item))){Select(item);return;}
             _usedFrame=Time.frameCount;Close();
-            if (_owner.State != null && _owner.State.PlayerPartyCount > 1 &&
-                (item.Effect == ItemEffect.Heal || item.Effect == ItemEffect.Empower))
+            if (_owner.State != null && _owner.State.PlayerPartyCount > 1 && item.TargetsCompanion)
             { _owner.ChooseItemTarget(item); return; }
             // Failure stays retryable and the owner exposes the authoritative save/availability message.
             if(!_owner.TryUseItem(item)){Open();Select(item);}

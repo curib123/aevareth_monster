@@ -64,7 +64,9 @@ namespace Aevareth.Adventure
         {
             if(string.IsNullOrWhiteSpace(item))throw new ArgumentException("A reward needs an item identity.",nameof(item));
             if(quantity<=0)return;
-            int accepted=Math.Min(quantity,int.MaxValue-GetItemCount(item));
+            // Rewards respect the bag limit; what does not fit is converted to coins at the item's price, as before.
+            int room=Math.Max(0,Math.Min(int.MaxValue,GameBalance.Current.MaxItemStack)-GetItemCount(item));
+            int accepted=Math.Min(quantity,room);
             if(accepted>0)ChangeItem(item,accepted);
             int overflow=quantity-accepted;
             if(overflow>0)AddCoins((int)Math.Min(int.MaxValue,(long)overflow*RewardCoinValue(item)));

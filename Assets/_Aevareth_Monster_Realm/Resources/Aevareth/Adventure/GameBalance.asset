@@ -47,9 +47,10 @@ MonoBehaviour:
   CaptureMaximum: 0.95
   FreePrismFloor: 3
   PrismPrice: 30
-  RepeatWildCoins: 10
-  RepeatTrainerCoins: 18
-  RepeatBossCoins: 30
+  RepeatWildCoins: 12
+  RepeatTrainerCoins: 22
+  RepeatBossCoins: 40
+  MaxItemStack: 99
   GuardianPrismReward: 1
   LanternTonicReward: 1
   LanternVialReward: 1
