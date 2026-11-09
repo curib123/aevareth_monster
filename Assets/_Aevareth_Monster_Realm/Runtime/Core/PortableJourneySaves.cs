@@ -26,6 +26,9 @@ namespace Aevareth.Core
             public string digest;
         }
 
+        [Serializable] private sealed class ProfilePreview { public string characterName; }
+        [Serializable] private sealed class WorldPreview { public string currentMapId; }
+
         public static bool HasLocalSave => File.Exists(JourneySavePaths.ProfilePath) || File.Exists(JourneySavePaths.WorldPath);
         public static string SuggestedName => "Aevareth_Save_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss") + "." + Extension;
 
@@ -35,6 +38,9 @@ namespace Aevareth.Core
             try
             {
                 if (!HasLocalSave) throw new InvalidDataException("No saved journey is available.");
+                if (string.Equals(Path.GetFullPath(destination), Path.GetFullPath(JourneySavePaths.ProfilePath), StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(Path.GetFullPath(destination), Path.GetFullPath(JourneySavePaths.WorldPath), StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Cannot export over an active game save.");
                 // Read a consistent autosaved snapshot. The caller should not export during a transition.
                 var profile = File.ReadAllBytes(JourneySavePaths.ProfilePath);
                 var world = File.Exists(JourneySavePaths.WorldPath)
@@ -147,11 +153,16 @@ namespace Aevareth.Core
                 if (new FileInfo(source).Length > MaximumBytes) throw new InvalidDataException("Save file is too large.");
                 var p = JsonUtility.FromJson<Package>(File.ReadAllText(source, Encoding.UTF8));
                 if (p == null || p.format != Format) throw new InvalidDataException("Unsupported save file.");
+                if (p.testSession != IsTestSession) throw new InvalidDataException("A test-session save cannot be loaded in a production session.");
                 var profile = Convert.FromBase64String(p.profile ?? "");
                 var world = Convert.FromBase64String(p.world ?? "");
                 if (Digest(profile, world) != p.digest) throw new InvalidDataException("Save file checksum mismatch.");
                 ValidateDocuments(profile, world);
-                createdUtc = p.createdUtc;
+                var identity = JsonUtility.FromJson<ProfilePreview>(Encoding.UTF8.GetString(profile));
+                var location = world.Length == 0 ? null : JsonUtility.FromJson<WorldPreview>(Encoding.UTF8.GetString(world));
+                string adventurer = string.IsNullOrWhiteSpace(identity?.characterName) ? "New adventurer" : identity.characterName;
+                string region = string.IsNullOrWhiteSpace(location?.currentMapId) ? "Journey beginning" : location.currentMapId;
+                createdUtc = adventurer + " / " + region + " / " + p.createdUtc;
                 return true;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
