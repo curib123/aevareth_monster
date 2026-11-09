@@ -1,12 +1,16 @@
 using Aevareth.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>Editor-authored two-button title with safe new/load confirmation states.</summary>
+    /// <summary>
+    /// Title screen with an authored New Game / Load Game pair. Confirmations and the Load Game choices
+    /// use the scene's authored SaveDialog; progress is never replaced without an explicit confirmation.
+    /// </summary>
     public sealed class OnboardingScreen : MonoBehaviour
     {
         [SerializeField] private Button _beginButton;
@@ -14,167 +18,182 @@ namespace Aevareth.UI
         [SerializeField] private Button _loadButton;
         [SerializeField] private Text _loadLabel;
         [SerializeField] private Text _errorLabel;
+        [SerializeField] private SaveDialog _dialog;
         [SerializeField] private string _characterScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Character Creation/Character Creation.unity";
 
-        private enum Menu { Main, ConfirmNew, LoadChoices, ConfirmImport }
-        private Menu _menu;
         private bool _isLoading;
         private string _pendingImport;
+        private SaveLocation _location;
 
         public bool IsLoading => _isLoading;
+        public SaveDialog Dialog => _dialog;
+        public Button NewGameButton => _beginButton;
+        public Button LoadGameButton => _loadButton;
+        public string StatusText => _errorLabel != null ? _errorLabel.text : string.Empty;
 
-        private void OnEnable()
-        {
-            BindButtons();
-            ShowMenu(Menu.Main);
-        }
+        /// <summary>Tests may point the screen at isolated storage; production uses the player's.</summary>
+        public SaveLocation Location { get => _location ?? SaveLocation.Default; set => _location = value; }
+
+        private void OnEnable() => BindButtons();
 
         private void Start()
         {
             BindButtons();
-            ShowMenu(Menu.Main);
             if (_beginButton == null || _loadButton == null)
                 Debug.LogError("Onboarding must serialize both New Game and Load Game buttons.", this);
+            if (_dialog == null || !_dialog.IsAuthored)
+                Debug.LogError("Onboarding must serialize its authored save dialog.", this);
+            if (_beginLabel != null) _beginLabel.text = "New Game";
+            if (_loadLabel != null) _loadLabel.text = "Load Game";
             if (EventSystem.current != null && _beginButton != null)
                 EventSystem.current.SetSelectedGameObject(_beginButton.gameObject);
         }
 
         private void OnDisable()
         {
-            if (_beginButton != null) _beginButton.onClick.RemoveListener(BeginJourney);
-            if (_loadButton != null) _loadButton.onClick.RemoveListener(LoadJourney);
+            if (_beginButton != null) _beginButton.onClick.RemoveListener(NewGame);
+            if (_loadButton != null) _loadButton.onClick.RemoveListener(LoadGame);
         }
 
         private void BindButtons()
         {
-            if (_beginButton != null)
-            {
-                _beginButton.onClick.RemoveListener(BeginJourney);
-                _beginButton.onClick.AddListener(BeginJourney);
-            }
-            if (_loadButton != null)
-            {
-                _loadButton.onClick.RemoveListener(LoadJourney);
-                _loadButton.onClick.AddListener(LoadJourney);
-            }
+            if (_beginButton != null) { _beginButton.onClick.RemoveListener(NewGame); _beginButton.onClick.AddListener(NewGame); }
+            if (_loadButton != null) { _loadButton.onClick.RemoveListener(LoadGame); _loadButton.onClick.AddListener(LoadGame); }
         }
 
         private void Update()
         {
-            if (!_isLoading && Input.GetKeyDown(KeyCode.Escape) && _menu != Menu.Main)
-                ShowMenu(Menu.Main);
+            // Escape / Android Back dismisses the open dialog; the project uses the Input System only.
+            var keyboard = Keyboard.current;
+            if (!_isLoading && keyboard != null && keyboard.escapeKey.wasPressedThisFrame && _dialog != null)
+                _dialog.Cancel();
         }
 
-        private void ShowMenu(Menu menu, string message = "")
+        // ---- New Game -----------------------------------------------------------------------------------
+        public void NewGame()
         {
-            _menu = menu;
-            if (_beginLabel == null && _beginButton != null) _beginLabel = _beginButton.GetComponentInChildren<Text>(true);
-            if (_loadLabel == null && _loadButton != null) _loadLabel = _loadButton.GetComponentInChildren<Text>(true);
-            if (_beginLabel != null) _beginLabel.text = menu == Menu.Main ? "New Game" :
-                menu == Menu.ConfirmNew ? "Confirm New Game" :
-                menu == Menu.LoadChoices ? "Continue Autosave" : "Restore Save";
-            if (_loadLabel != null) _loadLabel.text = menu == Menu.Main ? "Load Game" :
-                menu == Menu.ConfirmNew || menu == Menu.ConfirmImport ? "Cancel" : "Load Save File";
-            if (_beginButton != null) _beginButton.interactable = !_isLoading &&
-                (menu != Menu.LoadChoices || PortableJourneySaves.HasLocalSave);
-            if (_loadButton != null) _loadButton.interactable = !_isLoading;
-            if (_errorLabel != null) _errorLabel.text = message;
-        }
-
-        public void BeginJourney()
-        {
-            if (_isLoading) return;
-            switch (_menu)
-            {
-                case Menu.Main:
-                    if (PortableJourneySaves.HasLocalSave)
-                        ShowMenu(Menu.ConfirmNew, "Start a new adventure? Your existing progress will be backed up.");
-                    else StartNew();
-                    break;
-                case Menu.ConfirmNew:
-                    StartNew();
-                    break;
-                case Menu.LoadChoices:
-                    ContinueAutosave();
-                    break;
-                case Menu.ConfirmImport:
-                    RestoreSelectedFile();
-                    break;
-            }
-        }
-
-        public void LoadJourney()
-        {
-            if (_isLoading) return;
-            switch (_menu)
-            {
-                case Menu.Main:
-                    ShowMenu(Menu.LoadChoices, "Select your latest autosave or an exported save file.");
-                    break;
-                case Menu.LoadChoices:
-                    PickSaveFile();
-                    break;
-                default:
-                    _pendingImport = null;
-                    ShowMenu(Menu.Main);
-                    break;
-            }
+            if (_isLoading || SaveBusy) return;
+            SetStatus(string.Empty);
+            if (!PortableJourneySaves.HasSave(Location)) { StartNew(); return; }
+            if (!HasDialog()) return;
+            _dialog.Show("Begin a New Adventure?",
+                "Your current journey will be set aside as a backup, and a fresh adventure will begin. " +
+                "Nothing is deleted.",
+                "Start New Game", StartNew, null, null, "Keep Current Journey");
         }
 
         private void StartNew()
         {
-            if (!PortableJourneySaves.TryStartNew(out var error))
-            { ShowMenu(Menu.Main, "Unable to start a new journey: " + error); return; }
+            var result = PortableJourneySaves.StartNew(Location);
+            if (!result.Success) { ShowError("Could not start a new game", result.Message + "\nYour previous progress is unchanged."); return; }
             Navigate(JourneyStartup.CharacterScene);
+        }
+
+        // ---- Load Game ----------------------------------------------------------------------------------
+        public void LoadGame()
+        {
+            if (_isLoading || SaveBusy) return;
+            SetStatus(string.Empty);
+            ShowLoadChoices();
+        }
+
+        private void ShowLoadChoices(string note = null)
+        {
+            if (!HasDialog()) return;
+            bool has = PortableJourneySaves.HasSave(Location);
+            string body = has ? DescribeAutosave() : "No autosave was found on this device.\nYou can still load an exported save file.";
+            if (!string.IsNullOrEmpty(note)) body = note + "\n\n" + body;
+            _dialog.Show("Load Game", body, "Continue Autosave", ContinueAutosave,
+                "Load Save File", PickSaveFile, "Cancel", null, has);
+        }
+
+        private string DescribeAutosave()
+        {
+            var root = AppRoot.Instance;
+            var status = PortableJourneySaves.GetAutosaveStatus(Location);
+            if (root != null && root.SavedProfile != null && root.SavedProfile.HasCharacterDetails &&
+                string.IsNullOrEmpty(root.ProfileLoadError))
+            {
+                string world = PortableJourneySaves.WorldDisplayName(root.World.Progress.CurrentMapId);
+                return root.SavedProfile.CharacterName + "\n" + world + "\n" + status.Message;
+            }
+            return status.Message;
         }
 
         private void ContinueAutosave()
         {
             var root = GetOrCreateAppRoot();
-            if (!PortableJourneySaves.HasLocalSave)
-            { ShowMenu(Menu.LoadChoices, "There is no local autosave. Choose Load Save File."); return; }
+            if (!PortableJourneySaves.HasSave(Location))
+            { ShowLoadChoices("There is no autosave to continue."); return; }
             if (!string.IsNullOrEmpty(root.ProfileLoadError) || !string.IsNullOrEmpty(root.World.LastError))
-            { ShowMenu(Menu.LoadChoices, "Saved progress could not be read. Preserve your files before retrying."); return; }
+            { ShowLoadChoices("Your autosave could not be read. Its files are preserved untouched."); return; }
             Navigate(JourneyStartup.SceneFor(root.SavedProfile));
         }
 
         private void PickSaveFile()
         {
             if (_isLoading) return;
-            _isLoading = true;
-            if (_beginButton != null) _beginButton.interactable = false;
-            if (_loadButton != null) _loadButton.interactable = false;
-            SaveFilePicker.Instance.Import((file, error) =>
+            SaveFileFlow.Pick((result, path) =>
             {
                 if (this == null) return;
-                _isLoading = false;
-                if (!string.IsNullOrEmpty(error))
-                { ShowMenu(Menu.LoadChoices, error); return; }
-                if (string.IsNullOrWhiteSpace(file))
-                { ShowMenu(Menu.LoadChoices); return; }
-                if (!PortableJourneySaves.TryReadPreview(file, out string timestamp, out error))
-                { ShowMenu(Menu.LoadChoices, error); return; }
-                _pendingImport = file;
-                ShowMenu(Menu.ConfirmImport, "Replace the current journey with this exported save (" + timestamp + ")? A backup will be kept.");
-            });
+                if (result.Problem == SaveProblem.Canceled) { ShowLoadChoices(); return; }
+                if (!result.Success) { ShowImportError(result.Message); return; }
+                _pendingImport = path;
+                _dialog.Show("Load This Save?", result.Preview.Summary + "\n\nYour current progress will be backed up, then replaced.",
+                    "Load Save", ConfirmImport, null, null, "Cancel", CancelImport);
+            }, Location);
         }
 
-        private void RestoreSelectedFile()
+        private void ConfirmImport()
         {
-            if (string.IsNullOrEmpty(_pendingImport))
-            { ShowMenu(Menu.Main, "No save file was selected."); return; }
-            if (!PortableJourneySaves.TryImport(_pendingImport, out var error))
-            { ShowMenu(Menu.ConfirmImport, "Import failed: " + error); return; }
+            string path = _pendingImport;
             _pendingImport = null;
-            var root = GetOrCreateAppRoot();
-            Navigate(JourneyStartup.SceneFor(root.SavedProfile));
+            var result = SaveFileFlow.Apply(path, Location);
+            if (!result.Success)
+            {
+                ShowImportError(result.Message + "\nYour previous progress is unchanged.");
+                return;
+            }
+            Navigate(JourneyStartup.SceneFor(GetOrCreateAppRoot().SavedProfile));
         }
+
+        private void CancelImport()
+        {
+            SaveFileFlow.Release(_pendingImport);
+            _pendingImport = null;
+            ShowLoadChoices();
+        }
+
+        private void ShowImportError(string message)
+        {
+            if (!HasDialog()) return;
+            SetStatus(message);
+            _dialog.Show("Save Could Not Be Loaded", message, "Choose Another File", PickSaveFile, null, null, "Back", () => ShowLoadChoices());
+        }
+
+        // ---- Helpers --------------------------------------------------------------------------------------
+        private bool SaveBusy => SaveFilePicker.IsBusy;
+
+        private bool HasDialog()
+        {
+            if (_dialog != null && _dialog.IsAuthored) return true;
+            SetStatus("Save options are unavailable: the title dialog is not authored.");
+            return false;
+        }
+
+        private void ShowError(string title, string message)
+        {
+            SetStatus(message);
+            if (HasDialog()) _dialog.Show(title, message, "OK", null, null, null, null);
+        }
+
+        private void SetStatus(string message) { if (_errorLabel != null) _errorLabel.text = message ?? string.Empty; }
 
         private void Navigate(string destination)
         {
             if (string.IsNullOrWhiteSpace(destination) || !Application.CanStreamedLevelBeLoaded(destination))
-            { ShowMenu(Menu.Main, "This journey scene is not enabled in Build Settings."); return; }
+            { SetStatus("This journey scene is not enabled in Build Settings."); return; }
             _isLoading = true;
             if (_beginButton != null) _beginButton.interactable = false;
             if (_loadButton != null) _loadButton.interactable = false;
@@ -186,7 +205,9 @@ namespace Aevareth.UI
             catch (System.Exception exception)
             {
                 _isLoading = false;
-                ShowMenu(Menu.Main, "Your journey could not open. Please try again.");
+                if (_beginButton != null) _beginButton.interactable = true;
+                if (_loadButton != null) _loadButton.interactable = true;
+                SetStatus("Your journey could not open. Please try again.");
                 Debug.LogException(exception, this);
             }
         }
