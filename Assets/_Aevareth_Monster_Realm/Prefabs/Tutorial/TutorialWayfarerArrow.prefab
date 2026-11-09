@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 150, y: 188}
+  m_SizeDelta: {x: 190, y: 238}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &4569302021060953114
 GameObject:
@@ -72,7 +72,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 380, y: 380}
+  m_SizeDelta: {x: 440, y: 440}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8566613636474110884
 CanvasRenderer:
@@ -95,7 +95,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.93, b: 0.72, a: 0.9}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -279,10 +279,10 @@ MonoBehaviour:
   _arrow: {fileID: 2223376758581133985}
   _glow: {fileID: 120488603090069013}
   _group: {fileID: 4324764549689761061}
-  _gap: 18
+  _gap: 22
   _edgeMargin: 24
-  _bobAmplitude: 16
+  _bobAmplitude: 18
   _bobSeconds: 1.1
   _blinkSeconds: 1
-  _blinkLow: 0.55
+  _blinkLow: 0.65
   _fadeSeconds: 0.2

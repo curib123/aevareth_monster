@@ -5,6 +5,8 @@ using Aevareth.Core;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -13,18 +15,38 @@ namespace Aevareth.Tests.PlayMode
     /// <summary>Opt-in camera previews of the tutorial (set AEVARETH_TUTORIAL_CAPTURE_DIR). Camera evidence, not device evidence.</summary>
     public sealed partial class AdventureFlowTests
     {
-        private static IEnumerator CaptureCamera(RenderTexture target, string directory, string name)
+        // Pointer input uses window coordinates, so the preview target is attached only while rendering.
+        private static IEnumerator CaptureCamera(Camera camera, Vector2Int size, string directory, string name)
         {
-            yield return null; yield return null;
-            yield return new WaitForEndOfFrame();
-            var previous = RenderTexture.active;
-            RenderTexture.active = target;
-            var texture = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
-            texture.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
-            texture.Apply();
-            RenderTexture.active = previous;
-            File.WriteAllBytes(Path.Combine(directory, name + ".png"), texture.EncodeToPNG());
-            Object.Destroy(texture);
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
+            var target = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Texture2D image = null;
+            var previousActive = RenderTexture.active;
+            try
+            {
+                Assert.That(target.Create(), Is.True);
+                camera.targetTexture = target;
+                yield return null; yield return null; yield return null;
+                Canvas.ForceUpdateCanvases();
+                var request = new UniversalRenderPipeline.SingleCameraRequest { destination = target };
+                if (GraphicsSettings.currentRenderPipeline == null) camera.Render();
+                else RenderPipeline.SubmitRenderRequest(camera, request);
+                RenderTexture.active = target;
+                image = new Texture2D(size.x, size.y, TextureFormat.RGBA32, false);
+                image.ReadPixels(new Rect(0, 0, size.x, size.y), 0, 0);
+                image.Apply();
+                File.WriteAllBytes(Path.Combine(directory, name + ".png"), image.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = previousActive;
+                camera.targetTexture = null;
+                if (image != null) Object.Destroy(image);
+                target.Release(); Object.Destroy(target);
+            }
+            // Let every presenter re-fit to the window before the next pointer interaction.
+            yield return null; yield return null; yield return null;
+            Canvas.ForceUpdateCanvases();
         }
 
         [UnityTest, Timeout(600000)]
@@ -44,41 +66,29 @@ namespace Aevareth.Tests.PlayMode
             };
             foreach (var shot in shots)
             {
+                yield return DestroyAppRoots();   // the persistent AppRoot would otherwise keep the previous in-memory profile
                 SeedHomeTutorial(HomeTutorialStatus.Pending, shot.step);
                 yield return LoadScene(HomePath);
-                var camera = Camera.main;
-                var target = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32);
-                camera.targetTexture = target;
                 var dialogue = TutorialDialogue();
                 yield return WaitForDialogue(dialogue, shot.dialogue);
                 yield return new WaitForSecondsRealtime(.5f);
                 dialogue.Advance(); yield return new WaitForSecondsRealtime(.3f);
-                if (shot.arrow == null)
-                {
-                    yield return CaptureCamera(target, directory, shot.file);
-                }
-                else
+                if (shot.arrow != null)
                 {
                     yield return TapThroughDialogue(dialogue);
                     yield return WaitForArrowOn(SceneComponent<HomeTutorialController>().Arrow, shot.arrow);
                     yield return new WaitForSecondsRealtime(.45f);
-                    yield return CaptureCamera(target, directory, shot.file);
                 }
-                camera.targetTexture = null;
-                target.Release(); Object.Destroy(target);
+                yield return CaptureCamera(Camera.main, size, directory, shot.file);
             }
 
             // Settings > Help with the Replay action, and the skip confirmation.
+            yield return DestroyAppRoots();
             SeedHomeTutorial(HomeTutorialStatus.NotOffered);
             yield return LoadScene(HomePath);
-            var helpCamera = Camera.main;
-            // Pointer input uses window coordinates, so clicks happen before and after (never during) a preview render.
             yield return Click(CurrentVisibleUi<Button>("PresentationSettingsButton"));
             yield return Click(FindButton("How to Play"));
-            var helpTarget = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32);
-            helpCamera.targetTexture = helpTarget;
-            yield return CaptureCamera(helpTarget, directory, "06-settings-help-replay");
-            helpCamera.targetTexture = null;
+            yield return CaptureCamera(Camera.main, size, directory, "06-settings-help-replay");
             yield return Click(FindButton("Replay Home Tutorial"));
             var replayDialogue = TutorialDialogue();
             yield return WaitForDialogue(replayDialogue, "Welcome home");
@@ -86,10 +96,7 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(replayDialogue.GetComponentsInChildren<Button>(true).Single(button => button.name == "Tutorial Skip"));
             var confirm = SceneComponent<SaveDialog>("Tutorial Skip Dialog");
             yield return WaitFor(() => confirm.IsOpen, "The skip confirmation opens.");
-            helpCamera.targetTexture = helpTarget;
-            yield return CaptureCamera(helpTarget, directory, "07-skip-confirmation");
-            helpCamera.targetTexture = null;
-            helpTarget.Release(); Object.Destroy(helpTarget);
+            yield return CaptureCamera(Camera.main, size, directory, "07-skip-confirmation");
         }
     }
 }

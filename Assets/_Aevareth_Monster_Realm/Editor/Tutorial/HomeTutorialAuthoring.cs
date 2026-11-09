@@ -28,6 +28,7 @@ namespace Aevareth.Editor
         public const string DialoguePrefabPath = Root + "/Resources/Aevareth/UI/StoryDialogue.prefab";
         private const string VerdantMapPath = Root + "/Data/Adventure/Maps/verdant-reach.asset";
         private const int ArrowSortingOrder = 31000;     // above Home panels, below the story dialogue (31500)
+        private static readonly Vector2 ArrowSize = new Vector2(190f, 238f), GlowSize = new Vector2(440f, 440f);
         private const int SkipDialogSortingOrder = 31200;
 
         [MenuItem("Tools/Aevareth/Tutorial/Author Home Tutorial")]
@@ -105,11 +106,11 @@ namespace Aevareth.Editor
                 var anchor = NewRect("Anchor", rootRect);
                 anchor.anchorMin = anchor.anchorMax = new Vector2(.5f, .5f);
                 anchor.pivot = new Vector2(.5f, 0f);
-                anchor.sizeDelta = new Vector2(150f, 188f);
+                anchor.sizeDelta = ArrowSize;
 
-                var glow = NewImage("Soft Glow", anchor, glowSprite, new Color(1f, .93f, .72f, .9f));
+                var glow = NewImage("Soft Glow", anchor, glowSprite, Color.white);
                 glow.rectTransform.anchorMin = glow.rectTransform.anchorMax = new Vector2(.5f, .5f);
-                glow.rectTransform.sizeDelta = new Vector2(380f, 380f);
+                glow.rectTransform.sizeDelta = GlowSize;
                 glow.rectTransform.anchoredPosition = Vector2.zero;
 
                 var arrow = NewImage("Arrow", anchor, arrowSprite, Color.white);
@@ -124,6 +125,7 @@ namespace Aevareth.Editor
                 fields.FindProperty("_arrow").objectReferenceValue = arrow.rectTransform;
                 fields.FindProperty("_glow").objectReferenceValue = glow;
                 fields.FindProperty("_group").objectReferenceValue = group;
+                ApplyArrowTuning(fields);
                 fields.ApplyModifiedPropertiesWithoutUndo();
                 var saved = PrefabUtility.SaveAsPrefabAsset(root, ArrowPrefabPath);
                 if (saved == null) throw new InvalidOperationException("The tutorial arrow prefab could not be saved.");
@@ -131,6 +133,39 @@ namespace Aevareth.Editor
             }
             finally { Object.DestroyImmediate(scaffold); }
         }
+
+        private static void ApplyArrowTuning(SerializedObject fields)
+        {
+            fields.FindProperty("_gap").floatValue = 22f;
+            fields.FindProperty("_bobAmplitude").floatValue = 18f;
+            fields.FindProperty("_blinkLow").floatValue = .65f;
+        }
+
+        /// <summary>Explicit, opt-in reset of the arrow's size and motion tuning to the shipped defaults.</summary>
+        [MenuItem("Tools/Aevareth/Tutorial/Reset Arrow Prefab Tuning")]
+        public static void ResetArrowPrefabTuning()
+        {
+            Require();
+            var root = PrefabUtility.LoadPrefabContents(ArrowPrefabPath);
+            try
+            {
+                var presenter = root.GetComponent<TutorialArrowPresenter>();
+                if (presenter == null) throw new InvalidOperationException("The tutorial arrow prefab has no presenter.");
+                var fields = new SerializedObject(presenter);
+                ApplyArrowTuning(fields);
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                ((RectTransform)root.transform.Find("Anchor")).sizeDelta = ArrowSize;
+                ((RectTransform)root.transform.Find("Anchor/Soft Glow")).sizeDelta = GlowSize;
+                var glow = root.transform.Find("Anchor/Soft Glow").GetComponent<Image>();
+                glow.color = Color.white;
+                if (PrefabUtility.SaveAsPrefabAsset(root, ArrowPrefabPath) == null)
+                    throw new InvalidOperationException("The tutorial arrow prefab could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        /// <summary>Batch entry: -executeMethod Aevareth.Editor.HomeTutorialAuthoring.ResetArrowPrefabTuningBatch</summary>
+        public static void ResetArrowPrefabTuningBatch() => ResetArrowPrefabTuning();
 
         // ---------------------------------------------------------------- sequence
 

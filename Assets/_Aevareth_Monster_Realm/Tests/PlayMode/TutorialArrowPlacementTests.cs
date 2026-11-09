@@ -79,8 +79,16 @@ namespace Aevareth.Tests.PlayMode
 
         private static IEnumerator Settle(TutorialArrowPresenter arrow)
         {
-            for (int i = 0; i < 60 && arrow.Visibility < .99f; i++) yield return null;
+            // Batch frames are sub-millisecond, so wait in real time for the fade to finish.
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (arrow.Visibility < .99f && Time.realtimeSinceStartup < deadline) yield return null;
             yield return null;
+        }
+
+        private static IEnumerator WaitUntilInactive(TutorialArrowPresenter arrow)
+        {
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (arrow.gameObject.activeSelf && Time.realtimeSinceStartup < deadline) yield return null;
         }
 
         private static void AssertBeside(TutorialArrowPresenter arrow, RectTransform target, string label)
@@ -150,15 +158,15 @@ namespace Aevareth.Tests.PlayMode
 
             float low = 1f, high = 0f;
             for (float t = 0; t < 2.4f; t += Time.unscaledDeltaTime) { low = Mathf.Min(low, group.alpha); high = Mathf.Max(high, group.alpha); yield return null; }
-            Assert.That(high - low, Is.InRange(.2f, .6f), "Soft blink, not a strobe.");
+            Assert.That(high - low, Is.InRange(.2f, .6f), "Soft blink, not a strobe. visibility=" + arrow.Visibility + " active=" + arrow.gameObject.activeSelf + "");
             Assert.That(high, Is.GreaterThan(.95f));
 
-            // A blink completes within roughly a second: opacity cannot flip faster than that.
-            float lastAlpha = group.alpha; int sign = 0, reversals = 0; float start = Time.unscaledTime;
-            while (Time.unscaledTime - start < 3f)
+            // A blink completes within roughly a second: opacity cannot flip faster than that. Sampled every 50 ms.
+            float lastAlpha = group.alpha; int sign = 0, reversals = 0;
+            for (int sample = 0; sample < 60; sample++)
             {
-                yield return null;
-                int direction = group.alpha > lastAlpha + .001f ? 1 : group.alpha < lastAlpha - .001f ? -1 : 0;
+                yield return new WaitForSecondsRealtime(.05f);
+                int direction = group.alpha > lastAlpha + .004f ? 1 : group.alpha < lastAlpha - .004f ? -1 : 0;
                 if (direction != 0 && sign != 0 && direction != sign) reversals++;
                 if (direction != 0) sign = direction;
                 lastAlpha = group.alpha;
@@ -192,11 +200,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(arrow.Target, Is.SameAs(b));
             Assert.That(Object.FindObjectsByType<TutorialArrowPresenter>(FindObjectsInactive.Include).Length, Is.EqualTo(1));
             arrow.Hide();
-            for (int i = 0; i < 90 && arrow.gameObject.activeSelf; i++) yield return null;
-            Assert.That(arrow.gameObject.activeSelf, Is.False, "The arrow disappears smoothly, then deactivates.");
+            yield return WaitUntilInactive(arrow);
+            Assert.That(arrow.gameObject.activeSelf, Is.False, "The arrow disappears smoothly, then deactivates. visibility=" + arrow.Visibility + " showing=" + arrow.IsShowing + " enabled=" + arrow.enabled + " dt=" + Time.unscaledDeltaTime + " alpha=" + arrow.GetComponent<CanvasGroup>().alpha);
             Object.Destroy(b.gameObject); // a destroyed target must never leave a stranded arrow
             arrow.Show(a); yield return Settle(arrow); Object.Destroy(a.gameObject);
-            for (int i = 0; i < 90 && arrow.gameObject.activeSelf; i++) yield return null;
+            yield return WaitUntilInactive(arrow);
             Assert.That(arrow.gameObject.activeSelf, Is.False);
         }
 #endif

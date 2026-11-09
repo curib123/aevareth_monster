@@ -288,8 +288,9 @@ namespace Aevareth.UI
             {
                 var skip = (RectTransform)_skipButton.transform;
                 skip.anchorMin = skip.anchorMax = skip.pivot = Vector2.one;
-                skip.sizeDelta = new Vector2(250 * scale, 58 * scale);
-                skip.anchoredPosition = new Vector2(-22 * scale, -14 * scale);
+                // Inset from the frame's corner ornament so the label is never covered by it.
+                skip.sizeDelta = new Vector2(260 * scale, 58 * scale);
+                skip.anchoredPosition = new Vector2(-132 * scale, -22 * scale);
                 if (_skipLabel != null) _skipLabel.fontSize = Mathf.RoundToInt(23 * scale);
             }
             _lastSize = size; _lastDisplay = display; _lastSafe = safe;
