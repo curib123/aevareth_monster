@@ -127,6 +127,82 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator PlayerDirectStrikeMatchesDistanceDepthAndRestoresWhileRangedStaysUnscaled()
+        {
+            var texture = new Texture2D(64, 64);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 64, 64), Vector2.one * .5f);
+            var layout = _root.AddComponent<BattleStageLayout>();
+            _caster.sprite = _target.sprite = sprite;
+            _caster.rectTransform.sizeDelta = new Vector2(190f, 190f);
+            _target.rectTransform.sizeDelta = new Vector2(170f, 170f);
+            try
+            {
+                BattleSkill direct = BattleSkills.NativeLearnset(MapElement.Grass)[1];
+                Assert.That(direct.Kind, Is.EqualTo(SkillKind.Direct));
+                Vector2 origin = _caster.rectTransform.anchoredPosition;
+                Vector2 strike = layout.DirectStrikeDisplacement(_caster, _target);
+                Assert.That(strike.sqrMagnitude, Is.GreaterThan(1f));
+                bool approached = false, impacted = false, recovered = false;
+                IEnumerator cast = _player.PlaySkill(direct, _caster, _target, layout, false, 12, false);
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        if (_player.IsPlaying && _player.NormalizedTime >= _catalog.Find(direct.Id).ReleaseTime)
+                        {
+                            float advance = Mathf.Clamp01(Vector2.Dot(
+                                _caster.rectTransform.anchoredPosition - origin, strike) / strike.sqrMagnitude);
+                            float depth = Mathf.Lerp(1f, layout.DirectStrikeFarScale,
+                                Mathf.SmoothStep(0f, 1f, advance));
+                            Assert.That(_caster.rectTransform.localScale.x, Is.EqualTo(depth).Within(.03f),
+                                "The monster's size follows its traveled distance, not a fixed animation time.");
+                            Assert.That(_caster.rectTransform.localScale.y, Is.EqualTo(depth).Within(.03f),
+                                "Perspective remains uniform so the artwork is not stretched.");
+                            if (!_player.HasImpacted && advance > .15f && advance < .9f) approached = true;
+                            if (_player.HasImpacted && !impacted)
+                            {
+                                impacted = true;
+                                Assert.That(advance, Is.GreaterThan(.9f));
+                                Assert.That(_caster.rectTransform.localScale.x,
+                                    Is.EqualTo(layout.DirectStrikeFarScale).Within(.03f),
+                                    "At contact the foreground player matches the authored far-plane depth.");
+                            }
+                            if (impacted && advance > .05f && advance < .85f) recovered = true;
+                        }
+                        yield return cast.Current;
+                    }
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+                Assert.That(approached, Is.True, "The approach should animate through intermediate scales.");
+                Assert.That(impacted, Is.True, "The far-plane size should be reached at impact.");
+                Assert.That(recovered, Is.True, "The recovery should grow the player on the way home.");
+                Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(origin));
+                Assert.That(_caster.rectTransform.localScale, Is.EqualTo(Vector3.one));
+
+                BattleSkill ranged = BattleSkills.NativeLearnset(MapElement.Grass)[0];
+                Assert.That(ranged.Kind, Is.EqualTo(SkillKind.Ranged));
+                IEnumerator shot = _player.PlaySkill(ranged, _caster, _target, layout, false, 12, false);
+                try
+                {
+                    while (shot.MoveNext())
+                    {
+                        Assert.That(_caster.rectTransform.localScale.x, Is.InRange(.96f, 1.04f),
+                            "Ranged skills must not inherit direct-attack depth scaling.");
+                        yield return shot.Current;
+                    }
+                }
+                finally { (shot as System.IDisposable)?.Dispose(); }
+                Assert.That(_caster.rectTransform.localScale, Is.EqualTo(Vector3.one));
+            }
+            finally
+            {
+                _caster.sprite = _target.sprite = null;
+                Object.DestroyImmediate(sprite);
+                Object.DestroyImmediate(texture);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator DirectStrikeKeepsVisibleMonstersApartForBothDirectionsAndSizes()
         {
             var texture = new Texture2D(64, 64);
