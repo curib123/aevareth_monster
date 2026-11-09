@@ -6,7 +6,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
 import android.util.Log;
-import com.unity3d.player.UnityPlayer;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -22,7 +21,13 @@ public final class SavePickerActivity extends Activity {
     private String source;
 
     public static void launch(String mode, String source, String name) {
-        Activity unity = UnityPlayer.currentActivity;
+        Activity unity;
+        try {
+            Class<?> cls = Class.forName("com.unity3d.player.UnityPlayer");
+            unity = (Activity) cls.getField("currentActivity").get(null);
+        } catch (Exception e) {
+            throw new IllegalStateException("Unable to obtain the Unity activity.", e);
+        }
         if (unity == null) throw new IllegalStateException("Unity activity is unavailable.");
         Intent intent = new Intent(unity, SavePickerActivity.class);
         intent.putExtra("mode", mode);
@@ -103,7 +108,13 @@ public final class SavePickerActivity extends Activity {
     }
 
     private void finishWith(String outcome) {
-        UnityPlayer.UnitySendMessage("AevarethSavePicker", "OnPickerResult", outcome);
+        try {
+            Class<?> cls = Class.forName("com.unity3d.player.UnityPlayer");
+            cls.getMethod("UnitySendMessage", String.class, String.class, String.class)
+                .invoke(null, "AevarethSavePicker", "OnPickerResult", outcome);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to send file-picker result to Unity.", e);
+        }
         finish();
     }
 }
