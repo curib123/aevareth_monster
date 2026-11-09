@@ -19,8 +19,6 @@ namespace Aevareth.Tests.EditMode
             "grass-root-aegis", "grass-thornbind",
             "grass-seed-lance", "water-pressure-needle", "electric-lightning-strike"
         };
-        // Lightning Strike has four supplied cues; it reuses its impact clip for blocks.
-        private static readonly string[] FiveCueSkills = OriginalEight.Where(id => id != "electric-lightning-strike").ToArray();
 
         [Test]
         public void CombatCatalogContainsOnlyFullyAuthoredOriginalEight()
@@ -78,14 +76,11 @@ namespace Aevareth.Tests.EditMode
             const string directory=Root+"Audio/Skills/V2";
             var soundFiles=Directory.GetFiles(directory,"*.wav")
                 .Select(Path.GetFileName).ToArray();
-            // Staging four Lightning Strike WAV cues must not invalidate the eight
-            // production audio sets; each original cast retains five unique clips.
-            Assert.That(soundFiles.Length,Is.GreaterThanOrEqualTo(7*5+4));
-            foreach(string id in FiveCueSkills)
+            // Every production skill owns five unique cues, including Lightning Strike's block.
+            Assert.That(soundFiles.Length,Is.GreaterThanOrEqualTo(8*5));
+            foreach(string id in OriginalEight)
                 foreach(string phase in new[]{"charge","release","impact","block","recovery"})
                     Assert.That(soundFiles,Does.Contain(id+"-"+phase+".wav"));
-            foreach(string phase in new[]{"charge","release","impact","recovery"})
-                Assert.That(soundFiles,Does.Contain("electric-lightning-strike-"+phase+".wav"));
         }
 
         [Test]

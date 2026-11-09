@@ -33,6 +33,7 @@ namespace Aevareth.Editor
             if (skill == null || skill.Element != MapElement.Electric || skill.Kind != SkillKind.Ranged || skill.PowerPercent != 180)
                 throw new InvalidOperationException("Lightning Strike must be an Electric ranged 180% skill in the catalog.");
             if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab) == null) CreatePrefab(skill);
+            BindBlockCue();
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab);
             if (presentation == null || presentation.SkillId != Id || presentation.AuthoredSequence == null)
                 throw new InvalidOperationException("The Lightning Strike prefab is incomplete.");
@@ -47,6 +48,27 @@ namespace Aevareth.Editor
             if (runes != null) { runes.Configure(prefabs); EditorUtility.SetDirty(runes); }
             AssetDatabase.SaveAssets();
             Debug.Log("AEVARETH_LIGHTNING_STRIKE_AUTHORED: production prefab registered in the presentation catalog and rune library.");
+        }
+
+        // The dedicated block cue replaces only the temporary reuse of the impact clip.
+        private static void BindBlockCue()
+        {
+            var block = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "block.wav") ??
+                throw new InvalidOperationException("Missing Lightning Strike block cue.");
+            var impact = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "impact.wav");
+            var root = PrefabUtility.LoadPrefabContents(Prefab);
+            try
+            {
+                var serialized = new SerializedObject(root.GetComponent<BattleSkillPresentation>());
+                var cues = serialized.FindProperty("_cues");
+                var current = cues.GetArrayElementAtIndex(3);
+                if (current.objectReferenceValue != impact) return; // A designer's choice stays intact.
+                current.objectReferenceValue = block;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
+                    throw new InvalidOperationException("Could not bind the Lightning Strike block cue.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
         private static void CreatePrefab(BattleSkill skill)
@@ -83,8 +105,8 @@ namespace Aevareth.Editor
                         new Vector2(440, 410), Vector2.zero, 12, false, false,
                         Curve(0, 1.15f, 1, .95f), Curve(0, 1, .7f, .65f, 1, 0))
                 };
-                // No dedicated block cue was supplied, so a blocked strike reuses the impact clip.
-                view.Configure(skill, null, null, icon, clips[0], clips[1], clips[2], Duration, clips[2], clips[3]);
+                var block = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "block.wav") ?? clips[2];
+                view.Configure(skill, null, null, icon, clips[0], clips[1], clips[2], Duration, block, clips[3]);
                 view.ConfigureSequence(null, .10f, .49f, .74f, .86f, 1f, .05f);
                 view.ConfigureAuthoredSequence(sequence);
                 SkillPresentationPolishAuthoring.PolishLightningStrike(root, view);
