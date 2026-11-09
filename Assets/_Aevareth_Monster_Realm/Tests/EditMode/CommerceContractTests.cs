@@ -44,6 +44,20 @@ namespace Aevareth.Tests.EditMode
                             Assert.That(item.Description,Does.Contain("Attempt to capture a wild monster"),item.Id);
                             Assert.That(item.Description,Does.Contain(Elements.DisplayName(item.PrismElement)),item.Id);
                             Assert.That(item.Description,Does.Contain("higher chance"),item.Id);break;
+                        case ItemEffect.Revive:
+                            Assert.That(item.Description,Does.Contain("fainted monster"),item.Id);
+                            Assert.That(item.Description,Does.Contain(item.Percent+"% of its maximum HP"),item.Id);break;
+                        case ItemEffect.RestoreSkills:
+                            Assert.That(item.Description,Does.Contain("uses of every skill"),item.Id);
+                            Assert.That(item.Description,Does.Contain("living monster"),item.Id);
+                            Assert.That(item.Description,Does.Contain(item.Percent>=100?"Fully restore":"Restore half"),item.Id);break;
+                        case ItemEffect.Cleanse:
+                            Assert.That(item.Description,Does.Contain("Poison, Weaken and Sunder"),item.Id);
+                            Assert.That(item.Description,Does.Contain("battle"),item.Id);break;
+                        case ItemEffect.Shield:
+                            Assert.That(item.Description,Does.Contain(item.Percent+"% of its maximum HP"),item.Id);
+                            Assert.That(item.Description,Does.Contain(item.DurationTurns+(item.DurationTurns==1?" turn":" turns")),item.Id);
+                            Assert.That(item.Description,Does.Contain("battle"),item.Id);break;
                         default: Assert.Fail("Unexpected effect for "+item.Id);break;
                     }
                 }

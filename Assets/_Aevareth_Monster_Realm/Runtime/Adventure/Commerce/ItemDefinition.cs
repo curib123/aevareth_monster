@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
-    public enum ItemEffect { Heal, Capture, Empower, Weaken }
+    public enum ItemEffect { Heal, Capture, Empower, Weaken, Revive, RestoreSkills, Cleanse, Shield }
 
     public static class ItemIds
     {
@@ -16,6 +16,13 @@ namespace Aevareth.Adventure
         public const string GreaterVitalDraught = "greater-vital-draught";
         public const string EmpowerElixir = "empower-elixir";
         public const string WeakeningFlask = "weakening-flask";
+        public const string RevivalPotion = "revival-potion";
+        public const string SkillRenewalElixir = "skill-renewal-elixir";
+        public const string RevivalDraught = "revival-draught";
+        public const string SkillRenewalTonic = "skill-renewal-tonic";
+        public const string SupremeVitalDraught = "supreme-vital-draught";
+        public const string PurifyingDraught = "purifying-draught";
+        public const string AegisTonic = "aegis-tonic";
     }
 
     [Serializable]
@@ -30,10 +37,23 @@ namespace Aevareth.Adventure
         public bool IsPrism;
         public MapElement PrismElement;
 
+        /// <summary>Items that act on one equipped companion (as opposed to the enemy or a capture attempt).</summary>
+        public bool TargetsCompanion => Effect == ItemEffect.Heal || Effect == ItemEffect.Empower ||
+            Effect == ItemEffect.Revive || Effect == ItemEffect.RestoreSkills || Effect == ItemEffect.Cleanse || Effect == ItemEffect.Shield;
+
         public bool IsValid => !string.IsNullOrWhiteSpace(Id) && !string.IsNullOrWhiteSpace(DisplayName) && Price > 0 &&
             Percent > 0 && Percent <= 100 && Enum.IsDefined(typeof(ItemEffect), Effect) &&
             (!IsPrism || Effect==ItemEffect.Capture && Elements.IsValid(PrismElement) && Id==ItemIds.Prism(PrismElement)) &&
             (Effect != ItemEffect.Empower || Percent == 30) && (Effect != ItemEffect.Weaken || Percent == 25) &&
-            ((Effect != ItemEffect.Empower && Effect != ItemEffect.Weaken) || DurationTurns > 0 && DurationTurns <= 5);
+            ((Effect != ItemEffect.Empower && Effect != ItemEffect.Weaken) || DurationTurns > 0 && DurationTurns <= 5) &&
+            // Revival and skill renewal take no duration; purifying always removes every harmful effect.
+            ((Effect != ItemEffect.Revive && Effect != ItemEffect.RestoreSkills && Effect != ItemEffect.Cleanse) || DurationTurns == 0) &&
+            (Effect != ItemEffect.Cleanse || Percent == 100) &&
+            // A shield is a share of maximum HP that lasts a few turns, like the other timed battle items.
+            (Effect != ItemEffect.Shield || DurationTurns > 0 && DurationTurns <= 5);
+
+        /// <summary>How many uses one skill regains from a skill-renewal item (always at least one, never more than its maximum).</summary>
+        public int SkillUsesRestored(BattleSkill skill) =>
+            skill == null ? 0 : Percent >= 100 ? skill.MaxUses : Math.Max(1, (int)(((long)skill.MaxUses * Percent + 99) / 100));
     }
 }

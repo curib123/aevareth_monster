@@ -183,4 +183,74 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: 12d629bb62294eebab5412d9f6c6c305, type: 3}
     IsPrism: 0
     PrismElement: 0
+  - Id: revival-potion
+    DisplayName: Revival Potion
+    Description: Revive a fainted monster with 100% of its maximum HP.
+    Price: 100
+    Effect: 4
+    Percent: 100
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 85acc403ab10b0f4293f5836807e9150, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: skill-renewal-elixir
+    DisplayName: Skill Renewal Elixir
+    Description: Fully restore the uses of every skill a living monster knows.
+    Price: 60
+    Effect: 5
+    Percent: 100
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 00deff5a949c8bc4d9d9020a6b7f368d, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: revival-draught
+    DisplayName: Revival Draught
+    Description: Revive a fainted monster with 50% of its maximum HP.
+    Price: 55
+    Effect: 4
+    Percent: 50
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 4252cc97b57447adb2e6b6f1a0413fc3, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: skill-renewal-tonic
+    DisplayName: Skill Renewal Tonic
+    Description: Restore half of the uses of every skill a living monster knows.
+    Price: 30
+    Effect: 5
+    Percent: 50
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: d7d9871eb3c145d699d8e52a3eb76bb8, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: supreme-vital-draught
+    DisplayName: Supreme Vital Draught
+    Description: Restore 100% maximum HP to a living monster.
+    Price: 90
+    Effect: 0
+    Percent: 100
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 6c1b09e745ae4da9b51c870b9e8dc891, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: purifying-draught
+    DisplayName: Purifying Draught
+    Description: Remove Poison, Weaken and Sunder from a companion in battle.
+    Price: 25
+    Effect: 6
+    Percent: 100
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 288dd6aa219c40b092e0a6ca9c3f1240, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: aegis-tonic
+    DisplayName: Aegis Tonic
+    Description: Shield a companion for 30% of its maximum HP for 3 turns in battle.
+    Price: 35
+    Effect: 7
+    Percent: 30
+    DurationTurns: 3
+    Icon: {fileID: 21300000, guid: 4e937e29a0a445b2a42ea44e91cbe149, type: 3}
+    IsPrism: 0
+    PrismElement: 0
   _monsterPrice: 250

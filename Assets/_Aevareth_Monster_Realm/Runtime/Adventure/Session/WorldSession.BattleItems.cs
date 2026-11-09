@@ -24,7 +24,7 @@ namespace Aevareth.Adventure
         {
             item=item==null?null:CanonicalItem(item.Id);
             if(item==null||Encounter==null||battle==null||expectedTurn<0)return CommerceFail("This battle item is unavailable.");
-            int targetKey=item.Effect==ItemEffect.Heal||item.Effect==ItemEffect.Empower?targetIndex:-1;
+            int targetKey=item.TargetsCompanion?targetIndex:-1;
             string prefix="battle-item:"+item.Id+":"+Encounter.InstanceId+":";
             string operation=prefix+expectedTurn+":"+targetKey;
             // A retried accepted command returns its receipt even though the live turn advanced.
@@ -87,7 +87,7 @@ namespace Aevareth.Adventure
                 for(int slot=0;slot<skills.Count;slot++)
                 {
                     var skill=skills[slot];
-                    progress.SetSkillSpent(monster.Id,skill,Math.Max(skill.MaxUses-progress.GetSkillUses(monster.Id,skill),skill.MaxUses-battle.GetPartySkillUses(index,slot)));
+                    progress.SetSkillSpent(monster.Id,skill,skill.MaxUses-battle.GetPartySkillUses(index,slot));
                 }
                 int maximum=progress.GetMonsterStats(monster).MaxHp;
                 bool evolved=finished&&monster.GetEvolutionStage(progress.GetMonsterLevel(monster.Id))!=monster.GetEvolutionStage(Progress.GetMonsterLevel(monster.Id));

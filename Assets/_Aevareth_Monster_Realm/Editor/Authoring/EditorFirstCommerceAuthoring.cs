@@ -40,6 +40,10 @@ namespace Aevareth.Editor
                 case ItemEffect.Heal: return "Restore "+item.Percent+"% maximum HP to a living monster.";
                 case ItemEffect.Empower: return "Increase a companion's offence by "+item.Percent+"% for "+item.DurationTurns+(item.DurationTurns==1?" turn":" turns")+" in battle.";
                 case ItemEffect.Weaken: return "Reduce an enemy's offence by "+item.Percent+"% for "+item.DurationTurns+(item.DurationTurns==1?" turn":" turns")+" in battle.";
+                case ItemEffect.Revive: return "Revive a fainted monster with "+item.Percent+"% of its maximum HP.";
+                case ItemEffect.RestoreSkills: return item.Percent>=100?"Fully restore the uses of every skill a living monster knows.":"Restore "+(item.Percent==50?"half":item.Percent+"%")+" of the uses of every skill a living monster knows.";
+                case ItemEffect.Cleanse: return "Remove Poison, Weaken and Sunder from a companion in battle.";
+                case ItemEffect.Shield: return "Shield a companion for "+item.Percent+"% of its maximum HP for "+item.DurationTurns+(item.DurationTurns==1?" turn":" turns")+" in battle.";
                 case ItemEffect.Capture:
                     if(item.IsPrism)return "Attempt to capture a wild monster, with a higher chance against "+Elements.DisplayName(item.PrismElement)+" monsters.";
                     break;
