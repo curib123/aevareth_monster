@@ -8,7 +8,7 @@ namespace Aevareth.Core
     public sealed class SaveFilePicker : MonoBehaviour
     {
         private static SaveFilePicker _instance;
-        private Action<string> _importComplete;
+        private Action<string, string> _importComplete;
         private Action<string> _exportComplete;
 
         public static SaveFilePicker Instance
@@ -23,10 +23,10 @@ namespace Aevareth.Core
             }
         }
 
-        public void Import(Action<string> completed)
+        public void Import(Action<string, string> completed)
         {
             if (_importComplete != null || _exportComplete != null)
-            { completed?.Invoke("Another file operation is already open."); return; }
+            { completed?.Invoke(null, "Another file operation is already open."); return; }
             _importComplete = completed;
 #if UNITY_EDITOR
             string file = UnityEditor.EditorUtility.OpenFilePanel("Load Aevareth Save", "", PortableJourneySaves.Extension);
@@ -87,11 +87,7 @@ namespace Aevareth.Core
             var callback = _importComplete;
             _importComplete = null;
             if (callback == null) return;
-            if (error == null && !string.IsNullOrEmpty(path))
-            {
-                if (!PortableJourneySaves.TryImport(path, out error)) { }
-            }
-            callback(error);
+            callback(path, error);
         }
 
         private void FinishExport(string path, string error = null)
