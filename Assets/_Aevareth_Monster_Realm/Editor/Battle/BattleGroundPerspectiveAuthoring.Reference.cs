@@ -13,7 +13,7 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
-        public const float NearDepthScale = 1.2f, FarDepthScale = .58f;
+        public const float NearDepthScale = 1.1f, FarDepthScale = .58f;
 
         [MenuItem("Tools/Aevareth/Battle/Apply Reference Composition Defaults")]
         public static void AuthorReferenceComposition()

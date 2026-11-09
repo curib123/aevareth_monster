@@ -421,7 +421,8 @@ namespace Aevareth.UI
                 float hit = Mathf.Clamp01((time - ContactTime) / 0.15f);
                 float kick = Mathf.Cos(hit * Mathf.PI * 0.5f);
                 float direction = enemyCaster ? -1f : 1f;
-                _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 5f) * 5f,
+                // Impact shake belongs to the struck monster alone; the arena (and the attacker) stay put.
+                _target.rectTransform.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 5f) * 5f,
                     Mathf.Sin(hit * Mathf.PI * 3f) * 3f) * kick * (critical ? 1.35f : 1f) * _active.CameraStrength;
                 _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : critical ? 28f : 20f) * direction,
                     blocked ? 0f : 9f) * kick;
@@ -435,7 +436,7 @@ namespace Aevareth.UI
                         Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * kick * weight);
                     _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale,
                         new Vector3(1f + kick * .035f, 1f - kick * .045f, 1f));
-                    _arena.anchoredPosition += new Vector2(Mathf.Sin(hit * 37f), Mathf.Cos(hit * 29f)) *
+                    _target.rectTransform.anchoredPosition += new Vector2(Mathf.Sin(hit * 37f), Mathf.Cos(hit * 29f)) *
                         kick * (critical ? 5f : 2.5f) * recipe.Camera * weight;
                 }
             }
@@ -503,7 +504,7 @@ namespace Aevareth.UI
                 // Deterministic bounded oscillation: no random camera jumps or
                 // noise accumulation during hit-stop, even at low Android FPS.
                 float phase = (t-_active.ContactTime)*_active.Duration*68f;
-                _arena.anchoredPosition +=
+                _target.rectTransform.anchoredPosition +=
                     new Vector2(Mathf.Sin(phase)*direction,
                         Mathf.Sin(phase*.71f)*.65f)*shake;
                 if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
@@ -545,7 +546,7 @@ namespace Aevareth.UI
             {
                 float hit = Mathf.InverseLerp(ContactTime, ContactTime + profile.ImpactDuration, time);
                 float kick = frame.Impact;
-                _arena.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 4f) * 4f, Mathf.Sin(hit * Mathf.PI * 3f) * 2.4f) * kick * strength;
+                _target.rectTransform.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 4f) * 4f, Mathf.Sin(hit * Mathf.PI * 3f) * 2.4f) * kick * strength;
                 float fighterKick = Mathf.Min(1f, kick);
                 _target.rectTransform.anchoredPosition += new Vector2(direction * (blocked ? 5f : critical ? 28f : 20f), blocked ? 0f : 9f) * fighterKick;
                 _target.rectTransform.localRotation = _targetPose.Rotation * Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * fighterKick);
