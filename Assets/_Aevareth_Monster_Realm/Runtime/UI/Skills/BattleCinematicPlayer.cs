@@ -439,6 +439,7 @@ namespace Aevareth.UI
                         kick * (critical ? 5f : 2.5f) * recipe.Camera * weight;
                 }
             }
+            ApplyDirectStrikeDepth(skill, enemyCaster);
             if (_layout != null) _layout.SyncGrounding();
         }
 
@@ -507,6 +508,7 @@ namespace Aevareth.UI
                         Mathf.Sin(phase*.71f)*.65f)*shake;
                 if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * .35f);
             }
+            ApplyDirectStrikeDepth(skill, enemyCaster);
             if (_layout != null)
             {
                 float targetLift = score.AuthoredTargetReaction && HasImpacted && attacking ?
@@ -550,7 +552,31 @@ namespace Aevareth.UI
                 _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale, new Vector3(1f + fighterKick * .03f, 1f - fighterKick * .04f, 1f));
                 if (!AevarethUiPreferences.ReducedFlash) _target.color = Color.Lerp(_targetColor, profile.SafePrimary, frame.AccentLight * 2f);
             }
+            ApplyDirectStrikeDepth(skill, enemyCaster);
             if (_layout != null) _layout.SyncGrounding();
+        }
+
+        /// <summary>
+        /// The player starts on the near plane and reaches the enemy's distant ground plane.
+        /// Track actual dash displacement rather than time: all authored motion curves,
+        /// impact holds and recovery paths retain a smooth, reversible depth transition.
+        /// Apply after the skill's squash/stretch so the original pose remains intact.
+        /// </summary>
+        private void ApplyDirectStrikeDepth(BattleSkill skill, bool enemyCaster)
+        {
+            if (skill.Kind != SkillKind.Direct || enemyCaster || _caster == null ||
+                _reducedMotion || _strikeDelta.sqrMagnitude <= .0001f ||
+                NormalizedTime < _active.ReleaseTime)
+                return;
+
+            Vector2 movement = _caster.rectTransform.anchoredPosition - _casterPose.Position;
+            float travelled = Mathf.Clamp01(Vector2.Dot(movement, _strikeDelta) / _strikeDelta.sqrMagnitude);
+            float depth = Mathf.SmoothStep(0f, 1f, travelled);
+            float farScale = _layout != null ? _layout.DirectStrikeFarScale :
+                BattleStageLayout.DefaultDirectStrikeFarScale;
+            float factor = Mathf.Lerp(1f, farScale, depth);
+            Vector3 current = _caster.rectTransform.localScale;
+            _caster.rectTransform.localScale = new Vector3(current.x * factor, current.y * factor, current.z);
         }
 
         // Add a short, bounded follow-through to the authored windup and direct
