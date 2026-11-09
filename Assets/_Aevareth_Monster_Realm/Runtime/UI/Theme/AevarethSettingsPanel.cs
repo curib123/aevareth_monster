@@ -423,6 +423,46 @@ namespace Aevareth.UI
             return null;
         }
 
+        /// <summary>Editor-only migration that authors the save controls into existing Settings scenes.</summary>
+        public bool AuthorSaveButtons()
+        {
+            if (Application.isPlaying) return false;
+            if (_settingsPage == null && !BindAuthoredUi()) return false;
+            if (_settingsPage == null) return false;
+            if (_exportSave == null)
+                _exportSave = MakeButton("SettingsExportSaveButton", _settingsPage.transform,
+                    "EXPORT SAVE", 0.08f, 0.19f, 0.49f, 0.26f, false);
+            if (_importSave == null)
+                _importSave = MakeButton("SettingsImportSaveButton", _settingsPage.transform,
+                    "IMPORT SAVE", 0.51f, 0.19f, 0.92f, 0.26f, false);
+            if (_help != null)
+            {
+                RectTransform rect = _help.transform as RectTransform;
+                rect.anchorMin = new Vector2(.08f,.105f);
+                rect.anchorMax = new Vector2(_returnTitle != null ? .49f : .92f,.18f);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
+            if (_returnTitle != null)
+            {
+                RectTransform rect = _returnTitle.transform as RectTransform;
+                rect.anchorMin = new Vector2(.51f,.105f);
+                rect.anchorMax = new Vector2(.92f,.18f);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
+            if (_close != null)
+            {
+                RectTransform rect = _close.transform as RectTransform;
+                rect.anchorMin = new Vector2(.08f,.02f);
+                rect.anchorMax = new Vector2(.92f,.09f);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
+            var scope = FindAuthored<Text>("Flash Scope");
+            if (scope != null) scope.gameObject.SetActive(false);
+            UnityEditor.EditorUtility.SetDirty(this);
+            UnityEditor.EditorUtility.SetDirty(_settingsPage);
+            return true;
+        }
+
         private bool Build()
         {
             RectTransform footer = null;
