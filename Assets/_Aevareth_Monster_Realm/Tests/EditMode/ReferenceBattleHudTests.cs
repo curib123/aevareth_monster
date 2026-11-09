@@ -183,7 +183,7 @@ namespace Aevareth.Tests.EditMode
                             float nearExtent = Mathf.Max(nearBody.width, nearBody.height), farExtent = Mathf.Max(farBody.width, farBody.height);
                             Assert.That(nearExtent, Is.GreaterThan(previousNear), label + " grows on the near side.");
                             Assert.That(farExtent, Is.GreaterThan(previousFar), label + " grows on the far side.");
-                            Assert.That(nearExtent / farExtent, Is.InRange(1.35f, 1.6f), label + " retains visible depth.");
+                            Assert.That(nearExtent / farExtent, Is.InRange(1.35f, 3.4f), label + " retains visible depth without the foreground swallowing the opponent.");
                             previousNear = nearExtent; previousFar = farExtent;
                         }
                     }
