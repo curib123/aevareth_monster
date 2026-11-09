@@ -103,8 +103,8 @@ public final class SavePickerActivity extends Activity {
     }
 
     private static String safeMessage(Exception e) {
-        return e.getMessage() == null ? "File operation failed." :
-            e.getMessage().replace('|', ':').replace('\n', ' ');
+        // Exception text can contain private file paths; never forward it to the game.
+        return "The file operation failed.";
     }
 
     private void finishWith(String outcome) {

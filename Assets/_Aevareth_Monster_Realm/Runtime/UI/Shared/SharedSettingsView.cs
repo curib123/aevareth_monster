@@ -13,6 +13,7 @@ namespace Aevareth.UI
         [SerializeField] private Toggle[] _toggles;
         [SerializeField] private Slider[] _volumes;
         [SerializeField] private Button _closeSettings,_closeHelp,_helpButton,_backButton,_titleButton;
+        [SerializeField] private SaveDataSection _saveData;
         private Action _close,_title;
         private bool _help,_bound;
         public bool IsHelpOpen => _help;
@@ -33,7 +34,7 @@ namespace Aevareth.UI
                 foreach(var toggle in _toggles)toggle.onValueChanged.AddListener(v=>AevarethUiRuntime.PlayCue(v?"sfx_ui_toggle_on":"sfx_ui_toggle_off"));
                 _bound=true;
             }
-            RefreshPreferences();Build();
+            RefreshPreferences();Build();_saveData?.Refresh();
         }
         private void ShowHelp(bool help){_help=help;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
         private void Build()
@@ -66,6 +67,7 @@ namespace Aevareth.UI
             if(_settingsPage!=null)
             {
                 foreach(var text in _helpPage.GetComponentsInChildren<Text>(true))if(text.name=="Actual Journey Help")text.text=HelpText;
+                AuthorSaveData(theme);
                 return;
             }
             _theme=theme;_help=false;BuildAuthoredPage();_settingsPage=_page.gameObject;_settingsPage.name="Settings Controls";
@@ -75,7 +77,48 @@ namespace Aevareth.UI
             _help=true;BuildAuthoredPage();_helpPage=_page.gameObject;_helpPage.name="Help Content";
             foreach(var button in _helpPage.GetComponentsInChildren<Button>(true))
             {if(button.name=="Close Settings")_closeHelp=button;else if(button.name=="Back to Settings")_backButton=button;}
-            _help=false;Build();
+            _help=false;Build();AuthorSaveData(theme);
+        }
+
+        private static void Place(Transform face,string name,float l,float b,float r,float t)
+        {
+            var child=face.Find(name) as RectTransform;
+            if(child==null)throw new InvalidOperationException("The saved settings page is missing '"+name+"'.");
+            CommerceUi.Region(child,l,b,r,t);
+        }
+        /// <summary>Additive, idempotent: adds the Save Data block and its dialog to an already authored page.</summary>
+        public bool AuthorSaveData(CommerceUiTheme theme)
+        {
+            if(_saveData!=null||_settingsPage==null)return false;
+            var face=_settingsPage.transform.Find("Shared Settings Panel") as RectTransform;
+            if(face==null)throw new InvalidOperationException("The saved settings panel is missing.");
+            CommerceUi.Region(face,.045f,.05f,.955f,.94f);
+            Place(face,"Settings Title",.10f,.905f,.78f,.99f);
+            Place(face,"Mute all sound",.05f,.805f,.95f,.885f);
+            Place(face,"Music Volume Row",.05f,.705f,.95f,.795f);
+            Place(face,"UI Volume Row",.05f,.605f,.95f,.695f);
+            Place(face,"World SFX Volume Row",.05f,.505f,.95f,.595f);
+            Place(face,"Reduce motion",.05f,.415f,.95f,.495f);
+            Place(face,"Reduce flashes",.05f,.325f,.95f,.405f);
+            Place(face,"How to Play",.05f,.015f,.49f,.115f);
+            Place(face,"Title Screen",.51f,.015f,.95f,.115f);
+            var panel=CommerceUi.Surface("Save Data",face,theme,.05f,.13f,.95f,.31f);
+            var status=CommerceUi.Text("Autosave Status",panel.transform,"Autosave on",theme,.05f,.64f,.95f,.97f,30);
+            var export=CommerceUi.Button("Export Save Game",panel.transform,"Export Save",theme,.04f,.22f,.49f,.62f,null,false,28);
+            var import=CommerceUi.Button("Import Save Game",panel.transform,"Import Save",theme,.51f,.22f,.96f,.62f,null,false,28);
+            var feedback=CommerceUi.Text("Save Feedback",panel.transform,string.Empty,theme,.05f,.02f,.95f,.2f,24);
+            var dialog=SaveDialog.Author(_settingsPage.transform,new SaveDialog.AuthorStyle
+            {
+                Panel=theme.Paper,PrimaryButton=theme.Primary,SecondaryButton=null,Heading=theme.Heading,Body=theme.Body,
+                PanelColor=CommerceUi.Paper,Ink=CommerceUi.Ink,PrimaryFace=CommerceUi.Ink,PrimaryInk=new Color(.96f,.89f,.68f),
+                SecondaryFace=new Color(.9f,.85f,.72f),Border=CommerceUi.Gold,PanelMin=new Vector2(.06f,.2f),PanelMax=new Vector2(.94f,.8f)
+            });
+            // Primary buttons use a dark face in this theme, so light ink; secondary use the parchment face with dark ink.
+            foreach(var label in dialog.GetComponentsInChildren<Text>(true))
+                if(label.name=="Label"&&label.transform.parent.name!="Primary Action")label.color=CommerceUi.Ink;
+            panel.gameObject.AddComponent<SaveDataSection>().Author(export,import,status,feedback,dialog);
+            _saveData=panel.GetComponent<SaveDataSection>();
+            return true;
         }
         private void BuildAuthoredPage()
         {
@@ -128,6 +171,6 @@ namespace Aevareth.UI
             track.color=value?CommerceUi.Ink:new Color(.57f,.57f,.51f);CommerceUi.Region(thumb.rectTransform,value?.52f:.05f,.12f,value?.95f:.48f,.88f);toggle.SetIsOnWithoutNotify(value);
         }
 #endif
-        public bool Back(){if(!_help)return false;_help=false;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");return true;}
+        public bool Back(){if(_saveData!=null&&_saveData.Back())return true;if(!_help)return false;_help=false;Build();AevarethUiRuntime.PlayCue("sfx_ui_page_turn");return true;}
     }
 }

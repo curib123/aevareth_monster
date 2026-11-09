@@ -27,9 +27,9 @@ namespace Aevareth.Core
                 root.gameObject.name = _appRootPrefab.gameObject.name;
             }
             AppRoot app=AppRoot.Instance;
-            bool freshJourney = string.IsNullOrEmpty(app.ProfileLoadError) && !File.Exists(JourneySavePaths.ProfilePath);
-            string destination = !string.IsNullOrEmpty(app.ProfileLoadError) || freshJourney
-                ? _onboardingScenePath : JourneyStartup.SceneFor(app.SavedProfile);
+            // The title always opens first so New Game / Load Game (and its confirmations) are reachable;
+            // Load Game > Continue Autosave routes to the saved checkpoint through JourneyStartup.
+            string destination = _onboardingScenePath;
             int sceneIndex = string.IsNullOrWhiteSpace(destination)
                 ? -1
                 : SceneUtility.GetBuildIndexByScenePath(destination);

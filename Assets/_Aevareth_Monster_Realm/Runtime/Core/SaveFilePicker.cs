@@ -1,107 +1,144 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
 namespace Aevareth.Core
 {
-    /// <summary>Native Android SAF picker and Unity Editor file dialog; no broad storage permission.</summary>
-    public sealed class SaveFilePicker : MonoBehaviour
+    public enum PickerStatus { Completed, Canceled, Failed }
+
+    public readonly struct PickerResult
+    {
+        public PickerStatus Status { get; }
+        public string Path { get; }
+        public string Message { get; }
+        public PickerResult(PickerStatus status, string path = null, string message = null)
+        { Status = status; Path = path; Message = message ?? string.Empty; }
+    }
+
+    /// <summary>Platform file dialog seam. Production uses SAF on Android and a native panel in the Editor.</summary>
+    public interface ISaveFileDialog
+    {
+        void PickImport(Action<PickerResult> completed);
+        /// <summary>Copies the finished package at sourcePath to a destination the player chooses.</summary>
+        void PickExport(string sourcePath, string suggestedName, Action<PickerResult> completed);
+    }
+
+    /// <summary>
+    /// Scene-independent owner of the single open file operation. Android uses the Storage Access
+    /// Framework (no storage permissions); paths returned are private copies, never document URIs.
+    /// </summary>
+    public sealed class SaveFilePicker : MonoBehaviour, ISaveFileDialog
     {
         private static SaveFilePicker _instance;
-        private Action<string, string> _importComplete;
-        private Action<string> _exportComplete;
+        private static ISaveFileDialog _override;
+        private Action<PickerResult> _pending;
+        private readonly HashSet<string> _owned = new HashSet<string>();
+
+        /// <summary>Tests (and platform ports) replace the dialog here; null restores the default.</summary>
+        public static ISaveFileDialog Dialog
+        {
+            get => _override ?? Instance;
+            set => _override = value;
+        }
+
+        public static bool IsBusy => _instance != null && _instance._pending != null;
 
         public static SaveFilePicker Instance
         {
             get
             {
                 if (_instance != null) return _instance;
-                var obj = new GameObject("AevarethSavePicker");
+                var obj = new GameObject("AevarethSavePicker"); // Name is the UnitySendMessage target.
                 DontDestroyOnLoad(obj);
                 _instance = obj.AddComponent<SaveFilePicker>();
                 return _instance;
             }
         }
 
-        public void Import(Action<string, string> completed)
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() { _instance = null; _override = null; }
+
+        /// <summary>Removes a temporary copy that this picker created.</summary>
+        public static void Discard(string path)
         {
-            if (_importComplete != null || _exportComplete != null)
-            { completed?.Invoke(null, "Another file operation is already open."); return; }
-            _importComplete = completed;
+            if (string.IsNullOrEmpty(path) || _instance == null || !_instance._owned.Remove(path)) return;
+            try { if (File.Exists(path)) File.Delete(path); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+
+        public void PickImport(Action<PickerResult> completed)
+        {
+            if (!Begin(completed)) return;
 #if UNITY_EDITOR
             string file = UnityEditor.EditorUtility.OpenFilePanel("Load Aevareth Save", "", PortableJourneySaves.Extension);
-            FinishImport(string.IsNullOrEmpty(file) ? null : file);
+            Finish(string.IsNullOrEmpty(file)
+                ? new PickerResult(PickerStatus.Canceled) : new PickerResult(PickerStatus.Completed, file));
 #elif UNITY_ANDROID
-            LaunchAndroid("import", null);
+            LaunchAndroid("import", string.Empty, string.Empty);
 #else
-            FinishImport(null, "File selection is not supported on this platform.");
+            Finish(new PickerResult(PickerStatus.Failed, null, "File selection is not supported on this platform."));
 #endif
         }
 
-        public void Export(Action<string> completed)
+        public void PickExport(string sourcePath, string suggestedName, Action<PickerResult> completed)
         {
-            if (_importComplete != null || _exportComplete != null)
-            { completed?.Invoke("Another file operation is already open."); return; }
-            _exportComplete = completed;
+            if (!Begin(completed)) return;
 #if UNITY_EDITOR
-            string file = UnityEditor.EditorUtility.SaveFilePanel("Export Aevareth Save", "", PortableJourneySaves.SuggestedName, PortableJourneySaves.Extension);
-            FinishExport(file, string.IsNullOrEmpty(file) ? "File selection canceled." : null);
+            string file = UnityEditor.EditorUtility.SaveFilePanel("Export Aevareth Save", "", suggestedName, PortableJourneySaves.Extension);
+            if (string.IsNullOrEmpty(file)) { Finish(new PickerResult(PickerStatus.Canceled)); return; }
+            try { File.Copy(sourcePath, file, true); Finish(new PickerResult(PickerStatus.Completed, file)); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            { Finish(new PickerResult(PickerStatus.Failed, null, "The file could not be written there.")); }
 #elif UNITY_ANDROID
-            string path = Path.Combine(Application.temporaryCachePath, PortableJourneySaves.SuggestedName);
-            if (!PortableJourneySaves.TryExport(path, out string error))
-            { FinishExport(null, error); return; }
-            LaunchAndroid("export", path);
+            LaunchAndroid("export", sourcePath, suggestedName);
 #else
-            FinishExport(null, "File selection is not supported on this platform.");
+            Finish(new PickerResult(PickerStatus.Failed, null, "File selection is not supported on this platform."));
 #endif
+        }
+
+        private bool Begin(Action<PickerResult> completed)
+        {
+            if (_pending != null)
+            { completed?.Invoke(new PickerResult(PickerStatus.Failed, null, "Another file window is already open.")); return false; }
+            _pending = completed ?? (_ => { });
+            return true;
         }
 
 #if UNITY_ANDROID && !UNITY_EDITOR
-        private void LaunchAndroid(string mode, string exportPath)
+        private void LaunchAndroid(string mode, string source, string name)
         {
             try
             {
                 using (var activity = new AndroidJavaClass("com.aevareth.savepicker.SavePickerActivity"))
-                    activity.CallStatic("launch", mode, exportPath ?? "", PortableJourneySaves.SuggestedName);
+                    activity.CallStatic("launch", mode, source, name);
             }
-            catch (Exception e) { OnPickerResult("error|" + e.Message); }
+            catch (Exception) { Finish(new PickerResult(PickerStatus.Failed, null, "The file window could not open on this device.")); }
         }
 #endif
 
-        // Invoked by the Android bridge via UnitySendMessage. Paths refer only to private app files.
+        // Invoked by the Android bridge via UnitySendMessage as "status|value".
         public void OnPickerResult(string result)
         {
             int bar = result == null ? -1 : result.IndexOf('|');
-            if (bar < 0) { FinishImport(null, "Unexpected picker result."); FinishExport(null, "Unexpected picker result."); return; }
+            if (bar < 0) { Finish(new PickerResult(PickerStatus.Failed, null, "The file window returned an unexpected result.")); return; }
             string status = result.Substring(0, bar), value = result.Substring(bar + 1);
-            if (status == "import") FinishImport(value);
-            else if (status == "export") FinishExport(value);
-            else if (status == "cancel")
-            { FinishImport(null); FinishExport(null, "File selection canceled."); }
-            else
-            { FinishImport(null, value); FinishExport(null, value); }
-        }
-
-        private void FinishImport(string path, string error = null)
-        {
-            var callback = _importComplete;
-            _importComplete = null;
-            if (callback == null) return;
-            callback(path, error);
-        }
-
-        private void FinishExport(string path, string error = null)
-        {
-            var callback = _exportComplete;
-            _exportComplete = null;
-            if (callback == null) return;
-            if (error == null && !string.IsNullOrEmpty(path))
+            switch (status)
             {
-#if UNITY_EDITOR
-                if (!PortableJourneySaves.TryExport(path, out error)) { }
-#endif
+                case "import":
+                    _owned.Add(value);
+                    Finish(new PickerResult(PickerStatus.Completed, value));
+                    break;
+                case "export": Finish(new PickerResult(PickerStatus.Completed)); break;
+                case "cancel": Finish(new PickerResult(PickerStatus.Canceled)); break;
+                default: Finish(new PickerResult(PickerStatus.Failed, null, string.IsNullOrEmpty(value) ? "The file operation failed." : value)); break;
             }
-            callback(error);
+        }
+
+        private void Finish(PickerResult result)
+        {
+            var callback = _pending;
+            _pending = null;
+            callback?.Invoke(result);
         }
     }
 }

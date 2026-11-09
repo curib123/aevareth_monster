@@ -1,0 +1,109 @@
+# Save system: autosave, New Game, Load Game and portable saves
+
+Aevareth saves offline. Nothing in this system needs a network or broad Android
+storage permissions.
+
+## Ownership
+
+| Concern | Owner |
+| --- | --- |
+| Character, starter, onboarding stage | `JourneyProfileStore` (`journey-profile.json`) via `AppRoot` |
+| World, party, monsters, skills, inventory, quests, pending battle | `WorldSession` / `WorldProgress` (`world-progress.json`) |
+| Storage location, `AEVARETH_TEST_SESSION` isolation | `JourneySavePaths` |
+| Portable export/import, New Game, backups, crash recovery | `PortableJourneySaves` (Core) |
+| Native/Editor file dialog | `SaveFilePicker` (`ISaveFileDialog`), `SaveFileFlow` |
+| Title UI | `OnboardingScreen` + authored `SaveDialog` in the Onboarding scene |
+| Settings UI | `SharedSettingsView` → `SaveDataSection` + authored `SaveDialog` in `CommerceShell.prefab` |
+
+There is no second persistence system. Portable saves copy the two canonical
+documents byte-for-byte; the automatic-save formats are unchanged.
+
+## Autosave
+
+Every `WorldSession` command that changes progress commits through its
+transactional `TrySave` (temporary file, fsync, atomic replace, retained
+backup). Profile changes commit through `JourneyProfileStore.Save`. Both run
+after a successful state change, never per frame, so there is no extra
+background writer and no application-pause flush is required: nothing
+important is held only in memory. Settings shows an autosave indicator
+("Autosave on - saved Nov 9, 14:03", or a warning if saved data needs
+attention). There is deliberately no manual Save button.
+
+## Title screen
+
+* **New Game** – with no save, goes straight to character creation. With any
+  save it shows a confirmation; confirming backs up both documents to
+  `SaveBackups/before-new-*` and then starts a fresh journey.
+* **Load Game** – dialog with **Continue Autosave** (disabled when no save
+  exists) and **Load Save File**. Picking a file shows a preview (adventurer,
+  world, export date) and asks before replacing progress.
+* Escape / Android Back dismisses the dialog (Input System).
+
+## `.aevsave` format (format 1)
+
+A JSON package: `format`, `createdUtc`, `testSession`, `appVersion`,
+`profileVersion`, `worldVersion`, `characterName`, `worldId`, base64 `profile`
+and `world` documents, and a SHA-256 `digest` over both. Metadata is
+informational; the preview shown to players is derived from the validated
+documents. New optional fields may be added without changing `format`; a higher
+`format` is rejected as "made by a newer version".
+
+Validation order (nothing live is touched until all pass): file exists, size
+<= 8 MB, is JSON, supported format, matching environment, base64, checksum,
+`JourneyProfileStore` accepts the profile (all legacy versions), `WorldSession`
+accepts the world document (versions 1-14). Failures are classified
+(`SaveProblem`) with path-free messages.
+
+## Transactions and recovery
+
+Import, New Game and backup restore share one transaction:
+
+1. Copy both live documents to `SaveBackups/<kind>-<time>-<id>` and write a
+   `backup.complete` marker.
+2. Write `SaveBackups/pending-transaction.json` (backup name + intended digest).
+3. Replace both documents atomically one at a time, reload the session.
+4. Reload failure or any exception: restore the backup, reload again.
+5. Delete the journal.
+
+If the process dies in the middle, `AppRoot.Awake` calls
+`RecoverInterruptedTransaction` before anything is read: if the live documents
+already equal the intended result the journal is dropped, otherwise the backup is
+restored. Backups are never deleted automatically.
+`PortableJourneySaves.ListBackups/RestoreBackup` expose them (no UI yet).
+
+## Test isolation
+
+* `SaveLocation.Default` follows `JourneySavePaths`, so a session started with
+  `AEVARETH_TEST_SESSION` reads and writes only `Temp/AevarethTests/<token>`.
+* Packages carry `testSession`; production refuses test packages and vice
+  versa. Test exports are named `Aevareth_TestSave_*`.
+* `AndroidCheatTestBootstrap` is compiled only with `AEVARETH_ANDROID_CHEAT_TEST`
+  and a separate application id, so production APKs never receive that data.
+* EditMode tests use `SaveLocation` objects on OS temp folders and never touch the
+  player's saves.
+
+## Android
+
+`Assets/Plugins/Android/AevarethSavePicker.androidlib` is a Gradle library with
+`SavePickerActivity`, using `ACTION_OPEN_DOCUMENT` / `ACTION_CREATE_DOCUMENT`
+(Storage Access Framework). No storage permission is declared; selected files
+are streamed (8 MB cap) between the document URI and the app's private cache,
+which `SaveFileFlow` deletes afterwards. Errors never include file paths.
+
+## Re-authoring
+
+Menu: *Tools > Aevareth > Save Data*. Both commands are explicit, additive and
+idempotent, and are meant for a closed batch Editor with
+`AEVARETH_TEST_SESSION`:
+
+    Unity -batchmode -nographics -quit -projectPath . \
+      -executeMethod Aevareth.Editor.SaveDataUiAuthoring.AuthorAllBatch
+
+## Tests
+
+* EditMode `PortableJourneySavesTests`, `SaveDataUiBindingTests`
+* PlayMode `StartupFlowTests.SaveLoad.cs` (title and Settings flows on the real
+  saved scenes)
+
+Not covered by automation: the Android Storage Access Framework dialogs
+(requires a device), and visual review on physical screens.

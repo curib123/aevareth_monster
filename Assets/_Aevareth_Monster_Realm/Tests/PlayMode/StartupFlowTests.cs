@@ -85,7 +85,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator BackAndTitleContinueNeverReopenCompletedCharacterSelection()
         {
             yield return Launch();yield return SaveCharacter();yield return ChooseStarter("aquafin");Assert.That(FindButton("BackButton").gameObject.activeInHierarchy,Is.False);Object.FindAnyObjectByType<ChoiceSelectionScreen>().GoBack();yield return null;Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));yield return LoadSceneReady(JourneyStartup.TitleScene);
-            yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene(JourneyStartup.StarterScene);Assert.That(AppRoot.Instance.SavedProfile.CharacterId,Is.EqualTo("wayfarer"));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty);
+            yield return ContinueFromTitle();yield return WaitScene(JourneyStartup.StarterScene);Assert.That(AppRoot.Instance.SavedProfile.CharacterId,Is.EqualTo("wayfarer"));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty);
             yield return DestroyRoots();yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.StarterScene));Assert.That(AppRoot.Instance.SavedProfile.StarterId,Is.Empty,"An unconfirmed carousel draft must not become a saved starter.");
         }
 
@@ -128,7 +128,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(()=>commerce.IsOpen,"The visible Home settings action must open its authored modal.");
             yield return Click(commerce.GetComponentsInChildren<Button>().Single(b=>b.name=="Title Screen"&&b.isActiveAndEnabled&&b.IsInteractable()));
             yield return WaitScene(JourneyStartup.TitleScene);
-            yield return Click(FindButton("BeginJourneyButton"));yield return WaitScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
+            yield return ContinueFromTitle();yield return WaitScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
             Assert.That(Object.FindAnyObjectByType<HomeScreen>(),Is.Not.Null);Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(137));
             Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId("verdant-reach"),Is.EqualTo("keeper"));Assert.That(Object.FindAnyObjectByType<JourneyIntroductionView>(),Is.Null);
         }
@@ -149,7 +149,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator UnsupportedSaveIsPreservedAndCannotBeOverwrittenByContinue()
         {
             const string json="{\"version\":999,\"characterId\":\"future-hero\"}";File.WriteAllText(ProfilePath,json);yield return Launch();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene));
-            yield return Click(FindButton("BeginJourneyButton"));Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(json));
+            yield return ContinueFromTitle();Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(json));
         }
 
         [UnityTest] public IEnumerator BriefLanternIntroductionAutomaticallyEntersTheFirstFieldWithoutACrawl()
