@@ -13,7 +13,7 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
-        public const float NearDepthScale = 1.2f, FarDepthScale = .66f;
+        public const float NearDepthScale = 1.2f, FarDepthScale = .58f;
 
         [MenuItem("Tools/Aevareth/Battle/Apply Reference Composition Defaults")]
         public static void AuthorReferenceComposition()
@@ -31,16 +31,17 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceComposition").boolValue = true;
                 data.FindProperty("_referenceBattlefieldAspect").floatValue = 1.1f;
                 // 2.5D depth: the near companion stands low in the left foreground and the opponent farther back
-                // toward the horizon at 79% of the field, leaving more negative space between both fighters.
+                // toward the horizon (79% across, 70% up the field), leaving more negative space between both fighters.
                 data.FindProperty("_referencePlayerContact").vector2Value = new Vector2(.30f, .10f);
-                data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.79f, .64f);
+                data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.79f, .70f);
                 data.FindProperty("_referenceGroundClearance").floatValue = 72f;
                 data.FindProperty("_referenceSizeSoftLimit").floatValue = .95f;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
                 data.FindProperty("_referenceShadowOpacity").floatValue = 2.2f;
                 data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.04f, -.04f);
                 data.FindProperty("_referenceEnemyShadowOffset").vector2Value = new Vector2(.02f, -.025f);
-                // Near companions are 20% larger and distant opponents 34% smaller than the previous framing.
+                // Near companions are 20% larger and distant opponents 42% smaller than the original framing. The near size is
+                // already bounded by the available screen width, so extra depth comes from the opponent receding.
                 data.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f) * 3f * NearDepthScale;
                 data.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f * FarDepthScale;
                 data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f * FarDepthScale;
