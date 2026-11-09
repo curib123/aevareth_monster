@@ -83,13 +83,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CueDedupeAndIncidentalRateLimitIgnoreBurstUntilCooldownExpires()
+        public void IncidentalBurstIsLimitedButTheSameCueRepeatsWithoutACooldown()
         {
             var policy = new NonSkillSfxVoicePolicy(6);
-            Assert.That(policy.TryAcquire("node", 0, .2f, .3f, 1f, out _), Is.True);
-            Assert.That(policy.TryAcquire("node", 0, .2f, .3f, 1.1f, out _), Is.False);
-            Assert.That(policy.TryAcquire("step", 0, .2f, .3f, 1.01f, out _), Is.False);
-            Assert.That(policy.TryAcquire("node", 0, .2f, .3f, 1.31f, out _), Is.True);
+            Assert.That(policy.TryAcquire("node", 0, .2f, 1f, out _), Is.True);
+            Assert.That(policy.TryAcquire("node", 0, .2f, 1.05f, out _), Is.False);
+            Assert.That(policy.TryAcquire("step", 0, .2f, 1.01f, out _), Is.False);
+            Assert.That(policy.TryAcquire("node", 0, .2f, 1.11f, out _), Is.True,
+                "Cues have no per-cue cooldown; only the short incidental window applies.");
         }
 
         [Test]
@@ -99,16 +100,16 @@ namespace Aevareth.Tests.EditMode
             var indices = new HashSet<int>();
             for (int i = 0; i < 6; i++)
             {
-                Assert.That(policy.TryAcquire("result"+i, 2, 2f, .1f, 1f, out int index), Is.True);
+                Assert.That(policy.TryAcquire("result"+i, 2, 2f, 1f, out int index), Is.True);
                 indices.Add(index);
             }
             Assert.That(indices.Count, Is.EqualTo(6));
             for (int i = 0; i < 100; i++)
-                Assert.That(policy.TryAcquire("tap"+i, 0, .2f, .1f, 1.1f, out _), Is.False);
+                Assert.That(policy.TryAcquire("tap"+i, 0, .2f, 1.1f, out _), Is.False);
             policy.Clear();
             for (int i = 0; i < 6; i++)
-                Assert.That(policy.TryAcquire("navigation"+i, 1, 1f, .1f, 2f, out _), Is.True);
-            Assert.That(policy.TryAcquire("quest", 2, 1f, .5f, 2.1f, out int stolen), Is.True);
+                Assert.That(policy.TryAcquire("navigation"+i, 1, 1f, 2f, out _), Is.True);
+            Assert.That(policy.TryAcquire("quest", 2, 1f, 2.1f, out int stolen), Is.True);
             Assert.That(stolen, Is.InRange(0, 5));
         }
 
@@ -116,12 +117,12 @@ namespace Aevareth.Tests.EditMode
         public void PositiveAndExternalResultsProtectAgainstLaterIncidentalTails()
         {
             var policy = new NonSkillSfxVoicePolicy(6);
-            Assert.That(policy.TryAcquire("quest", 2, .6f, .9f, 1f, out _), Is.True);
-            Assert.That(policy.TryAcquire("modal", 0, .2f, .2f, 1.1f, out _), Is.False);
-            Assert.That(policy.TryAcquire("page", 0, .2f, .2f, 1.36f, out _), Is.True);
+            Assert.That(policy.TryAcquire("quest", 2, .6f, 1f, out _), Is.True);
+            Assert.That(policy.TryAcquire("modal", 0, .2f, 1.1f, out _), Is.False);
+            Assert.That(policy.TryAcquire("page", 0, .2f, 1.36f, out _), Is.True);
             policy.ProtectResult(2f, .5f);
-            Assert.That(policy.TryAcquire("step", 0, .14f, .75f, 2.2f, out _), Is.False);
-            Assert.That(policy.TryAcquire("step", 0, .14f, .75f, 2.51f, out _), Is.True);
+            Assert.That(policy.TryAcquire("step", 0, .14f, 2.2f, out _), Is.False);
+            Assert.That(policy.TryAcquire("step", 0, .14f, 2.51f, out _), Is.True);
         }
 
         [Test]

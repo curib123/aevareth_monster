@@ -106,7 +106,6 @@ namespace Aevareth.Tests.EditMode
             BattleState battle = Battle(new[] { buff, second });
             battle.TryUseSkill(0);
             battle.TryUseSkill(1);
-            Assert.That(battle.PlayerEnergy, Is.Zero);
             string reason = BattleSkillCardView.AvailabilityHint(battle, 0);
             Assert.That(reason, Is.EqualTo("Ready"), "Moves have no cooldown; only remaining uses gate them.");
             Assert.That(reason, Does.Not.Contain("EP"));

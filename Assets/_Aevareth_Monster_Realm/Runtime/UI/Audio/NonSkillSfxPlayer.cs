@@ -12,7 +12,6 @@ namespace Aevareth.UI
         public bool ui;
         public int priority;
         public float gain = 1f;
-        public float cooldown = .15f;
         [NonSerialized] public AudioClip clip;
     }
 
@@ -27,7 +26,6 @@ namespace Aevareth.UI
     {
         private readonly float[] _ends;
         private readonly int[] _priorities;
-        private readonly Dictionary<string, float> _next = new Dictionary<string, float>(33);
         private float _incidentalAfter;
         public NonSkillSfxVoicePolicy(int capacity)
         {
@@ -36,11 +34,10 @@ namespace Aevareth.UI
             _priorities = new int[capacity];
         }
 
-        public bool TryAcquire(string id, int priority, float duration, float cooldown, float now, out int voice)
+        public bool TryAcquire(string id, int priority, float duration, float now, out int voice)
         {
             voice = -1;
-            if (string.IsNullOrEmpty(id) || (_next.TryGetValue(id, out float next) && now < next) ||
-                (priority == 0 && now < _incidentalAfter)) return false;
+            if (string.IsNullOrEmpty(id) || (priority == 0 && now < _incidentalAfter)) return false;
             for (int i = 0; i < _ends.Length; i++)
                 if (_ends[i] <= now) { voice = i; break; }
             if (voice < 0)
@@ -54,7 +51,6 @@ namespace Aevareth.UI
             if (voice < 0) return false;
             _ends[voice] = now + Mathf.Max(.01f, duration);
             _priorities[voice] = priority;
-            _next[id] = now + Mathf.Max(.05f, cooldown);
             float protection = priority >= 2 ? Mathf.Min(duration, .35f) : priority == 1 ? .12f : .10f;
             _incidentalAfter = Mathf.Max(_incidentalAfter, now + protection);
             return true;
@@ -69,7 +65,6 @@ namespace Aevareth.UI
         {
             Array.Clear(_ends, 0, _ends.Length);
             Array.Clear(_priorities, 0, _priorities.Length);
-            _next.Clear();
             _incidentalAfter = 0f;
         }
     }
@@ -113,7 +108,7 @@ namespace Aevareth.UI
             // Refresh at an event boundary too: explicit preview hosts and legacy key writes may not raise lifecycle events.
             RefreshPreferences();
             if (AevarethUiPreferences.Muted || !_cues.TryGetValue(id, out NonSkillSfxCue cue) || cue.clip == null || Gain(cue) <= 0f) return false;
-            if (!_policy.TryAcquire(id, cue.priority, cue.clip.length, cue.cooldown, Time.unscaledTime, out int index)) return false;
+            if (!_policy.TryAcquire(id, cue.priority, cue.clip.length, Time.unscaledTime, out int index)) return false;
             AudioSource voice = _voices[index];
             if (voice == null) return false;
             voice.Stop();
