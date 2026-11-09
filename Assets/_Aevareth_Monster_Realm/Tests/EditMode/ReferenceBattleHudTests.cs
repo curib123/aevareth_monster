@@ -1,5 +1,6 @@
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -41,7 +42,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedSmallFightersAreVisiblyLargerThanThePreviousFraming()
+        public void SavedFightersUseTheAuthoredNearAndFarDepthScales()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
             try
@@ -66,7 +67,9 @@ namespace Aevareth.Tests.EditMode
                 {
                     Rect body = VisibleBounds(stage, content, fighters[i]);
                     float previous = Mathf.Max(body.width, body.height);
-                    Assert.That(enlarged[i] / previous, Is.InRange(2.5f, 3.001f), fighters[i].name + " remains substantially larger after fitting.");
+                    // Player first: the near companion is enlarged, the distant opponent reduced, relative to the old framing.
+                    float expected = 3f * (i == 0 ? BattleGroundPerspectiveAuthoring.NearDepthScale : BattleGroundPerspectiveAuthoring.FarDepthScale);
+                    Assert.That(enlarged[i] / previous, Is.InRange(expected * .85f, expected + .001f), fighters[i].name + " uses its authored depth scale.");
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -96,8 +99,8 @@ namespace Aevareth.Tests.EditMode
                 Rect near = VisibleBounds(stage, content, images.Single(image => image.name == "Player Back Art"));
                 Rect far = VisibleBounds(stage, content, images.Single(image => image.name == "Enemy Front Art"));
                 float depthRatio = Mathf.Max(near.width, near.height) / Mathf.Max(far.width, far.height);
-                Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.27f).Within(.015f), "The near ground contact occupies the left foreground.");
-                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.81f).Within(.015f), "The far ground contact occupies the right background.");
+                Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.30f).Within(.015f), "The near ground contact occupies the left foreground.");
+                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.72f).Within(.015f), "The far ground contact occupies the right background.");
                 Assert.That(nearContact.y - health.yMax, Is.EqualTo(72f * content.rect.width / 1080f).Within(2f),
                     "The near feet remain just above the existing player health panel.");
                 Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The same fifth form has a visibly stronger near/far depth difference.");
@@ -157,8 +160,8 @@ namespace Aevareth.Tests.EditMode
                             if (form == 0) { firstNear = nearContact; firstFar = farContact; }
                             Assert.That(Vector2.Distance(nearContact, firstNear), Is.LessThan(.2f), label + " near contact stays fixed across growth.");
                             Assert.That(Vector2.Distance(farContact, firstFar), Is.LessThan(.2f), label + " far contact stays fixed across growth.");
-                            Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.27f).Within(.015f), label);
-                            Assert.That(farContact.x / content.rect.width, Is.EqualTo(.81f).Within(.015f), label);
+                            Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.30f).Within(.015f), label);
+                            Assert.That(farContact.x / content.rect.width, Is.EqualTo(.72f).Within(.015f), label);
                             float lower = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform).yMax;
                             float upper = Bounds(content, (RectTransform)HealthPanel(content, "Enemy").transform).yMin;
                             Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);

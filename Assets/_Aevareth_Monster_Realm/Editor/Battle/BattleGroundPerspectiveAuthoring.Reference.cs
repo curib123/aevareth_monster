@@ -13,6 +13,8 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
+        public const float NearDepthScale = 1.2f, FarDepthScale = .66f;
+
         [MenuItem("Tools/Aevareth/Battle/Apply Reference Composition Defaults")]
         public static void AuthorReferenceComposition()
         {
@@ -28,17 +30,20 @@ namespace Aevareth.Editor
                 Undo.RecordObject(stage, "Apply reference battle composition");
                 data.FindProperty("_referenceComposition").boolValue = true;
                 data.FindProperty("_referenceBattlefieldAspect").floatValue = 1.1f;
-                data.FindProperty("_referencePlayerContact").vector2Value = new Vector2(.27f, .15f);
-                data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.81f, .43f);
+                // 2.5D depth: the near companion stands low in the left foreground and the opponent farther back
+                // toward the horizon, inset from the right edge so evolved silhouettes keep their space.
+                data.FindProperty("_referencePlayerContact").vector2Value = new Vector2(.30f, .10f);
+                data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.72f, .60f);
                 data.FindProperty("_referenceGroundClearance").floatValue = 72f;
                 data.FindProperty("_referenceSizeSoftLimit").floatValue = .95f;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
                 data.FindProperty("_referenceShadowOpacity").floatValue = 2.2f;
                 data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.04f, -.04f);
                 data.FindProperty("_referenceEnemyShadowOffset").vector2Value = new Vector2(.02f, -.025f);
-                data.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f) * 3f;
-                data.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f;
-                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f;
+                // Near companions are 20% larger and distant opponents 34% smaller than the previous framing.
+                data.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f) * 3f * NearDepthScale;
+                data.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f * FarDepthScale;
+                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f * FarDepthScale;
                 bool missingSizeLimit = !before.Contains("  _referenceSizeSoftLimit:");
                 if (!data.ApplyModifiedProperties() && !missingSizeLimit) { Debug.Log("Reference battle composition defaults already saved."); return; }
                 EditorSceneManager.MarkSceneDirty(scene);
