@@ -195,11 +195,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetMonsterExperience(captured.Id), Is.Zero);
         }
 
-        [TestCase(NodeTrigger.Wild,82,157,10)]
-        [TestCase(NodeTrigger.Trainer,123,227,18)]
-        [TestCase(NodeTrigger.Boss,205,366,30)]
-        public void EveryVictoryAwardsDifficultyAdjustedExperienceAndRepeatIncomeWithoutRepeatingFirstReward(NodeTrigger trigger,int firstExperience,int totalExperience,int repeatCoins)
+        [TestCase(NodeTrigger.Wild,82,157)]
+        [TestCase(NodeTrigger.Trainer,123,227)]
+        [TestCase(NodeTrigger.Boss,205,366)]
+        public void EveryVictoryAwardsDifficultyAdjustedExperienceAndRepeatIncomeWithoutRepeatingFirstReward(NodeTrigger trigger,int firstExperience,int totalExperience)
         {
+            // Repeat income is tuned in one balance asset (docs/economy-balance.md), so this test follows it instead of copying the numbers.
+            var balance=GameBalance.Current;
+            int repeatCoins=trigger==NodeTrigger.Wild?balance.RepeatWildCoins:trigger==NodeTrigger.Trainer?balance.RepeatTrainerCoins:balance.RepeatBossCoins;
             MonsterDefinition starter = Monster("leafkit");
             MapDefinition map = Map(Monster("aquafin"), 5, trigger);
             var session = new WorldSession(_savePath);

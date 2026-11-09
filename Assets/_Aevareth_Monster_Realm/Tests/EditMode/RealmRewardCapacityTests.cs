@@ -201,12 +201,26 @@ public void WildAcquisitionUsesConfiguredOwnedLevelOrLegacyEncounterLevel(int co
         }
         [Test] public void StoryBundleOverflowsIndependentlyAndNeverPartiallyBlocksCompletion()
         {
+            // One stack is full and the other has room for exactly one: each reward is handled on its own and completion is never blocked.
+            int cap=GameBalance.Current.MaxItemStack;
+            Load("[{\"itemId\":\"empower-tonic\",\"count\":"+cap+"},{\"itemId\":\"weakening-vial\",\"count\":"+(cap-1)+"}]");
+            _map.Nodes[0].Trigger=NodeTrigger.None;_map.Nodes[0].RewardCoins=0;_map.Nodes[0].GrantedStoryFlag="lanterns-beacon-restored";
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True,_world.LastError);
+            Assert.That(_world.Progress.GetItemCount(ItemIds.EmpowerTonic),Is.EqualTo(cap));Assert.That(_world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(cap));
+            Assert.That(_world.Progress.Coins,Is.EqualTo(130),"The full stack pays its 30-coin price; the stack with room just takes the item.");
+            Assert.That(_world.Progress.HasStoryFlag("lanterns-beacon-restored"),Is.True);
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True);Assert.That(new WorldSession(_path).Progress.Coins,Is.EqualTo(130));
+        }
+        [Test] public void StacksAboveTheBagLimitFromOlderSavesStayIntactAndEachRewardBecomesCoins()
+        {
+            // Saves from before the bag limit may hold far more than it allows: they are kept, never trimmed, and cannot grow.
             Load("[{\"itemId\":\"empower-tonic\",\"count\":2147483647},{\"itemId\":\"weakening-vial\",\"count\":2147483646}]");
             _map.Nodes[0].Trigger=NodeTrigger.None;_map.Nodes[0].RewardCoins=0;_map.Nodes[0].GrantedStoryFlag="lanterns-beacon-restored";
             Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True,_world.LastError);
-            Assert.That(_world.Progress.GetItemCount(ItemIds.EmpowerTonic),Is.EqualTo(int.MaxValue));Assert.That(_world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(int.MaxValue));
-            Assert.That(_world.Progress.Coins,Is.EqualTo(130));Assert.That(_world.Progress.HasStoryFlag("lanterns-beacon-restored"),Is.True);
-            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True);Assert.That(new WorldSession(_path).Progress.Coins,Is.EqualTo(130));
+            Assert.That(_world.Progress.GetItemCount(ItemIds.EmpowerTonic),Is.EqualTo(int.MaxValue));Assert.That(_world.Progress.GetItemCount(ItemIds.WeakeningVial),Is.EqualTo(int.MaxValue-1));
+            Assert.That(_world.Progress.Coins,Is.EqualTo(160),"One tonic and one vial, 30 coins each, are paid as coins independently.");
+            Assert.That(_world.Progress.HasStoryFlag("lanterns-beacon-restored"),Is.True);
+            Assert.That(_world.CompleteNode(_map,_map.Nodes[0]),Is.True);Assert.That(new WorldSession(_path).Progress.Coins,Is.EqualTo(160));
         }
         [Test] public void FullWalletAndPrismStackStillAllowGuardianCompletion()
         {
