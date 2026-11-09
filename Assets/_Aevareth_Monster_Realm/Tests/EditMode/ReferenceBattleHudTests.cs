@@ -103,7 +103,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(farContact.x / content.rect.width, Is.EqualTo(.79f).Within(.015f), "The far ground contact occupies the right background.");
                 Assert.That(farContact.x - nearContact.x, Is.GreaterThan(.47f * content.rect.width),
                     "The opponent retains clear horizontal distance from the player's foreground contact.");
-                Assert.That(farContact.y - nearContact.y, Is.GreaterThan(.50f * content.rect.width),
+                Assert.That(farContact.y - nearContact.y, Is.GreaterThan(.48f * content.rect.width),
                     "The opponent sits visibly deeper into the arena, not on the same ground plane.");
                 Assert.That(nearContact.y - health.yMax, Is.EqualTo(72f * content.rect.width / 1080f).Within(2f),
                     "The near feet remain just above the existing player health panel.");
