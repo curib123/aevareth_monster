@@ -145,8 +145,9 @@ namespace Aevareth.UI
             float y = _pointsDown ? max.y + _gap + _bobAmplitude : min.y - _gap - _bobAmplitude;
 
             _anchor.anchorMin = _anchor.anchorMax = _root.pivot;
-            _anchor.pivot = new Vector2(.5f, _pointsDown ? 0f : 1f);
-            // Authored artwork points down. Below the target the whole arrow is flipped to point up.
+            // The pivot is always the arrow tip. Authored artwork points down; below the target the whole arrow is
+            // flipped about its tip, so the tip stays next to the control and the body extends away from it.
+            _anchor.pivot = new Vector2(.5f, 0f);
             _anchor.localRotation = Quaternion.Euler(0f, 0f, _pointsDown ? 0f : 180f);
             _anchor.anchoredPosition = new Vector2(x, y);
         }

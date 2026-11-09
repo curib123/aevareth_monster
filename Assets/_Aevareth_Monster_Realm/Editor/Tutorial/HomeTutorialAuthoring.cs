@@ -197,7 +197,7 @@ namespace Aevareth.Editor
                 Say(TutorialContext.CodexDetail,
                     "The overview introduces a monster, its element and its story. Its stats and skills have their own tabs, and the forms row shows each evolution stage."),
                 Point(TutorialContext.CodexDetail, new[] { "codex.detailBack" }, TutorialContext.Codex, optional: true),
-                Point(TutorialContext.Codex, new[] { "codex.close" }, TutorialContext.Home)
+                Point(TutorialContext.Codex, new[] { "codex.home" }, TutorialContext.Home)
             } },
             new TutorialStepDefinition { Id = "inventory", Beats = new[]
             {
@@ -373,7 +373,8 @@ namespace Aevareth.Editor
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Hub Header/Celestial Inventory Bag", "home.bag");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Hub Header/Celestial Shop Button", "home.shop");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/ExploreButton", "home.continue");
-                changed |= AddTargetAt(canvas, "Monster Codex Screen/Codex Portrait/Codex Library/CodexCloseButton", "codex.close");
+                // The Codex leaves through its own dock: the Home destination (the old close button is retired in the Gilded UI).
+                changed |= AddTargetAt(canvas, "Monster Codex Screen/Codex Portrait/Codex Library/Celestial Codex Navigation/Codex HomeButton", "codex.home");
                 changed |= AddTargetAt(canvas, "Monster Codex Screen/Codex Portrait/Codex Details/CodexDetailBack", "codex.detailBack");
                 changed |= AddTargetAt(canvas, "Monster Codex Screen/Codex Portrait/Codex Details/CodexBackArtButton", "codex.detailBack");
 

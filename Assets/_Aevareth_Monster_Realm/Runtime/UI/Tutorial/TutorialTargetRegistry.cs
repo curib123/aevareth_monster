@@ -40,6 +40,27 @@ namespace Aevareth.UI
             if (!string.IsNullOrEmpty(id) && Resolvers.TryGetValue(id, out var current) && current == resolver) Resolvers.Remove(id);
         }
 
+        private static readonly Vector3[] Corners = new Vector3[4];
+
+        /// <summary>True when the rect's centre is inside the screen and inside any scroll mask that clips it.</summary>
+        public static bool IsOnScreen(RectTransform rect)
+        {
+            if (rect == null) return false;
+            var canvas = rect.GetComponentInParent<Canvas>();
+            if (canvas != null) canvas = canvas.rootCanvas;
+            Camera camera = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            rect.GetWorldCorners(Corners);
+            Vector2 centre = RectTransformUtility.WorldToScreenPoint(camera, (Corners[0] + Corners[2]) * .5f);
+            if (centre.x < 0f || centre.y < 0f || centre.x > Screen.width || centre.y > Screen.height) return false;
+            var clip = rect.GetComponentInParent<RectMask2D>();
+            if (clip != null && !Contains(clip.rectTransform, centre, camera)) return false;
+            var mask = rect.GetComponentInParent<Mask>();
+            return mask == null || !mask.isActiveAndEnabled || Contains(mask.rectTransform, centre, camera);
+        }
+
+        private static bool Contains(RectTransform area, Vector2 screenPoint, Camera camera) =>
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screenPoint, camera, out var local) && area.rect.Contains(local);
+
         public static bool TryResolve(IReadOnlyList<string> ids, out RectTransform rect, out Button button)
         {
             rect = null; button = null;
@@ -50,12 +71,12 @@ namespace Aevareth.UI
                 if (string.IsNullOrEmpty(id)) continue;
                 if (Targets.TryGetValue(id, out var list))
                     for (int t = 0; t < list.Count; t++)
-                        if (list[t] != null && list[t].IsAvailable) { rect = list[t].Rect; button = list[t].Button; return true; }
+                        if (list[t] != null && list[t].IsAvailable && IsOnScreen(list[t].Rect)) { rect = list[t].Rect; button = list[t].Button; return true; }
                 if (Resolvers.TryGetValue(id, out var resolve))
                 {
                     var dynamic = resolve();
                     if (dynamic != null && dynamic.isActiveAndEnabled && dynamic.IsInteractable() &&
-                        dynamic.transform is RectTransform dynamicRect && dynamicRect.rect.width >= 1f)
+                        dynamic.transform is RectTransform dynamicRect && dynamicRect.rect.width >= 1f && IsOnScreen(dynamicRect))
                     { rect = dynamicRect; button = dynamic; return true; }
                 }
             }

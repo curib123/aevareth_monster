@@ -398,10 +398,12 @@ namespace Aevareth.UI
             if (_codex == null || !_codex.IsOpen || _codex.IsDetailOpen) return null;
             string wanted = _home != null && _home.ActiveMonster != null ? "CodexEntry_" + _home.ActiveMonster.Id : null;
             _codex.GetComponentsInChildren(false, _cards);
+            // Prefer the companion's own entry; otherwise the first entry that is actually on screen in the list.
             Button first = null;
             foreach (var card in _cards)
             {
-                if (card == null || !card.gameObject.activeInHierarchy || card.Button == null) continue;
+                if (card == null || !card.gameObject.activeInHierarchy || card.Button == null ||
+                    !TutorialTargetRegistry.IsOnScreen((RectTransform)card.transform)) continue;
                 if (wanted != null && card.name == wanted) return card.Button;
                 if (first == null) first = card.Button;
             }

@@ -161,7 +161,7 @@ MonoBehaviour:
       Context: 2
       Lines: []
       TargetIds:
-      - codex.close
+      - codex.home
       ExpectContext: 1
       Expect: 0
       Optional: 0

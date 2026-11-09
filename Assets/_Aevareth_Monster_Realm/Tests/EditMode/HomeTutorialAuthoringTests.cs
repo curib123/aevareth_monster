@@ -80,7 +80,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(PrefabUtility.IsPartOfPrefabInstance(((TutorialArrowPresenter)fields.FindProperty("_arrow").objectReferenceValue).gameObject), Is.True,
                 "The arrow is the saved prefab, not a runtime copy.");
 
-            string[] expected = { "home.sleep", "home.codex", "home.bag", "home.shop", "home.continue", "codex.close", "codex.detailBack" };
+            string[] expected = { "home.sleep", "home.codex", "home.bag", "home.shop", "home.continue", "codex.home", "codex.detailBack" };
             var authored = roots.SelectMany(root => root.GetComponentsInChildren<TutorialTarget>(true)).ToArray();
             foreach (string id in expected) Assert.That(authored.Any(target => target.Id == id), Is.True, id);
             foreach (var target in authored) Assert.That(target.GetComponent<Button>(), Is.Not.Null, target.name + " must be a real existing button.");
