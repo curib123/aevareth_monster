@@ -5,8 +5,9 @@ android {
     compileSdk getProperty("unity.compileSdkVersion") as int
 
     compileOptions {
-        sourceCompatibility JavaVersion.valueOf(getProperty("unity.javaCompatibilityVersion"))
-        targetCompatibility JavaVersion.valueOf(getProperty("unity.javaCompatibilityVersion"))
+        // Unity's generated gradle.properties spells this key "Compatability".
+        sourceCompatibility JavaVersion.valueOf(getProperty("unity.javaCompatabilityVersion"))
+        targetCompatibility JavaVersion.valueOf(getProperty("unity.javaCompatabilityVersion"))
     }
 
     defaultConfig {
