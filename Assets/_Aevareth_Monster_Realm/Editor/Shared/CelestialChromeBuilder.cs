@@ -136,9 +136,7 @@ namespace Aevareth.Editor
                     if (button == null || label == null || icon == null || icon.sprite == null || !icon.preserveAspect)
                         throw new System.InvalidOperationException("The Home sleep icon is incomplete.");
                     var rect = (RectTransform)button.transform;
-                    rect.sizeDelta = new Vector2(rect.sizeDelta.x, 136f);
-                    CommerceUi.Region(icon.rectTransform, .08f, .25f, .92f, .98f);
-                    CommerceUi.Region(label.rectTransform, .04f, .03f, .96f, .24f);
+                    HomeSleepControlAuthoring.ApplyControlGeometry(button, label, icon);
                 }
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("Could not save " + path);
@@ -275,14 +273,10 @@ namespace Aevareth.Editor
                 throw new System.InvalidOperationException("The Home sleep control is incomplete.");
             var icon = button.transform.Find("Sleep Icon")?.GetComponent<Image>();
             if (icon == null) icon = CommerceUi.Art("Sleep Icon", button.transform, sprite, .08f, .25f, .92f, .98f);
-            else CommerceUi.Region(icon.rectTransform, .08f, .25f, .92f, .98f);
-            var rect = (RectTransform)button.transform;
-            rect.sizeDelta = new Vector2(rect.sizeDelta.x, 136f);
             icon.sprite = sprite; icon.enabled = true; icon.preserveAspect = true; icon.raycastTarget = true;
             oldGlyph.enabled = false;
-            CommerceUi.Region(label.rectTransform, .04f, .03f, .96f, .24f);
+            HomeSleepControlAuthoring.ApplyControlGeometry(button, label, icon);
             label.color = CommerceUi.Ink;
-            hit.sprite = null; hit.color = Color.clear;
             SetIconFeedback(button, icon);
         }
 
