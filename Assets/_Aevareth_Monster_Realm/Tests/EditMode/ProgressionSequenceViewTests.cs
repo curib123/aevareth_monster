@@ -97,6 +97,25 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_afterPortrait.gameObject.activeSelf,Is.False);
             Assert.That(_flash.color,Is.EqualTo(Color.clear));
         }
+        [Test] public void SkillUnlockAnimatesTheSkillNameAndSettlesWithSkipRestoringIt()
+        {
+            var skills=new GameObject("Skills",typeof(RectTransform),typeof(Text)).GetComponent<Text>();
+            skills.transform.SetParent(_root.transform,false);
+            var serialized=new SerializedObject(_controller);
+            serialized.FindProperty("_skills").objectReferenceValue=skills;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            Preview(receipt,"SkillUnlocked",0f);
+            Assert.That(skills.rectTransform.localScale.x,Is.LessThan(.95f),"The skill name starts small and pops in.");
+            Preview(receipt,"SkillUnlocked",.5f);
+            Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
+            Preview(receipt,"SkillUnlocked",1f);
+            Assert.That(skills.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
+            Call("SkipAnimation");
+            Assert.That(skills.rectTransform.localScale,Is.EqualTo(Vector3.one));
+            Assert.That(_flash.color,Is.EqualTo(Color.clear));
+        }
         [Test] public void ReducedMotionAndReducedFlashKeepTheEvolutionReadableAndStill()
         {
             var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);

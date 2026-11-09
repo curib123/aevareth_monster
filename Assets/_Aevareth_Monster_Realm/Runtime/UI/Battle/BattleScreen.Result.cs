@@ -23,7 +23,7 @@ namespace Aevareth.UI
         [SerializeField] private ProgressionCelebrationGraphic _resultCelebration;
         [SerializeField, Min(.1f)] private float _resultLevelPulseSeconds = .8f;
         private Color _resultPortraitColor, _resultEvolutionColor;
-        private Vector3 _resultPortraitScale, _resultEvolutionScale, _resultLevelScale;
+        private Vector3 _resultPortraitScale, _resultEvolutionScale, _resultLevelScale, _resultCueScale = Vector3.one;
         private bool _resultMotionCaptured;
         [SerializeField] private CommerceUiTheme _resultArtTheme;
         [SerializeField, Range(.1f, 1f)] private float _resultMonsterFit = .9f;
@@ -230,6 +230,7 @@ namespace Aevareth.UI
             if (_resultMonsterArt != null) { _resultPortraitColor = _resultMonsterArt.color; _resultPortraitScale = _resultMonsterArt.rectTransform.localScale; }
             if (_resultEvolutionArt != null) { _resultEvolutionColor = _resultEvolutionArt.color; _resultEvolutionScale = _resultEvolutionArt.rectTransform.localScale; }
             if (_resultCurrentLevel != null) _resultLevelScale = _resultCurrentLevel.rectTransform.localScale;
+            if (_resultProgressionCue != null) _resultCueScale = _resultProgressionCue.rectTransform.localScale;
             _resultMotionCaptured = true;
         }
 
@@ -240,6 +241,7 @@ namespace Aevareth.UI
             if (_resultEvolutionArt != null) { _resultEvolutionArt.color = _resultEvolutionColor; _resultEvolutionArt.rectTransform.localScale = _resultEvolutionScale; _resultEvolutionArt.enabled = false; }
             if (_resultCurrentLevel != null) _resultCurrentLevel.rectTransform.localScale = _resultLevelScale;
             SetText(_resultProgressionCue, string.Empty);
+            if (_resultProgressionCue != null) _resultProgressionCue.rectTransform.localScale = _resultCueScale;
             if (_resultCelebration != null) _resultCelebration.gameObject.SetActive(false);
             _resultMotionCaptured = false;
         }
@@ -267,9 +269,12 @@ namespace Aevareth.UI
                 phase == ProgressionPhase.Evolution ? "EVOLVING" :
                 phase == ProgressionPhase.EvolutionComplete ? "EVOLUTION COMPLETE!" :
                 phase == ProgressionPhase.SkillUnlocked ? "NEW SKILL: " + _progressionController.DisplayedSkills : string.Empty);
+            if (_resultProgressionCue != null)
+                _resultProgressionCue.rectTransform.localScale = _resultCueScale *
+                    (string.IsNullOrEmpty(_resultProgressionCue.text) ? 1f : _progressionController.CuePop);
             if (_resultCelebration != null)
             {
-                bool celebrating = phase == ProgressionPhase.LevelUp || phase == ProgressionPhase.Evolution;
+                bool celebrating = phase == ProgressionPhase.LevelUp || phase == ProgressionPhase.SkillUnlocked || phase == ProgressionPhase.Evolution;
                 _resultCelebration.gameObject.SetActive(celebrating);
                 if (celebrating) _resultCelebration.SetFrame(_progressionController.DisplayedElement,
                     _progressionController.CelebrationProgress, phase == ProgressionPhase.Evolution, _progressionController.ReducedMotion);
