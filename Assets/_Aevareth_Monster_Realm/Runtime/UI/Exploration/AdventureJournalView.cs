@@ -58,7 +58,7 @@ namespace Aevareth.UI
 #endif
             if(_panel==null)throw new InvalidOperationException("Journal requires its editor-authored hierarchy.");
             _panel.Open("Journey Journal",_theme,()=>{RememberNavigation();closed?.Invoke();});
-            _objective.text=Brief(_session.GetQuestObjective());
+            _objective.text=StoryChronicle.Recap(_session.Progress);
             _tabs[0].onClick.RemoveAllListeners();_tabs[0].onClick.AddListener(ShowStory);
             _tabs[1].onClick.RemoveAllListeners();_tabs[1].onClick.AddListener(ShowSideQuests);
             _tabs[2].onClick.RemoveAllListeners();_tabs[2].onClick.AddListener(()=>SwitchTab(2));
@@ -114,14 +114,6 @@ namespace Aevareth.UI
             button.onClick.RemoveAllListeners();if(action!=null)button.onClick.AddListener(()=>action());
             CommerceUi.Region((RectTransform)button.transform,left,bottom,right,top);button.gameObject.SetActive(true);return button;
         }
-        private static string Brief(string value)
-        {
-            if(string.IsNullOrEmpty(value))return string.Empty;
-            int end=value.IndexOfAny(new[]{'\n','.'});
-            if(end>=0&&end<140)return value.Substring(0,end+(value[end]=='.'?1:0));
-            if(value.Length<=140)return value;
-            int space=value.LastIndexOf(' ',135);return value.Substring(0,space>0?space:135)+"\u2026";
-        }
         private void ShowStory()=>SwitchTab(0);
         private void ShowSideQuests()=>SwitchTab(1);
         private void RememberNavigation()
@@ -164,17 +156,39 @@ namespace Aevareth.UI
             if(_challenges)BuildChallenges(ref index);else
             {
                 string worldId = _session.Progress.CurrentMapId;
+                // The Journal is a record, not a task list: it tells only what has already happened, as a short storybook.
+                if(!_sideQuests)
+                {
+                    var pages=StoryChronicle.Entries(_session.Progress);
+                    var heading=Row("Journal Story Heading",index++,1);float headingTop=18;
+                    RowText("Story Heading Text",heading,StoryChronicle.Heading,ref headingTop,46,true);
+                    if(pages.Count==0)RowText("Story Empty Text",heading,StoryChronicle.EmptyText,ref headingTop,38);
+                    FinishRow(heading,headingTop+10);
+                    for(int page=0;page<pages.Count;page++)
+                    {
+                        var entry=Row("JournalStory_"+page,index++,1);float entryTop=18;
+                        RowText("Story Page Title",entry,pages[page].Title,ref entryTop,42,true);
+                        RowText("Story Page Text",entry,pages[page].Text,ref entryTop,38);
+                        FinishRow(entry,entryTop+10);
+                    }
+                }
+                bool tales=false;
                 foreach(var quest in _catalog.Quests)
                 {
                     if(quest==null||!string.IsNullOrEmpty(quest.MapId)&&quest.MapId!=worldId||quest.Optional!=_sideQuests)continue;
-                    int completed=0;AdventureActivity next=null;
-                    foreach(var id in quest.ActivityIds){if(_session.IsAdventureComplete(id))completed++;else if(next==null)next=_catalog.FindActivity(id);}
+                    int completed=0;
+                    foreach(var id in quest.ActivityIds)if(_session.IsAdventureComplete(id))completed++;
+                    if(completed==0)continue;   // nothing done yet, nothing to tell
+                    if(!tales&&!_sideQuests)
+                    {
+                        tales=true;var tellings=Row("Journal Tales Heading",index++,1);float tellingsTop=18;
+                        RowText("Tales Heading Text",tellings,"Tales you have followed",ref tellingsTop,40,true);FinishRow(tellings,tellingsTop+10);
+                    }
                     var face=Row("JournalQuest_"+quest.Id,index++,1);float top=18;
                     RowText("Quest Title",face,quest.Title,ref top,42,true);
-                    RowText("Quest Saved Progress",face,(quest.Optional?"Optional":"Story")+" \u00b7 "+completed+" / "+quest.ActivityIds.Length+" complete",ref top,34);
-                    RowText("Quest Summary",face,next!=null?"Next: "+next.Title:"Quest complete",ref top,38);
+                    RowText("Quest Saved Progress",face,completed>=quest.ActivityIds.Length?"A finished tale":"A tale in progress \u00b7 "+completed+(completed==1?" step":" steps")+" done",ref top,34);
                     string questId=quest.Id;
-                    var action=CloneButton("JournalEvidence_"+quest.Id,face,"View quest",_theme,0,0,1,1,()=>ShowEvidence(questId),false,42);
+                    var action=CloneButton("JournalEvidence_"+quest.Id,face,"Read this tale",_theme,0,0,1,1,()=>ShowEvidence(questId),false,42);
                     PlaceRow((RectTransform)action.transform,top,144);top+=162;FinishRow(face,top);
                 }
                 if(_sideQuests&&_map!=null&&_guide!=null)
@@ -196,7 +210,7 @@ namespace Aevareth.UI
             if(index==0)
             {
                 var empty=Row("Journal Empty",0,1);float top=18;
-                RowText("No Current Quests",empty,_sideQuests?"No side quests in this realm.":"No story quests in this realm.",ref top,38);FinishRow(empty,top+18);
+                RowText("No Current Quests",empty,_sideQuests?"Nothing here yet. Help the people you meet on the road, and their tales will be kept here.":"No tales have been told in this realm yet.",ref top,38);FinishRow(empty,top+18);
             }
             _list.sizeDelta=new Vector2(0,Mathf.Max(1,_rowTop));_panel.Ready();
             Canvas.ForceUpdateCanvases();_entries.StopMovement();_entries.verticalNormalizedPosition=_tabScroll[TabIndex];
@@ -228,13 +242,12 @@ namespace Aevareth.UI
                 _tabScroll[TabIndex]=_questScrollPosition;
             }
             _evidenceQuestId=quest.Id;CommerceUi.Clear(_list);float top=0;
-            var back=CloneButton("Journal Evidence Back",_list,"Back to quests",_theme,0,0,1,1,_panel.Back,false,42);
+            var back=CloneButton("Journal Evidence Back",_list,"Back to tales",_theme,0,0,1,1,_panel.Back,false,42);
             CommerceUi.GridCell((RectTransform)back.transform,0,1,990,144,16);top=160;
             var summary=CloneSurface("Journal Quest Details",_list,_theme).rectTransform;
             CommerceUi.GridCell(summary,0,1,990,1,16);summary.anchoredPosition=new Vector2(0,-top);float summaryTop=18;
             RowText("Full Quest Title",summary,quest.Title,ref summaryTop,42,true);
             RowText("Full Quest Summary",summary,quest.Summary,ref summaryTop,40);
-            RowText("Full Current Objective",summary,_session.GetQuestObjective(),ref summaryTop,38);
             summary.sizeDelta=new Vector2(0,summaryTop+18);top+=summaryTop+34;
             int count=0;
             foreach(var id in quest.ActivityIds)
@@ -244,8 +257,8 @@ namespace Aevareth.UI
                 var activity=_catalog.FindActivity(id);if(activity==null)continue;
                 AdventureChoice chosen=null;
                 foreach(var choice in activity.Choices)if(choice!=null&&_session.Progress.HasStoryFlag(AdventureFlags.Choice(activity.Id,choice.Id))){chosen=choice;break;}
-                string response=chosen!=null?chosen.Response:"Completed. This save has no recorded dialogue choice.";
-                string caption=chosen!=null?chosen.Caption:"Saved discovery";
+                string response=chosen!=null?chosen.Response:"You finished this part of the tale, but the words from it were not kept.";
+                string caption=chosen!=null?chosen.Caption:"A discovery you made";
                 var rect=CloneSurface("JournalEvidenceEntry_"+activity.Id,_list,_theme).rectTransform;CommerceUi.GridCell(rect,0,1,990,260,16);rect.anchoredPosition=new Vector2(0,-top);
                 float entryTop=18;
                 RowText("Evidence Activity Title",rect,activity.Title,ref entryTop,42,true);
@@ -256,7 +269,7 @@ namespace Aevareth.UI
             }
             if(count==0)
             {
-                var empty=CloneText("No Saved Evidence",_list,"No evidence has been recorded for this quest yet. Completed discoveries and chosen dialogue will appear here.",_theme,0,0,1,1,38);
+                var empty=CloneText("No Saved Evidence",_list,"Nothing has been written down for this tale yet. What you discover and decide will be kept here.",_theme,0,0,1,1,38);
                 CommerceUi.GridCell(empty.rectTransform,0,1,990,230,16);empty.rectTransform.anchoredPosition=new Vector2(0,-top);top+=246;
             }
             _list.sizeDelta=new Vector2(0,Mathf.Max(1,top));SetStatus(string.Empty);
