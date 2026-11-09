@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>Home presentation preferences and help; never reads or changes journey saves.</summary>
+    /// <summary>Home preferences, help and portable journey backups. Existing autosave remains independent.</summary>
     [ExecuteAlways, DisallowMultipleComponent]
     public sealed class AevarethSettingsPanel : MonoBehaviour, ICancelHandler
     {
@@ -25,6 +25,9 @@ namespace Aevareth.UI
         [SerializeField] private Button _helpBack;
         [SerializeField] private Button _close;
         [SerializeField] private Button _returnTitle;
+        [SerializeField] private Button _exportSave;
+        [SerializeField] private Button _importSave;
+        private string _pendingSaveImport;
         [SerializeField] private Toggle _mute;
         [SerializeField] private Toggle _motion;
         [SerializeField] private Toggle _flash;
@@ -143,6 +146,8 @@ namespace Aevareth.UI
             if (!IsOpen) return;
             IsOpen = false;
             _showingHelp = false;
+            _pendingSaveImport = null;
+            UpdateSaveButtons();
             if (_home != null) _home.RefreshPresentationModalState();
             RefreshLaunch();
             // Home controls are restored first, so the modal can validate its previous focus.
@@ -160,6 +165,7 @@ namespace Aevareth.UI
                 BackToSettings();
                 if (_audio != null) _audio.Play("ui_cancel");
             }
+            else if (_pendingSaveImport != null) { _pendingSaveImport = null; UpdateSaveButtons(); RefreshPreferences(); }
             else Close();
         }
 
@@ -189,6 +195,8 @@ namespace Aevareth.UI
             _eyebrow.text = _showingHelp ? "FIELD GUIDE" : "PREFERENCES";
             AevarethUiSkin.ApplyStatusLabel(_eyebrow, _showingHelp ? "nav_journal" : "nav_settings", _theme);
             if (_showingHelp) SetNavigation(_helpBack, _close);
+            else if (_returnTitle != null && _exportSave != null && _importSave != null)
+                SetNavigation(_mute,_volume,_motion,_flash,_exportSave,_importSave,_help,_returnTitle,_close);
             else if(_returnTitle!=null)SetNavigation(_mute,_volume,_motion,_flash,_help,_returnTitle,_close);
             else SetNavigation(_mute, _volume, _motion, _flash, _help, _close);
         }
@@ -266,6 +274,83 @@ namespace Aevareth.UI
             if(!IsOpen||_home==null)return;
             Close();_home.ReturnToTitle();
         }
+        private void ExportJourney()
+        {
+            if (!IsOpen || _pendingSaveImport != null) return;
+            SaveFilePicker.Instance.Export(error =>
+            {
+                if (this == null || !IsOpen) return;
+                if (_profileSummary != null) _profileSummary.text =
+                    string.IsNullOrEmpty(error) ? "Save exported successfully." : "Export failed: " + error;
+            });
+        }
+
+        private void ImportJourney()
+        {
+            if (!IsOpen) return;
+            if (_pendingSaveImport != null)
+            {
+                _pendingSaveImport = null;
+                UpdateSaveButtons();
+                RefreshPreferences();
+                return;
+            }
+            SaveFilePicker.Instance.Import((path, error) =>
+            {
+                if (this == null || !IsOpen) return;
+                if (!string.IsNullOrEmpty(error) || string.IsNullOrEmpty(path))
+                {
+                    if (_profileSummary != null && !string.IsNullOrEmpty(error))
+                        _profileSummary.text = "Import canceled or failed: " + error;
+                    return;
+                }
+                if (!PortableJourneySaves.TryReadPreview(path, out string timestamp, out error))
+                {
+                    if (_profileSummary != null) _profileSummary.text = "Invalid save: " + error;
+                    return;
+                }
+                _pendingSaveImport = path;
+                UpdateSaveButtons();
+                if (_profileSummary != null)
+                    _profileSummary.text = "Restore this saved adventure (" + timestamp + ")? Current progress will be backed up.";
+            });
+        }
+
+        private void ConfirmImport()
+        {
+            if (!IsOpen || _pendingSaveImport == null) return;
+            string selected = _pendingSaveImport;
+            _pendingSaveImport = null;
+            UpdateSaveButtons();
+            if (!PortableJourneySaves.TryImport(selected, out var error))
+            {
+                if (_profileSummary != null) _profileSummary.text = "Import failed: " + error;
+                return;
+            }
+            Close();
+            _home.ReturnToTitle();
+        }
+
+        private void UpdateSaveButtons()
+        {
+            if (_exportSave != null)
+            {
+                var label = _exportSave.GetComponentInChildren<Text>(true);
+                if (label != null) label.text = _pendingSaveImport == null ? "EXPORT SAVE" : "CONFIRM RESTORE";
+            }
+            if (_importSave != null)
+            {
+                var label = _importSave.GetComponentInChildren<Text>(true);
+                if (label != null) label.text = _pendingSaveImport == null ? "IMPORT SAVE" : "CANCEL";
+            }
+        }
+
+        private void ExportOrConfirm()
+        {
+            if (_pendingSaveImport != null) ConfirmImport();
+            else ExportJourney();
+        }
+
         private void Bind()
         {
             Unbind();
@@ -273,6 +358,8 @@ namespace Aevareth.UI
             if (_close != null) _close.onClick.AddListener(Close);
             if (_returnTitle != null) _returnTitle.onClick.AddListener(ReturnToTitle);
             if (_help != null) _help.onClick.AddListener(OpenHelp);
+            if (_exportSave != null) _exportSave.onClick.AddListener(ExportOrConfirm);
+            if (_importSave != null) _importSave.onClick.AddListener(ImportJourney);
             if (_helpBack != null) _helpBack.onClick.AddListener(BackToSettings);
             if (_mute != null) _mute.onValueChanged.AddListener(SetMuted);
             if (_motion != null) _motion.onValueChanged.AddListener(SetMotion);
@@ -286,6 +373,8 @@ namespace Aevareth.UI
             if (_close != null) _close.onClick.RemoveListener(Close);
             if (_returnTitle != null) _returnTitle.onClick.RemoveListener(ReturnToTitle);
             if (_help != null) _help.onClick.RemoveListener(OpenHelp);
+            if (_exportSave != null) _exportSave.onClick.RemoveListener(ExportOrConfirm);
+            if (_importSave != null) _importSave.onClick.RemoveListener(ImportJourney);
             if (_helpBack != null) _helpBack.onClick.RemoveListener(BackToSettings);
             if (_mute != null) _mute.onValueChanged.RemoveListener(SetMuted);
             if (_motion != null) _motion.onValueChanged.RemoveListener(SetMotion);
@@ -316,6 +405,8 @@ namespace Aevareth.UI
             _helpBack = FindAuthored<Button>("SettingsHelpBackButton");
             _close = FindAuthored<Button>("SettingsCloseButton");
             _returnTitle = FindAuthored<Button>("SettingsReturnToTitleButton");
+            _exportSave = FindAuthored<Button>("SettingsExportSaveButton");
+            _importSave = FindAuthored<Button>("SettingsImportSaveButton");
             _mute = FindAuthored<Toggle>("Mute Sound");
             _motion = FindAuthored<Toggle>("Reduce Motion");
             _flash = FindAuthored<Toggle>("Reduce Flashes");
@@ -396,14 +487,16 @@ namespace Aevareth.UI
             _volume = MakeSlider(_settingsPage.transform);
             _motion = MakeToggle("Reduce Motion", _settingsPage.transform, "Reduce motion", 0.40f, 0.49f);
             _flash = MakeToggle("Reduce Flashes", _settingsPage.transform, "Reduced UI flashes", 0.27f, 0.36f);
-            Label("Flash Scope", _settingsPage.transform, "UI celebrations and battle hit tint.",
-                CaptionSize, MutedColor, 0.10f, 0.235f, 0.90f, 0.265f);
-            _help = MakeButton("SettingsHelpButton", _settingsPage.transform, "HOW TO PLAY", 0.08f, 0.13f, 0.92f, 0.22f, false);
+            _exportSave = MakeButton("SettingsExportSaveButton", _settingsPage.transform,
+                "EXPORT SAVE", 0.08f, 0.19f, 0.49f, 0.26f, false);
+            _importSave = MakeButton("SettingsImportSaveButton", _settingsPage.transform,
+                "IMPORT SAVE", 0.51f, 0.19f, 0.92f, 0.26f, false);
+            _help = MakeButton("SettingsHelpButton", _settingsPage.transform, "HOW TO PLAY", 0.08f, 0.105f, 0.92f, 0.18f, false);
             bool gilded=_home.GetComponent<GildedLayout>()!=null;
             if(gilded)
             {
-                ((RectTransform)_help.transform).anchorMax=new Vector2(.49f,.22f);
-                _returnTitle=MakeButton("SettingsReturnToTitleButton",_settingsPage.transform,"TITLE SCREEN",.51f,.13f,.92f,.22f,false);
+                ((RectTransform)_help.transform).anchorMax=new Vector2(.49f,.18f);
+                _returnTitle=MakeButton("SettingsReturnToTitleButton",_settingsPage.transform,"TITLE SCREEN",.51f,.105f,.92f,.18f,false);
             }
             Text helpText = Label("Help Instructions", _helpPage.transform,
                 "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\n" +
@@ -416,7 +509,7 @@ namespace Aevareth.UI
             if(gilded)helpText.text="EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\nAT HOME\nTap a collection card to select it, or its artwork to open monster details. Use Rest at Home or camp for free HP and skill-use recovery. Rest also offers emergency Prism resupply.\n\nIN BATTLE\nChoose an equipped move. Open Prisms to select any elemental Prism for a legal wild monster. Check its chance before using one Prism and your turn. Cancel spends nothing.\n\nMOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.";
             helpText.lineSpacing = 1.05f;
             _helpBack = MakeButton("SettingsHelpBackButton", _helpPage.transform, "BACK TO SETTINGS", 0.08f, 0.13f, 0.92f, 0.22f, false);
-            _close = MakeButton("SettingsCloseButton", panel, "CLOSE", 0.08f, 0.035f, 0.92f, 0.11f, true);
+            _close = MakeButton("SettingsCloseButton", panel, "CLOSE", 0.08f, 0.02f, 0.92f, 0.09f, true);
             _modal = _overlay.gameObject.AddComponent<AevarethModal>();
             _modal.Configure(group, _mute);
             SetPage();
