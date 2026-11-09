@@ -93,7 +93,7 @@ namespace Aevareth.Editor
         private static double Sine(double phase)=>Math.Sin(phase*Math.PI*2);
         private static byte[] Synthesize(BattleSkill skill,int phase)
         {
-            var recipe=SkillVfxRecipes.For(skill);bool ultimate=skill.Role==SkillRole.Ultimate;
+            var recipe=SkillVfxRecipes.For(skill);bool ultimate=false;
             double duration=phase==0?(ultimate?.52:.38):phase==1?.28:phase==2?(ultimate?.58:.38):phase==3?.30:.24;
             int count=(int)(Rate*duration);var samples=new double[count];
             uint random=unchecked((uint)(recipe.Seed+phase*73939));double lowNoise=0,airNoise=0,previous=0,peak=0;

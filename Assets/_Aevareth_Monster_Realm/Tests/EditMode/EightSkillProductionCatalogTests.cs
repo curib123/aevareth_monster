@@ -16,7 +16,7 @@ namespace Aevareth.Tests.EditMode
         private static readonly string[] OriginalEight =
         {
             "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus",
-            "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
+            "grass-root-aegis", "grass-thornbind",
             "grass-seed-lance", "water-pressure-needle"
         };
 
@@ -25,12 +25,12 @@ namespace Aevareth.Tests.EditMode
         {
             Assert.That(BattleSkills.All.Select(skill=>skill.Id),
                 Is.EqualTo(OriginalEight));
-            Assert.That(BattleSkills.All.Count,Is.EqualTo(8));
+            Assert.That(BattleSkills.All.Count,Is.EqualTo(7));
             Assert.That(BattleSkills.All.All(skill=>skill.EnergyCost==0 &&
                 skill.MaxUses>0),Is.True);
             foreach(MapElement element in Elements.All)
             {
-                Assert.That(BattleSkills.NativeLearnset(element).Count,Is.EqualTo(8));
+                Assert.That(BattleSkills.NativeLearnset(element).Count,Is.EqualTo(7));
                 Assert.That(BattleSkills.ForElement(element).Count,Is.EqualTo(4));
             }
             Assert.That(BattleSkills.Find("unknown-move"),Is.Null);
@@ -56,7 +56,7 @@ namespace Aevareth.Tests.EditMode
             var presentation=AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
                 Root+"Data/Adventure/Skills/ElementalSkillPresentations.asset");
             Assert.That(presentation,Is.Not.Null);
-            Assert.That(presentation.Count,Is.EqualTo(8));
+            Assert.That(presentation.Count,Is.EqualTo(7));
             var runes=AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(
                 Root+"Resources/Aevareth/SkillRunes.asset");
             Assert.That(runes,Is.Not.Null);
@@ -78,7 +78,7 @@ namespace Aevareth.Tests.EditMode
                 .Select(Path.GetFileName).ToArray();
             // Staging four Lightning Strike WAV cues must not invalidate the eight
             // production audio sets; each original cast retains five unique clips.
-            Assert.That(soundFiles.Length,Is.GreaterThanOrEqualTo(8*5));
+            Assert.That(soundFiles.Length,Is.GreaterThanOrEqualTo(7*5));
             foreach(string id in OriginalEight)
                 foreach(string phase in new[]{"charge","release","impact","block","recovery"})
                     Assert.That(soundFiles,Does.Contain(id+"-"+phase+".wav"));
@@ -93,10 +93,10 @@ namespace Aevareth.Tests.EditMode
             {
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
                 Assert.That(monster,Is.Not.Null,path);
-                Assert.That(monster.SkillProgression,Has.Length.EqualTo(8),
+                Assert.That(monster.SkillProgression,Has.Length.EqualTo(7),
                     monster.Id+" must not reference retired skills.");
                 Assert.That(monster.SkillProgression,Is.EquivalentTo(OriginalEight));
-                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(8));
+                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(7));
                 if(monster.Element==MapElement.Water)
                     Assert.That(monster.SkillProgression[0],
                         Is.EqualTo("water-pressure-needle"));

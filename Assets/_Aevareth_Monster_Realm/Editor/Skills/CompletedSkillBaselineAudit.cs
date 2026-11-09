@@ -21,7 +21,7 @@ namespace Aevareth.Editor
         {
             "grass-leaf-dart", "electric-lightning-dash",
             "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind", "grass-verdant-surge",
+            "grass-thornbind",
             "grass-seed-lance", "water-pressure-needle"
         };
 

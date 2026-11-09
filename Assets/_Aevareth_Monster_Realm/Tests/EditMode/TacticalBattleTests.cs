@@ -170,12 +170,10 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void LockedAndDuplicateEquipmentIsRejectedAtTheBattleBoundary()
+        public void DuplicateEquipmentIsRejectedAtTheBattleBoundary()
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000, 8);
             MonsterDefinition enemy = Monster(MapElement.Fire, 1000, 1);
-            BattleSkill ultimate = BattleSkills.All.First(skill => skill.UnlockLevel == 40);
-            Assert.Throws<ArgumentException>(() => new BattleState(player, enemy, false, 0, 1, 1, null, null, new[] { ultimate }));
             BattleSkill first = BattleSkills.ForElement(MapElement.Grass)[0];
             Assert.Throws<ArgumentException>(() => new BattleState(player, enemy, false, 0, 1, 1, null, null, new[] { first, first }));
         }

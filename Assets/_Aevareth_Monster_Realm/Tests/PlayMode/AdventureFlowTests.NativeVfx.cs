@@ -16,28 +16,6 @@ namespace Aevareth.Tests.PlayMode
         private static T NativeField<T>(object owner,string field) =>
             (T)owner.GetType().GetField(field,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(owner);
 
-        [UnityTest] public IEnumerator NativeVfxUltimateUsesAStageOnlyCameraAndRestoresWithoutSaving()
-        {
-            yield return OpenWildBattle(MapElement.Grass);
-            var player=SceneComponent<BattleCinematicPlayer>();player.Muted=true;player.ReducedMotion=false;
-            var arena=NativeField<RectTransform>(player,"_arena");
-            Vector3 scale=arena.localScale;Vector2 position=arena.anchoredPosition;
-            string save=File.ReadAllText(WorldPath);float globalTime=Time.timeScale;
-            var caster=FindImage("Player Back Art");var target=FindImage("Enemy Front Art");
-            var cast=player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Fire)[5],caster,target,null,false,30,true);
-            float peak=1;
-            try
-            {
-                while(cast.MoveNext())
-                {peak=Mathf.Max(peak,arena.localScale.x/scale.x);Assert.That(Time.timeScale,Is.EqualTo(globalTime));yield return cast.Current;}
-                Assert.That(peak,Is.GreaterThan(1.03f),"An ultimate needs a stronger bounded push than a normal cast.");
-                Assert.That(peak,Is.LessThanOrEqualTo(1.07f));
-                Assert.That(arena.localScale,Is.EqualTo(scale));Assert.That(arena.anchoredPosition,Is.EqualTo(position));
-                Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(save),"Presentation must never commit combat.");
-            }
-            finally{(cast as System.IDisposable)?.Dispose();player.ResetPresentation();}
-        }
-
         [UnityTest] public IEnumerator NativeVfxAudioUsesThreeReusableIndependentVoicesAndMuteStopsThem()
         {
             yield return OpenWildBattle(MapElement.Grass);

@@ -14,7 +14,6 @@ namespace Aevareth.Tests.EditMode
     public sealed class GrassSkillPlaytestTests
     {
         [TestCase("grass-leaf-dart", 2.6f)]
-        [TestCase("grass-verdant-surge", 4.2f)]
         [TestCase("grass-seed-lance", 3.1f)]
         public void SavedCinematicHasDistinctFramesAudioAndCleanReset(string id, float duration)
         {

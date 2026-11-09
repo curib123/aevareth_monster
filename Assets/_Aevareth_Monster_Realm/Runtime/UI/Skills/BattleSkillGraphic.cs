@@ -182,11 +182,6 @@ namespace Aevareth.UI
             float impactAge = Mathf.Clamp01((_progress - contact) / (1f - contact));
             if (_kind == SkillKind.Ranged)
             {
-                if (_powerPercent >= 300 && !_reducedMotion)
-                {
-                    AddUltimate(vertices, tint, releaseAge, impactAge);
-                    return;
-                }
                 if ((_element == MapElement.Electric || _element == MapElement.Light) && !_reducedMotion)
                 {
                     AddBeam(vertices, tint, releaseAge, impactAge);

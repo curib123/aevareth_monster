@@ -102,8 +102,8 @@ namespace Aevareth.Tests.EditMode
         public void DisabledMoveReportsCooldownWhileRemainingUsesStayAvailable()
         {
             BattleSkill buff = BattleSkills.ForElement(MapElement.Grass)[2];
-            BattleSkill ultimate = BattleSkills.NativeLearnset(MapElement.Grass)[5];
-            BattleState battle = Battle(new[] { buff, ultimate });
+            BattleSkill second = BattleSkills.Find("grass-seed-lance");
+            BattleState battle = Battle(new[] { buff, second });
             battle.TryUseSkill(0);
             battle.TryUseSkill(1);
             Assert.That(battle.PlayerEnergy, Is.Zero);
@@ -142,8 +142,8 @@ namespace Aevareth.Tests.EditMode
             {
                 BattleSkillPanel panel = InScene<BattleSkillPanel>(scene).Single();
                 BattleSkill buff = BattleSkills.ForElement(MapElement.Fire)[2];
-                BattleSkill ultimate = BattleSkills.NativeLearnset(MapElement.Water)[5];
-                BattleState battle = Battle(new[] { buff, ultimate, BattleSkills.ForElement(MapElement.Water)[0], BattleSkills.ForElement(MapElement.Grass)[1] }, MapElement.Fire);
+                BattleSkill second = BattleSkills.Find("grass-seed-lance");
+                BattleState battle = Battle(new[] { buff, second, BattleSkills.ForElement(MapElement.Water)[0], BattleSkills.ForElement(MapElement.Grass)[1] }, MapElement.Fire);
                 battle.TryUseSkill(0);
                 battle.TryUseSkill(1);
                 int hp = battle.PlayerHp, enemyHp = battle.EnemyHp, turn = battle.TurnNumber;

@@ -21,7 +21,6 @@ namespace Aevareth.Editor
         public static void AuthorGrassPlaytest()
         {
             Author();
-            VerdantSurgeAuthoring.Author();
             SeedLanceAuthoring.Author();
         }
 

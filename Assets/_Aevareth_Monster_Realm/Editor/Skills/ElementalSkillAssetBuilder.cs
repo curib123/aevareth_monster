@@ -87,7 +87,7 @@ namespace Aevareth.Editor
                         skill.UnlockLevel >= 40 ? 1.5f : 1.32f;
                     presentation.Configure(skill, graphic, sigil, artwork,
                         clips[0], clips[1], clips[2], duration, clips[3], clips[4]);
-                    bool ultimate = skill.Role == SkillRole.Ultimate;
+                    bool ultimate = false;
                     bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
                     float release = ultimate ? .38f : support ? .32f : skill.Kind == SkillKind.Direct ? .23f : .27f;
                     float contact = ultimate ? .64f : support ? .57f : skill.Kind == SkillKind.Direct ? .50f : .53f;

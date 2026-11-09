@@ -91,7 +91,7 @@ namespace Aevareth.Editor
             var skill=BattleSkills.Find(id);
             bool self=skill.Kind==SkillKind.Buff || skill.Kind==SkillKind.Shield;
             bool direct=skill.Kind==SkillKind.Direct;
-            bool heavy=skill.Role==SkillRole.Ultimate;
+            bool heavy=false;
             bool damaging=skill.DealsDamage;
             float release=owner.ReleaseTime,contact=owner.ContactTime,
                 recover=owner.RecoveryTime;

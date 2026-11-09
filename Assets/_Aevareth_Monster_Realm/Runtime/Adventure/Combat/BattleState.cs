@@ -537,7 +537,7 @@ namespace Aevareth.Adventure
                 else if (skill.Kind == SkillKind.Debuff)
                     score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;
                 else
-                    score = Math.Min(600, Damage(_enemy, _player, skill, false)) + (skill.UnlockLevel >= 40 ? 20 : 0);
+                    score = Math.Min(600, Damage(_enemy, _player, skill, false));
                 int hit=IsDamaging(skill)?Damage(_enemy,_player,skill,false):0;
                 if(hit>=(long)_player.Hp+_player.Shield)score=2000+Math.Min(hit,500);
                 else if(Strategy==EnemyStrategy.Aggressive&&IsDamaging(skill))score+=180;
@@ -572,7 +572,7 @@ namespace Aevareth.Adventure
                 else if (skill.Kind == SkillKind.Debuff)
                     score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;
                 else
-                    score = Math.Min(300, Damage(_enemy, _player, skill, false)) + (skill.UnlockLevel >= 40 ? 40 : 0);
+                    score = Math.Min(300, Damage(_enemy, _player, skill, false));
                 if (score <= bestScore) continue;
                 bestScore = score;
                 best = skill;

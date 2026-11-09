@@ -167,7 +167,7 @@ namespace Aevareth.UI
         {
             if(time>=.30f){Commit(0,0);return;}
             float age=Mathf.Clamp01(time/.30f),alpha=Envelope(_recipe.ChargeEnvelope,age,Mathf.Sin(age*Mathf.PI)*.72f);
-            int count=reduced?6:_recipe.Role==SkillRole.Ultimate?36:24;
+            int count=reduced?6:24;
             for(int i=0;i<count;i++)
             {
                 float angle=i*Tau/count+(reduced?0:age*_recipe.Spin)+Random(i)*.18f;
@@ -251,8 +251,6 @@ namespace Aevareth.UI
                 }
                 else if(_recipe.Role==SkillRole.Debuff)
                     offset=ElementShape(Formation(_recipe.ContactShape,i,count,age,(60+random*55)*(1-age*.4f),reduced),i,age,85,reduced);
-                if(_recipe.Role==SkillRole.Ultimate&&!reduced)
-                    offset=FinisherShape(i,count,angle,age,random,force);
                 if(_recipe.Behavior==SkillBehavior.Piercing&&!reduced)
                 {
                     Vector2 direction=(target-from).normalized;
@@ -262,43 +260,6 @@ namespace Aevareth.UI
                 Particle(i,target+offset,size,age,Envelope(_recipe.ContactEnvelope,age,Mathf.Pow(1-age,1.2f))*(blocked?.62f:.95f),angle*Mathf.Rad2Deg+(reduced?0:age*180*_recipe.Spin),3);
             }
             Commit(2,count);
-        }
-        private Vector2 FinisherShape(int index,int count,float angle,float age,float random,float force)
-        {
-            float radius=(50+random*120+age*170)*force;
-            float turn=_recipe.Variant==1?Mathf.PI*.2f:0;
-            if(_recipe.Variant==1)
-            {
-                // Tactical finishers have their own silhouette: rupture, geyser, fissure, blades,
-                // branching shock, crystal fracture, pillar, rift, spores and splitting lenses.
-                float u=index/(float)Mathf.Max(1,count-1);
-                switch(_recipe.Element)
-                {
-                    case MapElement.Grass:return new Vector2((index%7-3)*34*force,Mathf.Sin(u*Mathf.PI)*radius*.5f+age*100);
-                    case MapElement.Water:return new Vector2((random-.5f)*radius*.6f,(u-.3f)*radius+age*180);
-                    case MapElement.Fire:return new Vector2((u-.5f)*radius*1.8f,(index%3-1)*22+Mathf.Sin(u*Mathf.PI*4)*radius*.3f+age*80);
-                    case MapElement.Air:return new Vector2((u-.5f)*radius*2,(index%3-1)*radius*.36f+Mathf.Sin(u*Mathf.PI)*30);
-                    case MapElement.Electric:return Polar(index%7*Tau/7+(index%3-1)*.08f,radius,.75f);
-                    case MapElement.Ice:return Polar(index%6*Tau/6,radius*(.3f+random*.7f),.9f);
-                    case MapElement.Light:return new Vector2((random-.5f)*radius*.5f,(u-.5f)*radius*1.8f);
-                    case MapElement.Dark:return new Vector2(Mathf.Sin(u*Mathf.PI)*radius*.22f*(index%2==0?1:-1),(u-.5f)*radius*1.6f);
-                    case MapElement.Poison:return Polar(angle+age*2,radius*(.45f+index%3*.16f),.62f)+Vector2.up*age*120;
-                    default:return Polar(angle+index%3*Mathf.PI/3,(65+age*150)*force,.18f+index%3*.21f);
-                }
-            }
-            switch(_recipe.Element)
-            {
-                case MapElement.Grass:return new Vector2(Mathf.Sin(angle)*radius,(index%5-2)*24*force+age*220-80);
-                case MapElement.Water:return Polar(angle+turn,(110+age*160)*force,.45f)+Vector2.up*Mathf.Sin(angle*4+age*9)*35;
-                case MapElement.Fire:return new Vector2(Mathf.Sin(angle)*radius*.7f,(random-.25f)*radius+age*220);
-                case MapElement.Air:return Polar(angle+age*8+turn,radius,.65f);
-                case MapElement.Electric:return Polar(index%5*Tau/5+turn+(random-.5f)*.15f,radius,.9f);
-                case MapElement.Ice:return new Vector2((index%7-3)*37*force,random*radius-age*180);
-                case MapElement.Light:return Polar(index%7*Tau/7+turn,radius,.8f);
-                case MapElement.Dark:return Polar(angle-age*6+turn,(1-age)*(80+random*170)*force,.7f);
-                case MapElement.Poison:return Polar(angle+turn,radius*.8f,.5f)+Vector2.up*age*170;
-                default:return Polar(angle+age*5+turn,(100+index%3*38)*force,index%2==0?.42f:.85f);
-            }
         }
         private Vector2 ElementMotion(Vector2 offset,float age,float random)
         {
@@ -324,9 +285,9 @@ namespace Aevareth.UI
             // Reserve a few of the existing mist particles for environmental accents.
             // They stay near the portrait edges so that battle text remains legible.
             int budget=Mathf.Min(system.main.maxParticles,_particles.Length);
-            int atmosphere=reduced?0:Mathf.Min(_recipe.Role==SkillRole.Ultimate?12:8,budget);
+            int atmosphere=reduced?0:Mathf.Min(8,budget);
             float age=Mathf.InverseLerp(.56f,1,time);
-            int count=time<.56f?0:Mathf.Min(reduced?5:_recipe.Role==SkillRole.Ultimate?32:20,budget-atmosphere);
+            int count=time<.56f?0:Mathf.Min(reduced?5:20,budget-atmosphere);
             for(int i=0;i<count;i++)
             {
                 float random=Random(i,4),angle=i*2.399963f;

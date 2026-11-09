@@ -93,7 +93,7 @@ namespace Aevareth.Tests.EditMode
                 }
             }
             int maximum = id == "electric-lightning-dash" ? 64 : id == "water-pressure-needle" ? 96 :
-                id == "grass-verdant-surge" || id == "grass-seed-lance" ? 100 : 40;
+                id == "grass-seed-lance" ? 100 : 40;
             Assert.That(score.Particles.Sum(p => p.System.main.maxParticles), Is.LessThanOrEqualTo(maximum));
             foreach (var particle in score.Particles.Where(p => p.Anchor == SkillAuthoredSequence.Anchor.Projectile))
             {

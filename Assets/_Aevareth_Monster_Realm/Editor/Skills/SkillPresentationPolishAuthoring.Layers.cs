@@ -27,10 +27,9 @@ namespace Aevareth.Editor
                 case "grass-grove-focus": return new[] { "Seed canopy gathering", "Descending leaf blessing", "Warm petal activation" };
                 case "grass-root-aegis": return new[] { "Roots taking hold", "Interlocking bark plates", "Amber sap seal" };
                 case "grass-thornbind": return new[] { "Creeping ground briars", "Asymmetric thorn clasp", "Prickly knot impact" };
-                case "grass-verdant-surge": return new[] { "Opening leaf helix", "Towering emerald canopy", "Flooding leaf crest", "Five branch shockwave", "Falling golden seeds" };
                 case "grass-seed-lance": return new[] { "Seeds align tip to tail", "Taut heartwood launch", "Needle seed slipstream", "Narrow puncture ring", "Falling husk remnants" };
                 case "water-pressure-needle": return new[] { "Condensing water", "Pressure needle", "Precision splash" };
-                default: throw new InvalidOperationException("This operation only supports the eight illustrated skills: " + id);
+                default: throw new InvalidOperationException("This operation only supports the seven illustrated skills: " + id);
             }
         }
 
@@ -103,7 +102,7 @@ namespace Aevareth.Editor
                 AssetDatabase.SetLabels(asset, AssetDatabase.GetLabels(asset).Concat(new[] { IllustratedLayersLabel, IllustratedPeakLabel }).Distinct().ToArray());
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("AEVARETH_ILLUSTRATED_SKILL_LAYERS_SUCCEEDED: 24 saved accent layers, original tracks and particle budgets retained.");
+            Debug.Log("AEVARETH_ILLUSTRATED_SKILL_LAYERS_SUCCEEDED: 21 saved accent layers, original tracks and particle budgets retained.");
         }
 
         [MenuItem("Tools/Aevareth/Skills/Repair Illustrated Accent Peak Timing")]
@@ -266,7 +265,7 @@ namespace Aevareth.Editor
             string heroName = id == "grass-leaf-dart" ? "Pinpoint botanical star" :
                 id == "electric-lightning-dash" ? "Living whip sweep" : id == "grass-grove-focus" ? "Descending leaf blessing" :
                 id == "grass-root-aegis" ? "Interlocking bark plates" : id == "grass-thornbind" ? "Asymmetric thorn clasp" :
-                id == "grass-verdant-surge" ? "Flooding leaf crest" : id == "grass-seed-lance" ? "Narrow puncture ring" : "Precision splash";
+                id == "grass-seed-lance" ? "Narrow puncture ring" : "Precision splash";
             var hero = score.Sprites.Single(t => t.Image.name == heroName);
             var contour = Track(owner.gameObject, names[0], hero.Frames.ToArray(), hero.Anchor, hero.Start, hero.End,
                 hero.Size * 1.045f, hero.Offset + new Vector2(2, -4), hero.FramesPerSecond, hero.Loop, hero.Aim,
@@ -277,6 +276,7 @@ namespace Aevareth.Editor
             contour.Image.preserveAspect = hero.Image.preserveAspect;
             contour.Image.color = new Color(1, 1, 1, .42f);
             Color shadow = id == "water-pressure-needle" ? new Color(.035f, .16f, .24f) :
+                id == "electric-lightning-dash" ? LightningDashShadow :
                 id == "grass-root-aegis" || id == "grass-thornbind" ? new Color(.22f, .12f, .06f) : new Color(.07f, .19f, .085f);
             contour.ColorOverLife = Palette(shadow, shadow * .85f);
             contour.Image.transform.SetSiblingIndex(hero.Image.transform.GetSiblingIndex());
@@ -298,7 +298,7 @@ namespace Aevareth.Editor
                 case "electric-lightning-dash":
                     accent = Layer(owner, names[1], star, target, contact, contact + .085f, new Vector2(240, 65), new Vector2(0, 16), .68f, ivory, gold);
                     accent.Rotation = Curve(0, -28, 1, -12);
-                    tail = Layer(owner, names[2], ring, target, contact + .012f, Mathf.Min(.98f, recovery + .09f), new Vector2(350, 110), new Vector2(0, -125), .32f, gold, leaf);
+                    tail = Layer(owner, names[2], ring, target, contact + .012f, Mathf.Min(.98f, recovery + .09f), new Vector2(350, 110), new Vector2(0, -125), .32f, gold, LightningDashRingEnd);
                     tail.Image.transform.SetAsFirstSibling();
                     break;
                 case "grass-grove-focus":
@@ -319,13 +319,6 @@ namespace Aevareth.Editor
                     accent.Image.transform.SetAsFirstSibling();
                     tail = Layer(owner, names[2], star, target, contact + .012f, contact + .12f, new Vector2(105, 145), new Vector2(-45, -50), .58f, ivory, new Color(.74f, .42f, .42f));
                     tail.Rotation = Curve(0, 24, 1, 48);
-                    break;
-                case "grass-verdant-surge":
-                    accent = Layer(owner, names[1], ring, target, contact, .97f, new Vector2(610, 190), new Vector2(0, -130), .43f, ivory, leaf);
-                    accent.Scale = Curve(0, .3f, .22f, .85f, 1, 1.25f);
-                    accent.Image.transform.SetAsFirstSibling();
-                    tail = Layer(owner, names[2], star, target, contact, contact + .095f, new Vector2(220, 250), new Vector2(0, 35), .72f, ivory, gold);
-                    tail.Rotation = Curve(0, -18, 1, 12);
                     break;
                 case "grass-seed-lance":
                     accent = Layer(owner, names[1], star, projectile, release, contact, new Vector2(300, 45), new Vector2(-48, 0), .6f, ivory, new Color(.73f, .62f, .28f), true);

@@ -24,7 +24,6 @@ MonoBehaviour:
   - grass-grove-focus
   - grass-root-aegis
   - grass-thornbind
-  - grass-verdant-surge
   - grass-seed-lance
   Front: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}
   Back: {fileID: 21300000, guid: 9c7415ff32c7b9649a34b6c0fc536ec6, type: 3}

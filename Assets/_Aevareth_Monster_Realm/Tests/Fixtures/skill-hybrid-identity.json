@@ -46,15 +46,6 @@
       "maxUses": 10
     },
     {
-      "id": "grass-verdant-surge",
-      "name": "Verdant Surge",
-      "type": "Attack",
-      "iconGuid": "42b97aab9a365aa3b96ff87b5968ef37",
-      "iconFileId": 21300000,
-      "originalEffect": "350% offence as an elemental attack.",
-      "maxUses": 5
-    },
-    {
       "id": "grass-seed-lance",
       "name": "Seed Lance",
       "type": "Attack",

@@ -14,7 +14,7 @@ namespace Aevareth.Tests.PlayMode
         private static readonly string[] SkillIds =
         {
             "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle"
+            "grass-thornbind", "grass-seed-lance", "water-pressure-needle"
         };
 
         [UnityTest]

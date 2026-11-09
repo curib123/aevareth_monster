@@ -25,11 +25,6 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(critical.y,Is.GreaterThan(mix.y).And.LessThanOrEqualTo(.8f));
                     }
                 }
-            var basic=BattleSkills.All.First(s=>s.Element==MapElement.Fire && s.Kind==SkillKind.Ranged && s.UnlockLevel==1);
-            var finisher=BattleSkills.All.First(s=>s.Element==MapElement.Fire && s.UnlockLevel==40);
-            var ordinary=(Vector2)sample.Invoke(null,new object[]{basic,2,false});
-            var ultimate=(Vector2)sample.Invoke(null,new object[]{finisher,2,false});
-            Assert.That(ultimate.x,Is.LessThan(ordinary.x)); Assert.That(ultimate.y,Is.GreaterThan(ordinary.y));
         }
     }
 }

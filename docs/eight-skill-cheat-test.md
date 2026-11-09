@@ -2,7 +2,7 @@
 
 The project has **eight** author-polished skill presentations across two elements:
 `grass-leaf-dart`, `grass-vine-lash`, `grass-grove-focus`,
-`grass-root-aegis`, `grass-thornbind`, `grass-verdant-surge`,
+`grass-root-aegis`, `grass-thornbind`,
 `grass-seed-lance`, and `water-pressure-needle`.
 
 The combat limit remains **four equipped skills per monster**. The cheat
@@ -12,7 +12,7 @@ unknown skills:
 | Companion | Four skill slots |
 | --- | --- |
 | Leafkit (Nature) | Leaf Dart; Vine Lash; Grove Focus; Root Aegis |
-| Barkskip (Nature) | Thornbind; Verdant Surge; Seed Lance; Leaf Dart (repeat) |
+| Barkskip (Nature) | Thornbind; Root Aegis; Seed Lance; Leaf Dart (repeat) |
 | Aquafin (Water) | Pressure Needle; Bubble Shot; Purifying Tide; Leeching Current |
 
 All three start at **level 100**, with full skill uses, and the temporary test

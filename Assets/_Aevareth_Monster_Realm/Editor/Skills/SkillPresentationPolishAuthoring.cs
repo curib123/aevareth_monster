@@ -16,7 +16,7 @@ namespace Aevareth.Editor
         public static readonly string[] SkillIds =
         {
             "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle"
+            "grass-thornbind", "grass-seed-lance", "water-pressure-needle"
         };
 
         public static string[] RetainedSkillIds => SkillIds.Where(id => !CinematicVfxDemoAuthoring.Ids.Contains(id)).ToArray();
@@ -68,7 +68,7 @@ namespace Aevareth.Editor
             var skill = BattleSkills.Find(owner.SkillId);
             bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
             bool binding = owner.SkillId == "grass-thornbind";
-            bool heavy = owner.SkillId == "grass-verdant-surge";
+            bool heavy = false;
             bool melee = owner.SkillId == "electric-lightning-dash";
             float settle = Mathf.Min(.97f, Mathf.Max(recovery, contact + .16f));
             float recoil = heavy ? 42 : melee ? 32 : owner.SkillId == "water-pressure-needle" ? 22 : 25;

@@ -19,21 +19,21 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator GrassPlaytestSkillsRenderAndRestoreTheirBattlePoses()
-            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" });
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-seed-lance" });
 
         [UnityTest]
-        public IEnumerator EightPolishedPlayerSkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
+        public IEnumerator SevenPolishedPlayerSkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
-                "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0);
+                "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 0);
 
         [UnityTest]
-        public IEnumerator EightPolishedEnemySkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
+        public IEnumerator SevenPolishedEnemySkillsRenderWithEvolvedMonstersAndRestoreTheirBattlePoses()
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
-                "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 1);
+                "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }, true, bothSides: true, captureSide: 1);
 
         [UnityTest]
         public IEnumerator EvolvedGrassMonstersGrowInBattleAndTheirSkillsStayFramed()
-            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" }, true);
+            => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-seed-lance" }, true);
 
         [UnityTest] public IEnumerator SizedBattleCastsGrass() => CaptureRealmSizing(MapElement.Grass);
         [UnityTest] public IEnumerator SizedBattleCastsWater() => CaptureRealmSizing(MapElement.Water);
@@ -48,7 +48,7 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator CaptureRealmSizing(MapElement element)
         {
-            var skills = new[] { SkillRole.Ranged, SkillRole.Direct, SkillRole.Ultimate }
+            var skills = new[] { SkillRole.Ranged, SkillRole.Direct }
                 .Select(role => BattleSkills.All.First(skill => skill.Element == element && skill.Role == role).Id).ToArray();
             return CaptureLiveSkillCasts(skills, true, element, true);
         }

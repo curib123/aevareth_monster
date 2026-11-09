@@ -46,7 +46,7 @@ namespace Aevareth.Editor
                 {
                     var owner = root.GetComponent<BattleSkillPresentation>();
                     var score = owner.AuthoredSequence;
-                    bool water = id == "water-pressure-needle", heavy = id == "grass-verdant-surge";
+                    bool water = id == "water-pressure-needle", heavy = false;
                     bool support = BattleSkills.Find(id).Kind == SkillKind.Buff || BattleSkills.Find(id).Kind == SkillKind.Shield;
                     bool wood = id == "grass-root-aegis" || id == "grass-seed-lance";
                     bool electric = id == "electric-lightning-dash";
@@ -220,10 +220,6 @@ namespace Aevareth.Editor
                     var shrink = ring.System.sizeOverLifetime;
                     shrink.size = new ParticleSystem.MinMaxCurve(1,Curve(0,1.25f,.5f,.8f,1,.12f));
                     ShapeSize(debris.System,.3f,1.5f);
-                    break;
-                case "grass-verdant-surge":
-                    ShapeSize(flash.System,1.3f,1.1f);
-                    ShapeSize(debris.System,.65f,1.2f);
                     break;
                 case "grass-seed-lance":
                     ShapeSize(flash.System,2,.3f);

@@ -748,7 +748,7 @@ namespace Aevareth.Editor
                 typeof(MonsterCodexView).GetMethod("ShowMonsterTab",flags).Invoke(view,new object[]{2});
                 StartupSceneBuilder.RenderPreview(canvas,canvas.worldCamera,540,960,Path.Combine(output,"monster-growth.png"),view.ApplyLayout);
                 view.SetTab(true);
-                var skill=BattleSkills.NativeLearnset(MapElement.Fire).First(item=>item.PowerPercent>0&&item.UnlockLevel==40);
+                var skill=BattleSkills.Find("grass-seed-lance");
                 int skillIndex=Enumerable.Range(0,BattleSkills.All.Count).First(i=>BattleSkills.All[i]==skill);
                 typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill",flags).Invoke(view,new object[]{skillIndex});
                 var data=new SerializedObject(view);var scroll=(ScrollRect)data.FindProperty("_detailScroll").objectReferenceValue;

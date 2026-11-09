@@ -290,7 +290,6 @@ names. APK SHA-256:
 | Grove Focus | Gain 30% offence for 3 turns. | 20 | 3 | 10 | level 1 |
 | Root Aegis | Block damage with a shield equal to 30% maximum HP for 3 turns. | 20 | 3 | 10 | level 1 |
 | Thornbind | 75% offence as an elemental attack. Lower enemy offence by 25% for 3 turns. | 20 | 3 | 10 | level 10 |
-| Verdant Surge | 350% offence as an elemental attack. | 40 | 2 | 5 | level 40 |
 | Seed Lance | 100% offence as an elemental attack. Ignore half enemy defence. | 10 | 1 | 25 | level 1 / offence 8 |
 | Bramble Feast | 180% offence as a direct strike. Restore 20% of damage dealt as HP. | 15 | 0 | 15 | level 1 / offence 8 |
 | Earthguard | Gain 15 percentage points of critical chance for 2 attacks made by the affected monster. | 20 | 2 | 10 | level 1 / defence 2 |
@@ -451,3 +450,14 @@ names. APK SHA-256:
 | Fractured Armor | 55% offence as an elemental attack. Lower enemy defence by 25% for 2 turns. | 20 | 4 | 10 | level 20 / offence 12 |
 | Reality Break | 300% offence as an elemental attack. Break the enemy shield before dealing damage. | 40 | 4 | 5 | level 80 / offence 24 / form 2 when available |
 
+## Verdant Surge and the Ultimate type retired, 2026-11-09
+
+Verdant Surge (`grass-verdant-surge`) and the Ultimate role/tier (unlock level 40,
+five uses, finisher presentation and AI/audio bonuses) were removed at the owner's
+request. Seven production skills remain. Saved `grass-verdant-surge` references
+migrate to `grass-seed-lance` through `BattleSkills.MigrateRetiredId`; its prefab,
+atlas, icon, audio and authoring tool were deleted and it was dropped from every
+monster progression, the rune library, the theme and the presentation catalog.
+The older sections above are historical. The Home and World Map scenes still hold
+a pre-authored `CodexSkill_grass-verdant-surge` card like the other inactive
+skills; remove it only through an explicit Editor tool.

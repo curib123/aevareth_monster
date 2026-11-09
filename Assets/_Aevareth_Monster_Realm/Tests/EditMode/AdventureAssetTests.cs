@@ -295,7 +295,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ExpandedProgressionsPreserveSkillSetsOpeningAndUltimateTimingWithoutDuplicates()
+        public void ExpandedProgressionsPreserveSkillSetsOpeningWithoutDuplicates()
         {
             var reference=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/leafkit.asset");
             var baseline=reference.SkillProgression;
@@ -307,8 +307,6 @@ namespace Aevareth.Tests.EditMode
                 var result=(string[])method.Invoke(null,new object[]{baseline,used});
                 Assert.That(result,Is.EquivalentTo(baseline));
                 Assert.That(result[0],Is.EqualTo(baseline[0]));
-                for(int i=0;i<baseline.Length;i++)
-                    if(BattleSkills.Find(baseline[i]).Role==SkillRole.Ultimate)Assert.That(result[i],Is.EqualTo(baseline[i]));
                 Assert.That(used.Contains(string.Join(",",result)),Is.True);
             }
             Assert.That(used.Count,Is.EqualTo(1),

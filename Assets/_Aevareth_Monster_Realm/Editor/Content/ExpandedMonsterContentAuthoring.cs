@@ -287,9 +287,7 @@ namespace Aevareth.Editor
                 if (monster == null || monster.Id != family.Id || monster.Element != family.Element || monster.Type != family.Type ||
                     monster.Passive != reference.Passive || monster.SkillProgression == null ||
                     !monster.SkillProgression.OrderBy(id => id, StringComparer.Ordinal).SequenceEqual(reference.SkillProgression.OrderBy(id => id, StringComparer.Ordinal)) ||
-                    monster.SkillProgression[0] != reference.SkillProgression[0] ||
-                    Enumerable.Range(0, reference.SkillProgression.Length).Any(i => BattleSkills.Find(reference.SkillProgression[i]).Role == SkillRole.Ultimate &&
-                        monster.SkillProgression[i] != reference.SkillProgression[i]))
+                    monster.SkillProgression[0] != reference.SkillProgression[0])
                     throw new InvalidOperationException("The expanded definition no longer matches its inherited skills and passive: " + family.Id);
                 RequireCleanProgressionTarget(monster);
                 string guid = AssetDatabase.AssetPathToGUID(family.DefinitionPath);
@@ -359,19 +357,18 @@ namespace Aevareth.Editor
                 used.Add(string.Join(",", inherited));
                 return (string[])inherited.Clone();
             }
-            // Later non-ultimate swaps retain the opening and every ultimate's exact learning milestone.
+            // Later swaps retain the opening skill.
             for (int first = 8; first < inherited.Length; first++)
             {
-                if (BattleSkills.Find(inherited[first]).Role == SkillRole.Ultimate) continue;
                 for (int second = first + 1; second < inherited.Length; second++)
                 {
-                    if (BattleSkills.Find(inherited[second]).Role == SkillRole.Ultimate || inherited[first] == inherited[second]) continue;
+                    if (inherited[first] == inherited[second]) continue;
                     var result = (string[])inherited.Clone();
                     result[first] = inherited[second]; result[second] = inherited[first];
                     if (used.Add(string.Join(",", result))) return result;
                 }
             }
-            throw new InvalidOperationException("Could not create a distinct progression without changing the opening or ultimate timing.");
+            throw new InvalidOperationException("Could not create a distinct progression without changing the opening skill.");
         }
 
         private static void Guard()

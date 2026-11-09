@@ -76,22 +76,21 @@ namespace Aevareth.UI
             if(index>=12)throw new ArgumentException("Skill is not in its native presentation catalog.",nameof(skill));
             int element=(int)skill.Element;bool variant=index>=6;
             float power=Mathf.InverseLerp(55,350,skill.PowerPercent);
-            bool ultimate=skill.Role==SkillRole.Ultimate;
             return new SkillVfxRecipe
             {
                 SkillId=skill.Id,Motif=Motifs[element][index],Element=skill.Element,Role=skill.Role,Behavior=skill.Behavior,
                 Seed=StableSeed(skill.Id),Variant=variant?1:0,
-                ContactParticles=ultimate?80:skill.Kind==SkillKind.Direct?56:skill.Kind==SkillKind.Shield?48:40,
-                Size=ultimate?1.45f+element*.018f:.86f+power*.29f+(variant?.08f:0),
+                ContactParticles=skill.Kind==SkillKind.Direct?56:skill.Kind==SkillKind.Shield?48:40,
+                Size=.86f+power*.29f+(variant?.08f:0),
                 Bend=skill.Behavior==SkillBehavior.Piercing?9f:38f+element*6f+(variant?18f:0),
                 Spin=Spins[element],
-                Camera=ultimate?.93f:skill.Role==SkillRole.Direct?.70f:skill.Role==SkillRole.Buff?.25f:skill.Role==SkillRole.Shield?.33f:.49f,
-                Tilt=(element%2==0?1:-1)*(ultimate?.85f:skill.Role==SkillRole.Direct?.40f:.15f),
+                Camera=skill.Role==SkillRole.Direct?.70f:skill.Role==SkillRole.Buff?.25f:skill.Role==SkillRole.Shield?.33f:.49f,
+                Tilt=(element%2==0?1:-1)*(skill.Role==SkillRole.Direct?.40f:.15f),
                 Primary=Primaries[element],Secondary=Secondaries[element],
                 DesignVersion=2,Formation=index,ChargeShape=Charges[index],FlightShape=Flights[index],
                 ContactShape=Contacts[index],AfterglowShape=Residues[index],
-                Intensity=ultimate?.88f:.76f,Spread=.78f+element*.035f+(variant?.12f:0),
-                TrailWidth=skill.Behavior==SkillBehavior.Piercing?.58f:ultimate?1.2f:1,
+                Intensity=.76f,Spread=.78f+element*.035f+(variant?.12f:0),
+                TrailWidth=skill.Behavior==SkillBehavior.Piercing?.58f:1,
                 ChargeEnvelope=Envelope(0,.22f+element*.012f,.58f,1,0),
                 FlightEnvelope=Envelope(0,.12f,.82f,.92f,0),
                 ContactEnvelope=Envelope(.88f,.10f+index*.006f,.94f,.24f,0),

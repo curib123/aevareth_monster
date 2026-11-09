@@ -21,7 +21,7 @@ ELEMENTS = (
 DEMOS = (("grass-vine-lash", "Grass"),)
 PRODUCTION_IDS = (
     "grass-leaf-dart", "grass-vine-lash", "grass-grove-focus",
-    "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
+    "grass-root-aegis", "grass-thornbind",
     "grass-seed-lance", "water-pressure-needle",
 )
 

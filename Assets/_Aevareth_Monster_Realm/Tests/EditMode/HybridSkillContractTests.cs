@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             var source = AssetDatabase.LoadAssetAtPath<TextAsset>(
                 "Assets/_Aevareth_Monster_Realm/Tests/Fixtures/skill-hybrid-identity.json");
             var entries = JsonUtility.FromJson<Baseline>(source.text).skills;
-            Assert.That(entries, Has.Length.EqualTo(120));
+            Assert.That(entries, Has.Length.EqualTo(119));
             foreach (var entry in entries)
             {
                 var skill = BattleSkills.Find(entry.id);
@@ -52,7 +52,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That((int)SkillKind.Buff, Is.EqualTo(2));
             Assert.That((int)SkillKind.Shield, Is.EqualTo(3));
             Assert.That((int)SkillKind.Debuff, Is.EqualTo(4));
-            Assert.That((int)SkillRole.Ultimate, Is.EqualTo(5));
         }
 
         [Test]

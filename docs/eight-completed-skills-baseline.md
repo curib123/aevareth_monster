@@ -12,7 +12,6 @@ or presentation catalog.
 - Grove Focus — grass-grove-focus, outgoing-hit buff
 - Root Aegis — grass-root-aegis, absorbed-hit shield
 - Thornbind — grass-thornbind, debuff
-- Verdant Surge — grass-verdant-surge, ranged ultimate
 - Seed Lance — grass-seed-lance, ranged piercing attack
 - Pressure Needle — water-pressure-needle, ranged piercing attack
 

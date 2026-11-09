@@ -7,8 +7,8 @@ namespace Aevareth.Adventure
     public enum SkillKind { Ranged = 0, Direct = 1, Buff = 2, Shield = 3, Debuff = 4 }
     public enum SkillType { Attack = 0, Buff = 1, Debuff = 2, Shield = 3, Passive = 4 }
     public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison, Sunder }
-    public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff, Ultimate }
-    public enum SkillTier { Beginner, Intermediate, Advanced, Ultimate }
+    public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff }
+    public enum SkillTier { Beginner, Intermediate, Advanced }
     public enum SkillBehavior { Standard, Piercing, Drain, Stance, Cleanse, Sunder, Shatter }
 
     /// <summary>Immutable shared rules. Each definition has a reusable presentation prefab.</summary>
@@ -18,7 +18,7 @@ namespace Aevareth.Adventure
         public string DisplayName { get; }
         public MapElement Element { get; }
         public int EnergyCost { get; }
-        public int MaxUses => UnlockLevel >= 40 ? 5 : Kind == SkillKind.Direct ? 15 : Kind == SkillKind.Ranged ? 25 : 10;
+        public int MaxUses => Kind == SkillKind.Direct ? 15 : Kind == SkillKind.Ranged ? 25 : 10;
         public int PowerPercent { get; }
         public SkillKind Kind { get; }
         /// <summary>
@@ -37,8 +37,8 @@ namespace Aevareth.Adventure
         public int UnlockLevel { get; }
         public string Description { get; }
         public SkillBehavior Behavior { get; }
-        public SkillRole Role => UnlockLevel >= 40 ? SkillRole.Ultimate : (SkillRole)Kind;
-        public SkillTier Tier => UnlockLevel >= 40 ? SkillTier.Ultimate : UnlockLevel >= 20 ? SkillTier.Advanced :
+        public SkillRole Role => (SkillRole)Kind;
+        public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
             UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
         public int MinimumOffence { get; }
         public int MinimumDefence { get; }
@@ -118,8 +118,6 @@ namespace Aevareth.Adventure
                     SkillKind.Shield,StatusKind.None,3,3),
                 new BattleSkill("grass-thornbind","Thornbind",MapElement.Grass,0,75,
                     SkillKind.Debuff,StatusKind.Weaken,3,3,10),
-                new BattleSkill("grass-verdant-surge","Verdant Surge",MapElement.Grass,0,350,
-                    SkillKind.Ranged,StatusKind.None,0,2,40),
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
                     SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,100,
@@ -133,15 +131,18 @@ namespace Aevareth.Adventure
                 Native.Add(element,All);
                 Initial.Add(element,Array.AsReadOnly(new[]
                 {
-                    element==MapElement.Water?active[7]:active[0],
+                    element==MapElement.Water?active[6]:active[0],
                     active[1],active[2],active[3]
                 }));
             }
         }
 
         // Migrate retired save identifiers only; the old move is not playable.
+        // Verdant Surge and the Ultimate tier were removed; its slot falls back to Seed Lance,
+        // another retained Grass ranged move.
         public static string MigrateRetiredId(string id) =>
-            id == "grass-vine-lash" ? "electric-lightning-dash" : id;
+            id == "grass-vine-lash" ? "electric-lightning-dash" :
+            id == "grass-verdant-surge" ? "grass-seed-lance" : id;
         // Only the isolated Editor skill_showcase may try the unfinished ninth
         // skill. Do not alter the eight production moves, learnsets or Android build.
 #if UNITY_EDITOR || AEVARETH_ANDROID_CHEAT_TEST

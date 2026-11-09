@@ -24,7 +24,6 @@ SCORES = (
     ('grove-focus', 'GroveFocus', 300, (.45, .4), (.4, .3)),
     ('root-aegis', 'RootAegis', 400, (.35, .4), (.35, .45)),
     ('thornbind', 'Thornbind', 500, (.4, .52), (.4, .4)),
-    ('verdant-surge', 'VerdantSurge', 6006, (.68, .52), (.43, .36)),
     ('seed-lance', 'SeedLance', 7007, (.37, .63), (.37, .48)),
     ('pressure-needle', 'PressureNeedle', 1900, (.7, .62), (.6, .5)),
 )

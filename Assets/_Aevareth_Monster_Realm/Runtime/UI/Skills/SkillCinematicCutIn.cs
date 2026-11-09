@@ -142,7 +142,6 @@ namespace Aevareth.UI
                     case SkillRole.Shield: Line(vertices,new Vector2(x-14,top+5),new Vector2(x,top-8),3,secondary);Line(vertices,new Vector2(x,top-8),new Vector2(x+14,top+5),3,secondary);break;
                     case SkillRole.Buff: Line(vertices,new Vector2(x-10,top-6),new Vector2(x,top+6),3,secondary);Line(vertices,new Vector2(x,top+6),new Vector2(x+10,top-6),3,secondary);break;
                     case SkillRole.Debuff: Line(vertices,new Vector2(x,top-13),new Vector2(x,top+8),2,secondary);break;
-                    case SkillRole.Ultimate: Triangle(vertices,new Vector2(x-12,top-7),new Vector2(x+12,top-7),new Vector2(x,top+8),secondary);break;
                     default: Line(vertices,new Vector2(x-14,top),new Vector2(x+14,top),2,secondary);break;
                 }
             }

@@ -22,7 +22,6 @@ MonoBehaviour:
   - grass-grove-focus
   - grass-root-aegis
   - grass-thornbind
-  - grass-verdant-surge
   - grass-seed-lance
   - water-pressure-needle
   Front: {fileID: -2690792559708188323, guid: a8ba57e9ac41cde42b6b2b2d527aff4f, type: 3}

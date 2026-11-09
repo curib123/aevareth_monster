@@ -55,7 +55,6 @@ namespace Aevareth.Tests.EditMode
                     var selected = SkillLearning.Generate(monster, level, stats, 1).Select(s => s.Id).ToArray();
                     Assert.That(selected.Length, Is.EqualTo(1 + level / 5), monster.Id + " level " + level);
                     Assert.That(selected.Distinct().Count(), Is.EqualTo(selected.Length), monster.Id);
-                    if (level < 40) Assert.That(selected.All(id => BattleSkills.Find(id).Role != SkillRole.Ultimate), Is.True, monster.Id);
                     Assert.That(selected.Take(previous.Length), Is.EqualTo(previous), monster.Id);
                     Assert.That(SkillLearning.Generate(monster, level, stats, 999).Select(s => s.Id), Is.EqualTo(selected));
                     previous = selected;

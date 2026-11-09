@@ -24,7 +24,7 @@ namespace Aevareth.Editor
         public static readonly string[] CompletedSkillIds =
         {
             "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "water-pressure-needle"
+            "grass-thornbind", "grass-seed-lance", "water-pressure-needle"
         };
 
         public static readonly string[] TestMonsterIds = { "leafkit", "barkskip", "aquafin" };
@@ -36,13 +36,13 @@ namespace Aevareth.Editor
             ? new[]
             {
                 new[] { "electric-lightning-strike", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
-                new[] { "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "electric-lightning-strike" },
+                new[] { "grass-thornbind", "grass-root-aegis", "grass-seed-lance", "electric-lightning-strike" },
                 new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "electric-lightning-strike" }
             }
             : new[]
             {
                 new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
-                new[] { "grass-thornbind", "grass-verdant-surge", "grass-seed-lance", "grass-leaf-dart" },
+                new[] { "grass-thornbind", "grass-root-aegis", "grass-seed-lance", "grass-leaf-dart" },
                 new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis" }
             };
 
@@ -50,13 +50,13 @@ namespace Aevareth.Editor
             ? new[]
             {
                 "Leafkit — Lightning Strike, Lightning Dash, Grove Focus, Root Aegis",
-                "Barkskip — Thornbind, Verdant Surge, Seed Lance, Lightning Strike",
+                "Barkskip — Thornbind, Root Aegis, Seed Lance, Lightning Strike",
                 "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Lightning Strike"
             }
             : new[]
             {
                 "Leafkit — Leaf Dart, Lightning Dash, Grove Focus, Root Aegis",
-                "Barkskip — Thornbind, Verdant Surge, Seed Lance, Leaf Dart",
+                "Barkskip — Thornbind, Root Aegis, Seed Lance, Leaf Dart",
                 "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Root Aegis"
             };
 
@@ -103,7 +103,7 @@ namespace Aevareth.Editor
 
         public static string BuildFixtureJson()
         {
-            if (CompletedSkillIds.Distinct(StringComparer.Ordinal).Count() != 8 ||
+            if (CompletedSkillIds.Distinct(StringComparer.Ordinal).Count() != 7 ||
                 CompletedSkillIds.Any(id => !EquippedLoadouts.SelectMany(x => x).Contains(id)))
                 throw new InvalidOperationException("The test party must cover all eight original skills even with Lightning Strike equipped.");
             var monsters = Enumerable.Range(0, TestMonsterIds.Length).Select(LoadMonster).ToArray();

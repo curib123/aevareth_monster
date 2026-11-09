@@ -98,7 +98,7 @@ namespace Aevareth.Editor
                 var rect = (RectTransform)child.transform;
                 rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
                 var skill = BattleSkills.Find(id);
-                bool ultimate = skill != null && skill.Role == SkillRole.Ultimate;
+                bool ultimate = false;
                 rect.sizeDelta = ultimate ? new Vector2(560, 560) : new Vector2(420, 420);
                 var image = child.GetComponent<Image>(); image.sprite = frames[0]; image.preserveAspect = true;
                 image.raycastTarget = false; image.color = Color.clear;

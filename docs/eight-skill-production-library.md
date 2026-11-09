@@ -1,7 +1,7 @@
 # Current skill library: eight production templates
 
 Only Leaf Dart, Vine Lash, Grove Focus, Root Aegis, Thornbind,
-Verdant Surge, Seed Lance, and Pressure Needle are implemented and enabled.
+Seed Lance, and Pressure Needle are implemented and enabled.
 
 Until future elemental skill artwork and gameplay are completed,
 all monster families use this shared eight-skill prototype pool.

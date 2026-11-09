@@ -384,7 +384,7 @@ namespace Aevareth.UI
             float envelope = time < ReleaseTime ? charge : recovery;
             bool native = _active.NativeVfx != null;
             SkillVfxRecipe recipe = native ? _active.NativeVfx.Recipe : default;
-            float push = !native ? .022f : recipe.Role == SkillRole.Ultimate ? .06f :
+            float push = !native ? .022f :
                 recipe.Self ? .022f : recipe.Role == SkillRole.Direct ? .047f : .038f;
             _arena.localScale = _arenaPose.Scale * (1f + envelope * push * _active.CameraStrength);
             if (native)
@@ -430,7 +430,7 @@ namespace Aevareth.UI
                     Color.Lerp(_targetColor, BattleSkillGraphic.ElementColor(skill.Element), kick * 0.42f);
                 if (native)
                 {
-                    float weight = recipe.Role == SkillRole.Ultimate ? 1.3f : 1f;
+                    float weight = 1f;
                     _target.rectTransform.localRotation = _targetPose.Rotation *
                         Quaternion.Euler(0, 0, -direction * (blocked ? 1f : 4f) * kick * weight);
                     _target.rectTransform.localScale = Vector3.Scale(_targetPose.Scale,
@@ -570,10 +570,8 @@ namespace Aevareth.UI
             }
             else
             {
-                // Ranged casts recoil away from the target as the projectile leaves;
-                // ultimates add a small lift while the caster releases the energy.
-                _caster.rectTransform.anchoredPosition += new Vector2(-direction * 18f * arc,
-                    skill.Role == SkillRole.Ultimate ? 10f * arc : 0f);
+                // Ranged casts recoil away from the target as the projectile leaves.
+                _caster.rectTransform.anchoredPosition += new Vector2(-direction * 18f * arc, 0f);
                 _caster.rectTransform.localRotation *= Quaternion.Euler(0f, 0f, direction * 1.5f * arc);
             }
         }

@@ -36,19 +36,17 @@ namespace Aevareth.Tests.EditMode
                 Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));
                 Assert.Throws<NotSupportedException>(() => list[0] = skills[1]);
                 IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
-                Assert.That(native, Has.Count.EqualTo(8));
+                Assert.That(native, Has.Count.EqualTo(7));
                 Assert.That(native[4].Kind, Is.EqualTo(SkillKind.Debuff));
                 Assert.That(native[4].UnlockLevel, Is.EqualTo(10));
-                Assert.That(native[5].UnlockLevel, Is.EqualTo(40));
-                Assert.That(native[5].PowerPercent, Is.GreaterThan(skills[1].PowerPercent));
             }
         }
 
         [Test]
         public void CatalogContainsOnlyEightAuthoredSkillIdsAndRejectsUnknownElements()
         {
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(8));
-            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(8));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(7));
+            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(7));
             foreach (BattleSkill skill in BattleSkills.All) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
             Assert.That(BattleSkills.Find("unknown-future-move"), Is.Null);
             Assert.Throws<ArgumentOutOfRangeException>(() => BattleSkills.ForElement((MapElement)99));
@@ -58,7 +56,7 @@ namespace Aevareth.Tests.EditMode
         public void SurvivingOriginalMovesKeepTheirSaveIds()
         {
             foreach (string id in new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus",
-                "grass-root-aegis", "grass-thornbind", "grass-verdant-surge",
+                "grass-root-aegis", "grass-thornbind",
                 "grass-seed-lance", "water-pressure-needle" })
                 Assert.That(BattleSkills.Find(id), Is.Not.Null, id);
         }
@@ -236,9 +234,9 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000, int.MaxValue);
             MonsterDefinition enemy = Monster(enemyElement, int.MaxValue, 1);
-            BattleSkill ultimate = BattleSkills.NativeLearnset(MapElement.Grass)[5];
+            BattleSkill strongest = BattleSkills.Find("grass-seed-lance");
             var battle = new BattleState(player, enemy, false, 0, 40, 1, null,
-                new MonsterStats(1000, int.MaxValue, 0, 0f), new[] { ultimate });
+                new MonsterStats(1000, int.MaxValue, 0, 0f), new[] { strongest });
             Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(int.MaxValue));
             battle.TryUseSkill(0);
             Assert.That(battle.Victory, Is.True);

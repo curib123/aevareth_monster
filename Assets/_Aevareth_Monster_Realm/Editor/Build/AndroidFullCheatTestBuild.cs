@@ -185,12 +185,12 @@ namespace Aevareth.Editor
                         new Vector2(430, 430), new Vector2(0, 260), 8, false, false,
                         Curve(0, .60f, 1, 1), Curve(0, 0, .24f, 1, 1, 1)),
                     Track(root, "Golden bolt descending", frames.Skip(6).Take(6).ToArray(),
-                        SkillAuthoredSequence.Anchor.Target, .49f, .76f,
+                        SkillAuthoredSequence.Anchor.Target, .49f, .74f,
                         new Vector2(460, 630), new Vector2(0, 140), 18, false, false,
                         Curve(0, .82f, .6f, 1.12f, 1, 1),
                         Curve(0, 1, 1, 1)),
                     Track(root, "Lightning impact and recovery", frames.Skip(12).Take(4).ToArray(),
-                        SkillAuthoredSequence.Anchor.Target, .76f, 1,
+                        SkillAuthoredSequence.Anchor.Target, .74f, 1,
                         new Vector2(440, 410), Vector2.zero, 12, false, false,
                         Curve(0, 1.15f, 1, .95f), Curve(0, 1, .7f, .65f, 1, 0))
                 };
@@ -206,6 +206,7 @@ namespace Aevareth.Editor
                     AssetDatabase.LoadAssetAtPath<AudioClip>(AudioRoot + "recovery.wav"));
                 view.ConfigureSequence(null, .10f, .49f, .74f, .86f, 1f, .05f);
                 view.ConfigureAuthoredSequence(sequence);
+                SkillPresentationPolishAuthoring.PolishLightningStrike(root, view);
                 sequence.ResetEffect();
                 if (PrefabUtility.SaveAsPrefabAsset(root, output) == null)
                     throw new InvalidOperationException("Failed to author the Lightning Strike test prefab.");

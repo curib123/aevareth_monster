@@ -13,7 +13,7 @@ namespace Aevareth.Editor
     public static class GrassSkillPlaytestData
     {
         public static readonly string[] Monsters = { "leafkit", "barkskip", "bramblekin" };
-        public static readonly string[] Skills = { "grass-leaf-dart", "grass-verdant-surge", "grass-seed-lance" };
+        public static readonly string[] Skills = { "grass-leaf-dart", "electric-lightning-dash", "grass-seed-lance" };
         public static readonly string[] SupportSkills = { "grass-grove-focus", "grass-root-aegis", "grass-thornbind" };
 
         public static void Build()

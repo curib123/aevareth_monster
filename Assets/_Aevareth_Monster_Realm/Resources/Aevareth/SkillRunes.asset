@@ -18,7 +18,6 @@ MonoBehaviour:
   - grass-grove-focus
   - grass-root-aegis
   - grass-thornbind
-  - grass-verdant-surge
   - grass-seed-lance
   - water-pressure-needle
   _sprites:
@@ -27,6 +26,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: cc1a3a6d518a5fb2aa1ae96be1cd67db, type: 3}
   - {fileID: 21300000, guid: 68c87b50bce25c1dbccbe885af1873d4, type: 3}
   - {fileID: 21300000, guid: 08456f8ec4f95fd5ad6672867252eac9, type: 3}
-  - {fileID: 21300000, guid: 42b97aab9a365aa3b96ff87b5968ef37, type: 3}
   - {fileID: 21300000, guid: ee40a88ddbcc5002b7003fdf252be04e, type: 3}
   - {fileID: 21300000, guid: f66e8d5b74d152ceae158bea184d72f8, type: 3}

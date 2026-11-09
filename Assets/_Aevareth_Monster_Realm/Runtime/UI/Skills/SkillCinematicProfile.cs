@@ -86,7 +86,6 @@ namespace Aevareth.UI
         {
             if (skill == null) throw new ArgumentNullException(nameof(skill));
             int seed = Seed(skill.Id), element = (int)skill.Element;
-            bool ultimate = skill.Role == SkillRole.Ultimate;
             bool self = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
             bool direct = skill.Kind == SkillKind.Direct;
             float variation = (seed % 17) / 16f;
@@ -98,14 +97,14 @@ namespace Aevareth.UI
                 DesignSeed = seed, Primary = primary,
                 Secondary = Color.Lerp(primary, element % 2 == 0 ? new Color(1f, .88f, .55f) : new Color(.7f, .94f, 1f), .65f),
                 AnticipationStart = .035f + variation * .025f, AnticipationEase = self ? 1.8f : direct ? 1.2f : 1.45f + variation * .4f,
-                RecoveryEase = ultimate ? 1.3f : 1.65f + variation * .5f,
-                Zoom = ultimate ? .058f + variation * .006f : self ? .018f + variation * .006f : direct ? .041f + variation * .008f : .029f + variation * .008f,
-                Pan = new Vector2((self ? -3 : direct ? -15 : -10) - variation * 3f, ultimate ? -12f : self ? -3f : -6f),
-                Tilt = (element % 2 == 0 ? 1 : -1) * (ultimate ? .7f : direct ? .38f : .12f + variation * .14f),
-                Impact = self ? .18f : ultimate ? .85f : direct ? .65f : .45f,
-                ImpactRecovery = ultimate ? .18f : direct ? .13f : .1f + variation * .03f,
-                RecoveryStart = ultimate ? .72f : self ? .59f : .63f,
-                CutInOpacity = ultimate ? .7f : self ? .54f : .60f + variation * .06f,
+                RecoveryEase = 1.65f + variation * .5f,
+                Zoom = self ? .018f + variation * .006f : direct ? .041f + variation * .008f : .029f + variation * .008f,
+                Pan = new Vector2((self ? -3 : direct ? -15 : -10) - variation * 3f, self ? -3f : -6f),
+                Tilt = (element % 2 == 0 ? 1 : -1) * (direct ? .38f : .12f + variation * .14f),
+                Impact = self ? .18f : direct ? .65f : .45f,
+                ImpactRecovery = direct ? .13f : .1f + variation * .03f,
+                RecoveryStart = self ? .59f : .63f,
+                CutInOpacity = self ? .54f : .60f + variation * .06f,
                 CutInTravel = self ? 22 : direct ? 62 : 35 + variation * 18,
                 PanelSlope = (direct ? .17f : self ? -.04f : .06f) * (element % 2 == 0 ? 1 : -1),
                 AccentCount = 4 + seed % 5

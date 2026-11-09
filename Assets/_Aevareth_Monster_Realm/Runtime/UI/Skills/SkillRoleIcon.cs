@@ -27,7 +27,7 @@ namespace Aevareth.UI
 
         public void SetType(SkillType type) => SetRole(type == SkillType.Attack ? SkillRole.Direct :
             type == SkillType.Buff ? SkillRole.Buff : type == SkillType.Debuff ? SkillRole.Debuff :
-            type == SkillType.Shield ? SkillRole.Shield : SkillRole.Ultimate);
+            type == SkillType.Shield ? SkillRole.Shield : SkillRole.Direct);
 
         public void SetRole(SkillRole role)
         {
@@ -86,9 +86,6 @@ namespace Aevareth.UI
                 case SkillRole.Debuff: // falling arrow and minus
                     Line(-.24f,.30f,-.24f,-.28f);Line(-.38f,-.12f,-.24f,-.28f);Line(-.24f,-.28f,-.10f,-.12f);
                     Line(.12f,0,.38f,0);break;
-                case SkillRole.Ultimate: // eight-point star
-                    Line(-.36f,0,.36f,0);Line(0,-.36f,0,.36f);
-                    Line(-.25f,-.25f,.25f,.25f,.065f);Line(-.25f,.25f,.25f,-.25f,.065f);break;
             }
         }
     }

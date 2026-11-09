@@ -66,7 +66,7 @@ namespace Aevareth.Tests.EditMode
                     layer.Begin(17,false);
                     layer.Sample(from,to,.20f,false,false);
                     int count=systems[3].GetParticles(buffer);
-                    Assert.That(count,Is.EqualTo(skill.Role==SkillRole.Ultimate?12:8),skill.Id);
+                    Assert.That(count,Is.EqualTo(8),skill.Id);
                     Assert.That(buffer.Take(count).Any(p=>p.position.y < -130f),Is.True,skill.Id+" should extend below the arena.");
                     Assert.That(buffer.Take(count).Any(p=>p.startColor.a>0),Is.True,skill.Id+" atmosphere must be visible.");
                     Assert.That(buffer.Take(count).Max(p=>p.startColor.a),Is.LessThanOrEqualTo(40),skill.Id+" atmosphere must not obscure the HUD.");

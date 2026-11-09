@@ -21,19 +21,19 @@ namespace Aevareth.Editor
         public static readonly string[] SkillIds =
         {
             RootAegisAuthoring.Id,
-            ThornbindAuthoring.Id, VerdantSurgeAuthoring.Id
+            ThornbindAuthoring.Id
         };
         private static readonly string[] Sheets =
         {
             RootAegisAuthoring.Sheet,
-            ThornbindAuthoring.Sheet, VerdantSurgeAuthoring.Sheet
+            ThornbindAuthoring.Sheet
         };
         private static readonly string[] FramePrefixes =
         {
-            "aegis", "thorn", "verdant-surge"
+            "aegis", "thorn"
         };
 
-        [MenuItem("Tools/Aevareth/Skills/Import Three Original Skill Animations ZIP")]
+        [MenuItem("Tools/Aevareth/Skills/Import Two Original Skill Animations ZIP")]
         public static void ImportZip()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -85,11 +85,11 @@ namespace Aevareth.Editor
                         "Missing existing skill prefab or atlas: "+SkillIds[index]);
             }
             if(!EditorUtility.DisplayDialog("Import clean skill animations?",
-                "Replace only Root Aegis, Thornbind, and Verdant Surge " +
+                "Replace only Root Aegis and Thornbind " +
                 "artwork from the ZIP. The original Leaf Dart, Pressure Needle, " +
                 "Grove Focus, and Seed Lance reference sprites remain untouched. " +
                 "Existing PNG meta GUIDs, prefab mechanics and normal saves are preserved.",
-                "Import three skills","Cancel"))return;
+                "Import two skills","Cancel"))return;
             for(int index=0;index<SkillIds.Length;index++)
             {
                 string sheet=Sheets[index];
@@ -120,10 +120,10 @@ namespace Aevareth.Editor
                 importer.SaveAndReimport();
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("AEVARETH_CLEAN_BATCH01_IMPORT: three existing sprite atlases replaced "+
+            Debug.Log("AEVARETH_CLEAN_BATCH01_IMPORT: two existing sprite atlases replaced "+
                 "with clean 16-frame artwork; protected four original skills untouched.");
             EditorUtility.DisplayDialog("Original Four Animations Imported",
-                "Root Aegis, Thornbind, and Verdant Surge now use " +
+                "Root Aegis and Thornbind now use " +
                 "the clean redraws. Check their animations in the existing " +
                 "three-monster skill showcase and run the Unity native tests.",
                 "OK");
