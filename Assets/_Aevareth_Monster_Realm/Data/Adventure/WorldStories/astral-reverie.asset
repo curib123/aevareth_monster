@@ -3915,8 +3915,7 @@ MonoBehaviour:
   - Id: astral-reverie-promise
     MapId: astral-reverie
     Title: The Memory That Holds the Concord
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - astral-reverie-main-1
     - astral-reverie-act-vow-provenance-witness

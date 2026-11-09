@@ -3091,8 +3091,7 @@ MonoBehaviour:
   - Id: frostveil-expanse-promise
     MapId: frostveil-expanse
     Title: Shelters of the Long Aurora
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - frostveil-expanse-main-1
     - frostveil-expanse-act-shelter-line-witness

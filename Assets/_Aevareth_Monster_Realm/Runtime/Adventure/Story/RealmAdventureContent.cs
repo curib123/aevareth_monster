@@ -239,7 +239,7 @@ namespace Aevareth.Adventure
                 string map=WorldIds[world], quest=map+"-promise";Script s=Scripts[world];
                 string[] main=Enumerable.Range(1,5).Select(i=>map+"-main-"+i).ToArray();
                 chapters.Add(new RealmChapter{MapId=map,Title=s.Title,Index=world,MinHours=MinimumHours[world],MaxHours=MaximumHours[world],MainActivityIds=main});
-                quests.Add(new RealmQuest{Id=quest,MapId=map,Title=s.Title,Summary="Restore this realm's promise through evidence, a chosen approach, reversible mechanisms and a witnessed resolution.",ActivityIds=main});
+                quests.Add(new RealmQuest{Id=quest,MapId=map,Title=s.Title,Summary="Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.",ActivityIds=main});
                 activities.Add(Activity(main[0],map,"adv-main-1",s.Title+": The Evidence",Keepers[world],s.Evidence,quest,AdventureKind.Discovery,
                     new[]{Answer("record","Record the evidence",s.EvidenceResult)},experience:180+world*80));
                 activities.Add(Activity(main[1],map,"adv-main-2",s.Title+": The First Road",Keepers[world],s.RoutePrompt,quest,AdventureKind.Choice,

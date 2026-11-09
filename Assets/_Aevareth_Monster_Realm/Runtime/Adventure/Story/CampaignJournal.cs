@@ -3,12 +3,12 @@ namespace Aevareth.Adventure
     /// <summary>Derives the next story step from existing, migration-safe world milestones.</summary>
     public static class CampaignJournal
     {
-        private static readonly string[] SigilWorldIds = { "emberfall-peaks", "zephyr-heights", "stormforge-reach",
+        internal static readonly string[] SigilWorldIds = { "emberfall-peaks", "zephyr-heights", "stormforge-reach",
             "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
-        private static readonly string[] SigilWorldNames = { "Emberfall Peaks", "Zephyr Heights", "Stormforge Reach",
+        internal static readonly string[] SigilWorldNames = { "Emberfall Peaks", "Zephyr Heights", "Stormforge Reach",
             "Frostveil Expanse", "Dawnspire Sanctuary", "Umbral Hollow", "Venomfen Marsh", "Astral Reverie" };
-        private static readonly string[] Keepers = { "Kael", "Sora", "Iona", "Eira", "Avel", "Nyra", "Tavi", "Selene" };
-        private static readonly string[] Promises = { "the Hearthkeepers' Vow", "the Wind Organ", "the First Smiths' Circuit",
+        internal static readonly string[] Keepers = { "Kael", "Sora", "Iona", "Eira", "Avel", "Nyra", "Tavi", "Selene" };
+        internal static readonly string[] Promises = { "the Hearthkeepers' Vow", "the Wind Organ", "the First Smiths' Circuit",
             "the Glacier's Memory", "the Sanctuary's First Vow", "the Forgotten Names", "the Apothecaries' Balance", "the Concord's Missing Memory" };
 
         public static string Title => "Concord of the Ten Realms";

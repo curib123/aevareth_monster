@@ -14,7 +14,7 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Runtime/Adventure/Combat` | Battle state, skills, encounters, combat rules and balance |
 | `Runtime/Adventure/Monsters` | Monster definitions, stats, growth, skill learning and Codex indexing |
 | `Runtime/Adventure/World` | Map definitions, elements, guidance and postgame rules |
-| `Runtime/Adventure/Story` | Adventure content, catalog and campaign journal |
+| `Runtime/Adventure/Story` | Adventure content, catalog, campaign journal and the plain-language story chronicle (`docs/story-journal.md`) |
 | `Runtime/Adventure/Commerce` | Item and commerce definitions and prism rules |
 | `Runtime/UI/<concern>` | Presenters, layout and state-dependent graphics for Battle, Skills, Commerce, Companions, Exploration, Platformer, Home, Onboarding, Progression and WorldMap |
 | `Runtime/UI/Shared`, `Theme`, `Audio` | Reused presentation components, visual policy and presentation audio |

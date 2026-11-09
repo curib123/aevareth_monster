@@ -3480,8 +3480,7 @@ MonoBehaviour:
   - Id: umbral-hollow-promise
     MapId: umbral-hollow
     Title: Names for the Patient Watch
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - umbral-hollow-main-1
     - umbral-hollow-act-civilian-names-witness

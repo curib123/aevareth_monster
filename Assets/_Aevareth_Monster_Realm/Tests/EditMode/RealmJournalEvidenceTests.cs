@@ -48,7 +48,8 @@ namespace Aevareth.Tests.EditMode
         [Test] public void CompactQuestRowsKeepFullLoreInDetailsAndReopenTheSelectedTabWithoutWriting()
         {
             string folder=Path.Combine(Path.GetTempPath(),"journal-layout-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);string path=Path.Combine(folder,"world.json");
-            File.WriteAllText(path,"{\"version\":13}");string saved=File.ReadAllText(path);
+            // The Journal only tells what has been done, so each investigation needs one finished step to appear in the list.
+            File.WriteAllText(path,"{\"version\":13,\"storyFlags\":["+string.Join(",",Enumerable.Range(0,12).Select(i=>"\""+AdventureFlags.Done("optional-step-"+i)+"\""))+"]}");string saved=File.ReadAllText(path);
             var canvas=new GameObject("Journal Layout Canvas",typeof(RectTransform),typeof(Canvas));canvas.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;((RectTransform)canvas.transform).sizeDelta=new Vector2(1080,1280);
             var catalog=ScriptableObject.CreateInstance<RealmAdventureCatalog>();var commerce=CommerceCatalog.CreateDefaults();
             GameObject temporaryEvents=null;
@@ -58,7 +59,7 @@ namespace Aevareth.Tests.EditMode
                 typeof(EventSystem).GetMethod("OnEnable",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(temporaryEvents.GetComponent<EventSystem>(),null);
             }
             string lore=string.Join(" ",Enumerable.Repeat("The remembered lantern illuminates the complete history of this realm.",60));
-            catalog.Quests=Enumerable.Range(0,12).Select(i=>new RealmQuest{Id="optional-"+i,Title="Optional investigation "+i,Optional=true,Summary=lore,ActivityIds=Array.Empty<string>()}).ToArray();
+            catalog.Quests=Enumerable.Range(0,12).Select(i=>new RealmQuest{Id="optional-"+i,Title="Optional investigation "+i,Optional=true,Summary=lore,ActivityIds=new[]{"optional-step-"+i}}).ToArray();
             var session=new WorldSession(path);var view=canvas.AddComponent<AdventureJournalView>();
             try
             {
