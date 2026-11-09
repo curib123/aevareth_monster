@@ -69,6 +69,14 @@ class SpriteAuditTests(unittest.TestCase):
                     'AssetDatabase.LoadAssetAtPath<Sprite>("' + path + '");')
         self.assertEqual(self.rows()[path]["category"], "code_path_reference")
 
+    def test_empty_asset_bundle_name_does_not_protect_an_orphan(self):
+        path = "Assets/Game/Art/unreferenced.png"
+        self.sprite(path, "4" * 32)
+        # Unity's TextureImporter normally emits both empty lines.
+        self._write(path + ".meta",
+                    "guid: " + "4" * 32 + "\n  assetBundleName: \n  assetBundleVariant: \n")
+        self.assertEqual(self.rows()[path]["category"], "review_no_static_reference")
+
     def test_monster_art_is_protected_even_without_reference(self):
         path = "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png"
         self.sprite(path, "3" * 32)
