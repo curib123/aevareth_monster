@@ -711,6 +711,7 @@ GameObject:
   - component: {fileID: 1002896645}
   - component: {fileID: 1002896647}
   - component: {fileID: 1002896646}
+  - component: {fileID: 1002896649}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -836,6 +837,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002896649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002896644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b645f8c7a647229e6fd6e3d1b5f119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.AevarethSafeAreaColorSync
+  _camera: {fileID: 1002896645}
+  _fallback: {r: 0.015, g: 0.03, b: 0.07, a: 1}
+  _refreshSeconds: 0.5
+  _blend: 0.6
+  _insetPixels: 4
 --- !u!114 &1123528712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1518,7 +1536,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 541.1477, y: 288.22964}
+  m_AnchoredPosition: {x: 541.1477, y: 288.2296}
   m_SizeDelta: {x: 949.16046, y: 128.61244}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1404038679
@@ -3158,7 +3176,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 541.1477, y: 135.5024}
+  m_AnchoredPosition: {x: 541.1477, y: 135.50238}
   m_SizeDelta: {x: 949.16046, y: 128.61244}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2100000106

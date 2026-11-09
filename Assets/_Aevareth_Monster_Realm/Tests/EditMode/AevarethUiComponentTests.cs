@@ -170,6 +170,18 @@ namespace Aevareth.Tests.EditMode
                 Is.EqualTo(new Rect(0, 0, 1, 1)));
         }
 
+        [Test]
+        public void SafeAreaColorSyncOnlyActsWhenAMarginExistsAndAveragesOpaqueSamples()
+        {
+            Assert.That(AevarethSafeAreaColorSync.HasUnsafeMargin(new Rect(0, 80, 1080, 2240), 1080, 2400), Is.True);
+            Assert.That(AevarethSafeAreaColorSync.HasUnsafeMargin(new Rect(0, 0, 1080, 2400), 1080, 2400), Is.False);
+            Assert.That(AevarethSafeAreaColorSync.HasUnsafeMargin(new Rect(0, 0, 0, 0), 1080, 2400), Is.False);
+            Color fallback = new Color(.1f, .2f, .3f, 1f);
+            Assert.That(AevarethSafeAreaColorSync.Average(new[] { Color.black, Color.white, new Color(1, 0, 0, 0) }, fallback),
+                Is.EqualTo(new Color(.5f, .5f, .5f, 1f)));
+            Assert.That(AevarethSafeAreaColorSync.Average(new Color[0], fallback), Is.EqualTo(fallback));
+        }
+
         [TestCase(0, 1920)]
         [TestCase(1080, 0)]
         [TestCase(-1, 1920)]

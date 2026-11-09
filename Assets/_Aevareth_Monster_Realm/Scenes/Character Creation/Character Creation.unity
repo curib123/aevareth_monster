@@ -1594,6 +1594,7 @@ GameObject:
   - component: {fileID: 237013030}
   - component: {fileID: 237013032}
   - component: {fileID: 237013031}
+  - component: {fileID: 237013034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1719,6 +1720,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &237013034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237013029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b645f8c7a647229e6fd6e3d1b5f119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.AevarethSafeAreaColorSync
+  _camera: {fileID: 237013030}
+  _fallback: {r: 0.02, g: 0.04, b: 0.09, a: 1}
+  _refreshSeconds: 0.5
+  _blend: 0.6
+  _insetPixels: 4
 --- !u!1 &239668866
 GameObject:
   m_ObjectHideFlags: 0
