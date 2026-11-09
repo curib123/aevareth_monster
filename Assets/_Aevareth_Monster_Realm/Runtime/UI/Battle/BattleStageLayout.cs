@@ -40,8 +40,8 @@ namespace Aevareth.UI
         [SerializeField] private bool _referenceComposition;
         [SerializeField, Min(.1f)] private float _referenceBattlefieldAspect = 1.1f;
         [Tooltip("Ground contacts within the battlefield, measured from its bottom left.")]
-        [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.27f, .15f);
-        [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.81f, .43f);
+        [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.30f, .10f);
+        [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.79f, .64f);
         [SerializeField, Min(0f)] private float _referenceGroundClearance = 72f;
         [Tooltip("Begin easing large silhouettes toward the available screen space at this fraction of its capacity.")]
         [SerializeField, Range(.5f, .95f)] private float _referenceSizeSoftLimit = .95f;
