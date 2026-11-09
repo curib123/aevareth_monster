@@ -565,8 +565,7 @@ namespace Aevareth.UI
         private void ApplyDirectStrikeDepth(BattleSkill skill, bool enemyCaster)
         {
             if (skill.Kind != SkillKind.Direct || enemyCaster || _caster == null ||
-                _reducedMotion || _strikeDelta.sqrMagnitude <= .0001f ||
-                NormalizedTime < _active.ReleaseTime)
+                _reducedMotion || _strikeDelta.sqrMagnitude <= .0001f)
                 return;
 
             Vector2 movement = _caster.rectTransform.anchoredPosition - _casterPose.Position;
