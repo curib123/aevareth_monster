@@ -17,8 +17,8 @@ MonoBehaviour:
   FamilyDescription: "Flampios are spirited companions whose flames glow brightest during play. At rest, they gather close like a circle of embers."
   Element: 2
   SkillProgression:
-  - grass-leaf-dart
   - electric-lightning-dash
+  - grass-leaf-dart
   - grass-grove-focus
   - grass-root-aegis
   - grass-thornbind

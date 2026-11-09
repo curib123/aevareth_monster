@@ -46,9 +46,10 @@ namespace Aevareth.Tests.PlayMode
             var fainted = cards.Single(card => card.Monster.Id == "flampio");
             Assert.That(fainted.IsSleeping, Is.True);
             Assert.That(fainted.transform.Find("Rest Portrait").GetComponent<Image>().sprite,
-                Is.SameAs(fainted.Monster.GetBackForLevel(1)), "Sleeping cards use the authored back-facing form.");
-            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Sleeping").And.Contain("Lv. 1"));
-            Assert.That(fainted.GetComponentsInChildren<Text>(true).Single(t => t.name == "Rest ETA").text, Does.Contain("0 / 72 HP"));
+                Is.SameAs(fainted.Monster.GetBackForLevel(3)), "Sleeping cards use the authored back-facing form.");
+            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Sleeping").And.Contain("Lv. 3"));
+            Assert.That(fainted.GetComponentsInChildren<Text>(true).Single(t => t.name == "Rest ETA").text, Does.Contain("0 / " + MonsterStats.For(fainted.Monster, GameBalance.Current.StarterLevel).MaxHp + " HP"),
+                "The fainted first bond is raised to the starter level but keeps its zero HP.");
             yield return new WaitForSecondsRealtime(.1f);
             Assert.That(Quaternion.Angle(fainted.transform.Find("Rest Portrait").localRotation, Quaternion.identity), Is.GreaterThan(5f));
             CaptureRestFrame("sleeping");
@@ -57,8 +58,8 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.35f);
             Assert.That(fainted.IsSleeping, Is.False);
             Assert.That(fainted.transform.Find("Rest Portrait").GetComponent<Image>().sprite,
-                Is.SameAs(fainted.Monster.GetFrontForLevel(1)), "Waking restores the authored front-facing form.");
-            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Ready").And.Contain("Lv. 1"));
+                Is.SameAs(fainted.Monster.GetFrontForLevel(3)), "Waking restores the authored front-facing form.");
+            Assert.That(fainted.transform.Find("Rest Status").GetComponent<Text>().text, Does.Contain("Ready").And.Contain("Lv. 3"));
             Assert.That(fainted.transform.Find("Sleep Zzz").GetComponent<Text>().enabled, Is.False);
             CaptureRestFrame("ready");
             var reloaded = new WorldSession(WorldPath, () => now);

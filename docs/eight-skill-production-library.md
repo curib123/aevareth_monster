@@ -5,7 +5,12 @@ Seed Lance, and Pressure Needle are implemented and enabled.
 
 Until future elemental skill artwork and gameplay are completed,
 all monster families use this shared eight-skill prototype pool.
-Water monsters begin with Pressure Needle. Skill definitions,
+Water monsters begin with Pressure Needle, except the Aquafin starter.
+Verdant's natives are Grass (Land), which resists Water and hits Water and Fire
+starters for 150%, so Aquafin opens with Lightning Strike and Flampio with
+Lightning Dash (both neutral against Land). Each learns its former opener at
+level 5, so from level 5 on they know the same moves as before.
+See `starter-balance.md`. Skill definitions,
 hit-based status counters and per-skill cast use counts remain unchanged.
 
 ## Future skill gate

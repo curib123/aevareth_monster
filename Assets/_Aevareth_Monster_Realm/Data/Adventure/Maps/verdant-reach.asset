@@ -173,7 +173,7 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
-    Level: 2
+    Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -2776,11 +2776,9 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
-      Level: 7
-    - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
       Level: 5
     WildPool: []
-    Level: 7
+    Level: 5
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-balance
@@ -3158,11 +3156,11 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
-      Level: 8
-    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
       Level: 6
+    - Monster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
+      Level: 4
     WildPool: []
-    Level: 8
+    Level: 6
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-mechanism
@@ -3238,11 +3236,11 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
-      Level: 9
+      Level: 7
     - Monster: {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
-      Level: 6
+      Level: 5
     WildPool: []
-    Level: 9
+    Level: 7
     AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-balance

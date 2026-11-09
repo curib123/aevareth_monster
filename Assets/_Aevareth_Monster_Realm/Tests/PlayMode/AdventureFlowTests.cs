@@ -1064,20 +1064,24 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator DefeatSavesZeroHpAndReturnsHomeForExplicitSleepRecovery()
         {
-            int initialExperience = MonsterGrowth.ExperienceForLevel(2);
+            // The first bond never starts below the configured starter level (3: two free points).
+            int initialExperience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
             File.WriteAllText(WorldPath, "{\"version\":12,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":1}],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
             AssertMinimalResultOutcome("DEFEAT");
             yield return UiAuditRecorder.Capture("minimal-result-defeat");
-            Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetBackForLevel(2)));
+            Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(ActiveDefinition().GetBackForLevel(3)));
             Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
-            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 2"));
-            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 3"));
-            Assert.That(FindText("Result Available Points").text, Is.EqualTo("1"));
+            Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 3"));
+            Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 4"));
+            Assert.That(FindText("Result Available Points").text, Is.EqualTo("2"));
             yield return Click(FindButton("Result Add Defence"));
             Assert.That(new WorldSession(WorldPath).Progress.GetAllocation("flampio").Defence, Is.EqualTo(1));
+            Assert.That(FindText("Result Available Points").text, Is.EqualTo("1"));
+            yield return Click(FindButton("Result Add Defence"));
+            Assert.That(new WorldSession(WorldPath).Progress.GetAllocation("flampio").Defence, Is.EqualTo(2));
             Assert.That(FindText("Result Available Points").text, Is.EqualTo("0"));
             Assert.That(FindButton("Result Add Defence", false).interactable, Is.False);
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
@@ -1427,14 +1431,21 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator VictoryLevelsTheParticipantAndPersistsGrowthIntoCollectionAndNextBattle()
         {
-            int initialExperience=MonsterGrowth.ExperienceForLevel(2)-1;
-            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+initialExperience+"}]}");
+            // The saved course reaches the first Verdant wild (wild-meadow) after four trials, around level 7.
+            // Start one XP below level 8 there, so the fixture earns a real victory that levels up.
+            int startLevel=7;
+            Assert.That(startLevel,Is.GreaterThan(GameBalance.Current.StarterLevel));
+            int initialExperience=MonsterGrowth.ExperienceForLevel(startLevel+1)-1;
+            // Its free points are spent with the balance audit's split (35% offence, 25% defence, 10% critical, rest HP).
+            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+initialExperience+"}]," +
+                "\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":2,\"defence\":1,\"hp\":3}]}");
+            Assert.That(MonsterGrowth.PointBudget(startLevel),Is.EqualTo(6));
             yield return OpenWildBattle(MapElement.Grass);
             BattleScreen screen = CurrentBattleScreen();
             BattleState firstBattle = screen.State;
             EncounterContext encounter = AppRoot.Instance.World.Encounter;
             Assert.That(encounter.CompanionId, Is.EqualTo("flampio"));
-            Assert.That(firstBattle.PlayerLevel, Is.EqualTo(1));
+            Assert.That(firstBattle.PlayerLevel, Is.EqualTo(startLevel));
             Assert.That(firstBattle.EnemyLevel, Is.EqualTo(MonsterGrowth.ClampLevel(encounter.Level)));
             Assert.That(firstBattle.EnemyMaxHp,
                 Is.EqualTo(GameBalance.Current.EnemyStats(encounter.Enemy,encounter.Level,encounter.Node.Strategy,encounter.Node.DifficultyTier).MaxHp));
@@ -1443,11 +1454,11 @@ namespace Aevareth.Tests.PlayMode
             int coinsBefore = AppRoot.Instance.World.Progress.Coins;
             string profileBefore = File.ReadAllText(ProfilePath);
             yield return WinCurrentBattle();
-            Assert.That(firstBattle.PlayerLevel, Is.EqualTo(1), "A battle keeps its starting stat snapshot.");
+            Assert.That(firstBattle.PlayerLevel, Is.EqualTo(startLevel), "A battle keeps its starting stat snapshot.");
             WorldProgress saved = new WorldSession(WorldPath).Progress;
             Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst));
             int newLevel = MonsterGrowth.LevelFromExperience(afterFirst);
-            Assert.That(newLevel, Is.GreaterThan(1));
+            Assert.That(newLevel, Is.GreaterThan(startLevel));
             Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("+" + reward + " XP"));
             Assert.That(FindText("BattleGrowthSummary").text, Does.Contain("LEVEL UP!"));
             yield return WaitFor(() => FindText("BattleGrowthProgress").text.StartsWith("XP "), "Committed XP must finish filling across the level boundary.");
@@ -1478,7 +1489,13 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(HomePath);
             AssertRetiredUiUnavailable("CompanionsButton");
             Assert.That(string.Join(" ",CurrentHomeCard("flampio").GetComponentsInChildren<Text>().Select(t=>t.text)),Does.Contain("Lv. "+newLevel));
+            // Only a sleeping companion recovers HP; rest to full before the replay, then wake for battle.
+            var participant = ActiveDefinition();
+            Assert.That(AppRoot.Instance.World.TrySetMonsterSleeping(participant, true), Is.True, AppRoot.Instance.World.LastError);
             Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
+            Assert.That(AppRoot.Instance.World.TrySetMonsterSleeping(participant, false), Is.True, AppRoot.Instance.World.LastError);
+            Assert.That(AppRoot.Instance.World.Progress.GetMonsterHp(participant),
+                Is.EqualTo(AppRoot.Instance.World.Progress.GetMonsterStats(participant).MaxHp));
             Object.FindAnyObjectByType<HomeScreen>().RefreshParty();
             yield return OpenWildBattle(MapElement.Grass);
             BattleState replay = CurrentBattleScreen().State;

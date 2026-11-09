@@ -17,8 +17,8 @@ MonoBehaviour:
   FamilyDescription: "Aquafins play in clear shallows and follow the turning tide, their bright fins glimmering beneath the water."
   Element: 1
   SkillProgression:
-  - water-pressure-needle
   - electric-lightning-strike
+  - water-pressure-needle
   - air-skyfang-blitz
   - grass-leaf-dart
   - electric-lightning-dash

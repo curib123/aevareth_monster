@@ -97,8 +97,10 @@ namespace Aevareth.Tests.EditMode
                     monster.Id+" must not reference retired skills.");
                 Assert.That(monster.SkillProgression,Is.EquivalentTo(OriginalEight));
                 Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(9));
+                // The Aquafin starter opens with neutral Lightning Strike against Verdant's Grass natives
+                // and learns Pressure Needle at level 5; every other Water monster opens with it.
                 if(monster.Element==MapElement.Water)
-                    Assert.That(monster.SkillProgression[0],
+                    Assert.That(monster.SkillProgression[monster.Id=="aquafin"?1:0],
                         Is.EqualTo("water-pressure-needle"));
                 foreach(string id in monster.SkillProgression)
                     Assert.That(BattleSkills.Find(id),Is.Not.Null,monster.Id);
