@@ -50,3 +50,26 @@ witnessed resolution"). It now reads "Every realm keeps a promise that was nearl
 uncovered so far." The text lives in `RealmAdventureContent` and in the ten saved
 `Data/Adventure/WorldStories/*.asset` files; only the string changed, so ids, GUIDs and references are untouched.
 Edit both places together.
+
+## Verification
+
+Run in clean batch Editors (Unity 6000.5.6f1, explicit `AEVARETH_TEST_SESSION` tokens, no interactive Editor).
+
+* **EditMode**: `StoryChronicleTests` (9: no pages before the first, order, no spoilers, guardian pages, a finished
+  journey, plain language, header recap, read only) and the updated `RealmJournalEvidenceTests` pass. The full suite
+  (2506 tests) gave 2310 passed, 189 failed, 6 inconclusive and 1 skipped, the same failed and inconclusive counts
+  measured on `main` earlier in this work. The 18 failures in the story, content and asset-reference classes
+  (`RealmAdventureContentTests`, `AdventureAssetTests`, `ProjectAssetReferenceTests`) were compared by name with a
+  run on `main` and are identical. `ExplorationGuidanceTests.OnlyUnfinishedNonCanonNpcsAndChestsRequireAnExplicitContextAction`,
+  `UiRefinementLayoutTests.ShopCategoryAndQuantityControlsChangeStateWithoutPurchasing` (3 cases) and
+  `TapDialogueAuthoringTests.MigrationRetainsEveryAuthoredPromptPhaseAndResponseVerbatim` fail identically on `main`.
+  The other failure names (battle, skill and monster data) were not diffed against `main`.
+* **PlayMode**: the three existing Journal flows pass with the new Story tab:
+  `RealmJournalEvidenceNativeCancelReturnsToTheSameQuestThenClosesOnce`,
+  `RealmJournalAndRestAreNativeReachableAndRestoreHomeFocus` and
+  `RealmHomeEpilogueChoiceUnlocksSavedPostgameAndLaunchesTowerThroughJournal`.
+* **Camera previews** (opt-in `JournalStoryTabCameraPreviewsAreRecordedWhenRequested`, set
+  `AEVARETH_JOURNAL_CAPTURE_DIR`): 1080x1920 renders of a new tale, an early tale, a finished journey (52 pages), a
+  tale's details and the empty Side quests tab. These are camera evidence, not device evidence.
+* **Not verified**: a physical Android device, other aspect ratios (only 1080x1920 was previewed), the feel of
+  touch scrolling through a long chronicle, and screen readers.
