@@ -32,18 +32,22 @@ namespace Aevareth.UI
         public string HudSummary(bool enemy)
         {
             int start = enemy ? SlotsPerFighter : 0;
-            var labels = new System.Collections.Generic.List<string>(3);
+            string first = null, second = null;
             int overflow = 0;
             for (int i = start; i < start + SlotsPerFighter; i++)
             {
                 var view = _views[i];
-                if (view == null || !view.gameObject.activeSelf || !view.HasStatus ||
-                    string.IsNullOrWhiteSpace(view.CounterText)) continue;
-                if (labels.Count < 2) labels.Add(view.CounterText);
+                if (view == null || !view.gameObject.activeSelf || !view.HasStatus) continue;
+                string label = view.CounterText;
+                if (string.IsNullOrWhiteSpace(label)) continue;
+                if (first == null) first = label;
+                else if (second == null) second = label;
                 else overflow++;
             }
-            if (overflow > 0) labels.Add("+" + overflow);
-            return string.Join("  ·  ", labels);
+            // Do not create a temporary List<string> each time the HUD refreshes.
+            if (first == null) return string.Empty;
+            if (second == null) return first;
+            return overflow > 0 ? first + "  ·  " + second + "  ·  +" + overflow : first + "  ·  " + second;
         }
 
         public int PooledCount
