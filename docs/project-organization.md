@@ -16,6 +16,7 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Runtime/Adventure/World` | Map definitions, elements, guidance and postgame rules |
 | `Runtime/Adventure/Story` | Adventure content, catalog and campaign journal |
 | `Runtime/Adventure/Commerce` | Item and commerce definitions and prism rules |
+| `Runtime/Adventure/Rewards` | Daily/weekly reward table, saved claim state and the tamper-resistant game clock (see `docs/daily-weekly-rewards.md`) |
 | `Runtime/UI/<concern>` | Presenters, layout and state-dependent graphics for Battle, Skills, Commerce, Companions, Exploration, Platformer, Home, Onboarding, Progression and WorldMap |
 | `Runtime/UI/Shared`, `Theme`, `Audio` | Reused presentation components, visual policy and presentation audio |
 | `Runtime/UI/Shaders` | Existing UI text shader variants, includes and their vendor license |
