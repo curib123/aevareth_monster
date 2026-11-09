@@ -31,7 +31,7 @@ namespace Aevareth.Tests.PlayMode
         {
             ValidationSession.RequireSafeStorage();
             _ownsFixture=true;
-            yield return DestroyRoots();_profileScope=new JourneyProfileFileScope(ProfilePath);_worldScope=new JourneyProfileFileScope(WorldPath);
+            yield return DestroyRoots();_profileScope=new JourneyProfileFileScope(ProfilePath);_worldScope=new JourneyProfileFileScope(WorldPath);_backupBaseline=PortableJourneySaves.ListBackups(SaveLocation.Default);
             _background=InputSystem.settings.backgroundBehavior;_editorInput=InputSystem.settings.editorInputBehaviorInPlayMode;
             InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
             InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
@@ -55,7 +55,7 @@ namespace Aevareth.Tests.PlayMode
             yield return LaunchRaw();
             Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene));
             Assert.That(File.Exists(ProfilePath),Is.False,"Opening the title must not create a profile.");
-            yield return Click(FindButton("BeginJourneyButton"));
+            yield return ContinueFromTitle();
             yield return WaitScene(JourneyStartup.CharacterScene);
             Assert.That(Object.FindAnyObjectByType<ChoiceSelectionScreen>(),Is.Not.Null);
         }
@@ -63,7 +63,8 @@ namespace Aevareth.Tests.PlayMode
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile());
             yield return LaunchRaw();
-            Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.CharacterScene));
+            Assert.That(SceneManager.GetActiveScene().path,Is.EqualTo(JourneyStartup.TitleScene),"The title always opens first.");
+            yield return ContinueFromTitle();yield return WaitScene(JourneyStartup.CharacterScene);
         }
         [UnityTest] public IEnumerator SavedCharacterRestartBypassesCharacterAndKeepsThePermanentChoice()
         {
@@ -137,13 +138,22 @@ namespace Aevareth.Tests.PlayMode
         }
 #endif
         private static IEnumerator DestroyRoots(){foreach(var root in Resources.FindObjectsOfTypeAll<AppRoot>().Where(r=>r.gameObject.scene.IsValid()))Object.Destroy(root.gameObject);foreach(var loading in Resources.FindObjectsOfTypeAll<GildedLoadingScreen>().Where(r=>r.gameObject.scene.IsValid()))Object.Destroy(loading.gameObject);yield return null;}
+        /// <summary>Title "Continue": New Game when nothing is saved, otherwise Load Game then Continue Autosave.</summary>
+        private IEnumerator ContinueFromTitle()
+        {
+            if (!PortableJourneySaves.HasLocalSave) { yield return Click(FindButton("BeginJourneyButton")); yield break; }
+            yield return Click(FindButton("LoadGameButton"));
+            yield return Click(FindButton("Primary Action"));
+        }
         private IEnumerator Launch()
         {
             yield return LaunchRaw();
             if (SceneManager.GetActiveScene().path == JourneyStartup.TitleScene && string.IsNullOrEmpty(AppRoot.Instance.ProfileLoadError))
             {
-                yield return Click(FindButton("BeginJourneyButton"));
-                yield return WaitScene(JourneyStartup.CharacterScene);
+                yield return ContinueFromTitle();
+                // Fresh journeys land on character creation; saved ones on their persisted checkpoint.
+                yield return WaitFor(()=>SceneManager.GetActiveScene().path!=JourneyStartup.TitleScene&&!GildedLoadingScreen.IsVisible,"The title must route to the saved checkpoint.",120);
+                yield return null;
             }
         }
         private static IEnumerator LaunchRaw(){yield return SceneManager.LoadSceneAsync(Bootstrap);// Native cold resource loads measured 205.793s and 83.953s; wait on scene activation, not a fixed sleep.
