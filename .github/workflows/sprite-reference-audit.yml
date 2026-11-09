@@ -1,0 +1,37 @@
+name: Read-only sprite reference audit
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sprite-reference-audit.yml'
+      - 'tools/artwork/audit_sprite_references.py'
+      - 'tools/artwork/test_audit_sprite_references.py'
+      - 'Assets/**'
+      - 'ProjectSettings/EditorBuildSettings.asset'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    name: Static sprite dependency scan (no Unity required)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test scanner against synthetic Unity project data
+        run: python tools/artwork/test_audit_sprite_references.py
+      - name: Audit every Unity sprite image and print review candidates
+        run: python tools/artwork/audit_sprite_references.py --output Builds/SpriteAudit --show 120
+      - name: Publish CSV and JSON review lists
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aevareth-sprite-reference-audit
+          path: Builds/SpriteAudit/
+          if-no-files-found: warn
