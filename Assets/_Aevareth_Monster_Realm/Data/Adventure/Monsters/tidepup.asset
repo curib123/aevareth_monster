@@ -19,6 +19,7 @@ MonoBehaviour:
   Element: 1
   SkillProgression:
   - water-pressure-needle
+  - electric-lightning-strike
   - grass-leaf-dart
   - electric-lightning-dash
   - grass-grove-focus

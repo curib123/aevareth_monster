@@ -25,6 +25,7 @@ MonoBehaviour:
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
+  - electric-lightning-strike
   Front: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
   Back: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
   EvolutionFront:

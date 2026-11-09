@@ -163,6 +163,15 @@
       "maxUses": 25
     },
     {
+      "id": "electric-lightning-strike",
+      "name": "Lightning Strike",
+      "type": "Attack",
+      "iconGuid": "69e40868463a887449a4d8090754dafd",
+      "iconFileId": 21300000,
+      "originalEffect": "180% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
       "id": "water-leeching-current",
       "name": "Leeching Current",
       "type": "Attack",

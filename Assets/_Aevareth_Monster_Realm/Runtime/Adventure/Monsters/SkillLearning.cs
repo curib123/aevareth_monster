@@ -12,12 +12,10 @@ namespace Aevareth.Adventure
         {
             var skills = new List<BattleSkill>();
 #if AEVARETH_ANDROID_CHEAT_TEST
-            // Test APK only: every monster can learn every implemented skill,
-            // including Lightning Strike, without modifying any production asset.
+            // Test APK only: every monster can learn every implemented skill
+            // without modifying any production asset.
             if (monster == null) return skills.AsReadOnly();
             skills.AddRange(BattleSkills.All);
-            var extra = BattleSkills.Find("electric-lightning-strike");
-            if (extra != null) skills.Add(extra);
             return skills.AsReadOnly();
 #endif
             if (monster?.SkillProgression == null) return skills.AsReadOnly();
@@ -26,23 +24,8 @@ namespace Aevareth.Adventure
                 BattleSkill skill = BattleSkills.Find(monster.SkillProgression[i]);
                 if (skill != null) skills.Add(skill);
             }
-#if UNITY_EDITOR
-            // An Editor-only temporary ninth move for the existing three
-            // showcase monsters; production MonsterDefinition assets stay at 8.
-            if (BattleSkills.LightningStrikeTestSession && IsLightningStrikeShowcaseMonster(monster))
-            {
-                var lightning = BattleSkills.Find("electric-lightning-strike");
-                if (lightning != null) skills.Add(lightning);
-            }
-#endif
             return skills.AsReadOnly();
         }
-
-#if UNITY_EDITOR
-        private static bool IsLightningStrikeShowcaseMonster(MonsterDefinition monster) =>
-            monster != null && (monster.Id == "leafkit" ||
-                monster.Id == "barkskip" || monster.Id == "aquafin");
-#endif
 
         // Zero means this skill does not belong to the monster's authored progression.
         public static int UnlockLevel(MonsterDefinition monster, BattleSkill skill)
@@ -52,12 +35,6 @@ namespace Aevareth.Adventure
                 return 1; // All moves unlocked in the test-only APK.
 #endif
             if (monster?.SkillProgression == null || skill == null || BattleSkills.Find(skill.Id) != skill) return 0;
-#if UNITY_EDITOR
-            if (BattleSkills.LightningStrikeTestSession &&
-                skill.Id == "electric-lightning-strike" &&
-                IsLightningStrikeShowcaseMonster(monster))
-                return 1; // Test-only unlock; never modifies authored progression.
-#endif
             int index = Array.IndexOf(monster.SkillProgression, skill.Id);
             return index < 0 || index >= MaximumAutomaticSkills ? 0 : index == 0 ? 1 : index * 5;
         }

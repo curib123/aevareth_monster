@@ -139,6 +139,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: ee40a88ddbcc5002b7003fdf252be04e, type: 3}
   - Id: rune_grass-thornbind
     Sprite: {fileID: 21300000, guid: 08456f8ec4f95fd5ad6672867252eac9, type: 3}
+  - Id: rune_electric-lightning-strike
+    Sprite: {fileID: 21300000, guid: 69e40868463a887449a4d8090754dafd, type: 3}
   - Id: rune_grass-vine-lash
     Sprite: {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
   - Id: rune_water-pressure-needle

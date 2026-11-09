@@ -37,7 +37,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(battle.GetSkillUses(i), Is.EqualTo(skills[i].MaxUses),
                         "All completed skills start their test battle with full usage counts.");
             }
-            Assert.That(MonsterSkillShowcaseCheatData.CompletedSkillIds.Length, Is.EqualTo(7));
+            Assert.That(MonsterSkillShowcaseCheatData.CompletedSkillIds.Length, Is.EqualTo(8));
             Assert.That(MonsterSkillShowcaseCheatData.CompletedSkillIds.All(all.Contains), Is.True);
         }
 

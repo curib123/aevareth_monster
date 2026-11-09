@@ -93,7 +93,7 @@ namespace Aevareth.Adventure
         }
     }
 
-    /// <summary>Eight production-ready skills only. Future moves are added
+    /// <summary>Production-ready skills only. Future moves are added
     /// after their original artwork, audio, animation, and tests are complete.</summary>
     public static partial class BattleSkills
     {
@@ -107,7 +107,7 @@ namespace Aevareth.Adventure
 
         static BattleSkills()
         {
-            // Preserve the exact eight original combat rule definitions.
+            // Preserve the original combat rule definitions; Lightning Strike (Electric ranged, 180% offence) is appended.
             var active = new[]
             {
                 new BattleSkill("grass-leaf-dart","Leaf Dart",MapElement.Grass,0,125),
@@ -121,7 +121,8 @@ namespace Aevareth.Adventure
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
                     SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,100,
-                    SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8)
+                    SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
+                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180)
             };
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);
@@ -143,43 +144,11 @@ namespace Aevareth.Adventure
         public static string MigrateRetiredId(string id) =>
             id == "grass-vine-lash" ? "electric-lightning-dash" :
             id == "grass-verdant-surge" ? "grass-seed-lance" : id;
-        // Only the isolated Editor skill_showcase may try the unfinished ninth
-        // skill. Do not alter the eight production moves, learnsets or Android build.
-#if UNITY_EDITOR || AEVARETH_ANDROID_CHEAT_TEST
-        public const string LightningStrikeTestId = "electric-lightning-strike";
-        private static readonly BattleSkill LightningStrikeTest =
-            new BattleSkill(LightningStrikeTestId, "Lightning Strike",
-                MapElement.Electric, 0, 180, SkillKind.Ranged);
-        public static bool LightningStrikeTestSession
-        {
-            get
-            {
-#if AEVARETH_ANDROID_CHEAT_TEST
-                return true;
-#else
-                return string.Equals(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"),
-                    "skill_showcase", StringComparison.Ordinal);
-#endif
-            }
-        }
-        private static bool IsShowcaseLightningStrike(string id) =>
-            LightningStrikeTestSession && string.Equals(id, LightningStrikeTestId, StringComparison.Ordinal);
-#else
-        public static bool LightningStrikeTestSession => false;
-#endif
         public static bool IsAvailable(string id) =>
-            !string.IsNullOrEmpty(id) && (ById.ContainsKey(id)
-#if UNITY_EDITOR || AEVARETH_ANDROID_CHEAT_TEST
-            || IsShowcaseLightningStrike(id)
-#endif
-            );
+            !string.IsNullOrEmpty(id) && ById.ContainsKey(id);
         public static BattleSkill Find(string id)
         {
-            if (id != null && ById.TryGetValue(id, out var skill)) return skill;
-#if UNITY_EDITOR || AEVARETH_ANDROID_CHEAT_TEST
-            if (IsShowcaseLightningStrike(id)) return LightningStrikeTest;
-#endif
-            return null;
+            return id != null && ById.TryGetValue(id, out var skill) ? skill : null;
         }
         public static IReadOnlyList<BattleSkill> NativeLearnset(MapElement element) =>
             Native.TryGetValue(element,out var skills)?skills:

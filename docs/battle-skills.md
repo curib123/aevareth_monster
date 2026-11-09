@@ -461,3 +461,15 @@ monster progression, the rune library, the theme and the presentation catalog.
 The older sections above are historical. The Home and World Map scenes still hold
 a pre-authored `CodexSkill_grass-verdant-surge` card like the other inactive
 skills; remove it only through an explicit Editor tool.
+
+## Lightning Strike promoted to the production catalog, 2026-11-09
+
+Lightning Strike (`electric-lightning-strike`) is now a normal Electric ranged skill
+at 180% offence, appended as the eighth catalog entry (25 uses, learned at the end of
+every monster's progression). The Editor/Android-cheat-only definition and its
+`AEVARETH_TEST_SESSION=skill_showcase` plumbing were removed. Its atlas, icons and
+four cues (charge, release, impact, recovery) are reused; a blocked strike plays the
+impact clip because no dedicated block cue exists. Run
+`Tools/Aevareth/Skills/Author Lightning Strike Presentation` once in a closed batch
+Editor to author `Prefabs/Skills/electric-lightning-strike.prefab` and register it in
+the presentation catalog and rune library. The command never rebuilds an existing prefab.

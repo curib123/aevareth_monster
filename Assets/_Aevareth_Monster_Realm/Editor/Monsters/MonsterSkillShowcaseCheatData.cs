@@ -24,41 +24,25 @@ namespace Aevareth.Editor
         public static readonly string[] CompletedSkillIds =
         {
             "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
-            "grass-thornbind", "grass-seed-lance", "water-pressure-needle"
+            "grass-thornbind", "grass-seed-lance", "water-pressure-needle", "electric-lightning-strike"
         };
 
         public static readonly string[] TestMonsterIds = { "leafkit", "barkskip", "aquafin" };
 
-        // Keep the original eight-skill loadouts in normal Unity sessions.
-        // Only AEVARETH_TEST_SESSION=skill_showcase equips the ninth experimental
-        // Lightning Strike on all three companions, one of four slots each.
-        public static readonly string[][] EquippedLoadouts = BattleSkills.LightningStrikeTestSession
-            ? new[]
-            {
-                new[] { "electric-lightning-strike", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
-                new[] { "grass-thornbind", "grass-root-aegis", "grass-seed-lance", "electric-lightning-strike" },
-                new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "electric-lightning-strike" }
-            }
-            : new[]
-            {
-                new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
-                new[] { "grass-thornbind", "grass-root-aegis", "grass-seed-lance", "grass-leaf-dart" },
-                new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis" }
-            };
+        // Lightning Strike is a normal catalog skill; each companion equips it in one of four slots.
+        public static readonly string[][] EquippedLoadouts =
+        {
+            new[] { "electric-lightning-strike", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis" },
+            new[] { "grass-thornbind", "grass-root-aegis", "grass-seed-lance", "electric-lightning-strike" },
+            new[] { "water-pressure-needle", "grass-leaf-dart", "electric-lightning-dash", "electric-lightning-strike" }
+        };
 
-        public static readonly string[] Labels = BattleSkills.LightningStrikeTestSession
-            ? new[]
-            {
-                "Leafkit — Lightning Strike, Lightning Dash, Grove Focus, Root Aegis",
-                "Barkskip — Thornbind, Root Aegis, Seed Lance, Lightning Strike",
-                "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Lightning Strike"
-            }
-            : new[]
-            {
-                "Leafkit — Leaf Dart, Lightning Dash, Grove Focus, Root Aegis",
-                "Barkskip — Thornbind, Root Aegis, Seed Lance, Leaf Dart",
-                "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Root Aegis"
-            };
+        public static readonly string[] Labels =
+        {
+            "Leafkit — Lightning Strike, Lightning Dash, Grove Focus, Root Aegis",
+            "Barkskip — Thornbind, Root Aegis, Seed Lance, Lightning Strike",
+            "Aquafin — Pressure Needle, Leaf Dart, Lightning Dash, Lightning Strike"
+        };
 
         [Serializable] private sealed class ExperienceRecord { public string monsterId; public int experience; }
         [Serializable] private sealed class SkillRecord { public string monsterId; public string[] skillIds; }
@@ -103,7 +87,7 @@ namespace Aevareth.Editor
 
         public static string BuildFixtureJson()
         {
-            if (CompletedSkillIds.Distinct(StringComparer.Ordinal).Count() != 7 ||
+            if (CompletedSkillIds.Distinct(StringComparer.Ordinal).Count() != 8 ||
                 CompletedSkillIds.Any(id => !EquippedLoadouts.SelectMany(x => x).Contains(id)))
                 throw new InvalidOperationException("The test party must cover all eight original skills even with Lightning Strike equipped.");
             var monsters = Enumerable.Range(0, TestMonsterIds.Length).Select(LoadMonster).ToArray();
@@ -153,10 +137,7 @@ namespace Aevareth.Editor
         /// <summary>Authoring check: each named skill must have the intended saved sequence.</summary>
         public static string[] MissingAuthoredSequences()
         {
-            var ids = BattleSkills.LightningStrikeTestSession
-                ? CompletedSkillIds.Concat(new[] { "electric-lightning-strike" })
-                : CompletedSkillIds.AsEnumerable();
-            return ids.Where(id =>
+            return CompletedSkillIds.Where(id =>
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SkillFolder + id + ".prefab");
                 var presentation = prefab != null ? prefab.GetComponent<BattleSkillPresentation>() : null;
@@ -213,9 +194,7 @@ namespace Aevareth.Editor
                     .Any(map => !loaded.IsWorldUnlocked(map)))
                 throw new InvalidOperationException("The isolated skill/map cheat fixture could not be loaded.");
             EditorUtility.DisplayDialog("Skill Showcase Ready",
-                (BattleSkills.LightningStrikeTestSession
-                    ? "Leafkit, Barkskip and Aquafin each have Lightning Strike in their four equipped slots. "
-                    : "Three skill-test companions are equipped with the original eight skills. ") +
+                "Leafkit, Barkskip and Aquafin each have Lightning Strike in their four equipped slots. " +
                 "All ten unlocked world entrances were installed in the isolated test session. " +
                 "Press Play from Home to inspect the Atlas and test the equipped moves.",
                 "OK");
