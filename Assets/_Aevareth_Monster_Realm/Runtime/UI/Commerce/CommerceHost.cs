@@ -46,6 +46,8 @@ namespace Aevareth.UI
         private WorldSession _previewSession;
         private JourneyProfile _previewProfile;
         public bool IsOpen => _overlay!=null&&_overlay.gameObject.activeSelf;
+        /// <summary>The visible commerce page ("Inventory", "Shop", "Settings", "Identity"), or empty when closed.</summary>
+        public string PageName => IsOpen&&_page!=null?_page:string.Empty;
         public bool CoversInput => IsOpen||_cancelFrame==Time.frameCount;
         public InventoryShopView InventoryView => _page=="Shop"&&_inventory!=null&&_inventory.DedicatedShop!=null?_inventory.DedicatedShop:_inventory;
         public Transform NavigationRoot => IsOpen?(InventoryView!=null&&InventoryView.ActiveModal!=null?InventoryView.ActiveModal:_frame):null;
@@ -72,7 +74,17 @@ namespace Aevareth.UI
         public void OpenSettings()
         {
             if(!Prepare("Settings"))return;
-            _settings.Open(_theme,Close,ReturnToTitle);FocusClose();
+            _settings.Open(_theme,Close,ReturnToTitle,ReplayHomeTutorial);FocusClose();
+        }
+        /// <summary>Settings &gt; Help &gt; Replay Home Tutorial: Home replays in place, other screens return Home first.</summary>
+        private void ReplayHomeTutorial()
+        {
+            Close();_cancelFrame=-1;
+            if(HomeTutorialLauncher.RequestReplay())return;
+            // Not on Home: leave a one-shot request that the Home tutorial controller consumes after the scene loads.
+            HomeTutorialLauncher.ReplayPending=true;
+            DismissOwnedPages();_worldMap?.CommerceNavigationReady();
+            if(_worldMap!=null)_worldMap.GoHomeFromGildedUi();else HomeTutorialLauncher.ReplayPending=false;
         }
         private bool Prepare(string page)
         {
