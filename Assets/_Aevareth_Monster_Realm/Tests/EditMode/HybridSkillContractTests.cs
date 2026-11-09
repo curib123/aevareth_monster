@@ -42,11 +42,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void GameplayTypesHaveExactlyFiveMembersAndLegacyEnumNumbersStayStable()
+        public void FiveSkillKindsRemainAndPassiveIsNotASkillTypeAndLegacyEnumNumbersStayStable()
         {
             var type = typeof(BattleSkill).Assembly.GetType("Aevareth.Adventure.SkillType");
             Assert.That(type, Is.Not.Null);
-            Assert.That(Enum.GetNames(type), Is.EqualTo(new[] { "Attack", "Buff", "Debuff", "Shield", "Passive" }));
+            Assert.That(Enum.GetNames(type), Is.EqualTo(new[] { "Attack", "Buff", "Debuff", "Shield" }),
+                "Passive is not a skill type; Attack covers the Ranged and Direct kinds.");
+            Assert.That(Enum.GetNames(typeof(SkillKind)), Is.EqualTo(new[] { "Ranged", "Direct", "Buff", "Shield", "Debuff" }));
+            Assert.That(Enum.GetNames(typeof(SkillRole)), Is.EqualTo(new[] { "Ranged", "Direct", "Buff", "Shield", "Debuff" }));
             Assert.That((int)SkillKind.Ranged, Is.Zero);
             Assert.That((int)SkillKind.Direct, Is.EqualTo(1));
             Assert.That((int)SkillKind.Buff, Is.EqualTo(2));

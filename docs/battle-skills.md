@@ -473,3 +473,12 @@ impact clip because no dedicated block cue exists. Run
 `Tools/Aevareth/Skills/Author Lightning Strike Presentation` once in a closed batch
 Editor to author `Prefabs/Skills/electric-lightning-strike.prefab` and register it in
 the presentation catalog and rune library. The command never rebuilds an existing prefab.
+
+## Passive skill type removed, 2026-11-09
+
+There are five skill kinds only: Ranged, Direct, Buff, Shield and Debuff. The unused
+`SkillType.Passive` member was removed (`SkillType` now groups them as Attack, Buff,
+Debuff and Shield); no skill, learnset, save record or asset used it. Passive-like
+effects continue through statuses, buffs, shields and the existing monster passive
+abilities (`PassiveKind`), whose battle indicator (`SkillPassivePresentation`,
+`ElectricPassiveIndicator`) is unchanged because monsters still have passives.

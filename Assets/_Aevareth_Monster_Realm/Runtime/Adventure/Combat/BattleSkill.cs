@@ -5,7 +5,9 @@ namespace Aevareth.Adventure
 {
     // Retained serialized presentation values; never reorder to match gameplay types.
     public enum SkillKind { Ranged = 0, Direct = 1, Buff = 2, Shield = 3, Debuff = 4 }
-    public enum SkillType { Attack = 0, Buff = 1, Debuff = 2, Shield = 3, Passive = 4 }
+    // Gameplay grouping of the five skill kinds (Ranged and Direct are both Attack). There is no Passive skill type;
+    // passive-like effects live in statuses, buffs, shields and the monsters' own passive abilities.
+    public enum SkillType { Attack = 0, Buff = 1, Debuff = 2, Shield = 3 }
     public enum StatusKind { None, Empower, Guard, Focus, Weaken, Poison, Sunder }
     public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff }
     public enum SkillTier { Beginner, Intermediate, Advanced }
