@@ -4,6 +4,8 @@
     <application>
         <activity android:name="com.aevareth.savepicker.SavePickerActivity"
             android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

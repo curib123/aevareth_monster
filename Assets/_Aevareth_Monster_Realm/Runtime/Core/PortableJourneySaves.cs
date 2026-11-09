@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -7,13 +8,20 @@ using UnityEngine;
 
 namespace Aevareth.Core
 {
-    /// <summary>Portable, versioned export/import of the two canonical journey documents.
-    /// Does not alter the automatic save format or the in-memory session.</summary>
+    /// <summary>
+    /// Portable (.aevsave), versioned export/import of the two canonical journey documents, plus the
+    /// New Game and backup-restore transactions. It reuses JourneyProfileStore and WorldSession for
+    /// validation and never changes the automatic-save formats.
+    /// </summary>
     public static class PortableJourneySaves
     {
         public const string Extension = "aevsave";
-        private const int Format = 1;
-        private const int MaximumBytes = 8 * 1024 * 1024;
+        public const int Format = 1;
+        public const int MaximumBytes = 8 * 1024 * 1024;
+        private const string ProfileName = "journey-profile.json";
+        private const string WorldName = "world-progress.json";
+        private const string BackupMarker = "backup.complete";
+        private const string EmptyDigest = "empty";
 
         [Serializable]
         private sealed class Package
@@ -21,190 +29,334 @@ namespace Aevareth.Core
             public int format;
             public string createdUtc;
             public bool testSession;
+            public string appVersion;
+            public int profileVersion;
+            public int worldVersion;
+            public string characterName;
+            public string worldId;
             public string profile;
             public string world;
             public string digest;
         }
 
-        [Serializable] private sealed class ProfilePreview { public string characterName; }
-        [Serializable] private sealed class WorldPreview { public string currentMapId; }
+        [Serializable] private sealed class ProfileProbe { public int version; public string characterName; }
+        [Serializable] private sealed class WorldProbe { public int version; public string currentMapId; }
+        [Serializable] private sealed class Journal { public string backup; public string expectedDigest; public string kind; }
 
-        public static bool HasLocalSave => File.Exists(JourneySavePaths.ProfilePath) || File.Exists(JourneySavePaths.WorldPath);
-        public static string SuggestedName => "Aevareth_Save_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss") + "." + Extension;
-
-        public static bool TryExport(string destination, out string error)
+        private sealed class SaveFileException : Exception
         {
-            error = string.Empty;
+            public SaveProblem Problem { get; }
+            public SaveFileException(SaveProblem problem, string message) : base(message) { Problem = problem; }
+        }
+
+        // ---- Default-location conveniences used by UI -------------------------------------------------
+        public static bool HasLocalSave => HasSave(SaveLocation.Default);
+        public static string SuggestedName => SuggestName(SaveLocation.Default.IsTestSession);
+
+        public static string SuggestName(bool testSession) =>
+            (testSession ? "Aevareth_TestSave_" : "Aevareth_Save_") +
+            DateTime.Now.ToString("yyyy-MM-dd_HHmm", CultureInfo.InvariantCulture) + "." + Extension;
+
+        public static bool HasSave(SaveLocation where) =>
+            File.Exists(where.ProfilePath) || File.Exists(where.WorldPath);
+
+        public static string WorldDisplayName(string worldId)
+        {
+            if (string.IsNullOrWhiteSpace(worldId)) return "Journey beginning";
+            var words = worldId.Replace('_', '-').Split(new[] { '-', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < words.Length; i++)
+                words[i] = char.ToUpperInvariant(words[i][0]) + words[i].Substring(1);
+            return string.Join(" ", words);
+        }
+
+        // ---- Autosave status -----------------------------------------------------------------------
+        public static AutosaveStatus GetAutosaveStatus(SaveLocation where)
+        {
+            string error = string.Empty;
+            var root = AppRoot.Instance;
+            if (root != null && SamePath(where.ProfilePath, JourneySavePaths.ProfilePath))
+                error = !string.IsNullOrEmpty(root.ProfileLoadError) ? root.ProfileLoadError : root.World.LastError;
+            if (!string.IsNullOrEmpty(error))
+                return new AutosaveStatus(HasSave(where), false, null, "Autosave paused: saved data needs attention");
+            DateTime? last = null;
+            foreach (string path in new[] { where.ProfilePath, where.WorldPath })
+                if (File.Exists(path))
+                {
+                    DateTime t = File.GetLastWriteTimeUtc(path);
+                    if (!last.HasValue || t > last.Value) last = t;
+                }
+            return last.HasValue
+                ? new AutosaveStatus(true, true, last, "Autosave on - saved " + last.Value.ToLocalTime().ToString("MMM d, HH:mm", CultureInfo.InvariantCulture))
+                : new AutosaveStatus(false, true, null, "Autosave on - no progress saved yet");
+        }
+
+        // ---- Export ----------------------------------------------------------------------------------
+        public static SaveOperationResult Export(string destination) => Export(SaveLocation.Default, destination);
+
+        public static SaveOperationResult Export(SaveLocation where, string destination)
+        {
             try
             {
-                if (!HasLocalSave) throw new InvalidDataException("No saved journey is available.");
-                if (string.Equals(Path.GetFullPath(destination), Path.GetFullPath(JourneySavePaths.ProfilePath), StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(Path.GetFullPath(destination), Path.GetFullPath(JourneySavePaths.WorldPath), StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("Cannot export over an active game save.");
-                // Read a consistent autosaved snapshot. The caller should not export during a transition.
-                var profile = File.ReadAllBytes(JourneySavePaths.ProfilePath);
-                var world = File.Exists(JourneySavePaths.WorldPath)
-                    ? File.ReadAllBytes(JourneySavePaths.WorldPath) : Array.Empty<byte>();
-                ValidateDocuments(profile, world);
+                if (string.IsNullOrWhiteSpace(destination)) throw new SaveFileException(SaveProblem.StorageFailure, "Choose where to save the file.");
+                if (!File.Exists(where.ProfilePath)) throw new SaveFileException(SaveProblem.NoSave, "There is no saved journey to export yet.");
+                string full = Path.GetFullPath(destination);
+                if (SamePath(full, where.ProfilePath) || SamePath(full, where.WorldPath))
+                    throw new SaveFileException(SaveProblem.StorageFailure, "A save cannot be exported over the active game save.");
+
+                // Autosave writes are atomic, so each document is a complete committed snapshot.
+                byte[] profile = File.ReadAllBytes(where.ProfilePath);
+                byte[] world = File.Exists(where.WorldPath) ? File.ReadAllBytes(where.WorldPath) : Array.Empty<byte>();
+                SavePreview preview = ValidateDocuments(where, profile, world, null);
                 var package = new Package
                 {
                     format = Format,
-                    createdUtc = DateTime.UtcNow.ToString("o"),
-                    testSession = IsTestSession,
+                    createdUtc = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture),
+                    testSession = where.IsTestSession,
+                    appVersion = Application.version,
+                    profileVersion = JourneyProfile.CurrentSchemaVersion,
+                    worldVersion = ProbeWorldVersion(world),
+                    characterName = preview.CharacterName,
+                    worldId = preview.WorldId,
                     profile = Convert.ToBase64String(profile),
                     world = Convert.ToBase64String(world),
                     digest = Digest(profile, world)
                 };
                 byte[] payload = Encoding.UTF8.GetBytes(JsonUtility.ToJson(package, true));
-                if (payload.Length > MaximumBytes) throw new InvalidDataException("The save package exceeds the size limit.");
-                WriteSafely(destination, payload);
-                return true;
+                if (payload.Length > MaximumBytes) throw new SaveFileException(SaveProblem.TooLarge, "The save is too large to export.");
+                WriteAtomic(full, payload);
+                return new SaveOperationResult(preview);
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
-                                       ex is ArgumentException || ex is FormatException ||
-                                       ex is CryptographicException)
-            { error = ex.Message; return false; }
+            catch (Exception ex) { return Fail(ex, "The save could not be exported."); }
         }
 
-        public static bool TryImport(string source, out string error)
-        {
-            error = string.Empty;
-            try
-            {
-                if (new FileInfo(source).Length > MaximumBytes)
-                    throw new InvalidDataException("The save file is too large.");
-                var package = JsonUtility.FromJson<Package>(File.ReadAllText(source, Encoding.UTF8));
-                if (package == null || package.format != Format)
-                    throw new InvalidDataException("Unsupported Aevareth save file.");
-                if (package.testSession != IsTestSession)
-                    throw new InvalidDataException("Test and production saves cannot be interchanged.");
-                var profile = Convert.FromBase64String(package.profile ?? "");
-                var world = Convert.FromBase64String(package.world ?? "");
-                if (!string.Equals(Digest(profile, world), package.digest, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("The saved game's integrity check failed.");
-                ValidateDocuments(profile, world);
+        // ---- Preview / import -----------------------------------------------------------------------
+        public static SaveOperationResult ReadPreview(string source) => ReadPreview(SaveLocation.Default, source);
 
-                // Create a complete recovery snapshot before touching any live save.
-                string backup = Path.Combine(JourneySavePaths.DirectoryPath, "SaveBackups",
-                    "before-import-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff") + "-" + Guid.NewGuid().ToString("N"));
-                Directory.CreateDirectory(backup);
-                BackupExisting(backup);
-                try
-                {
-                    WriteSafely(JourneySavePaths.ProfilePath, profile);
-                    if (world.Length > 0) WriteSafely(JourneySavePaths.WorldPath, world);
-                    else if (File.Exists(JourneySavePaths.WorldPath)) File.Delete(JourneySavePaths.WorldPath);
-                    AppRoot.Instance?.ReloadJourneyFromDisk();
-                    if (AppRoot.Instance != null &&
-                        (!string.IsNullOrEmpty(AppRoot.Instance.ProfileLoadError) ||
-                         !string.IsNullOrEmpty(AppRoot.Instance.World.LastError)))
-                        throw new InvalidDataException("The imported save could not be reloaded.");
-                }
-                catch
-                {
-                    RestoreExisting(backup);
-                    AppRoot.Instance?.ReloadJourneyFromDisk();
-                    throw;
-                }
-                return true;
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
-                                       ex is ArgumentException || ex is FormatException ||
-                                       ex is CryptographicException)
-            { error = ex.Message; return false; }
+        public static SaveOperationResult ReadPreview(SaveLocation where, string source)
+        {
+            try { return new SaveOperationResult(ReadPackage(where, source, out _, out _)); }
+            catch (Exception ex) { return Fail(ex, "The save file could not be read."); }
         }
 
-        public static bool TryStartNew(out string error)
+        public static SaveOperationResult Import(string source) => Import(SaveLocation.Default, source);
+
+        public static SaveOperationResult Import(SaveLocation where, string source)
         {
-            error = string.Empty;
-            string backup = null;
+            byte[] profile, world; SavePreview preview;
+            try { preview = ReadPackage(where, source, out profile, out world); }
+            catch (Exception ex) { return Fail(ex, "The save file could not be read."); }
+            var result = Apply(where, "before-import", Digest(profile, world), profile, world);
+            return result.Success ? new SaveOperationResult(preview) : result;
+        }
+
+        // ---- New game ---------------------------------------------------------------------------------
+        public static SaveOperationResult StartNew() => StartNew(SaveLocation.Default);
+
+        public static SaveOperationResult StartNew(SaveLocation where) =>
+            Apply(where, "before-new", EmptyDigest, null, null);
+
+        // ---- Backups ----------------------------------------------------------------------------------
+        public static string[] ListBackups(SaveLocation where)
+        {
+            if (!Directory.Exists(where.BackupRoot)) return Array.Empty<string>();
+            var names = new System.Collections.Generic.List<string>();
+            foreach (string dir in Directory.GetDirectories(where.BackupRoot))
+                if (File.Exists(Path.Combine(dir, BackupMarker))) names.Add(Path.GetFileName(dir));
+            names.Sort(StringComparer.Ordinal);
+            names.Reverse();
+            return names.ToArray();
+        }
+
+        /// <summary>Restores a retained backup folder through the same all-or-nothing transaction.</summary>
+        public static SaveOperationResult RestoreBackup(SaveLocation where, string backupName)
+        {
             try
             {
-                if (File.Exists(JourneySavePaths.ProfilePath) || File.Exists(JourneySavePaths.WorldPath))
-                {
-                    backup = Path.Combine(JourneySavePaths.DirectoryPath, "SaveBackups",
-                        "before-new-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff") + "-" + Guid.NewGuid().ToString("N"));
-                    Directory.CreateDirectory(backup);
-                    BackupExisting(backup);
-                }
-                try
-                {
-                    if (File.Exists(JourneySavePaths.ProfilePath)) File.Delete(JourneySavePaths.ProfilePath);
-                    if (File.Exists(JourneySavePaths.WorldPath)) File.Delete(JourneySavePaths.WorldPath);
-                    AppRoot.Instance?.ReloadJourneyFromDisk();
-                }
-                catch
-                {
-                    if (backup != null) RestoreExisting(backup);
-                    AppRoot.Instance?.ReloadJourneyFromDisk();
-                    throw;
-                }
+                if (string.IsNullOrEmpty(backupName) || backupName != Path.GetFileName(backupName))
+                    throw new SaveFileException(SaveProblem.Missing, "That backup does not exist.");
+                string dir = Path.Combine(where.BackupRoot, backupName);
+                if (!File.Exists(Path.Combine(dir, BackupMarker))) throw new SaveFileException(SaveProblem.Missing, "That backup does not exist.");
+                string p = Path.Combine(dir, ProfileName), w = Path.Combine(dir, WorldName);
+                byte[] profile = File.Exists(p) ? File.ReadAllBytes(p) : null;
+                byte[] world = File.Exists(w) ? File.ReadAllBytes(w) : Array.Empty<byte>();
+                if (profile == null) throw new SaveFileException(SaveProblem.Missing, "That backup holds no journey profile.");
+                ValidateDocuments(where, profile, world, null);
+                return Apply(where, "before-restore", Digest(profile, world), profile, world);
+            }
+            catch (Exception ex) { return Fail(ex, "The backup could not be restored."); }
+        }
+
+        // ---- Interrupted transaction recovery ---------------------------------------------------------
+        /// <summary>
+        /// Call before the live documents are read. If a previous import/new-game stopped part-way, the
+        /// retained backup is restored unless the live documents already equal the intended result.
+        /// </summary>
+        public static bool RecoverInterruptedTransaction(SaveLocation where)
+        {
+            try
+            {
+                if (!File.Exists(where.JournalPath)) return false;
+                var journal = JsonUtility.FromJson<Journal>(File.ReadAllText(where.JournalPath, Encoding.UTF8));
+                if (journal == null || string.IsNullOrEmpty(journal.backup))
+                { File.Delete(where.JournalPath); return false; }
+                if (LiveDigest(where) == journal.expectedDigest)
+                { File.Delete(where.JournalPath); return false; }
+                string dir = Path.Combine(where.BackupRoot, Path.GetFileName(journal.backup));
+                if (!File.Exists(Path.Combine(dir, BackupMarker))) return false; // Keep the journal; never guess.
+                RestoreFromBackup(where, dir);
+                File.Delete(where.JournalPath);
                 return true;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
-            { error = ex.Message; return false; }
+            {
+                Debug.LogWarning("An interrupted save operation could not be recovered yet: " + ex.Message);
+                return false;
+            }
         }
 
-        public static bool TryReadPreview(string source, out string createdUtc, out string error)
+        // ---- Transaction core ---------------------------------------------------------------------------
+        private static SaveOperationResult Apply(SaveLocation where, string label, string expectedDigest, byte[] profile, byte[] world)
         {
-            createdUtc = string.Empty; error = string.Empty;
+            string backup = null;
+            bool journaled = false;
             try
             {
-                if (new FileInfo(source).Length > MaximumBytes) throw new InvalidDataException("Save file is too large.");
-                var p = JsonUtility.FromJson<Package>(File.ReadAllText(source, Encoding.UTF8));
-                if (p == null || p.format != Format) throw new InvalidDataException("Unsupported save file.");
-                if (p.testSession != IsTestSession) throw new InvalidDataException("A test-session save cannot be loaded in a production session.");
-                var profile = Convert.FromBase64String(p.profile ?? "");
-                var world = Convert.FromBase64String(p.world ?? "");
-                if (Digest(profile, world) != p.digest) throw new InvalidDataException("Save file checksum mismatch.");
-                ValidateDocuments(profile, world);
-                var identity = JsonUtility.FromJson<ProfilePreview>(Encoding.UTF8.GetString(profile));
-                var location = world.Length == 0 ? null : JsonUtility.FromJson<WorldPreview>(Encoding.UTF8.GetString(world));
-                string adventurer = string.IsNullOrWhiteSpace(identity?.characterName) ? "New adventurer" : identity.characterName;
-                string region = string.IsNullOrWhiteSpace(location?.currentMapId) ? "Journey beginning" : location.currentMapId;
-                createdUtc = adventurer + " / " + region + " / " + p.createdUtc;
-                return true;
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
-                                       ex is ArgumentException || ex is FormatException ||
-                                       ex is CryptographicException)
-            { error = ex.Message; return false; }
-        }
+                if (HasSave(where))
+                {
+                    backup = Path.Combine(where.BackupRoot, label + "-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+                    Directory.CreateDirectory(backup);
+                    CopyIfExists(where.ProfilePath, Path.Combine(backup, ProfileName));
+                    CopyIfExists(where.WorldPath, Path.Combine(backup, WorldName));
+                    File.WriteAllText(Path.Combine(backup, BackupMarker), DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
+                    WriteAtomic(where.JournalPath, Encoding.UTF8.GetBytes(JsonUtility.ToJson(new Journal
+                    { backup = Path.GetFileName(backup), expectedDigest = expectedDigest, kind = label })));
+                    journaled = true;
+                }
 
-        private static bool IsTestSession
-        {
-            get
+                if (profile == null) { DeleteIfExists(where.ProfilePath); DeleteIfExists(where.WorldPath); }
+                else
+                {
+                    WriteAtomic(where.ProfilePath, profile);
+                    if (world != null && world.Length > 0) WriteAtomic(where.WorldPath, world);
+                    else DeleteIfExists(where.WorldPath);
+                }
+
+                string reloadError = where.Reload != null ? where.Reload() : string.Empty;
+                if (!string.IsNullOrEmpty(reloadError))
+                    throw new SaveFileException(SaveProblem.InvalidProgress, "The saved game could not be reloaded.");
+                if (journaled) DeleteIfExists(where.JournalPath);
+                return new SaveOperationResult();
+            }
+            catch (Exception ex)
             {
-#if UNITY_EDITOR
-                return JourneySavePaths.IsTestSession;
-#else
-                return false;
-#endif
+                bool rollbackFailed = false;
+                if (backup != null)
+                {
+                    try
+                    {
+                        RestoreFromBackup(where, backup);
+                        where.Reload?.Invoke();
+                        DeleteIfExists(where.JournalPath);
+                    }
+                    catch (Exception) { rollbackFailed = true; } // The journal stays so the next launch retries.
+                }
+                else if (profile != null)
+                {
+                    // There was nothing to restore, so remove anything partially written.
+                    try { DeleteIfExists(where.ProfilePath); DeleteIfExists(where.WorldPath); where.Reload?.Invoke(); }
+                    catch (Exception) { rollbackFailed = true; }
+                }
+                string message = ex is SaveFileException sf ? sf.Message : "Your progress was kept; the operation could not finish.";
+                return new SaveOperationResult(SaveProblem.RolledBack, message, rollbackFailed);
             }
         }
 
-        private static void ValidateDocuments(byte[] profile, byte[] world)
+        private static void RestoreFromBackup(SaveLocation where, string backup)
         {
-            if (profile.Length == 0 || profile.Length > MaximumBytes || world.Length > MaximumBytes)
-                throw new InvalidDataException("The save data is empty or too large.");
-            string folder = Path.Combine(JourneySavePaths.DirectoryPath, "SaveValidation", Guid.NewGuid().ToString("N"));
+            RestoreOne(Path.Combine(backup, ProfileName), where.ProfilePath);
+            RestoreOne(Path.Combine(backup, WorldName), where.WorldPath);
+        }
+
+        private static void RestoreOne(string backup, string live)
+        {
+            if (File.Exists(backup)) WriteAtomic(live, File.ReadAllBytes(backup));
+            else DeleteIfExists(live);
+        }
+
+        private static string LiveDigest(SaveLocation where)
+        {
+            if (!File.Exists(where.ProfilePath) && !File.Exists(where.WorldPath)) return EmptyDigest;
+            if (!File.Exists(where.ProfilePath)) return "partial";
+            byte[] world = File.Exists(where.WorldPath) ? File.ReadAllBytes(where.WorldPath) : Array.Empty<byte>();
+            return Digest(File.ReadAllBytes(where.ProfilePath), world);
+        }
+
+        // ---- Package reading and validation -------------------------------------------------------------
+        private static SavePreview ReadPackage(SaveLocation where, string source, out byte[] profile, out byte[] world)
+        {
+            if (string.IsNullOrWhiteSpace(source) || !File.Exists(source))
+                throw new SaveFileException(SaveProblem.Missing, "The save file could not be found.");
+            long length = new FileInfo(source).Length;
+            if (length > MaximumBytes) throw new SaveFileException(SaveProblem.TooLarge, "That file is too large to be an Aevareth save.");
+            if (length == 0) throw new SaveFileException(SaveProblem.NotASave, "That file is empty.");
+
+            string text = File.ReadAllText(source, Encoding.UTF8).TrimStart('﻿', ' ', '\t', '\r', '\n');
+            if (!text.StartsWith("{", StringComparison.Ordinal))
+                throw new SaveFileException(SaveProblem.NotASave, "That is not an Aevareth save file.");
+            Package package;
+            try { package = JsonUtility.FromJson<Package>(text); }
+            catch (ArgumentException) { throw new SaveFileException(SaveProblem.Corrupted, "The save file is damaged and cannot be read."); }
+            if (package == null || package.format <= 0 || string.IsNullOrEmpty(package.profile) || string.IsNullOrEmpty(package.digest))
+                throw new SaveFileException(SaveProblem.NotASave, "That is not an Aevareth save file.");
+            if (package.format > Format)
+                throw new SaveFileException(SaveProblem.Incompatible, "This save was made by a newer version of Aevareth. Update the game to load it.");
+            if (package.testSession != where.IsTestSession)
+                throw new SaveFileException(SaveProblem.WrongEnvironment, package.testSession
+                    ? "This is a test save and cannot be loaded into a real adventure."
+                    : "This is a real adventure save and cannot be loaded into a test session.");
+            try
+            {
+                profile = Convert.FromBase64String(package.profile);
+                world = Convert.FromBase64String(package.world ?? string.Empty);
+            }
+            catch (FormatException) { throw new SaveFileException(SaveProblem.Corrupted, "The save file is damaged and cannot be read."); }
+            if (!string.Equals(Digest(profile, world), package.digest, StringComparison.OrdinalIgnoreCase))
+                throw new SaveFileException(SaveProblem.Corrupted, "The save file failed its integrity check. It may be damaged or edited.");
+            DateTime? created = DateTime.TryParse(package.createdUtc, CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind, out DateTime parsed) ? parsed.ToUniversalTime() : (DateTime?)null;
+            return ValidateDocuments(where, profile, world, created, package.format);
+        }
+
+        private static SavePreview ValidateDocuments(SaveLocation where, byte[] profile, byte[] world, DateTime? created, int format = Format)
+        {
+            if (profile == null || profile.Length == 0 || profile.Length > MaximumBytes || world.Length > MaximumBytes)
+                throw new SaveFileException(SaveProblem.InvalidProgress, "The save contains no usable progress.");
+            string folder = Path.Combine(where.Directory, "SaveValidation", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             try
             {
-                string profileFile = Path.Combine(folder, "profile.json");
+                string profileFile = Path.Combine(folder, ProfileName);
                 File.WriteAllBytes(profileFile, profile);
                 var store = new JourneyProfileStore(profileFile);
-                store.Load();
+                JourneyProfile loaded;
+                try { loaded = store.Load(); }
+                catch (Exception ex) when (ex is IOException || ex is ArgumentException)
+                { throw new SaveFileException(SaveProblem.InvalidProgress, "The saved adventurer could not be read."); }
                 if (!string.IsNullOrEmpty(store.LastLoadError))
-                    throw new InvalidDataException(store.LastLoadError);
+                    throw new SaveFileException(SaveProblem.Incompatible, "The saved adventurer uses a format this version cannot read.");
+                if (!loaded.HasCharacter)
+                    throw new SaveFileException(SaveProblem.InvalidProgress, "The save has no adventurer.");
+                string worldId = string.Empty;
                 if (world.Length > 0)
                 {
-                    string worldFile = Path.Combine(folder, "world.json");
+                    string worldFile = Path.Combine(folder, WorldName);
                     File.WriteAllBytes(worldFile, world);
                     var session = new WorldSession(worldFile);
                     if (!string.IsNullOrEmpty(session.LastError) || session.LoadedSaveVersion == 0)
-                        throw new InvalidDataException("Saved world progress is invalid: " + session.LastError);
+                        throw new SaveFileException(SaveProblem.Incompatible, "The saved world progress is damaged or from a newer version.");
+                    worldId = session.Progress.CurrentMapId;
                 }
+                return new SavePreview(loaded.CharacterName, worldId, created, format, world.Length > 0);
             }
             finally
             {
@@ -214,7 +366,14 @@ namespace Aevareth.Core
             }
         }
 
-        private static string Digest(byte[] profile, byte[] world)
+        private static int ProbeWorldVersion(byte[] world)
+        {
+            if (world.Length == 0) return 0;
+            try { return JsonUtility.FromJson<WorldProbe>(Encoding.UTF8.GetString(world)).version; }
+            catch (ArgumentException) { return 0; }
+        }
+
+        public static string Digest(byte[] profile, byte[] world)
         {
             using (var sha = SHA256.Create())
             {
@@ -226,29 +385,24 @@ namespace Aevareth.Core
             }
         }
 
-        private static void BackupExisting(string directory)
+        // ---- File helpers -----------------------------------------------------------------------------
+        private static SaveOperationResult Fail(Exception ex, string fallback)
         {
-            if (File.Exists(JourneySavePaths.ProfilePath))
-                File.Copy(JourneySavePaths.ProfilePath, Path.Combine(directory, "journey-profile.json"));
-            if (File.Exists(JourneySavePaths.WorldPath))
-                File.Copy(JourneySavePaths.WorldPath, Path.Combine(directory, "world-progress.json"));
+            if (ex is SaveFileException sf) return new SaveOperationResult(sf.Problem, sf.Message);
+            if (ex is IOException || ex is UnauthorizedAccessException)
+                return new SaveOperationResult(SaveProblem.StorageFailure, "The device storage could not be used. Check free space and try again.");
+            Debug.LogWarning(fallback + " " + ex.GetType().Name + ": " + ex.Message);
+            return new SaveOperationResult(SaveProblem.StorageFailure, fallback);
         }
 
-        private static void RestoreExisting(string directory)
-        {
-            RestoreOne(Path.Combine(directory, "journey-profile.json"), JourneySavePaths.ProfilePath);
-            RestoreOne(Path.Combine(directory, "world-progress.json"), JourneySavePaths.WorldPath);
-        }
+        private static bool SamePath(string a, string b) =>
+            string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
 
-        private static void RestoreOne(string backup, string live)
-        {
-            if (File.Exists(backup)) File.Copy(backup, live, true);
-            else if (File.Exists(live)) File.Delete(live);
-        }
+        private static void CopyIfExists(string from, string to) { if (File.Exists(from)) File.Copy(from, to, false); }
+        private static void DeleteIfExists(string path) { if (File.Exists(path)) File.Delete(path); }
 
-        private static void WriteSafely(string path, byte[] bytes)
+        private static void WriteAtomic(string path, byte[] bytes)
         {
-            if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("A file path is required.");
             string directory = Path.GetDirectoryName(Path.GetFullPath(path));
             Directory.CreateDirectory(directory);
             string temporary = path + ".tmp-" + Guid.NewGuid().ToString("N");
@@ -261,12 +415,12 @@ namespace Aevareth.Core
                 }
                 if (File.Exists(path))
                 {
-                    try { File.Replace(temporary, path, null); }
+                    try { JourneyFileReplacement.ReplaceExisting(temporary, path); }
                     catch (PlatformNotSupportedException) { File.Copy(temporary, path, true); }
                 }
                 else File.Move(temporary, path);
             }
-            finally { if (File.Exists(temporary)) File.Delete(temporary); }
+            finally { try { if (File.Exists(temporary)) File.Delete(temporary); } catch (IOException) { } }
         }
     }
 }

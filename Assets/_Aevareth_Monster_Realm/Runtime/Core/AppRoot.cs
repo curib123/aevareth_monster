@@ -41,6 +41,9 @@ namespace Aevareth.Core
             Instance = this;
             DontDestroyOnLoad(gameObject);
             _profileStore = new JourneyProfileStore(JourneySavePaths.ProfilePath);
+            // A previous import/new-game that stopped part-way is rolled back before anything is read.
+            if (PortableJourneySaves.RecoverInterruptedTransaction(SaveLocation.Default))
+                Debug.LogWarning("An interrupted save operation was rolled back to your previous progress.", this);
             try
             {
                 _profile = _profileStore.Load();
