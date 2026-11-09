@@ -95,11 +95,27 @@ Targets: `home.sleep`, `home.codex`, `home.bag`, `home.shop`, `home.continue`, `
 
 ## Verification
 
-* EditMode: `HomeTutorialPersistenceTests` (status machine, store round trip, legacy migration, `.aevsave`
-  export/import) and `HomeTutorialAuthoringTests` (saved scene/prefab/sequence bindings, passive arrow prefab,
-  cue catalog).
-* PlayMode (`AdventureFlowTests.HomeTutorial`): the full flow with real pointer input, skip confirmation,
-  resume, no duplicates, legacy saves, Replay from Settings > Help leaving the save byte-identical, blink vs
-  Reduced Motion/Flash.
-* Not covered: a physical Android device, multiple portrait resolutions/notches (the batch run is 640x480
-  letterboxed), and screen-reader behaviour.
+Run in clean batch Editors (Unity 6000.5.6f1, `AEVARETH_TEST_SESSION` tokens, no interactive Editor).
+
+* **EditMode**: `HomeTutorialPersistenceTests` (status machine, store round trip, legacy migration, `.aevsave`
+  export/import) and `HomeTutorialAuthoringTests` (saved scene/prefab/sequence bindings, passive arrow prefab, cue
+  catalog). The full suite was run on the branch and on `main`: the same 189 failures and 6 inconclusive tests
+  exist on `main` (battle, skill and monster data); the only difference was the dialogue-prefab contract test,
+  which now allows the hidden skip button.
+* **PlayMode** (`AdventureFlowTests.HomeTutorial`, `TutorialArrowPlacementTests`): the whole tutorial with real
+  pointer input (welcome, rest, wake, Codex, Inventory, Shop, Continue Adventure to the World Map, completion
+  saved, no coins or items changed), skip confirmation (No keeps it, Yes persists), resume at a saved step,
+  no duplicate controllers/arrows, older saves not forced, Replay from Settings > Help on Home and from the World
+  Map leaving the save byte-identical, blink rate and Reduced Motion/Flash behaviour, placement across overlay and
+  camera canvases, three scalers and five screen positions, retargeting and fade-out. With the existing
+  Startup/Commerce/Shop/Inventory/Dialogue/Settings/HomeHub suites 95 of 99 passed; the 3 failures
+  (`KeyboardReachesAtlasSettingsAndCourseJournalWithoutJourneyWrites`,
+  `PointerVisitsRestDialogueAndWildEncounterThenReturnsToTheSameMap`,
+  `WildEncounterShowsItsFrontSpriteInDialogueBeforeBattle`) fail identically on `main`.
+* **Camera previews** (opt-in `HomeTutorialCameraPreviewsAreRecordedWhenRequested`, set
+  `AEVARETH_TUTORIAL_CAPTURE_DIR`): 1080x1920 renders of the welcome dialogue, the arrow on Sleep, Codex, the
+  top-edge Inventory bag and Continue Adventure, Settings > Help with Replay, and the skip confirmation.
+  These are camera evidence, not device evidence.
+* **Not verified**: a physical Android device, notches and other portrait resolutions beyond the synthetic
+  scaler cases, touch latency, and screen-reader behaviour. The Replay entry from other screens was exercised
+  from the World Map only.
