@@ -35290,6 +35290,66 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  CasterOpacity:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.32
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.37
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.56
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.585
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   CameraZoom:
     serializedVersion: 2
     m_Curve:
@@ -35934,7 +35994,7 @@ MonoBehaviour:
     Anchor: 0
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 600, y: 640}
+    Size: {x: 760, y: 800}
     Start: 0.3
     End: 0.38
     FramesPerSecond: 14
@@ -36101,7 +36161,7 @@ MonoBehaviour:
     Anchor: 0
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 600, y: 640}
+    Size: {x: 760, y: 800}
     Start: 0.38
     End: 0.56
     FramesPerSecond: 12
@@ -36274,7 +36334,7 @@ MonoBehaviour:
     Anchor: 0
     Offset: {x: 0, y: 0}
     Travel: {x: 0, y: 0}
-    Size: {x: 640, y: 680}
+    Size: {x: 800, y: 840}
     Start: 0.56
     End: 0.62
     FramesPerSecond: 6

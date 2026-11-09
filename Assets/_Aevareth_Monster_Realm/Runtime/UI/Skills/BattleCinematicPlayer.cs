@@ -456,6 +456,12 @@ namespace Aevareth.UI
                 Quaternion.Euler(0,0,Mathf.Clamp(cameraFrame.Tilt,-1.5f,1.5f)*strength);
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
+            if (score.CasterOpacity != null)
+            {
+                var tint = _caster.color;
+                tint.a = _casterColor.a * Mathf.Clamp01(score.CasterOpacity.Evaluate(t));
+                _caster.color = tint;
+            }
             // Subtle animated anticipation is added to each existing bespoke
             // monster motion curve. It does not overwrite authored leaps or dashes.
             float chargePhase=Mathf.SmoothStep(0f,1f,

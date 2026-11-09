@@ -40,6 +40,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Skyfang Blitz must be an Air direct skill in the catalog.");
             ConfigureImporters();
             if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab) == null) CreatePrefab(skill);
+            else UpgradeSavedPrefab();
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab);
             if (presentation == null || presentation.SkillId != Id || presentation.AuthoredSequence == null)
                 throw new InvalidOperationException("The Skyfang Blitz prefab is incomplete.");
@@ -103,6 +104,44 @@ namespace Aevareth.Editor
             });
         }
 
+        // Large enough to read around a big near companion; the monster itself is hidden by CasterOpacity.
+        private static readonly Vector2 TornadoSize = new Vector2(760, 800), BurstSize = new Vector2(800, 840);
+        private static readonly Vector2 FirstTornadoSize = new Vector2(600, 640), FirstBurstSize = new Vector2(640, 680);
+
+        // Visible while it leaps, gone once the funnel has closed around it, back as the funnel bursts.
+        private static AnimationCurve Vanish() => Curve(0, 1, .32f, 1, .37f, 0, Release, 0, .585f, 1, 1, 1);
+
+        /// <summary>Narrow upgrade of the first saved prefab: only untouched generated values change.</summary>
+        private static void UpgradeSavedPrefab()
+        {
+            var root = PrefabUtility.LoadPrefabContents(Prefab);
+            try
+            {
+                var score = root.GetComponent<SkillAuthoredSequence>();
+                if (score == null) throw new InvalidOperationException("The Skyfang Blitz prefab has no authored sequence.");
+                bool dirty = false;
+                if (score.CasterOpacity == null || score.CasterOpacity.keys.All(k => Mathf.Approximately(k.value, 1)))
+                {
+                    score.CasterOpacity = Vanish();
+                    dirty = true;
+                }
+                foreach (var track in score.Sprites)
+                {
+                    if (track.Image == null) continue;
+                    string name = track.Image.name;
+                    if ((name == "Tornado forms around the monster" || name == "Tornado spins") && track.Size == FirstTornadoSize)
+                    { track.Size = TornadoSize; dirty = true; }
+                    else if (name == "Funnel bursts open" && track.Size == FirstBurstSize)
+                    { track.Size = BurstSize; dirty = true; }
+                }
+                if (!dirty) return;
+                score.ResetEffect();
+                if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
+                    throw new InvalidOperationException("Could not upgrade the Skyfang Blitz prefab.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         private static void CreatePrefab(BattleSkill skill)
         {
             var icon = AssetDatabase.LoadAssetAtPath<Sprite>(Icon) ?? throw new InvalidOperationException("Missing icon: " + Icon);
@@ -125,6 +164,7 @@ namespace Aevareth.Editor
                 score.CasterScaleY = Curve(0, 1, .14f, .90f, .30f, 1.12f, .40f, 1, 1, 1);
                 score.CameraZoom = Curve(0, 1, .30f, 1.02f, Release, 1, Contact, 1.08f, Recovery, 1.02f, 1, 1);
                 score.CameraShake = Curve(0, 0, .66f, 0, Contact, 16, .80f, 5, 1, 0);
+                score.CasterOpacity = Vanish();
                 var caster = SkillAuthoredSequence.Anchor.Caster;
                 var target = SkillAuthoredSequence.Anchor.Target;
                 var gather = Track(root, "Wind gathers underfoot", frames.Take(4).ToArray(), caster, .02f, .26f,
@@ -132,13 +172,13 @@ namespace Aevareth.Editor
                     Curve(0, .7f, 1, 1.05f), Curve(0, 0, .2f, 1, .8f, 1, 1, 0));
                 // The tornado is nearly opaque: it is what hides the leaping monster.
                 var forming = Track(root, "Tornado forms around the monster", frames.Skip(4).Take(2).ToArray(), caster, .30f, .38f,
-                    new Vector2(600, 640), Vector2.zero, 14, false, false,
+                    TornadoSize, Vector2.zero, 14, false, false,
                     Curve(0, .8f, 1, 1), Curve(0, .6f, 1, 1));
                 var spin = Track(root, "Tornado spins", frames.Skip(6).Take(4).ToArray(), caster, .38f, Release,
-                    new Vector2(600, 640), Vector2.zero, 12, true, false,
+                    TornadoSize, Vector2.zero, 12, true, false,
                     Curve(0, 1, 1, 1.03f), Curve(0, 1, .85f, 1, 1, .75f));
                 var burst = Track(root, "Funnel bursts open", frames.Skip(10).Take(1).ToArray(), caster, Release, .62f,
-                    new Vector2(640, 680), Vector2.zero, 6, false, false,
+                    BurstSize, Vector2.zero, 6, false, false,
                     Curve(0, 1, 1, 1.35f), Curve(0, .8f, 1, 0));
                 // Head of the fang lands on the monster; the trail streams behind it along the dive.
                 var dive = Track(root, "Fang dive trail", frames.Skip(11).Take(2).ToArray(), caster, Release, .73f,
