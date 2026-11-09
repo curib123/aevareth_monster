@@ -38,6 +38,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(scroll.content.anchoredPosition.y-top,Is.GreaterThan(20f),"One wheel step moves the authored product list by a useful amount.");
             scroll.verticalNormalizedPosition=0;yield return null;
             Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.01f),"Touch scrolling must remain in place until focus changes.");
+            // The drawer also lists the newer revival, renewal and support items, so the last Prism is not always at the bottom: bring it into view before tapping it.
+            CommerceUi.Reveal(scroll,ActiveCommerceButton("BattleItem_prism-psychic").gameObject);yield return null;
             yield return Click(ActiveCommerceButton("BattleItem_prism-psychic"));
             Assert.That(view.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("chance")),Is.True);
             var selected=view.GetComponentsInChildren<Image>(true).Single(image=>image.name=="Selected Item Artwork");
