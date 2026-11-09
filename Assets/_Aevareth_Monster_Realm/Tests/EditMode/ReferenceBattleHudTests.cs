@@ -100,7 +100,11 @@ namespace Aevareth.Tests.EditMode
                 Rect far = VisibleBounds(stage, content, images.Single(image => image.name == "Enemy Front Art"));
                 float depthRatio = Mathf.Max(near.width, near.height) / Mathf.Max(far.width, far.height);
                 Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.30f).Within(.015f), "The near ground contact occupies the left foreground.");
-                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.72f).Within(.015f), "The far ground contact occupies the right background.");
+                Assert.That(farContact.x / content.rect.width, Is.EqualTo(.79f).Within(.015f), "The far ground contact occupies the right background.");
+                Assert.That(farContact.x - nearContact.x, Is.GreaterThan(.47f * content.rect.width),
+                    "The opponent retains clear horizontal distance from the player's foreground contact.");
+                Assert.That(farContact.y - nearContact.y, Is.GreaterThan(.50f * content.rect.width),
+                    "The opponent sits visibly deeper into the arena, not on the same ground plane.");
                 Assert.That(nearContact.y - health.yMax, Is.EqualTo(72f * content.rect.width / 1080f).Within(2f),
                     "The near feet remain just above the existing player health panel.");
                 Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The same fifth form has a visibly stronger near/far depth difference.");
@@ -161,7 +165,7 @@ namespace Aevareth.Tests.EditMode
                             Assert.That(Vector2.Distance(nearContact, firstNear), Is.LessThan(.2f), label + " near contact stays fixed across growth.");
                             Assert.That(Vector2.Distance(farContact, firstFar), Is.LessThan(.2f), label + " far contact stays fixed across growth.");
                             Assert.That(nearContact.x / content.rect.width, Is.EqualTo(.30f).Within(.015f), label);
-                            Assert.That(farContact.x / content.rect.width, Is.EqualTo(.72f).Within(.015f), label);
+                            Assert.That(farContact.x / content.rect.width, Is.EqualTo(.79f).Within(.015f), label);
                             float lower = Bounds(content, (RectTransform)HealthPanel(content, "Player").transform).yMax;
                             float upper = Bounds(content, (RectTransform)HealthPanel(content, "Enemy").transform).yMin;
                             Rect nearBody = VisibleBounds(stage, content, near), farBody = VisibleBounds(stage, content, far);
