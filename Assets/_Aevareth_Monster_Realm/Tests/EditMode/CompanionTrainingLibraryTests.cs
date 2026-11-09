@@ -148,7 +148,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(scroll.viewport.rect.height, Is.GreaterThanOrEqualTo(3 * height + 20),"The shared readable cards must retain several visible rows.");
             Assert.That(scroll.vertical&&!scroll.horizontal,Is.True);
             Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
-            Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").text, Does.Contain("No cooldown"));
+            Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").text, Does.Not.Contain("cooldown").IgnoreCase);
             Assert.That(card.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text, Does.Not.Contain("0 turns"));
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
             Assert.That(catalog, Is.Not.Null);

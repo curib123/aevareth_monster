@@ -46,9 +46,9 @@ namespace Aevareth.Tests.EditMode
             var snapshot = (BattleSnapshot)capture.Invoke(battle, null);
             Assert.That(snapshot.IsValid, Is.True, "A single unlocked move is a valid checkpoint.");
             string locked = SkillLearning.Progression(_monster)[1].Id;
-            var legacy = new[] { new BattleMoveSnapshot { id = locked, uses = 1, cooldown = 0 } };
+            var legacy = new[] { new BattleMoveSnapshot { id = locked, uses = 1 } };
             snapshot.playerMoves = legacy;
-            snapshot.enemyMoves = new[] { new BattleMoveSnapshot { id = locked, uses = 1, cooldown = 0 } };
+            snapshot.enemyMoves = new[] { new BattleMoveSnapshot { id = locked, uses = 1 } };
             if (party) snapshot.playerParty[0].moves = legacy;
             Assert.That(snapshot.IsValid, Is.True);
 

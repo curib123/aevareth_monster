@@ -83,14 +83,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.Victory, Is.False);
         }
 
-        [Test] public void BenchedFighterRetainsShieldAndCooldownWithoutBeingRefreshed()
+        [Test] public void BenchedFighterRetainsShieldAndUsesWithoutBeingRefreshed()
         {
             var battle = Party();
             Assert.That(battle.TryUseSkill(3), Is.True);
-            int shield = battle.PlayerShield, cooldown = battle.GetSkillCooldown(3), uses = battle.GetSkillUses(3);
+            int shield = battle.PlayerShield, uses = battle.GetSkillUses(3);
             Assert.That(battle.TrySwitchPlayer(1), Is.True);
             Assert.That(battle.GetPartyMember(0).Shield, Is.EqualTo(shield));
-            Assert.That(battle.GetPartySkillCooldown(0, 3), Is.EqualTo(cooldown));
             Assert.That(battle.GetPartySkillUses(0, 3), Is.EqualTo(uses));
         }
 

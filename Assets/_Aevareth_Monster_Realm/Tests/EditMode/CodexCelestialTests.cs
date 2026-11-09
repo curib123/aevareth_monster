@@ -608,7 +608,7 @@ namespace Aevareth.Tests.EditMode
             var button=CommerceUi.Button("Archive Measurement Probe",_view.transform,"",CommerceUiTheme.Load(),0,0,1,1,null);
             try
             {
-                var panel=SkillCardPanel.Attach(button);var skill=BattleSkills.All.First(s=>s.CooldownTurns>0);
+                var panel=SkillCardPanel.Attach(button);var skill=BattleSkills.Find("grass-grove-focus");
                 panel.Show(skill,null,2,"Learned",false);
                 var effect=panel.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Effect");
                 effect.text=string.Join(" ",Enumerable.Repeat("A long field note keeps the complete effect description visible.",12));
@@ -619,7 +619,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(effect.rectTransform.rect.height,Is.GreaterThanOrEqualTo(effect.preferredHeight));
                 panel.Show(skill,null,1,"Equipped",false);panel.LayoutArchive(480);
                 Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Uses").text,Is.EqualTo("1 / "+skill.MaxUses+" uses"));
-                Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").text,Does.Contain("Cooldown "+skill.CooldownTurns));
+                Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").text,Does.Not.Contain("ooldown"),"Skills have no cooldown to report.");
                 panel.Show(skill,null,1,"Equipped",false);
                 Assert.That(effect.fontSize,Is.EqualTo(24),"A subsequent normal Show restores the shared presentation.");
                 Assert.That(panel.GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Role").fontSize,Is.EqualTo(25));

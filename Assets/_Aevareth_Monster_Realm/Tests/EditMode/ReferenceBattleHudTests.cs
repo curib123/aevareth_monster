@@ -501,7 +501,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void BattleCardsRetainCooldownAndDepletedStates()
+        public void BattleCardsRetainCustomAndDepletedStates()
         {
             var host=new GameObject("Battle skill",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));
             try
@@ -509,9 +509,9 @@ namespace Aevareth.Tests.EditMode
                 var panel=SkillCardPanel.Attach(host.GetComponent<Button>());
                 var skill=BattleSkills.All[0];
                 var state=host.GetComponentsInChildren<Text>(true).Single(item=>item.name=="Skill State");
-                panel.Show(skill,null,1,"Cooldown \u00b7 2 turns",false,true);panel.LayoutBattle();
+                panel.Show(skill,null,1,"Resolving turn\u2026",false,true);panel.LayoutBattle();
                 Assert.That(state.gameObject.activeSelf,Is.True);
-                Assert.That(state.text,Does.Contain("Cooldown"));
+                Assert.That(state.text,Does.Contain("Resolving"));
                 panel.Show(skill,null,0,"Ready",false,true);panel.LayoutBattle();
                 Assert.That(state.gameObject.activeSelf,Is.True);
                 Assert.That(state.text,Does.Contain("Depleted").And.Contain("Rest"));

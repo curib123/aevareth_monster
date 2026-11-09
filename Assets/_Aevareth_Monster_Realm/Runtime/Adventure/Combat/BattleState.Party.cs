@@ -58,13 +58,13 @@ namespace Aevareth.Adventure
             internal int Level;
             internal Fighter Fighter;
             internal IReadOnlyList<BattleSkill> Skills;
-            internal Dictionary<string, int> Uses, Cooldowns;
+            internal Dictionary<string, int> Uses;
             internal int DamageDealt, DamageToShield, DamageReceived, ShieldAbsorbed, HealingPerformed, SupportActions, MeaningfulActions, SupportMask;
 
             internal PartyFighter Copy() => new PartyFighter {
                 Definition = Definition, Level = Level, Fighter = CopyFighter(Fighter), Skills = Skills,
                 Uses = new Dictionary<string, int>(Uses, StringComparer.Ordinal),
-                Cooldowns = new Dictionary<string, int>(Cooldowns, StringComparer.Ordinal), DamageDealt = DamageDealt, DamageToShield = DamageToShield,
+                DamageDealt = DamageDealt, DamageToShield = DamageToShield,
                 DamageReceived = DamageReceived, ShieldAbsorbed = ShieldAbsorbed, HealingPerformed = HealingPerformed,
                 SupportActions = SupportActions, MeaningfulActions = MeaningfulActions, SupportMask = SupportMask };
         }
@@ -110,13 +110,6 @@ namespace Aevareth.Adventure
             return _playerParty != null ? _playerParty[index].Uses[skills[skillIndex].Id] : _playerUses[skills[skillIndex].Id];
         }
 
-        public int GetPartySkillCooldown(int index, int skillIndex)
-        {
-            var skills = GetPartySkills(index);
-            if (skillIndex < 0 || skillIndex >= skills.Count) throw new ArgumentOutOfRangeException(nameof(skillIndex));
-            return _playerParty != null ? _playerParty[index].Cooldowns[skills[skillIndex].Id] : _playerCooldowns[skills[skillIndex].Id];
-        }
-
         /// <summary>Configures the equipped party before the first action; the existing fighter is the lead.</summary>
         public void ConfigurePlayerParty(IReadOnlyList<BattlePartyMember> members)
         {
@@ -141,22 +134,21 @@ namespace Aevareth.Adventure
                         member.Stats.Defence != _player.Stats.Defence || member.Stats.CriticalChance != _player.Stats.CriticalChance)
                         throw new ArgumentException("The party lead must match the current battle fighter.", nameof(members));
                     slots.Add(new PartyFighter { Definition = _playerDefinition, Level = PlayerLevel, Fighter = _player,
-                        Skills = Skills, Uses = _playerUses, Cooldowns = _playerCooldowns });
+                        Skills = Skills, Uses = _playerUses });
                     continue;
                 }
                 var skills = ValidateEquipment(member.Skills ?? DefaultEquipment(member.Definition, member.Level, member.Stats),
                     member.Level, member.Definition, member.Stats);
                 var fighter = new Fighter(member.Definition, member.Stats, _rules) { Hp = member.CurrentHp };
                 var uses = new Dictionary<string, int>(StringComparer.Ordinal);
-                var cooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
                 foreach (var skill in skills)
                 {
                     int count = member.RemainingUses != null && member.RemainingUses.TryGetValue(skill.Id, out int saved) ? saved : skill.MaxUses;
                     if (count < 0 || count > skill.MaxUses) throw new ArgumentOutOfRangeException(nameof(members));
-                    uses.Add(skill.Id, count); cooldowns.Add(skill.Id, 0);
+                    uses.Add(skill.Id, count);
                 }
                 slots.Add(new PartyFighter { Definition = member.Definition, Level = member.Level, Fighter = fighter,
-                    Skills = skills, Uses = uses, Cooldowns = cooldowns });
+                    Skills = skills, Uses = uses });
             }
             _playerParty = slots;
             ActivePlayerIndex = 0;
@@ -222,7 +214,7 @@ namespace Aevareth.Adventure
         {
             var slot = _playerParty[index];
             ActivePlayerIndex = index; _playerDefinition = slot.Definition; PlayerLevel = slot.Level;
-            _player = slot.Fighter; Skills = slot.Skills; _playerUses = slot.Uses; _playerCooldowns = slot.Cooldowns;
+            _player = slot.Fighter; Skills = slot.Skills; _playerUses = slot.Uses;
         }
     }
 }

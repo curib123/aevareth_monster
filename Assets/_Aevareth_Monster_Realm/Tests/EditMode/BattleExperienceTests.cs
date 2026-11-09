@@ -99,7 +99,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void DisabledMoveReportsCooldownWhileRemainingUsesStayAvailable()
+        public void UsedMoveStaysReadyWhileItHasUsesLeft()
         {
             BattleSkill buff = BattleSkills.ForElement(MapElement.Grass)[2];
             BattleSkill second = BattleSkills.Find("grass-seed-lance");
@@ -108,8 +108,9 @@ namespace Aevareth.Tests.EditMode
             battle.TryUseSkill(1);
             Assert.That(battle.PlayerEnergy, Is.Zero);
             string reason = BattleSkillCardView.AvailabilityHint(battle, 0);
-            Assert.That(reason, Does.Contain("Cooldown 2 turns"));
+            Assert.That(reason, Is.EqualTo("Ready"), "Moves have no cooldown; only remaining uses gate them.");
             Assert.That(reason, Does.Not.Contain("EP"));
+            Assert.That(battle.CanUseSkill(0), Is.True);
             Assert.That(battle.GetSkillUses(0),Is.EqualTo(buff.MaxUses-1));
         }
 

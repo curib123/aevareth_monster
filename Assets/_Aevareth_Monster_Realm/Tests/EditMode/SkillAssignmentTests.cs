@@ -44,7 +44,6 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(sequences.Add(string.Join(",", monster.SkillProgression)), Is.True, monster.Id);
                 BattleSkill opening = BattleSkills.Find(monster.SkillProgression[0]);
                 Assert.That(opening.PowerPercent, Is.GreaterThan(0), monster.Id);
-                Assert.That(opening.CooldownTurns, Is.Zero, monster.Id);
                 if (!starters.ContainsKey(monster.Element)) { starters.Add(monster.Element, new HashSet<string>()); openingPairs.Add(monster.Element, new HashSet<string>()); }
                 starters[monster.Element].Add(monster.SkillProgression[0]);
                 openingPairs[monster.Element].Add(monster.SkillProgression[0] + "/" + monster.SkillProgression[1]);

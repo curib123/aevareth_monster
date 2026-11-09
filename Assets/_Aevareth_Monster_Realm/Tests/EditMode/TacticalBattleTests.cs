@@ -73,24 +73,26 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void CooldownRejectsARepeatedMoveWithoutSpendingEnergyOrTakingATurn()
+        public void MovesRepeatOnConsecutiveTurnsUntilTheirUsesRunOut()
         {
-            BattleSkill move = BattleSkills.All.First(skill => skill.Element == MapElement.Grass &&
-                skill.Kind == SkillKind.Ranged && skill.CooldownTurns > 0);
+            // Seed Lance previously had a one-turn cooldown; skills now have none.
+            BattleSkill move = BattleSkills.Find("grass-seed-lance");
             var battle = new BattleState(MonsterWithSkill(MapElement.Grass, 20000, 8, move), Monster(MapElement.Grass, 20000, 1),
                 false, 0, 40, 1, null, new MonsterStats(20000, 8, 0, 0f), new[] { move });
-            Assert.That(battle.TryUseSkill(0), Is.True);
-            int energy = battle.PlayerEnergy;
-            int hp = battle.PlayerHp;
-            int turn = battle.TurnNumber;
-            Assert.That(battle.GetSkillCooldown(0), Is.EqualTo(move.CooldownTurns));
-            Assert.That(battle.TryUseSkill(0), Is.False);
-            Assert.That(battle.PlayerEnergy, Is.EqualTo(energy));
+            for (int cast = 1; cast <= move.MaxUses; cast++)
+            {
+                Assert.That(battle.CanUseSkill(0), Is.True, "cast " + cast);
+                int turn = battle.TurnNumber;
+                Assert.That(battle.TryUseSkill(0), Is.True, "cast " + cast);
+                Assert.That(battle.TurnNumber, Is.EqualTo(turn + 1));
+                Assert.That(battle.GetSkillUses(0), Is.EqualTo(move.MaxUses - cast));
+            }
+            Assert.That(battle.IsOver, Is.False);
+            int depletedTurn = battle.TurnNumber, hp = battle.PlayerHp;
+            Assert.That(battle.CanUseSkill(0), Is.False);
+            Assert.That(battle.TryUseSkill(0), Is.False, "A depleted move is rejected without taking a turn.");
+            Assert.That(battle.TurnNumber, Is.EqualTo(depletedTurn));
             Assert.That(battle.PlayerHp, Is.EqualTo(hp));
-            Assert.That(battle.TurnNumber, Is.EqualTo(turn));
-            for (int i = 0; i < move.CooldownTurns; i++) battle.Attack(false);
-            Assert.That(battle.GetSkillCooldown(0), Is.Zero);
-            Assert.That(battle.CanUseSkill(0), Is.True);
         }
 
         [Test]

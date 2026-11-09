@@ -35,7 +35,6 @@ namespace Aevareth.Adventure
         public int DurationTurns { get; }
         /// <summary>Qualifying-hit budget, independent of the move's remaining casting uses.</summary>
         public int DurationHits { get; }
-        public int CooldownTurns { get; }
         public int UnlockLevel { get; }
         public string Description { get; }
         public SkillBehavior Behavior { get; }
@@ -52,7 +51,7 @@ namespace Aevareth.Adventure
 
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
-            int cooldownTurns = 0, int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
+            int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
             int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0)
         {
             if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && kind != SkillKind.Buff && kind != SkillKind.Shield && kind != SkillKind.Debuff))
@@ -68,7 +67,6 @@ namespace Aevareth.Adventure
             DurationTurns = durationTurns;
             DurationHits = durationHits > 0 ? durationHits :
                 kind == SkillKind.Buff || kind == SkillKind.Shield || kind == SkillKind.Debuff ? durationTurns : 0;
-            CooldownTurns = cooldownTurns;
             UnlockLevel = unlockLevel;
             Behavior = behavior;
             MinimumOffence = minimumOffence;
@@ -115,15 +113,15 @@ namespace Aevareth.Adventure
                 new BattleSkill("grass-leaf-dart","Leaf Dart",MapElement.Grass,0,125),
                 new BattleSkill("electric-lightning-dash","Lightning Dash",MapElement.Electric,0,200,SkillKind.Direct),
                 new BattleSkill("grass-grove-focus","Grove Focus",MapElement.Grass,0,0,
-                    SkillKind.Buff,StatusKind.Empower,3,3),
+                    SkillKind.Buff,StatusKind.Empower,3),
                 new BattleSkill("grass-root-aegis","Root Aegis",MapElement.Grass,0,0,
-                    SkillKind.Shield,StatusKind.None,3,3),
+                    SkillKind.Shield,StatusKind.None,3),
                 new BattleSkill("grass-thornbind","Thornbind",MapElement.Grass,0,75,
-                    SkillKind.Debuff,StatusKind.Weaken,3,3,10),
+                    SkillKind.Debuff,StatusKind.Weaken,3,10),
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
-                    SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
+                    SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,100,
-                    SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
+                    SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
                 new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180),
                 new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct)
             };

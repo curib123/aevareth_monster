@@ -39,7 +39,7 @@ namespace Aevareth.Tests.EditMode
         {
             var all=typeof(BattleSkills).GetProperty("All"); Assert.That(all,Is.Not.Null);
             Assert.That(typeof(BattleSkill).GetProperty("Kind"),Is.Not.Null);
-            Assert.That(typeof(BattleSkill).GetProperty("CooldownTurns"),Is.Not.Null);
+            Assert.That(typeof(BattleSkill).GetProperty("CooldownTurns"),Is.Null,"Skill cooldowns were removed.");
             Assert.That(typeof(BattleState).GetProperty("PlayerShield"),Is.Not.Null);
         }
     }

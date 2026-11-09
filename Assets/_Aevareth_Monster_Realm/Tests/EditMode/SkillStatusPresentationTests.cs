@@ -360,7 +360,6 @@ namespace Aevareth.Tests.EditMode
             copy.Attack(false);Assert.That(copy.GetStatusHits(false,skill.Status),Is.Zero);
             Assert.That(restored.GetStatusHits(false,skill.Status),Is.EqualTo(1),"A speculative transaction cannot spend the live counter.");
             restored.Attack(false);Assert.That(restored.GetStatusHits(false,skill.Status),Is.Zero);
-            roundTrip.playerMoves[0].cooldown=0;
             var reapplied=(BattleState)restore.Invoke(null,new object[]{roundTrip,definition.GetValue(battle),opponent.GetValue(battle),new MonsterStats(1000,10,10,0)});
             Assert.That(reapplied.TryUseSkill(0),Is.True);
             Assert.That(reapplied.GetStatusHits(false,skill.Status),Is.EqualTo(2),"Reapplying a hit-based effect refreshes its budget.");
@@ -423,7 +422,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(0),Is.True);battle.Attack(false);Assert.That(battle.PlayerShieldHits,Is.EqualTo(4));
             var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
             var snapshot=(BattleSnapshot)typeof(BattleState).GetMethod("CaptureSnapshot",flags).Invoke(battle,null);
-            snapshot.playerMoves[0].cooldown=0;
             var definition=typeof(BattleState).GetField("_playerDefinition",flags).GetValue(battle);
             var opponent=typeof(BattleState).GetField("_enemyDefinition",flags).GetValue(battle);
             var restore=typeof(BattleState).GetMethod("RestoreSnapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);

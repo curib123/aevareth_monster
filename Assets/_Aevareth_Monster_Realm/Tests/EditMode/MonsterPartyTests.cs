@@ -344,7 +344,7 @@ namespace Aevareth.Tests.EditMode
             session.SelectMap(_map);session.VisitNode(_map,"wild",1);
             var battle=session.CreateBattle("m0",_catalog,42);
             Assert.That(session.TrySwitchBattleMonster(battle,1,"switch-reserve",battle.TurnNumber),Is.True,session.LastError);
-            int slot=Enumerable.Range(0,battle.Skills.Count).First(i=>battle.Skills[i].CooldownTurns==0&&battle.CanUseSkill(i));
+            int slot=Enumerable.Range(0,battle.Skills.Count).First(i=>battle.CanUseSkill(i));
             var move=battle.Skills[slot];int initial=battle.GetSkillUses(slot);
             Assert.That(session.TryExecuteBattleCommand(battle,BattleCommandKind.Skill,slot,"reserve-move-1",battle.TurnNumber),Is.True,session.LastError);
             Assert.That(session.Progress.GetSkillUses("m1",move),Is.EqualTo(initial-1));

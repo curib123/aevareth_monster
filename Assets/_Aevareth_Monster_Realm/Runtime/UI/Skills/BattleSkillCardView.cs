@@ -28,8 +28,8 @@ namespace Aevareth.UI
             bool exists=battle!=null&&slot>=0&&slot<battle.Skills.Count;
             var shared=SkillCardPanel.Attach(GetComponent<Button>());
             if(!exists){shared.Show(null,null,0,"Unavailable",true,true,true);shared.LayoutBattle();if(_rune!=null)_rune.enabled=false;ClearEffectivenessIndicator();return;}
-            BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot),cooldown=battle.GetSkillCooldown(slot);
-            string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":cooldown>0?"Cooldown · "+cooldown+" turns":"Ready";
+            BattleSkill skill=battle.Skills[slot];int uses=battle.GetSkillUses(slot);
+            string state=battle.IsOver?"Encounter complete":selecting?"Resolving turn…":"Ready";
             shared.Show(skill,SkillArtworkView.Resolve(skill),uses,state,false,true,true);
             shared.LayoutBattle();
             // Retain serialized legacy references for tooling, but use the same rune identity everywhere.
@@ -125,10 +125,7 @@ namespace Aevareth.UI
             if (battle == null || slot < 0 || slot >= battle.Skills.Count) return "Unavailable";
             if (battle.IsOver) return "Encounter complete";
             if (selecting) return "Resolving move…";
-            int cooldown = battle.GetSkillCooldown(slot);
-            if(battle.GetSkillUses(slot)<=0) return "Depleted / Rest to refill free";
-            string reason = cooldown > 0 ? "Cooldown " + cooldown + (cooldown == 1 ? " turn" : " turns") : string.Empty;
-            return reason.Length == 0 ? "Ready" : reason;
+            return battle.GetSkillUses(slot) <= 0 ? "Depleted / Rest to refill free" : "Ready";
         }
 
     }

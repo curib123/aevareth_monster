@@ -44,7 +44,7 @@ namespace Aevareth.Tests.EditMode
                 var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);
                 var restore=typeof(BattleState).GetMethod("RestoreSnapshot",BindingFlags.NonPublic|BindingFlags.Static);
                 var saved=(BattleSnapshot)capture.Invoke(battle,null);saved.version=snapshotVersion;saved.rules.version=1;saved.enemy.hp=40;
-                saved.enemyMoves=BattleSkills.ForElement(MapElement.Grass).Select(s=>new BattleMoveSnapshot{id=s.Id,uses=s.MaxUses,cooldown=0}).ToArray();
+                saved.enemyMoves=BattleSkills.ForElement(MapElement.Grass).Select(s=>new BattleMoveSnapshot{id=s.Id,uses=s.MaxUses}).ToArray();
                 var resumed=(BattleState)restore.Invoke(null,new object[]{saved,player,enemy,stats});
                 Assert.That(resumed.EnemyIntentSkill.Kind,Is.EqualTo(SkillKind.Shield),"Legacy shield score1000 outranks its capped attack score even against playerHP1.");
                 resumed.Attack(false);Assert.That(resumed.LastEnemySkill.Kind,Is.EqualTo(SkillKind.Shield));Assert.That(resumed.PlayerHp,Is.EqualTo(1));Assert.That(resumed.EnemyHp,Is.EqualTo(39));Assert.That(resumed.IsOver,Is.False);

@@ -15,8 +15,6 @@ namespace Aevareth.Adventure
         private readonly bool _inventoryCaptureOnly;
         private readonly CombatRuleSnapshot _rules;
         private BattleRandom _random;
-        private Dictionary<string, int> _playerCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
-        private Dictionary<string, int> _enemyCooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private IReadOnlyList<BattleSkill> _enemySkills;
         private Dictionary<string,int> _playerUses=new Dictionary<string,int>(StringComparer.Ordinal);
         private Dictionary<string,int> _enemyUses=new Dictionary<string,int>(StringComparer.Ordinal);
@@ -131,12 +129,11 @@ namespace Aevareth.Adventure
             _enemySkills = enemySkills.AsReadOnly();
             foreach (BattleSkill skill in Skills)
             {
-                _playerCooldowns.Add(skill.Id,0);
                 int uses=remainingUses!=null && remainingUses.TryGetValue(skill.Id,out int saved) ? saved : skill.MaxUses;
                 if(uses<0 || uses>skill.MaxUses) throw new ArgumentOutOfRangeException(nameof(remainingUses));
                 _playerUses.Add(skill.Id,uses);
             }
-            foreach (BattleSkill skill in _enemySkills) { _enemyCooldowns.Add(skill.Id,0); _enemyUses.Add(skill.Id,skill.MaxUses); }
+            foreach (BattleSkill skill in _enemySkills) _enemyUses.Add(skill.Id,skill.MaxUses);
             SnapshotPlayerPhase();
             LastMessage = _enemy.Name + " is ready!";
             PlanEnemyIntent();
@@ -156,12 +153,9 @@ namespace Aevareth.Adventure
         }
 
         public bool CanUseSkill(int index) => !IsOver && !NeedsPlayerReplacement && index >= 0 && index < Skills.Count &&
-            GetSkillUses(index) > 0 && GetSkillCooldown(index) == 0;
+            GetSkillUses(index) > 0;
 
         public int GetSkillUses(int index) => index>=0 && index<Skills.Count ? _playerUses[Skills[index].Id] : 0;
-
-        public int GetSkillCooldown(int index) => index >= 0 && index < Skills.Count &&
-            _playerCooldowns.TryGetValue(Skills[index].Id, out int turns) ? turns : 0;
 
         public int GetStatusTurns(bool enemy, StatusKind status)
         {
@@ -180,11 +174,6 @@ namespace Aevareth.Adventure
         {
             if (IsOver || NeedsPlayerReplacement || index < 0 || index >= Skills.Count) return false;
             BattleSkill skill = Skills[index];
-            if (GetSkillCooldown(index) > 0)
-            {
-                LastMessage = skill.DisplayName + " is cooling down for " + GetSkillCooldown(index) + " turn(s).";
-                return false;
-            }
             if(GetSkillUses(index)<=0)
             {
                 LastMessage=skill.DisplayName+" has no uses left. Choose another learned move.";
@@ -197,7 +186,6 @@ namespace Aevareth.Adventure
             BeginTurn();
             LastPlayerSkill = skill;
             _playerUses[skill.Id]--;
-            _playerCooldowns[skill.Id] = skill.CooldownTurns + 1;
             LastMessage = _player.Name + " used " + skill.DisplayName + ".";
             ResolveMove(_player, _enemy, skill, true);
             int support = skill.Kind == SkillKind.Shield && _player.Shield > oldShield ? 1 :
@@ -290,7 +278,6 @@ namespace Aevareth.Adventure
             {
                 LastEnemySkill = move;
                 _enemyUses[move.Id]--;
-                _enemyCooldowns[move.Id] = move.CooldownTurns + 1;
                 LastMessage += " " + _enemy.Name + " used " + move.DisplayName + ".";
             }
             else
@@ -303,8 +290,6 @@ namespace Aevareth.Adventure
             if (CheckKnockout()) return;
             Decay(_player);
             Decay(_enemy);
-            TickCooldowns(_playerCooldowns, Skills);
-            TickCooldowns(_enemyCooldowns, _enemySkills);
             PlanEnemyIntent();
         }
 
@@ -518,8 +503,7 @@ namespace Aevareth.Adventure
             EnemyIntent = "Encounter complete";
         }
 
-        private bool CanEnemyUse(BattleSkill skill) => _enemyUses[skill.Id] > 0 &&
-            _enemyCooldowns.TryGetValue(skill.Id, out int turns) && turns == 0;
+        private bool CanEnemyUse(BattleSkill skill) => _enemyUses[skill.Id] > 0;
 
         private void PlanEnemyIntent()
         {
@@ -609,15 +593,6 @@ namespace Aevareth.Adventure
             for (int i = 1; i < fighter.StatusTurns.Length; i++)
                 if (fighter.StatusHits[i] == 0 && fighter.StatusTurns[i] > 0) fighter.StatusTurns[i]--;
             if (fighter.ShieldHits == 0 && fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = 0;
-        }
-
-        private static void TickCooldowns(Dictionary<string, int> cooldowns, IReadOnlyList<BattleSkill> skills)
-        {
-            for (int i = 0; i < skills.Count; i++)
-            {
-                string id = skills[i].Id;
-                if (cooldowns[id] > 0) cooldowns[id]--;
-            }
         }
 
         private static string StatusSummary(Fighter fighter)

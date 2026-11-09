@@ -33,7 +33,7 @@ namespace Aevareth.Tests.EditMode
                 bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
                 Assert.That(battle.LastPlayerDamage, support ? Is.Zero : Is.GreaterThan(0));
                 if (support) Assert.That(battle.EnemyHpAfterPlayerAction, Is.EqualTo(100000));
-                if (skill.CooldownTurns > 0) Assert.That(battle.CanUseSkill(0), Is.False);
+                Assert.That(battle.CanUseSkill(0), Is.True, skill.Id + " has no cooldown; remaining uses alone gate it.");
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }

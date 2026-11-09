@@ -123,7 +123,7 @@ namespace Aevareth.UI
             }
             _artwork.Show(skill,locked||depleted);
             _title.text=skill?.DisplayName??"Empty slot";
-            _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Type+(!compact?" · "+(skill.CooldownTurns==0?"No cooldown":"Cooldown "+skill.CooldownTurns+" turns"):string.Empty):string.Empty;
+            _role.text=skill!=null?Elements.DisplayName(skill.Element)+" · "+skill.Type:string.Empty;
             _role.gameObject.SetActive(skill!=null);
             if(_roleIcon!=null){_roleIcon.gameObject.SetActive(skill!=null&&!authoredBattleLayout);if(skill!=null)_roleIcon.SetRole(skill.Role);}
             if(_cornerRoleIcon!=null){_cornerRoleIcon.gameObject.SetActive(_showCornerRole&&skill!=null);if(skill!=null)_cornerRoleIcon.SetRole(skill.Role);}
@@ -187,8 +187,7 @@ namespace Aevareth.UI
             _role.gameObject.SetActive(_skill!=null);_effect.gameObject.SetActive((!compact||libraryRow)&&_skill!=null);
             if(_skill!=null)
             {
-                _role.text=Elements.DisplayName(_skill.Element)+" · "+_skill.Type+
-                    (!compact&&_skill.CooldownTurns>0?" \u00b7 Cooldown "+_skill.CooldownTurns+" turns":string.Empty);
+                _role.text=Elements.DisplayName(_skill.Element)+" · "+_skill.Type;
                 _uses.text=_shownUses<0?_skill.MaxUses+" uses":Mathf.Clamp(_shownUses,0,_skill.MaxUses)+" / "+_skill.MaxUses+" uses";
             }
             if(_archiveLabels==null)_archiveLabels=new[]{_title,_role,_effect,_uses,_state};

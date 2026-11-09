@@ -1421,7 +1421,7 @@ namespace Aevareth.Tests.PlayMode
             screen.enabled=true; yield return null;
             Assert.That(state.GetSkillUses(0),Is.EqualTo(uses)); Assert.That(state.EnemyHp,Is.EqualTo(hp));
             Assert.That(FindButton("BattleMoveButton0", false).interactable, Is.EqualTo(state.CanUseSkill(0)),
-                "Interrupting presentation must preserve the committed cooldown.");
+                "Interrupting presentation must preserve the committed move availability.");
             int next = Enumerable.Range(0, state.Skills.Count).First(state.CanUseSkill);
             int remaining = state.GetSkillUses(next);
             yield return Click(FindButton("BattleMoveButton" + next)); yield return WaitForBattleAction();
