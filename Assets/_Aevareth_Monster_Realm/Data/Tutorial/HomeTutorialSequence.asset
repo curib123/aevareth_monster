@@ -1,0 +1,320 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa9043cd9bcf03046ac9b018f838c885, type: 3}
+  m_Name: HomeTutorialSequence
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.HomeTutorialSequence
+  Speaker: Lira
+  GuidePortrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+  SkipLabel: Skip tutorial
+  SkipTitle: Skip the tutorial?
+  SkipBody: You can replay it any time from Settings > Help.
+  SkipYes: Yes
+  SkipNo: No
+  FallbackSeconds: 4
+  Steps:
+  - Id: welcome
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Welcome home, Wayfarer! This is your sanctuary, where you can care for your
+        companions and prepare for the adventures ahead.
+      - '{starter} waits here between journeys. The bar along the top holds your
+        Inventory and Shop, and the bar below leads to your Codex and your next adventure.'
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: rest
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - After a tough battle, your monsters may need rest. Let them sleep here to
+        recover their health and prepare their skills for the next adventure.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.sleep
+      ExpectContext: 0
+      Expect: 1
+      Optional: 0
+      FallbackLine: '{starter} cannot rest right now. Rest is available here whenever
+        they are at home.'
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Sleeping recovers health and skill uses at the usual pace, and the usual
+        recovery rules decide when a monster wakes. A sleeping monster cannot join
+        a battle.
+      - Check their health and condition on the nameplate at any time. Sleep is always
+        your choice, even when {starter} is already at full strength.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: wake
+    Applies: 1
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Ready to move on? Tap Wake to bring {starter} back.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.sleep
+      ExpectContext: 0
+      Expect: 2
+      Optional: 0
+      FallbackLine: '{starter} will wake on their own when the usual recovery rules
+        say so.'
+  - Id: codex
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Every monster has a story! Open your Codex to discover their abilities, evolution
+        stages, and the companions you've encountered.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.codex
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: The Codex is not available right now. You can open it from the
+        bottom bar at any time.
+    - Kind: 0
+      Context: 2
+      Lines:
+      - This is your Codex. All Monsters lists every companion in the realm, and
+        silhouettes mark the ones you have yet to meet. Captured / Equipped shows
+        the monsters in your care.
+      - Let's take a closer look at one of them.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.entry
+      ExpectContext: 3
+      Expect: 0
+      Optional: 1
+      FallbackLine: 
+    - Kind: 0
+      Context: 3
+      Lines:
+      - The overview introduces a monster, its element and its story. Its stats and
+        skills have their own tabs, and the forms row shows each evolution stage.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 3
+      Lines: []
+      TargetIds:
+      - codex.detailBack
+      ExpectContext: 2
+      Expect: 0
+      Optional: 1
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.home
+      ExpectContext: 1
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: inventory
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Your Inventory holds the items you've collected. You can find Prism Orbs,
+        useful supplies, and adventure rewards here.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.bag
+      ExpectContext: 4
+      Expect: 0
+      Optional: 0
+      FallbackLine: The Inventory is not available right now. You can open it from
+        the bag icon at the top at any time.
+    - Kind: 0
+      Context: 4
+      Lines:
+      - Every item you carry is listed with its count, and its description is one
+        tap away. Nothing here is used up by looking.
+      - Prism Orbs are the ones to watch.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 4
+      Lines: []
+      TargetIds:
+      - inventory.prism
+      ExpectContext: 4
+      Expect: 0
+      Optional: 1
+      FallbackLine: 
+    - Kind: 0
+      Context: 4
+      Lines:
+      - Prism Orbs let you capture eligible wild monsters during battle. Weaken a
+        wild monster first and the capture chance improves. The chance is always
+        shown before you throw.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 4
+      Lines: []
+      TargetIds:
+      - commerce.closeDetail
+      - commerce.dockHome
+      - commerce.close
+      ExpectContext: 1
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: shop
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Need supplies for your journey? Visit the Shop to find helpful items and
+        special monsters waiting to join your adventure.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.shop
+      ExpectContext: 5
+      Expect: 0
+      Optional: 0
+      FallbackLine: The Shop is not available right now. You can open it from the
+        top bar at any time.
+    - Kind: 0
+      Context: 5
+      Lines:
+      - Pick an item to see what it does, then confirm to buy it with your coins.
+        Nothing is bought until you confirm.
+      - Rare monsters can wait here too, where the shop offers them.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 5
+      Lines: []
+      TargetIds:
+      - shop.monster
+      ExpectContext: 5
+      Expect: 0
+      Optional: 1
+      FallbackLine: 
+    - Kind: 0
+      Context: 5
+      Lines:
+      - The details show what an item does, or a monster's level and price. Cancel
+        whenever you like. Coins are only spent when you confirm a purchase.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 5
+      Lines: []
+      TargetIds:
+      - commerce.closeDetail
+      - commerce.dockHome
+      - commerce.close
+      ExpectContext: 1
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: continue
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - You're ready, Wayfarer! Your first adventure awaits in Verdant Reach. Explore,
+        discover new companions, and begin your journey across the elemental worlds!
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.continue
+      ExpectContext: 0
+      Expect: 3
+      Optional: 0
+      FallbackLine: Your adventure is ready when you are. Choose Continue Adventure
+        on Home to begin.

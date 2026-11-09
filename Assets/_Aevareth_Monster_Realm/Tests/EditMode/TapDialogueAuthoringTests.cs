@@ -19,7 +19,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(view, Is.Not.Null);
             Assert.That(prefab.GetComponent<Canvas>(), Is.Not.Null);
             Assert.That(prefab.transform.localScale, Is.EqualTo(Vector3.one), "The reusable overlay must remain visible when nested in an existing canvas.");
-            Assert.That(prefab.GetComponentsInChildren<Button>(true), Is.Empty, "Dialogue has one whole-screen gesture target, without obsolete buttons.");
+            // The only button is the optional, hidden tutorial Skip action bound to StoryDialogueView.
+            var skip = (Button)new UnityEditor.SerializedObject(view).FindProperty("_skipButton").objectReferenceValue;
+            Assert.That(skip, Is.Not.Null, "The tutorial skip action is authored and bound.");
+            Assert.That(skip.gameObject.activeSelf, Is.False, "The skip action stays hidden unless a tutorial asks for it.");
+            Assert.That(prefab.GetComponentsInChildren<Button>(true), Is.EquivalentTo(new[] { skip }), "Dialogue has one whole-screen gesture target, without obsolete buttons.");
             var backdrop = prefab.transform.Find("Dialogue Backdrop Blur");
             Assert.That(backdrop, Is.Not.Null, "Dialogue needs an authored soft-focus backdrop behind its panel and portrait.");
             Assert.That(backdrop.GetSiblingIndex(), Is.Zero);

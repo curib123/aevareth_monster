@@ -3,10 +3,13 @@ using System;
 namespace Aevareth.Core
 {
     public enum JourneyOnboardingStage { CharacterSelection=0, StarterSelection=1, Introduction=2, Tutorial=3, Complete=4 }
+    /// <summary>Whether the interactive Home tutorial is owed to this journey. Legacy journeys are never forced into it.</summary>
+    public enum HomeTutorialStatus { NotOffered=0, Pending=1, Completed=2, Skipped=3 }
     /// <summary>An immutable snapshot of the player's journey choices.</summary>
     public sealed class JourneyProfile
     {
-        public const int CurrentSchemaVersion = 3;
+        public const int CurrentSchemaVersion = 4;
+        public const int MaxHomeTutorialStep = 32;
         public const int TutorialPageCount = 4;
 
         public int SchemaVersion => CurrentSchemaVersion;
@@ -16,13 +19,19 @@ namespace Aevareth.Core
         public int CharacterAge { get; }
         public JourneyOnboardingStage OnboardingStage { get; }
         public int TutorialPage { get; }
+        public HomeTutorialStatus HomeTutorial { get; }
+        /// <summary>Number of Home tutorial steps already completed while the tutorial is pending.</summary>
+        public int HomeTutorialStep { get; }
+        /// <summary>True when the first Home visit after onboarding should start (or resume) the Home tutorial.</summary>
+        public bool ShouldOfferHomeTutorial => HomeTutorial == HomeTutorialStatus.Pending && OnboardingStage == JourneyOnboardingStage.Complete;
         public bool HasCharacter => !string.IsNullOrEmpty(CharacterId);
         public bool HasCharacterDetails => HasCharacter && !string.IsNullOrEmpty(CharacterName) &&
             CharacterAge >= 1 && CharacterAge <= 120;
         public bool IsComplete => HasCharacterDetails && !string.IsNullOrEmpty(StarterId);
 
         public JourneyProfile(string characterId = "", string starterId = "", string characterName = "",
-            int characterAge = 0, JourneyOnboardingStage? onboardingStage = null, int tutorialPage = 0)
+            int characterAge = 0, JourneyOnboardingStage? onboardingStage = null, int tutorialPage = 0,
+            HomeTutorialStatus? homeTutorial = null, int homeTutorialStep = 0)
         {
             characterId = characterId ?? string.Empty;
             starterId = starterId ?? string.Empty;
@@ -51,6 +60,12 @@ namespace Aevareth.Core
             if(OnboardingStage>=JourneyOnboardingStage.Introduction&&(!HasCharacter||string.IsNullOrEmpty(StarterId)))throw new ArgumentException("An introduction requires both saved choices.");
             if(tutorialPage<0||tutorialPage>TutorialPageCount||(OnboardingStage<JourneyOnboardingStage.Tutorial&&tutorialPage!=0)||(OnboardingStage==JourneyOnboardingStage.Tutorial&&tutorialPage==TutorialPageCount))throw new ArgumentOutOfRangeException(nameof(tutorialPage));
             TutorialPage=OnboardingStage==JourneyOnboardingStage.Complete?TutorialPageCount:tutorialPage;
+            // A journey still being onboarded owes the Home tutorial. A profile constructed already complete
+            // (fixtures, cheat builds, legacy journeys) is never forced into it; replay stays available.
+            HomeTutorial=homeTutorial??(OnboardingStage==JourneyOnboardingStage.Complete?HomeTutorialStatus.NotOffered:HomeTutorialStatus.Pending);
+            if(!Enum.IsDefined(typeof(HomeTutorialStatus),HomeTutorial))throw new ArgumentOutOfRangeException(nameof(homeTutorial));
+            if(homeTutorialStep<0||homeTutorialStep>MaxHomeTutorialStep)throw new ArgumentOutOfRangeException(nameof(homeTutorialStep));
+            HomeTutorialStep=HomeTutorial==HomeTutorialStatus.NotOffered?0:homeTutorialStep;
         }
 
         public JourneyProfile WithCharacter(string characterId)
@@ -59,7 +74,7 @@ namespace Aevareth.Core
                 throw new ArgumentException("Choose a known adventurer.", nameof(characterId));
 
             return new JourneyProfile(characterId, characterId == CharacterId ? StarterId : string.Empty,
-                CharacterName, CharacterAge,characterId==CharacterId?OnboardingStage:JourneyOnboardingStage.CharacterSelection,characterId==CharacterId?TutorialPage:0);
+                CharacterName, CharacterAge,characterId==CharacterId?OnboardingStage:JourneyOnboardingStage.CharacterSelection,characterId==CharacterId?TutorialPage:0,HomeTutorial,HomeTutorialStep);
         }
 
         public JourneyProfile WithCharacterDetails(string characterName, int characterAge)
@@ -69,7 +84,7 @@ namespace Aevareth.Core
 
             characterName = NormalizeCharacterName(characterName);
             ValidateCharacterDetails(characterName, characterAge);
-            return new JourneyProfile(CharacterId, StarterId, characterName, characterAge,OnboardingStage,TutorialPage);
+            return new JourneyProfile(CharacterId, StarterId, characterName, characterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep);
         }
 
         public JourneyProfile WithStarter(string starterId)
@@ -79,7 +94,7 @@ namespace Aevareth.Core
             if (!IsValidStarterId(starterId))
                 throw new ArgumentException("Choose a known starter.", nameof(starterId));
 
-            return new JourneyProfile(CharacterId, starterId, CharacterName, CharacterAge,OnboardingStage,TutorialPage);
+            return new JourneyProfile(CharacterId, starterId, CharacterName, CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep);
         }
 
         public JourneyProfile ConfirmCharacter()
@@ -108,7 +123,19 @@ namespace Aevareth.Core
             int page=TutorialPage+1;
             return At(page==TutorialPageCount?JourneyOnboardingStage.Complete:JourneyOnboardingStage.Tutorial,page);
         }
-        private JourneyProfile At(JourneyOnboardingStage stage,int page=0)=>new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,stage,page);
+        private JourneyProfile At(JourneyOnboardingStage stage,int page=0)=>new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,stage,page,HomeTutorial,HomeTutorialStep);
+
+        /// <summary>Records one more completed Home tutorial step; ignores stale, duplicate or non-pending requests.</summary>
+        public JourneyProfile AdvanceHomeTutorial(int expectedStep)
+        {
+            if(HomeTutorial!=HomeTutorialStatus.Pending||expectedStep!=HomeTutorialStep||HomeTutorialStep>=MaxHomeTutorialStep)return this;
+            return WithHomeTutorial(HomeTutorialStatus.Pending,HomeTutorialStep+1);
+        }
+        public JourneyProfile CompleteHomeTutorial(int finalStep)=>HomeTutorial!=HomeTutorialStatus.Pending?this:
+            WithHomeTutorial(HomeTutorialStatus.Completed,Math.Max(HomeTutorialStep,Math.Min(finalStep,MaxHomeTutorialStep)));
+        public JourneyProfile SkipHomeTutorial()=>HomeTutorial!=HomeTutorialStatus.Pending?this:WithHomeTutorial(HomeTutorialStatus.Skipped,HomeTutorialStep);
+        private JourneyProfile WithHomeTutorial(HomeTutorialStatus status,int step)=>
+            new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,status,step);
 
         private static string NormalizeCharacterName(string characterName)
         {

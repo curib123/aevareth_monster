@@ -18,6 +18,10 @@ namespace Aevareth.UI
         [SerializeField] private RawImage _backdrop;
         [SerializeField] private Text _speaker, _indicator, _error;
         [SerializeField] private TextMeshProUGUI _body;
+        [Header("Optional skip action (tutorials)")]
+        [SerializeField] private Button _skipButton;
+        [SerializeField] private Text _skipLabel;
+        private Action _skipAction;
         [Header("Treasure rewards")]
         [SerializeField] private GameObject _rewardRoot;
         [SerializeField] private Image[] _rewardIcons = Array.Empty<Image>();
@@ -58,6 +62,7 @@ namespace Aevareth.UI
         {
             if (lines == null || lines.Length == 0) throw new ArgumentException("A conversation requires at least one line.", nameof(lines));
             SetRewardMode(false);
+            HideSkipAction();
             if (_lines == null && EventSystem.current != null) _returnFocus = EventSystem.current.currentSelectedGameObject;
             CancelBackdropCapture();
             _version++; _closedFrame = -1; _lines = lines; _completed = completed; _cancelled = cancelled; _player = player; _starter = starter;
@@ -157,6 +162,36 @@ namespace Aevareth.UI
             finally { _finishing = false; }
         }
 
+        /// <summary>Adds one subtle action to the open conversation. It is cleared when the conversation changes or closes.</summary>
+        public void ShowSkipAction(string label, Action skip)
+        {
+            if (_skipButton == null || skip == null) return;
+            _skipAction = skip;
+            _skipButton.onClick.RemoveListener(InvokeSkip);
+            _skipButton.onClick.AddListener(InvokeSkip);
+            if (_skipLabel != null) _skipLabel.text = label;
+            _skipButton.gameObject.SetActive(true);
+            ApplyLayout();
+        }
+
+        public void HideSkipAction()
+        {
+            _skipAction = null;
+            if (_skipButton != null)
+            {
+                _skipButton.onClick.RemoveListener(InvokeSkip);
+                _skipButton.gameObject.SetActive(false);
+            }
+        }
+
+        public bool HasSkipAction => _skipAction != null && _skipButton != null && _skipButton.gameObject.activeSelf;
+
+        private void InvokeSkip()
+        {
+            if (!IsOpen || _paused || !_focused) return;
+            _skipAction?.Invoke();
+        }
+
         public void ShowError(string message)
         {
             _error.text = message; _indicator.text = "Tap to retry";
@@ -166,6 +201,7 @@ namespace Aevareth.UI
         {
             if (_lines != null) _closedFrame = Time.frameCount;
             _version++; CancelBackdropCapture(); _lines = null; _completed = null; _cancelled = null; _pointer = int.MinValue;
+            HideSkipAction();
             SetRewardMode(false); gameObject.SetActive(false);
             if (EventSystem.current != null && _returnFocus != null && _returnFocus.activeInHierarchy)
                 EventSystem.current.SetSelectedGameObject(_returnFocus);
@@ -248,6 +284,15 @@ namespace Aevareth.UI
             LayoutPortrait();
             _body.fontSize = (wide ? 30 : 32) * scale;
             _speaker.fontSize = Mathf.RoundToInt(34 * scale); _indicator.fontSize = _error.fontSize = Mathf.RoundToInt(22 * scale);
+            if (_skipButton != null)
+            {
+                var skip = (RectTransform)_skipButton.transform;
+                skip.anchorMin = skip.anchorMax = skip.pivot = Vector2.one;
+                // Inset from the frame's corner ornament so the label is never covered by it.
+                skip.sizeDelta = new Vector2(260 * scale, 58 * scale);
+                skip.anchoredPosition = new Vector2(-132 * scale, -22 * scale);
+                if (_skipLabel != null) _skipLabel.fontSize = Mathf.RoundToInt(23 * scale);
+            }
             _lastSize = size; _lastDisplay = display; _lastSafe = safe;
             if (_lines != null)
             {
@@ -391,6 +436,7 @@ namespace Aevareth.UI
         protected override void OnDisable()
         {
             base.OnDisable(); _pointer = int.MinValue;
+            HideSkipAction();
             SetRewardMode(false);
             CancelBackdropCapture();
             if (_lines == null) return;

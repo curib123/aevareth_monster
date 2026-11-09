@@ -258,6 +258,34 @@
       "ui": false,
       "priority": 2,
       "gain": 0.55
+    },
+    {
+      "id": "sfx_tutorial_arrow",
+      "resource": "Aevareth/Audio/Sfx/sfx_tutorial_arrow",
+      "ui": true,
+      "priority": 0,
+      "gain": 0.5
+    },
+    {
+      "id": "sfx_tutorial_target",
+      "resource": "Aevareth/Audio/Sfx/sfx_tutorial_target",
+      "ui": true,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_tutorial_step",
+      "resource": "Aevareth/Audio/Sfx/sfx_tutorial_step",
+      "ui": true,
+      "priority": 1,
+      "gain": 0.6
+    },
+    {
+      "id": "sfx_tutorial_complete",
+      "resource": "Aevareth/Audio/Sfx/sfx_tutorial_complete",
+      "ui": true,
+      "priority": 2,
+      "gain": 0.6
     }
   ]
 }

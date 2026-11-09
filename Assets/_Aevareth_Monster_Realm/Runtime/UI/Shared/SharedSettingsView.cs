@@ -13,17 +13,19 @@ namespace Aevareth.UI
         [SerializeField] private Toggle[] _toggles;
         [SerializeField] private Slider[] _volumes;
         [SerializeField] private Button _closeSettings,_closeHelp,_helpButton,_backButton,_titleButton;
+        [SerializeField] private Button _replayTutorialButton;
         [SerializeField] private SaveDataSection _saveData;
-        private Action _close,_title;
+        private Action _close,_title,_replayTutorial;
         private bool _help,_bound;
         public bool IsHelpOpen => _help;
-        public void Open(CommerceUiTheme theme,Action close,Action title)
+        public void Open(CommerceUiTheme theme,Action close,Action title,Action replayTutorial=null)
         {
-            _theme=theme;_close=close;_title=title;_help=false;
+            _theme=theme;_close=close;_title=title;_replayTutorial=replayTutorial;_help=false;
             if(!_bound)
             {
                 _closeSettings.onClick.AddListener(()=>_close?.Invoke());_closeHelp.onClick.AddListener(()=>_close?.Invoke());
                 _helpButton.onClick.AddListener(()=>ShowHelp(true));_backButton.onClick.AddListener(()=>ShowHelp(false));_titleButton.onClick.AddListener(()=>_title?.Invoke());
+                if(_replayTutorialButton!=null)_replayTutorialButton.onClick.AddListener(()=>_replayTutorial?.Invoke());
                 _toggles[0].onValueChanged.AddListener(v=>{AevarethUiPreferences.Muted=v;RefreshPreferences();});
                 _toggles[1].onValueChanged.AddListener(v=>{AevarethUiPreferences.ReducedMotion=v;RefreshPreferences();});
                 _toggles[2].onValueChanged.AddListener(v=>{AevarethUiPreferences.ReducedFlash=v;RefreshPreferences();});

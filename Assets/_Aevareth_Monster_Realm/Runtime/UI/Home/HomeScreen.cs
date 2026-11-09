@@ -45,6 +45,18 @@ namespace Aevareth.UI
         [SerializeField] private CommerceHost _commerceHost;
         public bool CanOpenCommerce => !_isLoading && ((_commerceHost != null && _commerceHost.IsOpen) || !IsCollectionOpen || (_codexView != null && _codexView.IsOpen));
 
+        /// <summary>Raised once a scene transition has actually begun (not when a request was refused).</summary>
+        public event Action<string> NavigationStarted;
+        public bool IsNavigating => _isLoading;
+        /// <summary>Read-only view of the companion shown on Home, for presenters that explain it.</summary>
+        public MonsterDefinition ActiveMonster
+        {
+            get { var root = GetRoot(); return root.World.GetActiveMonster(root.Profile.StarterId, _monsterCatalog); }
+        }
+        public bool IsActiveMonsterSleeping
+        {
+            get { var monster = ActiveMonster; return monster != null && GetRoot().World.IsMonsterSleeping(monster); }
+        }
         public CompanionCollectionView CollectionView => _collectionView;
         public Button CollectionLaunchButton => _companionsButton != null && _companionsButton.gameObject.activeInHierarchy ? _companionsButton : _codexButton;
         public Button CollectionUpperButton
@@ -284,6 +296,7 @@ namespace Aevareth.UI
             {
                 if (GildedLoadingScreen.LoadSceneAsync(path, LoadSceneMode.Single) == null)
                     throw new InvalidOperationException("Unity did not start loading the journey scene.");
+                NavigationStarted?.Invoke(path);
             }
             catch (Exception exception)
             {
