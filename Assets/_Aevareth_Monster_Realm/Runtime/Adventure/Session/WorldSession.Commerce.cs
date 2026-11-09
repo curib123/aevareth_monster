@@ -21,6 +21,9 @@ namespace Aevareth.Adventure
             long cost=(long)item.Price*quantity;
             var updated=Progress.Copy();
             if(cost>int.MaxValue || !updated.SpendCoins(cost)) return CommerceFail("Not enough coins for this purchase.");
+            // The bag holds a limited stack of each item; older, larger stacks are kept but cannot grow.
+            if((long)updated.GetItemCount(itemId)+quantity>GameBalance.Current.MaxItemStack)
+                return CommerceFail("Your bag can carry at most "+GameBalance.Current.MaxItemStack+" of each item.");
             if(!updated.ChangeItem(itemId,quantity)) return CommerceFail("This item quantity is too large.");
             updated.RecordCommerceReceipt(transactionId,operation);
             return CommitCommerce(updated);

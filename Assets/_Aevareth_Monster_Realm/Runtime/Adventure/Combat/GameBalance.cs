@@ -38,7 +38,9 @@ namespace Aevareth.Adventure
         public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureRarityPenalty=.08,CaptureResistancePenalty=.12;
         public double CaptureMinimum=.05,CaptureMaximum=.95;
-        public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=10,RepeatTrainerCoins=18,RepeatBossCoins=30;
+        public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=12,RepeatTrainerCoins=22,RepeatBossCoins=40;
+        [Tooltip("Most of any one item the bag can carry. Larger stacks from older saves are kept but cannot grow.")]
+        public int MaxItemStack=99;
         [Header("One-time rewards")]
         public int GuardianPrismReward=1, LanternTonicReward=1, LanternVialReward=1;
         [Tooltip("Coin rewards for the existing 10, 25, and 50 companion milestones.")]
@@ -57,7 +59,7 @@ namespace Aevareth.Adventure
             Finite(CaptureBase)&&CaptureBase>=0&&CaptureBase<=1&&Finite(CaptureHpBonus)&&CaptureHpBonus>=0&&CaptureHpBonus<=1&&
             Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&Finite(CaptureRarityPenalty)&&CaptureRarityPenalty>=0&&CaptureRarityPenalty<=1&&
             Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
-            FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=0&&RepeatBossCoins>=0&&
+            FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=RepeatWildCoins&&RepeatBossCoins>=RepeatTrainerCoins&&MaxItemStack>=1&&MaxItemStack<=9999&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
             ValidCodexRewards(CodexRewardCoins,int.MaxValue)&&ValidCodexRewards(CodexRewardPrisms,1000)&&
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100;

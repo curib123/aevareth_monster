@@ -186,7 +186,7 @@ MonoBehaviour:
   - Id: revival-potion
     DisplayName: Revival Potion
     Description: Revive a fainted monster with 100% of its maximum HP.
-    Price: 100
+    Price: 110
     Effect: 4
     Percent: 100
     DurationTurns: 0
@@ -206,7 +206,7 @@ MonoBehaviour:
   - Id: revival-draught
     DisplayName: Revival Draught
     Description: Revive a fainted monster with 50% of its maximum HP.
-    Price: 55
+    Price: 60
     Effect: 4
     Percent: 50
     DurationTurns: 0
