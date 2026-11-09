@@ -60,6 +60,8 @@ namespace Aevareth.UI
         };
         private Dictionary<Sprite, SpriteForm> _forms;
         private Dictionary<MonsterDefinition, Vector2> _envelopes;
+        private Dictionary<Sprite, Rect> _visibleOverrides;
+        private Dictionary<Sprite, Vector2> _groundOverrides;
         private CommerceUiTheme _theme;
 
         /// <summary>
@@ -127,9 +129,11 @@ namespace Aevareth.UI
 
         public Rect VisibleBounds(Sprite sprite, Rect fallback)
         {
-            if (SpriteAdjustments != null)
+            EnsureAdjustmentLookups();
+            if (sprite != null && _visibleOverrides.TryGetValue(sprite, out Rect overridden)) return overridden;
+            if (sprite == null && SpriteAdjustments != null)
                 foreach (var adjustment in SpriteAdjustments)
-                    if (adjustment.Sprite == sprite && adjustment.OverrideVisibleBounds && ValidRect(adjustment.VisibleBounds)) return adjustment.VisibleBounds;
+                    if (adjustment.Sprite == null && adjustment.OverrideVisibleBounds && ValidRect(adjustment.VisibleBounds)) return adjustment.VisibleBounds;
             if (_theme == null) _theme = CommerceUiTheme.Load();
             if (sprite != null && TryGetForm(sprite, out _) && _theme != null && _theme.TryVisibleBounds(sprite, out Rect authored)) fallback = authored;
             return ValidRect(fallback) ? fallback : new Rect(0, 0, 1, 1);
@@ -137,9 +141,11 @@ namespace Aevareth.UI
 
         public Vector2 GroundContact(Sprite sprite, Rect visible)
         {
-            if (SpriteAdjustments != null)
+            EnsureAdjustmentLookups();
+            if (sprite != null && _groundOverrides.TryGetValue(sprite, out Vector2 overridden)) return overridden;
+            if (sprite == null && SpriteAdjustments != null)
                 foreach (var adjustment in SpriteAdjustments)
-                    if (adjustment.Sprite == sprite && adjustment.OverrideGroundContact && UnitPoint(adjustment.GroundContact)) return adjustment.GroundContact;
+                    if (adjustment.Sprite == null && adjustment.OverrideGroundContact && UnitPoint(adjustment.GroundContact)) return adjustment.GroundContact;
             return new Vector2(visible.center.x, visible.yMin);
         }
 
@@ -233,6 +239,28 @@ namespace Aevareth.UI
             return Mathf.Clamp(fill * adjustment, .025f, 1f);
         }
 
+        // Index the author's sprite overrides once, keeping first-valid-entry precedence.
+        // The public InvalidateCache method already handles Inspector and authoring updates.
+        private void EnsureAdjustmentLookups()
+        {
+            if (_visibleOverrides != null && _groundOverrides != null) return;
+            int capacity = SpriteAdjustments?.Length ?? 0;
+            var visible = new Dictionary<Sprite, Rect>(capacity);
+            var ground = new Dictionary<Sprite, Vector2>(capacity);
+            if (SpriteAdjustments != null)
+                foreach (var adjustment in SpriteAdjustments)
+                {
+                    Sprite key = adjustment.Sprite;
+                    if (key == null) continue;
+                    if (adjustment.OverrideVisibleBounds && ValidRect(adjustment.VisibleBounds) && !visible.ContainsKey(key))
+                        visible.Add(key, adjustment.VisibleBounds);
+                    if (adjustment.OverrideGroundContact && UnitPoint(adjustment.GroundContact) && !ground.ContainsKey(key))
+                        ground.Add(key, adjustment.GroundContact);
+                }
+            _visibleOverrides = visible;
+            _groundOverrides = ground;
+        }
+
         private void EnsureLookup()
         {
             if (_forms != null) return;
@@ -241,7 +269,7 @@ namespace Aevareth.UI
             foreach (var form in Forms)
                 if (form.Sprite != null && form.Monster != null && form.Stage > 0 && !_forms.ContainsKey(form.Sprite)) _forms.Add(form.Sprite, form);
         }
-        public void InvalidateCache() { _forms = null; _envelopes = null; _theme = null; }
+        public void InvalidateCache() { _forms = null; _envelopes = null; _theme = null; _visibleOverrides = null; _groundOverrides = null; }
         private void OnEnable() => InvalidateCache();
         private void OnValidate() => InvalidateCache();
 
