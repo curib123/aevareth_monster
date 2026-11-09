@@ -7,7 +7,7 @@ storage permissions.
 
 | Concern | Owner |
 | --- | --- |
-| Character, starter, onboarding stage | `JourneyProfileStore` (`journey-profile.json`) via `AppRoot` |
+| Character, starter, onboarding stage, Home tutorial status/step | `JourneyProfileStore` (`journey-profile.json`, schema 4) via `AppRoot` |
 | World, party, monsters, skills, inventory, quests, pending battle | `WorldSession` / `WorldProgress` (`world-progress.json`) |
 | Storage location, `AEVARETH_TEST_SESSION` isolation | `JourneySavePaths` |
 | Portable export/import, New Game, backups, crash recovery | `PortableJourneySaves` (Core) |
@@ -70,6 +70,13 @@ If the process dies in the middle, `AppRoot.Awake` calls
 already equal the intended result the journal is dropped, otherwise the backup is
 restored. Backups are never deleted automatically.
 `PortableJourneySaves.ListBackups/RestoreBackup` expose them (no UI yet).
+
+## Home tutorial progress
+
+The interactive Home tutorial stores `homeTutorialStatus` and `homeTutorialStep` in the journey profile
+(schema 4), so it is covered by autosave, New Game, Load Game and `.aevsave` packages without any new file.
+Versions 1-3 load unchanged: already-complete journeys become `NotOffered` (Replay only). See
+`docs/home-tutorial.md`.
 
 ## Test isolation
 

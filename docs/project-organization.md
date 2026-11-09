@@ -16,11 +16,12 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Runtime/Adventure/World` | Map definitions, elements, guidance and postgame rules |
 | `Runtime/Adventure/Story` | Adventure content, catalog and campaign journal |
 | `Runtime/Adventure/Commerce` | Item and commerce definitions and prism rules |
-| `Runtime/UI/<concern>` | Presenters, layout and state-dependent graphics for Battle, Skills, Commerce, Companions, Exploration, Platformer, Home, Onboarding, Progression and WorldMap |
+| `Runtime/UI/<concern>` | Presenters, layout and state-dependent graphics for Battle, Skills, Commerce, Companions, Exploration, Platformer, Home, Onboarding, Progression, Tutorial and WorldMap |
 | `Runtime/UI/Shared`, `Theme`, `Audio` | Reused presentation components, visual policy and presentation audio |
 | `Runtime/UI/Shaders` | Existing UI text shader variants, includes and their vendor license |
 | `Art`, `Animations` | Imported artwork and authored animation assets |
 | `Data/Adventure` | Authored monster, map and skill data |
+| `Data/Tutorial` | Authored tutorial sequences (see `docs/home-tutorial.md`) |
 | `Prefabs` | Authored reusable hierarchies and templates, grouped by owner |
 | `Resources/Aevareth` | Assets deliberately loaded through existing Resources keys |
 | `Scenes/<screen>` | Saved screen composition and serialized bindings |

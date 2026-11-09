@@ -136,7 +136,7 @@ namespace Aevareth.UI
                 min = Vector2.Min(min, local); max = Vector2.Max(max, local);
             }
 
-            Rect safe = SafeRect(localCamera);
+            Rect safe = SafeRect(rootCanvas, localCamera);
             Vector2 size = _anchor.rect.size * _anchor.localScale.y;
             float half = size.x * .5f;
             float x = Mathf.Clamp((min.x + max.x) * .5f, safe.xMin + _edgeMargin + half, safe.xMax - _edgeMargin - half);
@@ -152,10 +152,11 @@ namespace Aevareth.UI
             _anchor.anchoredPosition = new Vector2(x, y);
         }
 
-        private Rect SafeRect(Camera camera)
+        private Rect SafeRect(Canvas canvas, Camera camera)
         {
-            Rect screenSafe = Screen.safeArea;
-            if (screenSafe.width < 1f || screenSafe.height < 1f) screenSafe = new Rect(0, 0, Screen.width, Screen.height);
+            // Same display/safe-area source as every other presenter (also correct for camera preview render targets).
+            PortraitResponsiveLayout.GetDisplayBounds(canvas, out Vector2 display, out Rect screenSafe);
+            if (screenSafe.width < 1f || screenSafe.height < 1f) screenSafe = new Rect(0, 0, display.x, display.y);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screenSafe.min, camera, out var lo);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screenSafe.max, camera, out var hi);
             return Rect.MinMaxRect(Mathf.Min(lo.x, hi.x), Mathf.Min(lo.y, hi.y), Mathf.Max(lo.x, hi.x), Mathf.Max(lo.y, hi.y));

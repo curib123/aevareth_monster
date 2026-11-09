@@ -51,7 +51,8 @@ namespace Aevareth.UI
             Camera camera = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
             rect.GetWorldCorners(Corners);
             Vector2 centre = RectTransformUtility.WorldToScreenPoint(camera, (Corners[0] + Corners[2]) * .5f);
-            if (centre.x < 0f || centre.y < 0f || centre.x > Screen.width || centre.y > Screen.height) return false;
+            PortraitResponsiveLayout.GetDisplayBounds(canvas, out Vector2 display, out _);
+            if (centre.x < 0f || centre.y < 0f || centre.x > display.x || centre.y > display.y) return false;
             var clip = rect.GetComponentInParent<RectMask2D>();
             if (clip != null && !Contains(clip.rectTransform, centre, camera)) return false;
             var mask = rect.GetComponentInParent<Mask>();

@@ -301,6 +301,23 @@ namespace Aevareth.Tests.PlayMode
             if (worldBefore != null) Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(worldBefore));
         }
 
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ReplayFromSettingsAwayFromHomeReturnsHomeThenStartsWithoutChangingTheSave()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.NotOffered);
+            yield return LoadScene(MapPath);
+            string profileBefore = File.ReadAllText(ProfilePath);
+            SceneComponent<CommerceHost>().OpenSettings();
+            yield return Click(FindButton("How to Play"));
+            yield return Click(FindButton("Replay Home Tutorial"));
+            yield return WaitForScene(HomePath);
+            var dialogue = TutorialDialogue();
+            yield return WaitForDialogue(dialogue, "Welcome home, Wayfarer!");
+            Assert.That(HomeTutorialLauncher.ReplayPending, Is.False, "The one-shot request is consumed.");
+            Assert.That(SceneComponent<HomeTutorialController>().Progress.Persistent, Is.False);
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profileBefore));
+        }
+
         private static T SceneComponent<T>(string name) where T : Component => FindComponent<T>(name);
     }
 }
