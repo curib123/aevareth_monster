@@ -25,6 +25,7 @@ MonoBehaviour:
   - grass-seed-lance
   - water-pressure-needle
   - electric-lightning-strike
+  - air-skyfang-blitz
   Front: {fileID: -2690792559708188323, guid: 9ee8d9db7c77fbc40b594f43fb0c7cf8, type: 3}
   Back: {fileID: -2690792559708188323, guid: 9ee8d9db7c77fbc40b594f43fb0c7cf8, type: 3}
   EvolutionFront:

@@ -172,6 +172,15 @@
       "maxUses": 25
     },
     {
+      "id": "air-skyfang-blitz",
+      "name": "Skyfang Blitz",
+      "type": "Attack",
+      "iconGuid": "4f74d8628bea852479cecf1d6e55a483",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
       "id": "water-leeching-current",
       "name": "Leeching Current",
       "type": "Attack",

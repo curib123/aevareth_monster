@@ -482,3 +482,14 @@ Debuff and Shield); no skill, learnset, save record or asset used it. Passive-li
 effects continue through statuses, buffs, shields and the existing monster passive
 abilities (`PassiveKind`), whose battle indicator (`SkillPassivePresentation`,
 `ElectricPassiveIndicator`) is unchanged because monsters still have passives.
+
+## Skyfang Blitz (Air, direct), 2026-11-09
+
+`air-skyfang-blitz`: 200% offence as a direct strike, 15 uses, appended to every monster
+progression (unlocks at level 40). The monster crouches, leaps, vanishes inside a spinning
+tornado (an opaque caster-anchored sprite hides it), then dive-kicks onto the contact marker
+with a sonic boom and returns. Original 16-frame atlas and runes come from
+`tools/artwork/skyfang-blitz.py`; the five cues from `tools/audio/skyfang-blitz.py`.
+`Tools/Aevareth/Skills/Author Skyfang Blitz Presentation` configures importers, creates the
+prefab once and registers it in the catalog, rune library and UI theme. Contact particles and
+the target reaction use the shared helpers also used by Lightning Strike.

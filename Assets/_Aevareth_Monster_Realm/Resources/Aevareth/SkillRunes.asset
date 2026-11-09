@@ -21,6 +21,7 @@ MonoBehaviour:
   - grass-seed-lance
   - water-pressure-needle
   - electric-lightning-strike
+  - air-skyfang-blitz
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -30,3 +31,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ee40a88ddbcc5002b7003fdf252be04e, type: 3}
   - {fileID: 21300000, guid: f66e8d5b74d152ceae158bea184d72f8, type: 3}
   - {fileID: 21300000, guid: 69e40868463a887449a4d8090754dafd, type: 3}
+  - {fileID: 21300000, guid: 4f74d8628bea852479cecf1d6e55a483, type: 3}

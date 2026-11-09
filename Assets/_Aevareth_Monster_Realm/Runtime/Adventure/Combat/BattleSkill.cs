@@ -124,7 +124,8 @@ namespace Aevareth.Adventure
                     SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
                 new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,100,
                     SkillKind.Ranged,StatusKind.None,0,1,1,SkillBehavior.Piercing,8),
-                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180)
+                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180),
+                new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct)
             };
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);

@@ -57,17 +57,23 @@ namespace Aevareth.Editor
             flare.Rotation = Curve(0, -14, 1, 18);
             score.Sprites = score.Sprites.Concat(new[] { contour, accent, tail, flare }).ToArray();
 
-            // Contact particles, using the same shared procedural materials as the eight skills.
+            AddContactParticles(root, owner, new Color(1, .84f, .2f), new Color(.06f, .045f, .01f, .70f), new Color(1, .96f, .75f, .9f),
+                1.15f, new Vector2(0, -90), "Impact electric shards");
+            AddDirectTargetReaction(score, contact, recovery, 25, 5, -4);
+        }
+
+        /// <summary>Shared authored contact burst (shadow, ring, flare, sparks, debris and blocked variants).</summary>
+        internal static void AddContactParticles(GameObject root, BattleSkillPresentation owner, Color tint,
+            Color shadowTint, Color flashTint, float size, Vector2 ground, string debrisName)
+        {
             var soft = ImpactMaterial("skill-impact-soft", 0, false);
             var ringMaterial = ImpactMaterial("skill-impact-ring", 1, false);
             var shard = ImpactMaterial("skill-impact-shard", 2, false);
             var flareMaterial = ImpactMaterial("skill-impact-flare", 3, true);
-            var tint = new Color(1, .84f, .2f);
-            const float size = 1.15f;
-            float duration = owner.Duration;
-            var ground = new Vector2(0, -90);
+            float duration = owner.Duration, contact = owner.ContactTime;
+            var score = owner.AuthoredSequence;
             var shadow = ImpactBurst(root, "Impact contact shadow", soft, contact, duration, 1,
-                0, 230 * size, .28f, new Color(.06f, .045f, .01f, .70f), 1001);
+                0, 230 * size, .28f, shadowTint, 1001);
             shadow.Essential = true; shadow.Offset = ground;
             ShapeSize(shadow.System, 1.3f, .65f);
             var shock = ImpactBurst(root, "Impact pressure ring", ringMaterial, contact, duration, 1,
@@ -77,13 +83,13 @@ namespace Aevareth.Editor
             shockSize.size = new ParticleSystem.MinMaxCurve(1, Curve(0, .24f, .18f, .55f, 1, 1.4f));
             ShapeSize(shock.System, 1.35f, .7f);
             var flash = ImpactBurst(root, "Impact brief flare", flareMaterial, contact, duration, 1,
-                0, 175 * size, .085f, new Color(1, .96f, .75f, .9f), 1005);
+                0, 175 * size, .085f, flashTint, 1005);
             flash.Bright = true; flash.SuppressWhenBlocked = true;
             ShapeSize(flash.System, 1.8f, .38f);
             var sparks = ImpactBurst(root, "Impact radial sparks", flareMaterial, contact, duration, 12,
                 330 * size, 23 * size, .26f, tint, 1004);
             sparks.Bright = true; sparks.SuppressWhenBlocked = true;
-            var debris = ImpactBurst(root, "Impact electric shards", shard, contact, duration, 12,
+            var debris = ImpactBurst(root, debrisName, shard, contact, duration, 12,
                 185 * size, 30, .46f, tint, 1003);
             debris.SuppressWhenBlocked = true; debris.Offset = ground;
             ShapeSize(debris.System, .28f, 1.5f);
@@ -103,14 +109,18 @@ namespace Aevareth.Editor
             score.ImpactParticles = new[] { shadow, shock, flash, sparks, debris, block, blockSparks };
             score.ImpactGraph = SkillImpactGraphAuthoring.Attach(root, 48f * size);
             score.UseParticleImpacts = true;
+        }
 
-            // Same target reaction as a direct hit, timed to the contact marker.
+        /// <summary>A direct hit's recoil, lift and lean, timed to the contact marker.</summary>
+        internal static void AddDirectTargetReaction(SkillAuthoredSequence score, float contact, float recovery,
+            float recoil, float lift, float lean)
+        {
             float settle = Mathf.Min(.97f, Mathf.Max(recovery, contact + .16f));
             score.AuthoredTargetReaction = true;
-            score.TargetRecoil = Curve(0, 0, contact - .001f, 0, contact, 25, contact + .035f, 20,
-                contact + .10f, -2, settle, 0, 1, 0);
-            score.TargetLift = Curve(0, 0, contact - .001f, 0, contact, 5, contact + .045f, 8, settle, 0, 1, 0);
-            score.TargetLean = Curve(0, 0, contact - .001f, 0, contact, -4, contact + .09f, 1.1f, settle, 0, 1, 0);
+            score.TargetRecoil = Curve(0, 0, contact - .001f, 0, contact, recoil, contact + .035f, recoil * .8f,
+                contact + .10f, -recoil * .08f, settle, 0, 1, 0);
+            score.TargetLift = Curve(0, 0, contact - .001f, 0, contact, lift, contact + .045f, lift * 1.6f, settle, 0, 1, 0);
+            score.TargetLean = Curve(0, 0, contact - .001f, 0, contact, lean, contact + .09f, 1.1f, settle, 0, 1, 0);
         }
     }
 }

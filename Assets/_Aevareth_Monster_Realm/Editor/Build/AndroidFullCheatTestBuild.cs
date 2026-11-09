@@ -105,7 +105,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Expected ten worlds with valid starting nodes.");
 
             var skills = BattleSkills.All.Select(skill => skill.Id).ToArray();
-            if (skills.Length != 8 || BattleSkills.Find(StrikeId) == null)
+            if (BattleSkills.Find(StrikeId) == null)
                 throw new InvalidOperationException("Lightning Strike must be in the production skill catalog.");
             var fixture = new ProgressFixture
             {

@@ -36,7 +36,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));
                 Assert.Throws<NotSupportedException>(() => list[0] = skills[1]);
                 IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
-                Assert.That(native, Has.Count.EqualTo(8));
+                Assert.That(native, Has.Count.EqualTo(9));
                 Assert.That(native[4].Kind, Is.EqualTo(SkillKind.Debuff));
                 Assert.That(native[4].UnlockLevel, Is.EqualTo(10));
             }
@@ -45,8 +45,8 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void CatalogContainsOnlyEightAuthoredSkillIdsAndRejectsUnknownElements()
         {
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(8));
-            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(8));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(9));
+            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(9));
             foreach (BattleSkill skill in BattleSkills.All) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
             Assert.That(BattleSkills.Find("unknown-future-move"), Is.Null);
             Assert.Throws<ArgumentOutOfRangeException>(() => BattleSkills.ForElement((MapElement)99));
@@ -63,6 +63,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(strike.Element, Is.EqualTo(MapElement.Electric));
             Assert.That(strike.Kind, Is.EqualTo(SkillKind.Ranged));
             Assert.That(strike.PowerPercent, Is.EqualTo(180));
+            var blitz = BattleSkills.Find("air-skyfang-blitz");
+            Assert.That(blitz.Element, Is.EqualTo(MapElement.Air));
+            Assert.That(blitz.Kind, Is.EqualTo(SkillKind.Direct));
+            Assert.That(blitz.MaxUses, Is.EqualTo(15));
         }
 
         [Test]

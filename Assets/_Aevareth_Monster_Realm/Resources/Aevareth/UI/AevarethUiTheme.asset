@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f80b1bc6decb43f8a6ba58942cf3a347, type: 3}
   m_Name: AevarethUiTheme
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   _sprites:
   - Id: brand_emblem
     Sprite: {fileID: 21300000, guid: f9ef8c752304561b956991322219c3ec, type: 3}
@@ -207,6 +207,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: b4b47ea2c41b5e46a73f698ab03eb297, type: 3}
   - Id: tooltip
     Sprite: {fileID: 21300000, guid: 6cec90eff6a257b99f1b959939992d95, type: 3}
+  - Id: rune_air-skyfang-blitz
+    Sprite: {fileID: 21300000, guid: 4f74d8628bea852479cecf1d6e55a483, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
@@ -242,11 +244,11 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 341fc952779d5b5fa6cc6592d23ca8e1, type: 3}
   - Id: ui_victory
     Clip: {fileID: 8300000, guid: edd361a021da506291e53d7a5839e37a, type: 3}
-  _surface: {r: 0.07843137, g: 0.14117647, b: 0.22745098, a: 1}
+  _surface: {r: 0.07843137, g: 0.14117648, b: 0.22745098, a: 1}
   _charcoal: {r: 0.04705882, g: 0.07843137, b: 0.13333333, a: 1}
-  _gold: {r: 0.78823529, g: 0.65490196, b: 0.41568627, a: 1}
-  _text: {r: 0.95294118, g: 0.92549020, b: 0.86666667, a: 1}
-  _muted: {r: 0.63921569, g: 0.69803922, b: 0.78039216, a: 1}
+  _gold: {r: 0.7882353, g: 0.654902, b: 0.41568628, a: 1}
+  _text: {r: 0.9529412, g: 0.9254902, b: 0.8666667, a: 1}
+  _muted: {r: 0.6392157, g: 0.69803923, b: 0.78039217, a: 1}
   _pressScale: 0.97
   _motionDuration: 0.14
   _minTouchTarget: 88
