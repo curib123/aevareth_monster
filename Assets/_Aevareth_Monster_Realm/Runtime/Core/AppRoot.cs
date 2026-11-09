@@ -99,6 +99,17 @@ namespace Aevareth.Core
             }
         }
 
+        /// <summary>Reloads imported/new journey documents after the previous save was safely backed up.</summary>
+        public void ReloadJourneyFromDisk()
+        {
+            _profileStore = new JourneyProfileStore(JourneySavePaths.ProfilePath);
+            _profile = _profileStore.Load();
+            _savedProfile = _profile;
+            ProfileLoadError = _profileStore.LastLoadError;
+            _world = new WorldSession(JourneySavePaths.WorldPath);
+            _nextRecoveryTick = Time.unscaledTime + 1f;
+        }
+
         private void Update()
         {
             if (Time.unscaledTime < _nextRecoveryTick) return;
