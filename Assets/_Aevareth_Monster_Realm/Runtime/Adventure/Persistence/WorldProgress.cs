@@ -154,10 +154,12 @@ namespace Aevareth.Adventure
 
         internal WorldProgress Copy()
         {
-            return new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
+            var copy = new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
                 _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
                 _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds);
+            copy.Periodic = Periodic.Clone();
+            return copy;
         }
 
         internal void SetEquippedMonsters(IEnumerable<string> ids)
