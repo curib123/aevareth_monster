@@ -31,9 +31,9 @@ namespace Aevareth.Editor
                 data.FindProperty("_referenceComposition").boolValue = true;
                 data.FindProperty("_referenceBattlefieldAspect").floatValue = 1.1f;
                 // 2.5D depth: the near companion stands low in the left foreground and the opponent farther back
-                // toward the horizon, inset from the right edge so evolved silhouettes keep their space.
+                // toward the horizon at 79% of the field, leaving more negative space between both fighters.
                 data.FindProperty("_referencePlayerContact").vector2Value = new Vector2(.30f, .10f);
-                data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.72f, .60f);
+                data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.79f, .64f);
                 data.FindProperty("_referenceGroundClearance").floatValue = 72f;
                 data.FindProperty("_referenceSizeSoftLimit").floatValue = .95f;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
