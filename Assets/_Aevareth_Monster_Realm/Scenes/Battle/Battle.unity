@@ -4369,7 +4369,7 @@ MonoBehaviour:
   _referenceComposition: 1
   _referenceBattlefieldAspect: 1.1
   _referencePlayerContact: {x: 0.3, y: 0.1}
-  _referenceEnemyContact: {x: 0.72, y: 0.6}
+  _referenceEnemyContact: {x: 0.79, y: 0.64}
   _referenceGroundClearance: 72
   _referenceSizeSoftLimit: 0.95
   _referenceShadowScale: {x: 1.15, y: 1}
