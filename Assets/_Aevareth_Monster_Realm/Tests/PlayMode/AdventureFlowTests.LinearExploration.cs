@@ -176,7 +176,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator HiddenKodoreiRequiresAMilestoneAndJumpAndReturnsToTheCourse()
+        public IEnumerator HiddenKodoreiRequiresAMilestoneIsFoundOnTheRoadAndReturnsToTheCourse()
         {
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();
@@ -218,28 +218,16 @@ namespace Aevareth.Tests.PlayMode
                 $"loading={screen.IsLoading}, travelling={screen.IsTravelling}, motorEnabled={inputEnabled.GetValue(motor)}, " +
                 $"current={world.GetCurrentNode(map)?.Id}, encounter={world.Encounter?.Node?.Id}");
 
-            float groundY = body.position.y;
-            motor.RequestJump();
-            float peakY = groundY;
-            for (int i = 0; i < 100; i++)
+            for (int i = 0; i < 30; i++)
             {
                 yield return new WaitForFixedUpdate();
-                peakY = Mathf.Max(peakY, body.position.y);
                 Assert.That(world.Encounter, Is.Null, "The hidden trigger must remain unavailable before its milestone.");
-                if (i > 2 && motor.Grounded) break;
             }
-            Assert.That(peakY, Is.GreaterThan(groundY + .2f), "The locked check must exercise a real jump.");
-            Assert.That(motor.Grounded, Is.True, "The player must land before retrying.");
 
             CompleteRequirements(map, secret, new System.Collections.Generic.HashSet<string>());
             Assert.That(world.Progress.HasCompleted(map.Id, "wild-ruins"), Is.True);
-            for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
-            Assert.That(world.Encounter, Is.Null, "Standing below the canopy must not open an encounter.");
-            Assert.That(motor.Grounded, Is.True, "The player must still be grounded before the unlocked jump.");
-            Assert.That((bool)inputEnabled.GetValue(motor), Is.True, "The course must still accept player input.");
-            motor.RequestJump();
             for (int i = 0; i < 100 && world.Encounter == null; i++) yield return new WaitForFixedUpdate();
-            Assert.That(world.Encounter, Is.Not.Null, "A normal jump must reach the unlocked authored trigger.");
+            Assert.That(world.Encounter, Is.Not.Null, "Walking the road must reach the unlocked hidden encounter.");
             Assert.That(world.Encounter.Enemy.Id, Is.EqualTo("kodorei"));
             Assert.That(world.Encounter.Level, Is.EqualTo(1));
             Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo(secret.Id));

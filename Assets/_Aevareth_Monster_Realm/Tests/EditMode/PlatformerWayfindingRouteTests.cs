@@ -18,7 +18,7 @@ namespace Aevareth.Tests.EditMode
         private const string SavedScene = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity";
 
         [Test]
-        public void VerdantCourseUsesRealPrefabAnchorsForEveryAuthoredQuestRoute()
+        public void VerdantIsOneLinearRoadSoTheGuidePointsStraightAtEachLocation()
         {
             var course = PrefabUtility.LoadPrefabContents(Course);
             try
@@ -26,32 +26,8 @@ namespace Aevareth.Tests.EditMode
                 var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
                 Assert.That(guide, Is.Not.Null);
                 var routes = (IEnumerable)Field(guide, "_routes");
-                var observed = new HashSet<string>(StringComparer.Ordinal);
-                int count = 0;
-                foreach (var route in routes)
-                {
-                    string location = (string)Field(route, "LocationId", BindingFlags.Public | BindingFlags.Instance);
-                    var waypoints = (Transform[])Field(route, "Waypoints", BindingFlags.Public | BindingFlags.Instance);
-                    Assert.That(observed.Add(location), Is.True, "Duplicate guide route: " + location);
-                    Assert.That(waypoints, Is.Not.Null.And.Not.Empty, location);
-                    float previousX = float.NegativeInfinity;
-                    foreach (var waypoint in waypoints)
-                    {
-                        Assert.That(waypoint, Is.Not.Null, location);
-                        Assert.That(waypoint.IsChildOf(course.transform), Is.True, location);
-                        Assert.That(waypoint.GetComponent<BoxCollider2D>(), Is.Not.Null, location);
-                        Assert.That(waypoint.position.x, Is.GreaterThan(previousX), "Route must be ordered eastward: " + location);
-                        previousX = waypoint.position.x;
-                    }
-                    count++;
-                }
-                Assert.That(count, Is.EqualTo(12));
-                Assert.That(observed, Does.Contain("wild-canopy"));
-                Assert.That(observed, Does.Contain("lorekeeper"));
-                Assert.That(observed, Does.Contain("wild-ruins"));
-                Assert.That(observed, Does.Contain("secret-kodorei-canopy"));
-                Assert.That(observed, Does.Contain("roaming-wild-2"));
-                Assert.That(observed, Does.Contain("exploration-cache-4"));
+                Assert.That(routes.Cast<object>().Count(), Is.Zero,
+                    "Verdant has no ledge chains: the medallion points directly at the next location on the road.");
             }
             finally { PrefabUtility.UnloadPrefabContents(course); }
         }
@@ -92,7 +68,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedSceneCanResolveItsRealVerticalGuideAndStoryCheckpoints()
+        public void SavedSceneGuidesEveryHiddenAndRewardLocationAlongTheGroundRoad()
         {
             Scene scene = EditorSceneManager.OpenScene(SavedScene, OpenSceneMode.Additive);
             try
@@ -108,7 +84,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true)
                         .Single(p => p.Matches("verdant-reach", location));
-                    Assert.That(point.GuidePosition.y, Is.GreaterThan(1f), location);
+                    Assert.That(point.GuidePosition.y, Is.InRange(0f, 2.6f), location + " must be on the horizontal road.");
                 }
             }
             finally { EditorSceneManager.CloseScene(scene, true); }

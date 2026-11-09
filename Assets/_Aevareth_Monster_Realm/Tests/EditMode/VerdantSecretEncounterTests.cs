@@ -13,28 +13,27 @@ namespace Aevareth.Tests.EditMode
     public sealed class VerdantSecretEncounterTests
     {
         [Test]
-        public void HiddenCanopyRequiresAJumpAndFitsTheExistingCourse()
+        public void HiddenCanopyIsOnTheGroundRoadAndFitsTheExistingCourse()
         {
             var course = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
             Assert.That(course, Is.Not.Null);
             var motor = course.GetComponentInChildren<PlatformerMotor>(true);
             var body = motor.GetComponent<Rigidbody2D>();var player = motor.GetComponent<CapsuleCollider2D>();
-            float jump = new SerializedObject(motor).FindProperty("_jumpSpeed").floatValue;
             float gravity = Mathf.Abs(Physics2D.gravity.y * body.gravityScale);
             float standingTop = player.offset.y + player.size.y * .5f + .03f;
             float triggerBottom = VerdantSecretEncounterAuthoring.TriggerHeight - VerdantSecretEncounterAuthoring.TriggerSizeY * .5f;
             Assert.That(gravity, Is.GreaterThan(0f));
-            Assert.That(triggerBottom, Is.GreaterThan(standingTop), "Ground movement must not trigger the secret.");
-            Assert.That(triggerBottom, Is.LessThan(standingTop + jump * jump / (2f * gravity)), "A normal jump must reach the secret.");
+            Assert.That(triggerBottom, Is.LessThan(standingTop), "Walking the road must reach the hidden monster.");
             float x = VerdantSecretEncounterAuthoring.PositionX, half = player.size.x * .5f;
-            var terrain = course.GetComponentsInChildren<BoxCollider2D>(true).Where(c => !c.isTrigger && c.name.StartsWith("Platform "));
-            Assert.That(terrain.Any(c =>
-            {
-                float center = c.transform.TransformPoint(c.offset).x;
-                float extent = Mathf.Abs(c.size.x * c.transform.lossyScale.x) * .5f;
-                float support = VerdantSecretEncounterAuthoring.TriggerWidth * .5f + 2f * half;
-                return x >= center - extent + support && x <= center + extent - support;
-            }), Is.True, "Every possible battle-return position must be above existing solid ground.");
+            var terrain = course.GetComponentsInChildren<BoxCollider2D>(true).Where(c => !c.isTrigger && (c.name.StartsWith("Platform ") || c.name.StartsWith("Ground Bridge "))).ToArray();
+            float support = VerdantSecretEncounterAuthoring.TriggerWidth * .5f + 2f * half;
+            for (float probe = x - support; probe <= x + support; probe += .1f)
+                Assert.That(terrain.Any(c =>
+                {
+                    float center = c.transform.TransformPoint(c.offset).x;
+                    float extent = Mathf.Abs(c.size.x * c.transform.lossyScale.x) * .5f;
+                    return probe >= center - extent && probe <= center + extent;
+                }), Is.True, "Every possible battle-return position must be above existing solid ground (platforms and bridges): x=" + probe);
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
             foreach (var point in points.Where(p => p.name != "Hidden Kodorei Canopy"))
             {

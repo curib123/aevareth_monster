@@ -29,7 +29,7 @@ these course widths already increased through the campaign and are preserved.
 
 | Order | World | Locations | Main activities | Course width | Raised discoveries |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Verdant Reach | 110 | 29 | 578.1 | Existing paths + 5 |
+| 1 | Verdant Reach | 110 | 29 | 578.1 | None (linear road) |
 | 2 | Tideglass Coast | 114 | 32 | 880 | 8 |
 | 3 | Emberfall Peaks | 132 | 35 | 1008 | 12 |
 | 4 | Zephyr Heights | 138 | 38 | 1056 | 14 |
@@ -60,6 +60,15 @@ to the 13 retained treasure locations. Each world has four boxes and four new
 habitats: one near arrival and three on optional raised branches. Existing wild
 encounters remain. Saved `Exploration Adventure` branches use each world's
 platform artwork, short ascents, supported shelves and low route obstacles.
+Verdant Reach is one linear, horizontal road. Its floating platforms, vines and
+raised walks remain as scenery only: their colliders, platform effectors and
+climb volumes are disabled, so nothing can be stood on or climbed. Every story
+stop, checkpoint, treasure box, wild habitat and the hidden Kodorei trigger sits
+on the ground road, and the quest medallion points straight at the next location.
+`VerdantLinearCourseAuthoring` (Tools > Aevareth > Platformer > Make Verdant Reach
+Linear) applies this explicitly and idempotently; `VerdantLinearCourseTests`
+verifies it.
+
 Verdant's saved scene owns its additive discoveries and character overrides;
 the nine successor prefabs own theirs. The base Verdant prefab alone is not
 the complete saved Verdant story course.
@@ -150,8 +159,8 @@ species in older checkpointed Guardian battles resume as saved without rewriting
 the checkpoint; completing that battle leaves the canonical reward available.
 
 Each hidden Legendary is optional and requires the existing `wild-ruins`
-milestone. Successor refuges require elevated exploration; Verdant retains its
-existing Kodorei canopy. Legendary encounter and acquisition levels remain one.
+milestone. Successor refuges require elevated exploration; Verdant's Kodorei
+refuge is found by walking the ground road. Legendary encounter and acquisition levels remain one.
 Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 

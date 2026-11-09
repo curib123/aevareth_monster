@@ -39,7 +39,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(node.AllowReplay, Is.False);
                 Assert.That(node.RandomTreasureRewards, Is.Not.Null);
                 Assert.That(node.HasValidTreasureRewards(CommerceCatalog.Load()), Is.True);
-                if (node.Id.StartsWith("exploration-cache-", StringComparison.Ordinal))
+                if (id != "verdant-reach" && node.Id.StartsWith("exploration-cache-", StringComparison.Ordinal))
                     Assert.That(point.GetComponent<BoxCollider2D>().bounds.min.y, Is.GreaterThan(ground + 1.8f), "A raised box must require reaching its shelf.");
             }
             var roaming = map.Nodes.Where(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal)).ToArray();

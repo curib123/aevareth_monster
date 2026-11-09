@@ -423,45 +423,6 @@ namespace Aevareth.Tests.PlayMode
             }
             finally { Object.Destroy(course); }
         }
-
-        [UnityTest]
-        public IEnumerator PlayerCanJumpOntoTheWesternUpperPlatform()
-        {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Aevareth_Monster_Realm/Prefabs/VerdantCourse.prefab");
-            var course = Object.Instantiate(prefab);
-            try
-            {
-                var motor = course.GetComponentInChildren<PlatformerMotor>();
-                var body = motor.GetComponent<Rigidbody2D>();
-                course.GetComponentInChildren<PlatformerTouchControls>().enabled = false;
-                motor.SetInputEnabled(true);
-                foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>()) point.enabled = false;
-                Physics2D.SyncTransforms();
-                float ground = course.transform.Find("Platform 1").GetComponent<BoxCollider2D>().bounds.max.y;
-                var platform = course.transform.Find("Optional Elevated Walks/Upper Rise").GetComponent<BoxCollider2D>();
-                float surface = platform.bounds.max.y;
-                body.position = new Vector2(-22.4f, ground + .02f);
-                body.linearVelocity = Vector2.zero;
-                Physics2D.SyncTransforms();
-                for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
-                motor.RequestJump();
-                yield return new WaitForFixedUpdate();
-                yield return new WaitForFixedUpdate();
-                Assert.That(body.linearVelocity.y, Is.GreaterThan(0f), "Jumping from the main path must still work.");
-                bool landed = false;
-                for (int i = 0; i < 100; i++)
-                {
-                    yield return new WaitForFixedUpdate();
-                    if (Mathf.Abs(body.position.y - surface) < .08f && Mathf.Abs(body.linearVelocity.y) < .1f)
-                    {
-                        landed = true;
-                        break;
-                    }
-                }
-                Assert.That(landed, Is.True, "The upper platform must be reachable and support a landing.");
-            }
-            finally { Object.Destroy(course); }
-        }
     }
 }
 #endif

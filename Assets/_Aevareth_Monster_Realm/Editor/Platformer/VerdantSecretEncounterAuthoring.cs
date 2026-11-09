@@ -14,8 +14,8 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string CoursePath = Root + "Prefabs/VerdantCourse.prefab";
         public const string LocationId = "secret-kodorei-canopy";
-        public const float PositionX = 237.1f, TriggerHeight = 2.55f;
-        public const float TriggerWidth = .8f, TriggerSizeY = .45f;
+        public const float PositionX = 232.6f, TriggerHeight = 1f;
+        public const float TriggerWidth = .8f, TriggerSizeY = 2.2f;
 
         [MenuItem("Tools/Aevareth/Story/Author Verdant Hidden Legendary Encounter")]
         public static void Author()
