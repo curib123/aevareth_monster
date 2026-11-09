@@ -28,10 +28,6 @@ jobs:
         run: python tools/artwork/test_audit_sprite_references.py
       - name: Audit every Unity sprite image and print review candidates
         run: python tools/artwork/audit_sprite_references.py --output Builds/SpriteAudit --show 120
-      - name: Publish CSV and JSON review lists
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: aevareth-sprite-reference-audit
-          path: Builds/SpriteAudit/
-          if-no-files-found: warn
+      # GitHub Actions artifact storage is currently at its quota.
+      # The script saves local CSV/JSON and prints its review list to job logs;
+      # no artifact upload is attempted until storage has been restored.
