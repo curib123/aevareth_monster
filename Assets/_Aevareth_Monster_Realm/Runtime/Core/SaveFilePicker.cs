@@ -45,7 +45,7 @@ namespace Aevareth.Core
             _exportComplete = completed;
 #if UNITY_EDITOR
             string file = UnityEditor.EditorUtility.SaveFilePanel("Export Aevareth Save", "", PortableJourneySaves.SuggestedName, PortableJourneySaves.Extension);
-            FinishExport(file);
+            FinishExport(file, string.IsNullOrEmpty(file) ? "File selection canceled." : null);
 #elif UNITY_ANDROID
             string path = Path.Combine(Application.temporaryCachePath, PortableJourneySaves.SuggestedName);
             if (!PortableJourneySaves.TryExport(path, out string error))
@@ -77,7 +77,7 @@ namespace Aevareth.Core
             if (status == "import") FinishImport(value);
             else if (status == "export") FinishExport(value);
             else if (status == "cancel")
-            { FinishImport(null); FinishExport(null); }
+            { FinishImport(null); FinishExport(null, "File selection canceled."); }
             else
             { FinishImport(null, value); FinishExport(null, value); }
         }
