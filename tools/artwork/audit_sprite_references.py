@@ -160,7 +160,7 @@ def audit(root: Path) -> dict:
             if rel in data or short in data or (len(filename) >= 14 and filename in data)
         ]
         meta = image_meta.get(rel, "")
-        labels = re.search(r"^\s*assetBundleName:\s*(\S+)\s*$", meta, re.MULTILINE)
+        labels = re.search(r"^[ \t]*assetBundleName:[ \t]*([^\s\r\n]+)[ \t]*$", meta, re.MULTILINE)
         bundle = bool(labels and labels.group(1))
         special = bool(re.search(r"\baddressable\b", meta, re.IGNORECASE))
         note = ""
