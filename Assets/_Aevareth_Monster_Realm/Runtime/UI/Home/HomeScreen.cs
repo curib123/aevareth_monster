@@ -213,7 +213,8 @@ namespace Aevareth.UI
         {
             AppRoot root = GetRoot();
             JourneyProfile profile = root.Profile;
-            if (settleRecovery && !root.World.TryRecordHomeRest(profile.StarterId, _monsterCatalog)) ShowError(root.World.LastError);
+            if (settleRecovery && (!root.World.TryRecordHomeRest(profile.StarterId, _monsterCatalog) ||
+                !root.World.EnsureStarterLevel(profile.StarterId, _monsterCatalog))) ShowError(root.World.LastError);
             string character = "Choose your adventurer";
             Sprite characterSprite = null;
             switch (profile.CharacterId)

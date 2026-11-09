@@ -407,6 +407,81 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_savePath).Progress.GetMonsterExperience(starter.Id), Is.EqualTo(MonsterGrowth.MaxExperience));
         }
 
+        [TestCase("leafkit")]
+        [TestCase("aquafin")]
+        [TestCase("flampio")]
+        public void ANewJourneyBeginsItsFirstBondAtTheConfiguredStarterLevelWithFullHealth(string id)
+        {
+            Assert.That(GameBalance.Current.StarterLevel, Is.EqualTo(3));
+            MonsterDefinition starter = Monster(id);
+            var session = new WorldSession(_savePath);
+            Assert.That(session.EnsureStarterLevel(id, new[] { starter }), Is.True, session.LastError);
+
+            Assert.That(session.Progress.GetMonsterLevel(id), Is.EqualTo(3));
+            Assert.That(session.Progress.GetMonsterExperience(id), Is.EqualTo(MonsterGrowth.ExperienceForLevel(3)));
+            Assert.That(session.Progress.GetMonsterHp(starter), Is.EqualTo(session.Progress.GetMonsterStats(starter).MaxHp));
+            Assert.That(session.Progress.GetFreeStatPoints(starter), Is.EqualTo(MonsterGrowth.PointBudget(3)));
+            var reloaded = new WorldSession(_savePath);
+            Assert.That(reloaded.Progress.GetMonsterLevel(id), Is.EqualTo(3));
+            Assert.That(reloaded.Progress.GetMonsterHp(starter), Is.EqualTo(reloaded.Progress.GetMonsterStats(starter).MaxHp));
+
+            string saved = File.ReadAllText(_savePath);
+            Assert.That(reloaded.EnsureStarterLevel(id, new[] { starter }), Is.True);
+            Assert.That(File.ReadAllText(_savePath), Is.EqualTo(saved), "Repeating initialization must not rewrite the save.");
+        }
+
+        [TestCase(0, 3)]
+        [TestCase(60, 3)]
+        [TestCase(100, 3)]
+        [TestCase(181, 4)]
+        [TestCase(600, 7)]
+        public void ExistingStarterProgressIsRaisedToTheStartingLevelButNeverLowered(int experience, int expected)
+        {
+            MonsterDefinition starter = Monster("leafkit");
+            MonsterDefinition companion = Monster("aquafin");
+            WriteSave("{\"monsterId\":\"leafkit\",\"experience\":" + experience + "}", companion.Id);
+            var session = new WorldSession(_savePath);
+            Assert.That(session.EnsureStarterLevel(starter.Id, new[] { starter, companion }), Is.True, session.LastError);
+
+            Assert.That(session.Progress.GetMonsterLevel(starter.Id), Is.EqualTo(expected));
+            Assert.That(session.Progress.GetMonsterExperience(starter.Id),
+                Is.EqualTo(Math.Max(experience, MonsterGrowth.ExperienceForLevel(3))));
+            Assert.That(session.Progress.GetMonsterLevel(companion.Id), Is.EqualTo(1), "Only the first bond receives the starting level.");
+        }
+
+        [Test]
+        public void StarterLevelWaitsForAPendingEncounterAndKeepsAnInjuredStartersHealth()
+        {
+            MonsterDefinition starter = Monster("leafkit");
+            WriteSave("");
+            File.WriteAllText(_savePath, File.ReadAllText(_savePath).Replace("\"version\":4", "\"version\":7")
+                .Replace("\"monsterExperience\":[]", "\"monsterExperience\":[],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":20}]"));
+            var session = new WorldSession(_savePath);
+            Assert.That(session.LastError, Is.Empty);
+            Assert.That(session.Progress.GetMonsterHp(starter), Is.EqualTo(20));
+
+            Begin(session, Map(Monster("aquafin")));
+            string pending = File.Exists(_savePath) ? File.ReadAllText(_savePath) : string.Empty;
+            Assert.That(session.EnsureStarterLevel(starter.Id, new[] { starter }), Is.True);
+            Assert.That(session.Progress.GetMonsterLevel(starter.Id), Is.EqualTo(1), "An encounter in progress keeps its level.");
+            Assert.That(File.Exists(_savePath) ? File.ReadAllText(_savePath) : string.Empty, Is.EqualTo(pending));
+
+            var idle = new WorldSession(_savePath);
+            Assert.That(idle.EnsureStarterLevel(starter.Id, new[] { starter }), Is.True, idle.LastError);
+            Assert.That(idle.Progress.GetMonsterLevel(starter.Id), Is.EqualTo(3));
+            Assert.That(idle.Progress.GetMonsterHp(starter), Is.EqualTo(20));
+        }
+
+        [Test]
+        public void UnreadableSavesAreNotRewrittenByTheStarterLevel()
+        {
+            File.WriteAllText(_savePath, "{\"version\":4,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":-1}]}");
+            string document = File.ReadAllText(_savePath);
+            var session = new WorldSession(_savePath);
+            Assert.That(session.EnsureStarterLevel("leafkit", new[] { Monster("leafkit") }), Is.False);
+            Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
+        }
+
         private void AssertProtectedDocument()
         {
             string document = File.ReadAllText(_savePath);

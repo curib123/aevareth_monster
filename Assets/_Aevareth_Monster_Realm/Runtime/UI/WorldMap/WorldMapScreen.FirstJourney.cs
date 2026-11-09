@@ -20,7 +20,8 @@ namespace Aevareth.UI
             var starter=AppRoot.Instance.SavedProfile.StarterId;
             _realmCatalog=RealmAdventureCatalog.Load();
             if(!_session.TryInitializeAdventure(_realmCatalog,CommerceCatalog.Load(),starter,_monsterCatalog))return false;
-            if(!_session.TryUpdateRecovery(starter,_monsterCatalog)||!_session.InitializeCompanionSkills(starter,_monsterCatalog))return false;
+            if(!_session.TryUpdateRecovery(starter,_monsterCatalog)||!_session.EnsureStarterLevel(starter,_monsterCatalog)||
+                !_session.InitializeCompanionSkills(starter,_monsterCatalog))return false;
             if(!_session.EnsurePlayableWorld(_maps))return false;
             return true;
         }

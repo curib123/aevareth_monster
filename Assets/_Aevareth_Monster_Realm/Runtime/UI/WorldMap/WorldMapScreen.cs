@@ -167,7 +167,8 @@ namespace Aevareth.UI
                 return;
             }
             _session.TryUpdateRecovery(root.Profile.StarterId, _monsterCatalog);
-            if (!_session.InitializeCompanionSkills(root.Profile.StarterId, _monsterCatalog))
+            if (!_session.EnsureStarterLevel(root.Profile.StarterId, _monsterCatalog) ||
+                !_session.InitializeCompanionSkills(root.Profile.StarterId, _monsterCatalog))
             {
                 ShowFeedback(_session.LastError);
                 return;

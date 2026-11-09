@@ -30,6 +30,8 @@ namespace Aevareth.Adventure
         public float BattleExperienceScale=.5f,QuestExperienceScale=.08f;
         public bool EarnedCatchUpEnabled=true;
         public int CatchUpLevelOffset=2;
+        [Tooltip("Level the chosen first bond begins its journey at, below its first evolution. Higher saved progress is never lowered.")]
+        public int StarterLevel=3;
         public int[] CampaignMinimumLevels={1,12,22,32,42,52,62,72,82,92};
         public int[] CampaignMaximumLevels={12,22,32,42,52,62,72,82,92,99};
         public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
@@ -49,7 +51,7 @@ namespace Aevareth.Adventure
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
             StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&
             Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&Finite(QuestExperienceScale)&&QuestExperienceScale>=0&&QuestExperienceScale<=1&&
-            CatchUpLevelOffset>=-3&&CatchUpLevelOffset<=5&&ValidCampaignRanges()&&RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
+            CatchUpLevelOffset>=-3&&CatchUpLevelOffset<=5&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
             Finite(TrainerExperienceMultiplier)&&TrainerExperienceMultiplier>=1&&TrainerExperienceMultiplier<=5&&Finite(BossExperienceMultiplier)&&BossExperienceMultiplier>=1&&BossExperienceMultiplier<=10&&
             Finite(MinimumExperienceRatio)&&Finite(MaximumExperienceRatio)&&MinimumExperienceRatio>0&&MaximumExperienceRatio>=MinimumExperienceRatio&&MaximumExperienceRatio<=3&&
             Finite(CaptureBase)&&CaptureBase>=0&&CaptureBase<=1&&Finite(CaptureHpBonus)&&CaptureHpBonus>=0&&CaptureHpBonus<=1&&
