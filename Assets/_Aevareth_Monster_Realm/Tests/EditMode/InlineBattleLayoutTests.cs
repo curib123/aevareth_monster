@@ -14,6 +14,34 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class InlineBattleLayoutTests
     {
+
+        [Test] public void BattleVisibleBoundsLookupKeepsFirstValidEntryAndRebuildsOnConfigure()
+        {
+            var host = new GameObject("Battle bounds fixture", typeof(BattleStageLayout));
+            var texture = new Texture2D(8, 8);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 8, 8), Vector2.one * .5f);
+            try
+            {
+                var layout = host.GetComponent<BattleStageLayout>();
+                var method = typeof(BattleStageLayout).GetMethod("VisibleRect", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(method, Is.Not.Null);
+                var first = new Rect(.1f, .1f, .7f, .7f);
+                var next = new Rect(.2f, .2f, .5f, .5f);
+                layout.ConfigureSpriteBounds(new[] { sprite, sprite }, new[] { new Rect(0f, 0f, 0f, 1f), first });
+                Assert.That((Rect)method.Invoke(layout, new object[] { sprite }), Is.EqualTo(first));
+                Assert.That((Rect)method.Invoke(layout, new object[] { sprite }), Is.EqualTo(first));
+
+                layout.ConfigureSpriteBounds(new[] { sprite }, new[] { next });
+                Assert.That((Rect)method.Invoke(layout, new object[] { sprite }), Is.EqualTo(next));
+            }
+            finally
+            {
+                Object.DestroyImmediate(sprite);
+                Object.DestroyImmediate(texture);
+                Object.DestroyImmediate(host);
+            }
+        }
+
         private const string Root="Assets/_Aevareth_Monster_Realm/";
         [Test] public void FourEquippedCardsAreVisibleImmediatelyWithoutFightOrSkillsButtons()
         {

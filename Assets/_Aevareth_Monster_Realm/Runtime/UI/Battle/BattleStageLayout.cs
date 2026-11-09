@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,8 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _playerHalo;
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
+        // Runtime lookup only; keep the serialized sprite arrays as the authored source of truth.
+        private Dictionary<Sprite, Rect> _visibleRectLookup;
 
         // Ground points are in the same 1080 x 1920 portrait space as the arena art.
         [SerializeField] private Vector2 _grassEnemyGround = new Vector2(805f, 1205f);
@@ -84,6 +87,7 @@ namespace Aevareth.UI
                 throw new ArgumentException("Every battle sprite needs its visible bounds.");
             _sprites = (Sprite[])sprites.Clone();
             _visibleRects = (Rect[])visibleRects.Clone();
+            _visibleRectLookup = null;
         }
 
         public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, int enemyLevel = 1, int playerLevel = 1)
@@ -780,17 +784,44 @@ namespace Aevareth.UI
             return (art == _playerArt ? _referencePlayerShadowOffset : _referenceEnemyShadowOffset) * width;
         }
 
-        private Rect VisibleRect(Sprite sprite)
+        private void EnsureVisibleRectLookup()
         {
-            int count = Mathf.Min(_sprites.Length, _visibleRects.Length);
+            if (_visibleRectLookup != null) return;
+            int count = Mathf.Min(_sprites?.Length ?? 0, _visibleRects?.Length ?? 0);
+            var lookup = new Dictionary<Sprite, Rect>(count);
             for (int i = 0; i < count; i++)
             {
-                if (_sprites[i] != sprite) continue;
+                Sprite key = _sprites[i];
                 Rect rect = _visibleRects[i];
-                if (rect.width > 0f && rect.height > 0f) return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, rect) : rect;
+                // The original scan chose the first valid rectangle, not the first entry.
+                if (key != null && rect.width > 0f && rect.height > 0f && !lookup.ContainsKey(key))
+                    lookup.Add(key, rect);
             }
-            return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f)) : new Rect(0f, 0f, 1f, 1f);
+            _visibleRectLookup = lookup;
         }
+
+        private Rect VisibleRect(Sprite sprite)
+        {
+            EnsureVisibleRectLookup();
+            if (sprite != null && _visibleRectLookup.TryGetValue(sprite, out Rect rect))
+                return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, rect) : rect;
+            // A null sprite can still be present in old authored data; preserve the scan semantics.
+            if (sprite == null && _sprites != null && _visibleRects != null)
+            {
+                int count = Mathf.Min(_sprites.Length, _visibleRects.Length);
+                for (int i = 0; i < count; i++)
+                {
+                    if (_sprites[i] != null) continue;
+                    Rect legacy = _visibleRects[i];
+                    if (legacy.width > 0f && legacy.height > 0f)
+                        return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, legacy) : legacy;
+                }
+            }
+            Rect fallback = new Rect(0f, 0f, 1f, 1f);
+            return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, fallback) : fallback;
+        }
+
+        private void OnValidate() => _visibleRectLookup = null;
 
         private static void PlaceGround(RectTransform rect, Vector2 point, Vector2 size)
         {
