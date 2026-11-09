@@ -26,7 +26,7 @@ namespace Aevareth.Core
             public string digest;
         }
 
-        public static bool HasLocalSave => File.Exists(JourneySavePaths.ProfilePath);
+        public static bool HasLocalSave => File.Exists(JourneySavePaths.ProfilePath) || File.Exists(JourneySavePaths.WorldPath);
         public static string SuggestedName => "Aevareth_Save_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss") + "." + Extension;
 
         public static bool TryExport(string destination, out string error)
@@ -63,7 +63,6 @@ namespace Aevareth.Core
         public static bool TryImport(string source, out string error)
         {
             error = string.Empty;
-            string validationFolder = null;
             try
             {
                 if (new FileInfo(source).Length > MaximumBytes)
@@ -89,41 +88,51 @@ namespace Aevareth.Core
                     WriteSafely(JourneySavePaths.ProfilePath, profile);
                     if (world.Length > 0) WriteSafely(JourneySavePaths.WorldPath, world);
                     else if (File.Exists(JourneySavePaths.WorldPath)) File.Delete(JourneySavePaths.WorldPath);
+                    AppRoot.Instance?.ReloadJourneyFromDisk();
+                    if (AppRoot.Instance != null &&
+                        (!string.IsNullOrEmpty(AppRoot.Instance.ProfileLoadError) ||
+                         !string.IsNullOrEmpty(AppRoot.Instance.World.LastError)))
+                        throw new InvalidDataException("The imported save could not be reloaded.");
                 }
                 catch
                 {
                     RestoreExisting(backup);
+                    AppRoot.Instance?.ReloadJourneyFromDisk();
                     throw;
                 }
-                AppRoot.Instance?.ReloadJourneyFromDisk();
                 return true;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException ||
                                        ex is ArgumentException || ex is FormatException ||
                                        ex is CryptographicException)
             { error = ex.Message; return false; }
-            finally
-            {
-                if (validationFolder != null && Directory.Exists(validationFolder))
-                    try { Directory.Delete(validationFolder, true); } catch (IOException) { }
-            }
         }
 
         public static bool TryStartNew(out string error)
         {
             error = string.Empty;
+            string backup = null;
             try
             {
                 if (File.Exists(JourneySavePaths.ProfilePath) || File.Exists(JourneySavePaths.WorldPath))
                 {
-                    string backup = Path.Combine(JourneySavePaths.DirectoryPath, "SaveBackups",
+                    backup = Path.Combine(JourneySavePaths.DirectoryPath, "SaveBackups",
                         "before-new-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff") + "-" + Guid.NewGuid().ToString("N"));
                     Directory.CreateDirectory(backup);
                     BackupExisting(backup);
                 }
-                if (File.Exists(JourneySavePaths.ProfilePath)) File.Delete(JourneySavePaths.ProfilePath);
-                if (File.Exists(JourneySavePaths.WorldPath)) File.Delete(JourneySavePaths.WorldPath);
-                AppRoot.Instance?.ReloadJourneyFromDisk();
+                try
+                {
+                    if (File.Exists(JourneySavePaths.ProfilePath)) File.Delete(JourneySavePaths.ProfilePath);
+                    if (File.Exists(JourneySavePaths.WorldPath)) File.Delete(JourneySavePaths.WorldPath);
+                    AppRoot.Instance?.ReloadJourneyFromDisk();
+                }
+                catch
+                {
+                    if (backup != null) RestoreExisting(backup);
+                    AppRoot.Instance?.ReloadJourneyFromDisk();
+                    throw;
+                }
                 return true;
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
