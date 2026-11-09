@@ -18,6 +18,8 @@ namespace Aevareth.Core
             public int characterAge;
             public int onboardingStage;
             public int tutorialPage;
+            public int homeTutorialStatus;
+            public int homeTutorialStep;
         }
 
         public string FilePath { get; }
@@ -54,9 +56,13 @@ namespace Aevareth.Core
                     // Established journeys must not be forced through newly added onboarding.
                     var stage=profile.HasCharacter&&!string.IsNullOrEmpty(profile.StarterId)?JourneyOnboardingStage.Complete:
                         profile.HasCharacterDetails?JourneyOnboardingStage.StarterSelection:JourneyOnboardingStage.CharacterSelection;
-                    return new JourneyProfile(profile.CharacterId,profile.StarterId,profile.CharacterName,profile.CharacterAge,stage);
+                    return new JourneyProfile(profile.CharacterId,profile.StarterId,profile.CharacterName,profile.CharacterAge,stage,0,
+                        stage==JourneyOnboardingStage.Complete?HomeTutorialStatus.NotOffered:HomeTutorialStatus.Pending);
                 }
-                return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,(JourneyOnboardingStage)data.onboardingStage,data.tutorialPage);
+                var onboarding=(JourneyOnboardingStage)data.onboardingStage;
+                // Version 3 predates the Home tutorial: established journeys keep it as an optional replay only.
+                var home=data.version<4?(onboarding==JourneyOnboardingStage.Complete?HomeTutorialStatus.NotOffered:HomeTutorialStatus.Pending):(HomeTutorialStatus)data.homeTutorialStatus;
+                return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,onboarding,data.tutorialPage,home,data.version<4?0:data.homeTutorialStep);
             }
             catch (ArgumentException)
             {
@@ -82,7 +88,9 @@ namespace Aevareth.Core
                 characterName = profile.CharacterName,
                 characterAge = profile.CharacterAge,
                 onboardingStage=(int)profile.OnboardingStage,
-                tutorialPage=profile.TutorialPage
+                tutorialPage=profile.TutorialPage,
+                homeTutorialStatus=(int)profile.HomeTutorial,
+                homeTutorialStep=profile.HomeTutorialStep
             };
             string temporaryPath = FilePath + ".tmp-" + Guid.NewGuid().ToString("N");
             try

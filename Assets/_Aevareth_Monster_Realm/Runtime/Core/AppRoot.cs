@@ -85,6 +85,10 @@ namespace Aevareth.Core
         }
         public bool CompleteIntroduction()=>TrySaveProfile(_profile.CompleteIntroduction());
         public bool AdvanceTutorial(int expectedPage)=>TrySaveProfile(_profile.AdvanceTutorial(expectedPage));
+        /// <summary>Home tutorial progress commits through the same journey profile transaction as onboarding.</summary>
+        public bool AdvanceHomeTutorial(int expectedStep)=>TrySaveProfile(_profile.AdvanceHomeTutorial(expectedStep));
+        public bool CompleteHomeTutorial(int finalStep)=>TrySaveProfile(_profile.CompleteHomeTutorial(finalStep));
+        public bool SkipHomeTutorial()=>TrySaveProfile(_profile.SkipHomeTutorial());
         private bool TrySaveProfile(JourneyProfile profile)
         {
             if(!string.IsNullOrEmpty(ProfileLoadError))return false;
