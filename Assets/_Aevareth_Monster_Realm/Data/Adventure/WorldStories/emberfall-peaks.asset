@@ -2475,8 +2475,7 @@ MonoBehaviour:
   - Id: emberfall-peaks-promise
     MapId: emberfall-peaks
     Title: A Hearth for Every Refuge
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - emberfall-peaks-main-1
     - emberfall-peaks-act-mine-breath-witness

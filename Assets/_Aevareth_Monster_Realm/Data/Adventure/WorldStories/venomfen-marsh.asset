@@ -3652,8 +3652,7 @@ MonoBehaviour:
   - Id: venomfen-marsh-promise
     MapId: venomfen-marsh
     Title: Medicine in the Living Fen
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - venomfen-marsh-main-1
     - venomfen-marsh-act-clinic-samples-witness

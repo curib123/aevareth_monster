@@ -2196,8 +2196,7 @@ MonoBehaviour:
   - Id: verdant-reach-promise
     MapId: verdant-reach
     Title: The Refuge Beneath the Roots
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - verdant-reach-main-1
     - verdant-reach-act-ranger-network-witness

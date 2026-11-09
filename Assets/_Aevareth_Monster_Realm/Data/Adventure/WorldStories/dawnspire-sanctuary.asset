@@ -3260,8 +3260,7 @@ MonoBehaviour:
   - Id: dawnspire-sanctuary-promise
     MapId: dawnspire-sanctuary
     Title: The Garden Without Walls
-    Summary: Restore this realm's promise through evidence, a chosen approach, reversible
-      mechanisms and a witnessed resolution.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
     ActivityIds:
     - dawnspire-sanctuary-main-1
     - dawnspire-sanctuary-act-founders-gate-witness
