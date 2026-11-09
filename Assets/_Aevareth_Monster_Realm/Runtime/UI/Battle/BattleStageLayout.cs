@@ -49,6 +49,11 @@ namespace Aevareth.UI
         [SerializeField, Min(0f)] private float _referenceShadowOpacity = 2.2f;
         [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.04f, -.04f);
         [SerializeField] private Vector2 _referenceEnemyShadowOffset = new Vector2(.02f, -.025f);
+        [Header("Direct strike depth")]
+        [Tooltip("Player's relative visual size on reaching the far enemy ground plane. The journey scales smoothly in both directions.")]
+        [SerializeField, Range(.6f, .95f)] private float _directStrikeFarScale = DefaultDirectStrikeFarScale;
+        public const float DefaultDirectStrikeFarScale = .72f;
+        public float DirectStrikeFarScale => Mathf.Clamp(_directStrikeFarScale, .6f, .95f);
         [Serializable]
         private struct ElementGroundAnchor
         {
