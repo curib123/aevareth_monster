@@ -13,6 +13,13 @@ namespace Aevareth.Editor
     public static class HomeIconOnlyControlsAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
+        /// <summary>20% smaller than the full-rect icon, centered in its button.</summary>
+        private static readonly Vector2 IconInsetMin = new Vector2(.1f, .1f);
+        private static readonly Vector2 IconInsetMax = new Vector2(.9f, .9f);
+        /// <summary>Same right-edge anchor and X offset the Sleep control already used; only Y moves, down to just above the companion health panel.</summary>
+        private static readonly Vector2 SleepPosition = new Vector2(-144f, -158.8f);
+        /// <summary>Shares the Sleep control's right-edge anchor and X offset so Rewards stacks directly above it.</summary>
+        private static readonly Vector2 RewardsPosition = new Vector2(-144f, 113.2f);
 
         [MenuItem("Tools/Aevareth/Project/Make Home Sleep And Rewards Icon Only")]
         public static void Apply()
@@ -38,6 +45,57 @@ namespace Aevareth.Editor
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.HomeIconOnlyControlsAuthoring.ApplyBatch</summary>
         public static void ApplyBatch() => Apply();
+
+        /// <summary>Removes the leftover gilded border behind the icon-only Sleep and Rewards buttons, shrinks both
+        /// icons by 20%, and stacks them (Rewards above Sleep) directly above the companion health panel
+        /// (additive, idempotent, bindings untouched).</summary>
+        [MenuItem("Tools/Aevareth/Project/Fit Home Sleep And Rewards Icons Above Health Panel")]
+        public static void FitAboveHealthPanel()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var hub = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).Single();
+                var fields = new SerializedObject(hub);
+                var sleep = fields.FindProperty("_sleepButton").objectReferenceValue as Button;
+                var rewards = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Button>(true)).FirstOrDefault(b => b.name == "Home Rewards Button");
+                if (sleep == null || rewards == null) throw new InvalidOperationException("The Home sleep or rewards control is missing.");
+                var sleepRect = (RectTransform)sleep.transform;
+                var rewardsRect = (RectTransform)rewards.transform;
+                var sleepIcon = sleep.transform.Find("Sleep Icon") as RectTransform;
+                var rewardsIcon = rewards.transform.Find("Rewards Icon") as RectTransform;
+                var sleepOrnament = sleep.transform.Find("Gilded Ornament");
+                var rewardsOrnament = rewards.transform.Find("Gilded Ornament");
+                if (sleepIcon == null || rewardsIcon == null || sleepOrnament == null || rewardsOrnament == null)
+                    throw new InvalidOperationException("The Home sleep or rewards icon presentation is incomplete.");
+
+                bool applied = !sleepOrnament.gameObject.activeSelf && !rewardsOrnament.gameObject.activeSelf &&
+                    sleepIcon.anchorMin == IconInsetMin && sleepIcon.anchorMax == IconInsetMax &&
+                    rewardsIcon.anchorMin == IconInsetMin && rewardsIcon.anchorMax == IconInsetMax &&
+                    sleepRect.anchoredPosition == SleepPosition &&
+                    rewardsRect.anchorMin.x == 1f && rewardsRect.anchoredPosition == RewardsPosition;
+                if (applied) return;
+
+                sleepOrnament.gameObject.SetActive(false);
+                rewardsOrnament.gameObject.SetActive(false);
+                sleepIcon.anchorMin = IconInsetMin; sleepIcon.anchorMax = IconInsetMax;
+                rewardsIcon.anchorMin = IconInsetMin; rewardsIcon.anchorMax = IconInsetMax;
+                sleepRect.anchoredPosition = SleepPosition;
+                rewardsRect.anchorMin = new Vector2(1f, rewardsRect.anchorMin.y);
+                rewardsRect.anchorMax = new Vector2(1f, rewardsRect.anchorMax.y);
+                rewardsRect.anchoredPosition = RewardsPosition;
+
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save Home.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        /// <summary>Batch entry: -executeMethod Aevareth.Editor.HomeIconOnlyControlsAuthoring.FitAboveHealthPanelBatch</summary>
+        public static void FitAboveHealthPanelBatch() => FitAboveHealthPanel();
 
         private static void Strip(Button button, string iconName, params string[] labelNames)
         {
