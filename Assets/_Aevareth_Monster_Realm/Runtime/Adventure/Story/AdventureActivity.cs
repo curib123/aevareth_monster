@@ -24,7 +24,7 @@ namespace Aevareth.Adventure
         public AdventureKind Kind;
         public string[] RequiredFlags = Array.Empty<string>();
         public AdventureChoice[] Choices = Array.Empty<AdventureChoice>();
-        public int RewardCoins, RewardExperience;
+        public int RewardCoins, RewardExperience, RewardCrystals;
         public ItemGrant[] Rewards = Array.Empty<ItemGrant>();
         public bool Postgame;
     }
