@@ -169,9 +169,10 @@ namespace Aevareth.UI
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,false);art.sprite=item.Icon;art.enabled=art.sprite!=null;art.gameObject.SetActive(item.Icon!=null);art.color=Color.white;
                     var prism=button.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){prism.gameObject.SetActive(item.IsPrism&&item.Icon==null);if(item.IsPrism&&item.Icon==null)prism.Element=item.PrismElement;}
                     button.transform.Find("Product Name").GetComponent<Text>().text=item.DisplayName;
-                    bool affordable=_session.Progress.Coins>=item.Price;
-                    var state=button.transform.Find("Product State").GetComponent<Text>();state.text=_shop?item.Price+" coins"+(affordable?"":"\nNot enough coins"):"×"+count;
-                    if(_unifiedShop)BindShopTilePrice(button,item.Price,affordable?string.Empty:"Not enough coins");
+                    bool crystalPriced=item.PriceCurrency==Currency.Crystals;string currencyWord=crystalPriced?"crystals":"coins";
+                    bool affordable=(crystalPriced?_session.Progress.Crystals:_session.Progress.Coins)>=item.Price;
+                    var state=button.transform.Find("Product State").GetComponent<Text>();state.text=_shop?item.Price+" "+currencyWord+(affordable?"":"\nNot enough "+currencyWord):"×"+count;
+                    if(_unifiedShop)BindShopTilePrice(button,item.Price,affordable?string.Empty:"Not enough "+currencyWord);
                 }
             }
             if(_shop&&(_monsterTab||_unifiedShop))
@@ -184,6 +185,8 @@ namespace Aevareth.UI
                        species.Type==MonsterType.Rare && (species.AcquisitionMethods & MonsterAcquisitionMethods.Shop)==0)continue;
                     string reason=_session.MonsterPurchaseError(_catalog,species,_starter,_maps,_monsters);
                     int price=_catalog.MonsterPriceFor(species);
+                    bool monsterCrystalPriced=_catalog.MonsterPriceCurrencyFor(species)==Currency.Crystals;string monsterCurrencyWord=monsterCrystalPriced?"crystals":"coins";
+                    int monsterBalance=monsterCrystalPriced?_session.Progress.Crystals:_session.Progress.Coins;
                     bool revealed=entry.Discovered||species.Type==MonsterType.Rare;
                     var button=Product("ShopMonster_"+species.Id,index++,width,height,gap,()=>SelectMonster(species));
                     SetMonsterIcons(button.transform,species,revealed&&!_unifiedShop,"Product");
@@ -196,8 +199,8 @@ namespace Aevareth.UI
                         CommerceUi.Region(button.transform.Find("Product State").GetComponent<RectTransform>(),.055f,.035f,.945f,.24f);
                     }
                     button.transform.Find("Product Name").GetComponent<Text>().text=revealed?species.DisplayName:"???";
-                    string state=entry.Owned?"Owned":!string.IsNullOrEmpty(reason)?"Locked":_session.Progress.Coins<price?"Not enough coins":"Lv. "+_catalog.MonsterPurchaseLevelFor(species);
-                    button.transform.Find("Product State").GetComponent<Text>().text=price+" coins · "+state;
+                    string state=entry.Owned?"Owned":!string.IsNullOrEmpty(reason)?"Locked":monsterBalance<price?"Not enough "+monsterCurrencyWord:"Lv. "+_catalog.MonsterPurchaseLevelFor(species);
+                    button.transform.Find("Product State").GetComponent<Text>().text=price+" "+monsterCurrencyWord+" · "+state;
                     if(_unifiedShop)BindShopTilePrice(button,price,state);
                 }
             }
@@ -303,13 +306,19 @@ namespace Aevareth.UI
             }
             if(_shop)
             {
-                long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPriceFor(_monster);total.text=_unifiedShop?price.ToString():"Total: "+price+" coins";
+                long price=_item!=null?(long)_item.Price*_quantity:_catalog.MonsterPriceFor(_monster);
+                bool selectionCrystalPriced=(_item!=null?_item.PriceCurrency:_catalog.MonsterPriceCurrencyFor(_monster))==Currency.Crystals;
+                string selectionCurrencyWord=selectionCrystalPriced?"crystals":"coins";
+                long selectionBalance=selectionCrystalPriced?_session.Progress.Crystals:_session.Progress.Coins;
+                total.text=_unifiedShop?price.ToString():"Total: "+price+" "+selectionCurrencyWord;
                 buy.GetComponentInChildren<Text>().text=_confirmation?(_unifiedShop?"Confirm":"Confirm purchase"):"Buy";
                 if(!UsesShopModal)CommerceUi.Region((RectTransform)buy.transform,_item!=null?.51f:.38f,.035f,.95f,.275f);
                 string reason=_monster!=null?_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters):string.Empty;
                 string bagFull=_item!=null&&PurchaseRoom<_quantity?"Your bag is full: it carries at most "+GameBalance.Current.MaxItemStack+" of each item.":string.Empty;
-                buy.interactable=_session.Progress.Coins>=price&&string.IsNullOrEmpty(reason)&&bagFull.Length==0;
-                if(!buy.interactable)_status.text=!string.IsNullOrEmpty(reason)?reason:bagFull.Length>0?bagFull:"Not enough coins.";else if(_status.text=="Not enough coins.")_status.text=string.Empty;
+                string notEnough="Not enough "+selectionCurrencyWord+".";
+                buy.interactable=selectionBalance>=price&&string.IsNullOrEmpty(reason)&&bagFull.Length==0;
+                if(!buy.interactable)_status.text=!string.IsNullOrEmpty(reason)?reason:bagFull.Length>0?bagFull:notEnough;
+                else if(_status.text=="Not enough coins."||_status.text=="Not enough crystals.")_status.text=string.Empty;
             }
             else owned.text=(_cleanInventory?string.Empty:"Owned\n")+_session.Progress.GetItemCount(_item.Id);
             if(UsesShopModal&&_shopModalStatus!=null)_shopModalStatus.text=_status.text;

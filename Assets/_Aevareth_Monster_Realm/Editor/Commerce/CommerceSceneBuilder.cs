@@ -152,8 +152,8 @@ namespace Aevareth.Editor
             Set(header,"_bagButton",bag);
             Flag(header,"_ownsSettingsAction",true);
             foreach(var button in new[]{avatar,gear,bag})for(int i=button.onClick.GetPersistentEventCount()-1;i>=0;i--)UnityEditor.Events.UnityEventTools.RemovePersistentListener(button.onClick,i);
-            var crystal=Read<Text>(header,"_crystalBalance");if(crystal!=null)crystal.transform.parent.gameObject.SetActive(false);
-            var coins=Read<Text>(header,"_coinBalance");if(coins!=null)CommerceUi.Region((RectTransform)coins.transform.parent,.25f,.20f,.65f,.82f);
+            var crystal=Read<Text>(header,"_crystalBalance");if(crystal!=null)CommerceUi.Region((RectTransform)crystal.transform.parent,.47f,.20f,.65f,.82f);
+            var coins=Read<Text>(header,"_coinBalance");if(coins!=null)CommerceUi.Region((RectTransform)coins.transform.parent,.25f,.20f,.43f,.82f);
             if(world!=null)
             {
                 var selector=header.GetComponentInParent<WorldSelectionView>();if(selector!=null)Set(selector,"_gildedBagButton",bag);

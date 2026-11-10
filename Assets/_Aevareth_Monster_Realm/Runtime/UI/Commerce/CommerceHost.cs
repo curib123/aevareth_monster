@@ -22,6 +22,8 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _overlay,_frame;
         [SerializeField] private GameObject _header,_dock;
         [SerializeField] private Text _coins;
+        /// <summary>Optional: the Crystal Wallet is authored alongside the Coin wallet once art exists. Null is safe; the balance simply stays hidden until then.</summary>
+        [SerializeField] private Text _crystals;
         [SerializeField] private Button _close,_avatar,_bag,_shop,_gear;
         [SerializeField] private Button[] _destinations=Array.Empty<Button>();
         [SerializeField] private RawImage _adventurerHead;
@@ -38,7 +40,7 @@ namespace Aevareth.UI
         private bool _chromeBound;
         private WorldSession _session;
         private string _starter;
-        private int _openedFrame=-1,_cancelFrame=-1,_lastCoins=int.MinValue;
+        private int _openedFrame=-1,_cancelFrame=-1,_lastCoins=int.MinValue,_lastCrystals=int.MinValue;
         private Vector2 _lastSize;
         private Rect _lastSafe;
         private Vector2 _lastDisplay;
@@ -179,7 +181,11 @@ namespace Aevareth.UI
         }
         private void Changed()
         { RefreshBalance();_home?.RefreshParty();foreach(var h in GetComponentsInChildren<CelestialHeader>(true))h.RefreshBalances(); }
-        private void RefreshBalance(){if(_coins!=null&&_session!=null&&_session.Progress.Coins!=_lastCoins){_lastCoins=_session.Progress.Coins;_coins.text=_lastCoins.ToString();}}
+        private void RefreshBalance()
+        {
+            if(_coins!=null&&_session!=null&&_session.Progress.Coins!=_lastCoins){_lastCoins=_session.Progress.Coins;_coins.text=_lastCoins.ToString();}
+            if(_crystals!=null&&_session!=null&&_session.Progress.Crystals!=_lastCrystals){_lastCrystals=_session.Progress.Crystals;_crystals.text=_lastCrystals.ToString();}
+        }
         private void Fit()
         {
             if(_overlay==null)return;var canvas=GetComponent<Canvas>();PortraitResponsiveLayout.GetDisplayBounds(canvas,out var display,out var safe);

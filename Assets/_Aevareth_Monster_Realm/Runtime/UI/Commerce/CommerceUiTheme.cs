@@ -6,7 +6,7 @@ namespace Aevareth.UI
     public sealed class CommerceUiTheme : ScriptableObject
     {
         public Font Heading, Body;
-        public Sprite Paper, Border, Primary, Terrace, Coin, Bag, Gear, Circle;
+        public Sprite Paper, Border, Primary, Terrace, Coin, Bag, Gear, Circle, Crystal;
         public Sprite[] MonsterSprites = new Sprite[0];
         public Rect[] MonsterVisibleRects = new Rect[0];
         public Rect VisibleBounds(Sprite sprite)

@@ -18,7 +18,7 @@ namespace Aevareth.UI
         [SerializeField] private bool _ownsSettingsAction;
         [SerializeField] private CommerceHost _commerceHost;
         [SerializeField] private Button _bagButton, _shopButton, _journalButton;
-        private int _lastCoinBalance = int.MinValue;
+        private int _lastCoinBalance = int.MinValue, _lastCrystalBalance = int.MinValue;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
         private void OnDisable() => Unbind();
@@ -53,7 +53,8 @@ namespace Aevareth.UI
             Sprite source = ResolveAvatar();
             if (source != _lastAvatar) RefreshAvatar();
             int balance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Coins : 0;
-            if (balance != _lastCoinBalance) RefreshBalances();
+            int crystalBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Crystals : 0;
+            if (balance != _lastCoinBalance || crystalBalance != _lastCrystalBalance) RefreshBalances();
         }
         private Sprite ResolveAvatar()
         {
@@ -88,13 +89,26 @@ namespace Aevareth.UI
                 }
             }
             else FitAction(_settingsButton, .92f, size);
+            float balanceRight = _journalButton != null ? .62f : .61f;
+            bool splitForCrystal = _crystalBalance != null;
             if (_coinBalance != null)
             {
                 var balance = _coinBalance.transform.parent as RectTransform;
                 if (balance != null)
                 {
                     balance.anchorMin = new Vector2(.235f, .24f);
-                    balance.anchorMax = new Vector2(_journalButton != null ? .62f : .61f, .81f);
+                    // Shares its existing span with the Crystal balance when one is authored; otherwise keeps the full span.
+                    balance.anchorMax = new Vector2(splitForCrystal ? Mathf.Lerp(.235f, balanceRight, .46f) : balanceRight, .81f);
+                    balance.offsetMin = balance.offsetMax = Vector2.zero;
+                }
+            }
+            if (_crystalBalance != null)
+            {
+                var balance = _crystalBalance.transform.parent as RectTransform;
+                if (balance != null)
+                {
+                    balance.anchorMin = new Vector2(Mathf.Lerp(.235f, balanceRight, .54f), .24f);
+                    balance.anchorMax = new Vector2(balanceRight, .81f);
                     balance.offsetMin = balance.offsetMax = Vector2.zero;
                 }
             }
@@ -111,7 +125,8 @@ namespace Aevareth.UI
         {
             _lastCoinBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Coins : 0;
             if (_coinBalance != null) _coinBalance.text = _lastCoinBalance.ToString();
-            if (_crystalBalance != null) _crystalBalance.transform.parent.gameObject.SetActive(false);
+            _lastCrystalBalance = Aevareth.Core.AppRoot.Instance != null ? Aevareth.Core.AppRoot.Instance.World.Progress.Crystals : 0;
+            if (_crystalBalance != null) _crystalBalance.text = _lastCrystalBalance.ToString();
         }
         public void RefreshAvatar()
         {
