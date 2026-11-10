@@ -77,6 +77,7 @@ namespace Aevareth.Tests.EditMode
             var cast = Presentation();
             var score = cast.AuthoredSequence;
             Assert.That(score, Is.Not.Null);
+            Assert.That(score.CasterAnimatesAfterContact, Is.True, "The hidden monster must travel home and reappear before the cast ends.");
             // Visible at the start, hidden while the wolf stands in for it, fully back well before the cast ends.
             Assert.That(score.CasterOpacity.Evaluate(0), Is.EqualTo(1).Within(.001f));
             Assert.That(score.CasterOpacity.Evaluate(.5f), Is.LessThan(.01f), "Hidden while the shadow wolf attacks.");
@@ -105,6 +106,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(score.CasterAdvance.Evaluate(cast.ContactTime), Is.GreaterThan(.5f), "It really travels to the enemy for the contact.");
             Assert.That(score.CasterAdvance.Evaluate(.89f), Is.LessThanOrEqualTo(.01f), "Home again, unseen, before the monster reappears.");
             Assert.That(score.CasterAdvance.Evaluate(.5f * (cast.ReleaseTime + .5f)), Is.InRange(0f, score.CasterAdvance.Evaluate(.5f)), "It runs forward, not back.");
+        }
+
+        [Test]
+        public void OnlyTheSkillsThatChoreographTheirCasterAfterContactOptIn()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
+            var optedIn = new[] { MoonclawRendAuthoring.Id, OrbitfallBreakerAuthoring.Id };
+            foreach (var skill in BattleSkills.All)
+                Assert.That(catalog.Find(skill.Id).AuthoredSequence.CasterAnimatesAfterContact, Is.EqualTo(optedIn.Contains(skill.Id)),
+                    skill.Id + ": every other skill keeps holding its at-contact pose, exactly as before.");
         }
 
         [Test]

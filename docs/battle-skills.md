@@ -483,6 +483,31 @@ effects continue through statuses, buffs, shields and the existing monster passi
 abilities (`PassiveKind`), whose battle indicator (`SkillPassivePresentation`,
 `ElectricPassiveIndicator`) is unchanged because monsters still have passives.
 
+## Orbitfall Breaker (Psychic, direct), 2026-11-10
+
+`psychic-orbitfall-breaker`: 200% offence as a direct strike, **5 uses** (the first skill with its own
+cap: `BattleSkill` takes an optional `maxUses`; every other direct strike keeps 15), appended to every
+monster progression (unlocks at level 50). Gravitational rings gather round the monster while it fades
+to a ghosted shape (opacity never below 0.30; its own 3/4 sprite is never replaced). It travels a curved
+path (advance plus an arc of lift, depth-scaled by the engine) to melee range, then lands three strikes
+on the enemy's body: a spiral strike (frame 8), a crescent sweep (frames 9-10) and a gravity smash (frame
+11). One gameplay hit resolves at the contact marker (0.56); the strikes and particles are visual and the
+enemy only reacts after it. The monster returns along a second, lower arc and reforms to full opacity,
+all restored by 0.95. The supplied sheet and rune are cleaned by `tools/artwork/orbitfall-breaker.py`
+(sources in `tools/artwork/sources/orbitfall-breaker`); the cues come from `tools/audio/orbitfall-breaker.py`.
+`Tools/Aevareth/Skills/Author Orbitfall Breaker Presentation` (closed batch Editor with
+`AEVARETH_TEST_SESSION`) does the importers, prefab, registration and progressions through the shared
+`SkillAssetImport`. Verified by `OrbitfallBreakerAssetTests`, a live battle test (interruption, one hit at
+contact, uses, restoration) and slow-motion camera captures from both sides; no physical device was used.
+
+### Caster animates after contact (new opt-in)
+
+By default the cast player freezes the caster in its at-contact pose from the moment the target reacts
+until the cast ends, then restores it instantly. `SkillAuthoredSequence.CasterAnimatesAfterContact` lets
+a prefab keep driving the caster's own curves after contact (strike in sequence, travel home, reform).
+Only Moonclaw Rend and Orbitfall Breaker set it; every other skill is unchanged
+(`OnlyTheSkillsThatChoreographTheirCasterAfterContactOptIn`).
+
 ## Moonclaw Rend (Dark, direct), 2026-11-10
 
 `dark-moonclaw-rend`: 200% offence as a direct strike, 15 uses, appended to every monster

@@ -28,6 +28,7 @@ MonoBehaviour:
   - electric-lightning-strike
   - air-skyfang-blitz
   - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
   Front: {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
   Back: {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
   EvolutionFront:

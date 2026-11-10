@@ -36,8 +36,8 @@ namespace Aevareth.Tests.EditMode
         public void EveryOtherSkillKeepsItsMonsterFullyVisible()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
-            // Only the two skills that turn the monster into a covering effect may hide it.
-            foreach (var skill in BattleSkills.All.Where(s => s.Id != SkyfangBlitzAuthoring.Id && s.Id != MoonclawRendAuthoring.Id))
+            // Only the skills that turn the monster into, or behind, an effect may change its opacity.
+            foreach (var skill in BattleSkills.All.Where(s => s.Id != SkyfangBlitzAuthoring.Id && s.Id != MoonclawRendAuthoring.Id && s.Id != OrbitfallBreakerAuthoring.Id))
             {
                 var score = catalog.Find(skill.Id)?.AuthoredSequence;
                 if (score == null) continue;

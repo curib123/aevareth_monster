@@ -24,7 +24,6 @@ namespace Aevareth.Editor
         public const string Icon = Root + "Art/UI/Generated/Icons/Skills/rune_dark-moonclaw-rend.png";
         public const string SmallIcon = Root + "Art/UI/Generated/Icons/Skills/rune_dark-moonclaw-rend-small.png";
         public const string AudioRoot = Root + "Audio/Skills/V2/dark-moonclaw-rend-";
-        private const string ThemePath = Root + "Resources/Aevareth/UI/AevarethUiTheme.asset";
         public const string Prefab = ElementalSkillAssetBuilder.PrefabRoot + "/" + Id + ".prefab";
         public static readonly string[] Phases = { "charge", "release", "impact", "block", "recovery" };
 
@@ -41,70 +40,16 @@ namespace Aevareth.Editor
             var skill = BattleSkills.Find(Id);
             if (skill == null || skill.Element != MapElement.Dark || skill.Kind != SkillKind.Direct)
                 throw new InvalidOperationException("Moonclaw Rend must be a Dark direct skill in the catalog.");
-            ConfigureImporters();
+            SkillAssetImport.ConfigureImporters("Moonclaw Rend", Sheet, Icon, SmallIcon, AudioRoot, Phases);
             if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab) == null) CreatePrefab(skill);
+            SkillAssetImport.EnableCasterAfterContact(Prefab);
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(Prefab);
             if (presentation == null || presentation.SkillId != Id || presentation.AuthoredSequence == null)
                 throw new InvalidOperationException("The Moonclaw Rend prefab is incomplete.");
-            Register(presentation);
-            int added = AssignToMonsters();
+            SkillAssetImport.Register(Id, presentation, Icon);
+            int added = SkillAssetImport.AssignToMonsters(Id);
             AssetDatabase.SaveAssets();
             Debug.Log("AEVARETH_MOONCLAW_REND_AUTHORED: importers, prefab, catalog, rune library, theme icon and " + added + " monster progressions are in place.");
-        }
-
-        private static void ConfigureImporters()
-        {
-            SpriteSheet(Sheet);
-            SingleSprite(Icon, 512);
-            SingleSprite(SmallIcon, 256);
-            foreach (string phase in Phases)
-            {
-                string path = AudioRoot + phase + ".wav";
-                var importer = AssetImporter.GetAtPath(path) as AudioImporter ??
-                    throw new InvalidOperationException("Missing Moonclaw Rend cue: " + path);
-                var settings = importer.defaultSampleSettings;
-                settings.loadType = AudioClipLoadType.DecompressOnLoad;
-                settings.compressionFormat = AudioCompressionFormat.PCM;
-                settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
-                importer.defaultSampleSettings = settings;
-                importer.forceToMono = true;
-                importer.SaveAndReimport();
-            }
-        }
-
-        private static void SpriteSheet(string path)
-        {
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter ??
-                throw new InvalidOperationException("Missing Moonclaw Rend atlas: " + path);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Multiple;
-            Common(importer, 2048);
-            importer.SaveAndReimport();
-        }
-
-        private static void SingleSprite(string path, int size)
-        {
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter ??
-                throw new InvalidOperationException("Missing Moonclaw Rend icon: " + path);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 100;
-            Common(importer, size);
-            importer.SaveAndReimport();
-        }
-
-        private static void Common(TextureImporter importer, int size)
-        {
-            importer.alphaIsTransparency = true;
-            importer.mipmapEnabled = false;
-            importer.filterMode = FilterMode.Bilinear;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.maxTextureSize = size;
-            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
-            {
-                name = "Android", overridden = true, maxTextureSize = size,
-                format = TextureImporterFormat.ASTC_6x6, compressionQuality = 65
-            });
         }
 
         // The wolf is larger than most monsters because it is a swollen shadow, not a sprite swap; it shrinks as it runs
@@ -170,49 +115,6 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("Could not save the Moonclaw Rend prefab.");
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
-        }
-
-        private static void Register(BattleSkillPresentation presentation)
-        {
-            var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath) ??
-                throw new InvalidOperationException("Missing the skill presentation catalog.");
-            var prefabs = BattleSkills.All.Select(s => s.Id == Id ? presentation : catalog.Find(s.Id)).ToArray();
-            if (prefabs.Any(p => p == null)) throw new InvalidOperationException("A catalogued skill is missing its presentation.");
-            catalog.Configure(prefabs);
-            EditorUtility.SetDirty(catalog);
-            var runes = AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(Root + "Resources/Aevareth/SkillRunes.asset");
-            if (runes != null) { runes.Configure(prefabs); EditorUtility.SetDirty(runes); }
-            var theme = AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(ThemePath);
-            var icon = AssetDatabase.LoadAssetAtPath<Sprite>(Icon);
-            if (theme != null && theme.FindSprite("rune_" + Id) == null)
-            {
-                var serialized = new SerializedObject(theme);
-                var sprites = serialized.FindProperty("_sprites");
-                sprites.arraySize++;
-                var entry = sprites.GetArrayElementAtIndex(sprites.arraySize - 1);
-                entry.FindPropertyRelative("Id").stringValue = "rune_" + Id;
-                entry.FindPropertyRelative("Sprite").objectReferenceValue = icon;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-            }
-        }
-
-        /// <summary>Appends the skill to every monster progression that lacks it (the shared skill pool; it unlocks at level 45).</summary>
-        private static int AssignToMonsters()
-        {
-            int added = 0;
-            foreach (string guid in AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" }))
-            {
-                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
-                if (monster == null || monster.SkillProgression.Contains(Id)) continue;
-                var serialized = new SerializedObject(monster);
-                var list = serialized.FindProperty("SkillProgression");
-                list.arraySize++;
-                list.GetArrayElementAtIndex(list.arraySize - 1).stringValue = Id;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-                EditorUtility.SetDirty(monster);
-                added++;
-            }
-            return added;
         }
     }
 }

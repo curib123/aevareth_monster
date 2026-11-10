@@ -190,6 +190,15 @@
       "maxUses": 15
     },
     {
+      "id": "psychic-orbitfall-breaker",
+      "name": "Orbitfall Breaker",
+      "type": "Attack",
+      "iconGuid": "bb721969337add74c8a065a18642ddb7",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 5
+    },
+    {
       "id": "water-leeching-current",
       "name": "Leeching Current",
       "type": "Attack",

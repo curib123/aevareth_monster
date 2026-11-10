@@ -68,6 +68,8 @@ namespace Aevareth.UI
             [Range(0, 1)] public float Start, End = 1;
         }
 
+        [Tooltip("Off (default): once the target reacts, the caster holds its at-contact pose until the cast ends. On: the caster keeps following its own curves after contact, so it can strike in sequence and return home smoothly before the cast ends.")]
+        public bool CasterAnimatesAfterContact;
         public AnimationCurve CasterLift = AnimationCurve.Linear(0, 0, 1, 0);
         [Tooltip("Fraction of the layout's safe direct-strike displacement; 0 is home, 1 is contact.")]
         public AnimationCurve CasterAdvance = AnimationCurve.Linear(0, 0, 1, 0);

@@ -463,7 +463,7 @@ namespace Aevareth.UI
             // Once the target is reacting, the caster holds its at-contact pose instead of
             // continuing its own windup/recovery curve: an impact animation belongs to the
             // struck monster alone, so the attacker must not keep visibly moving alongside it.
-            float casterTime = HasImpacted && attacking ? _active.ContactTime : t;
+            float casterTime = HasImpacted && attacking && !score.CasterAnimatesAfterContact ? _active.ContactTime : t;
             _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(casterTime) + _strikeDelta * score.CasterAdvance.Evaluate(casterTime);
             _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(casterTime) * direction);
             if (score.CasterOpacity != null)

@@ -1,0 +1,90 @@
+using System.Collections;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest] public IEnumerator MoonclawRendInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-moonclaw-rend", 15, true);
+        [UnityTest] public IEnumerator OrbitfallBreakerInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("psychic-orbitfall-breaker", 5, true);
+
+        // The monster's idle breathing moves its scale by about one percent; anything more is a leftover cast offset.
+        private static void AssertIdlePose(RectTransform caster, Vector3 scale, Quaternion rotation)
+        {
+            Assert.That((caster.localScale - scale).magnitude, Is.LessThan(.05f), "Scale restored.");
+            Assert.That(Quaternion.Angle(caster.localRotation, rotation), Is.LessThan(1.5f), "Rotation restored.");
+        }
+
+        /// <summary>
+        /// A live production battle: an interrupted cast spends nothing and restores every pose; a full cast commits exactly one
+        /// hit (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
+        /// position, scale, rotation and opacity are exactly restored afterwards.
+        /// </summary>
+        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels)
+        {
+            yield return OpenAuthoredSkillBattle("bramblekin", id, 60);
+            var screen = CurrentBattleScreen(); var battle = screen.State;
+            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);
+            Assert.That(battle.Skills[slot].MaxUses, Is.EqualTo(maximumUses));
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(maximumUses), "A fresh battle starts with every use.");
+            var player = SceneComponent<BattleCinematicPlayer>();
+            float contact = player.Catalog.Find(id).ContactTime;
+            var arena = NativeField<RectTransform>(player, "_arena");
+            var casterImage = FindImage("Player Back Art"); var caster = casterImage.rectTransform;
+            var target = FindImage("Enemy Front Art").rectTransform;
+            Vector2 origin = caster.anchoredPosition, targetOrigin = target.anchoredPosition, cameraOrigin = arena.anchoredPosition;
+            Vector3 casterScale = caster.localScale, cameraScale = arena.localScale;
+            Quaternion casterRotation = caster.localRotation; Color casterColor = casterImage.color;
+            int turn = battle.TurnNumber, uses = battle.GetSkillUses(slot), hp = battle.EnemyHp;
+
+            // Interrupted before the contact marker: nothing is spent and every pose is back at once.
+            yield return Click(FindButton("BattleMoveButton" + slot));
+            yield return new WaitForSecondsRealtime(.65f);
+            Assert.That(player.IsPlaying, Is.True);
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn)); Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses)); Assert.That(battle.EnemyHp, Is.EqualTo(hp));
+            screen.enabled = false; yield return null; screen.enabled = true; yield return null;
+            Assert.That(player.IsPlaying, Is.False);
+            Assert.That(caster.anchoredPosition, Is.EqualTo(origin)); AssertIdlePose(caster, casterScale, casterRotation);
+            Assert.That(casterImage.color, Is.EqualTo(casterColor), "Opacity restored after an interruption.");
+            Assert.That(arena.anchoredPosition, Is.EqualTo(cameraOrigin)); Assert.That(arena.localScale, Is.EqualTo(cameraScale));
+            foreach (var sequence in arena.GetComponentsInChildren<SkillAuthoredSequence>(true))
+                Assert.That(sequence.Sprites.All(track => track.Image == null || !track.Image.enabled), Is.True, "No effect sprite is left on screen.");
+
+            // A full cast: exactly one committed hit, none before contact, enemy still until then, everything restored.
+            yield return Click(FindButton("BattleMoveButton" + slot));
+            bool advanced = false; int commits = 0, previous = turn; float firstChange = -1;
+            double deadline = Time.realtimeSinceStartupAsDouble + 12;
+            while (player.IsPlaying && Time.realtimeSinceStartupAsDouble < deadline)
+            {
+                float t = player.NormalizedTime;
+                if (battle.TurnNumber == turn && t < contact)
+                {
+                    Assert.That(battle.EnemyHp, Is.EqualTo(hp), "No damage before the contact marker, t=" + t);
+                    Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses));
+                    Assert.That(target.anchoredPosition, Is.EqualTo(targetOrigin), "The waiting monster does not move before the hit, t=" + t);
+                }
+                if (battle.TurnNumber != previous) { commits++; previous = battle.TurnNumber; if (firstChange < 0) firstChange = t; }
+                advanced |= travels && (caster.anchoredPosition - origin).sqrMagnitude > 40 * 40;
+                yield return null;
+            }
+            yield return WaitForBattleAction();
+            Assert.That(commits, Is.EqualTo(1), "Decorative strikes and particles never commit another hit.");
+            if (travels) Assert.That(advanced, Is.True, "The monster travels to the enemy.");
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1), "Exactly one use is spent.");
+            Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
+            Assert.That(firstChange, Is.GreaterThanOrEqualTo(contact - .02f), "The hit commits at the contact marker.");
+            Assert.That(caster.anchoredPosition, Is.EqualTo(origin)); AssertIdlePose(caster, casterScale, casterRotation);
+            Assert.That(casterImage.color, Is.EqualTo(casterColor), "Opacity restored.");
+            Assert.That(target.anchoredPosition, Is.EqualTo(targetOrigin));
+            Assert.That(arena.anchoredPosition, Is.EqualTo(cameraOrigin)); Assert.That(arena.localScale, Is.EqualTo(cameraScale));
+            Assert.That(player.IsPlaying, Is.False);
+            foreach (var track in arena.GetComponentsInChildren<SkillAuthoredSequence>(true).SelectMany(s => s.Particles.Concat(s.ImpactParticles)))
+                Assert.That(track.System.particleCount, Is.Zero, "Particles are cleaned up.");
+        }
+    }
+}

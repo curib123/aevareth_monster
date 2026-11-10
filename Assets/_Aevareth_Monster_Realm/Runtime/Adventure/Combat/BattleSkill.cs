@@ -20,7 +20,8 @@ namespace Aevareth.Adventure
         public string DisplayName { get; }
         public MapElement Element { get; }
         public int EnergyCost { get; }
-        public int MaxUses => Kind == SkillKind.Direct ? 15 : Kind == SkillKind.Ranged ? 25 : 10;
+        /// <summary>Casts per battle: 15 for Direct, 25 for Ranged and 10 otherwise, unless the skill sets its own cap.</summary>
+        public int MaxUses { get; }
         public int PowerPercent { get; }
         public SkillKind Kind { get; }
         /// <summary>
@@ -52,11 +53,13 @@ namespace Aevareth.Adventure
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
             int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
-            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0)
+            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0, int maxUses = 0)
         {
+            if (maxUses < 0 || maxUses > 99) throw new ArgumentOutOfRangeException(nameof(maxUses));
             if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && kind != SkillKind.Buff && kind != SkillKind.Shield && kind != SkillKind.Debuff))
                 throw new ArgumentOutOfRangeException(nameof(durationHits));
             Id = id;
+            MaxUses = maxUses > 0 ? maxUses : kind == SkillKind.Direct ? 15 : kind == SkillKind.Ranged ? 25 : 10;
             DisplayName = displayName;
             Element = element;
             // Keep the old constructor readable; casts spend uses only.
@@ -124,7 +127,8 @@ namespace Aevareth.Adventure
                     SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
                 new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180),
                 new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct),
-                new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,200,SkillKind.Direct)
+                new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,200,SkillKind.Direct),
+                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,maxUses:5)
             };
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);
