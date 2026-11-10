@@ -1233,6 +1233,8 @@ MonoBehaviour:
   Contexts:
   - Context: 0
     Fill: 0.9
+  - Context: 5
+    Fill: 1
   - Context: 11
     Fill: 0.9
   - Context: 12
