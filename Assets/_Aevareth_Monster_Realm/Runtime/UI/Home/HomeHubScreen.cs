@@ -188,6 +188,7 @@ namespace Aevareth.UI
                 }
             }
             RefreshGildedMetadata(world, active);
+            RefreshElementTerrace(active);
             ApplyHeroLayout();
             RefreshSleepControl();
         }
