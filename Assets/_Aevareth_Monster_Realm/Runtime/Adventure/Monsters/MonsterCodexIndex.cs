@@ -53,6 +53,24 @@ namespace Aevareth.Adventure
             }
             return result.AsReadOnly();
         }
+        /// <summary>
+        /// The saved party first, in slot order (only the members present in <paramref name="entries"/>), then every other entry in
+        /// its existing order. An entry never appears twice, even if the party list repeats an id.
+        /// </summary>
+        public static IReadOnlyList<MonsterCodexEntry> PartyFirst(IEnumerable<MonsterCodexEntry> entries,IReadOnlyList<string> partyInSlotOrder)
+        {
+            var source=new List<MonsterCodexEntry>(entries??Array.Empty<MonsterCodexEntry>());
+            var result=new List<MonsterCodexEntry>(source.Count);var placed=new HashSet<string>(StringComparer.Ordinal);
+            foreach(string id in partyInSlotOrder??Array.Empty<string>())
+            {
+                if(string.IsNullOrEmpty(id)||placed.Contains(id))continue;
+                var member=source.Find(entry=>entry!=null&&entry.Id==id);
+                if(member==null)continue;
+                result.Add(member);placed.Add(id);
+            }
+            foreach(var entry in source)if(entry!=null&&placed.Add(entry.Id))result.Add(entry);
+            return result.AsReadOnly();
+        }
     }
     public sealed class MonsterCodexEntry
     {

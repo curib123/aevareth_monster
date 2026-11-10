@@ -226,7 +226,8 @@ namespace Aevareth.UI
             {
                 var owned=new List<MonsterCodexEntry>();
                 foreach(var entry in queried)if(entry.Owned)owned.Add(entry);
-                _results=owned;
+                // The saved party leads, in slot order; the other captured monsters keep their usual order after it.
+                _results=MonsterCodexIndex.PartyFirst(owned,EquippedIdsInSlotOrder());
             }
             else _results=queried;
             EnsureCardCapacity(_results.Count);

@@ -31,6 +31,16 @@ namespace Aevareth.UI
             return result;
         }
 
+        /// <summary>The saved party's ids in slot order, straight from the session, so the list always matches the saved party.</summary>
+        private List<string> EquippedIdsInSlotOrder()
+        {
+            var result=new List<string>(WorldSession.PartyCapacity);
+            if(_monsterSession==null)return result;
+            foreach(var monster in _monsterSession.GetEquippedMonsters(_monsterStarter,_catalog))
+                if(monster!=null&&!result.Contains(monster.Id))result.Add(monster.Id);
+            return result;
+        }
+
         private void SelectLibraryTab(bool owned)
         {
             if(_ownedLibrary==owned)return;
@@ -129,7 +139,7 @@ namespace Aevareth.UI
                 ?_monsterSession.TryUnequipMonster(entry.Id,_monsterStarter,_catalog)
                 :_monsterSession.TryEquipMonster(entry.Id,_monsterStarter,_catalog);
             SetLibraryPartyNotice(changed?string.Empty:_monsterSession.LastError);
-            if(changed)RefreshLibraryAfterPartyChange(origin);
+            if(changed)RefreshLibraryAfterPartyChange(origin,entry.Id);
             else Select(origin);
         }
 
@@ -140,18 +150,38 @@ namespace Aevareth.UI
             _libraryPartyNotice.gameObject.SetActive(!string.IsNullOrEmpty(message));
         }
 
-        private void RefreshLibraryAfterPartyChange(Button origin)
+        /// <summary>Rebuilds the list from the saved party, so an equipped, unequipped or removed monster is re-ordered at once.</summary>
+        private void RefreshLibraryAfterPartyChange(Button origin,string movedId=null)
         {
             Vector2 offset=_monsterScroll!=null&&_monsterScroll.content!=null?_monsterScroll.content.anchoredPosition:Vector2.zero;
             _index=new MonsterCodexIndex(_catalog,_maps,_monsterSession.Progress,_monsterStarter);
             RefreshResults();
+            Button moved=null;
+            for(int i=0;!string.IsNullOrEmpty(movedId)&&i<_results.Count&&i<_cards.Length;i++)
+                if(_results[i].Id==movedId&&_cards[i].PartyButton!=null&&_cards[i].PartyButton.isActiveAndEnabled)
+                {moved=_cards[i].PartyButton;break;}
             if(_monsterScroll!=null&&_monsterScroll.content!=null&&_monsterScroll.viewport!=null)
             {
                 Canvas.ForceUpdateCanvases();_monsterScroll.StopMovement();
                 float maximum=Mathf.Max(0,_monsterScroll.content.rect.height-_monsterScroll.viewport.rect.height);
-                _monsterScroll.content.anchoredPosition=new Vector2(offset.x,Mathf.Clamp(offset.y,0,maximum));
+                float y=Mathf.Clamp(offset.y,0,maximum);
+                if(moved!=null)y=KeepCardInView(moved.GetComponentInParent<MonsterCodexCard>().transform as RectTransform,y,maximum);
+                _monsterScroll.content.anchoredPosition=new Vector2(offset.x,y);
             }
-            if(origin!=null&&origin.isActiveAndEnabled)Select(origin);else FocusFirst();
+            if(moved!=null)Select(moved);
+            else if(origin!=null&&origin.isActiveAndEnabled)Select(origin);else FocusFirst();
+        }
+
+        // The card moves when the party changes; scroll just enough that it stays on screen.
+        private float KeepCardInView(RectTransform card,float offset,float maximum)
+        {
+            if(card==null)return offset;
+            var content=_monsterScroll.content;
+            Bounds bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(content,card);
+            float top=content.rect.yMax-bounds.max.y,height=bounds.size.y,view=_monsterScroll.viewport.rect.height;
+            if(top<offset)offset=top;
+            else if(top+height>offset+view)offset=top+height-view;
+            return Mathf.Clamp(offset,0,maximum);
         }
 
         private void TogglePartyMember()

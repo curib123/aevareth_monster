@@ -84,6 +84,49 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(((MonsterCodexView)CodexView()).IsDetailOpen,Is.False);
         }
 
+        private string[] CapturedTabOrder()=>
+            ((MonsterCodexView)CodexView()).GetComponentsInChildren<MonsterCodexCard>(false).Select(card=>card.name.Substring("CodexEntry_".Length)).ToArray();
+
+        /// <summary>The Captured / Equipped tab lists the saved party first in slot order, then the rest, and re-orders at once on every party change.</summary>
+        [UnityTest]
+        public IEnumerator CapturedTabListsTheEquippedPartyFirstAndReordersWhenThePartyChanges()
+        {
+            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"leafkit\",\"bramblekin\",\"aquafin\",\"sparkit\"],\"equippedMonsterIds\":[\"sparkit\",\"flampio\",\"leafkit\"]}");
+            yield return LoadScene(HomePath);
+            var root=AppRoot.Instance;
+            var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(m=>m!=null&&!string.IsNullOrEmpty(m.Id)).GroupBy(m=>m.Id).Select(g=>g.First()).ToArray();
+            string starter=root.Profile.StarterId;
+            yield return Click(FindButton("MonsterCodexButton"));
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"sparkit","flampio","leafkit","aquafin","bramblekin"}),
+                "Equipped monsters first in slots 1 to 3, then the other captured monsters in their usual order.");
+            AssertPartyLabelsMatchTheSavedParty();
+
+            yield return ClickVisibleCollectionAction(CollectionCardAction("sparkit","Collection Party Toggle"));
+            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"flampio","leafkit","aquafin","bramblekin","sparkit"}),"An unequipped monster drops behind the party at once.");
+            AssertPartyLabelsMatchTheSavedParty();
+
+            yield return ClickVisibleCollectionAction(CollectionCardAction("bramblekin","Collection Party Toggle"));
+            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin","sparkit"}),"A newly equipped monster joins the end of the party.");
+            yield return ClickVisibleCollectionAction(CollectionCardAction("aquafin","Collection Party Toggle"));
+            Assert.That(CapturedTabOrder(),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin","sparkit"}),"A full party of four leads the list.");
+            Assert.That(root.World.GetEquippedMonsters(starter,catalog).Select(m=>m.Id),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin"}));
+            Assert.That(new WorldSession(WorldPath).GetEquippedMonsters(starter,catalog).Select(m=>m.Id),Is.EqualTo(new[]{"flampio","leafkit","bramblekin","aquafin"}),"The saved party is what the list shows.");
+            Assert.That(CapturedTabOrder().Distinct().Count(),Is.EqualTo(CapturedTabOrder().Length),"No duplicate entries.");
+            AssertPartyLabelsMatchTheSavedParty();
+
+            void AssertPartyLabelsMatchTheSavedParty()
+            {
+                var party=root.World.GetEquippedMonsters(starter,catalog).Select(m=>m.Id).ToArray();
+                foreach(var card in ((MonsterCodexView)CodexView()).GetComponentsInChildren<MonsterCodexCard>(false))
+                {
+                    string id=card.name.Substring("CodexEntry_".Length);
+                    var state=card.GetComponentsInChildren<Text>(true).First(text=>text.text.StartsWith("EQUIPPED")||text.text.StartsWith("RESERVE"));
+                    Assert.That(state.text.StartsWith("EQUIPPED"),Is.EqualTo(party.Contains(id)),id+" shows its real saved status.");
+                }
+            }
+        }
+
         private static Button CollectionCardAction(string id,string action)
         {
             var card=FindButton("CodexEntry_"+id);
