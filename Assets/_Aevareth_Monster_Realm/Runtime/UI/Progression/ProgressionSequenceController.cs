@@ -18,6 +18,10 @@ namespace Aevareth.UI
         [SerializeField] private Text _participantRibbon, _monsterName, _stageLabel, _phaseLabel, _floatingExp;
         [SerializeField] private Text _growthSummary, _growthProgress, _skills;
         [SerializeField] private Image _portrait, _afterPortrait, _flash;
+        [Header("Skill unlock reveal (optional: stays safely unset until authored)")]
+        [SerializeField] private SkillArtworkView _skillArt;
+        [SerializeField] private Text _skillElementType;
+        [SerializeField] private SkillRoleIcon _skillRoleIcon;
         [SerializeField] private RectTransform _growthFill;
         [SerializeField] private ProgressionCelebrationGraphic _effects;
         [SerializeField] private Button _advance;
@@ -81,7 +85,7 @@ namespace Aevareth.UI
             if (_portrait != null && Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.LevelUp &&
                 Phase != ProgressionPhase.SkillUnlocked && Phase != ProgressionPhase.Evolution)
                 _portrait.rectTransform.localScale = Vector3.one * MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.6f / (2f * Mathf.PI), .008f, 0f, ReducedMotion).y;
-            if (!IsPlaying || EventSystem.current == null) return;
+            if (!IsPlaying || Phase == ProgressionPhase.SkillUnlocked || EventSystem.current == null) return;
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) SkipAnimation();
         }
@@ -165,6 +169,7 @@ namespace Aevareth.UI
                         foreach (BattleSkill unlocked in step.NewSkills)
                         {
                             Set(_skills, unlocked.DisplayName);
+                            ShowUnlockedSkillDetail(unlocked);
                             yield return Wait(each, t => SkillUnlockFrame(record.Element, t));
                         }
                         Set(_skills, SkillNames(step.NewSkills));
@@ -223,8 +228,10 @@ namespace Aevareth.UI
                 phase == ProgressionPhase.Evolution || phase == ProgressionPhase.EvolutionComplete ? "ornament_evolution" :
                 phase == ProgressionPhase.SkillUnlocked ? "ornament_reward" : null);
             if (_advance == null) return;
-            _advance.gameObject.SetActive(IsPlaying);
-            _advance.interactable = IsPlaying;
+            // The skill reveal is non-skippable: no skip button, and Update() also ignores the cancel action for it.
+            bool skippable = IsPlaying && phase != ProgressionPhase.SkillUnlocked;
+            _advance.gameObject.SetActive(skippable);
+            _advance.interactable = skippable;
             Set(_advance.GetComponentInChildren<Text>(), phase == ProgressionPhase.EvolutionComplete ? "CONTINUE" : "SKIP ANIMATION");
         }
         private void EnableCharts()
@@ -309,6 +316,14 @@ namespace Aevareth.UI
             if (_skills != null) _skillsScale = _skills.rectTransform.localScale;
             if (_stageLabel != null) _stageScale = _stageLabel.rectTransform.localScale;
             _scalesReady = true;
+        }
+
+        /// <summary>Icon, element and type for the skill currently revealing, mirroring SkillCardPanel's own composition.</summary>
+        private void ShowUnlockedSkillDetail(BattleSkill skill)
+        {
+            if (_skillArt != null) _skillArt.Show(skill);
+            if (_skillElementType != null) _skillElementType.text = skill != null ? Elements.DisplayName(skill.Element) + " · " + skill.Type : string.Empty;
+            if (_skillRoleIcon != null) { _skillRoleIcon.gameObject.SetActive(skill != null); if (skill != null) _skillRoleIcon.SetRole(skill.Role); }
         }
 
         /// <summary>One unlocked skill: elemental sparkle ring, a gold glow and the skill name popping in.</summary>
@@ -406,7 +421,11 @@ namespace Aevareth.UI
             if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.DisplayName+" · "+StageName(record.FinalStage)+"\nForm bonus included in "+record.FreeStatPoints+" available points"); }
             else if (phase == ProgressionPhase.Evolution) { Art(_afterPortrait,record.AfterPortrait); if(_afterPortrait!=null)_afterPortrait.gameObject.SetActive(true); EvolutionFrame(record.Element,progress); }
             else if (phase == ProgressionPhase.LevelUp) Celebrate(record.Element,progress,false);
-            else if (phase == ProgressionPhase.SkillUnlocked) SkillUnlockFrame(record.Element,progress);
+            else if (phase == ProgressionPhase.SkillUnlocked)
+            {
+                if (record.NewSkills.Count > 0) { Set(_skills, record.NewSkills[0].DisplayName); ShowUnlockedSkillDetail(record.NewSkills[0]); }
+                SkillUnlockFrame(record.Element,progress);
+            }
         }
     }
 }

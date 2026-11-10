@@ -116,6 +116,38 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skills.rectTransform.localScale,Is.EqualTo(Vector3.one));
             Assert.That(_flash.color,Is.EqualTo(Color.clear));
         }
+        [Test] public void SkillUnlockHidesTheSkipControlWhileALaterPhaseShowsItAgain()
+        {
+            var advance = new GameObject("Advance", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Button>();
+            advance.transform.SetParent(_root.transform, false);
+            var label = new GameObject("Advance Label", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            label.transform.SetParent(advance.transform, false);
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_advance").objectReferenceValue = advance;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1080);
+            Preview(receipt, "SkillUnlocked", .5f);
+            Assert.That(advance.gameObject.activeSelf, Is.False, "The skill reveal has no skip control at all.");
+            Preview(receipt, "LevelUp", .5f);
+            Assert.That(advance.gameObject.activeSelf, Is.True, "Other phases keep their existing skip control.");
+        }
+        [Test] public void SkillUnlockShowsTheRevealedSkillsIconElementAndType()
+        {
+            var skillArt = SkillArtworkView.Create(_root.transform);
+            Assert.That(skillArt, Is.Not.Null);
+            var elementType = new GameObject("Skill Element Type", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            elementType.transform.SetParent(_root.transform, false);
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_skillArt").objectReferenceValue = skillArt;
+            serialized.FindProperty("_skillElementType").objectReferenceValue = elementType;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1080);
+            Assert.That(receipt.NewSkills.Count, Is.GreaterThan(0), "This XP range must cross a skill-learning milestone for the test to mean anything.");
+            BattleSkill skill = receipt.NewSkills[0];
+            Preview(receipt, "SkillUnlocked", 0f);
+            Assert.That(elementType.text, Is.EqualTo(Elements.DisplayName(skill.Element) + " · " + skill.Type));
+            Assert.That(skillArt.Icon.color, Is.EqualTo(Color.white), "Show(skill) was called with muted=false.");
+        }
         [Test] public void ReducedMotionAndReducedFlashKeepTheEvolutionReadableAndStill()
         {
             var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
