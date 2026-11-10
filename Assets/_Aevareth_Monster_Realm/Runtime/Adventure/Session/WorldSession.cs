@@ -40,6 +40,7 @@ namespace Aevareth.Adventure
             public ItemBattleCheckpoint pendingItemBattle;
             public bool hasPendingItemBattle;
             public PeriodicRewardData periodicRewards;
+            public int crystals;
         }
 
         [Serializable]
@@ -135,7 +136,7 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 14 ||
+                if (data == null || data.version < 1 || data.version > 15 ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
@@ -151,7 +152,8 @@ namespace Aevareth.Adventure
                     (data.version >= 10 && (data.skillSeed < 0 || !ValidSkillSeeds(data.monsterSkillSeeds))) ||
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
-                    (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))))
+                    (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
+                    (data.version >= 15 && data.crystals < 0))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -185,7 +187,8 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? ReadCommerceTransactions(data.commerceTransactions) : null,
                     data.version >= 12 ? data.commerceClaims : null,
                     data.version >= 12 ? ReadPendingItemBattle(data) : null,
-                    data.version >= 14 ? data.equippedMonsterIds : null);
+                    data.version >= 14 ? data.equippedMonsterIds : null,
+                    data.version >= 15 ? data.crystals : 0);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
@@ -830,6 +833,18 @@ namespace Aevareth.Adventure
                 {
                     updated.GrantStoryFlag(WorldUnlockEarnedFlag(Encounter.Map.Id,Encounter.Node.Id));
                     SnapshotWorldUnlockHistory(Progress,updated,Encounter.Map.Id,Encounter.Node.Id);
+                    string worldClaim="world-complete:"+Encounter.Map.Id;
+                    if(!updated.HasCommerceClaim(worldClaim))
+                    {
+                        // IsWorldCompleted reads the session's current Progress; briefly point it at the
+                        // in-progress update so this first-time check sees the node just completed above.
+                        var previousProgress=Progress;Progress=updated;bool worldDone=IsWorldCompleted(Encounter.Map);Progress=previousProgress;
+                        if(worldDone)
+                        {
+                            updated.AddCrystals(GameBalance.Current.WorldCompletionCrystalReward);
+                            updated.ClaimCommerce(worldClaim);
+                        }
+                    }
                 }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
                 if (!string.IsNullOrEmpty(Encounter.CompanionId))
@@ -1030,7 +1045,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 14,
+                    version = 15,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -1056,7 +1071,8 @@ namespace Aevareth.Adventure
                     commerceClaims = new List<string>(progress.CommerceClaims).ToArray(),
                     pendingItemBattle = progress.PendingItemBattle?.Copy(),
                     hasPendingItemBattle = progress.PendingItemBattle != null,
-                    periodicRewards = ToPeriodicData(progress.Periodic)
+                    periodicRewards = ToPeriodicData(progress.Periodic),
+                    crystals = progress.Crystals
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,
                            FileShare.None))

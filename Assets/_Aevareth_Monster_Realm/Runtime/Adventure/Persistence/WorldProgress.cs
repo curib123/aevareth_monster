@@ -26,6 +26,7 @@ namespace Aevareth.Adventure
         public IReadOnlyCollection<string> DepletedWildNodes { get; }
         public string ActiveMonsterId { get; internal set; }
         public int Coins { get; private set; }
+        public int Crystals { get; private set; }
         public IReadOnlyDictionary<string, int> MonsterExperience { get; }
 
         public WorldProgress() : this(string.Empty, Array.Empty<string>(), Array.Empty<string>(),
@@ -48,7 +49,7 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string,int>> inventory = null,
             IEnumerable<KeyValuePair<string,string>> commerceTransactions = null,
             IEnumerable<string> commerceClaims = null, ItemBattleCheckpoint pendingItemBattle = null,
-            IEnumerable<string> equippedMonsterIds = null)
+            IEnumerable<string> equippedMonsterIds = null, int crystals = 0)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
@@ -72,6 +73,7 @@ namespace Aevareth.Adventure
             foreach (string id in _capturedMonsterIds)
                 if (IsValidMonsterId(id)) AddUnique(_seenMonsterIds, id);
             Coins = coins;
+            Crystals = crystals;
             _currentNodes = new Dictionary<string, string>(StringComparer.Ordinal);
             _facings = new Dictionary<string, NodeFacing>(StringComparer.Ordinal);
             if (facings != null)
@@ -157,7 +159,7 @@ namespace Aevareth.Adventure
             var copy = new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
                 _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
-                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds);
+                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds,Crystals);
             copy.Periodic = Periodic.Clone();
             return copy;
         }
@@ -180,14 +182,17 @@ namespace Aevareth.Adventure
                 _monsterExperience.Add(monsterId, MonsterGrowth.ExperienceForLevel(level));
         }
 
-        internal void Complete(MapDefinition map, MapNodeDefinition node, int? rewardCoins = null, ItemGrant[] treasureItems = null)
+        internal void Complete(MapDefinition map, MapNodeDefinition node, int? rewardCoins = null, ItemGrant[] treasureItems = null, int? rewardCrystals = null)
         {
             string key = NodeKey(map.Id, node.Id);
             if (!_completedNodes.Contains(key))
             {
                 _completedNodes.Add(key);
                 if(node.Trigger!=NodeTrigger.None)
+                {
                     Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, rewardCoins ?? node.RewardCoins));
+                    if(rewardCrystals.HasValue) Crystals = (int)Math.Min(int.MaxValue, (long)Crystals + Math.Max(0, rewardCrystals.Value));
+                }
                 GrantNodeCommerceReward(map,node,treasureItems);
             }
             if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))

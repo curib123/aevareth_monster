@@ -29,12 +29,18 @@ namespace Aevareth.Adventure
             _inventory[id]=(int)count;return true;
         }
         internal void AddCoins(int amount){Coins=(int)Math.Min(int.MaxValue,(long)Coins+Math.Max(0,amount));}
+        internal void AddCrystals(int amount){Crystals=(int)Math.Min(int.MaxValue,(long)Crystals+Math.Max(0,amount));}
         internal bool ClaimCommerce(string claim){return _commerceClaims.Add(claim);}
         internal bool HasCommerceClaim(string claim)=>_commerceClaims.Contains(claim);
         internal bool SpendCoins(long price)
         {
             if(price<=0 || price>Coins) return false;
             Coins-=(int)price;return true;
+        }
+        internal bool SpendCrystals(long price)
+        {
+            if(price<=0 || price>Crystals) return false;
+            Crystals-=(int)price;return true;
         }
         internal bool FindCommerceReceipt(string id,out string operation) => _commerceTransactions.TryGetValue(id,out operation);
         internal void RecordCommerceReceipt(string id,string operation) => _commerceTransactions.Add(id,operation);
@@ -89,6 +95,7 @@ namespace Aevareth.Adventure
             if(_commerceClaims.Contains(source)) return;
             GrantRewardItem(ItemIds.EmpowerTonic,GameBalance.Current.LanternTonicReward);
             GrantRewardItem(ItemIds.WeakeningVial,GameBalance.Current.LanternVialReward);
+            AddCrystals(GameBalance.Current.LanternCrystalReward);
             _commerceClaims.Add(source);
         }
     }
