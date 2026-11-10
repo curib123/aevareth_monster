@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 5221948951675253663}
   - component: {fileID: 6501034143858368220}
   - component: {fileID: 2961955951864965833}
+  - component: {fileID: 2995731338275814686}
   m_Layer: 5
   m_Name: Loading Backdrop
   m_TagString: Untagged
@@ -305,6 +306,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2995731338275814686
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809311139367271388}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2838382180105823299
 GameObject:
   m_ObjectHideFlags: 0
@@ -467,8 +480,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5221948951675253663}
   - {fileID: 2457010657389789901}
+  - {fileID: 5221948951675253663}
   - {fileID: 1205963827532387530}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -958,6 +971,10 @@ PrefabInstance:
     - target: {fileID: 3544145246382413895, guid: 6eecff74451640b4b9d54b22385374e8, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036118536128786904, guid: 6eecff74451640b4b9d54b22385374e8, type: 3}
+      propertyPath: _npcSink
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 6036118536128786904, guid: 6eecff74451640b4b9d54b22385374e8, type: 3}
       propertyPath: _secondsPerScene

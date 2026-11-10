@@ -26,9 +26,14 @@ namespace Aevareth.Editor
         private const string LoadingPrefab = Root + "Resources/Aevareth/UI/GildedLoading.prefab";
         // Saving a prefab names its root after the file, so hosts hold an object called "WorldSceneBackdrop".
         private const string BackdropName = "WorldSceneBackdrop";
-        /// <summary>Evolution stages shown for each monster: the first, a middle and the final form.</summary>
-        private static readonly int[] StageIndexes = { 0, 2, 4 };
-        private const int MonstersPerWorld = 2;
+        private const string PlateName = "Bottom Plate";
+        // The plate's top edge sits above the NPC's bottom edge and just under the monster's feet; the buttons start below it.
+        private const float OnboardingPlateTop = .205f;
+        private const float OnboardingNpcSink = .08f, LoadingNpcSink = .04f;
+        /// <summary>Only each monster's final (stage 5) form is shown.</summary>
+        private static readonly int[] StageIndexes = { 4 };
+        /// <summary>Every native monster of a world is a candidate, so each loading can show a different one.</summary>
+        private const int MonstersPerWorld = 12;
 
         private struct World { public string Id, Folder; }
 
@@ -199,7 +204,7 @@ namespace Aevareth.Editor
 
         // ---- Hosts --------------------------------------------------------------------------------------------------
         private static GameObject AddBackdrop(GameObject prefab, Transform parent, int siblingIndex, string firstScene,
-            float secondsPerScene, Vector2 bandMin, Vector2 bandMax)
+            float secondsPerScene, Vector2 bandMin, Vector2 bandMax, float npcSink)
         {
             // Re-running must never stack a second backdrop on a host: keep the first and remove any extras.
             var matches = parent.Cast<Transform>().Where(child => child.name == BackdropName).ToList();
@@ -219,21 +224,50 @@ namespace Aevareth.Editor
             }
             foreach (var band in instance.GetComponentsInChildren<RectTransform>(true).Where(r => r.name == "Character Band"))
             { band.anchorMin = bandMin; band.anchorMax = bandMax; band.offsetMin = band.offsetMax = Vector2.zero; }
+            // The NPC portrait is cropped at the bottom; each host sinks it far enough that its plate hides the cropped edge.
+            var tuning = new SerializedObject(instance.GetComponent<WorldSceneBackdrop>());
+            tuning.FindProperty("_npcSink").floatValue = npcSink;
+            tuning.ApplyModifiedPropertiesWithoutUndo();
             return instance;
         }
 
-        /// <summary>The painted logo as its own cloud medallion, since the cover that used to carry it is now one scene of many.</summary>
+        /// <summary>The transparent title logo, since the cover that used to carry it is now one scene of many. Re-running only re-fits it.</summary>
         private static void AddLogo(Transform parent, string name, Vector2 min, Vector2 max)
         {
-            if (parent.Find(name) != null) return;
+            var existing = parent.Find(name) as RectTransform;
+            if (existing != null)
+            {
+                existing.anchorMin = min; existing.anchorMax = max; existing.offsetMin = existing.offsetMax = Vector2.zero;
+                return;
+            }
             var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Onboarding/aevareth-title-logo.png");
-            if (sprite == null) throw new InvalidOperationException("The title logo image is missing; run tools/ui-art/extract_title_logo.py.");
+            if (sprite == null) throw new InvalidOperationException("The title logo image is missing.");
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = min; rect.anchorMax = max; rect.offsetMin = rect.offsetMax = Vector2.zero;
             var image = go.GetComponent<Image>();
             image.sprite = sprite; image.preserveAspect = true; image.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// The parchment plate behind the title buttons, like the loading screen's: the NPC portrait is cropped at the bottom,
+        /// so its cropped edge stands behind this plate instead of floating above the buttons.
+        /// </summary>
+        private static void AddPlate(Transform canvas, Sprite paper, float top)
+        {
+            var plate = canvas.Find(PlateName) as RectTransform;
+            if (plate == null)
+            {
+                var go = new GameObject(PlateName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                go.transform.SetParent(canvas, false);
+                plate = (RectTransform)go.transform;
+                // After the backdrop (so it stands over the NPC) and before the safe-area content (so the buttons stand over it).
+                plate.SetSiblingIndex(1);
+                var image = go.GetComponent<Image>();
+                image.sprite = paper; image.raycastTarget = false;
+            }
+            plate.anchorMin = Vector2.zero; plate.anchorMax = new Vector2(1f, top); plate.offsetMin = plate.offsetMax = Vector2.zero;
         }
 
         private static void Hide(Transform parent, params string[] names)
@@ -255,13 +289,16 @@ namespace Aevareth.Editor
                 var canvas = scene.GetRootGameObjects().Single(go => go.name == "Onboarding Canvas").transform;
                 // The title starts on the preserved cover, then wanders through every world. The characters stand between
                 // the logo and the buttons, with their feet just behind the top of the New Game button.
-                AddBackdrop(prefab, canvas, 0, "aevareth", 8f, new Vector2(0f, .185f), new Vector2(1f, .5f));
+                AddBackdrop(prefab, canvas, 0, "aevareth", 8f, new Vector2(0f, .19f), new Vector2(1f, .5f), OnboardingNpcSink);
                 // The framed illustration is hidden, not deleted: the same art is still the first scene of the rotation.
                 var safeArea = canvas.Find("Safe Area");
                 if (safeArea != null)
                 {
+                    var paper = safeArea.Find("Gilded Paper")?.GetComponent<Image>();
+                    if (paper == null || paper.sprite == null) throw new InvalidOperationException("The title's parchment sprite is missing.");
+                    AddPlate(canvas, paper.sprite, OnboardingPlateTop);
                     Hide(safeArea, "Gilded Paper", "Cover", "Gilded Outer Frame");
-                    AddLogo(safeArea, "Title Logo", new Vector2(.06f, .655f), new Vector2(.94f, .965f));
+                    AddLogo(safeArea, "Title Logo", new Vector2(.06f, .70f), new Vector2(.94f, .965f));
                 }
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save Onboarding.");
@@ -276,9 +313,14 @@ namespace Aevareth.Editor
             {
                 var backdrop = content.transform.Find("Loading Backdrop");
                 if (backdrop == null) throw new InvalidOperationException("The loading prefab has no Loading Backdrop.");
-                // Inside Loading Backdrop, so the battle iris (which hides that object) never shows the scenes. The
-                // characters' feet sit on the top edge of the parchment plate.
-                AddBackdrop(prefab, backdrop, 0, string.Empty, 3.5f, new Vector2(0f, .14f), new Vector2(1f, .6f));
+                // Inside Loading Backdrop, which the iris hides while it is open. The characters' feet sit on the top
+                // edge of the parchment plate.
+                AddBackdrop(prefab, backdrop, 0, string.Empty, 3.5f, new Vector2(0f, .14f), new Vector2(1f, .6f), LoadingNpcSink);
+                // The battle iris waits closed while a scene loads. The backdrop stands above it and fades in with the loading
+                // panel there, so leaving a battle shows the changing scenes too. A group lets the presenter fade it.
+                if (backdrop.GetComponent<CanvasGroup>() == null) backdrop.gameObject.AddComponent<CanvasGroup>();
+                var iris = content.transform.Find("Battle Iris");
+                if (iris != null) iris.SetSiblingIndex(0);
                 var portrait = content.transform.Find("Loading Portrait");
                 if (portrait != null)
                 {

@@ -11,7 +11,8 @@ random evolution stage. A shuffled bag shows every scene once before any repeat.
 | Presenter | `WorldSceneBackdrop` (`Runtime/UI/Onboarding`), prefab `Prefabs/UI/WorldSceneBackdrop.prefab` |
 | Hosts | `Onboarding.unity` (child of the canvas, outside Safe Area) and `GildedLoading.prefab` (inside `Loading Backdrop`, so the battle iris hides it) |
 | Authoring | `Tools/Aevareth/Project/Author World Scene Backdrops` (`WorldSceneBackdropAuthoring`, also `-executeMethod ...ApplyBatch`) |
-| Title logo | `Art/UI/Onboarding/aevareth-title-logo.png`, made by `tools/ui-art/extract_title_logo.py` from the untouched title artwork |
+| Title logo | `Art/UI/Onboarding/aevareth-title-logo.png`: the transparent 2:1 logo, no cloud or box behind it. Replace the PNG in place to change it; the GUID is the one every logo reference uses |
+| Selection backgrounds | `Fullscreen Realm` image at the canvas root of `Character Creation.unity` and `Starter Selection.unity`, authored by `Tools/Aevareth/Project/Author Fullscreen Selection Backgrounds` (`SelectionBackgroundAuthoring`) |
 
 ## Content
 
@@ -20,11 +21,29 @@ random evolution stage. A shuffled bag shows every scene once before any repeat.
 - Nine worlds use their `<world>-far.png` painting; Verdant Reach uses
   `Art/Battle/grass-battle.png`. NPCs are the world's `NpcPortrait`, `TrainerPortrait`
   and two support portraits (Verdant: Lira).
-- Each world shows two native monsters at stages 1, 3 and 5. The catalog references
-  only those sprites, so opening a loading screen does not load every monster form.
-  Raise `MonstersPerWorld` or `StageIndexes` in the authoring tool to show more, at
-  the cost of memory when the screen opens. Sizing uses the shared visible-body
-  rectangles and stage multipliers (`docs/monster-sizing.md`), stored in the catalog.
+- Only a monster's final form (stage 5) is shown. Every native monster of the world is
+  a candidate, and each time a scene is built one is picked at random, never the one
+  shown just before, so each loading differs. The catalog references only those
+  sprites, so opening a loading screen does not load every monster form. Sizing uses
+  the shared visible-body rectangles and stage multipliers (`docs/monster-sizing.md`),
+  stored in the catalog. Change `StageIndexes` or `MonstersPerWorld` in the authoring
+  tool to show other forms.
+- NPC portraits are cropped at the bottom. The loading screen's parchment plate hides
+  that edge, and the title now has the same `Bottom Plate` behind its buttons. Each
+  host sinks the portrait behind its plate with the backdrop's `_npcSink` and keeps
+  the monster standing on the plate's top edge.
+- After a wild battle the iris closes first. While it waits closed, the loading panel
+  fades in over the changing scenes (the backdrop stands above the iris in
+  `GildedLoading.prefab`); it is hidden again before the iris opens, so the real scene
+  is never replaced.
+
+## Character and Starter selection backgrounds
+
+The terrace painting used to sit in the safe-area root and kept its 9:16 shape, so a
+taller phone showed it as a boxed panel between dark bars. A fullscreen copy now covers
+the whole canvas (`AspectRatioFitter`, envelope mode: it fills and crops the sides
+instead of leaving bars); the boxed image and its header rule are hidden, not deleted.
+The cards, fields and buttons are unchanged and stay inside the safe area.
 
 ## Replacing or adding a scene
 

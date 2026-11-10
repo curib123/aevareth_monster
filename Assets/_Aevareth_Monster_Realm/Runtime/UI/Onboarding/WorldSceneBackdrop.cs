@@ -46,8 +46,14 @@ namespace Aevareth.UI
         [SerializeField, Range(.2f, 1f)] private float _monsterBody = .55f;
         [Tooltip("How far above the bottom of the band the monster's feet stand, as a share of the band height. The NPC portrait is cropped at the bottom, so it keeps the very bottom edge.")]
         [SerializeField, Range(0f, .3f)] private float _monsterFloor = .06f;
+        [Tooltip("How far the NPC portrait sinks below the bottom of the band, as a share of the band height. A host with a plate over the bottom edge uses this to tuck the portrait's cropped edge behind the plate.")]
+        [SerializeField, Range(0f, .3f)] private float _npcSink;
         [Tooltip("Where in the band the NPC and the monster stand (0 left, 1 right).")]
         [SerializeField, Range(0f, 1f)] private float _npcX = .24f, _monsterX = .74f;
+
+        private static Sprite s_lastMonster;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => s_lastMonster = null;
 
         private readonly List<int> _bag = new List<int>();
         private int _active, _last = -1, _shown;
@@ -169,7 +175,13 @@ namespace Aevareth.UI
                 Sprite monster = null;
                 if (characters && entry.Monsters.Length > 0)
                 {
-                    var shot = entry.Monsters[UnityEngine.Random.Range(0, entry.Monsters.Length)];
+                    // A random native monster each time; the one shown last is skipped so two loadings in a row never match.
+                    WorldSceneCatalog.MonsterShot shot = null;
+                    for (int attempt = 0; attempt < 6; attempt++)
+                    {
+                        shot = entry.Monsters[UnityEngine.Random.Range(0, entry.Monsters.Length)];
+                        if (entry.Monsters.Length < 2 || shot == null || shot.Stages.Length == 0 || shot.Stages[0] != s_lastMonster) break;
+                    }
                     if (shot != null && shot.Stages.Length > 0)
                     {
                         layer.StageCount = shot.Stages.Length;
@@ -180,6 +192,7 @@ namespace Aevareth.UI
                             layer.MonsterVisible = shot.Visible[layer.StageRank];
                     }
                 }
+                if (monster != null) s_lastMonster = monster;
                 layer.Monster.sprite = monster; layer.Monster.enabled = monster != null;
             }
             LayoutCharacters(layer);
@@ -196,7 +209,7 @@ namespace Aevareth.UI
             if (layer.Band == null) return;
             float height = layer.Band.rect.height, width = layer.Band.rect.width;
             if (height <= 0f) return;
-            PlaceNpc(layer.Npc, _npcX, height * _npcHeight);
+            PlaceNpc(layer.Npc, _npcX, height * _npcHeight, -height * _npcSink);
             if (layer.Monster == null || layer.Monster.sprite == null) return;
             // Size the visible body, not the padded frame, then stand it on the floor of the band.
             float body = height * _monsterBody * StageSize[layer.StageNumber - 1] / StageSize[StageSize.Length - 1];
@@ -218,14 +231,14 @@ namespace Aevareth.UI
             layer.Monster.preserveAspect = true; layer.Monster.raycastTarget = false;
         }
 
-        private static void PlaceNpc(Image image, float x, float height)
+        private static void PlaceNpc(Image image, float x, float height, float y)
         {
             if (image == null || image.sprite == null) return;
             var rect = image.rectTransform;
             float aspect = image.sprite.rect.width / Mathf.Max(1f, image.sprite.rect.height);
             rect.anchorMin = rect.anchorMax = new Vector2(x, 0f);
             rect.pivot = new Vector2(.5f, 0f);
-            rect.anchoredPosition = Vector2.zero;
+            rect.anchoredPosition = new Vector2(0f, y);
             rect.sizeDelta = new Vector2(height * aspect, height);
             image.preserveAspect = true; image.raycastTarget = false;
         }

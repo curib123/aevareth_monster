@@ -159,6 +159,37 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(GildedLoadingScreen.IsVisible, Is.False);
         }
 
+        /// <summary>Leaving a battle closes the iris first; the loading panel then waits over the changing world scenes, not a flat colour.</summary>
+        [UnityTest]
+        public IEnumerator ClosedIrisShowsTheChangingSceneBehindTheLoadingPanelAndLeavesTheRevealClear()
+        {
+            BeginSetup();
+            _operation = StartIris(_path, MapElement.Fire);
+            var overlay = Object.FindAnyObjectByType<GildedLoadingScreen>();
+            Assert.That(overlay, Is.Not.Null);
+            var backdrop = (GameObject)Field(overlay, "_irisBackdrop");
+            var panel = (CanvasGroup)Field(overlay, "_irisLoadingGroup");
+            var iris = Iris(overlay);
+            Assert.That(backdrop.activeSelf, Is.False, "The scenes stay hidden while the iris closes, so they never replace the real scene.");
+            Assert.That(backdrop.transform.GetSiblingIndex(), Is.GreaterThan(iris.transform.GetSiblingIndex()), "The scenes stand above the closed iris.");
+            float deadline = Time.realtimeSinceStartup + 30f;
+            while (panel.alpha < .99f && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(panel.alpha, Is.GreaterThanOrEqualTo(.99f), "Setup is pending, so the loading panel appears over the closed iris.");
+            Assert.That(backdrop.activeSelf, Is.True, "The changing scene shows behind the loading panel.");
+            Assert.That(backdrop.GetComponent<CanvasGroup>().alpha, Is.EqualTo(panel.alpha).Within(.01f));
+            var scenes = backdrop.GetComponentInChildren<WorldSceneBackdrop>();
+            Assert.That(scenes, Is.Not.Null);
+            Assert.That(scenes.CurrentSceneId, Is.Not.Empty);
+            EndSetup();
+            deadline = Time.realtimeSinceStartup + 10f;
+            while (GildedLoadingScreen.IsVisible && Time.realtimeSinceStartup < deadline)
+            {
+                if (panel != null && panel.alpha <= 0f) Assert.That(backdrop.activeSelf, Is.False, "The scenes are gone before the iris reveals the real scene.");
+                yield return null;
+            }
+            Assert.That(GildedLoadingScreen.IsVisible, Is.False);
+        }
+
         private static void CaptureFrame(string name)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_IRIS_CAPTURE_DIR");

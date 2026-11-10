@@ -53,7 +53,8 @@ namespace Aevareth.Tests.EditMode
                 {
                     var native = map.EncounterPool.FirstOrDefault(monster => monster != null && monster.Id == shot.MonsterId);
                     Assert.That(native, Is.Not.Null, shot.MonsterId + " is native to " + entry.WorldId);
-                    Assert.That(shot.Stages.Length, Is.GreaterThanOrEqualTo(2), shot.MonsterId + " shows more than one stage.");
+                    Assert.That(shot.Stages.Length, Is.EqualTo(1), shot.MonsterId + " shows only its final form.");
+                    Assert.That(shot.StageNumbers, Is.EqualTo(new[] { 5 }), shot.MonsterId + " is shown at stage 5.");
                     Assert.That(shot.StageNumbers.Length, Is.EqualTo(shot.Stages.Length));
                     Assert.That(shot.Visible.Length, Is.EqualTo(shot.Stages.Length));
                     for (int i = 0; i < shot.Stages.Length; i++)
@@ -66,6 +67,36 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(shot.StageNumbers, Is.Ordered.Ascending);
                 }
             }
+        }
+
+        [Test]
+        public void EveryWorldOffersEachOfItsNativeMonstersSoEveryLoadingCanDiffer()
+        {
+            foreach (var entry in Catalog().Entries.Skip(1))
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + entry.WorldId + ".asset");
+                int native = map.EncounterPool.Count(monster => monster != null);
+                Assert.That(entry.Monsters.Length, Is.EqualTo(native), entry.WorldId + " offers its whole encounter pool.");
+                Assert.That(entry.Monsters.Length, Is.GreaterThan(1), entry.WorldId + " has more than one monster to rotate.");
+            }
+        }
+
+        [Test]
+        public void TitleLogoIsTheTransparentLogoWithNoBackgroundBox()
+        {
+            string path = Root + "Art/UI/Onboarding/aevareth-title-logo.png";
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                Assert.That(texture.LoadImage(System.IO.File.ReadAllBytes(path)), Is.True);
+                Assert.That(texture.width, Is.EqualTo(texture.height * 2).Within(2), "The supplied 2:1 logo.");
+                foreach (var corner in new[] { new Vector2Int(0, 0), new Vector2Int(texture.width - 1, 0), new Vector2Int(0, texture.height - 1), new Vector2Int(texture.width - 1, texture.height - 1) })
+                    Assert.That(texture.GetPixel(corner.x, corner.y).a, Is.EqualTo(0f).Within(.01f), "Transparent corners: no cloud or cream box behind the logo.");
+                Assert.That(texture.GetPixel(0, texture.height / 2).a, Is.EqualTo(0f).Within(.01f));
+            }
+            finally { Object.DestroyImmediate(texture); }
+            Assert.That(AssetDatabase.LoadAssetAtPath<Sprite>(path), Is.Not.Null);
+            Assert.That(AssetDatabase.AssetPathToGUID(path), Is.EqualTo("926de40268214cdf8c8d57fb9995cb7c"), "The logo keeps its GUID, so every reference still resolves.");
         }
 
         [Test]
@@ -111,6 +142,17 @@ namespace Aevareth.Tests.EditMode
                 var logo = safeArea.Find("Title Logo");
                 Assert.That(logo, Is.Not.Null); Assert.That(logo.gameObject.activeSelf, Is.True);
                 Assert.That(logo.GetComponent<Image>().sprite, Is.Not.Null);
+                Assert.That(AssetDatabase.GetAssetPath(logo.GetComponent<Image>().sprite), Is.EqualTo(Root + "Art/UI/Onboarding/aevareth-title-logo.png"));
+                // The NPC portrait is cropped at the bottom: it stands behind a parchment plate that is over the backdrop and under the buttons.
+                var plate = (RectTransform)canvas.Find("Bottom Plate");
+                Assert.That(plate, Is.Not.Null);
+                Assert.That(plate.GetSiblingIndex(), Is.GreaterThan(rect.GetSiblingIndex()), "The plate stands over the backdrop and the NPC.");
+                Assert.That(plate.GetSiblingIndex(), Is.LessThan(safeArea.GetSiblingIndex()), "The buttons stand over the plate.");
+                Assert.That(plate.anchorMin, Is.EqualTo(Vector2.zero)); Assert.That(plate.anchorMax.x, Is.EqualTo(1f));
+                var band = (RectTransform)rect.Find("Scene Layer A/Character Band");
+                Assert.That(plate.anchorMax.y, Is.GreaterThan(band.anchorMin.y), "The plate's top edge is above the NPC's bottom edge.");
+                Assert.That(new SerializedObject(backdrops[0]).FindProperty("_npcSink").floatValue, Is.GreaterThan(0f), "The portrait sinks behind the plate.");
+                Assert.That(plate.GetComponent<Image>().sprite, Is.Not.Null);
                 Assert.That(safeArea.Find("BeginJourneyButton").gameObject.activeSelf, Is.True);
                 Assert.That(safeArea.Find("LoadGameButton").gameObject.activeSelf, Is.True);
             }
@@ -134,6 +176,50 @@ namespace Aevareth.Tests.EditMode
             Assert.That(paper.anchorMax.y, Is.LessThanOrEqualTo(.2f), "The parchment is now only the plate behind the progress bar.");
             Assert.That(portrait.Find("Loading Progress Label"), Is.Not.Null);
             Assert.That(portrait.Find("Loading Progress Track"), Is.Not.Null);
+        }
+
+        [Test]
+        public void LoadingBackdropStandsAboveTheIrisAndCanBeFadedWithTheLoadingPanel()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Resources/Aevareth/UI/GildedLoading.prefab");
+            var backdrop = prefab.transform.Find("Loading Backdrop");
+            var iris = prefab.transform.Find("Battle Iris");
+            var portrait = prefab.transform.Find("Loading Portrait");
+            Assert.That(iris.GetSiblingIndex(), Is.LessThan(backdrop.GetSiblingIndex()), "After a battle the scenes show over the closed iris.");
+            Assert.That(backdrop.GetSiblingIndex(), Is.LessThan(portrait.GetSiblingIndex()));
+            Assert.That(backdrop.GetComponent<CanvasGroup>(), Is.Not.Null);
+            var data = new SerializedObject(prefab.GetComponent<GildedLoadingScreen>());
+            Assert.That(data.FindProperty("_irisBackdrop").objectReferenceValue, Is.SameAs(backdrop.gameObject));
+        }
+
+        [Test]
+        public void CharacterAndStarterSelectionHaveOneFullscreenBackgroundAndNoBoxedPanel()
+        {
+            foreach (var screen in new[] { new[] { "Character Creation", "Character Selection Canvas" }, new[] { "Starter Selection", "Starter Selection Canvas" } })
+            {
+                var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + screen[0] + "/" + screen[0] + ".unity");
+                try
+                {
+                    var canvas = scene.GetRootGameObjects().Single(go => go.name == screen[1]).transform;
+                    var fullscreen = canvas.GetComponentsInChildren<Image>(true).Where(image => image.name == "Fullscreen Realm").ToArray();
+                    Assert.That(fullscreen.Length, Is.EqualTo(1), screen[0] + " has exactly one fullscreen background.");
+                    var background = fullscreen[0];
+                    Assert.That(background.transform.parent, Is.SameAs(canvas), "Outside the safe-area root, so it reaches every screen edge.");
+                    Assert.That(background.transform.GetSiblingIndex(), Is.Zero, "Behind every other child.");
+                    var fit = background.GetComponent<AspectRatioFitter>();
+                    Assert.That(fit.aspectMode, Is.EqualTo(AspectRatioFitter.AspectMode.EnvelopeParent), "It covers a taller phone instead of leaving bars.");
+                    Assert.That(background.preserveAspect, Is.False);
+                    Assert.That(background.raycastTarget, Is.False);
+                    var safeArea = canvas.Find("Safe Area");
+                    var old = safeArea.Find("Selection Realm");
+                    Assert.That(old, Is.Not.Null, "The boxed painting is hidden, not deleted.");
+                    Assert.That(old.gameObject.activeSelf, Is.False);
+                    Assert.That(old.GetComponent<Image>().sprite, Is.SameAs(background.sprite), "Same artwork, now full screen.");
+                    Assert.That(safeArea.Find("Gilded Setup Header Rule").gameObject.activeSelf, Is.False);
+                    Assert.That(safeArea.Find("ConfirmSelectionButton").gameObject.activeSelf, Is.True);
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
         }
     }
 }
