@@ -410,8 +410,22 @@ namespace Aevareth.Adventure
             long damage = Math.Max(caster.Rules.minimumDamage, (raw + 50L) / 100L - defence * caster.Rules.defencePercent/100L);
             damage = Math.Max(caster.Rules.minimumDamage, (damage * effectiveness + 50L) / 100L);
             if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1L, (damage * 90L + 50L) / 100L);
+            int rarity = RarityAdvantagePercent(caster.Type, target.Type);
+            if (rarity != 100) damage = Math.Max(caster.Rules.minimumDamage, (damage * rarity + 50L) / 100L);
             if (critical) damage = (damage * caster.Rules.criticalPercent + 50L) / 100L;
             return Saturate(damage);
+        }
+
+        /// <summary>A higher-rarity attacker deals a small, independent bonus against a lower-rarity defender.
+        /// Never stacks beyond one tier comparison, never penalizes a lower-rarity attacker, and never applies
+        /// when either side is an Ancient Guardian, whose boss balance comes from its own stat budget instead.</summary>
+        private static int RarityAdvantagePercent(MonsterType attacker, MonsterType defender)
+        {
+            if (attacker == MonsterType.AncientGuardian || defender == MonsterType.AncientGuardian) return 100;
+            int Rank(MonsterType type) => type == MonsterType.Legendary ? 2 : type == MonsterType.Rare ? 1 : 0;
+            int gap = Rank(attacker) - Rank(defender);
+            var balance = GameBalance.Current;
+            return gap == 1 ? balance.RarityAdvantageOneTierPercent : gap == 2 ? balance.RarityAdvantageTwoTierPercent : 100;
         }
 
         private static int AbsorbAndHurt(Fighter target, int damage, out int absorbed)
@@ -650,6 +664,7 @@ namespace Aevareth.Adventure
         {
             internal readonly string Name;
             internal readonly MapElement Element;
+            internal readonly MonsterType Type;
             internal readonly MonsterStats Stats;
             internal readonly PassiveKind Passive;
             internal readonly CombatRuleSnapshot Rules;
@@ -666,6 +681,7 @@ namespace Aevareth.Adventure
                 Rules=rules;
                 Name = definition.DisplayName;
                 Element = definition.Element;
+                Type = definition.Type;
                 Passive = definition.Passive;
                 Stats = stats;
                 Hp = stats.MaxHp;
@@ -673,7 +689,7 @@ namespace Aevareth.Adventure
 
             internal Fighter(Fighter source)
             {
-                Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
+                Name=source.Name;Element=source.Element;Type=source.Type;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
                 Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
                 Array.Copy(source.StatusHits,StatusHits,StatusHits.Length);
             }

@@ -45,6 +45,11 @@ namespace Aevareth.Adventure
         public int AegisElixirPrice=8;
         [Tooltip("Most of any one item the bag can carry. Larger stacks from older saves are kept but cannot grow.")]
         public int MaxItemStack=99;
+        [Header("Rarity combat advantage")]
+        [Tooltip("Damage percent a one-tier-higher attacker deals (Rare vs Common, Legendary vs Rare). Never applies to or from an Ancient Guardian.")]
+        public int RarityAdvantageOneTierPercent=108;
+        [Tooltip("Damage percent a two-tier-higher attacker deals (Legendary vs Common). Never applies to or from an Ancient Guardian.")]
+        public int RarityAdvantageTwoTierPercent=112;
         [Header("One-time rewards")]
         public int GuardianPrismReward=1, LanternTonicReward=1, LanternVialReward=1;
         [Tooltip("Crystals granted once for the lanterns-beacon-restored story milestone.")]
@@ -75,6 +80,7 @@ namespace Aevareth.Adventure
             Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
             FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=RepeatWildCoins&&RepeatBossCoins>=RepeatTrainerCoins&&MaxItemStack>=1&&MaxItemStack<=9999&&
             GreaterPrismPrice>0&&GreaterPrismPrice<=1000&&AegisElixirPrice>0&&AegisElixirPrice<=1000&&
+            RarityAdvantageOneTierPercent>=100&&RarityAdvantageOneTierPercent<=112&&RarityAdvantageTwoTierPercent>=RarityAdvantageOneTierPercent&&RarityAdvantageTwoTierPercent<=112&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
             LanternCrystalReward>=0&&LanternCrystalReward<=1000&&
             ValidCodexRewards(CodexRewardCoins,int.MaxValue)&&ValidCodexRewards(CodexRewardPrisms,1000)&&ValidCodexRewards(CodexRewardCrystals,1000)&&
