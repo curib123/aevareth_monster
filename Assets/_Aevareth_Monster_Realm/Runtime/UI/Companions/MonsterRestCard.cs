@@ -45,7 +45,7 @@ namespace Aevareth.UI
             }
             _motionPortrait.localRotation = _baseRotation;
             _zzz.rectTransform.anchoredPosition = _zzzPosition;
-            if (_panel != null) _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false);
+            if (_panel != null) { _panel.SetHomeCollectionCard(true); _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false); }
             Refresh(); if (_hpFill != null) _hpFill.fillAmount = _fillTarget;
         }
         public void Refresh()

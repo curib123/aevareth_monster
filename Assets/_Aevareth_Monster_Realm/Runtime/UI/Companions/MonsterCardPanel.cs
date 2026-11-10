@@ -24,11 +24,19 @@ namespace Aevareth.UI
         private MapElement _element;
         private RectTransform _rect;
         private bool _codexLibraryCard;
+        private bool _homeCollectionCard;
 
         /// <summary>Opt-in for the classic Codex list, without enlarging unrelated shop or Home cards.</summary>
         public void SetCodexLibraryCard(bool enabled)
         {
             _codexLibraryCard = enabled;
+            FitPortrait();
+        }
+
+        /// <summary>Opt-in for Home's companion collection strip only; other Card-context callers keep the standard fit.</summary>
+        public void SetHomeCollectionCard(bool enabled)
+        {
+            _homeCollectionCard = enabled;
             FitPortrait();
         }
         public Image Portrait => _portrait;
@@ -100,7 +108,7 @@ namespace Aevareth.UI
             else
                 MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
                     new Vector2(size.x * .60f, size.y * ground),
-                    new Vector2(size.x * .73f, size.y * (.97f - ground)),
+                    new Vector2(size.x * (_homeCollectionCard ? .80f : .73f), size.y * (.97f - ground)),
                     _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);
         }
 
