@@ -36,7 +36,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.Throws<NotSupportedException>(() => list.Add(skills[0]));
                 Assert.Throws<NotSupportedException>(() => list[0] = skills[1]);
                 IReadOnlyList<BattleSkill> native = BattleSkills.NativeLearnset(element);
-                Assert.That(native, Has.Count.EqualTo(11));
+                Assert.That(native, Has.Count.EqualTo(12));
                 Assert.That(native[4].Kind, Is.EqualTo(SkillKind.Debuff));
                 Assert.That(native[4].UnlockLevel, Is.EqualTo(10));
             }
@@ -45,8 +45,8 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void CatalogContainsOnlyEightAuthoredSkillIdsAndRejectsUnknownElements()
         {
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(11));
-            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(11));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(12));
+            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(12));
             foreach (BattleSkill skill in BattleSkills.All) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
             Assert.That(BattleSkills.Find("unknown-future-move"), Is.Null);
             Assert.Throws<ArgumentOutOfRangeException>(() => BattleSkills.ForElement((MapElement)99));
@@ -77,6 +77,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(orbit.Kind, Is.EqualTo(SkillKind.Direct));
             Assert.That(orbit.PowerPercent, Is.EqualTo(200));
             Assert.That(orbit.MaxUses, Is.EqualTo(5), "A skill may set its own cap; the other direct strikes keep 15.");
+            var ravens = BattleSkills.Find("dark-nightraven-volley");
+            Assert.That(ravens.Element, Is.EqualTo(MapElement.Dark));
+            Assert.That(ravens.Kind, Is.EqualTo(SkillKind.Ranged));
+            Assert.That(ravens.PowerPercent, Is.EqualTo(160));
+            Assert.That(ravens.MaxUses, Is.EqualTo(25));
         }
 
         [Test]

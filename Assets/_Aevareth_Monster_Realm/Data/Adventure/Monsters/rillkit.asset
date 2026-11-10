@@ -29,6 +29,7 @@ MonoBehaviour:
   - grass-seed-lance
   - dark-moonclaw-rend
   - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   Back: {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   EvolutionFront:

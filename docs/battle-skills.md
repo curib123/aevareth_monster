@@ -483,6 +483,22 @@ effects continue through statuses, buffs, shields and the existing monster passi
 abilities (`PassiveKind`), whose battle indicator (`SkillPassivePresentation`,
 `ElectricPassiveIndicator`) is unchanged because monsters still have passives.
 
+## Nightraven Volley (Dark, ranged), 2026-11-10
+
+`dark-nightraven-volley`: 160% offence as an elemental attack, 25 uses (the standard ranged cap),
+appended to every monster progression (unlocks at level 55). The monster stays at its battle anchor
+(a small crouch, hop and recoil) while an eclipse sigil winds up at the emission point; a flock of
+ravens breaks out of it, flies an arching path (`ProjectileArc`) to the enemy and strikes in three
+starbursts, then the smoke drifts away. One gameplay hit resolves at the contact marker (0.58); the
+three ravens and the starbursts are visual only. The supplied sheet and rune are cleaned by
+`tools/artwork/nightraven-volley.py` (it reuses the Moonclaw Rend cleanup; sources in
+`tools/artwork/sources/nightraven-volley`); the cues come from `tools/audio/nightraven-volley.py`.
+`Tools/Aevareth/Skills/Author Nightraven Volley Presentation` does the importers, prefab,
+registration and progressions. Note for caster-anchored tracks: the caster anchor already includes
+`EmissionOffset`, so a sigil at the emission point needs a zero track offset. Verified by
+`NightravenVolleyAssetTests`, a live battle test and camera captures from both sides; no physical
+device was used.
+
 ## Orbitfall Breaker (Psychic, direct), 2026-11-10
 
 `psychic-orbitfall-breaker`: 200% offence as a direct strike, **5 uses** (the first skill with its own

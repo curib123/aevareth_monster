@@ -199,6 +199,15 @@
       "maxUses": 5
     },
     {
+      "id": "dark-nightraven-volley",
+      "name": "Nightraven Volley",
+      "type": "Attack",
+      "iconGuid": "50037398a1fc21c43832f27476e7328d",
+      "iconFileId": 21300000,
+      "originalEffect": "160% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
       "id": "water-leeching-current",
       "name": "Leeching Current",
       "type": "Attack",

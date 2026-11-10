@@ -128,7 +128,8 @@ namespace Aevareth.Adventure
                 new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180),
                 new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct),
                 new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,200,SkillKind.Direct),
-                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,maxUses:5)
+                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,maxUses:5),
+                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,160)
             };
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);

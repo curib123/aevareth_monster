@@ -12,6 +12,7 @@ namespace Aevareth.Tests.PlayMode
     {
         [UnityTest] public IEnumerator MoonclawRendInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-moonclaw-rend", 15, true);
         [UnityTest] public IEnumerator OrbitfallBreakerInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("psychic-orbitfall-breaker", 5, true);
+        [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 25, false);
 
         // The monster's idle breathing moves its scale by about one percent; anything more is a leftover cast offset.
         private static void AssertIdlePose(RectTransform caster, Vector3 scale, Quaternion rotation)
@@ -57,7 +58,7 @@ namespace Aevareth.Tests.PlayMode
 
             // A full cast: exactly one committed hit, none before contact, enemy still until then, everything restored.
             yield return Click(FindButton("BattleMoveButton" + slot));
-            bool advanced = false; int commits = 0, previous = turn; float firstChange = -1;
+            bool advanced = false; float maxToward = 0; int commits = 0, previous = turn; float firstChange = -1;
             double deadline = Time.realtimeSinceStartupAsDouble + 12;
             while (player.IsPlaying && Time.realtimeSinceStartupAsDouble < deadline)
             {
@@ -69,12 +70,15 @@ namespace Aevareth.Tests.PlayMode
                     Assert.That(target.anchoredPosition, Is.EqualTo(targetOrigin), "The waiting monster does not move before the hit, t=" + t);
                 }
                 if (battle.TurnNumber != previous) { commits++; previous = battle.TurnNumber; if (firstChange < 0) firstChange = t; }
-                advanced |= travels && (caster.anchoredPosition - origin).sqrMagnitude > 40 * 40;
+                advanced |= (caster.anchoredPosition - origin).sqrMagnitude > 40 * 40;
+                // The opponent's reply (after the commit) also plays on this clock and may move this monster as its target.
+                if (battle.TurnNumber == turn) maxToward = Mathf.Max(maxToward, Vector2.Dot(caster.anchoredPosition - origin, (targetOrigin - origin).normalized));
                 yield return null;
             }
             yield return WaitForBattleAction();
             Assert.That(commits, Is.EqualTo(1), "Decorative strikes and particles never commit another hit.");
-            if (travels) Assert.That(advanced, Is.True, "The monster travels to the enemy.");
+            if (travels) { Assert.That(advanced, Is.True, "The monster travels to the enemy."); Assert.That(maxToward, Is.GreaterThan(150f)); }
+            else Assert.That(maxToward, Is.LessThan(60f), "A ranged caster never travels toward the enemy (only a small local hop or recoil; a travelling skill moves hundreds of units).");
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1), "Exactly one use is spent.");
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
             Assert.That(firstChange, Is.GreaterThanOrEqualTo(contact - .02f), "The hit commits at the contact marker.");

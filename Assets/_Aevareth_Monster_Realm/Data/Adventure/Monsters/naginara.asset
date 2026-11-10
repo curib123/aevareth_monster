@@ -29,6 +29,7 @@ MonoBehaviour:
   - air-skyfang-blitz
   - dark-moonclaw-rend
   - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
   Back: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
   EvolutionFront:
