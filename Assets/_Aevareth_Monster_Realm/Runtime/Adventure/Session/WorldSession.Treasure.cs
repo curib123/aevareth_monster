@@ -17,6 +17,7 @@ namespace Aevareth.Adventure
             // Rolling never changes shared RNG state or adds another save document/claim authority.
             var random = new Random(SkillLearning.Seed(updated.SkillSeed, "treasure:" + WorldProgress.NodeKey(map.Id, node.Id)));
             int coins = random.Next(table.MinimumCoins, table.MaximumCoins + 1);
+            int crystals = random.Next(table.MinimumCrystals, table.MaximumCrystals + 1);
             int totalWeight = 0;
             foreach (var entry in table.Entries) totalWeight += entry.Weight;
             var grants = new List<ItemGrant>(table.ItemRolls);
@@ -35,7 +36,7 @@ namespace Aevareth.Adventure
                     break;
                 }
             }
-            updated.Complete(map, node, coins, grants.ToArray());
+            updated.Complete(map, node, coins, grants.ToArray(), crystals);
         }
     }
 }

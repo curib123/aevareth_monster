@@ -126,7 +126,7 @@ namespace Aevareth.Adventure
             if(choice==null)return AdventureFail(activityId,"Choose one of this activity's available actions.");
             if(!PostgameRules.HasFlags(Progress,choice.RequiredFlags))return AdventureFail(activityId,"Find the evidence for this approach first.");
             if(!choice.Correct)return AdventureFail(activityId,string.IsNullOrWhiteSpace(choice.Response)?"The mechanism stays still. Review the clues and try another approach.":choice.Response);
-            if(activity.RewardCoins<0||activity.RewardExperience<0)return AdventureFail(activityId,"This activity's rewards need configuration.");
+            if(activity.RewardCoins<0||activity.RewardExperience<0||activity.RewardCrystals<0)return AdventureFail(activityId,"This activity's rewards need configuration.");
             var updated=Progress.Copy();
             if(activity.Kind==AdventureKind.Camp)
             {
@@ -140,6 +140,7 @@ namespace Aevareth.Adventure
             else
             {
                 updated.AddCoins(activity.RewardCoins);
+                updated.AddCrystals(activity.RewardCrystals);
                 var active=GetActiveMonster(starterId,monsters);if(active==null)return AdventureFail(activityId,"Choose an owned companion.");
                 updated.AddMonsterExperience(active.Id,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
                 if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
@@ -190,10 +191,10 @@ namespace Aevareth.Adventure
             if(!CanManageCommerce()||commerce==null||!commerce.IsValid)return false;
             const string operation="adventure-codex-rewards";if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
             int count=GetOwnedMonsters(starterId,monsters).Count;var updated=Progress.Copy();int[] thresholds={10,25,50};
-            var coins=GameBalance.Current.CodexRewardCoins;var prisms=GameBalance.Current.CodexRewardPrisms;
+            var coins=GameBalance.Current.CodexRewardCoins;var prisms=GameBalance.Current.CodexRewardPrisms;var crystals=GameBalance.Current.CodexRewardCrystals;
             for(int i=0;i<thresholds.Length;i++)if(count>=thresholds[i]&&!updated.HasCommerceClaim("codex-owned-"+thresholds[i]))
             {
-                updated.AddCoins(coins[i]);
+                updated.AddCoins(coins[i]);updated.AddCrystals(crystals[i]);
                 for(int j=0;j<prisms[i];j++)if(!updated.ChangeItem(ItemIds.Prism(Elements.All[j%Elements.All.Count]),1))return CommerceFail("Make room for your Codex reward, then claim again.");
                 updated.ClaimCommerce("codex-owned-"+thresholds[i]);updated.GrantStoryFlag("adventure-codex-"+thresholds[i]);
             }
@@ -231,6 +232,9 @@ namespace Aevareth.Adventure
                     int amount=challenge.Superboss?10:challenge.Legendary?5:challenge.Champion?3:2+Math.Max(0,challenge.TowerFloor)/5;
                     string prism=ItemIds.Prism(encounter.Map.Element);int capacity=int.MaxValue-updated.GetItemCount(prism);int grant=Math.Min(capacity,amount);
                     if(grant>0)updated.ChangeItem(prism,grant);if(grant<amount)updated.AddCoins((int)Math.Min(int.MaxValue,(long)(amount-grant)*GameBalance.Current.PrismPrice));
+                    // Only named Champion/Legendary/Superboss fights are "major" enough for Crystals; plain tower floors stay Coin/Prism-only.
+                    int crystals=challenge.Superboss?GameBalance.Current.SuperbossChallengeCrystalReward:challenge.Legendary?GameBalance.Current.LegendaryChallengeCrystalReward:challenge.Champion?GameBalance.Current.ChampionChallengeCrystalReward:0;
+                    if(crystals>0)updated.AddCrystals(crystals);
                     updated.ClaimCommerce(claim);
                 }
                 return true;

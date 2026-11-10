@@ -39,14 +39,28 @@ namespace Aevareth.Adventure
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureRarityPenalty=.08,CaptureResistancePenalty=.12;
         public double CaptureMinimum=.05,CaptureMaximum=.95;
         public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=12,RepeatTrainerCoins=22,RepeatBossCoins=40;
+        [Tooltip("Crystal price of a Greater Prism, mechanically identical to the Coin-priced Prism at capture time.")]
+        public int GreaterPrismPrice=15;
+        [Tooltip("Crystal price of the Aegis Elixir (Shield 30% of max HP for 5 turns).")]
+        public int AegisElixirPrice=8;
         [Tooltip("Most of any one item the bag can carry. Larger stacks from older saves are kept but cannot grow.")]
         public int MaxItemStack=99;
         [Header("One-time rewards")]
         public int GuardianPrismReward=1, LanternTonicReward=1, LanternVialReward=1;
+        [Tooltip("Crystals granted once for the lanterns-beacon-restored story milestone.")]
+        public int LanternCrystalReward=5;
         [Tooltip("Coin rewards for the existing 10, 25, and 50 companion milestones.")]
         public int[] CodexRewardCoins={100,250,500};
         [Tooltip("Prisms distributed across elements for the existing 10, 25, and 50 companion milestones.")]
         public int[] CodexRewardPrisms={5,10,20};
+        [Tooltip("Crystal rewards for the existing 10, 25, and 50 companion milestones.")]
+        public int[] CodexRewardCrystals={3,5,10};
+        [Header("Adventure challenge Crystal rewards")]
+        [Tooltip("Crystals for defeating a Champion, Legendary or Superboss challenge. Tower-floor-only fights grant none, so the reward stays meaningfully rare.")]
+        public int ChampionChallengeCrystalReward=3, LegendaryChallengeCrystalReward=5, SuperbossChallengeCrystalReward=8;
+        [Header("Rare world rewards")]
+        [Tooltip("Crystals granted once for a world's first full completion (its guardian defeated and its story concluded).")]
+        public int WorldCompletionCrystalReward=20;
         public int EvolutionTwo=10,EvolutionThree=20,EvolutionFour=40,EvolutionFive=80;
         public bool IsValid => HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
@@ -60,8 +74,13 @@ namespace Aevareth.Adventure
             Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&Finite(CaptureRarityPenalty)&&CaptureRarityPenalty>=0&&CaptureRarityPenalty<=1&&
             Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
             FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=RepeatWildCoins&&RepeatBossCoins>=RepeatTrainerCoins&&MaxItemStack>=1&&MaxItemStack<=9999&&
+            GreaterPrismPrice>0&&GreaterPrismPrice<=1000&&AegisElixirPrice>0&&AegisElixirPrice<=1000&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
-            ValidCodexRewards(CodexRewardCoins,int.MaxValue)&&ValidCodexRewards(CodexRewardPrisms,1000)&&
+            LanternCrystalReward>=0&&LanternCrystalReward<=1000&&
+            ValidCodexRewards(CodexRewardCoins,int.MaxValue)&&ValidCodexRewards(CodexRewardPrisms,1000)&&ValidCodexRewards(CodexRewardCrystals,1000)&&
+            ChampionChallengeCrystalReward>=0&&ChampionChallengeCrystalReward<=1000&&LegendaryChallengeCrystalReward>=ChampionChallengeCrystalReward&&LegendaryChallengeCrystalReward<=1000&&
+            SuperbossChallengeCrystalReward>=LegendaryChallengeCrystalReward&&SuperbossChallengeCrystalReward<=1000&&
+            WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100;
         public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
         public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];

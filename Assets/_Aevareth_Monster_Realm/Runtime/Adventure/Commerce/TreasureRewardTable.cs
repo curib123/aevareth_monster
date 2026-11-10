@@ -20,12 +20,15 @@ namespace Aevareth.Adventure
     public sealed class TreasureRewardTable : ScriptableObject
     {
         [Min(0)] public int MinimumCoins = 25, MaximumCoins = 45;
+        [Tooltip("Zero keeps this chest Crystal-free, as every existing table already is.")]
+        [Min(0)] public int MinimumCrystals = 0, MaximumCrystals = 0;
         [Range(0, 2)] public int ItemRolls = 1;
         public TreasureRewardEntry[] Entries = Array.Empty<TreasureRewardEntry>();
 
         public bool IsValid(CommerceCatalog catalog)
         {
             if (MinimumCoins < 0 || MaximumCoins < MinimumCoins || MaximumCoins == int.MaxValue ||
+                MinimumCrystals < 0 || MaximumCrystals < MinimumCrystals || MaximumCrystals == int.MaxValue ||
                 ItemRolls < 0 || ItemRolls > 2 || Entries == null || catalog == null || !catalog.IsValid ||
                 ItemRolls > 0 && Entries.Length == 0) return false;
             var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -43,7 +46,7 @@ namespace Aevareth.Adventure
                 }
                 else if (!ValidRewardItem(catalog.FindItem(entry.ItemId))) return false;
             }
-            return MinimumCoins > 0 || MaximumCoins > 0 || ItemRolls > 0;
+            return MinimumCoins > 0 || MaximumCoins > 0 || MaximumCrystals > 0 || ItemRolls > 0;
         }
 
         private static bool ValidRewardItem(ItemDefinition item) => item != null && item.IsValid && item.Icon != null &&
