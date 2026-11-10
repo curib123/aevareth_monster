@@ -36,6 +36,11 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _farCompanionSize = new Vector2(350f, 285f);
         [SerializeField] private Vector2 _waterFarCompanionSize = new Vector2(320f, 255f);
         [SerializeField] private MonsterStageSizing _monsterSizing;
+        [Header("Combatant size balance")]
+        [Tooltip("Scales the wild/trainer monster's fitted battle silhouette relative to its normal size.")]
+        [SerializeField, Range(.5f, 2f)] private float _enemySizeMultiplier = 1.3f;
+        [Tooltip("Scales the player's own monster's fitted battle silhouette relative to its normal size.")]
+        [SerializeField, Range(.5f, 2f)] private float _playerSizeMultiplier = .9f;
         [Header("Authored battlefield composition")]
         [SerializeField] private bool _referenceComposition;
         [SerializeField, Min(.1f)] private float _referenceBattlefieldAspect = 1.1f;
@@ -151,9 +156,9 @@ namespace Aevareth.UI
             }
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
             float framingScale = _monsterSizing != null ? _monsterSizing.MaximumScale : 1f;
-            Fit(_enemyArt, _enemySprite, enemyGround, enemySize * framingScale,
+            Fit(_enemyArt, _enemySprite, enemyGround, enemySize * framingScale * _enemySizeMultiplier,
                 _enemyShadow, _enemyHalo);
-            Fit(_playerArt, _playerSprite, playerGround, _nearCompanionSize * framingScale, _playerShadow, _playerHalo);
+            Fit(_playerArt, _playerSprite, playerGround, _nearCompanionSize * framingScale * _playerSizeMultiplier, _playerShadow, _playerHalo);
             Vector2 enemyVisible = _enemySprite != null && _enemyArt != null
                 ? Vector2.Scale(_enemyArt.rectTransform.sizeDelta, VisibleRect(_enemySprite).size) : enemySize;
             Vector2 playerVisible = _playerSprite != null && _playerArt != null

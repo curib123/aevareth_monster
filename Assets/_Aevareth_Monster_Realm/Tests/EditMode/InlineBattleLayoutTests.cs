@@ -176,6 +176,39 @@ namespace Aevareth.Tests.EditMode
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
+        [Test] public void EnemySilhouetteGrowsAndPlayerSilhouetteShrinksRelativeToTheUnscaledFit()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BattleStageLayout>(true)).Single();
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+                var monster = map.EncounterPool[0];
+                var serialized = new SerializedObject(stage);
+                serialized.FindProperty("_referenceComposition").boolValue = false;
+                var enemyMultiplier = serialized.FindProperty("_enemySizeMultiplier");
+                var playerMultiplier = serialized.FindProperty("_playerSizeMultiplier");
+                var images = stage.GetComponentsInChildren<Image>(true);
+                var enemyArt = images.Single(i => i.name == "Enemy Front Art");
+                var playerArt = images.Single(i => i.name == "Player Back Art");
+
+                enemyMultiplier.floatValue = 1f; playerMultiplier.floatValue = 1f;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                stage.Configure(map, monster, monster);
+                Vector2 baselineEnemy = enemyArt.rectTransform.sizeDelta, baselinePlayer = playerArt.rectTransform.sizeDelta;
+
+                enemyMultiplier.floatValue = 1.3f; playerMultiplier.floatValue = .9f;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                stage.Configure(map, monster, monster);
+                Vector2 tunedEnemy = enemyArt.rectTransform.sizeDelta, tunedPlayer = playerArt.rectTransform.sizeDelta;
+
+                Assert.That(tunedEnemy.x, Is.EqualTo(baselineEnemy.x * 1.3f).Within(.01f));
+                Assert.That(tunedEnemy.y, Is.EqualTo(baselineEnemy.y * 1.3f).Within(.01f));
+                Assert.That(tunedPlayer.x, Is.EqualTo(baselinePlayer.x * .9f).Within(.01f));
+                Assert.That(tunedPlayer.y, Is.EqualTo(baselinePlayer.y * .9f).Within(.01f));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
         [Test] public void MomentumBoostsHealthyOffenceWithoutDependingOnTheRetiredEnergyGate()
         {
             var player=ScriptableObject.CreateInstance<MonsterDefinition>(); var enemy=ScriptableObject.CreateInstance<MonsterDefinition>();
