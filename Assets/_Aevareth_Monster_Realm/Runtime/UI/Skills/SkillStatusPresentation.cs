@@ -34,6 +34,8 @@ namespace Aevareth.UI
         public string CounterText => _counter != null ? _counter.text : string.Empty;
         public StatusKind Status => _status;
         public bool IsShield => _shield;
+        /// <summary>True for a shield or a buff; false for a debuff. Used to colour the Battle HUD text.</summary>
+        public bool IsBeneficial => _shield || _status < StatusKind.Weaken;
         public SkillPersistentArtwork Artwork => _artwork;
         public bool HasStatus => _turns > 0 && (!_shield || _shieldHp > 0);
         public void ConfigureArtwork(SkillPersistentArtwork artwork) => _artwork=artwork;
@@ -105,8 +107,10 @@ namespace Aevareth.UI
             SetBadgeLayout(badgeIndex,badgeCount);
             if (_counter != null)
             {
-                string remaining = _turns + (_hitBased ? "h" : "t");
-                _counter.text = _shield ? _shieldHp + " HP / " + remaining : Name(_status) + " " + remaining;
+                // Plain language for the player: what the effect does and how long it lasts.
+                string remaining = _turns + (_hitBased ? (_turns == 1 ? " hit left" : " hits left") :
+                    (_turns == 1 ? " turn left" : " turns left"));
+                _counter.text = _shield ? "Shield " + _shieldHp + " HP · " + remaining : Name(_status) + " · " + remaining;
             }
             gameObject.SetActive(_turns > 0 && (!_shield || _shieldHp > 0));
             if(_artwork!=null)_artwork.SetCounter(_turns);
@@ -215,12 +219,12 @@ namespace Aevareth.UI
         {
             switch (status)
             {
-                case StatusKind.Empower: return "OFF+";
-                case StatusKind.Guard: return "DEF+";
-                case StatusKind.Focus: return "CRIT+";
-                case StatusKind.Weaken: return "OFF-";
-                case StatusKind.Poison: return "POISON";
-                case StatusKind.Sunder: return "DEF-";
+                case StatusKind.Empower: return "Attack Up";
+                case StatusKind.Guard: return "Defense Up";
+                case StatusKind.Focus: return "Critical Up";
+                case StatusKind.Weaken: return "Attack Down";
+                case StatusKind.Poison: return "Poison";
+                case StatusKind.Sunder: return "Defense Down";
                 default: return string.Empty;
             }
         }

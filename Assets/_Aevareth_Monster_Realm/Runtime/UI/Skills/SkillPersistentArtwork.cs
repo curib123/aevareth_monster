@@ -42,7 +42,11 @@ namespace Aevareth.UI
         [Tooltip("Position this artwork entirely above the monster silhouette, rather than over its body.")]
         public bool FollowMonsterHead;
         [Min(0f)] public float HeadGap = 12f;
+        [Tooltip("Share of the frame's height, at its top, that is transparent. Lets large effects use the free space above a monster without being shrunk for padding.")]
+        [Range(0f, .6f)] public float TransparentTopMargin = .3f;
         private float _visibleTop;
+        // Size multiplier and the horizontal limits (in this artwork's local space) that keep enlarged effects on screen.
+        private float _sizeScale = 1f, _minX = float.NegativeInfinity, _maxX = float.PositiveInfinity, _maxTop = float.PositiveInfinity;
         private int _hits, _reactingHit;
         private float _hitAt = float.NegativeInfinity, _scale = 1, _direction = 1;
         private bool _exiting;
@@ -54,11 +58,21 @@ namespace Aevareth.UI
         public void SetFade(float fade) => _fade = Mathf.Clamp01(fade);
 
         public void SetCounter(int hits) { if(hits>_hits)_hitAt=float.NegativeInfinity; _hits=hits; _exiting=false; }
-        public void Fit(float height, bool enemy = false, float visibleTop = 0f)
+        public void Fit(float height, bool enemy = false, float visibleTop = 0f, float sizeScale = 1f,
+            float minX = float.NegativeInfinity, float maxX = float.PositiveInfinity, float maxTop = float.PositiveInfinity)
         {
             _scale = Mathf.Clamp(height / Mathf.Max(1, ReferenceHeight), .6f, 1.5f);
             _direction = enemy ? -1 : 1;
             _visibleTop = visibleTop;
+            _sizeScale = Mathf.Max(.1f, sizeScale);
+            _minX = minX; _maxX = maxX; _maxTop = maxTop;
+        }
+
+        /// <summary>Keeps an enlarged sprite inside the horizontal limits; a sprite wider than the space centres in it.</summary>
+        private float ClampX(float x, float width)
+        {
+            float half = width * .5f, low = _minX + half, high = _maxX - half;
+            return low <= high ? Mathf.Clamp(x, low, high) : (_minX + _maxX) * .5f;
         }
 
         // Place head-anchored effects directly above the visible silhouette.
@@ -66,21 +80,31 @@ namespace Aevareth.UI
         // smaller monsters' shields hover far too high above their heads.
         private Vector2 FittedSize(Vector2 authoredSize)
         {
-            Vector2 size=authoredSize*_scale;
+            Vector2 size=authoredSize*_scale*_sizeScale;
             if(FollowMonsterHead)
             {
                 // Large debuff sheets originally wrapped the monster's ankles.
                 // Present the same frames as compact overhead effects instead.
-                float fit=Mathf.Min(1f,Mathf.Min(180f/Mathf.Max(1f,size.x),
-                    190f/Mathf.Max(1f,size.y)));
+                // The compact limit grows with the configured effect size.
+                float fit=Mathf.Min(1f,Mathf.Min(180f*_sizeScale/Mathf.Max(1f,size.x),
+                    190f*_sizeScale/Mathf.Max(1f,size.y)));
                 size*=fit;
+                // Never let the visible art reach into a HUD panel above the monster: shrink only as far as the free
+                // space requires. Authored frames keep transparent padding above their art, so that margin may
+                // extend into the panel area (TransparentTopMargin of the frame) without covering anything.
+                if(_maxTop<float.PositiveInfinity)
+                {
+                    float room=_maxTop-(_visibleTop+Mathf.Max(0f,HeadGap)*_scale+4f);
+                    float visibleHeight=size.y*(1f-TransparentTopMargin);
+                    if(visibleHeight>room)size*=Mathf.Clamp(room/Mathf.Max(1f,visibleHeight),.3f,1f);
+                }
             }
             return size;
         }
 
         private Vector2 DisplayPosition(Vector2 authored, Vector2 size)
         {
-            Vector2 position=authored*_scale;
+            Vector2 position=authored*_scale*_sizeScale;
             if(FollowMonsterHead)
                 position.y=_visibleTop+Mathf.Max(0f,HeadGap)*_scale+
                     size.y*.5f+3f;
@@ -125,11 +149,11 @@ namespace Aevareth.UI
                 float drift=reducedMotion?0:Mathf.Repeat((time+t.Phase)/Mathf.Max(.1f,t.CycleSeconds),1);
                 Vector2 size=FittedSize(t.Size);
                 Vector2 position=DisplayPosition(t.Position,size)+
-                    (Vector2.up*(wave*t.Bob)+t.Drift*drift)*_scale;
+                    (Vector2.up*(wave*t.Bob)+t.Drift*drift)*_scale*_sizeScale;
                 if(FollowMonsterHead)
                     position.y=Mathf.Max(position.y,
                         _visibleTop+Mathf.Max(0f,HeadGap)*_scale+size.y*.5f+1f);
-                rect.anchoredPosition=new Vector2(position.x*_direction,position.y);
+                rect.anchoredPosition=new Vector2(ClampX(position.x*_direction,size.x),position.y);
                 rect.sizeDelta=size;
                 rect.localRotation=Quaternion.Euler(0,0,wave*t.Sway);
                 if(t.ScalePulse>0)rect.localScale=Vector3.one*
@@ -154,14 +178,14 @@ namespace Aevareth.UI
                     Vector2 authoredSize=Loops.Length>0?Loops[0].Size:Reaction.rectTransform.sizeDelta;
                     Vector2 size=FittedSize(authoredSize);
                     Vector2 position=DisplayPosition(_reactionOrigin,size)+
-                        (reducedMotion?Vector2.zero:(_exiting?ExitTravel:ReactionTravel)*u)*_scale;
+                        (reducedMotion?Vector2.zero:(_exiting?ExitTravel:ReactionTravel)*u)*_scale*_sizeScale;
                     if(FollowMonsterHead)
                     {
                         position.y=Mathf.Max(position.y,
                             _visibleTop+Mathf.Max(0f,HeadGap)*_scale+size.y*.5f+1f);
                         Reaction.rectTransform.sizeDelta=size;
                     }
-                    Reaction.rectTransform.anchoredPosition=new Vector2(position.x*_direction,position.y);
+                    Reaction.rectTransform.anchoredPosition=new Vector2(ClampX(position.x*_direction,size.x),position.y);
                     var tint=Reaction.color; tint.a=(1-u)*(reducedFlash?.5f:1)*_fade; Reaction.color=tint;
                 }
             }

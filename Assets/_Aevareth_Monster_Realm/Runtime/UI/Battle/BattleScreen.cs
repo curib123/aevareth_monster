@@ -1044,13 +1044,11 @@ namespace Aevareth.UI
         private void RefreshStatusHud()
         {
             if (_playerStatus == null) return;
-            string player = _statusPresentation != null ?
-                _statusPresentation.HudSummary(false) : string.Empty;
-            string enemy = _statusPresentation != null ?
-                _statusPresentation.HudSummary(true) : string.Empty;
-            string label = string.IsNullOrEmpty(player) ? string.Empty : "YOU  " + player;
-            if (!string.IsNullOrEmpty(enemy))
-                label += (label.Length > 0 ? "\n" : string.Empty) + "FOE  " + enemy;
+            // Colours need rich text on the authored label; without it the plain wording still reads clearly.
+            bool rich = _playerStatus.supportRichText;
+            string label = _statusPresentation != null ? _statusPresentation.HudSummary(false, rich) : string.Empty;
+            string enemy = _statusPresentation != null ? _statusPresentation.HudSummary(true, rich) : string.Empty;
+            if (enemy.Length > 0) label += (label.Length > 0 ? "\n" : string.Empty) + enemy;
             SetText(_playerStatus, label);
             _playerStatus.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
         }

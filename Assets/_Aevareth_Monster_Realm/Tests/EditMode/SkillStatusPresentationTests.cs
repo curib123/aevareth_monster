@@ -90,7 +90,29 @@ namespace Aevareth.Tests.EditMode
             var affected=_view.Find(true,StatusKind.Sunder);
             Assert.That(affected,Is.Not.Null);
             Assert.That(affected.GetComponentInChildren<Text>(true).enabled,Is.False);
-            Assert.That(_view.HudSummary(true),Does.Contain("DEF-"));
+            Assert.That(_view.HudSummary(true),Does.Contain("Defense Down"));
+        }
+
+        [Test]
+        public void StatusHudTextIsPlainLanguageColourCodedAndCapped()
+        {
+            var buff = Battle();
+            Assert.That(buff.TryUseSkill(2), Is.True);
+            _view.Synchronize(buff);
+            int hits = buff.GetStatusHits(false, StatusKind.Empower);
+            Assert.That(_view.Find(false, StatusKind.Empower).CounterText, Is.EqualTo("Attack Up · " + hits + " hits left"));
+            Assert.That(_view.HudSummary(false), Is.EqualTo("YOU  Attack Up · " + hits + " hits left"), "Plain text carries no markup.");
+            Assert.That(_view.HudSummary(false, true), Is.EqualTo("YOU  <color=#A4EDA0>Attack Up · " + hits + " hits left</color>"),
+                "A helpful effect is green.");
+
+            var thornbind = BattleSkills.Find("grass-thornbind");
+            var debuff = Battle(playerSkill: thornbind);
+            Assert.That(debuff.TryUseSkill(0), Is.True);
+            _view.Synchronize(debuff);
+            int debuffHits = debuff.GetStatusHits(true, StatusKind.Weaken);
+            Assert.That(_view.HudSummary(true, true), Is.EqualTo("FOE  <color=#FF9C8C>Attack Down · " + debuffHits + " hits left</color>"),
+                "A harmful effect is coral.");
+            Assert.That(_view.HudSummary(true, true).Split((char)10).Length, Is.LessThanOrEqualTo(2), "At most two lines per side.");
         }
 
         [Test]
@@ -353,10 +375,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.DurationHits,Is.EqualTo(2));Assert.That(skill.Description,Does.Contain("attacks"));
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             var marker=_view.Find(false,skill.Status);
-            Assert.That(marker,Is.Not.Null);Assert.That(marker.CounterText,Does.Contain("2h"));
+            Assert.That(marker,Is.Not.Null);Assert.That(marker.CounterText,Does.Contain("2 hits left"));
             Assert.That(marker.RemainingHits,Is.EqualTo(2));Assert.That(battle.GetStatusTurns(false,skill.Status),Is.Zero);
             battle.Attack(false);_view.Synchronize(battle);
-            Assert.That(battle.GetStatusHits(false,skill.Status),Is.EqualTo(1));Assert.That(marker.CounterText,Does.Contain("1h"));
+            Assert.That(battle.GetStatusHits(false,skill.Status),Is.EqualTo(1));Assert.That(marker.CounterText,Does.Contain("1 hit left"));
             battle.Attack(false);_view.Synchronize(battle);
             Assert.That(battle.GetStatusHits(false,skill.Status),Is.Zero);Assert.That(_view.Find(false,skill.Status),Is.Null);
         }
@@ -399,7 +421,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.DurationHits,Is.EqualTo(3));Assert.That(skill.Description,Does.Contain("hits received"));
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             Assert.That(battle.GetStatusHits(true,StatusKind.Sunder),Is.EqualTo(3));
-            Assert.That(_view.Find(true,StatusKind.Sunder).CounterText,Does.Contain("3h"));
+            Assert.That(_view.Find(true,StatusKind.Sunder).CounterText,Does.Contain("3 hits left"));
             for(int hits=2;hits>=0;hits--)
             {
                 battle.Attack(false);_view.Synchronize(battle);
@@ -416,7 +438,7 @@ namespace Aevareth.Tests.EditMode
             BattleState battle=Battle(playerSkill:skill);Assert.That(battle.TryUseSkill(0),Is.True);_view.Synchronize(battle);
             Assert.That(battle.LastEnemyShieldAbsorbed,Is.GreaterThan(0));
             Assert.That(battle.PlayerShieldHits,Is.EqualTo(5),"The first enemy hit is already resolved in this turn.");
-            Assert.That(_view.Find(false,StatusKind.None).CounterText,Does.Contain("5h"));
+            Assert.That(_view.Find(false,StatusKind.None).CounterText,Does.Contain("5 hits left"));
             for(int hits=4;hits>=0;hits--)
             {
                 battle.Attack(false);_view.Synchronize(battle);

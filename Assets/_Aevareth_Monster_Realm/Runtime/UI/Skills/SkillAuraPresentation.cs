@@ -30,11 +30,14 @@ namespace Aevareth.UI
         /// <summary>Quiet presentation-only opacity multiplier used while another support replaces this effect.</summary>
         public void SetFade(float fade) => _fade = Mathf.Clamp01(fade);
 
-        public void Fit(float height, bool enemy, float visibleTop = 0f)
+        private float _sizeScale = 1f;
+
+        public void Fit(float height, bool enemy, float visibleTop = 0f, float sizeScale = 1f)
         {
             _scale = Mathf.Clamp(height / Mathf.Max(1f, ReferenceHeight), .6f, 1.8f);
             _direction = enemy ? -1f : 1f;
             _visibleTop = visibleTop;
+            _sizeScale = Mathf.Max(.1f, sizeScale);
         }
 
         public void SetCounter(int hits)
@@ -71,18 +74,18 @@ namespace Aevareth.UI
                 bool fire = Preset.Element == MapElement.Fire;
                 Vector2 point = fire ? new Vector2(Mathf.Sin(phase) * 50, 30 + rise * 260) :
                     new Vector2(Mathf.Cos(phase) * 45, 35 + i * 54 + Mathf.Sin(phase * .7f) * 14);
-                float bandScale = _scale * (1 + recoil * .12f + exit * .35f);
+                float bandScale = _scale * _sizeScale * (1 + recoil * .12f + exit * .35f);
                 if (FollowMonsterHead)
                 {
                     var rect=band.rectTransform;
                     bandScale=Mathf.Min(bandScale,
-                        Mathf.Min(160f/Mathf.Max(1f,rect.rect.width),
-                            105f/Mathf.Max(1f,rect.rect.height)));
-                    point=new Vector2(Mathf.Sin(phase)*14f*_scale,
+                        Mathf.Min(160f*_sizeScale/Mathf.Max(1f,rect.rect.width),
+                            105f*_sizeScale/Mathf.Max(1f,rect.rect.height)));
+                    point=new Vector2(Mathf.Sin(phase)*14f*_scale*_sizeScale,
                         _visibleTop+HeadGap*_scale+rect.rect.height*bandScale*.5f+5f);
                     rect.anchoredPosition=point;
                 }
-                else band.rectTransform.anchoredPosition=point*_scale;
+                else band.rectTransform.anchoredPosition=point*_scale*_sizeScale;
                 band.rectTransform.localScale=Vector3.one*bandScale;
                 band.rectTransform.localRotation = Quaternion.Euler(0, 0, fire ? -12 + Mathf.Sin(phase) * 15 : clock * Preset.Spin * .12f + i * 30);
                 var color = Color.Lerp(Preset.Primary, Preset.Secondary, i % 2 * .45f);
@@ -95,13 +98,13 @@ namespace Aevareth.UI
                 float phase = clock * OrbitSpeed + i * Mathf.PI * 2 / Mathf.Max(1, Icons.Length);
                 float depth = Mathf.Sin(phase);
                 float kick = recoil * (i == _hits % Mathf.Max(1, Icons.Length) ? 24 : 6);
-                float iconScale=_scale*(.86f+depth*.14f+recoil*.16f);
+                float iconScale=_scale*_sizeScale*(.86f+depth*.14f+recoil*.16f);
                 if(FollowMonsterHead)
                 {
                     iconScale=Mathf.Min(iconScale,
-                        70f/Mathf.Max(1f,icon.rectTransform.rect.height));
+                        70f*_sizeScale/Mathf.Max(1f,icon.rectTransform.rect.height));
                     icon.rectTransform.anchoredPosition=new Vector2(
-                        Mathf.Cos(phase)*(36f+kick*.3f)*_scale*_direction,
+                        Mathf.Cos(phase)*(36f+kick*.3f)*_scale*_sizeScale*_direction,
                         _visibleTop+HeadGap*_scale+
                         icon.rectTransform.rect.height*iconScale*.5f+5f+
                         (depth+1f)*5f*_scale);
@@ -109,7 +112,7 @@ namespace Aevareth.UI
                 else
                     icon.rectTransform.anchoredPosition=new Vector2(
                         Mathf.Cos(phase)*(OrbitRadius+kick)*_direction,
-                        OrbitHeight+depth*OrbitRadius*.25f)*_scale;
+                        OrbitHeight+depth*OrbitRadius*.25f)*_scale*_sizeScale;
                 icon.rectTransform.localScale=Vector3.one*iconScale;
                 icon.rectTransform.localRotation = Quaternion.Euler(0, 0, reducedMotion ? 0 : Mathf.Sin(phase) * 8);
                 // Separate authored canvases allow the rear arc to pass behind the sprite.
