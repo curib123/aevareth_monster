@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Aevareth.Adventure;
 using NUnit.Framework;
 using UnityEngine;
@@ -98,16 +99,38 @@ namespace Aevareth.Tests.EditMode
             Assert.That(reopened.Progress.CapturedMonsterIds,Contains.Item(_enemy.Id));
         }
 
-        [Test] public void GreaterPrismSharesTheSameCaptureMechanicsAsTheOriginalPrismJustAtACrystalPrice()
+        [Test] public void GreaterPrismsAreRemovedFromTheCatalogAndOrdinaryPrismsStayAsTheyWere()
         {
-            var greater=_catalog.FindItem(ItemIds.GreaterPrism(MapElement.Grass));
-            var original=_catalog.FindItem(ItemIds.Prism(MapElement.Grass));
-            Assert.That(greater.IsValid,Is.True);
-            Assert.That(greater.Effect,Is.EqualTo(original.Effect));
-            Assert.That(greater.IsPrism,Is.EqualTo(original.IsPrism));
-            Assert.That(greater.PrismElement,Is.EqualTo(original.PrismElement));
-            Assert.That(greater.PriceCurrency,Is.EqualTo(Currency.Crystals));
-            Assert.That(original.PriceCurrency,Is.EqualTo(Currency.Coins),"Existing Prisms stay exactly as they were.");
+            foreach(var element in Elements.All)
+            {
+                Assert.That(_catalog.FindItem("greater-"+ItemIds.Prism(element)),Is.Null,element+" has no Greater Prism.");
+                var prism=_catalog.FindItem(ItemIds.Prism(element));
+                Assert.That(prism.IsValid,Is.True);
+                Assert.That(prism.PriceCurrency,Is.EqualTo(Currency.Coins),"Existing Prisms stay exactly as they were.");
+            }
+            Assert.That(_catalog.Items.Any(item=>item.IsPrism&&item.DisplayName.StartsWith("Greater ")),Is.False);
+            Assert.That(_catalog.IsValid,Is.True);
+            Assert.That(_catalog.FindItem(ItemIds.GreaterVitalDraught),Is.Not.Null,"The unrelated Greater Vital Draught stays.");
+        }
+
+        [Test] public void SavedGreaterPrismsBecomeOrdinaryPrismsOfTheSameElementAndAreWrittenBackThatWay()
+        {
+            File.WriteAllText(_path,"{\"version\":15,\"coins\":1000,\"crystals\":0,\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"seenMonsterIds\":[\"hero\",\"enemy\"],"+
+                "\"inventory\":[{\"itemId\":\"greater-prism-fire\",\"count\":2},{\"itemId\":\"prism-fire\",\"count\":1},{\"itemId\":\"greater-prism-land\",\"count\":4},{\"itemId\":\"vital-draught\",\"count\":3}]}");
+            _session=new WorldSession(_path);
+            Assert.That(_session.LastError,Is.Empty,_session.LastError);
+            Assert.That(_session.Progress.GetItemCount(ItemIds.Prism(MapElement.Fire)),Is.EqualTo(3),"Two Greater Fire Prisms join the one ordinary Fire Prism.");
+            Assert.That(_session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(4));
+            Assert.That(_session.Progress.GetItemCount(ItemIds.VitalDraught),Is.EqualTo(3),"Other items are untouched.");
+            Assert.That(_session.Progress.Inventory.Keys.Any(key=>key.StartsWith("greater-prism-")),Is.False);
+            // The next save writes the converted counts, leaving none of the old ids behind.
+            Assert.That(_session.TryPurchaseItem(_catalog,ItemIds.Prism(MapElement.Water),1,"convert-save"),Is.True,_session.LastError);
+            Assert.That(File.ReadAllText(_path),Does.Not.Contain("greater-prism"));
+            var reopened=new WorldSession(_path);
+            Assert.That(reopened.Progress.GetItemCount(ItemIds.Prism(MapElement.Fire)),Is.EqualTo(3));
+            Assert.That(reopened.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)),Is.EqualTo(4));
+            Assert.That(ItemIds.ReplacementForRetired("greater-prism-psychic"),Is.EqualTo(ItemIds.Prism(MapElement.Psychic)));
+            Assert.That(ItemIds.ReplacementForRetired("greater-vital-draught"),Is.Null,"Only the retired Prisms are converted.");
         }
 
         [Test] public void CodexMilestoneGrantsCrystalsOnceAndSurvivesReload()

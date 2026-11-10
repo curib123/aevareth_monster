@@ -39,8 +39,6 @@ namespace Aevareth.Adventure
         public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureRarityPenalty=.08,CaptureResistancePenalty=.12;
         public double CaptureMinimum=.05,CaptureMaximum=.95;
         public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=12,RepeatTrainerCoins=22,RepeatBossCoins=40;
-        [Tooltip("Crystal price of a Greater Prism, mechanically identical to the Coin-priced Prism at capture time.")]
-        public int GreaterPrismPrice=15;
         [Tooltip("Crystal price of the Aegis Elixir (Shield 30% of max HP for 5 turns).")]
         public int AegisElixirPrice=8;
         [Tooltip("Most of any one item the bag can carry. Larger stacks from older saves are kept but cannot grow.")]
@@ -79,7 +77,7 @@ namespace Aevareth.Adventure
             Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&Finite(CaptureRarityPenalty)&&CaptureRarityPenalty>=0&&CaptureRarityPenalty<=1&&
             Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
             FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=RepeatWildCoins&&RepeatBossCoins>=RepeatTrainerCoins&&MaxItemStack>=1&&MaxItemStack<=9999&&
-            GreaterPrismPrice>0&&GreaterPrismPrice<=1000&&AegisElixirPrice>0&&AegisElixirPrice<=1000&&
+            AegisElixirPrice>0&&AegisElixirPrice<=1000&&
             RarityAdvantageOneTierPercent>=100&&RarityAdvantageOneTierPercent<=112&&RarityAdvantageTwoTierPercent>=RarityAdvantageOneTierPercent&&RarityAdvantageTwoTierPercent<=112&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
             LanternCrystalReward>=0&&LanternCrystalReward<=1000&&

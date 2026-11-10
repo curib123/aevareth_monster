@@ -61,7 +61,6 @@ namespace Aevareth.Adventure
             };
             var products=new List<ItemDefinition>(catalog._items);
             foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.Prism(element),DisplayName=Elements.DisplayName(element)+" Prism",Description="Attempt to capture a wild monster, with a higher chance against "+Elements.DisplayName(element)+" monsters.",Price=GameBalance.Current.PrismPrice,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
-            foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.GreaterPrism(element),DisplayName="Greater "+Elements.DisplayName(element)+" Prism",Description="A rare, Crystal-priced capture attempt, with a higher chance against "+Elements.DisplayName(element)+" monsters.",Price=GameBalance.Current.GreaterPrismPrice,PriceCurrency=Currency.Crystals,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
             catalog._items=products.ToArray();
             return catalog;
         }

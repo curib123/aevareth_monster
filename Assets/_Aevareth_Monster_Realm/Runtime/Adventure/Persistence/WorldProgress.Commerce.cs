@@ -17,7 +17,19 @@ namespace Aevareth.Adventure
         private void InitializeCommerce(IEnumerable<KeyValuePair<string,int>> items,
             IEnumerable<KeyValuePair<string,string>> transactions, IEnumerable<string> claims, ItemBattleCheckpoint battle)
         {
-            if(items != null) foreach(var item in items) _inventory.Add(item.Key,item.Value);
+            if(items != null)
+            {
+                // Retired Greater Prisms are folded into the ordinary Prism of their element; the next save writes the result.
+                var converted = new Dictionary<string,long>(StringComparer.Ordinal);
+                foreach(var item in items)
+                {
+                    string replacement = ItemIds.ReplacementForRetired(item.Key);
+                    if(replacement == null) _inventory.Add(item.Key,item.Value);
+                    else converted[replacement] = (converted.TryGetValue(replacement,out long sum) ? sum : 0) + Math.Max(0,item.Value);
+                }
+                foreach(var pair in converted)
+                    _inventory[pair.Key] = (int)Math.Min(int.MaxValue,(long)GetItemCount(pair.Key) + pair.Value);
+            }
             if(transactions != null) foreach(var transaction in transactions) _commerceTransactions.Add(transaction.Key,transaction.Value);
             if(claims != null) foreach(var claim in claims) _commerceClaims.Add(claim);
             PendingItemBattle = battle?.Copy();
