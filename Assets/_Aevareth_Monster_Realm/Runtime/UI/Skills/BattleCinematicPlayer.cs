@@ -456,28 +456,32 @@ namespace Aevareth.UI
                 Vector2.ClampMagnitude(cameraFrame.Pan,64f)*strength;
             _arena.localRotation = _arenaPose.Rotation *
                 Quaternion.Euler(0,0,Mathf.Clamp(cameraFrame.Tilt,-1.5f,1.5f)*strength);
-            _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(t) + _strikeDelta * score.CasterAdvance.Evaluate(t);
-            _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(t) * direction);
+            // Once the target is reacting, the caster holds its at-contact pose instead of
+            // continuing its own windup/recovery curve: an impact animation belongs to the
+            // struck monster alone, so the attacker must not keep visibly moving alongside it.
+            float casterTime = HasImpacted && attacking ? _active.ContactTime : t;
+            _caster.rectTransform.anchoredPosition += Vector2.up * score.CasterLift.Evaluate(casterTime) + _strikeDelta * score.CasterAdvance.Evaluate(casterTime);
+            _caster.rectTransform.localRotation = _casterPose.Rotation * Quaternion.Euler(0, 0, score.CasterLean.Evaluate(casterTime) * direction);
             if (score.CasterOpacity != null)
             {
                 var tint = _caster.color;
-                tint.a = _casterColor.a * Mathf.Clamp01(score.CasterOpacity.Evaluate(t));
+                tint.a = _casterColor.a * Mathf.Clamp01(score.CasterOpacity.Evaluate(casterTime));
                 _caster.color = tint;
             }
             // Subtle animated anticipation is added to each existing bespoke
             // monster motion curve. It does not overwrite authored leaps or dashes.
             float chargePhase=Mathf.SmoothStep(0f,1f,
-                Mathf.InverseLerp(0f,_active.ReleaseTime,t)) *
+                Mathf.InverseLerp(0f,_active.ReleaseTime,casterTime)) *
                 (1f-Mathf.SmoothStep(0f,1f,
-                    Mathf.InverseLerp(_active.ReleaseTime,_active.ContactTime,t)));
+                    Mathf.InverseLerp(_active.ReleaseTime,_active.ContactTime,casterTime)));
             float squeeze=skill.Kind==SkillKind.Direct?.024f:
                 skill.Kind==SkillKind.Buff || skill.Kind==SkillKind.Shield?.012f:.017f;
             float anticipationX=1f+chargePhase*squeeze;
             float anticipationY=1f-chargePhase*squeeze*.8f;
             _caster.rectTransform.localScale=Vector3.Scale(_casterPose.Scale,
                 new Vector3(
-                    Mathf.Clamp(score.CasterScaleX.Evaluate(t)*anticipationX,.85f,1.15f),
-                    Mathf.Clamp(score.CasterScaleY.Evaluate(t)*anticipationY,.85f,1.15f),1f));
+                    Mathf.Clamp(score.CasterScaleX.Evaluate(casterTime)*anticipationX,.85f,1.15f),
+                    Mathf.Clamp(score.CasterScaleY.Evaluate(casterTime)*anticipationY,.85f,1.15f),1f));
             if (HasImpacted && attacking)
             {
                 // Target pose is driven by the entire authored recoil curve.
@@ -514,7 +518,7 @@ namespace Aevareth.UI
             {
                 float targetLift = score.AuthoredTargetReaction && HasImpacted && attacking ?
                     Mathf.Clamp(score.TargetLift.Evaluate(t) * (blocked ? .18f : critical ? 1.2f : 1), 0, 48) : 0;
-                _layout.SyncAirborneGrounding(_caster, score.CasterLift.Evaluate(t), _target, targetLift);
+                _layout.SyncAirborneGrounding(_caster, score.CasterLift.Evaluate(casterTime), _target, targetLift);
             }
         }
 

@@ -152,6 +152,50 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
+        [UnityTest] public IEnumerator AuthoredAttacksHoldTheCasterAtItsContactPoseWhileTheTargetReacts()
+        {
+            var score = ConfigureMotionScore(1);
+            // A curve that keeps changing well past contact: a frozen caster is only
+            // provable if its pose genuinely stops tracking this curve after impact.
+            score.CasterLift = AnimationCurve.Linear(0, 0, 1, 90);
+            ConfigureNonidentityStagePose();
+            foreach (bool enemy in new[] { false, true })
+            {
+                var source = enemy ? _target : _caster;
+                var receiver = enemy ? _caster : _target;
+                Vector2? frozenPosition = null;
+                Quaternion? frozenRotation = null;
+                Vector3? frozenScale = null;
+                var cast = _player.PlaySkill(_skill, source, receiver, null, enemy, 12, false,
+                    () => new BattleCinematicPlayer.ImpactResult(true, 12, false));
+                try
+                {
+                    while (cast.MoveNext())
+                    {
+                        if (_player.HasImpacted)
+                        {
+                            if (frozenPosition == null)
+                            {
+                                frozenPosition = source.rectTransform.anchoredPosition;
+                                frozenRotation = source.rectTransform.localRotation;
+                                frozenScale = source.rectTransform.localScale;
+                            }
+                            else
+                            {
+                                Assert.That(Vector2.Distance(source.rectTransform.anchoredPosition, frozenPosition.Value), Is.LessThan(.001f),
+                                    "The attacker must hold its at-contact pose while the struck monster is reacting, not animate alongside it.");
+                                Assert.That(Quaternion.Angle(source.rectTransform.localRotation, frozenRotation.Value), Is.LessThan(.01f));
+                                Assert.That(Vector3.Distance(source.rectTransform.localScale, frozenScale.Value), Is.LessThan(.0001f));
+                            }
+                        }
+                        yield return cast.Current;
+                    }
+                    Assert.That(frozenPosition, Is.Not.Null, "The cast must reach its scheduled contact.");
+                }
+                finally { (cast as System.IDisposable)?.Dispose(); }
+            }
+        }
+
         [UnityTest] public IEnumerator AuthoredBuffAndShieldKeepOpponentAndCameraStillThroughoutBothDirections()
         {
             var score = ConfigureMotionScore(1);
