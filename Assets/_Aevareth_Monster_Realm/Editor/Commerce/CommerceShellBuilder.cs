@@ -541,6 +541,42 @@ namespace Aevareth.Editor
             }
         }
 
+        /// <summary>Binds the already-authored Crystal Wallet (added to the shared Commerce shell prefab) to each
+        /// scene's existing CommerceHost, without re-running the full Author() shell setup. Additive, idempotent.</summary>
+        [MenuItem("Tools/Aevareth/Project/Wire Crystal Wallet Balance")]
+        public static void WireCrystalWalletBalances()
+        {
+            Guard(allowScopedSession: true);
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                foreach (string name in new[] { "Home/Home", "World Map/World Map" })
+                {
+                    var scene = EditorSceneManager.OpenScene(Root + "/Scenes/" + name + ".unity");
+                    var host = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<CommerceHost>(true)).Single();
+                    if (WireCrystalWalletBalance(host)) EditorSceneManager.SaveScene(scene);
+                }
+            }
+            finally
+            {
+                if (setup.Any(item => item.isLoaded && item.isActive)) EditorSceneManager.RestoreSceneManagerSetup(setup);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        /// <returns>True if a binding was applied (the scene needs saving).</returns>
+        private static bool WireCrystalWalletBalance(CommerceHost host)
+        {
+            var data = new SerializedObject(host);
+            if (data.FindProperty("_crystals").objectReferenceValue != null) return false;
+            var header = data.FindProperty("_header").objectReferenceValue as GameObject;
+            if (header == null) throw new InvalidOperationException("Author the Commerce shell before wiring the Crystal Wallet.");
+            var balance = header.transform.Find("Crystal Wallet/Saved Crystal Balance");
+            if (balance == null) throw new InvalidOperationException("The shared Commerce shell has no authored Crystal Wallet yet.");
+            Set(data, "_crystals", balance.GetComponent<Text>());
+            return true;
+        }
+
         public static void Author(CommerceHost host)
         {
             Guard(requireCleanScenes: false, allowScopedSession: true);
@@ -564,6 +600,8 @@ namespace Aevareth.Editor
             Set(data, "_header", header.gameObject);
             Set(data, "_dock", dock.gameObject);
             Set(data, "_coins", header.Find("Real Coin Wallet/Saved Coin Balance").GetComponent<Text>());
+            var crystalBalance = header.Find("Crystal Wallet/Saved Crystal Balance");
+            if (crystalBalance != null) Set(data, "_crystals", crystalBalance.GetComponent<Text>());
             Set(data, "_close", frame.Find("Close Commerce").GetComponent<Button>());
             Set(data, "_avatar", header.Find("Commerce Avatar").GetComponent<Button>());
             Set(data, "_bag", header.Find("Commerce Bag").GetComponent<Button>());

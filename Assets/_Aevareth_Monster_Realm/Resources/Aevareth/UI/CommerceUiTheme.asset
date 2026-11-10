@@ -19,6 +19,7 @@ MonoBehaviour:
   Primary: {fileID: -2459621461704317470, guid: ae1bbc281a1bc1941a238b4612448df9, type: 3}
   Terrace: {fileID: 7009187376507514735, guid: bc571acdc8b9d9b478e4a8618bcc258a, type: 3}
   Coin: {fileID: 21300000, guid: 06f47c5e5fd856b2b9bade8710cce3d1, type: 3}
+  Crystal: {fileID: 21300000, guid: 6a33fe22292f4e94bf59de49f94be5f8, type: 3}
   Bag: {fileID: 8071728397833869278, guid: 4cb4872e4ac4c6844b18f4079f44a3dd, type: 3}
   Gear: {fileID: 8612796958653499832, guid: 4cb4872e4ac4c6844b18f4079f44a3dd, type: 3}
   Circle: {fileID: 21300000, guid: e24d637664955abe934934ae6109db91, type: 3}
