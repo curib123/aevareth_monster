@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: twilup
   DisplayName: Twilup
-  FamilyDescription: "Twilups are often seen together in the twilight, bounding between patches of shadow as they explore."
+  FamilyDescription: Twilups are often seen together in the twilight, bounding between
+    patches of shadow as they explore.
   Element: 7
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
   Back: {fileID: 9207541054723020084, guid: 61b65a6e058c5b345b0115568b345eb3, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: 9207541054723020084, guid: 0ef3267a28d72ba4ea9af8f2095ee69f, type: 3}
   - {fileID: -204359854808501785, guid: d1bfe105d9b204148acac57ef5cae3bd, type: 3}
   - {fileID: -2690792559708188323, guid: e2d932930b50cfd4ba61f11f8df23e21, type: 3}
-  MaxHp: 84
-  Attack: 12
-  Defence: 11
-  CritPercent: 5
-  Passive: 5
-  Rarity: 1
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 5
+  Rarity: 1
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

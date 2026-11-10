@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: vesperbat
   DisplayName: Vesperbat
-  FamilyDescription: "Vesperbats leave their sheltered roosts at dusk, their small wings tracing familiar routes beneath the evening sky."
+  FamilyDescription: Vesperbats leave their sheltered roosts at dusk, their small
+    wings tracing familiar routes beneath the evening sky.
   Element: 7
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   Back: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 93607331f03488440bfefdf939e6a3fc, type: 3}
   - {fileID: -2690792559708188323, guid: c3da040d319e7b246a98dc9bf4868635, type: 3}
   - {fileID: -2690792559708188323, guid: 1ebcc42e581772a41b8c2d85809d3ecc, type: 3}
-  MaxHp: 90
-  Attack: 11
-  Defence: 13
-  CritPercent: 4
-  Passive: 6
-  Rarity: 2
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 6
+  Rarity: 2
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

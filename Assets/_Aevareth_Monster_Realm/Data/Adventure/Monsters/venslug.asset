@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venslug
   DisplayName: Venslug
-  FamilyDescription: "Venslugs glide slowly over damp stones and moss, leaving faint winding trails through the marsh."
+  FamilyDescription: Venslugs glide slowly over damp stones and moss, leaving faint
+    winding trails through the marsh.
   Element: 8
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
   Back: {fileID: -2690792559708188323, guid: 9514555b37f6fd64bafbf998ff4531eb, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -204359854808501785, guid: 06bbdc310bf19b74fb7d32516e60a2ed, type: 3}
   - {fileID: -2690792559708188323, guid: d32b0e5f0fecc5146949c5e7af99b468, type: 3}
   - {fileID: -2690792559708188323, guid: 80e59da216d159845bb9c2e7440265da, type: 3}
-  MaxHp: 90
-  Attack: 11
-  Defence: 13
-  CritPercent: 4
-  Passive: 1
-  Rarity: 2
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 1
+  Rarity: 2
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

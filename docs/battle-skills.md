@@ -483,6 +483,25 @@ effects continue through statuses, buffs, shields and the existing monster passi
 abilities (`PassiveKind`), whose battle indicator (`SkillPassivePresentation`,
 `ElectricPassiveIndicator`) is unchanged because monsters still have passives.
 
+## Moonclaw Rend (Dark, direct), 2026-11-10
+
+`dark-moonclaw-rend`: 200% offence as a direct strike, 15 uses, appended to every monster
+progression (unlocks at level 45). The monster dissolves into a shadow wolf (it cross-fades
+with the wolf, never both solid), the wolf gathers and howls, leaps across the arena, stops in
+front of the enemy and tears it with three claw rends and a finishing slam, then dissolves; the
+hidden monster returns to its anchor and re-forms, fully restored by 0.95 of the cast. The claw
+flurry is visual: one gameplay hit resolves at the contact marker (0.53, the first rend), and the
+enemy only reacts after it. The wolf sheet and rune are the supplied artwork, cleaned by
+`tools/artwork/moonclaw-rend.py` (alpha noise and the pale lilac haze removed, colour bled,
+frames confined to their 512px cells; the sources are in `tools/artwork/sources/moonclaw-rend`).
+The five cues are synthesized by `tools/audio/moonclaw-rend.py` (growl and drone, pounce and
+howl, claw rends and slam, guarded thud, dissolving exhale).
+`Tools/Aevareth/Skills/Author Moonclaw Rend Presentation` (closed batch Editor with
+`AEVARETH_TEST_SESSION`) configures importers, creates the prefab once, registers it in the
+catalog, rune library and UI theme, and appends it to the monsters. Verified by
+`MoonclawRendAssetTests` and live camera captures from both sides (540x960, graphics batch
+Editor); no physical device was used.
+
 ## Skyfang Blitz (Air, direct), 2026-11-09
 
 `air-skyfang-blitz`: 200% offence as a direct strike, 15 uses, appended to every monster

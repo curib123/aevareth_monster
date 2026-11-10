@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: hoardlet
   DisplayName: Hoardlet
-  FamilyDescription: "Hoardlets keep small treasures in sheltered nooks, carefully guarding the curious objects they find on their travels."
+  FamilyDescription: Hoardlets keep small treasures in sheltered nooks, carefully
+    guarding the curious objects they find on their travels.
   Element: 8
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
   Back: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 251475e45866c5b439cb279d97974061, type: 3}
   - {fileID: -2690792559708188323, guid: c97816e41ec6dcd43b8e9e91de144312, type: 3}
   - {fileID: -2690792559708188323, guid: 62df61099ab1e344bbf72f4a64cd71fc, type: 3}
-  MaxHp: 66
-  Attack: 15
-  Defence: 5
-  CritPercent: 8
-  Passive: 3
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 3
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

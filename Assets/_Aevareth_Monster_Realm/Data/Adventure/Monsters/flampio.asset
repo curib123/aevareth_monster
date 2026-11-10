@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flampio
   DisplayName: Flampio
-  FamilyDescription: "Flampios are spirited companions whose flames glow brightest during play. At rest, they gather close like a circle of embers."
+  FamilyDescription: Flampios are spirited companions whose flames glow brightest
+    during play. At rest, they gather close like a circle of embers.
   Element: 2
   SkillProgression:
   - electric-lightning-dash
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
   Back: {fileID: -2690792559708188323, guid: e666a5121d1bbc34596e23c6e96c8254, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: de7e2beceb30fd64fa6fff6ec37ec8ae, type: 3}
   - {fileID: -2690792559708188323, guid: 38576d8eb53ea1c46b615c1cb0df7980, type: 3}
   - {fileID: -2690792559708188323, guid: 844598793330a3848b8b56d1393fcb2c, type: 3}
-  MaxHp: 72
-  Attack: 12
-  Defence: 6
-  CritPercent: 5
-  Passive: 3
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 3
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

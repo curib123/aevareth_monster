@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: galesaker
   DisplayName: Galesaker
-  FamilyDescription: "Galesakers watch the sky from high perches, setting out together when the clouds begin to race across the horizon."
+  FamilyDescription: Galesakers watch the sky from high perches, setting out together
+    when the clouds begin to race across the horizon.
   Element: 3
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: 9207541054723020084, guid: 55e61fa41b64c244f87cca11e4e637bf, type: 3}
   - {fileID: -2690792559708188323, guid: 3dc4aef0e493f664aaeaf9e9c8b14b04, type: 3}
   - {fileID: -2690792559708188323, guid: 634169c300cd4bf41a716b389c7d131b, type: 3}
-  MaxHp: 78
-  Attack: 13
-  Defence: 9
-  CritPercent: 6
-  Passive: 6
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 6
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dayfoal
   DisplayName: Dayfoal
-  FamilyDescription: "Dayfoals greet the morning with bright, eager steps, running across sunlit fields as the mist lifts."
+  FamilyDescription: Dayfoals greet the morning with bright, eager steps, running
+    across sunlit fields as the mist lifts.
   Element: 6
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 15e003ea32fb7bc4a9ceac0f177b597c, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 2e6c9d3fa8a990847a907c5f0aad6a3f, type: 3}
   - {fileID: -2690792559708188323, guid: dfde00c363a282f48bb5710c1911ad9c, type: 3}
   - {fileID: -2690792559708188323, guid: 0fe6337f7aa7e4b4f8aac027ce79e785, type: 3}
-  MaxHp: 72
-  Attack: 14
-  Defence: 7
-  CritPercent: 7
-  Passive: 2
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 14
+  Defence: 7
+  CritPercent: 7
+  Passive: 2
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

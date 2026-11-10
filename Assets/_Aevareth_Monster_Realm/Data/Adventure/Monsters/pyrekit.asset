@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: pyrekit
   DisplayName: Pyrekit
-  FamilyDescription: "Pyrekits are drawn to warmth and light. Their little flames flicker with every curious step into the wider world."
+  FamilyDescription: Pyrekits are drawn to warmth and light. Their little flames
+    flicker with every curious step into the wider world.
   Element: 2
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
   Back: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: f0ed28ebf3ee52449aa871448179033c, type: 3}
   - {fileID: -2690792559708188323, guid: 42f5ab97bad711d4ba43daa72186ee02, type: 3}
   - {fileID: -5372886523938409922, guid: 09687b9ac20dd564aa81029ef953bb8b, type: 3}
-  MaxHp: 72
-  Attack: 12
-  Defence: 6
-  CritPercent: 5
-  Passive: 1
-  Rarity: 2
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 1
+  Rarity: 2
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

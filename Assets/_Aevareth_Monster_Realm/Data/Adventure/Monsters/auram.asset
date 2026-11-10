@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: auram
   DisplayName: Auram
-  FamilyDescription: "Aurams gather in sunny clearings, their golden fleece glowing softly as they follow one another through the grass."
+  FamilyDescription: Aurams gather in sunny clearings, their golden fleece glowing
+    softly as they follow one another through the grass.
   Element: 6
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
   Back: {fileID: -2690792559708188323, guid: 25bf731393e7f6343bcf274afc08105a, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 1ede5c7de649678428a3938970e5d852, type: 3}
   - {fileID: -2690792559708188323, guid: a9bd9e455a5eb87419693bc94eb5dbcd, type: 3}
   - {fileID: -2690792559708188323, guid: abe921248f1139148870926a63eded6d, type: 3}
-  MaxHp: 66
-  Attack: 15
-  Defence: 5
-  CritPercent: 8
-  Passive: 1
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 1
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

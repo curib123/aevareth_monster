@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
   DisplayName: Bramblekin
-  FamilyDescription: "Bramblekin shelter among tangled vines and young trees, stepping carefully through the quiet green undergrowth."
+  FamilyDescription: Bramblekin shelter among tangled vines and young trees, stepping
+    carefully through the quiet green undergrowth.
   Element: 0
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: 2622741462206141062, guid: 687c96a8fe1327c4bb6bab39b34fde9f, type: 3}
   - {fileID: -2690792559708188323, guid: d07e9381d4bf28a4dbff0085e2050a96, type: 3}
   - {fileID: -2690792559708188323, guid: 228e3dbb7b21d054e935796f7f321278, type: 3}
-  MaxHp: 72
-  Attack: 12
-  Defence: 6
-  CritPercent: 5
-  Passive: 3
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 3
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimeursa
   DisplayName: Rimeursa
-  FamilyDescription: "Rimeursas make cozy dens among snow-covered rocks. The young are fond of rolling through fresh drifts."
+  FamilyDescription: Rimeursas make cozy dens among snow-covered rocks. The young
+    are fond of rolling through fresh drifts.
   Element: 5
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,7 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
   Front: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
   Back: {fileID: -2690792559708188323, guid: 7f595f16696352749a005f1cb2542b3e, type: 3}
   EvolutionFront:
@@ -40,12 +42,6 @@ MonoBehaviour:
   - {fileID: 9207541054723020084, guid: 31f4015e2ca07524f9da510d556ad043, type: 3}
   - {fileID: -2690792559708188323, guid: 8e2508cf23a2ab74da5d67e09458b3d9, type: 3}
   - {fileID: -2690792559708188323, guid: 48feccc65fcf02f48a41953a4573e04f, type: 3}
-  MaxHp: 84
-  Attack: 12
-  Defence: 11
-  CritPercent: 5
-  Passive: 3
-  Rarity: 1
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +73,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 84
+  Attack: 12
+  Defence: 11
+  CritPercent: 5
+  Passive: 3
+  Rarity: 1
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

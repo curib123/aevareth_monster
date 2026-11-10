@@ -181,6 +181,15 @@
       "maxUses": 15
     },
     {
+      "id": "dark-moonclaw-rend",
+      "name": "Moonclaw Rend",
+      "type": "Attack",
+      "iconGuid": "e811869940589b6499722f53df489d6b",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
       "id": "water-leeching-current",
       "name": "Leeching Current",
       "type": "Attack",

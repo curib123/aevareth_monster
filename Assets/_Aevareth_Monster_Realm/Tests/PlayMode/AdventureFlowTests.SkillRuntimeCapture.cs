@@ -35,6 +35,11 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator EvolvedGrassMonstersGrowInBattleAndTheirSkillsStayFramed()
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-seed-lance" }, true);
 
+        /// <summary>Moonclaw Rend in a live Dark battle from both sides: its four phases render, the waiting monster stays put before the hit, and every pose is restored.</summary>
+        [UnityTest]
+        public IEnumerator MoonclawRendLiveCastsRenderAndRestoreTheirBattlePosesFromBothSides()
+            => CaptureLiveSkillCasts(new[] { "dark-moonclaw-rend" }, false, MapElement.Dark, true);
+
         [UnityTest] public IEnumerator SizedBattleCastsGrass() => CaptureRealmSizing(MapElement.Grass);
         [UnityTest] public IEnumerator SizedBattleCastsWater() => CaptureRealmSizing(MapElement.Water);
         [UnityTest] public IEnumerator SizedBattleCastsFire() => CaptureRealmSizing(MapElement.Fire);
