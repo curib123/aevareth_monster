@@ -72,6 +72,7 @@ namespace Aevareth.UI
             rect.anchorMin = rect.anchorMax = new Vector2(.09f, .525f);
             rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Vector2.zero;
             rect.sizeDelta = Vector2.one * size;
+            float avatarHalfWidth = size / (2f * Mathf.Max(1f, header.rect.width));
             if (_shopButton != null || _journalButton != null) size = Mathf.Min(size, header.rect.width * .105f);
             FitAction(_bagButton, _shopButton != null || _journalButton != null ? .70f : .76f, size);
             FitAction(_shopButton != null ? _shopButton : _journalButton, .81f, size);
@@ -89,29 +90,34 @@ namespace Aevareth.UI
                 }
             }
             else FitAction(_settingsButton, .92f, size);
-            float balanceRight = _journalButton != null ? .62f : .61f;
-            bool splitForCrystal = _crystalBalance != null;
-            if (_coinBalance != null)
-            {
-                var balance = _coinBalance.transform.parent as RectTransform;
-                if (balance != null)
-                {
-                    balance.anchorMin = new Vector2(.235f, .24f);
-                    // Shares its existing span with the Crystal balance when one is authored; otherwise keeps the full span.
-                    balance.anchorMax = new Vector2(splitForCrystal ? Mathf.Lerp(.235f, balanceRight, .46f) : balanceRight, .81f);
-                    balance.offsetMin = balance.offsetMax = Vector2.zero;
-                }
-            }
-            if (_crystalBalance != null)
-            {
-                var balance = _crystalBalance.transform.parent as RectTransform;
-                if (balance != null)
-                {
-                    balance.anchorMin = new Vector2(Mathf.Lerp(.235f, balanceRight, .54f), .24f);
-                    balance.anchorMax = new Vector2(balanceRight, .81f);
-                    balance.offsetMin = balance.offsetMax = Vector2.zero;
-                }
-            }
+            FitWallets(avatarHalfWidth, size);
+        }
+
+        /// <summary>
+        /// Gives the Coin and Crystal wallets all the free space between the avatar and the first action
+        /// button, at the avatar's full height, split evenly with a small gap.
+        /// </summary>
+        private void FitWallets(float avatarHalfWidth, float actionSize)
+        {
+            var header = (RectTransform)transform;
+            float width = Mathf.Max(1f, header.rect.width);
+            const float gap = .012f, yMin = .105f, yMax = .945f;
+            float firstActionCenter = _shopButton != null || _journalButton != null ? .70f : .76f;
+            float left = .09f + avatarHalfWidth + gap;
+            float right = firstActionCenter - actionSize / (2f * width) - gap;
+            if (right <= left) return;
+            var coin = _coinBalance != null ? _coinBalance.transform.parent as RectTransform : null;
+            var crystal = _crystalBalance != null ? _crystalBalance.transform.parent as RectTransform : null;
+            float mid = coin != null && crystal != null ? (left + right) * .5f : right;
+            if (coin != null) FitWallet(coin, left, crystal != null ? mid - gap * .5f : right, yMin, yMax);
+            if (crystal != null) FitWallet(crystal, coin != null ? mid + gap * .5f : left, right, yMin, yMax);
+        }
+
+        private static void FitWallet(RectTransform wallet, float xMin, float xMax, float yMin, float yMax)
+        {
+            wallet.anchorMin = new Vector2(xMin, yMin);
+            wallet.anchorMax = new Vector2(xMax, yMax);
+            wallet.offsetMin = wallet.offsetMax = Vector2.zero;
         }
         private static void FitAction(Button button, float center, float size)
         {
