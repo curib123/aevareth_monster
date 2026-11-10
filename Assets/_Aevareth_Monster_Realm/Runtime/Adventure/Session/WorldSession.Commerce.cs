@@ -19,8 +19,10 @@ namespace Aevareth.Adventure
             if(done) return true;
             if(!CanManageCommerce()) return false;
             long cost=(long)item.Price*quantity;
+            bool crystalPriced=item.PriceCurrency==Currency.Crystals;
             var updated=Progress.Copy();
-            if(cost>int.MaxValue || !updated.SpendCoins(cost)) return CommerceFail("Not enough coins for this purchase.");
+            if(cost>int.MaxValue || !(crystalPriced?updated.SpendCrystals(cost):updated.SpendCoins(cost)))
+                return CommerceFail(crystalPriced?"Not enough crystals for this purchase.":"Not enough coins for this purchase.");
             // The bag holds a limited stack of each item; older, larger stacks are kept but cannot grow.
             if((long)updated.GetItemCount(itemId)+quantity>GameBalance.Current.MaxItemStack)
                 return CommerceFail("Your bag can carry at most "+GameBalance.Current.MaxItemStack+" of each item.");
@@ -71,7 +73,9 @@ namespace Aevareth.Adventure
             string error=MonsterPurchaseError(catalog,monster,starterId,maps,monsters);
             if(error.Length>0) return CommerceFail(error);
             var updated=Progress.Copy();
-            if(!updated.SpendCoins(catalog.MonsterPriceFor(monster))) return CommerceFail("Not enough coins for this companion.");
+            bool monsterCrystalPriced=catalog.MonsterPriceCurrencyFor(monster)==Currency.Crystals;
+            if(!(monsterCrystalPriced?updated.SpendCrystals(catalog.MonsterPriceFor(monster)):updated.SpendCoins(catalog.MonsterPriceFor(monster))))
+                return CommerceFail(monsterCrystalPriced?"Not enough crystals for this companion.":"Not enough coins for this companion.");
             if(!updated.Capture(monster.Id)) return CommerceFail("Already owned.");
             updated.InitializeMonsterExperience(monster.Id,catalog.MonsterPurchaseLevelFor(monster));
             if(!updated.HasRandomSkills(monster.Id)) updated.SetSkillSeed(monster.Id,SkillLearning.Seed(updated.SkillSeed,monster.Id));

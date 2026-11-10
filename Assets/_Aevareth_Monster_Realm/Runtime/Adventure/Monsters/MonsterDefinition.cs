@@ -77,6 +77,8 @@ namespace Aevareth.Adventure
         public MonsterAcquisitionMethods AcquisitionMethods;
         [Tooltip("Zero uses the existing shop price; positive values can be used by configured acquisitions.")]
         [Min(0)] public int ShopPriceOverride;
+        [Tooltip("Currency for ShopPriceOverride. Coins by default; Crystals for premium Rare shop offerings.")]
+        public Currency ShopPriceCurrency;
         [Tooltip("Zero uses the encounter's configured level.")]
         [Range(0, 100)] public int EncounterLevelOverride;
         [Tooltip("Zero uses the default for the acquisition method.")]

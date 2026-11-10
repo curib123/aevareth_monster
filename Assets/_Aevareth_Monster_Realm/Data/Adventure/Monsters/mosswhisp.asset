@@ -49,7 +49,8 @@ MonoBehaviour:
   Rarity: 1
   Type: 1
   AcquisitionMethods: 2
-  ShopPriceOverride: 500
+  ShopPriceOverride: 75
+  ShopPriceCurrency: 1
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
   LockedEvolutionStage: 0
