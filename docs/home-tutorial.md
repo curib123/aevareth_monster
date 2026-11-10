@@ -16,7 +16,7 @@ Dialogue -> tap to continue -> arrow appears -> player taps the real button -> r
 | `rest` | Sleep recovers HP/skill uses; sleeping monsters cannot battle | Home Sleep Toggle | sleep state actually changed |
 | `wake` (conditional) | Hands the monster back awake | Home Sleep Toggle | companion is awake |
 | `codex` | All Monsters, Captured/Equipped, overview, stats/skills, evolution forms | Codex dock button, an on-screen Codex entry, detail Back, Codex dock Home | Codex opened, detail opened, back to Home |
-| `inventory` | Item list, Prism Orbs and capture | header bag, the Prism row, close/dock Home | inventory opened, back to Home |
+| `inventory` | Item list, Prism Orbs and capture | Home bag (top of the Home quick-action stack, above Rewards), the Prism row, close/dock Home | inventory opened, back to Home |
 | `shop` | Items, coins, rare shop monsters, nothing bought until confirmed | header shop, a shop monster row, close/dock Home | shop opened, back to Home |
 | `continue` | Verdant Reach adventure | Continue Adventure | real transition to the World Map starts |
 
@@ -114,7 +114,7 @@ Run in clean batch Editors (Unity 6000.5.6f1, `AEVARETH_TEST_SESSION` tokens, no
   `WildEncounterShowsItsFrontSpriteInDialogueBeforeBattle`) fail identically on `main`.
 * **Camera previews** (opt-in `HomeTutorialCameraPreviewsAreRecordedWhenRequested`, set
   `AEVARETH_TUTORIAL_CAPTURE_DIR`): 1080x1920 renders of the welcome dialogue, the arrow on Sleep, Codex, the
-  top-edge Inventory bag and Continue Adventure, Settings > Help with Replay, and the skip confirmation.
+  Inventory bag (now at the top of the right-hand quick-action stack, so its arrow points up from below and overlaps Rewards) and Continue Adventure, Settings > Help with Replay, and the skip confirmation.
   These are camera evidence, not device evidence.
 * **Not verified**: a physical Android device, notches and other portrait resolutions beyond the synthetic
   scaler cases, touch latency, and screen-reader behaviour. The Replay entry from other screens was exercised

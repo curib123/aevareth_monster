@@ -18,6 +18,8 @@ namespace Aevareth.UI
         [SerializeField] private bool _ownsSettingsAction;
         [SerializeField] private CommerceHost _commerceHost;
         [SerializeField] private Button _bagButton, _shopButton, _journalButton;
+        [Tooltip("Vertical band, as a share of the header height, that the Coin and Crystal wallets fill. Lower the top and raise the bottom for compact wallets.")]
+        [SerializeField] private Vector2 _walletBand = new Vector2(.105f, .945f);
         private int _lastCoinBalance = int.MinValue, _lastCrystalBalance = int.MinValue;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
@@ -62,6 +64,8 @@ namespace Aevareth.UI
             if (_wayfarerAvatar != null && Aevareth.Core.AppRoot.Instance != null && Aevareth.Core.AppRoot.Instance.Profile.CharacterId == "wayfarer") return _wayfarerAvatar;
             return _fallbackAvatar;
         }
+        private bool BagInHeader => _bagButton != null && _bagButton.transform.parent == transform;
+        private float ShopCenter => BagInHeader ? .81f : .80f;
         private void OnRectTransformDimensionsChange() => FitAvatar();
         private void FitAvatar()
         {
@@ -74,8 +78,9 @@ namespace Aevareth.UI
             rect.sizeDelta = Vector2.one * size;
             float avatarHalfWidth = size / (2f * Mathf.Max(1f, header.rect.width));
             if (_shopButton != null || _journalButton != null) size = Mathf.Min(size, header.rect.width * .105f);
-            FitAction(_bagButton, _shopButton != null || _journalButton != null ? .70f : .76f, size);
-            FitAction(_shopButton != null ? _shopButton : _journalButton, .81f, size);
+            // A bag the scene has moved out of the header (Home keeps it in its action stack) is positioned by that scene.
+            if (BagInHeader) FitAction(_bagButton, _shopButton != null || _journalButton != null ? .70f : .76f, size);
+            FitAction(_shopButton != null ? _shopButton : _journalButton, ShopCenter, size);
             // The retained settings slot is only a positioning parent; the action itself
             // gets the same generous target as the avatar and bag on every screen.
             if (_settingsButton != null && _settingsButton.transform.parent != transform)
@@ -101,8 +106,10 @@ namespace Aevareth.UI
         {
             var header = (RectTransform)transform;
             float width = Mathf.Max(1f, header.rect.width);
-            const float gap = .012f, yMin = .105f, yMax = .945f;
-            float firstActionCenter = _shopButton != null || _journalButton != null ? .70f : .76f;
+            const float gap = .012f;
+            float yMin = _walletBand.x, yMax = _walletBand.y;
+            // Without the bag in the header the wallets take its space and end at the shop button.
+            float firstActionCenter = BagInHeader ? (_shopButton != null || _journalButton != null ? .70f : .76f) : ShopCenter;
             float left = .09f + avatarHalfWidth + gap;
             float right = firstActionCenter - actionSize / (2f * width) - gap;
             if (right <= left) return;

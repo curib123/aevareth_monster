@@ -403,9 +403,9 @@ namespace Aevareth.Editor
                 bool changed = false;
 
                 // Targets on existing authored controls (no replacement navigation is created).
-                changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/Home Sleep Toggle", "home.sleep");
+                changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/Home Quick Actions/Home Sleep Toggle", "home.sleep");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Hub Navigation/MonsterCodexButton", "home.codex");
-                changed |= AddTargetAt(canvas, "Hub Safe Area/Hub Header/Celestial Inventory Bag", "home.bag");
+                changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/Home Quick Actions/Celestial Inventory Bag", "home.bag");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Hub Header/Celestial Shop Button", "home.shop");
                 changed |= AddTargetAt(canvas, "Hub Safe Area/Home Hub/ExploreButton", "home.continue");
                 // The Codex leaves through its own dock: the Home destination (the old close button is retired in the Gilded UI).

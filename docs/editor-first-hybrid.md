@@ -49,6 +49,23 @@ a later drop below half triggers sleep again. Battle members do not show as
 sleeping. Passive HP and skill-use recovery continue under their existing rules
 whether the companion is awake or sleeping, and no save format changes.
 
+Home's Inventory, Rewards and Sleep controls are one authored vertical stack
+(`Home Quick Actions`, a `VerticalLayoutGroup` centred between the header and the
+companion plaque): three icon-only buttons of one size with even spacing and one
+right margin, in that order from the top. Inventory left the header; the header's
+`_bagButton` still points at it, so the header keeps opening Inventory, and a bag
+that is not a child of its header is positioned by its scene instead of the header.
+The header's wallets fill an authored `_walletBand` (compact on Home and its Codex)
+and take the bag's old space. The collection heading reads "Party Companion". The
+explicit `Author Home Quick Action Stack` Editor tool applies all of it to the Home
+scene (idempotent; the older `Fit Home Sleep And Rewards Icons Above Health Panel`
+tool now leaves a stacked Home alone).
+
+The Codex Captured / Equipped tab lists the saved party first, in slot order, then
+every other captured monster in its usual order (`MonsterCodexIndex.PartyFirst`).
+The view rebuilds the list from the saved party after every equip, unequip, wake or
+removal, so the order and the EQUIPPED / RESERVE labels always match the save.
+
 Commerce reuses its saved detail sheet and pools authored product and target
 rows between refreshes. Battle message refreshes and header avatar/layout
 refreshes preserve Inspector typography and colors. Explicit Editor builders

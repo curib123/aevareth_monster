@@ -63,6 +63,8 @@ namespace Aevareth.Editor
                 var sleep = fields.FindProperty("_sleepButton").objectReferenceValue as Button;
                 var rewards = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Button>(true)).FirstOrDefault(b => b.name == "Home Rewards Button");
                 if (sleep == null || rewards == null) throw new InvalidOperationException("The Home sleep or rewards control is missing.");
+                // The icons now live in the Home quick-action stack, which owns their size and position.
+                if (sleep.transform.parent.name == HomeQuickActionStackAuthoring.StackName) return;
                 var sleepRect = (RectTransform)sleep.transform;
                 var rewardsRect = (RectTransform)rewards.transform;
                 var sleepIcon = sleep.transform.Find("Sleep Icon") as RectTransform;
