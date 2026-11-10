@@ -49,7 +49,7 @@ namespace Aevareth.UI
         [SerializeField, Min(.1f)] private float _captureImpactSeconds = .28f;
         [SerializeField, Min(.1f)] private float _captureAbsorbSeconds = .70f;
         [SerializeField, Min(.1f)] private float _captureSettleSeconds = .25f;
-        [SerializeField, Range(3f, 5f)] private float _captureSuspenseSeconds = 3.2f;
+        [SerializeField, Range(3f, 5f)] private float _captureSuspenseSeconds = 4f;
         [SerializeField, Min(.1f)] private float _captureRevealSeconds = .55f;
         [SerializeField] private Image _hitFlash;
         [SerializeField] private Button _fightButton;
@@ -634,6 +634,9 @@ namespace Aevareth.UI
             }
             PrepareCaptureRings(_itemPulse != null && _itemPulse.sprite != null);
             float elapsed = 0f;
+            bool playedOpen = false, playedActivate = false, playedClose = false;
+            int shakeBeat = -1;
+            AevarethUiRuntime.PlayCue("ui_prism_throw");
             try
             {
                 while (elapsed < total)
@@ -655,6 +658,7 @@ namespace Aevareth.UI
                         glow = Mathf.Sin(t * Mathf.PI);
                         if (_enemyArt != null && !still)
                             _enemyArt.rectTransform.anchoredPosition = _enemyOrigin + Vector2.right * (Mathf.Sin(t * Mathf.PI) * 18f);
+                        if (!playedOpen) { AevarethUiRuntime.PlayCue("ui_prism_open"); playedOpen = true; }
                     }
                     else if (elapsed < settleStart)
                     {
@@ -663,6 +667,7 @@ namespace Aevareth.UI
                         enemyAmount = t;
                         size = 1f + .13f * Mathf.Sin(t * Mathf.PI);
                         glow = .55f + .45f * Mathf.Sin(t * Mathf.PI);
+                        if (!playedActivate) { AevarethUiRuntime.PlayCue("ui_prism_activate"); playedActivate = true; }
                     }
                     else if (elapsed < suspenseStart)
                     {
@@ -670,6 +675,7 @@ namespace Aevareth.UI
                         point = still ? target : Vector2.Lerp(rebound, resting, t);
                         enemyAmount = 1f;
                         glow = .45f;
+                        if (!playedClose) { AevarethUiRuntime.PlayCue("ui_prism_close"); playedClose = true; }
                     }
                     else if (elapsed < revealStart)
                     {
@@ -681,6 +687,8 @@ namespace Aevareth.UI
                         rotation = shake * 17f;
                         enemyAmount = 1f;
                         glow = softFlash ? .32f : .3f + envelope * .3f;
+                        int currentBeat = Mathf.Clamp(Mathf.FloorToInt(t * 3f), 0, 2);
+                        if (currentBeat != shakeBeat) { AevarethUiRuntime.PlayCue("ui_prism_shake"); shakeBeat = currentBeat; }
                     }
                     else
                     {

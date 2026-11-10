@@ -4620,7 +4620,7 @@ MonoBehaviour:
   _captureImpactSeconds: 0.28
   _captureAbsorbSeconds: 0.7
   _captureSettleSeconds: 0.25
-  _captureSuspenseSeconds: 3.2
+  _captureSuspenseSeconds: 4
   _captureRevealSeconds: 0.55
   _hitFlash: {fileID: 1058973783}
   _fightButton: {fileID: 0}

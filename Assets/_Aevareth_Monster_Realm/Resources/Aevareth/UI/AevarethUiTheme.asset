@@ -216,6 +216,16 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 78e20572243d5e9b8f12ae4ae28ca75f, type: 3}
   - Id: ui_capture_success
     Clip: {fileID: 8300000, guid: 55452ed699185f4fb53dba88253a6150, type: 3}
+  - Id: ui_prism_throw
+    Clip: {fileID: 0}
+  - Id: ui_prism_open
+    Clip: {fileID: 0}
+  - Id: ui_prism_activate
+    Clip: {fileID: 0}
+  - Id: ui_prism_close
+    Clip: {fileID: 0}
+  - Id: ui_prism_shake
+    Clip: {fileID: 0}
   - Id: ui_click
     Clip: {fileID: 8300000, guid: 1aaf00a32f355e5089c9041141608756, type: 3}
   - Id: ui_close
