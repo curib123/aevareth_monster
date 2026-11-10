@@ -18,7 +18,10 @@ namespace Aevareth.UI
         [SerializeField] private Transform _camera;
         [SerializeField] private Layer[] _layers = Array.Empty<Layer>();
         private Vector3 _previousCameraPosition;
+        /// <summary>Name of the optional child of a tile that finishes its bottom edge (see tools/artwork/build_parallax_bottom_blends.py).</summary>
+        public const string BottomBlendName = "Bottom Blend";
         private SpriteRenderer[] _renderers;
+        private SpriteRenderer[] _bottomBlends;
         private float[] _repeatSpans;
         private bool[] _flipOnWrap;
 
@@ -37,11 +40,17 @@ namespace Aevareth.UI
         {
             int count = _layers?.Length ?? 0;
             _renderers = new SpriteRenderer[count];
+            _bottomBlends = new SpriteRenderer[count];
             _repeatSpans = new float[count];
             _flipOnWrap = new bool[count];
             for (int i = 0; i < count; i++)
-                if (_layers[i].Transform != null)
-                    _renderers[i] = _layers[i].Transform.GetComponent<SpriteRenderer>();
+            {
+                if (_layers[i].Transform == null) continue;
+                _renderers[i] = _layers[i].Transform.GetComponent<SpriteRenderer>();
+                var blend = _layers[i].Transform.Find(BottomBlendName);
+                if (blend != null) _bottomBlends[i] = blend.GetComponent<SpriteRenderer>();
+                MirrorBottomBlend(i);
+            }
 
             for (int i = 0; i < count; i++)
             {
@@ -93,8 +102,19 @@ namespace Aevareth.UI
                 int repeats = Mathf.FloorToInt((renderer.bounds.center.x - current.x + span * .5f) / span);
                 if (repeats == 0) continue;
                 layer.Transform.position -= Vector3.right * (repeats * span);
-                if (_flipOnWrap[i] && (Mathf.Abs(repeats) & 1) != 0) renderer.flipX = !renderer.flipX;
+                if (_flipOnWrap[i] && (Mathf.Abs(repeats) & 1) != 0)
+                {
+                    renderer.flipX = !renderer.flipX;
+                    MirrorBottomBlend(i);
+                }
             }
+        }
+
+        // The blend continues its tile's own bottom rows, so it must face the same way the tile does.
+        private void MirrorBottomBlend(int index)
+        {
+            var blend = _bottomBlends != null && index < _bottomBlends.Length ? _bottomBlends[index] : null;
+            if (blend != null && _renderers[index] != null) blend.flipX = _renderers[index].flipX;
         }
     }
 }

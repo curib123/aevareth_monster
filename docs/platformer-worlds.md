@@ -120,6 +120,25 @@ response and framing are tuned separately. `PlatformerParallax` moves and wraps
 the saved tiles smoothly. Transparent middle/foreground artwork leaves the far
 sky visible. Verdant's existing scenery configuration is preserved.
 
+Bottom edges. The Middle and Foreground strips are cut flat along their bottom
+edge, so on tall phones (the camera's minimum horizontal span enlarges the view
+on narrow screens) or when the camera drops, a hard line showed above empty space.
+Seven worlds (Tideglass, Emberfall, Zephyr, Stormforge, Frostveil, Umbral, Astral)
+now give each Middle and Foreground tile a `Bottom Blend` child, built by
+`tools/artwork/build_parallax_bottom_blends.py` from the tile's own bottom rows
+(mirrored and progressively blurred, so the seam is invisible). A Middle blend
+continues the world's own water, smoke, cloud or haze as an opaque mass behind the
+terrain; a Foreground blend fades to nothing so it never covers a platform.
+Dawnspire Sanctuary and Venomfen Marsh stand objects on a transparent bottom and
+need none. `PlatformerParallax` mirrors a blend with its tile when it wraps. The
+original environment sheets, tiles, factors and scrolling are unchanged; author the
+children with `Tools/Aevareth/Project/Author Parallax Bottom Blends` (idempotent).
+`ParallaxBottomBlendTests` and `ParallaxBottomsAreFinishedOnEveryAndroidPortraitAspectAndCameraHeight`
+check the children, the seam pixels and coverage at 9:16 to 9:22.5 with the camera at
+arrival and at its lowest. Camera previews were rendered at 540 wide in a graphics batch
+Editor; no physical device was used. The Far painting still ends about 0.05 world units
+short of the view's lower edge at an extreme 9:24 aspect; that is unchanged.
+
 Each successor has six regional identities: keeper, primary trainer, scholar,
 witness, sentinel and secondary trainer. Each has a distinct chibi course sprite
 and matching detailed dialogue portrait. Map speakers, world-story activities
