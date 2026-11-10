@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var camera = course.GetComponentInChildren<PlatformerCamera>(true);
-                var systems = camera.GetComponentsInChildren<ParticleSystem>(true);
+                var systems = camera.GetComponentsInChildren<ParticleSystem>(true).Where(p => p.GetComponentInParent<PlatformerClimate>(true) == null).ToArray();
                 Assert.That(systems.Select(p => p.name), Is.EquivalentTo(new[] { "Verdant Leaves", "Verdant Fireflies" }));
                 Assert.That(systems.Sum(p => p.main.maxParticles), Is.LessThanOrEqualTo(32));
                 foreach (var system in systems)
