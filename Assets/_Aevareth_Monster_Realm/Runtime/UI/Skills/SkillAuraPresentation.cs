@@ -26,6 +26,9 @@ namespace Aevareth.UI
         private bool _exiting;
         public int ObservedHits => _hits;
         public bool IsExiting => _exiting;
+        private float _fade = 1f;
+        /// <summary>Quiet presentation-only opacity multiplier used while another support replaces this effect.</summary>
+        public void SetFade(float fade) => _fade = Mathf.Clamp01(fade);
 
         public void Fit(float height, bool enemy, float visibleTop = 0f)
         {
@@ -56,7 +59,7 @@ namespace Aevareth.UI
         {
             if (Preset == null) return;
             float exit = _exiting ? Mathf.Clamp01((Time.unscaledTime - _exitAt) / .35f) : 0;
-            float alpha = (_hits > 0 || _exiting ? 1 : 0) * (1 - exit) * (reducedFlash ? .4f : 1);
+            float alpha = (_hits > 0 || _exiting ? 1 : 0) * (1 - exit) * (reducedFlash ? .4f : 1) * _fade;
             float hitAge = Time.unscaledTime - _hitAt;
             float recoil = hitAge >= 0 && hitAge < .45f ? Mathf.Exp(-hitAge * 10) : 0;
             float clock = reducedMotion ? 0 : time;
@@ -124,7 +127,7 @@ namespace Aevareth.UI
                 if(FollowMonsterHead)
                     transform.localPosition=new Vector3(0f,
                         _visibleTop+HeadGap*_scale+45f,transform.localPosition.z);
-                var main = system.main; var color = Preset.Primary; color.a = reducedFlash ? .16f : .42f; main.startColor = color;
+                var main = system.main; var color = Preset.Primary; color.a = (reducedFlash ? .16f : .42f) * _fade; main.startColor = color;
                 // Auras are ambient visuals, not a gameplay clock. Large forward seeks
                 // (or a stalled Android frame) must not simulate hundreds of seconds.
                 const float maxParticleStep = 0.1f;
@@ -139,7 +142,7 @@ namespace Aevareth.UI
 
         public void Stop()
         {
-            _hits = 0; _exiting = false; _lastTime = -1; _hitAt = float.NegativeInfinity;
+            _hits = 0; _exiting = false; _lastTime = -1; _hitAt = float.NegativeInfinity; _fade = 1f;
             foreach (var band in Bands) if (band != null) band.enabled = false;
             foreach (var icon in Icons) if (icon != null) icon.enabled = false;
             foreach (var system in Systems) if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);

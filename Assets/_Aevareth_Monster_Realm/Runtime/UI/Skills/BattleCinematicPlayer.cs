@@ -62,6 +62,8 @@ namespace Aevareth.UI
         public bool IsPlaying { get; private set; }
         public bool HasImpacted { get; private set; }
         public float NormalizedTime { get; private set; }
+        /// <summary>Real seconds until this cast's impact marker; zero once it has fired, infinity until the cast clock starts.</summary>
+        public float SecondsUntilImpact { get; private set; } = float.PositiveInfinity;
         public BattleSkillGraphic ActiveGraphic => _active != null ? _active.Graphic : null;
         public bool Muted
         {
@@ -235,6 +237,7 @@ namespace Aevareth.UI
                         PlayCue(_active.RecoveryCue, skill, 4, false);
                     }
                     NormalizedTime = time;
+                    SecondsUntilImpact = contacted ? 0f : Mathf.Max(0f, duration * contactTime - elapsed);
                     ApplyVoiceEnvelopes(_active.CanonicalTime(time));
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
                     ApplyContactCamera(attacking);
@@ -294,6 +297,7 @@ namespace Aevareth.UI
             IsPlaying = false;
             HasImpacted = false;
             NormalizedTime = 0f;
+            SecondsUntilImpact = float.PositiveInfinity;
             _caster = _target = null;
             _layout = null;
             StopVoices();

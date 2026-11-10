@@ -414,6 +414,7 @@ namespace Aevareth.UI
             {
                 while (cast.MoveNext())
                 {
+                    FadeReplacedSupport(skill, false);
                     if (_cinematicPlayer.HasImpacted)
                     {
                         if (feedbackStart < 0)
@@ -431,8 +432,23 @@ namespace Aevareth.UI
                 }
             }
             finally { (cast as System.IDisposable)?.Dispose(); }
-            if (!accepted) { RejectItemOrAction(); yield break; }
+            if (!accepted) { _statusPresentation?.CancelReplacementFade(); RejectItemOrAction(); yield break; }
             yield return PresentResolvedAction(BattleAction.Skill, skillIndex, skipPlayerCinematic: true);
+        }
+
+        private const float SupportReplaceFadeSeconds = .15f;
+
+        /// <summary>
+        /// A buff or shield replaces the caster's previous protective effect. Start that effect's quiet fade-out
+        /// just before the impact marker so it has finished when the new effect is revealed.
+        /// </summary>
+        private void FadeReplacedSupport(BattleSkill skill, bool enemyCaster)
+        {
+            if (_statusPresentation == null || _cinematicPlayer == null || _cinematicPlayer.HasImpacted) return;
+            if (skill.Kind != SkillKind.Buff && skill.Kind != SkillKind.Shield) return;
+            // Begin slightly early so the fade completes ahead of the reveal on a normal frame.
+            if (_cinematicPlayer.SecondsUntilImpact > SupportReplaceFadeSeconds + .03f) return;
+            _statusPresentation.BeginReplacementFade(skill, enemyCaster, SupportReplaceFadeSeconds, ReducedMotion);
         }
 
         private IEnumerator PresentResolvedAction(BattleAction action, int skillIndex = -1, ItemDefinition item = null, bool skipPlayerCinematic = false)
@@ -514,6 +530,7 @@ namespace Aevareth.UI
                 {
                     while (cast.MoveNext())
                     {
+                        FadeReplacedSupport(skill, enemyCaster);
                         if (_cinematicPlayer.HasImpacted)
                         {
                             if (feedbackStart < 0)

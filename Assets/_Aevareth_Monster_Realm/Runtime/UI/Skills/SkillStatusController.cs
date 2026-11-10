@@ -184,6 +184,31 @@ namespace Aevareth.UI
             }
         }
 
+        /// <summary>
+        /// A buff or shield replaces the monster's previous protective effect. Fade that effect out quietly just
+        /// before the activation marker so it is gone, rather than cut, when the new effect is revealed.
+        /// Idempotent per effect; reduced motion keeps the immediate removal.
+        /// </summary>
+        public void BeginReplacementFade(BattleSkill skill, bool enemyCaster, float seconds, bool reducedMotion)
+        {
+            if (reducedMotion || !SkillStatusPresentation.Supports(skill) ||
+                (skill.Kind != SkillKind.Buff && skill.Kind != SkillKind.Shield)) return;
+            int start = enemyCaster ? SlotsPerFighter : 0, slot = skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
+            for (int previous = 0; previous <= (int)StatusKind.Focus; previous++)
+            {
+                if (previous == slot) continue;
+                var view = _views[start + previous];
+                if (view != null && view.gameObject.activeSelf) view.BeginReplaceFade(seconds);
+            }
+        }
+
+        /// <summary>Restores any effect that began a replacement fade when the replacing cast does not resolve.</summary>
+        public void CancelReplacementFade()
+        {
+            for (int i = 0; i < _views.Length; i++)
+                if (_views[i] != null && _views[i].IsReplacing) _views[i].CancelReplaceFade();
+        }
+
         /// <summary>Reveal only this confirmed activation at its marker; other effects await their own presentation.</summary>
         public void PresentActivation(BattleState battle,BattleSkill skill,bool enemyCaster)
         {
@@ -276,6 +301,8 @@ namespace Aevareth.UI
                 view.rectTransform.position = art.rectTransform.position;
                 FitArtwork(view,art);
                 view.Sample(time, reducedMotion, reducedFlash);
+                // A fully faded, replaced effect is removed; the activation marker still performs its own cleanup.
+                if (view.ReplaceFadeFinished) Hide(i);
             }
         }
 

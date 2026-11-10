@@ -83,6 +83,46 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(statuses.PooledCount, Is.LessThanOrEqualTo(14));
         }
 
+        [UnityTest]
+        public IEnumerator ReplacedSupportFadesOutBeforeTheReplacementIsRevealed()
+        {
+            yield return OpenAuthoredSkillBattle("bramblekin", "grass-root-aegis", 40, 0, false, new[] { "grass-grove-focus" });
+            var screen = CurrentBattleScreen(); var battle = screen.State;
+            var statuses = screen.GetComponent<SkillStatusController>();
+            var cinematic = SceneComponent<BattleCinematicPlayer>();
+            Assert.That(cinematic.ReducedMotion, Is.False, "This check covers the full-motion fade.");
+            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grove-focus");
+            int shieldSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-root-aegis");
+            yield return Click(FindButton("BattleMoveButton" + buffSlot)); yield return WaitForBattleAction();
+            var buff = statuses.Find(false, StatusKind.Empower);
+            Assert.That(buff, Is.Not.Null);
+            int hits = battle.GetStatusHits(false, StatusKind.Empower);
+
+            yield return Click(FindButton("BattleMoveButton" + shieldSlot));
+            bool fadeBeganBeforeImpact = false, overlapped = false, buffGoneAtReveal = false;
+            float deadline = Time.realtimeSinceStartup + 30f;
+            while (Time.realtimeSinceStartup < deadline && !FindButton("BattleRetreatButton", false).interactable)
+            {
+                if (buff.IsReplacing && !cinematic.HasImpacted) fadeBeganBeforeImpact = true;
+                bool shieldShown = statuses.Find(false, StatusKind.None) != null;
+                if (shieldShown && buff.gameObject.activeSelf) overlapped = true;
+                if (shieldShown && !buff.gameObject.activeSelf) buffGoneAtReveal = true;
+                yield return null;
+            }
+            yield return WaitForBattleAction();
+            Assert.That(fadeBeganBeforeImpact, Is.True, "The old buff fades during the cast, ahead of the impact marker.");
+            Assert.That(overlapped, Is.False, "The old effect is gone before the shield is revealed; the two are never drawn together.");
+            Assert.That(buffGoneAtReveal, Is.True);
+            Assert.That(statuses.Find(false, StatusKind.Empower), Is.Null);
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Not.Null);
+            Assert.That(statuses.ActiveCount, Is.EqualTo(1));
+            Assert.That(buff.IsReplacing, Is.False, "The pooled view is clean after the replacement.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero, "Combat already replaced the buff; presentation only followed.");
+            Assert.That(hits, Is.GreaterThan(0));
+            yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
+            Assert.That(statuses.ActiveCount, Is.Zero);
+        }
+
         private static void SeedTurnBasedStatusSkills()
         {
             // The starter now begins with a single level-1 move. Give this fixture an

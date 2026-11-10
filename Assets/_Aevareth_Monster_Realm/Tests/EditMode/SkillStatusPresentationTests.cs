@@ -163,6 +163,89 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ReplacementFadeTouchesOnlyTheCastersOtherSupportAndNeverChangesCombat()
+        {
+            var battle = Battle();
+            Assert.That(battle.TryUseSkill(2), Is.True);
+            _view.Synchronize(battle);
+            var buff = _view.Find(false, StatusKind.Empower);
+            int hits = battle.GetStatusHits(false, StatusKind.Empower), turn = battle.TurnNumber, uses = battle.GetSkillUses(2);
+            var shield = battle.Skills[3];
+
+            _view.BeginReplacementFade(shield, true, .15f, false);
+            Assert.That(buff.IsReplacing, Is.False, "The opponent's cast never fades this monster's effect.");
+            _view.BeginReplacementFade(shield, false, .15f, true);
+            Assert.That(buff.IsReplacing, Is.False, "Reduced motion keeps the immediate removal.");
+            _view.BeginReplacementFade(battle.Skills[2], false, .15f, false);
+            Assert.That(buff.IsReplacing, Is.False, "Recasting the same buff refreshes it in place rather than fading it.");
+            _view.BeginReplacementFade(BattleSkills.Find("grass-thornbind"), false, .15f, false);
+            Assert.That(buff.IsReplacing, Is.False, "A debuff never replaces a protective support.");
+
+            _view.BeginReplacementFade(shield, false, .15f, false);
+            Assert.That(buff.IsReplacing, Is.True);
+            Assert.That(buff.HasStatus, Is.True, "The fade is presentation only; counters stay until the activation marker.");
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.SameAs(buff));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(hits));
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn)); Assert.That(battle.GetSkillUses(2), Is.EqualTo(uses));
+        }
+
+        [Test]
+        public void FadedReplacementIsRemovedWhenItFinishesAndAtTheActivationMarkerAndLeavesNothingBehind()
+        {
+            var battle = Battle();
+            Assert.That(battle.TryUseSkill(2), Is.True);
+            _view.Synchronize(battle);
+            var buff = _view.Find(false, StatusKind.Empower);
+            _view.BeginReplacementFade(battle.Skills[3], false, .15f, false);
+            Assert.That(buff.ReplaceFadeFinished, Is.False);
+            // Move the fade's start into the past instead of waiting in real time.
+            typeof(SkillStatusPresentation).GetField("_replaceFadeAt", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(buff, Time.unscaledTime - 1f);
+            Assert.That(buff.ReplaceFadeFinished, Is.True);
+            _view.Sample(1f, false, false);
+            Assert.That(buff.gameObject.activeSelf, Is.False, "A fully faded effect is removed.");
+            Assert.That(buff.IsReplacing, Is.False, "The pooled view is clean for its next use.");
+            Assert.That(_view.ActiveCount, Is.Zero);
+
+            Assert.That(battle.TryUseSkill(3), Is.True);
+            _view.PresentActivation(battle, battle.Skills[3], false);
+            Assert.That(_view.Find(false, StatusKind.None), Is.Not.Null);
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.Null);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+
+            // A fade that has only just begun is cut by the marker, never left half-visible.
+            var again = Battle();
+            Assert.That(again.TryUseSkill(2), Is.True);
+            _view.Synchronize(again);
+            var started = _view.Find(false, StatusKind.Empower);
+            _view.BeginReplacementFade(again.Skills[3], false, .15f, false);
+            Assert.That(again.TryUseSkill(3), Is.True);
+            _view.PresentActivation(again, again.Skills[3], false);
+            Assert.That(started.gameObject.activeSelf, Is.False);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void RejectedReplacementRestoresTheFadingEffect()
+        {
+            var battle = Battle();
+            Assert.That(battle.TryUseSkill(2), Is.True);
+            _view.Synchronize(battle);
+            var buff = _view.Find(false, StatusKind.Empower);
+            _view.BeginReplacementFade(battle.Skills[3], false, .15f, false);
+            typeof(SkillStatusPresentation).GetField("_replaceFadeAt", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(buff, Time.unscaledTime - 1f);
+            _view.Sample(1f, false, false);
+            Assert.That(_view.ActiveCount, Is.Zero, "The fade finished before the replacing cast was rejected.");
+
+            _view.CancelReplacementFade();
+            _view.Synchronize(battle);
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.SameAs(buff), "Combat still holds the buff, so it returns.");
+            Assert.That(buff.IsReplacing, Is.False);
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
+        }
+
+        [Test]
         public void ShieldShowsAbsorbableHpAndHitsThenClearsOnBreakOrExpiry()
         {
             BattleState battle = Battle(); battle.TryUseSkill(3); _view.Synchronize(battle);

@@ -97,6 +97,8 @@ namespace Aevareth.UI
 
         public void SetStatus(int turns, int shieldHp, int badgeIndex, int badgeCount, float radius, bool hitBased = false)
         {
+            // Combat says this effect is still active, so any earlier replacement fade no longer applies.
+            if (IsReplacing) CancelReplaceFade();
             _turns = Mathf.Max(0, turns); _shieldHp = _shield ? Mathf.Max(0, shieldHp) : 0;
             _hitBased = hitBased;
             _radius = Mathf.Clamp(radius, 80f, 180f);
@@ -145,16 +147,38 @@ namespace Aevareth.UI
             }
         }
 
+        private float _replaceFadeAt = float.NegativeInfinity, _replaceFadeSeconds;
+        /// <summary>True while another support is replacing this effect with a short, silent fade-out.</summary>
+        public bool IsReplacing => _replaceFadeAt > float.NegativeInfinity;
+        public bool ReplaceFadeFinished => IsReplacing && Time.unscaledTime - _replaceFadeAt >= _replaceFadeSeconds;
+
+        /// <summary>Starts the quiet fade that precedes a replacement. Counters and combat state are untouched.</summary>
+        public void BeginReplaceFade(float seconds)
+        {
+            if (IsReplacing || !gameObject.activeSelf || !HasStatus) return;
+            _replaceFadeAt = Time.unscaledTime; _replaceFadeSeconds = Mathf.Max(.01f, seconds);
+        }
+
+        /// <summary>Returns the effect to full opacity, for example when the replacing cast is rejected.</summary>
+        public void CancelReplaceFade()
+        {
+            _replaceFadeAt = float.NegativeInfinity;
+            if (_artwork != null) _artwork.SetFade(1f);
+            if (_aura != null) _aura.SetFade(1f);
+        }
+
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
         {
-            if(_artwork!=null)_artwork.Sample(time,reducedMotion,reducedFlash);
-            if (_aura != null) _aura.Sample(time,reducedMotion,reducedFlash);
+            float fade = IsReplacing ? 1f - Mathf.Clamp01((Time.unscaledTime - _replaceFadeAt) / _replaceFadeSeconds) : 1f;
+            if(_artwork!=null){_artwork.SetFade(fade);_artwork.Sample(time,reducedMotion,reducedFlash);}
+            if (_aura != null) { _aura.SetFade(fade); _aura.Sample(time,reducedMotion,reducedFlash); }
             if (_phase == 0f && _quiet == reducedFlash) return;
             _phase = 0f; _quiet = reducedFlash; SetVerticesDirty();
         }
 
         public void ClearStatus()
         {
+            _replaceFadeAt = float.NegativeInfinity;
             if(_artwork!=null)_artwork.Stop();
             if (_aura != null) _aura.Stop();
             _turns = _shieldHp = 0; _phase = 0; _hitBased = false; _lastHitTime = float.NegativeInfinity;

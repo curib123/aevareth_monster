@@ -49,6 +49,9 @@ namespace Aevareth.UI
         private Vector2 _reactionOrigin;
         public int VisibleLoops { get { int n=0; foreach(var t in Loops) if(t.Image!=null && t.Image.enabled)n++; return n; } }
         public bool IsExiting => _exiting;
+        private float _fade = 1f;
+        /// <summary>Quiet presentation-only opacity multiplier used while another support replaces this effect.</summary>
+        public void SetFade(float fade) => _fade = Mathf.Clamp01(fade);
 
         public void SetCounter(int hits) { if(hits>_hits)_hitAt=float.NegativeInfinity; _hits=hits; _exiting=false; }
         public void Fit(float height, bool enemy = false, float visibleTop = 0f)
@@ -133,7 +136,7 @@ namespace Aevareth.UI
                     (1f+(reducedMotion?0f:t.ScalePulse*Mathf.Sin((time+t.Phase)*2f*Mathf.PI/Mathf.Max(.1f,t.CycleSeconds))));
                 float shimmer=reducedMotion?0f:Mathf.Sin((time+t.Phase)*2f*Mathf.PI/Mathf.Max(.1f,t.CycleSeconds));
                 var tint=t.Image.color;
-                tint.a=Mathf.Clamp01(t.Opacity*(1f-t.OpacityPulse*.5f+shimmer*t.OpacityPulse*.5f))*(reducedFlash?.5f:1);
+                tint.a=Mathf.Clamp01(t.Opacity*(1f-t.OpacityPulse*.5f+shimmer*t.OpacityPulse*.5f))*(reducedFlash?.5f:1)*_fade;
                 t.Image.color=tint;
             }
             if(Reaction!=null)
@@ -159,7 +162,7 @@ namespace Aevareth.UI
                         Reaction.rectTransform.sizeDelta=size;
                     }
                     Reaction.rectTransform.anchoredPosition=new Vector2(position.x*_direction,position.y);
-                    var tint=Reaction.color; tint.a=(1-u)*(reducedFlash?.5f:1); Reaction.color=tint;
+                    var tint=Reaction.color; tint.a=(1-u)*(reducedFlash?.5f:1)*_fade; Reaction.color=tint;
                 }
             }
             if(_exiting && !reacting) { Stop(); gameObject.SetActive(false); }
@@ -171,7 +174,7 @@ namespace Aevareth.UI
         }
         public void Stop()
         {
-            _hits=0; _exiting=false; _hitAt=float.NegativeInfinity;
+            _hits=0; _exiting=false; _hitAt=float.NegativeInfinity; _fade=1f;
             foreach(var t in Loops)if(t.Image!=null)t.Image.enabled=false;
             if(Reaction!=null)Reaction.enabled=false;
             if(Voice!=null)Voice.Stop();
