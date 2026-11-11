@@ -11981,7 +11981,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PrismMotes
   _system: {fileID: 570520268}
   _maxPerCall: 18
-  _sizeRange: {x: 9, y: 20}
+  _sizeRange: {x: 26, y: 52}
 --- !u!199 &570520267
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -12035,7 +12035,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.1
+  m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -12073,7 +12073,7 @@ ParticleSystem:
   lengthInSec: 5
   simulationSpeed: 1
   stopAction: 0
-  cullingMode: 0
+  cullingMode: 3
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
@@ -12316,7 +12316,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 14
+      scalar: 40
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -13018,15 +13018,15 @@ ParticleSystem:
           time: 0
           value: 1
           inSlope: 0
-          outSlope: -0.65
+          outSlope: -0.6
           tangentMode: 0
           weightedMode: 0
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
           time: 1
-          value: 0.35
-          inSlope: -0.65
+          value: 0.4
+          inSlope: -0.6
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
@@ -13338,8 +13338,8 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
-        key1: {r: 1, g: 1, b: 1, a: 0.9}
-        key2: {r: 0, g: 0, b: 0, a: 0.8}
+        key1: {r: 1, g: 1, b: 1, a: 1}
+        key2: {r: 0, g: 0, b: 0, a: 0.85}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -13354,7 +13354,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 9175
+        atime1: 7864
         atime2: 45875
         atime3: 65535
         atime4: 0
@@ -26479,7 +26479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PrismMotes
   _system: {fileID: 1262115503}
   _maxPerCall: 18
-  _sizeRange: {x: 9, y: 20}
+  _sizeRange: {x: 26, y: 52}
 --- !u!199 &1262115502
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -26533,7 +26533,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.1
+  m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -26571,7 +26571,7 @@ ParticleSystem:
   lengthInSec: 5
   simulationSpeed: 1
   stopAction: 0
-  cullingMode: 0
+  cullingMode: 3
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
@@ -26814,7 +26814,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 14
+      scalar: 40
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -27516,15 +27516,15 @@ ParticleSystem:
           time: 0
           value: 1
           inSlope: 0
-          outSlope: -0.65
+          outSlope: -0.6
           tangentMode: 0
           weightedMode: 0
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
           time: 1
-          value: 0.35
-          inSlope: -0.65
+          value: 0.4
+          inSlope: -0.6
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
@@ -27836,8 +27836,8 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
-        key1: {r: 1, g: 1, b: 1, a: 0.9}
-        key2: {r: 0, g: 0, b: 0, a: 0.8}
+        key1: {r: 1, g: 1, b: 1, a: 1}
+        key2: {r: 0, g: 0, b: 0, a: 0.85}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -27852,7 +27852,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 9175
+        atime1: 7864
         atime2: 45875
         atime3: 65535
         atime4: 0
@@ -34283,7 +34283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PrismMotes
   _system: {fileID: 1474887039}
   _maxPerCall: 18
-  _sizeRange: {x: 9, y: 20}
+  _sizeRange: {x: 26, y: 52}
 --- !u!199 &1474887038
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -34337,7 +34337,7 @@ ParticleSystemRenderer:
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
-  m_MaxParticleSize: 0.1
+  m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
@@ -34375,7 +34375,7 @@ ParticleSystem:
   lengthInSec: 5
   simulationSpeed: 1
   stopAction: 0
-  cullingMode: 0
+  cullingMode: 3
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
@@ -34618,7 +34618,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 14
+      scalar: 40
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -35320,15 +35320,15 @@ ParticleSystem:
           time: 0
           value: 1
           inSlope: 0
-          outSlope: -0.65
+          outSlope: -0.6
           tangentMode: 0
           weightedMode: 0
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
           time: 1
-          value: 0.35
-          inSlope: -0.65
+          value: 0.4
+          inSlope: -0.6
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
@@ -35640,8 +35640,8 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
-        key1: {r: 1, g: 1, b: 1, a: 0.9}
-        key2: {r: 0, g: 0, b: 0, a: 0.8}
+        key1: {r: 1, g: 1, b: 1, a: 1}
+        key2: {r: 0, g: 0, b: 0, a: 0.85}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -35656,7 +35656,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 9175
+        atime1: 7864
         atime2: 45875
         atime3: 65535
         atime4: 0
