@@ -17,12 +17,16 @@ namespace Aevareth.UI
         [SerializeField, Min(.05f)] private float _throwSeconds = .45f, _openSeconds = .18f, _revealSeconds = .42f;
         [SerializeField, Min(0f)] private float _arcHeight = 200f;
         [SerializeField, Min(16f)] private float _prismSize = 140f;
+        [Header("Audio events (NonSkillSfxCatalog ids), fired at the phase boundaries")]
+        [SerializeField] private string _throwCue = PrismCues.Throw, _openCue = PrismCues.Open,
+            _materializeCue = PrismCues.SummonMaterialize, _completeCue = PrismCues.SummonComplete;
         private Color _monsterColor;
         private Vector3 _monsterScale;
         private Vector2 _monsterPosition, _target, _start;
         private float _shadowAlpha;
         private bool _prepared, _reducedMotion, _reducedFlash;
         private Color _elementColor;
+        private MapElement _element;
         public bool IsPlaying { get; private set; }
         public float Duration => _throwSeconds + _openSeconds + _revealSeconds;
 
@@ -42,15 +46,23 @@ namespace Aevareth.UI
             Begin(element, reducedMotion, reducedFlash);
             IsPlaying = true;
             float elapsed = 0f, duration = reducedMotion ? .18f : Duration;
+            bool threw = false, opened = false, materializing = false;
             try
             {
                 while (elapsed < duration)
                 {
+                    float time = elapsed / duration * Duration;
+                    if (!reducedMotion && !threw) { AevarethUiRuntime.PlayCue(_throwCue); threw = true; }
+                    if (!reducedMotion && !opened && time >= _throwSeconds)
+                    { AevarethUiRuntime.PlayCue(_openCue); AevarethUiRuntime.PlayCue(PrismCues.Element(_element)); opened = true; }
+                    if (!materializing && (reducedMotion || time >= _throwSeconds + _openSeconds))
+                    { AevarethUiRuntime.PlayCue(_materializeCue); materializing = true; }
                     Sample(elapsed / duration);
                     elapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
                 Sample(1f);
+                AevarethUiRuntime.PlayCue(_completeCue);
             }
             finally { Cancel(); }
         }
@@ -67,6 +79,7 @@ namespace Aevareth.UI
             HideMonster();
             if (_monster == null || _prism == null) return;
             _reducedMotion = reducedMotion; _reducedFlash = reducedFlash;
+            _element = element;
             _elementColor = MapElementGraphic.ElementColor(element);
             Sprite icon = CommerceCatalog.Load()?.PrismFor(element)?.Icon;
             foreach (Image image in new[] { _closed, _upper, _lower })

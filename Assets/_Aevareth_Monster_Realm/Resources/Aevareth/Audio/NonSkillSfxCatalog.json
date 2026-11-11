@@ -286,6 +286,188 @@
       "ui": true,
       "priority": 2,
       "gain": 0.6
+    },
+    {
+      "id": "sfx_prism_throw",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_throw",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_open",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_open",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_absorb",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_absorb",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_close",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_close",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_land",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_land",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_shake_1",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_shake_1",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_shake_2",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_shake_2",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_shake_3",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_shake_3",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_capture_success",
+      "resource": "Aevareth/Audio/Sfx/sfx_capture_success",
+      "ui": false,
+      "priority": 2,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_capture_failure",
+      "resource": "Aevareth/Audio/Sfx/sfx_capture_failure",
+      "ui": false,
+      "priority": 2,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_prism_element_grass",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_grass",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_water",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_water",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_fire",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_fire",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_air",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_air",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_electric",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_electric",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_ice",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_ice",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_light",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_light",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_dark",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_dark",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_poison",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_poison",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_psychic",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_psychic",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_summon_materialize",
+      "resource": "Aevareth/Audio/Sfx/sfx_summon_materialize",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_summon_complete",
+      "resource": "Aevareth/Audio/Sfx/sfx_summon_complete",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.8
+    },
+    {
+      "id": "sfx_sleep_start",
+      "resource": "Aevareth/Audio/Sfx/sfx_sleep_start",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_sleep_pulse",
+      "resource": "Aevareth/Audio/Sfx/sfx_sleep_pulse",
+      "ui": false,
+      "priority": 0,
+      "gain": 0.4
+    },
+    {
+      "id": "sfx_sleep_recovered",
+      "resource": "Aevareth/Audio/Sfx/sfx_sleep_recovered",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_wake",
+      "resource": "Aevareth/Audio/Sfx/sfx_wake",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.5
     }
   ]
 }

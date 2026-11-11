@@ -28,6 +28,7 @@ namespace Aevareth.UI
         private MonsterDefinition _active;
         private float _nextRefresh;
         private bool _heroSleeping;
+        private readonly SleepPresentation _heroSleep = new SleepPresentation();
         private Canvas _canvas;
         private Vector2 _lastSize, _lastDisplay;
         private Rect _lastSafe;
@@ -76,6 +77,7 @@ namespace Aevareth.UI
         private void OnDisable()
         {
             Unbind();
+            if (_hero != null) { var restored = _hero.color; restored.a = 1f; _hero.color = restored; }
             if (_heroSleepZzz != null) _heroSleepZzz.rectTransform.anchoredPosition = _heroZzzPosition;
         }
         private void Bind()
@@ -134,19 +136,23 @@ namespace Aevareth.UI
             if (!Application.isPlaying) return;
             if (_world != null && Time.unscaledTime >= _nextRefresh)
             { _nextRefresh = Time.unscaledTime + .5f; RefreshParty(_world, _active); }
+            // Falling asleep and waking ease over half a second; the front/back artwork swaps at the midpoint, inside the fade.
+            if (_heroSleep.Tick(Time.unscaledDeltaTime, AevarethUiPreferences.ReducedMotion) && _world != null) RefreshParty(_world, _active);
+            float blend = _heroSleep.Blend;
             if (_hero != null && !_isSanctuary)
             {
-                float breath = MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.5f/(2f*Mathf.PI), _heroSleeping ? .012f : .004f, 0f, AevarethUiPreferences.ReducedMotion).y - 1f;
-                _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, (_heroSleeping ? .94f : 1f) + breath, 1f);
-                _hero.rectTransform.localRotation = Quaternion.Euler(0, 0, _heroSleeping ? -7f : 0);
+                float breath = MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.5f/(2f*Mathf.PI), Mathf.Lerp(.004f, .012f, blend), 0f, AevarethUiPreferences.ReducedMotion).y - 1f;
+                _hero.rectTransform.localScale = new Vector3(1f - breath * .2f, Mathf.Lerp(1f, .94f, blend) + breath, 1f);
+                _hero.rectTransform.localRotation = Quaternion.Euler(0, 0, -7f * blend);
+                var heroColor = _hero.color; heroColor.a = _heroSleep.SpriteAlpha; _hero.color = heroColor;
             }
-            if (_heroSleepZzz != null && _heroSleeping && !_isSanctuary)
+            if (_heroSleepZzz != null && blend > .01f && !_isSanctuary)
             {
                 bool reduced = AevarethUiPreferences.ReducedMotion;
                 float phase = reduced ? .3f : Mathf.Repeat(Time.unscaledTime * .23f, 1f);
                 _heroSleepZzz.rectTransform.anchoredPosition = _heroZzzPosition + new Vector2(phase * 10f, phase * 25f);
                 Color color = _heroSleepZzz.color;
-                color.a = reduced ? .8f : .7f + .25f * Mathf.Sin(phase * Mathf.PI);
+                color.a = (reduced ? .8f : .7f + .25f * Mathf.Sin(phase * Mathf.PI)) * blend;
                 _heroSleepZzz.color = color;
             }
             if (_isSanctuary && allowed && _inputRestoredFrame != Time.frameCount && EventSystem.current?.currentInputModule is InputSystemUIInputModule input &&
@@ -158,11 +164,15 @@ namespace Aevareth.UI
             if (world == null) return;
             _world = world; _active = active;
             _heroSleeping = active != null && world.IsMonsterSleeping(active);
-            if (_heroSleepZzz != null) _heroSleepZzz.enabled = _heroSleeping;
+            if (active != null)
+                _heroSleep.Observe(active.Id, _heroSleeping, world.Progress.GetMonsterHp(active), world.Progress.GetMonsterStats(active).MaxHp,
+                    Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled && Application.isPlaying);
+            else _heroSleep.Forget();
+            if (_heroSleepZzz != null) _heroSleepZzz.enabled = _heroSleeping || _heroSleep.Blend > .01f;
             if (_hero != null && active != null)
             {
                 int level = world.Progress.GetMonsterLevel(active.Id);
-                _hero.sprite = _heroSleeping ? active.GetBackForLevel(level) : active.GetFrontForLevel(level);
+                _hero.sprite = _heroSleep.VisualSleeping ? active.GetBackForLevel(level) : active.GetFrontForLevel(level);
                 _hero.enabled = _hero.sprite != null;
             }
             if (_coins != null) _coins.text = world != null ? world.Progress.Coins.ToString() : "0";

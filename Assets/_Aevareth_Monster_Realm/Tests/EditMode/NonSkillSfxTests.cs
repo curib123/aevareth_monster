@@ -159,7 +159,7 @@ namespace Aevareth.Tests.EditMode
             var json = Resources.Load<TextAsset>(NonSkillSfxPlayer.CatalogResource);
             Assert.That(json, Is.Not.Null);
             var catalog = JsonUtility.FromJson<NonSkillSfxCatalog>(json.text);
-            Assert.That(catalog.cues.Length, Is.EqualTo(41));
+            Assert.That(catalog.cues.Length, Is.EqualTo(67));
             Assert.That(catalog.cues.Select(cue=>cue.id).Distinct().Count(), Is.EqualTo(catalog.cues.Length));
             foreach (var cue in catalog.cues)
             {

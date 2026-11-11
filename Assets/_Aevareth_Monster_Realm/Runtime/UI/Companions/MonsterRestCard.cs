@@ -25,6 +25,7 @@ namespace Aevareth.UI
         private Vector2 _zzzPosition;
         private float _nextRefresh, _fillTarget;
         private bool _sleeping, _selected;
+        private readonly SleepPresentation _sleep = new SleepPresentation();
         private int _shownPanelLevel = -1;
         private string _shownPanelCondition;
         public MonsterDefinition Monster => _monster;
@@ -55,6 +56,7 @@ namespace Aevareth.UI
             int hp = _session.Progress.GetMonsterHp(_monster), maximum = _session.Progress.GetMonsterStats(_monster).MaxHp;
             bool inBattle = _session.IsMonsterInBattle(_monster.Id);
             _sleeping = _session.IsMonsterSleeping(_monster);
+            _sleep.Observe(_monster.Id, _sleeping, hp, maximum, Time.unscaledTime, AevarethUiPreferences.ReducedMotion, isActiveAndEnabled);
             if (_name != null) _name.text = _monster.DisplayName + "  ·  Lv. " + level;
             if (_hp != null) _hp.text = "HP " + hp + " / " + maximum;
             string condition = inBattle ? "In battle" : _sleeping ? "Sleeping · Recovering" : hp <= 0 ? "Fainted" : "Ready";
@@ -74,14 +76,14 @@ namespace Aevareth.UI
                     _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + condition);
                     _shownPanelLevel = level; _shownPanelCondition = condition;
                 }
-                _portrait.sprite = _sleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
+                _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
                 _portrait.enabled = _portrait.sprite != null;
                 // Health layout fits the actual front/back sprite, after the sleep-facing swap.
                 _panel.SetHealth(hp, maximum, eta);
             }
             else
             {
-                _portrait.sprite = _sleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
+                _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
                 _portrait.enabled = _portrait.sprite != null;
                 MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, new Rect(0, 0, 1, 1),
                     _portraitSlot.Resolve(_portrait.rectTransform), MonsterSizeContext.Card);
@@ -89,8 +91,8 @@ namespace Aevareth.UI
             // Sizing owns sizeDelta; motion always starts from the authored transform, never a previous breath.
             _portrait.rectTransform.localScale = _baseScale;
             _fillTarget = maximum > 0 ? (float)hp / maximum : 0;
-            _zzz.enabled = _sleeping;
-            if (_glow != null) { _glow.enabled = _sleeping && hp > 0; _glow.rectTransform.anchorMax = new Vector2(_fillTarget, 1f); }
+            _zzz.enabled = _sleeping || _sleep.Blend > .01f;
+            if (_glow != null) { _glow.enabled = (_sleeping || _sleep.Blend > .01f) && hp > 0; _glow.rectTransform.anchorMax = new Vector2(_fillTarget, 1f); }
         }
         private void LateUpdate()
         {
@@ -98,16 +100,26 @@ namespace Aevareth.UI
             if (Time.unscaledTime >= _nextRefresh) { _nextRefresh = Time.unscaledTime + .25f; Refresh(); }
             bool reduced = AevarethUiPreferences.ReducedMotion;
             float time = Time.unscaledTime;
-            float breath = MonsterIdleMotion.SampleScale(time,(_sleeping ? 1.8f : 1.4f)/(2f*Mathf.PI),_sleeping ? .025f : .008f,0f,reduced).y-1f;
-            _portrait.rectTransform.localRotation = _baseRotation * Quaternion.Euler(0, 0, _sleeping ? -9f : 0f);
+            // Falling asleep and waking ease over half a second; the front/back artwork swaps at the midpoint, hidden inside the fade.
+            if (_sleep.Tick(Time.unscaledDeltaTime, reduced)) Refresh();
+            float blend = _sleep.Blend;
+            float breath = MonsterIdleMotion.SampleScale(time,Mathf.Lerp(1.4f,1.8f,blend)/(2f*Mathf.PI),Mathf.Lerp(.008f,.025f,blend),0f,reduced).y-1f;
+            _portrait.rectTransform.localRotation = _baseRotation * Quaternion.Euler(0, 0, -9f * blend);
             _portrait.rectTransform.localScale = Vector3.Scale(_baseScale,
-                new Vector3(1f - breath * .35f, (_sleeping ? .90f : 1f) + breath, 1f));
+                new Vector3(1f - breath * .35f, Mathf.Lerp(1f, .90f, blend) + breath, 1f));
+            var portraitColor = _portrait.color; portraitColor.a = _sleep.SpriteAlpha; _portrait.color = portraitColor;
             if (_hpFill != null) _hpFill.fillAmount = reduced ? _fillTarget : Mathf.Lerp(_hpFill.fillAmount, _fillTarget, 1f - Mathf.Exp(-Time.unscaledDeltaTime * 7f));
-            if (!_sleeping) return;
+            float flash = _sleep.Flash(time);
+            if (_glow != null && _glow.enabled)
+            {
+                Color glow = _glow.color;
+                glow.a = (reduced ? .15f : .12f + (Mathf.Sin(time * 2.5f) + 1f) * .07f) * blend + (reduced ? 0f : flash * .45f);
+                _glow.color = glow;
+            }
+            if (blend <= .01f) return;
             float drift = reduced ? .3f : Mathf.Repeat(time * .23f, 1f);
             _zzz.rectTransform.anchoredPosition = _zzzPosition + new Vector2(drift * 10f, drift * 35f);
-            Color z = _zzz.color; z.a = reduced ? .7f : Mathf.Sin(drift * Mathf.PI) * .9f; _zzz.color = z;
-            if (_glow != null) { Color glow = _glow.color; glow.a = reduced ? .15f : .12f + (Mathf.Sin(time * 2.5f) + 1f) * .07f; _glow.color = glow; }
+            Color z = _zzz.color; z.a = (reduced ? .7f : Mathf.Sin(drift * Mathf.PI) * .9f) * blend; _zzz.color = z;
         }
         private void OnDisable()
         {
@@ -115,6 +127,7 @@ namespace Aevareth.UI
             if (_session == null || _portrait == null) return;
             _portrait.rectTransform.localScale = _baseScale;
             _portrait.rectTransform.localRotation = _baseRotation;
+            var restored = _portrait.color; restored.a = 1f; _portrait.color = restored;
             _zzz.rectTransform.anchoredPosition = _zzzPosition;
         }
     }
