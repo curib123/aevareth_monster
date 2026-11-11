@@ -30,8 +30,8 @@ namespace Aevareth.Editor
             // The three crowns spread across the screen and floated high above the head: compact, tight to the monster.
             ["grass-grove-focus"] = new Scale(.8f, .5f),
             ["grass-root-aegis"] = new Scale(1f, .8f),
-            // A tiny vine mark on the opponent; make the debuff clearly readable.
-            ["grass-thornbind"] = new Scale(1f, 1.4f),
+            // Already a compact overhead mark at the 180 px baseline cap; it stays at its authored size.
+            ["grass-thornbind"] = new Scale(1f, 1f),
             // Sonic boom, ring and slash covered most of the opponent body at contact.
             ["air-skyfang-blitz"] = new Scale(.85f),
             ["psychic-orbitfall-breaker"] = new Scale(.85f),

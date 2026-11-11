@@ -2584,7 +2584,7 @@ MonoBehaviour:
   ExitCue: {fileID: 8300000, guid: b4a86e3b6458dcc419f686b9cffc033b, type: 3}
   Volume: 0.35
   ReferenceHeight: 400
-  EffectScale: 1.4
+  EffectScale: 1
   FollowMonsterHead: 0
   HeadGap: 12
   TransparentTopMargin: 0.3
