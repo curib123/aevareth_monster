@@ -158,14 +158,14 @@ def block():
 
 
 def recovery():
-    d = .8
+    d = .42
     t = tt(d)
-    fade = expdec(t, .22)
-    hum = low(np.sin(2 * np.pi * 90 * t) * .5 + np.sin(2 * np.pi * 180 * t) * .25, 700) * fade * attack(t, .03)
+    fade = expdec(t, .11)
+    hum = low(np.sin(2 * np.pi * 90 * t) * .5 + np.sin(2 * np.pi * 180 * t) * .25, 700) * fade * attack(t, .02)
     drain = sweep(t, 1600, 160) * fade * .22
-    static = band(noise(len(t)), 2400, 8500) * expdec(t, .12) * .12
-    last = crackles(d, 16, 2000, 8000, .5, spread=.7, curve=1.0) * fade
-    return finish(verb(hum + drain + static + last, .2), rms_db=-17, fade_out=.2)
+    static = band(noise(len(t)), 2400, 8500) * expdec(t, .07) * .12
+    last = crackles(d, 9, 2000, 8000, .5, spread=.7, curve=1.0) * fade
+    return finish(verb(hum + drain + static + last, .2), rms_db=-17, fade_out=.14)
 
 
 if __name__ == "__main__":
