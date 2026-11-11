@@ -32,6 +32,21 @@ namespace Aevareth.Tests.PlayMode
 #endif
         }
 
+        /// <summary>Opt-in evidence (AEVARETH_SKILL_RUNTIME_CAPTURE_DIR, graphics): renders the live Battle camera, including UI, particles and the Prism.</summary>
+        private static void CapturePrismFrame(string name)
+        {
+            string directory=Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
+            if(string.IsNullOrWhiteSpace(directory)||SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
+            directory=Path.GetFullPath(directory);
+            if(directory.StartsWith(Path.GetFullPath(Application.dataPath),StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Evidence must stay outside Assets.");
+            Directory.CreateDirectory(directory);
+            var camera=CurrentBattleScreen().GetComponent<Canvas>().rootCanvas.worldCamera;
+            var target=new RenderTexture(540,960,24);var image=new Texture2D(540,960,TextureFormat.RGBA32,false);
+            var original=camera.targetTexture;var active=RenderTexture.active;
+            try{target.Create();CaptureBattleParticles(camera,target,image);File.WriteAllBytes(Path.Combine(directory,name+".png"),image.EncodeToPNG());}
+            finally{camera.targetTexture=original;RenderTexture.active=active;UnityEngine.Object.Destroy(image);target.Release();UnityEngine.Object.Destroy(target);}
+        }
+
         private IEnumerator OpenAndSelectPrism(ItemDefinition prism)
         {
             yield return Click(FindButton("BattleItemsButton"));
@@ -126,9 +141,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindImage("Battle Item Effect").sprite,Is.SameAs(prism.Icon),
                 "The thrown sprite must be the selected element, even when it differs from the monster.");
             Assert.That(FindText("BattleMessage").text,Is.Not.EqualTo(state.LastMessage));
-            yield return new WaitForSecondsRealtime(2f);
+            yield return new WaitForSecondsRealtime(.3f);CapturePrismFrame("failure-1-throw");
+            yield return new WaitForSecondsRealtime(.35f);CapturePrismFrame("failure-2-open");
+            yield return new WaitForSecondsRealtime(.35f);CapturePrismFrame("failure-3-absorb");
+            yield return new WaitForSecondsRealtime(.9f);CapturePrismFrame("failure-4-land");
+            yield return new WaitForSecondsRealtime(.1f);
             Assert.That(FindImage("Enemy Front Art").color.a,Is.LessThan(.1f));
             Assert.That(FindImage("Battle Item Effect").gameObject.activeInHierarchy,Is.True);
+            yield return new WaitForSecondsRealtime(3.1f);CapturePrismFrame("failure-5-shake");
+            yield return new WaitForSecondsRealtime(.9f);CapturePrismFrame("failure-6-release");
             yield return WaitForBattleAction();
             Assert.That(FindImage("Enemy Front Art").color.a,Is.EqualTo(1f).Within(.01f));
             Assert.That(FindImage("Battle Item Effect").gameObject.activeInHierarchy,Is.False);
