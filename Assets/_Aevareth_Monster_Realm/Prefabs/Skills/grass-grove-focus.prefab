@@ -19894,6 +19894,8 @@ MonoBehaviour:
   Director: {fileID: 0}
   CameraRig: {fileID: 0}
   CameraReferenceSize: 960
+  EffectScale: 0.8
+  CasterAnimatesAfterContact: 0
   CasterLift:
     serializedVersion: 2
     m_Curve:
@@ -20095,6 +20097,30 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.8391304
       value: 1.01
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  CasterOpacity:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -22070,8 +22096,10 @@ MonoBehaviour:
   ExitCue: {fileID: 8300000, guid: 0021d12fa21e9ed40b0a8c471f2564ef, type: 3}
   Volume: 0.35
   ReferenceHeight: 400
+  EffectScale: 0.5
   FollowMonsterHead: 0
   HeadGap: 12
+  TransparentTopMargin: 0.3
 --- !u!82 &2052116052849512795
 AudioSource:
   m_ObjectHideFlags: 0
