@@ -146,6 +146,7 @@ namespace Aevareth.UI
                 _hero.rectTransform.localRotation = Quaternion.Euler(0, 0, -7f * blend);
                 var heroColor = _hero.color; heroColor.a = _heroSleep.SpriteAlpha; _hero.color = heroColor;
             }
+            if (_heroSleepZzz != null && !_heroSleeping && blend <= .01f && _heroSleepZzz.enabled) _heroSleepZzz.enabled = false;
             if (_heroSleepZzz != null && blend > .01f && !_isSanctuary)
             {
                 bool reduced = AevarethUiPreferences.ReducedMotion;

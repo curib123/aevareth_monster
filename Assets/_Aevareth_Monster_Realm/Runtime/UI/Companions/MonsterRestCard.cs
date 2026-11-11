@@ -116,7 +116,7 @@ namespace Aevareth.UI
                 glow.a = (reduced ? .15f : .12f + (Mathf.Sin(time * 2.5f) + 1f) * .07f) * blend + (reduced ? 0f : flash * .45f);
                 _glow.color = glow;
             }
-            if (blend <= .01f) return;
+            if (blend <= .01f) { if (!_sleeping && _zzz.enabled) _zzz.enabled = false; return; }
             float drift = reduced ? .3f : Mathf.Repeat(time * .23f, 1f);
             _zzz.rectTransform.anchoredPosition = _zzzPosition + new Vector2(drift * 10f, drift * 35f);
             Color z = _zzz.color; z.a = (reduced ? .7f : Mathf.Sin(drift * Mathf.PI) * .9f) * blend; _zzz.color = z;
