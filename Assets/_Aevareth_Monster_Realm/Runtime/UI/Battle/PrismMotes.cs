@@ -13,7 +13,7 @@ namespace Aevareth.UI
         [SerializeField] private ParticleSystem _system;
         [Tooltip("Particles emitted by one call at most; the system's own Max Particles is the hard budget.")]
         [SerializeField, Min(1)] private int _maxPerCall = 18;
-        [SerializeField] private Vector2 _sizeRange = new Vector2(9f, 20f);
+        [SerializeField] private Vector2 _sizeRange = new Vector2(26f, 52f);
 
         public bool IsConfigured => _system != null;
         public int LiveCount => _system != null ? _system.particleCount : 0;

@@ -53,29 +53,38 @@ namespace Aevareth.Editor
         private static PrismMotes Ensure(Transform parent, string name, Material material)
         {
             var existing = parent.Find(name);
-            if (existing != null && existing.GetComponent<PrismMotes>() != null) return existing.GetComponent<PrismMotes>();
-            var go = new GameObject(name) { layer = parent.gameObject.layer };
-            go.transform.SetParent(parent, false);
-            var system = go.AddComponent<ParticleSystem>();
-            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            GameObject go;
+            if (existing != null && existing.GetComponent<PrismMotes>() != null) go = existing.gameObject;
+            else
+            {
+                go = new GameObject(name) { layer = parent.gameObject.layer };
+                go.transform.SetParent(parent, false);
+                go.AddComponent<ParticleSystem>().Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                go.AddComponent<PrismMotes>();
+            }
+            // Configured on every run, so the authored look can be refined without duplicating anything.
+            var system = go.GetComponent<ParticleSystem>();
             var main = system.main;
             main.playOnAwake = true; main.loop = true; main.duration = 5f; main.startSpeed = 0f; main.startLifetime = .5f;
-            main.startSize = 14f; main.maxParticles = 64; main.simulationSpace = ParticleSystemSimulationSpace.Local;
-            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            main.startSize = 40f; main.maxParticles = 64; main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy; main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
             var emission = system.emission; emission.enabled = false;
             var shape = system.shape; shape.enabled = false;
             var color = system.colorOverLifetime; color.enabled = true;
             var gradient = new Gradient();
             gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(.9f, .14f), new GradientAlphaKey(.8f, .7f), new GradientAlphaKey(0f, 1f) });
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, .12f), new GradientAlphaKey(.85f, .7f), new GradientAlphaKey(0f, 1f) });
             color.color = gradient;
             var size = system.sizeOverLifetime; size.enabled = true;
-            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, .35f));
+            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, .4f));
             var noise = system.noise; noise.enabled = true; noise.strength = .25f; noise.frequency = .6f; noise.quality = ParticleSystemNoiseQuality.Low;
             var renderer = go.GetComponent<ParticleSystemRenderer>();
-            renderer.sharedMaterial = material; renderer.sortingOrder = 1002; renderer.maxParticleSize = .1f;
-            var motes = go.AddComponent<PrismMotes>();
-            var link = new SerializedObject(motes); link.FindProperty("_system").objectReferenceValue = system; link.ApplyModifiedPropertiesWithoutUndo();
+            renderer.sharedMaterial = material; renderer.sortingOrder = 1002; renderer.maxParticleSize = .5f;
+            var motes = go.GetComponent<PrismMotes>();
+            var link = new SerializedObject(motes);
+            link.FindProperty("_system").objectReferenceValue = system;
+            link.FindProperty("_sizeRange").vector2Value = new Vector2(26f, 52f);
+            link.ApplyModifiedPropertiesWithoutUndo();
             return motes;
         }
     }
