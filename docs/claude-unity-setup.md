@@ -1,0 +1,105 @@
+# Claude Code + Unity MCP + Playwright setup
+
+Verified 2026-11-11 on Windows 11, Unity 6000.5.6f1, Claude Code 2.1.322 (VS Code extension). Branch `setup/claude-unity-mcp-integrations`.
+No game assets, scenes, prefabs, scripts, gameplay or visuals were changed; the only project changes are the package entries in
+`Packages/manifest.json` and `Packages/packages-lock.json` and the helper scripts in `tools/unity/`.
+
+## Status
+
+| Integration | Status | Evidence |
+| --- | --- | --- |
+| Unity MCP (CoplayDev MCP for Unity 10.3.0) | CONNECTED | 48 tools listed; live Editor: scene load and hierarchy, object and asset search, prefab info, build platform (Android), console read, EditMode test job (2/2 passed) |
+| Unity plugin (official, `unity@synced` 0.1.9-beta) | CONNECTED (already installed) | Plugin loaded, 33 `unity:*` skills available. Skills only; it needs no MCP |
+| Playwright MCP (Microsoft `@playwright/mcp` 0.0.85, Edge) | CONNECTED | 25 tools; navigated to a page, accessibility snapshot, screenshot saved and viewed |
+| GitHub MCP (`github@synced`) | NOT AVAILABLE | No token on this machine; the server answers HTTP 400 "Authorization header is badly formatted". Left untouched |
+| Unity EditMode tests | CONNECTED | Batch run 6/6 passed; also runnable through MCP `run_tests` |
+| Unity PlayMode tests | CONNECTED | Batch run 2/2 passed |
+| Compile and console-error check | CONNECTED | `tools/unity/check_unity_log.py` (0 compile errors; fails on a bad log, verified) |
+| Android build validation | CONNECTED | `AndroidPlaytestBuild.Build`: Succeeded, 555 MB APK, `com.DefaultCompany.aevareth_monster`, portrait (`screenOrientation=1`), arm64. Receipt lists 1 "error": the Burst message below |
+
+Not exercised: a physical device install, and any tool that changes a scene, prefab or asset (MCP verification was read-only).
+
+## What is installed and where
+
+- **Unity package** `com.coplaydev.unity-mcp`, pinned to tag `v10.3.0` in `Packages/manifest.json` (not `#main`).
+- **Python server** `mcpforunityserver==10.3.0`, run through `uvx` (`uv` 0.13.4, installed with `pip --user`, at
+  `%APPDATA%\Python\Python312\Scripts`, not on PATH). Needs Python 3.10+.
+- **Claude Code servers**, registered at *local* scope (stored in `~/.claude.json`, nothing machine-specific in the repo, no secrets):
+  - `unity-mcp`: stdio, `uvx.exe --from mcpforunityserver==10.3.0 python -c "import sys; from main import main; sys.exit(main())" --transport stdio`
+  - `playwright`: `cmd /c npx -y @playwright/mcp@0.0.85 --browser msedge --isolated --output-dir Logs/Playwright` (installed Edge, so no browser download)
+- Backup of the user config taken before editing: `~/.claude.json.bak-before-mcp-cleanup`.
+
+Re-create the registrations (Git Bash needs `MSYS_NO_PATHCONV=1` or it rewrites `/c`):
+
+```bash
+export MSYS_NO_PATHCONV=1
+claude mcp add --scope local unity-mcp -- "C:/Users/<you>/AppData/Roaming/Python/Python312/Scripts/uvx.exe" --from mcpforunityserver==10.3.0 python -c "import sys; from main import main; sys.exit(main())" --transport stdio
+claude mcp add --scope local playwright -- cmd /c npx -y @playwright/mcp@0.0.85 --browser msedge --isolated --output-dir Logs/Playwright
+claude mcp list
+```
+
+The `claude` binary is not on PATH; the VS Code extension bundles it at
+`%USERPROFILE%\.vscode\extensions\anthropic.claude-code-*\resources\native-binary\claude.exe`.
+New servers appear in a Claude session after it is restarted or reloaded.
+
+## Starting and using Unity MCP
+
+The bridge only exists while an Editor has the project open. One Editor per project: close it before any batch test or build.
+
+- **Without a window (used for verification):** a session-scoped stdio bridge on port 6400, which does not change any Editor preference:
+  `Unity.exe -batchmode -nographics -projectPath <project> -executeMethod MCPForUnity.Editor.McpCiBoot.StartStdioForCi -logFile <log>`
+  Stop only that process (match its command line); never `taskkill /IM Unity.exe`, which also kills any Editor you have open.
+- **In the normal Editor:** open `Window > MCP for Unity`, set the transport to **stdio**, and start the bridge.
+  Do **not** use "Configure All Detected Clients" for Claude Code: it registers the `uvx` launcher shim that Windows blocks (below) and would replace
+  the working registration. Leave the default HTTP transport off: its auto-start also spawns the blocked shim.
+
+Project rules still apply: structural scene and prefab changes go through the explicit Editor tools (`AGENTS.md`), so use the read-only tools
+(`manage_scene get_*`, `find_gameobjects`, `manage_asset search`, `manage_prefabs get_info`, `read_console`, `run_tests`, `manage_build platform`)
+for inspection, and ask before using `execute_code`, `manage_gameobject`, `manage_components`, `manage_asset` writes, `manage_build build` or `manage_packages`.
+
+## Unity-native checks (no Playwright, no MCP needed)
+
+```bash
+U="/c/Program Files/Unity/Hub/Editor/6000.5.6f1/Editor/Unity.exe"; P=C:/Users/<you>/aevareth_monster
+# EditMode (add -nographics); for PlayMode use -testPlatform PlayMode
+AEVARETH_TEST_SESSION=<token> "$U" -batchmode -nographics -projectPath $P -runTests -testPlatform EditMode -testFilter "Class;Class.Method" -testResults <xml> -logFile <log>
+python -I tools/unity/summarize_test_results.py <xml>     # counts and every non-passing test; exit 1 on failures
+python -I tools/unity/check_unity_log.py <log>            # compile errors and exceptions; known environment noise listed separately
+# Android build (about 12 minutes; both output paths must not exist; Editor closed)
+AEVARETH_TEST_SESSION=<token> AEVARETH_PLAYTEST_APK=<new .apk> AEVARETH_PLAYTEST_RECEIPT=<new .json> "$U" -batchmode -nographics -quit -projectPath $P -buildTarget Android -executeMethod Aevareth.Editor.AndroidPlaytestBuild.Build -logFile <log>
+```
+
+Write results and logs outside the repo root. `main` carries a known baseline of failing tests; compare by test name, not by "all green".
+
+## Playwright notes
+
+- Use it for web-based tools and pages only; gameplay is verified with the Unity-native tests above.
+- An explicit `filename` for `browser_take_screenshot` is resolved against the working directory, not `--output-dir`: it landed in the repo root.
+  Give `Logs/Playwright/<name>.png`, or omit the name so it is auto-named inside the output folder (`Logs/` is git-ignored).
+- Playwright states it is not a security boundary: `browser_run_code_unsafe` is arbitrary code execution. Do not use it on untrusted pages.
+
+## GitHub (manual step)
+
+Create a fine-grained personal access token yourself, set it as the user environment variable `GITHUB_PERSONAL_ACCESS_TOKEN` (never in a repo file or
+in chat), restart Claude Code and run `claude mcp list`: `plugin:github:github` should then connect. `gh` is not installed; pull requests from this machine
+still use compare links.
+
+## Troubleshooting
+
+- **`An Application Control policy has blocked this file (os error 4551)`**: Windows blocks unsigned launcher executables such as the
+  `mcp-for-unity.exe` shim that `uvx` generates. That is why the registration runs the server through `python.exe` instead. Do not try to bypass the policy.
+- **Burst error 4551 in the Unity console and build receipt**: the same policy blocks Burst's generated JIT DLL (`Library/BurstCache/JIT`).
+  With the package present it appears in every run here (2 occurrences each); a baseline run without the package and with a cold Burst cache showed none,
+  so treat the package as the trigger, not as the cause of the block. It did not fail compilation, tests or the Android build.
+  To remove it, allow the project's `Library\BurstCache` folder in Windows Security or turn off `Jobs > Burst > Enable Compilation` in the Editor (a user setting).
+- **`playwright` "connection timed out" on first run**: `npx` is downloading the package; run the `claude mcp add` command's `npx` part once by hand, then `claude mcp list`.
+  If `npx` reports `ENOENT ... _npx\<hash>\package.json`, delete that cache folder and retry.
+- **`cmd C:/ npx` in a registration**: Git Bash rewrote `/c`; remove it and add again with `MSYS_NO_PATHCONV=1`.
+- **Two local-scope entries for one project**: the CLI keys by the working-directory spelling (`C:/...` versus `c:/...`); the VS Code extension uses the lower-case form.
+- **Unity MCP connected but tools fail**: no Editor has the bridge running. Start it as above and check `StdioBridgeHost started on port 6400` in the Editor log.
+
+## Overlaps, deliberately left alone
+
+- `com.unity.ai.assistant` (already in the manifest) has Unity's own agent and MCP tool-approval layer. It is separate from CoplayDev's server; neither was changed.
+- The official Unity plugin prefers its own `unity` CLI with the `com.unity.pipeline` package when a shell is available, and positions MCP for clients without one.
+  That CLI is not installed here; installing it too would duplicate the Editor control that Unity MCP already provides.

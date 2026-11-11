@@ -66,8 +66,12 @@ namespace Aevareth.UI
             public Anchor Anchor;
             public Vector2 Offset;
             [Range(0, 1)] public float Start, End = 1;
+            [NonSerialized] internal Vector3 BaseScale;
+            [NonSerialized] internal bool HasBaseScale;
         }
 
+        [Tooltip("Uniform size of this skill's cast artwork (sprites, meshes, trails and particles). 1 keeps the authored size; tune each skill to its own animation. Positions, timing and gameplay are unchanged.")]
+        [Range(.25f, 2f)] public float EffectScale = 1f;
         [Tooltip("Off (default): once the target reacts, the caster holds its at-contact pose until the cast ends. On: the caster keeps following its own curves after contact, so it can strike in sequence and return home smoothly before the cast ends.")]
         public bool CasterAnimatesAfterContact;
         public AnimationCurve CasterLift = AnimationCurve.Linear(0, 0, 1, 0);
@@ -165,7 +169,7 @@ namespace Aevareth.UI
                 Vector2 offset = track.Offset + track.Travel * age;
                 if (AnchorCasterSpritesAboveMonster && track.Anchor == Anchor.Caster)
                 {
-                    float halfHeight = track.Size.y * _rect.rect.height / 1920f * .5f *
+                    float halfHeight = track.Size.y * EffectScale * _rect.rect.height / 1920f * .5f *
                         Mathf.Max(1f, track.Scale != null ? track.Scale.Evaluate(age) : 1f);
                     // Follow the caster's visible head precisely rather than
                     // retaining the old fixed 420px offset on smaller stages.
@@ -175,7 +179,7 @@ namespace Aevareth.UI
                 Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(offset.x * direction, offset.y);
                 var rect = track.Image.rectTransform;
                 rect.anchoredPosition = Local(point);
-                rect.sizeDelta = Vector2.Scale(track.Size, _rect.rect.size / new Vector2(1080, 1920));
+                rect.sizeDelta = Vector2.Scale(track.Size * EffectScale, _rect.rect.size / new Vector2(1080, 1920));
                 float motionAge = reduced ? 0 : age;
                 float scale = Mathf.Max(0, track.Scale.Evaluate(age));
                 float scaleX = Mathf.Max(0, track.ScaleX?.Evaluate(motionAge) ?? 1);
@@ -225,8 +229,13 @@ namespace Aevareth.UI
                 Vector2 point = Point(track.Anchor, from, to, projectile) + new Vector2(track.Offset.x * direction, track.Offset.y);
                 track.System.transform.localPosition = new Vector3(Local(point).x, Local(point).y, -.1f);
                 if (track.Impact)
-                    track.System.transform.localScale = new Vector3(_rect.rect.width / 1080f * direction,
-                        _rect.rect.height / 1920f, 1);
+                    track.System.transform.localScale = new Vector3(_rect.rect.width / 1080f * direction * EffectScale,
+                        _rect.rect.height / 1920f * EffectScale, 1);
+                else if (!Mathf.Approximately(EffectScale, 1f))
+                {
+                    if (!track.HasBaseScale) { track.BaseScale = track.System.transform.localScale; track.HasBaseScale = true; }
+                    track.System.transform.localScale = track.BaseScale * EffectScale;
+                }
                 bool restart = !track.WasVisible || _previousTime < track.Start || time < _previousTime;
                 float seconds = (time - (restart ? track.Start : _previousTime)) * duration;
                 // A burst at t=0 needs a simulation step to be visible during the contact hold.
@@ -263,7 +272,11 @@ namespace Aevareth.UI
             foreach (var track in tracks)
             {
                 track.WasVisible = false;
-                if (track.System != null) track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                if (track.System != null)
+                {
+                    track.System.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    if (track.HasBaseScale) track.System.transform.localScale = track.BaseScale;
+                }
             }
         }
         private void OnDisable() => ResetEffect();

@@ -34945,6 +34945,8 @@ MonoBehaviour:
   Director: {fileID: 0}
   CameraRig: {fileID: 0}
   CameraReferenceSize: 960
+  EffectScale: 0.85
+  CasterAnimatesAfterContact: 0
   CasterLift:
     serializedVersion: 2
     m_Curve:

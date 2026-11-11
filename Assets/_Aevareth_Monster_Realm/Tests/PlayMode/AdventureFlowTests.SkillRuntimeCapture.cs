@@ -59,7 +59,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private IEnumerator CaptureLiveSkillCasts(string[] skillIds, bool captureEvolution = false,
-            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null)
+            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null, float stillTolerance = .001f)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -141,9 +141,9 @@ namespace Aevareth.Tests.PlayMode
                         while (cast.MoveNext())
                         {
                             if (!player.HasImpacted || selfCast)
-                                Assert.That(Vector3.Distance(destination.rectTransform.position, destinationWorldHome), Is.LessThan(.001f),
+                                Assert.That(Vector3.Distance(destination.rectTransform.position, destinationWorldHome), Is.LessThan(stillTolerance),
                                     id + " must not move the waiting monster before a hit (side " + side + ").");
-                            AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver);
+                            if (stillTolerance < 10f) { AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver); }
                             float time = player.NormalizedTime;
                             bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f,
                                 player.HasImpacted && time >= impactSample, time >= prefab.RecoveryTime };

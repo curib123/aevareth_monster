@@ -36627,9 +36627,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 18.407059}
-  m_SizeDelta: {x: 269.93393, y: 264.49612}
-  m_Pivot: {x: 0.5052377, y: 0.028782895}
+  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_SizeDelta: {x: 170.7201, y: 227.62679}
+  m_Pivot: {x: 0.50651044, y: 0.24609375}
 --- !u!114 &165110876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42624,10 +42624,10 @@ RectTransform:
   - {fileID: 940381492}
   m_Father: {fileID: 723665855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.085, y: 0.525}
-  m_AnchorMax: {x: 0.085, y: 0.525}
+  m_AnchorMin: {x: 0.09, y: 0.525}
+  m_AnchorMax: {x: 0.09, y: 0.525}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 130.90909, y: 130.90909}
+  m_SizeDelta: {x: 146.61818, y: 146.61818}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &206604022
 MonoBehaviour:
@@ -61182,8 +61182,8 @@ RectTransform:
   - {fileID: 1463233662}
   m_Father: {fileID: 723665855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.47, y: 0.25}
-  m_AnchorMax: {x: 0.73, y: 0.81}
+  m_AnchorMin: {x: 0.4086894, y: 0.22}
+  m_AnchorMax: {x: 0.6355, y: 0.83}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -91186,7 +91186,7 @@ MonoBehaviour:
   _gildedShopButton: {fileID: 1186316844}
   _realmJournalButton: {fileID: 0}
   _gildedHeader: {fileID: 1918529777}
-  _atlasMapTop: 176
+  _atlasMapTop: 152
   _nodes:
   - {fileID: 1029129684}
   - {fileID: 2093655273}
@@ -91250,7 +91250,7 @@ MonoBehaviour:
   _placements:
   - serializedVersion: 2
     x: 0
-    y: 24
+    y: 0
     width: 941
     height: 152
   - serializedVersion: 2
@@ -110708,7 +110708,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -136424,8 +136424,8 @@ RectTransform:
   - {fileID: 2141900570}
   m_Father: {fileID: 723665855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.235, y: 0.24}
-  m_AnchorMax: {x: 0.61, y: 0.81}
+  m_AnchorMin: {x: 0.1698788, y: 0.22}
+  m_AnchorMax: {x: 0.3966894, y: 0.83}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -147956,8 +147956,8 @@ RectTransform:
   - {fileID: 572096140}
   m_Father: {fileID: 1918529777}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.235, y: 0.24}
-  m_AnchorMax: {x: 0.61, y: 0.81}
+  m_AnchorMin: {x: 0.1698788, y: 0.22}
+  m_AnchorMax: {x: 0.3966894, y: 0.83}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -148934,9 +148934,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 18.407059}
-  m_SizeDelta: {x: 280.2623, y: 278.6789}
-  m_Pivot: {x: 0.5056497, y: 0.04788961}
+  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_SizeDelta: {x: 202.17862, y: 269.5715}
+  m_Pivot: {x: 0.52408856, y: 0.2763672}
 --- !u!114 &662363124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161770,6 +161770,7 @@ MonoBehaviour:
   _bagButton: {fileID: 915882300}
   _shopButton: {fileID: 1946344459}
   _journalButton: {fileID: 0}
+  _walletBand: {x: 0.22, y: 0.83}
 --- !u!1 &723788757
 GameObject:
   m_ObjectHideFlags: 0
@@ -173388,9 +173389,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 18.407059}
-  m_SizeDelta: {x: 244.14136, y: 242.64093}
-  m_Pivot: {x: 0.50790167, y: 0.029151943}
+  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_SizeDelta: {x: 151.9755, y: 202.63399}
+  m_Pivot: {x: 0.5, y: 0.21484375}
 --- !u!114 &794642243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178671,8 +178672,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1129.9521}
-  m_SizeDelta: {x: 1080, y: 1175.8853}
+  m_AnchoredPosition: {x: 540, y: 1143.732}
+  m_SizeDelta: {x: 1080, y: 1203.4451}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &826364542
 GameObject:
@@ -210039,6 +210040,7 @@ MonoBehaviour:
   _header: {fileID: 951129242}
   _dock: {fileID: 951129236}
   _coins: {fileID: 951129239}
+  _crystals: {fileID: 0}
   _close: {fileID: 951129232}
   _avatar: {fileID: 951129241}
   _bag: {fileID: 951129238}
@@ -210189,6 +210191,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210200,6 +210203,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210211,6 +210215,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210222,6 +210227,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210233,6 +210239,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210244,6 +210251,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210255,6 +210263,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210266,6 +210275,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210277,6 +210287,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -210288,6 +210299,7 @@ MonoBehaviour:
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -306430,9 +306442,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 18.407059}
-  m_SizeDelta: {x: 263.90582, y: 260.90933}
-  m_Pivot: {x: 0.5121654, y: 0.035274815}
+  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_SizeDelta: {x: 204.01244, y: 272.0166}
+  m_Pivot: {x: 0.52408856, y: 0.30371094}
 --- !u!114 &1439554920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321200,7 +321212,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -409249,9 +409261,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 18.407059}
-  m_SizeDelta: {x: 264.20172, y: 264.84665}
-  m_Pivot: {x: 0.509764, y: 0.046266235}
+  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_SizeDelta: {x: 232.69678, y: 310.2624}
+  m_Pivot: {x: 0.49414062, y: 0.29882812}
 --- !u!114 &1852023475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419146,7 +419158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1805.1674}
+  m_AnchoredPosition: {x: 540, y: 1832.7272}
   m_SizeDelta: {x: 1080, y: 174.54546}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1918529778
@@ -419176,6 +419188,7 @@ MonoBehaviour:
   _bagButton: {fileID: 534236657}
   _shopButton: {fileID: 1186316844}
   _journalButton: {fileID: 0}
+  _walletBand: {x: 0.22, y: 0.83}
 --- !u!1 &1918614554
 GameObject:
   m_ObjectHideFlags: 0
@@ -442890,8 +442903,8 @@ RectTransform:
   - {fileID: 2048139229}
   m_Father: {fileID: 1918529777}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.47, y: 0.25}
-  m_AnchorMax: {x: 0.73, y: 0.81}
+  m_AnchorMin: {x: 0.4086894, y: 0.22}
+  m_AnchorMax: {x: 0.6355, y: 0.83}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

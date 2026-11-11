@@ -39,6 +39,8 @@ namespace Aevareth.UI
         public AudioClip HitCue, ExitCue;
         [Range(0,1)] public float Volume = .35f;
         public float ReferenceHeight = 400;
+        [Tooltip("This skill's own size multiplier on top of the Battle status controller's baseline effect scale. 1 keeps the baseline; tune each Buff, Debuff and Shield to its art.")]
+        [Range(.25f, 2f)] public float EffectScale = 1f;
         [Tooltip("Position this artwork entirely above the monster silhouette, rather than over its body.")]
         public bool FollowMonsterHead;
         [Min(0f)] public float HeadGap = 12f;
@@ -64,7 +66,7 @@ namespace Aevareth.UI
             _scale = Mathf.Clamp(height / Mathf.Max(1, ReferenceHeight), .6f, 1.5f);
             _direction = enemy ? -1 : 1;
             _visibleTop = visibleTop;
-            _sizeScale = Mathf.Max(.1f, sizeScale);
+            _sizeScale = Mathf.Max(.1f, sizeScale * EffectScale);
             _minX = minX; _maxX = maxX; _maxTop = maxTop;
         }
 

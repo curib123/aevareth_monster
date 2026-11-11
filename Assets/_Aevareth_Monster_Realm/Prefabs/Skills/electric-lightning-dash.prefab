@@ -20430,11 +20430,11 @@ MonoBehaviour:
   _sigil: {fileID: 0}
   _artwork: {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
   _cues:
-  - {fileID: 8300000, guid: bfc3e0b5016c46d4095b9a84cc601c71, type: 3}
-  - {fileID: 8300000, guid: 3e6d39bd0ce2daa409d267744122ba6f, type: 3}
-  - {fileID: 8300000, guid: 930b1dda4a40d4148a84346ea6df9312, type: 3}
-  - {fileID: 8300000, guid: 62939c2c11caa1f4b80acce834c51b29, type: 3}
-  _recoveryCue: {fileID: 8300000, guid: 90a6757a02a614548a2d6c690934270b, type: 3}
+  - {fileID: 8300000, guid: a4e2df67d78a48d0b850b5b2dd02de2f, type: 3}
+  - {fileID: 8300000, guid: d5756b6d49024dd180b158ece1bea118, type: 3}
+  - {fileID: 8300000, guid: 17226ff45aa748ec8dd2b0182adfbb5d, type: 3}
+  - {fileID: 8300000, guid: 53bf5421f47e4ef18f1b7166360416fe, type: 3}
+  _recoveryCue: {fileID: 8300000, guid: 97c474d4ffa642dfbf4918cdfdf8dbe3, type: 3}
   _nativeVfx: {fileID: 0}
   _cinematicCutIn: {fileID: 0}
   _impactFrameImage: {fileID: 0}
@@ -20512,6 +20512,8 @@ MonoBehaviour:
   Director: {fileID: 3058710537846023318}
   CameraRig: {fileID: 764534511385701838}
   CameraReferenceSize: 960
+  EffectScale: 1
+  CasterAnimatesAfterContact: 0
   CasterLift:
     serializedVersion: 2
     m_Curve:
@@ -20811,6 +20813,30 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.86
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  CasterOpacity:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
       value: 1
       inSlope: 0
       outSlope: 0

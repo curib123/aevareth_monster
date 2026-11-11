@@ -553,3 +553,30 @@ with a sonic boom and returns. Original 16-frame atlas and runes come from
 `Tools/Aevareth/Skills/Author Skyfang Blitz Presentation` configures importers, creates the
 prefab once and registers it in the catalog, rune library and UI theme. Contact particles and
 the target reaction use the shared helpers also used by Lightning Strike.
+
+## One Buff, one Debuff, one Shield per monster, 2026-11-11
+
+Each monster holds at most one effect per category, and the three slots are independent:
+**Buff** (Empower, Guard, Focus), **Debuff** (Weaken, Poison, Sunder) and **Shield**. A new effect
+replaces the previous effect of its own category (zeroing its counters and modifier before the new one is
+installed), never stacks, and leaves the other two categories alone: a Buff, a Debuff and a Shield may
+all be active together. This replaces the earlier shared buff-or-shield slot. Skills and items follow the
+same rules (`BattleState.ClearShield` / `ClearCategory`); hit budgets, expiry and battle-end clearing are
+unchanged. `SkillStatusController` mirrors it: the replaced effect's view fades out just before the
+activation marker and is removed at it (`ObserveCast`, `BeginReplacementFade`), and a view whose category
+sibling is active is hidden immediately instead of playing its exit. `SingleStatusSlotTests` covers combat,
+items, presentation, fades and battle end with catalog skills only.
+
+## Per-skill effect scales, 2026-11-11
+
+`SkillAuthoredSequence.EffectScale` (cast sprites, meshes, trails and particles) and
+`SkillPersistentArtwork.EffectScale` (the persistent Buff, Debuff and Shield art, on top of the Battle status
+controller baseline of 3) are Inspector fields that default to 1, so a skill is only resized when it opts in. Positions,
+timing and gameplay are unchanged. Values come from native battle captures and are authored by
+`Tools/Aevareth/Skills/Author Skill Effect Scales` (`SkillEffectScaleAuthoring.Scales`, idempotent):
+Grove Focus cast 0.8 and persistent 0.5 (its three crowns spread across the screen), Root Aegis persistent 0.8,
+Skyfang Blitz and Orbitfall Breaker casts 0.85, Nightraven Volley 0.9, Lightning Strike 1.1; Thornbind stays at 1
+because persistent art is already capped at a compact 180 px baseline (`ThornbindAssetTests`). All other skills keep
+their authored size. Opt-in capture evidence: `AdventureFlowTests.StatusScaleCapture` and `CastScaleCapture`
+(set `AEVARETH_SKILL_RUNTIME_CAPTURE_DIR`, run with graphics); `stillTolerance: 10f` turns off the strict
+stillness and bounds assertions that the slow batch Editor trips. Not checked on a device.

@@ -26,7 +26,7 @@ namespace Aevareth.Editor
         /// <summary>Share of the Home height the stack is centred in: above the companion plaque, below the header.</summary>
         public static readonly Vector2 StackBand = new Vector2(.545f, .895f);
         /// <summary>Share of the header height the wallets fill; they were .105 to .945.</summary>
-        public static readonly Vector2 WalletBand = new Vector2(.22f, .83f);
+        public static readonly Vector2 WalletBand = CelestialHeader.SharedWalletBand;
 
         [MenuItem("Tools/Aevareth/Project/Author Home Quick Action Stack")]
         public static void Apply()

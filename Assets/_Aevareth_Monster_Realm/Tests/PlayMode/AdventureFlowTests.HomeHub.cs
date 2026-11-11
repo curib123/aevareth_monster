@@ -48,6 +48,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(effect.enabled, Is.False);
             yield return Click(button);
             Assert.That(world.IsMonsterSleeping(monster), Is.True);
+            Assert.That(effect.enabled, Is.True, "The sleep effect begins as soon as the state changes.");
+            // Falling asleep eases over half a second; the artwork swaps at its midpoint, inside the fade.
+            yield return new WaitForSecondsRealtime(SleepPresentation.TransitionSeconds + .15f);
             Assert.That(portrait.sprite, Is.SameAs(monster.GetBackForLevel(level)));
             Assert.That(effect.enabled, Is.True);
             Assert.That(label.text, Is.EqualTo("Wake"));
@@ -68,6 +71,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(y, Is.EqualTo(bounds[spriteIndex].yMax).Within(.08f), "The effect follows the visible silhouette, not transparent padding.");
             yield return Click(button);
             Assert.That(world.IsMonsterSleeping(monster), Is.False);
+            yield return new WaitForSecondsRealtime(SleepPresentation.TransitionSeconds + .15f);
             Assert.That(portrait.sprite, Is.SameAs(monster.GetFrontForLevel(level)));
             Assert.That(effect.enabled, Is.False);
             Assert.That(label.text, Is.EqualTo("Sleep"));

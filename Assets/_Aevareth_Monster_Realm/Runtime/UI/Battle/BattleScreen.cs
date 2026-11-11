@@ -43,6 +43,8 @@ namespace Aevareth.UI
         [SerializeField] private Text _message;
         [SerializeField] private Text _feedback;
         [SerializeField] private RectTransform _captureOrb;
+        [Tooltip("Elemental energy motes for the Prism capture: a thrown trail, the opening burst, absorption and the result glow.")]
+        [SerializeField] private PrismMotes _captureMotes;
         [Header("Capture presentation")]
         [SerializeField, Min(32f)] private float _capturePrismSize = 230f;
         [SerializeField, Min(.1f)] private float _captureThrowSeconds = .55f;
@@ -93,7 +95,7 @@ namespace Aevareth.UI
         private int _experienceBeforeBattle;
         private bool _growthPresented;
         private Coroutine _resultSequence;
-        private bool _resultFeedbackPlayed;
+        private bool _resultFeedbackPlayed, _captureSuccessCuePlayed;
         private bool _resultEntrancePlayed;
         private Vector2 _enemyOrigin;
         private Vector2 _playerOrigin;
@@ -439,13 +441,14 @@ namespace Aevareth.UI
         private const float SupportReplaceFadeSeconds = .15f;
 
         /// <summary>
-        /// A buff or shield replaces the caster's previous protective effect. Start that effect's quiet fade-out
-        /// just before the impact marker so it has finished when the new effect is revealed.
+        /// A new buff, debuff or shield replaces the receiving monster's previous effect of the same category.
+        /// Start that effect's quiet fade-out just before the impact marker so it has finished when the new
+        /// effect is revealed.
         /// </summary>
         private void FadeReplacedSupport(BattleSkill skill, bool enemyCaster)
         {
             if (_statusPresentation == null || _cinematicPlayer == null || _cinematicPlayer.HasImpacted) return;
-            if (skill.Kind != SkillKind.Buff && skill.Kind != SkillKind.Shield) return;
+            if (!SkillStatusPresentation.Supports(skill)) return;
             // Begin slightly early so the fade completes ahead of the reveal on a normal frame.
             if (_cinematicPlayer.SecondsUntilImpact > SupportReplaceFadeSeconds + .03f) return;
             _statusPresentation.BeginReplacementFade(skill, enemyCaster, SupportReplaceFadeSeconds, ReducedMotion);
@@ -651,9 +654,16 @@ namespace Aevareth.UI
             }
             PrepareCaptureRings(_itemPulse != null && _itemPulse.sprite != null);
             float elapsed = 0f;
-            bool playedOpen = false, playedActivate = false, playedClose = false;
+            bool playedOpen = false, playedActivate = false, playedClose = false, playedLand = false, playedResult = false;
             int shakeBeat = -1;
-            AevarethUiRuntime.PlayCue("ui_prism_throw");
+            // The Prism lands and bounces for a moment before the tension shakes begin; the shakes share the remaining suspense time.
+            float bounceTime = still ? 0f : Mathf.Min(.6f, suspenseTime * .2f), drop = Mathf.Max(20f, Mathf.Abs(rebound.y - resting.y));
+            _captureSuccessCuePlayed = false;
+            Vector3 World(Vector2 local) => arena != null ? arena.TransformPoint(arena.rect.min + local) : (Vector3)local;
+            Vector2 previousPoint = from;
+            float trailClock = 0f, moteCarry = 0f;
+            bool openedBurst = false, resultBurst = false;
+            AevarethUiRuntime.PlayCue(PrismCues.Throw);
             try
             {
                 while (elapsed < total)
@@ -675,7 +685,12 @@ namespace Aevareth.UI
                         glow = Mathf.Sin(t * Mathf.PI);
                         if (_enemyArt != null && !still)
                             _enemyArt.rectTransform.anchoredPosition = _enemyOrigin + Vector2.right * (Mathf.Sin(t * Mathf.PI) * 18f);
-                        if (!playedOpen) { AevarethUiRuntime.PlayCue("ui_prism_open"); playedOpen = true; }
+                        if (!playedOpen)
+                        {
+                            AevarethUiRuntime.PlayCue(PrismCues.Open);
+                            AevarethUiRuntime.PlayCue(PrismCues.Element(prism != null ? prism.PrismElement : MapElement.Grass));
+                            playedOpen = true;
+                        }
                     }
                     else if (elapsed < settleStart)
                     {
@@ -684,32 +699,54 @@ namespace Aevareth.UI
                         enemyAmount = t;
                         size = 1f + .13f * Mathf.Sin(t * Mathf.PI);
                         glow = .55f + .45f * Mathf.Sin(t * Mathf.PI);
-                        if (!playedActivate) { AevarethUiRuntime.PlayCue("ui_prism_activate"); playedActivate = true; }
+                        if (!playedActivate) { AevarethUiRuntime.PlayCue(PrismCues.Absorb); playedActivate = true; }
                     }
                     else if (elapsed < suspenseStart)
                     {
                         float t = Mathf.SmoothStep(0f, 1f, (elapsed - settleStart) / settleTime);
-                        point = still ? target : Vector2.Lerp(rebound, resting, t);
+                        // Gravity: the Prism accelerates into the ground instead of easing toward it.
+                        point = still ? target : Vector2.Lerp(rebound, resting, t * t);
                         enemyAmount = 1f;
                         glow = .45f;
-                        if (!playedClose) { AevarethUiRuntime.PlayCue("ui_prism_close"); playedClose = true; }
+                        if (!playedClose) { AevarethUiRuntime.PlayCue(PrismCues.Close); playedClose = true; }
                     }
                     else if (elapsed < revealStart)
                     {
-                        float t = (elapsed - suspenseStart) / suspenseTime;
-                        float beat = Mathf.Repeat(t * 3f, 1f);
-                        float envelope = beat < .58f ? Mathf.Sin(beat / .58f * Mathf.PI) : 0f;
-                        float shake = still ? 0f : Mathf.Sin(beat * Mathf.PI * 6f) * envelope;
-                        point = (still ? target : resting) + Vector2.right * (shake * 14f);
-                        rotation = shake * 17f;
+                        float since = elapsed - suspenseStart;
+                        if (!playedLand) { AevarethUiRuntime.PlayCue(PrismCues.Land); playedLand = true; }
                         enemyAmount = 1f;
-                        glow = softFlash ? .32f : .3f + envelope * .3f;
-                        int currentBeat = Mathf.Clamp(Mathf.FloorToInt(t * 3f), 0, 2);
-                        if (currentBeat != shakeBeat) { AevarethUiRuntime.PlayCue("ui_prism_shake"); shakeBeat = currentBeat; }
+                        if (since < bounceTime)
+                        {
+                            // Two decaying bounces, timed to the three contacts of the landing cue (0, 0.23 and 0.41 s).
+                            float lift = since < .23f ? drop * .14f * 4f * (since / .23f) * (1f - since / .23f) :
+                                since < .41f ? drop * .055f * 4f * ((since - .23f) / .18f) * (1f - (since - .23f) / .18f) : 0f;
+                            point = resting + Vector2.up * lift;
+                            rotation = Mathf.Sin(since * 22f) * 4f * (1f - since / bounceTime);
+                            glow = .45f;
+                        }
+                        else
+                        {
+                            float t = (since - bounceTime) / Mathf.Max(.1f, suspenseTime - bounceTime);
+                            float beat = Mathf.Repeat(t * 3f, 1f);
+                            float envelope = beat < .58f ? Mathf.Sin(beat / .58f * Mathf.PI) : 0f;
+                            float shake = still ? 0f : Mathf.Sin(beat * Mathf.PI * 6f) * envelope;
+                            point = (still ? target : resting) + Vector2.right * (shake * 14f);
+                            rotation = shake * 17f;
+                            glow = softFlash ? .32f : .3f + envelope * .3f;
+                            int currentBeat = Mathf.Clamp(Mathf.FloorToInt(t * 3f), 0, 2);
+                            if (currentBeat != shakeBeat) { AevarethUiRuntime.PlayCue(PrismCues.Shake(currentBeat)); shakeBeat = currentBeat; }
+                        }
                     }
                     else
                     {
                         float t = Mathf.SmoothStep(0f, 1f, (elapsed - revealStart) / revealTime);
+                        if (!playedResult)
+                        {
+                            // The outcome was committed before this presentation; announce it exactly as the reveal begins.
+                            AevarethUiRuntime.PlayCue(_battle.Captured ? PrismCues.CaptureSuccess : PrismCues.CaptureFailure);
+                            _captureSuccessCuePlayed = _battle.Captured;
+                            playedResult = true;
+                        }
                         point = still ? target : resting;
                         enemyAmount = _battle.Captured ? 1f : 1f - t;
                         size = _battle.Captured ? 1f + .25f * Mathf.Sin(t * Mathf.PI) : 1f + .18f * t;
@@ -751,10 +788,45 @@ namespace Aevareth.UI
                                 _captureRings[i].color = color;
                             }
                     }
+                    if (_captureMotes != null && !still)
+                    {
+                        float dt = Time.unscaledDeltaTime, density = softFlash ? .5f : 1f;
+                        Vector3 prismWorld = World(point);
+                        if (elapsed < throwTime)
+                        {
+                            trailClock -= dt;
+                            if (trailClock <= 0f) { trailClock = .05f; _captureMotes.Trail(prismWorld, World(previousPoint), Mathf.CeilToInt(2 * density), .4f, element); }
+                        }
+                        else if (elapsed < absorbStart)
+                        {
+                            if (!openedBurst) { openedBurst = true; _captureMotes.Burst(prismWorld, Mathf.CeilToInt(14 * density), 95f, .55f, element); }
+                        }
+                        else if (elapsed < settleStart)
+                        {
+                            // The monster dissolves into energy that is drawn into the half-open Prism.
+                            moteCarry += 60f * density * dt;
+                            int count = Mathf.FloorToInt(moteCarry); moteCarry -= count;
+                            if (count > 0) _captureMotes.Stream(World(target), prismWorld, count, Mathf.Lerp(70f, 20f, enemyAmount), .45f, element);
+                        }
+                        else if (elapsed >= revealStart)
+                        {
+                            if (_battle.Captured)
+                            {
+                                if (!resultBurst) { resultBurst = true; _captureMotes.Burst(prismWorld, Mathf.CeilToInt(16 * density), 115f, .7f, element); }
+                            }
+                            else if (elapsed - revealStart < .3f)
+                            {
+                                // A failed capture releases the monster back out of the Prism.
+                                moteCarry += 70f * density * dt;
+                                int count = Mathf.FloorToInt(moteCarry); moteCarry -= count;
+                                if (count > 0) _captureMotes.Stream(prismWorld, World(target), count, 14f, .4f, element);
+                            }
+                        }
+                        previousPoint = point;
+                    }
                     elapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
-                if (!_battle.Captured) AevarethUiRuntime.PlayCue("ui_capture_failure");
             }
             finally { ResetCapturePresentation(); }
         }
@@ -775,6 +847,7 @@ namespace Aevareth.UI
 
         private void ResetCapturePresentation()
         {
+            _captureMotes?.Clear();
             if (_itemPulse != null)
             {
                 _itemPulse.gameObject.SetActive(false);
@@ -914,7 +987,7 @@ namespace Aevareth.UI
             // ResolveBattle is the commit boundary. A failed save, preview, repeated
             // refresh or reopened panel cannot announce an earned result twice.
             _resultFeedbackPlayed = true;
-            if (_battle.Captured) AevarethUiRuntime.PlayCue("ui_capture_success");
+            if (_battle.Captured) { if (!_captureSuccessCuePlayed) AevarethUiRuntime.PlayCue(PrismCues.CaptureSuccess); }
             else if (_battle.Victory) AevarethUiRuntime.PlayCue("ui_victory");
             else if (_battle.PlayerHp <= 0) AevarethUiRuntime.PlayCue("ui_defeat");
         }

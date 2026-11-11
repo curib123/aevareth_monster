@@ -7,6 +7,11 @@ namespace Aevareth.UI
     [ExecuteAlways, DisallowMultipleComponent]
     public sealed class CelestialHeader : MonoBehaviour
     {
+        /// <summary>The Home header is the single design: every screen places its header here (941 x 1672 reference space), flush with the top edge.</summary>
+        public static readonly Rect ReferencePlacement = new Rect(0f, 0f, 941f, 152f);
+        /// <summary>Share of the header height the Coin and Crystal wallets fill on every screen, as on Home.</summary>
+        public static readonly Vector2 SharedWalletBand = new Vector2(.22f, .83f);
+
         [SerializeField] private Image _avatarSource;
         [SerializeField] private Sprite _fallbackAvatar;
         [SerializeField] private Sprite _wayfarerAvatar;
@@ -18,8 +23,8 @@ namespace Aevareth.UI
         [SerializeField] private bool _ownsSettingsAction;
         [SerializeField] private CommerceHost _commerceHost;
         [SerializeField] private Button _bagButton, _shopButton, _journalButton;
-        [Tooltip("Vertical band, as a share of the header height, that the Coin and Crystal wallets fill. Lower the top and raise the bottom for compact wallets.")]
-        [SerializeField] private Vector2 _walletBand = new Vector2(.105f, .945f);
+        [Tooltip("Vertical band, as a share of the header height, that the Coin and Crystal wallets fill. Defaults to the Home header's compact band; every screen shares it.")]
+        [SerializeField] private Vector2 _walletBand = new Vector2(.22f, .83f);
         private int _lastCoinBalance = int.MinValue, _lastCrystalBalance = int.MinValue;
         private Sprite _lastAvatar;
         private void OnEnable() { Bind(); RefreshAvatar(); RefreshBalances(); }
