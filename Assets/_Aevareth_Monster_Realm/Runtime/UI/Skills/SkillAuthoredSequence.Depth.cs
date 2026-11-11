@@ -141,7 +141,7 @@ namespace Aevareth.UI
                     Vector2 local = Local(point);
                     track.Line.SetPosition(i, new Vector3(local.x, local.y, -.12f));
                 }
-                track.Line.widthMultiplier = track.Width * _rect.rect.width / 1080f;
+                track.Line.widthMultiplier = track.Width * EffectScale * _rect.rect.width / 1080f;
                 var tint = track.Tint; tint.a *= (softFlash ? .3f : .8f) * Mathf.Clamp01((track.End - time) / .04f);
                 var tail = tint; tail.a = 0;
                 track.Line.startColor = tail; track.Line.endColor = tint;
@@ -161,8 +161,8 @@ namespace Aevareth.UI
                 var transform = track.Renderer.transform;
                 transform.localPosition = new Vector3(local.x, local.y, -.08f);
                 float scale = track.Scale.Evaluate(age);
-                transform.localScale = new Vector3(track.Size.x * _rect.rect.width / 1080f * scale,
-                    track.Size.y * _rect.rect.height / 1920f * scale, 1);
+                transform.localScale = new Vector3(track.Size.x * EffectScale * _rect.rect.width / 1080f * scale,
+                    track.Size.y * EffectScale * _rect.rect.height / 1920f * scale, 1);
                 transform.localRotation = Quaternion.Euler(0, 0, reduced ? 0 : age * track.Spin * direction);
                 if (track.Properties == null) track.Properties = new MaterialPropertyBlock();
                 var tint = track.Tint; tint.a *= Mathf.Sin(age * Mathf.PI) * (softFlash ? .22f : .7f);
