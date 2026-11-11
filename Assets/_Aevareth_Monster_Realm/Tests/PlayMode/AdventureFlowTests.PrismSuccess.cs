@@ -141,11 +141,19 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindImage("Battle Item Effect").sprite,Is.SameAs(prism.Icon),
                 "The thrown sprite must be the selected element, even when it differs from the monster.");
             Assert.That(FindText("BattleMessage").text,Is.Not.EqualTo(state.LastMessage));
-            yield return new WaitForSecondsRealtime(.3f);CapturePrismFrame("failure-1-throw");
-            yield return new WaitForSecondsRealtime(.35f);CapturePrismFrame("failure-2-open");
-            yield return new WaitForSecondsRealtime(.35f);CapturePrismFrame("failure-3-absorb");
-            yield return new WaitForSecondsRealtime(.9f);CapturePrismFrame("failure-4-land");
-            yield return new WaitForSecondsRealtime(.1f);
+            var motes=NativeField<PrismMotes>(CurrentBattleScreen(),"_captureMotes");
+            Assert.That(motes,Is.Not.Null,"The saved Battle scene binds the capture motes.");
+            // Poll every frame through the throw, opening, absorption and landing; frames are captured at four marks.
+            float began=Time.realtimeSinceStartup;int peakMotes=0,mark=0;
+            var marks=new[]{.3f,.65f,1.0f,1.9f};var markNames=new[]{"failure-1-throw","failure-2-open","failure-3-absorb","failure-4-land"};
+            while(Time.realtimeSinceStartup-began<2f)
+            {
+                peakMotes=Mathf.Max(peakMotes,motes.LiveCount);
+                if(mark<marks.Length&&Time.realtimeSinceStartup-began>=marks[mark])CapturePrismFrame(markNames[mark++]);
+                yield return null;
+            }
+            Assert.That(peakMotes,Is.GreaterThan(0),"The Prism opening and the absorption emit elemental energy motes.");
+            Assert.That(peakMotes,Is.LessThanOrEqualTo(64),"Motes stay inside the authored particle budget.");
             Assert.That(FindImage("Enemy Front Art").color.a,Is.LessThan(.1f));
             Assert.That(FindImage("Battle Item Effect").gameObject.activeInHierarchy,Is.True);
             yield return new WaitForSecondsRealtime(3.1f);CapturePrismFrame("failure-5-shake");
