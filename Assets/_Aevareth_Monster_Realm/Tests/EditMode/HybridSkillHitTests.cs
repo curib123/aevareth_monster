@@ -53,28 +53,20 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void CastingBuffOrShieldReplacesPreviousSupportAndNeverStacks()
+        [Test] public void ABuffAndAShieldCoexistAndEachRecastRefreshesItsOwnSlot()
         {
-            var battle = Battle("grass-grove-focus", "water-tide-focus",
-                "grass-root-aegis", "fire-kindle");
+            var battle = Battle("grass-grove-focus", "grass-root-aegis");
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3));
             Assert.That(battle.TryUseSkill(1), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Focus), Is.EqualTo(3));
-            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Empower), Is.Zero);
-            Assert.That(battle.TryUseSkill(2), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Focus), Is.Zero);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3), "A shield never removes the buff.");
             Assert.That(battle.PlayerShieldHits, Is.EqualTo(2),
                 "The newly cast shield must absorb the response as usual.");
-            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Focus), Is.Zero);
-            Assert.That(battle.TryUseSkill(3), Is.True);
-            Assert.That(battle.PlayerShield, Is.Zero);
-            Assert.That(battle.PlayerShieldHits, Is.Zero);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Guard), Is.EqualTo(3));
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Focus), Is.Zero);
-            Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.Zero);
+            Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Empower), Is.EqualTo(3));
+            Assert.That(battle.StatusAfterPlayerAction(false).Shield, Is.GreaterThan(0));
+            Assert.That(battle.TryUseSkill(0), Is.True);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3), "Recasting the buff refreshes it, never stacks it.");
+            Assert.That(battle.PlayerShieldHits, Is.GreaterThan(0), "A buff never removes the shield.");
         }
 
         [Test] public void ReplacingSupportDoesNotRefundSkillUsesOrChangeAttackSkills()
@@ -85,7 +77,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TryUseSkill(1), Is.True);
             Assert.That(battle.GetSkillUses(0), Is.EqualTo(buffUses-1));
             Assert.That(battle.GetSkillUses(1), Is.EqualTo(shieldUses-1));
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.Zero);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3), "The shield and the buff coexist.");
             int shieldHits = battle.PlayerShieldHits;
             Assert.That(battle.TryUseSkill(2), Is.True);
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));

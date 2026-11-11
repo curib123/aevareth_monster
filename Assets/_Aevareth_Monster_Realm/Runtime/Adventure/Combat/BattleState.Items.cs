@@ -270,22 +270,21 @@ namespace Aevareth.Adventure
             }
             else if(item.Effect==ItemEffect.Shield)
             {
-                // Like every protective support, a shield replaces the previous buff or shield rather than stacking.
-                ClearProtectiveSupport(target);
+                // A shield replaces only the previous shield; an active buff stays.
+                ClearShield(target);
                 target.Shield=Saturate(Math.Max(1L,(long)target.Stats.MaxHp*item.Percent/100));
                 target.ShieldHits=0;target.ShieldTurns=item.DurationTurns;
                 LastMessage+=" A shield protects "+target.Name+" for "+item.DurationTurns+(item.DurationTurns==1?" turn.":" turns.");
             }
             else if(item.Effect==ItemEffect.Empower)
             {
-                // Empower items must also respect the same single support slot;
-                // otherwise an item could stack a buff on top of a skill shield.
-                ClearProtectiveSupport(target);
+                // Empower items share the single buff slot with buff skills.
+                ClearCategory(target,Buffs);
                 target.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
                 target.StatusHits[(int)StatusKind.Empower]=0;
                 LastMessage+=" "+target.Name+" gained Empower.";
             }
-            else if(item.Effect==ItemEffect.Weaken){_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
+            else if(item.Effect==ItemEffect.Weaken){ClearCategory(_enemy,Debuffs);_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
             int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:item.Effect==ItemEffect.Shield?1:0;
             CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }

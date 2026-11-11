@@ -553,3 +553,16 @@ with a sonic boom and returns. Original 16-frame atlas and runes come from
 `Tools/Aevareth/Skills/Author Skyfang Blitz Presentation` configures importers, creates the
 prefab once and registers it in the catalog, rune library and UI theme. Contact particles and
 the target reaction use the shared helpers also used by Lightning Strike.
+
+## One Buff, one Debuff, one Shield per monster, 2026-11-11
+
+Each monster holds at most one effect per category, and the three slots are independent:
+**Buff** (Empower, Guard, Focus), **Debuff** (Weaken, Poison, Sunder) and **Shield**. A new effect
+replaces the previous effect of its own category (zeroing its counters and modifier before the new one is
+installed), never stacks, and leaves the other two categories alone: a Buff, a Debuff and a Shield may
+all be active together. This replaces the earlier shared buff-or-shield slot. Skills and items follow the
+same rules (`BattleState.ClearShield` / `ClearCategory`); hit budgets, expiry and battle-end clearing are
+unchanged. `SkillStatusController` mirrors it: the replaced effect's view fades out just before the
+activation marker and is removed at it (`ObserveCast`, `BeginReplacementFade`), and a view whose category
+sibling is active is hidden immediately instead of playing its exit. `SingleStatusSlotTests` covers combat,
+items, presentation, fades and battle end with catalog skills only.

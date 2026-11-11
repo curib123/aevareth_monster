@@ -439,13 +439,14 @@ namespace Aevareth.UI
         private const float SupportReplaceFadeSeconds = .15f;
 
         /// <summary>
-        /// A buff or shield replaces the caster's previous protective effect. Start that effect's quiet fade-out
-        /// just before the impact marker so it has finished when the new effect is revealed.
+        /// A new buff, debuff or shield replaces the receiving monster's previous effect of the same category.
+        /// Start that effect's quiet fade-out just before the impact marker so it has finished when the new
+        /// effect is revealed.
         /// </summary>
         private void FadeReplacedSupport(BattleSkill skill, bool enemyCaster)
         {
             if (_statusPresentation == null || _cinematicPlayer == null || _cinematicPlayer.HasImpacted) return;
-            if (skill.Kind != SkillKind.Buff && skill.Kind != SkillKind.Shield) return;
+            if (!SkillStatusPresentation.Supports(skill)) return;
             // Begin slightly early so the fade completes ahead of the reveal on a normal frame.
             if (_cinematicPlayer.SecondsUntilImpact > SupportReplaceFadeSeconds + .03f) return;
             _statusPresentation.BeginReplacementFade(skill, enemyCaster, SupportReplaceFadeSeconds, ReducedMotion);
