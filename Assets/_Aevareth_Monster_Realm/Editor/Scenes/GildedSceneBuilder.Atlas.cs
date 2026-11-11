@@ -12,8 +12,9 @@ namespace Aevareth.Editor
 {
     public static partial class GildedSceneBuilder
     {
-        private const float AtlasHeaderTop = 24f;
-        private const float AtlasHeaderHeight = 152f;
+        // The Atlas uses the Home header placement unchanged (flush with the top edge).
+        private static float AtlasHeaderTop => CelestialHeader.ReferencePlacement.y;
+        private static float AtlasHeaderHeight => CelestialHeader.ReferencePlacement.height;
 
         private static void UpgradeAtlas(Canvas canvas)
         {
@@ -59,7 +60,7 @@ namespace Aevareth.Editor
             MakeMapDock(codex.LibraryRoot,owner,codex,2);UpgradeCodex(codex);
             var dock=MakeMapDock(controls.transform,owner,codex,1);Set(view,"_gildedDock",dock.transform);
             vf.Update();SanctuaryUi.Array(vf,"_gildedDestinations",dock.GetComponentsInChildren<Button>(true));vf.ApplyModifiedPropertiesWithoutUndo();
-            var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(0,AtlasHeaderTop,941,AtlasHeaderHeight)));
+            var layout=Layout(view,root,false,(RectOf(appHeader),new Rect(CelestialHeader.ReferencePlacement.x,AtlasHeaderTop,CelestialHeader.ReferencePlacement.width,AtlasHeaderHeight)));
             var mapTop=new SerializedObject(view);mapTop.FindProperty("_atlasMapTop").floatValue=AtlasHeaderTop+AtlasHeaderHeight;mapTop.ApplyModifiedPropertiesWithoutUndo();
             Set(view,"_gildedLayout",layout);SimplifyAtlas(view);CelestialChromeBuilder.AuthorSceneJournal(canvas);view.ApplyLayout();
         }
@@ -116,7 +117,7 @@ namespace Aevareth.Editor
             finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
 
-        [MenuItem("Tools/Aevareth/Project/Inset Atlas Header")]
+        [MenuItem("Tools/Aevareth/Project/Align Atlas Header With Home")]
         public static void AuthorAtlasHeaderInset()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -136,11 +137,17 @@ namespace Aevareth.Editor
                     throw new System.InvalidOperationException("The Atlas header must be a layout target.");
                 fields.FindProperty("_atlasMapTop").floatValue=AtlasHeaderTop+AtlasHeaderHeight;
                 fields.ApplyModifiedPropertiesWithoutUndo();
-                layout.SetReferencePlacement(header,new Rect(0,AtlasHeaderTop,941,AtlasHeaderHeight));
+                layout.SetReferencePlacement(header,new Rect(CelestialHeader.ReferencePlacement.x,AtlasHeaderTop,CelestialHeader.ReferencePlacement.width,AtlasHeaderHeight));
                 EditorUtility.SetDirty(layout);
+                // Every header in the scene (Atlas and Codex) shares the Home wallet band.
+                foreach(var each in scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<CelestialHeader>(true)))
+                {
+                    var data=new SerializedObject(each);data.FindProperty("_walletBand").vector2Value=CelestialHeader.SharedWalletBand;
+                    data.ApplyModifiedPropertiesWithoutUndo();each.RefreshAvatar();
+                }
                 view.ApplyLayout();
                 EditorSceneManager.MarkSceneDirty(scene);
-                if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the Atlas header inset.");
+                if(!EditorSceneManager.SaveScene(scene))throw new System.InvalidOperationException("Could not save the Atlas header placement.");
             }
             finally{if(opened&&scene.IsValid()&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);}
         }
