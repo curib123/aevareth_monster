@@ -43,6 +43,8 @@ namespace Aevareth.UI
         [SerializeField] private Text _message;
         [SerializeField] private Text _feedback;
         [SerializeField] private RectTransform _captureOrb;
+        [Tooltip("Elemental energy motes for the Prism capture: a thrown trail, the opening burst, absorption and the result glow.")]
+        [SerializeField] private PrismMotes _captureMotes;
         [Header("Capture presentation")]
         [SerializeField, Min(32f)] private float _capturePrismSize = 230f;
         [SerializeField, Min(.1f)] private float _captureThrowSeconds = .55f;
@@ -657,6 +659,10 @@ namespace Aevareth.UI
             // The Prism lands and bounces for a moment before the tension shakes begin; the shakes share the remaining suspense time.
             float bounceTime = still ? 0f : Mathf.Min(.6f, suspenseTime * .2f), drop = Mathf.Max(20f, Mathf.Abs(rebound.y - resting.y));
             _captureSuccessCuePlayed = false;
+            Vector3 World(Vector2 local) => arena != null ? arena.TransformPoint(arena.rect.min + local) : (Vector3)local;
+            Vector2 previousPoint = from;
+            float trailClock = 0f, moteCarry = 0f;
+            bool openedBurst = false, resultBurst = false;
             AevarethUiRuntime.PlayCue(PrismCues.Throw);
             try
             {
@@ -782,6 +788,42 @@ namespace Aevareth.UI
                                 _captureRings[i].color = color;
                             }
                     }
+                    if (_captureMotes != null && !still)
+                    {
+                        float dt = Time.unscaledDeltaTime, density = softFlash ? .5f : 1f;
+                        Vector3 prismWorld = World(point);
+                        if (elapsed < throwTime)
+                        {
+                            trailClock -= dt;
+                            if (trailClock <= 0f) { trailClock = .05f; _captureMotes.Trail(prismWorld, World(previousPoint), Mathf.CeilToInt(2 * density), .4f, element); }
+                        }
+                        else if (elapsed < absorbStart)
+                        {
+                            if (!openedBurst) { openedBurst = true; _captureMotes.Burst(prismWorld, Mathf.CeilToInt(14 * density), 95f, .55f, element); }
+                        }
+                        else if (elapsed < settleStart)
+                        {
+                            // The monster dissolves into energy that is drawn into the half-open Prism.
+                            moteCarry += 60f * density * dt;
+                            int count = Mathf.FloorToInt(moteCarry); moteCarry -= count;
+                            if (count > 0) _captureMotes.Stream(World(target), prismWorld, count, Mathf.Lerp(70f, 20f, enemyAmount), .45f, element);
+                        }
+                        else if (elapsed >= revealStart)
+                        {
+                            if (_battle.Captured)
+                            {
+                                if (!resultBurst) { resultBurst = true; _captureMotes.Burst(prismWorld, Mathf.CeilToInt(16 * density), 115f, .7f, element); }
+                            }
+                            else if (elapsed - revealStart < .3f)
+                            {
+                                // A failed capture releases the monster back out of the Prism.
+                                moteCarry += 70f * density * dt;
+                                int count = Mathf.FloorToInt(moteCarry); moteCarry -= count;
+                                if (count > 0) _captureMotes.Stream(prismWorld, World(target), count, 14f, .4f, element);
+                            }
+                        }
+                        previousPoint = point;
+                    }
                     elapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
@@ -805,6 +847,7 @@ namespace Aevareth.UI
 
         private void ResetCapturePresentation()
         {
+            _captureMotes?.Clear();
             if (_itemPulse != null)
             {
                 _itemPulse.gameObject.SetActive(false);

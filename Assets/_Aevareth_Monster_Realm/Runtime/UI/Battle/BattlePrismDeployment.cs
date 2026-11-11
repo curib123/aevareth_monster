@@ -13,6 +13,8 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _prism;
         [SerializeField] private Image _closed, _upper, _lower, _glow;
         [SerializeField] private BattleRingGraphic _ring;
+        [Tooltip("Elemental energy released as the Prism opens and drawn back in as the monster materialises.")]
+        [SerializeField] private PrismMotes _motes;
         [SerializeField] private bool _fromRight;
         [SerializeField, Min(.05f)] private float _throwSeconds = .45f, _openSeconds = .18f, _revealSeconds = .42f;
         [SerializeField, Min(0f)] private float _arcHeight = 200f;
@@ -58,6 +60,7 @@ namespace Aevareth.UI
                     if (!materializing && (reducedMotion || time >= _throwSeconds + _openSeconds))
                     { AevarethUiRuntime.PlayCue(_materializeCue); materializing = true; }
                     Sample(elapsed / duration);
+                    EmitMotes(time, Time.unscaledDeltaTime, reducedMotion, reducedFlash);
                     elapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
@@ -65,6 +68,24 @@ namespace Aevareth.UI
                 AevarethUiRuntime.PlayCue(_completeCue);
             }
             finally { Cancel(); }
+        }
+
+        private float _moteCarry;
+        private bool _openedBurst;
+        private void EmitMotes(float time, float deltaTime, bool reducedMotion, bool reducedFlash)
+        {
+            if (_motes == null || reducedMotion || _prism == null) return;
+            float density = reducedFlash ? .5f : 1f;
+            Vector3 center = _prism.position;
+            if (time < _throwSeconds) return;
+            if (!_openedBurst) { _openedBurst = true; _motes.Burst(center, Mathf.CeilToInt(14 * density), 90f, .5f, _elementColor); }
+            if (time >= _throwSeconds + _openSeconds)
+            {
+                // The monster takes shape as the released energy gathers into it.
+                _moteCarry += 55f * density * deltaTime;
+                int count = Mathf.FloorToInt(_moteCarry); _moteCarry -= count;
+                if (count > 0) _motes.Converge(center, count, _prismSize * .9f, .4f, _elementColor);
+            }
         }
 
         /// <summary>Deterministic camera-preview and animation sampling without creating any UI.</summary>
@@ -154,6 +175,7 @@ namespace Aevareth.UI
                 _monster.GetComponent<BattleMonsterVisual>()?.Synchronize();
             }
             if (_prepared && _shadow != null) _shadow.alpha = _shadowAlpha;
+            _motes?.Clear(); _openedBurst = false; _moteCarry = 0f;
             _prepared = false; IsPlaying = false;
             gameObject.SetActive(false);
         }
