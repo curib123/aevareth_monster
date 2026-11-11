@@ -27,6 +27,7 @@ AudioImporter:
   loadInBackground: 0
   ambisonic: 0
   3D: 0
-  userData: Original deterministic synthesis (tools/audio/prism-summon-sleep.py); no external samples; subjective device audition pending
+  userData: Original deterministic synthesis (tools/audio/prism-summon-sleep.py);
+    no external samples; subjective device audition pending
   assetBundleName: 
   assetBundleVariant: 

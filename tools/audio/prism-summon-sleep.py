@@ -20,7 +20,7 @@ SR = 48000
 OUT = os.path.join("Assets", "_Aevareth_Monster_Realm", "Resources", "Aevareth", "Audio", "Sfx")
 CATALOG = os.path.join("Assets", "_Aevareth_Monster_Realm", "Resources", "Aevareth", "Audio", "NonSkillSfxCatalog.json")
 rng = np.random.default_rng(20261111)
-TARGET_RMS_DB, PEAK_DB = -20.0, -2.5
+TARGET_RMS_DB, PEAK_DB = -16.0, -2.5
 
 
 def tt(d):
@@ -116,7 +116,7 @@ def finish(x, fade_out=.05, fade_in=.002):
     rms = np.sqrt((active ** 2).mean())
     x = x * (10 ** (TARGET_RMS_DB / 20) / max(rms, 1e-9))
     ceiling = 10 ** (PEAK_DB / 20)
-    x = np.tanh(x / ceiling * .9) * ceiling / np.tanh(.9)
+    x = np.tanh(x / ceiling) * ceiling
     x[-1] = 0
     return x
 
