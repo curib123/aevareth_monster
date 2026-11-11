@@ -146,7 +146,8 @@ namespace Aevareth.Tests.PlayMode
             // Poll every frame through the throw, opening, absorption and landing; frames are captured at four marks.
             float began=Time.realtimeSinceStartup;int peakMotes=0,mark=0;
             var marks=new[]{.3f,.65f,1.0f,1.9f};var markNames=new[]{"failure-1-throw","failure-2-open","failure-3-absorb","failure-4-land"};
-            while(Time.realtimeSinceStartup-began<2f)
+            // Evidence captures cost whole frames, so follow the animation (the monster being absorbed) rather than the wall clock.
+            while(Time.realtimeSinceStartup-began<4f&&(mark<marks.Length||FindImage("Enemy Front Art").color.a>=.1f))
             {
                 peakMotes=Mathf.Max(peakMotes,motes.LiveCount);
                 if(mark<marks.Length&&Time.realtimeSinceStartup-began>=marks[mark])CapturePrismFrame(markNames[mark++]);
