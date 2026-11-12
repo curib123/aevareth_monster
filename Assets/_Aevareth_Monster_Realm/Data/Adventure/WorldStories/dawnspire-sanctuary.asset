@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: dawnspire-sanctuary
   Chapters:
   - MapId: dawnspire-sanctuary
-    Title: The Garden Without Walls
+    Title: The Fading Sanctuary
     Index: 6
     MinHours: 7
     MaxHours: 9
@@ -73,19 +73,16 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-1
     Title: 'The Garden Without Walls: The Evidence'
     Speaker: Avel, Garden Keeper
-    Prompt: The sanctuary's founding mural places an empty bench beside a spring
-      and an unbarred gate. Avel asks you to compare it with the newer crest that
-      hides the bench behind a wall. The older garden welcomed travelers before judging
-      their origin.
+    Prompt: Look, {player}. The sanctuary light is weak. Frightened travelers are
+      being turned away at the gate.
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Look at the dim sanctuary light
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: 'You sketch bench, spring, open gate: a place to rest, water to recover,
-        then free passage. The newer wall is an alteration, not the first vow.'
+      Response: That is not what this place is for. Let's change it.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-main-1-record
@@ -100,11 +97,10 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-2
     Title: 'The Garden Without Walls: The First Road'
     Speaker: Avel, Garden Keeper
-    Prompt: The gate wardens fear an unlit caravan; the orchard residents fear losing
-      their water. Choose which community to hear first, then bring its evidence
-      to a joint hearing.
+    Prompt: The gate travelers and the orchard families both worry. Who should we
+      hear first?
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Choose who to listen to first
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-1
@@ -112,16 +108,14 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Hear the travelers at the gate
-      Response: The travelers show the older entry seal, which promised refuge without
-        a crest. Their testimony can open the joint hearing.
+      Response: Good choice! We will listen to both.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Hear the orchard residents
-      Response: The orchard residents reveal an abandoned public channel. Their survey
-        proves that welcoming travelers need not empty the garden's spring.
+      Response: Good choice! We will listen to both.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-main-2-route-b
@@ -136,15 +130,10 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'The Garden Without Walls: The Mechanism'
     Speaker: Avel, Garden Keeper
-    Prompt: 'The mirror pool offers bench, spring and gate reflections. Arrange them
-      according to the older mural rather than the newer wall crest.
-
-
-      A wrong
-      arrangement is safe to reset. Review the recorded clues or use the hint, then
-      try again.'
+    Prompt: The mirror pool shows a bench, a spring and an open gate. Which order
+      matches the first promise?
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Set the three mirror reflections
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-2
@@ -160,8 +149,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Bench, spring, then open gate
-      Response: Reflected light reaches the public channel. The garden's closed districts
-        now share a visible source of water.
+      Response: Bench, spring, open gate! Rest, water, welcome.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-main-3-solve
@@ -190,19 +178,17 @@ MonoBehaviour:
     NodeId: adv-route-a
     Title: Hear the travelers at the gate
     Speaker: Avel, Garden Keeper
-    Prompt: The travelers show the older entry seal, which promised refuge without
-      a crest. Their testimony can open the joint hearing. Investigate the route's
-      evidence here before returning to resolve the shared mechanism.
+    Prompt: Remember the travelers? Their old seal promised a welcome with no crest.
+      Let's thank them!
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Thank the gate travelers again
     Kind: 5
     RequiredFlags:
     - adventure-choice-dawnspire-sanctuary-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The travelers show the older entry seal, which promised refuge without
-        a crest. Their testimony can open the joint hearing.
+      Response: Their seal opened the council meeting.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-route-a-witness
@@ -217,19 +203,17 @@ MonoBehaviour:
     NodeId: adv-route-b
     Title: Hear the orchard residents
     Speaker: Avel, Garden Keeper
-    Prompt: The orchard residents reveal an abandoned public channel. Their survey
-      proves that welcoming travelers need not empty the garden's spring. Investigate
-      the route's evidence here before returning to resolve the shared mechanism.
+    Prompt: Remember the orchard families? Their map found a public water branch.
+      Let's thank them!
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Thank the orchard families again
     Kind: 5
     RequiredFlags:
     - adventure-choice-dawnspire-sanctuary-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The orchard residents reveal an abandoned public channel. Their survey
-        proves that welcoming travelers need not empty the garden's spring.
+      Response: Their map shows welcome and water can live together.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-route-b-witness
@@ -244,11 +228,9 @@ MonoBehaviour:
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'The Garden Without Walls: The Shared Resolution'
     Speaker: Avel, Garden Keeper
-    Prompt: At the joint hearing, present either the travelers' entry seal or the
-      orchard's public-channel survey. Your chosen evidence must protect both welcome
-      and water.
+    Prompt: Bring the travelers' seal and the orchard map to the garden council.
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Show the council your helpers' proof
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-3
@@ -256,9 +238,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Hear the travelers at the gate'
-      Response: The travelers show the older entry seal, which promised refuge without
-        a crest. Their testimony can open the joint hearing. The second community
-        now receives the same care.
+      Response: The council nods. Welcome and water can live together.
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-main-2-route-a
       - adventure-complete-dawnspire-sanctuary-route-a
@@ -267,9 +247,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Hear the orchard residents'
-      Response: The orchard residents reveal an abandoned public channel. Their survey
-        proves that welcoming travelers need not empty the garden's spring. The first
-        community now shares its aid with its neighbor.
+      Response: The council nods. Welcome and water can live together.
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-main-2-route-b
       - adventure-complete-dawnspire-sanctuary-route-b
@@ -286,15 +264,10 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'The Garden Without Walls: The Last Promise'
     Speaker: Avel, Garden Keeper
-    Prompt: 'The Lumen Fountain asks whose reflection belongs in the garden: only
-      its founders, only its keepers or every traveler offered a place. Which restores
-      the first vow?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: 'The Lumen Fountain asks: whose reflection belongs in the garden? Founders,
+      keepers, or every traveler?'
     QuestId: dawnspire-sanctuary-promise
-    Objective: 
+    Objective: Answer the Lumen Fountain
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-4
@@ -324,8 +297,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Every traveler offered a place
-      Response: The public channel fills and the garden gate opens. Avel invites
-        the unlit caravan into the same refuge the orchard residents have restored.
+      Response: Every traveler! The gate opens, and the sanctuary glows like dawn.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-main-5-solve
@@ -1359,22 +1331,18 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-witness
     Title: 'Act I: The Founders'' Unbarred Gate: Hear the Witness'
-    Speaker: Avel, Garden Keeper
-    Prompt: At the sanctuary gate a family crest is demanded from travelers carrying
-      the founders' older open-door seal. A guard shows a newer rule that was added
-      during a temporary garden closure.
+    Speaker: Elian, Solar Scribe
+    Prompt: '{player}, travelers keep getting turned away at the gate! They do not
+      have the new family crest.'
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Meet Elian at the gate
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: At the sanctuary gate a family crest is demanded from travelers carrying
-        the founders' older open-door seal. A guard shows a newer rule that was added
-        during a temporary garden closure. The testimony is recorded with its source;
-        compare it with the independent record before deciding the case.
+      Response: That does not sound like the garden I know. Let's check the old promise.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-witness-listen
@@ -1389,21 +1357,17 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-record
     Title: 'Act I: The Founders'' Unbarred Gate: Inspect the Independent Record'
     Speaker: Avel, Garden Keeper
-    Prompt: The founding charter promises water, rest and a hearing before exclusion.
-      Its open-door seal belongs to the traveler, while the later family crest records
-      a garden steward's office rather than a right to refuge.
+    Prompt: The founding mural shows a bench, a spring and an open gate. The new
+      wall crest was added later.
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Read the founding mural
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The founding charter promises water, rest and a hearing before exclusion.
-        Its open-door seal belongs to the traveler, while the later family crest
-        records a garden steward's office rather than a right to refuge. Its symbols
-        and conditions remain available in your journal for the mechanisms ahead.
+      Response: Rest, water, welcome. That is the first promise.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-record-inspect
@@ -1418,34 +1382,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-approach
     Title: 'Act I: The Founders'' Unbarred Gate: Choose Your Investigation'
     Speaker: Avel, Garden Keeper
-    Prompt: 'At the sanctuary gate a family crest is demanded from travelers carrying
-      the founders'' older open-door seal. A guard shows a newer rule that was added
-      during a temporary garden closure.
-
-
-      Two approaches can establish what
-      happened. Choose whom to work beside first; their evidence determines the assistance
-      you can later use.'
+    Prompt: We can listen to the travelers or ask the orchard families. Who first?
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-record
     Choices:
     - Id: route-a
       Caption: Hear the refused travelers' account
-      Response: The travelers preserve the open-door seal beside a record of earlier
-        welcome. They ask for the hearing the charter promises, not a place above
-        the garden's residents.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Inspect the guard's closure orders
-      Response: The guard's order describes a temporary maintenance closure with
-        no change to the founding refuge vow. Its expiry was lost when the rule was
-        copied onto the permanent board.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-b
@@ -1459,16 +1412,10 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-mechanism
     Title: 'Act I: The Founders'' Unbarred Gate: Restore the Working Mechanism'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The gate board confuses a steward''s crest with a traveler''s refuge
-      seal. Apply the founding charter to provide care and a hearing before deciding
-      any remaining dispute.
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Speaker: Elian, Solar Scribe
+    Prompt: 'Set the mirrors: bench, spring, then open gate.'
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Set the mirrors in order
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-approach
@@ -1498,9 +1445,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Honor the open-door seal and provide water, rest and hearing
-      Response: Honor the open-door seal and provide water, rest and hearing. The
-        mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Shine! The old promise glows on the gate.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-mechanism-solve
@@ -1514,16 +1459,11 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-dispute
     Title: 'Act I: The Founders'' Unbarred Gate: Test the Contradiction'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'A council member argues that a rule''s public display makes it permanent.
-      The temporary order and copied board show how visibility can preserve a mistake
-      instead of authorizing it.
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Speaker: Elian, Solar Scribe
+    Prompt: A new rule says the crest proves who belongs. But the mural has no crest
+      at all!
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Talk to Elian about the new rule
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
@@ -1531,9 +1471,7 @@ MonoBehaviour:
     Choices:
     - Id: solve
       Caption: A copied temporary closure did not rewrite the founding charter
-      Response: A copied temporary closure did not rewrite the founding charter.
-        The hearing must now respond to what the evidence establishes instead of
-        repeating the original accusation.
+      Response: 'The first promise was: everyone is welcome.'
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-dispute-solve
@@ -1572,27 +1510,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-action
     Title: 'Act I: The Founders'' Unbarred Gate: Act on the Finding'
     Speaker: Avel, Garden Keeper
-    Prompt: 'A council member argues that a rule''s public display makes it permanent.
-      The temporary order and copied board show how visibility can preserve a mistake
-      instead of authorizing it.
-
-
-      The finding is recorded: A copied temporary
-      closure did not rewrite the founding charter. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's open the gate to the waiting caravan.
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Open the gate to the caravan
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Hear the refused travelers'' account'
-      Response: The travelers preserve the open-door seal beside a record of earlier
-        welcome. They ask for the hearing the charter promises, not a place above
-        the garden's residents. You put that evidence to work while preserving the
-        other community's right to be heard.
+      Response: The travelers step in and breathe out. Thank you, {player}!
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-a
       GrantedFlags:
@@ -1600,10 +1527,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Inspect the guard''s closure orders'
-      Response: The guard's order describes a temporary maintenance closure with
-        no change to the founding refuge vow. Its expiry was lost when the rule was
-        copied onto the permanent board. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: The travelers step in and breathe out. Thank you, {player}!
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-b
       GrantedFlags:
@@ -1618,25 +1542,17 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-balance
     Title: 'Act I: The Founders'' Unbarred Gate: Protect the Next Traveler'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The travelers receive water, but the hearing is scheduled in a locked
-      residents-only room. Which condition still prevents the charter''s promised
-      hearing?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Elian, Solar Scribe
+    Prompt: We will post the old promise at the gate for everyone.
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Post the old promise at the gate
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-action
     Choices:
     - Id: solve
       Caption: The hearing room must be accessible to the people being heard
-      Response: The hearing room must be accessible to the people being heard. The
-        practical protection remains in place after the first success; a second keeper
-        can now test your response to a changed tactical pattern.
+      Response: Now anyone can read it. No one is turned away.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-balance-solve
@@ -1674,12 +1590,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
     Title: 'Act I: The Founders'' Unbarred Gate: The Overlooked Margin'
     Speaker: Avel, Garden Keeper
-    Prompt: The first steward's record includes travelers becoming gardeners after
-      refuge was given freely. It does not require future service as the price of
-      being welcomed. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Elian found one more clue about the old gate promise. Come and see!
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
@@ -1687,10 +1600,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'The first steward''s record includes travelers becoming gardeners
-        after refuge was given freely. It does not require future service as the
-        price of being welcomed. Its practical requirement is recorded: Preserve
-        refuge as care rather than a debt of service.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-1-inspect
@@ -1705,24 +1615,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-2
     Title: 'Act I: The Founders'' Unbarred Gate: Read the Margin''s Requirement'
     Speaker: Avel, Garden Keeper
-    Prompt: 'The first steward''s record includes travelers becoming gardeners after
-      refuge was given freely. It does not require future service as the price of
-      being welcomed. Which requirement follows from the margin you inspected at
-      the previous location?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-1
     Choices:
     - Id: solve
       Caption: Preserve refuge as care rather than a debt of service
-      Response: Preserve refuge as care rather than a debt of service. The overlooked
-        evidence now has a working place in the plan, rather than a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-2-solve
@@ -1759,30 +1661,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-3
     Title: 'Act I: The Founders'' Unbarred Gate: Who Can Verify the Correction?'
     Speaker: Avel, Garden Keeper
-    Prompt: A hearing notice is posted inside the residents-only gate that the petition
-      challenges. The petitioners can see its back but cannot read its time or room.
-      Choose whether the affected witnesses or paired independent keepers should
-      present this new inspection; preserve its specific result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Ask Elian who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: A copied temporary closure did not rewrite the founding charter.
-        The original witnesses present the correction with the margin preserved beside
-        their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Preserve refuge as care rather than a debt of service. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-3-independent
@@ -1797,14 +1692,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-4
     Title: 'Independent Inspection: founders gate'
     Speaker: Avel, Garden Keeper
-    Prompt: 'Which placement makes the promised hearing accessible to its petitioners?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-3
@@ -1827,9 +1717,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Post the full notice outside the disputed gate as well
-      Response: Post the full notice outside the disputed gate as well. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-4-solve
@@ -1851,30 +1739,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-5
     Title: 'Act I: The Founders'' Unbarred Gate: Care During the Repair'
     Speaker: Avel, Garden Keeper
-    Prompt: A traveler can enter the hearing room but cannot understand its steward-only
-      symbols. The founding seal's public key still names those symbols in ordinary
-      words. People still need care while this newly observed condition is corrected.
-      Choose a temporary supervised arrangement or a clearly marked alternate refuge,
-      preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: The hearing room must be accessible to the people being heard. Shared
-        witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Preserve refuge as care rather than a debt of service. The alternate
-        refuge keeps the affected people safe while independent keepers verify the
-        final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-5-alternate
@@ -1889,23 +1770,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-6
     Title: 'Independent Inspection: founders gate'
     Speaker: Avel, Garden Keeper
-    Prompt: 'Which addition makes the hearing''s procedure usable without requiring
-      steward status?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-5
     Choices:
     - Id: solve
       Caption: Provide the public symbol key in ordinary words
-      Response: Provide the public symbol key in ordinary words. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-6-solve
@@ -1943,30 +1817,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-conclusion
     Title: 'Act I: The Founders'' Unbarred Gate: The Lasting Resolution'
     Speaker: Avel, Garden Keeper
-    Prompt: The gate can follow its founding promise again. Decide whether the corrected
-      rule should be read jointly by guards and travelers or displayed with the temporary
-      order's full history. The mechanism, witness, contradiction and ongoing protection
-      are all recorded; choose who will carry that work after your party leaves.
+    Prompt: The gate stands open again! The light is a little brighter.
     QuestId: dawnspire-sanctuary-act-founders-gate
-    Objective: 
+    Objective: Tell Avel the gate is open
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-6
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: A copied temporary closure did not rewrite the founding charter.
-        The hearing room must be accessible to the people being heard. The community
-        preserves the complete evidence and its chosen public resolution.
+      Response: One promise remembered, {player}. Now the water.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Preserve refuge as care rather than a debt of service. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: One promise remembered, {player}. Now the water.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-conclusion-paired
@@ -2028,22 +1895,18 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-public-water-witness
     Title: 'Act II: The Aqueduct''s Hidden Branch: Hear the Witness'
-    Speaker: Avel, Garden Keeper
-    Prompt: The outer garden is told its spring cannot support another refuge. The
-      central fountain overflows while an old aqueduct branch ends behind a decorative
-      crest above the outer beds.
+    Speaker: Oriel, Garden Neighbor
+    Prompt: The fountain is overflowing, but my flower beds are dry! Something blocks
+      the water.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Meet Oriel at the flower beds
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The outer garden is told its spring cannot support another refuge.
-        The central fountain overflows while an old aqueduct branch ends behind a
-        decorative crest above the outer beds. The testimony is recorded with its
-        source; compare it with the independent record before deciding the case.
+      Response: Plenty of water, but none for the beds. Let's follow the pipe.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-witness-listen
@@ -2058,22 +1921,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-record
     Title: 'Act II: The Aqueduct''s Hidden Branch: Inspect the Independent Record'
     Speaker: Avel, Garden Keeper
-    Prompt: The aqueduct plan distinguishes a measured public branch from an ornamental
-      overflow. It requires the public measure to be set before the ornament fills,
-      and its inspection mark belongs on both sides of the wall.
+    Prompt: A map shows a public branch hidden behind a decorative crest.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Read the water map
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The aqueduct plan distinguishes a measured public branch from an
-        ornamental overflow. It requires the public measure to be set before the
-        ornament fills, and its inspection mark belongs on both sides of the wall.
-        Its symbols and conditions remain available in your journal for the mechanisms
-        ahead.
+      Response: A secret branch! The crest hides it.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-record-inspect
@@ -2088,34 +1945,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-approach
     Title: 'Act II: The Aqueduct''s Hidden Branch: Choose Your Investigation'
     Speaker: Avel, Garden Keeper
-    Prompt: 'The outer garden is told its spring cannot support another refuge. The
-      central fountain overflows while an old aqueduct branch ends behind a decorative
-      crest above the outer beds.
-
-
-      Two approaches can establish what happened.
-      Choose whom to work beside first; their evidence determines the assistance
-      you can later use.'
+    Prompt: We can ask the garden neighbors or check the fountain. Who first?
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Choose where to look first
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-record
     Choices:
     - Id: route-a
       Caption: Measure the fountain's unused overflow
-      Response: The fountain keeper records water leaving the overflow unused. The
-        measurement separates a claim of shortage from the actual distribution of
-        the spring.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Trace the sealed branch above the outer beds
-      Response: The outer gardeners uncover a public measure behind the crest. Its
-        intact scale shows that a controlled shared branch was part of the original
-        plan.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-b
@@ -2129,16 +1975,10 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-public-water-mechanism
     Title: 'Act II: The Aqueduct''s Hidden Branch: Restore the Working Mechanism'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The aqueduct controls offer the measured public branch and the ornamental
-      overflow. Use the plan to supply the outer refuge before filling the display
-      basin.
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Oriel, Garden Neighbor
+    Prompt: Open the public branch just a little bit.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Open the public water branch
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-approach
@@ -2161,9 +2001,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Set the public branch measure before the ornamental overflow
-      Response: Set the public branch measure before the ornamental overflow. The
-        mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Splash! Water rolls into the outer beds.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-mechanism-solve
@@ -2184,16 +2022,11 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-public-water-dispute
     Title: 'Act II: The Aqueduct''s Hidden Branch: Test the Contradiction'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'A steward calls the outer beds wasteful because they receive less water
-      yet grow poorly. The sealed branch and unused overflow show that low supply
-      explains the condition being blamed on them.
-
-
-      A wrong arrangement is
-      safe to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Oriel, Garden Neighbor
+    Prompt: Some say we must keep the water for the fountain. But the fountain is
+      already full!
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Talk to Oriel about the fountain
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
@@ -2225,9 +2058,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The outer beds were denied their measured supply
-      Response: The outer beds were denied their measured supply. The hearing must
-        now respond to what the evidence establishes instead of repeating the original
-        accusation.
+      Response: Sharing does not empty the spring. It makes the garden bloom.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-dispute-solve
@@ -2242,27 +2073,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-action
     Title: 'Act II: The Aqueduct''s Hidden Branch: Act on the Finding'
     Speaker: Avel, Garden Keeper
-    Prompt: 'A steward calls the outer beds wasteful because they receive less water
-      yet grow poorly. The sealed branch and unused overflow show that low supply
-      explains the condition being blamed on them.
-
-
-      The finding is recorded:
-      The outer beds were denied their measured supply. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's let travelers and neighbors tend the beds together.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Tend the beds together
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Measure the fountain''s unused overflow'
-      Response: The fountain keeper records water leaving the overflow unused. The
-        measurement separates a claim of shortage from the actual distribution of
-        the spring. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Tiny sprouts pop up. Everyone smiles.
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-a
       GrantedFlags:
@@ -2271,10 +2091,7 @@ MonoBehaviour:
     - Id: route-b
       Caption: 'Apply the assistance from: Trace the sealed branch above the outer
         beds'
-      Response: The outer gardeners uncover a public measure behind the crest. Its
-        intact scale shows that a controlled shared branch was part of the original
-        plan. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Tiny sprouts pop up. Everyone smiles.
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-b
       GrantedFlags:
@@ -2289,16 +2106,10 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-public-water-balance
     Title: 'Act II: The Aqueduct''s Hidden Branch: Protect the Next Traveler'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The restored public measure is visible only to the fountain keeper.
-      Which inspection arrangement follows the plan''s two-sided mark?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Oriel, Garden Neighbor
+    Prompt: We will water a sunny bed and a shady bed, so the test is fair.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Water a sunny bed and a shady bed
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-action
@@ -2328,9 +2139,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Let both inner and outer gardeners inspect the same measure
-      Response: Let both inner and outer gardeners inspect the same measure. The
-        practical protection remains in place after the first success; a second keeper
-        can now test your response to a changed tactical pattern.
+      Response: Now everyone can see the water works.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-balance-solve
@@ -2345,12 +2154,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-extension-1
     Title: 'Act II: The Aqueduct''s Hidden Branch: The Overlooked Margin'
     Speaker: Avel, Garden Keeper
-    Prompt: A repair log records outer gardeners rescuing the fountain during a drought.
-      The public branch was reciprocal refuge infrastructure rather than an ornamental
-      favor. This independent margin changes how the act's first conclusion must
-      be preserved; inspect it before the final hearing.
+    Prompt: Oriel found one more clue about the garden water. Come and see!
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-balance
@@ -2358,10 +2164,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A repair log records outer gardeners rescuing the fountain during
-        a drought. The public branch was reciprocal refuge infrastructure rather
-        than an ornamental favor. Its practical requirement is recorded: Restore
-        the outer gardeners'' repair work to the aqueduct history.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-1-inspect
@@ -2376,16 +2179,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-extension-2
     Title: 'Act II: The Aqueduct''s Hidden Branch: Read the Margin''s Requirement'
     Speaker: Avel, Garden Keeper
-    Prompt: 'A repair log records outer gardeners rescuing the fountain during a
-      drought. The public branch was reciprocal refuge infrastructure rather than
-      an ornamental favor. Which requirement follows from the margin you inspected
-      at the previous location?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-1
@@ -2415,9 +2211,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Restore the outer gardeners' repair work to the aqueduct history
-      Response: Restore the outer gardeners' repair work to the aqueduct history.
-        The overlooked evidence now has a working place in the plan, rather than
-        a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-2-solve
@@ -2432,30 +2226,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-extension-3
     Title: 'Act II: The Aqueduct''s Hidden Branch: Who Can Verify the Correction?'
     Speaker: Avel, Garden Keeper
-    Prompt: The inner aqueduct scale uses deep marks and the outer copy uses half-depth
-      marks with twice the spacing. Comparing their raw numbers makes the same flow
-      appear unequal. Choose whether the affected witnesses or paired independent
-      keepers should present this new inspection; preserve its specific result for
-      the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Ask Oriel who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The outer beds were denied their measured supply. The original witnesses
-        present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Restore the outer gardeners' repair work to the aqueduct history.
-        Independent keepers compare the old claim, witness and repaired condition
-        without erasing their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-3-independent
@@ -2470,14 +2257,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-extension-4
     Title: 'Independent Inspection: public water'
     Speaker: Avel, Garden Keeper
-    Prompt: 'What must the joint inspectors compare before judging distribution from
-      the two scales?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-3
@@ -2493,9 +2275,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Convert both readings to the same flow measure
-      Response: Convert both readings to the same flow measure. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-4-solve
@@ -2524,31 +2304,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-extension-5
     Title: 'Act II: The Aqueduct''s Hidden Branch: Care During the Repair'
     Speaker: Avel, Garden Keeper
-    Prompt: A garden trial compares a shaded outer bed with a sunlit inner bed and
-      blames their difference entirely on water. The maintenance book requires comparable
-      light before testing the aqueduct's effect. People still need care while this
-      newly observed condition is corrected. Choose a temporary supervised arrangement
-      or a clearly marked alternate refuge, preserving the inspection result for
-      the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Let both inner and outer gardeners inspect the same measure. Shared
-        witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Restore the outer gardeners' repair work to the aqueduct history.
-        The alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-5-alternate
@@ -2563,14 +2335,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-extension-6
     Title: 'Independent Inspection: public water'
     Speaker: Avel, Garden Keeper
-    Prompt: 'Which comparison can test the repaired water distribution fairly?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-5
@@ -2600,9 +2367,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Compare beds with similar light and measured water
-      Response: Compare beds with similar light and measured water. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-6-solve
@@ -2617,31 +2382,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-public-water-conclusion
     Title: 'Act II: The Aqueduct''s Hidden Branch: The Lasting Resolution'
     Speaker: Avel, Garden Keeper
-    Prompt: The spring can serve its gardens and the people arriving beyond them.
-      Decide whether its public measure should be maintained by one mixed crew or
-      by paired independent witnesses. The mechanism, witness, contradiction and
-      ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The outer beds are green again! The sanctuary is blooming.
     QuestId: dawnspire-sanctuary-act-public-water
-    Objective: 
+    Objective: Tell Avel about the garden
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-6
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The outer beds were denied their measured supply. Let both inner
-        and outer gardeners inspect the same measure. The community preserves the
-        complete evidence and its chosen public resolution.
+      Response: Next, the garden council.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Restore the outer gardeners' repair work to the aqueduct history.
-        Two independently held records preserve both the repair and the right to
-        question how it is maintained.
+      Response: Next, the garden council.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-conclusion-paired
@@ -2703,23 +2460,18 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-open-council-witness
     Title: 'Act III: The Hearing Beneath the Mural: Hear the Witness'
-    Speaker: Avel, Garden Keeper
-    Prompt: The garden council cites a mural that shows only its founders seated.
-      A painter's rubbing preserves an empty bench under fresh gold paint, and an
-      old minute records a traveler's unanswered petition.
+    Speaker: Elian, Solar Scribe
+    Prompt: A traveler asked for a council meeting, but the notice is posted inside
+      the closed gate! They cannot read it.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Meet Elian at the council
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The garden council cites a mural that shows only its founders seated.
-        A painter's rubbing preserves an empty bench under fresh gold paint, and
-        an old minute records a traveler's unanswered petition. The testimony is
-        recorded with its source; compare it with the independent record before deciding
-        the case.
+      Response: Let's put the notice where everyone can see.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-witness-listen
@@ -2734,21 +2486,17 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-record
     Title: 'Act III: The Hearing Beneath the Mural: Inspect the Independent Record'
     Speaker: Avel, Garden Keeper
-    Prompt: The hearing rule requires a claim, the affected person's reply and an
-      inspectable record of the decision. The empty bench represents the next unheard
-      traveler, not a missing founder's throne.
+    Prompt: An old page records the traveler's reply in the margin. The new copy
+      left it out!
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Read the old council page
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The hearing rule requires a claim, the affected person's reply and
-        an inspectable record of the decision. The empty bench represents the next
-        unheard traveler, not a missing founder's throne. Its symbols and conditions
-        remain available in your journal for the mechanisms ahead.
+      Response: A missing reply! That is not fair.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-record-inspect
@@ -2763,34 +2511,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-approach
     Title: 'Act III: The Hearing Beneath the Mural: Choose Your Investigation'
     Speaker: Avel, Garden Keeper
-    Prompt: 'The garden council cites a mural that shows only its founders seated.
-      A painter''s rubbing preserves an empty bench under fresh gold paint, and an
-      old minute records a traveler''s unanswered petition.
-
-
-      Two approaches
-      can establish what happened. Choose whom to work beside first; their evidence
-      determines the assistance you can later use.'
+    Prompt: We can ask the traveler or check the council papers. Who first?
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-record
     Choices:
     - Id: route-a
       Caption: Inspect the painter's older rubbing
-      Response: The painter preserves the gold layer with its date instead of simply
-        scraping it away. The rubbing and overpaint can now be compared by anyone
-        at the hearing.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Read the unanswered petition's minute
-      Response: The petition's margin contains the traveler's reply under a later
-        pasted summary. You recover the reply with its provenance intact rather than
-        replacing the entire old minute.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-b
@@ -2804,16 +2541,10 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-open-council-mechanism
     Title: 'Act III: The Hearing Beneath the Mural: Restore the Working Mechanism'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The hearing desk has room for a claim, a reply and a final record. Use
-      the rule to arrange a hearing that does not decide the petition before its
-      author can answer.
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Speaker: Elian, Solar Scribe
+    Prompt: Put both the question and the reply in the notice.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Add the reply to the notice
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-approach
@@ -2843,9 +2574,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Hear claim and reply before making the inspectable record
-      Response: Hear claim and reply before making the inspectable record. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Scratch, scratch. The notice is complete.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-mechanism-solve
@@ -2859,16 +2588,10 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-open-council-dispute
     Title: 'Act III: The Hearing Beneath the Mural: Test the Contradiction'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The council argues that restoring the bench would erase the founders''
-      history. The dated rubbing and preserved gold layer allow the alteration and
-      the original welcome to be seen together.
-
-
-      A wrong arrangement is safe
-      to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Elian, Solar Scribe
+    Prompt: Some say the council already decided. But the traveler was never heard.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Talk to Elian about the decision
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
@@ -2876,9 +2599,7 @@ MonoBehaviour:
     Choices:
     - Id: solve
       Caption: Preserving both layers makes the altered history inspectable
-      Response: Preserving both layers makes the altered history inspectable. The
-        hearing must now respond to what the evidence establishes instead of repeating
-        the original accusation.
+      Response: Listening comes first, then deciding.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-dispute-solve
@@ -2917,27 +2638,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-action
     Title: 'Act III: The Hearing Beneath the Mural: Act on the Finding'
     Speaker: Avel, Garden Keeper
-    Prompt: 'The council argues that restoring the bench would erase the founders''
-      history. The dated rubbing and preserved gold layer allow the alteration and
-      the original welcome to be seen together.
-
-
-      The finding is recorded:
-      Preserving both layers makes the altered history inspectable. Use the assistance
-      established on your chosen investigation route; an unrelated title or a stronger
-      companion cannot replace that evidence.'
+    Prompt: Let's hold the meeting with the traveler in the room.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Hold the meeting with the traveler
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the painter''s older rubbing'
-      Response: The painter preserves the gold layer with its date instead of simply
-        scraping it away. The rubbing and overpaint can now be compared by anyone
-        at the hearing. You put that evidence to work while preserving the other
-        community's right to be heard.
+      Response: Everyone listens. The council smiles and nods.
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-a
       GrantedFlags:
@@ -2945,10 +2655,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Read the unanswered petition''s minute'
-      Response: The petition's margin contains the traveler's reply under a later
-        pasted summary. You recover the reply with its provenance intact rather than
-        replacing the entire old minute. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: Everyone listens. The council smiles and nods.
       RequiredFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-b
       GrantedFlags:
@@ -2963,25 +2670,17 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-open-council-balance
     Title: 'Act III: The Hearing Beneath the Mural: Protect the Next Traveler'
-    Speaker: Avel, Garden Keeper
-    Prompt: 'The petition is answered, but the council proposes keeping the full
-      minute private and publishing only its favorable summary. Which part of the
-      hearing rule would be lost?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Speaker: Elian, Solar Scribe
+    Prompt: We will keep the notice in the plaza and the papers in the library.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Keep the notice where all can see
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-action
     Choices:
     - Id: solve
       Caption: The inspectable record of claim, reply and decision
-      Response: The inspectable record of claim, reply and decision. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Anyone can find them now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-balance-solve
@@ -3019,12 +2718,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-extension-1
     Title: 'Act III: The Hearing Beneath the Mural: The Overlooked Margin'
     Speaker: Avel, Garden Keeper
-    Prompt: An older minute shows a founder changing their decision after a visitor
-      replied. The council's authority once included the ability to be corrected.
-      This independent margin changes how the act's first conclusion must be preserved;
-      inspect it before the final hearing.
+    Prompt: Elian found one more clue about the council notice. Come and see!
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-balance
@@ -3032,10 +2728,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'An older minute shows a founder changing their decision after a
-        visitor replied. The council''s authority once included the ability to be
-        corrected. Its practical requirement is recorded: Preserve correction as
-        part of the council''s legitimate work.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-1-inspect
@@ -3050,25 +2743,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-extension-2
     Title: 'Act III: The Hearing Beneath the Mural: Read the Margin''s Requirement'
     Speaker: Avel, Garden Keeper
-    Prompt: 'An older minute shows a founder changing their decision after a visitor
-      replied. The council''s authority once included the ability to be corrected.
-      Which requirement follows from the margin you inspected at the previous location?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-1
     Choices:
     - Id: solve
       Caption: Preserve correction as part of the council's legitimate work
-      Response: Preserve correction as part of the council's legitimate work. The
-        overlooked evidence now has a working place in the plan, rather than a decorative
-        mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-2-solve
@@ -3106,31 +2790,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-extension-3
     Title: 'Act III: The Hearing Beneath the Mural: Who Can Verify the Correction?'
     Speaker: Avel, Garden Keeper
-    Prompt: The restored minute contains the traveler's reply, but the council's
-      published copy still replaces it with a blank ruled space. Both copies carry
-      the same official date. Choose whether the affected witnesses or paired independent
-      keepers should present this new inspection; preserve its specific result for
-      the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Ask Elian who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: Preserving both layers makes the altered history inspectable. The
-        original witnesses present the correction with the margin preserved beside
-        their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Preserve correction as part of the council's legitimate work. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-3-independent
@@ -3145,14 +2821,9 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-extension-4
     Title: 'Independent Inspection: open council'
     Speaker: Avel, Garden Keeper
-    Prompt: 'Which source should a public correction preserve to establish the omitted
-      reply?
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-3
@@ -3175,9 +2846,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the full reply and compare both same-date copies
-      Response: Keep the full reply and compare both same-date copies. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-4-solve
@@ -3199,30 +2868,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-extension-5
     Title: 'Act III: The Hearing Beneath the Mural: Care During the Repair'
     Speaker: Avel, Garden Keeper
-    Prompt: The council archive preserves a correction but files it under a private
-      family name absent from the original claim. Its public index still points only
-      to the old summary. People still need care while this newly observed condition
-      is corrected. Choose a temporary supervised arrangement or a clearly marked
-      alternate refuge, preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: The inspectable record of claim, reply and decision. Shared witnesses
-        keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Preserve correction as part of the council's legitimate work. The
-        alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-5-alternate
@@ -3237,23 +2899,16 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-extension-6
     Title: 'Independent Inspection: open council'
     Speaker: Avel, Garden Keeper
-    Prompt: 'How can a future traveler find the correction from the original disputed
-      claim?
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-5
     Choices:
     - Id: solve
       Caption: Link the public index to the claim and its correction
-      Response: Link the public index to the claim and its correction. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-6-solve
@@ -3291,31 +2946,23 @@ MonoBehaviour:
     NodeId: adv-dawnspire-sanctuary-act-open-council-conclusion
     Title: 'Act III: The Hearing Beneath the Mural: The Lasting Resolution'
     Speaker: Avel, Garden Keeper
-    Prompt: The empty bench can return to the hearing. Decide whether the next session
-      should invite the old petitioners first or ask travelers to choose an independent
-      witness for every future minute. The mechanism, witness, contradiction and
-      ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The council is fair again! The sanctuary light is shining.
     QuestId: dawnspire-sanctuary-act-open-council
-    Objective: 
+    Objective: Tell Avel the council is fair
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-6
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: Preserving both layers makes the altered history inspectable. The
-        inspectable record of claim, reply and decision. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: The dawn is back, {player}. Let's meet the Dawnspire Guardian!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Preserve correction as part of the council's legitimate work. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: The dawn is back, {player}. Let's meet the Dawnspire Guardian!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-conclusion-paired

@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: emberfall-peaks
   Chapters:
   - MapId: emberfall-peaks
-    Title: A Hearth for Every Refuge
+    Title: The Dying Flame
     Index: 2
     MinHours: 5
     MaxHours: 7
@@ -61,19 +61,16 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-1
     Title: 'A Hearth for Every Refuge: The Evidence'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The first kiln''s wall depicts three vents: a low shelter, a broad shared
-      flue and a narrow crown chimney. The oldest soot lies at the shelter, showing
-      that the mountain once warmed its people before its monuments.'
+    Prompt: Look, {player}. The sacred flame is tiny now. It warms every village
+      on this mountain. We must save it!
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Look at the weak sacred flame
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: 'You recover the kiln maker''s rule: shelter heat first, excess through
-        the shared flue, crown chimney last. A carrying cradle protects the living
-        coal.'
+      Response: Let's help the cold villages first.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-main-1-record
@@ -88,11 +85,10 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-2
     Title: 'A Hearth for Every Refuge: The First Road'
     Speaker: Kael, Hearth Keeper
-    Prompt: A cold miners' refuge and the upper nursery both need the first coal.
-      Choose a safe route to warm one first; their residents will then help carry
-      warmth to the other.
+    Prompt: The cold mine refuge and the nursery both need warm coal. Which one should
+      we warm first?
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Pick a village to warm first
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-1
@@ -100,16 +96,14 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Warm the miners' refuge
-      Response: The miners repair the cradle's stone feet. You can carry the coal
-        across the basalt gate without drawing heat from living roots.
+      Response: Good pick! They will help each other later.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Warm the upper nursery
-      Response: The nursery tenders line the cradle with ashflower clay. Its gentle
-        heat can cross the basalt gate without burning the refuge bridge.
+      Response: Good pick! They will help each other later.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-main-2-route-b
@@ -124,15 +118,10 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'A Hearth for Every Refuge: The Mechanism'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'A shelter vent, shared flue and crown chimney compete for the kiln''s
-      first heat. Which configuration follows the oldest soot and preserves the coal?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: The old kiln has three vents. Shelter first, shared flue second, crown
+      last.
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Set the three kiln vents
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-2
@@ -140,8 +129,7 @@ MonoBehaviour:
     Choices:
     - Id: solve
       Caption: Shelter open, shared flue balanced, crown low
-      Response: The kiln burns steadily instead of flaring. You take a living coal
-        in the protected cradle, not a resource that must be farmed again.
+      Response: Whoomph! The kiln glows steady, not wild.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-main-3-solve
@@ -178,19 +166,17 @@ MonoBehaviour:
     NodeId: adv-route-a
     Title: Warm the miners' refuge
     Speaker: Kael, Hearth Keeper
-    Prompt: The miners repair the cradle's stone feet. You can carry the coal across
-      the basalt gate without drawing heat from living roots. Investigate the route's
-      evidence here before returning to resolve the shared mechanism.
+    Prompt: Remember the miners? They fixed the cradle's stone feet. Let's thank
+      them!
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Thank the miners again
     Kind: 5
     RequiredFlags:
     - adventure-choice-emberfall-peaks-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The miners repair the cradle's stone feet. You can carry the coal
-        across the basalt gate without drawing heat from living roots.
+      Response: Now the coal can cross the basalt gate safely.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-route-a-witness
@@ -205,19 +191,17 @@ MonoBehaviour:
     NodeId: adv-route-b
     Title: Warm the upper nursery
     Speaker: Kael, Hearth Keeper
-    Prompt: The nursery tenders line the cradle with ashflower clay. Its gentle heat
-      can cross the basalt gate without burning the refuge bridge. Investigate the
-      route's evidence here before returning to resolve the shared mechanism.
+    Prompt: Remember the nursery tenders? They lined the cradle with clay. Let's
+      thank them!
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Thank the nursery tenders again
     Kind: 5
     RequiredFlags:
     - adventure-choice-emberfall-peaks-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The nursery tenders line the cradle with ashflower clay. Its gentle
-        heat can cross the basalt gate without burning the refuge bridge.
+      Response: Now the coal can cross the bridge without a single scorch.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-route-b-witness
@@ -232,11 +216,10 @@ MonoBehaviour:
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'A Hearth for Every Refuge: The Shared Resolution'
     Speaker: Kael, Hearth Keeper
-    Prompt: At the basalt gate the hearth's draft pulls toward the shrine. Use the
-      cradle prepared by the people you warmed first and restore the second refuge
-      before approaching the crown.
+    Prompt: The coal travels in a special cradle. Our new friends know how to carry
+      it safely.
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Carry the coal to the other village
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-3
@@ -244,9 +227,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Warm the miners'' refuge'
-      Response: The miners repair the cradle's stone feet. You can carry the coal
-        across the basalt gate without drawing heat from living roots. The second
-        community now receives the same care.
+      Response: Warm at last! The second village glows with coal-light.
       RequiredFlags:
       - adventure-choice-emberfall-peaks-main-2-route-a
       - adventure-complete-emberfall-peaks-route-a
@@ -255,9 +236,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Warm the upper nursery'
-      Response: The nursery tenders line the cradle with ashflower clay. Its gentle
-        heat can cross the basalt gate without burning the refuge bridge. The first
-        community now shares its aid with its neighbor.
+      Response: Warm at last! The second village glows with coal-light.
       RequiredFlags:
       - adventure-choice-emberfall-peaks-main-2-route-b
       - adventure-complete-emberfall-peaks-route-b
@@ -274,15 +253,10 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'A Hearth for Every Refuge: The Last Promise'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The altar asks whether the last ember belongs to its crown, its keeper
-      or every cold refuge. The kiln maker''s wall shows the answer.
-
-
-      A wrong
-      arrangement is safe to reset. Review the recorded clues or use the hint, then
-      try again.'
+    Prompt: One ember is left. Does it belong to the crown, to the keeper, or to
+      everyone who is cold?
     QuestId: emberfall-peaks-promise
-    Objective: 
+    Objective: Share the last ember
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-4
@@ -304,9 +278,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Share the ember among the refuges
-      Response: Both refuges answer with a steady light. Kael carries the renewed
-        hearth's promise to the guardian rather than claiming that a battle alone
-        repaired the mountain.
+      Response: To everyone! Both villages glow, and Kael smiles.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-main-5-solve
@@ -1097,22 +1069,18 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-mine-breath-witness
     Title: 'Act I: The Mine That Must Breathe: Hear the Witness'
-    Speaker: Kael, Hearth Keeper
-    Prompt: Miners report that their old refuge is warmer but harder to breathe in.
-      A foreman's chalk mark labels the sealed upper vent as lost heat, while an
-      older safety mark labels it shared air.
+    Speaker: Doran, Caldera Surveyor
+    Prompt: '{player}! The miners'' refuge is warm, but everyone feels dizzy. Something
+      is wrong with the air!'
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Meet Doran at the mine refuge
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: Miners report that their old refuge is warmer but harder to breathe
-        in. A foreman's chalk mark labels the sealed upper vent as lost heat, while
-        an older safety mark labels it shared air. The testimony is recorded with
-        its source; compare it with the independent record before deciding the case.
+      Response: Dizzy from stuffy air? Let's check the vents.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-witness-listen
@@ -1127,21 +1095,17 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-mine-breath-record
     Title: 'Act I: The Mine That Must Breathe: Inspect the Independent Record'
     Speaker: Kael, Hearth Keeper
-    Prompt: A mine engineer's slate pairs a low fresh-air intake with an open high
-      exhaust. The kiln may add heat only after that rising path is established,
-      and every refuge needs an independent exit.
+    Prompt: 'An engineer''s slate says: fresh air in low, hot air out high. Then
+      add heat.'
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Read the old engineer's slate
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: A mine engineer's slate pairs a low fresh-air intake with an open
-        high exhaust. The kiln may add heat only after that rising path is established,
-        and every refuge needs an independent exit. Its symbols and conditions remain
-        available in your journal for the mechanisms ahead.
+      Response: Air first, heat after. Simple!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-record-inspect
@@ -1156,34 +1120,23 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-mine-breath-approach
     Title: 'Act I: The Mine That Must Breathe: Choose Your Investigation'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'Miners report that their old refuge is warmer but harder to breathe
-      in. A foreman''s chalk mark labels the sealed upper vent as lost heat, while
-      an older safety mark labels it shared air.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can check the low air door or climb to the high vent. Which one first?
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Choose which vent to check first
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-record
     Choices:
     - Id: route-a
       Caption: Inspect the low intake with the miners
-      Response: The miners remove a fallen grate from the intake and preserve the
-        foreman's chalk beside the older safety mark. Their refuge can receive fresh
-        air without abandoning its warmth.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Climb to the sealed upper exhaust
-      Response: You open the upper exhaust with a rescue keeper watching from below.
-        The rising draft proves why a vent cannot be judged only by how much heat
-        escapes it.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-approach-route-b
@@ -1197,16 +1150,10 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-mine-breath-mechanism
     Title: 'Act I: The Mine That Must Breathe: Restore the Working Mechanism'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'The mine''s controls offer intake, exhaust and kiln feed. Use the engineer''s
-      slate to establish a breathing route before warming the occupied refuge.
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Doran, Caldera Surveyor
+    Prompt: Open the low door and the high vent first. Then feed the kiln.
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Open the low and high vents
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-approach
@@ -1229,9 +1176,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Open low intake and high exhaust before the kiln feed
-      Response: Open low intake and high exhaust before the kiln feed. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Whoosh! Fresh air blows through. The miners cheer.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-mechanism-solve
@@ -1252,16 +1197,11 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-mine-breath-dispute
     Title: 'Act I: The Mine That Must Breathe: Test the Contradiction'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'The foreman claims the oldest practice was to keep every vent shut.
-      The two safety marks and the engineer''s independent-exit sketch show a different
-      history.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Doran, Caldera Surveyor
+    Prompt: The foreman says every vent must stay shut to keep the heat. But that
+      makes people dizzy!
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Talk to Doran about the foreman
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
@@ -1293,9 +1233,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The sealed-vent rule replaced an older shared-air design
-      Response: The sealed-vent rule replaced an older shared-air design. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: Shut vents trap stale air. Open vents keep everyone safe and warm.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-dispute-solve
@@ -1310,26 +1248,16 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-mine-breath-action
     Title: 'Act I: The Mine That Must Breathe: Act on the Finding'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The foreman claims the oldest practice was to keep every vent shut.
-      The two safety marks and the engineer''s independent-exit sketch show a different
-      history.
-
-
-      The finding is recorded: The sealed-vent rule replaced an
-      older shared-air design. Use the assistance established on your chosen investigation
-      route; an unrelated title or a stronger companion cannot replace that evidence.'
+    Prompt: Let's mark a second way out, in case one door gets blocked.
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Mark a second way out
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the low intake with the miners'
-      Response: The miners remove a fallen grate from the intake and preserve the
-        foreman's chalk beside the older safety mark. Their refuge can receive fresh
-        air without abandoning its warmth. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: A bright arrow shows the safe exit. Good thinking!
       RequiredFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-approach-route-a
       GrantedFlags:
@@ -1337,10 +1265,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Climb to the sealed upper exhaust'
-      Response: You open the upper exhaust with a rescue keeper watching from below.
-        The rising draft proves why a vent cannot be judged only by how much heat
-        escapes it. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: A bright arrow shows the safe exit. Good thinking!
       RequiredFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-approach-route-b
       GrantedFlags:
@@ -1355,16 +1280,10 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-mine-breath-balance
     Title: 'Act I: The Mine That Must Breathe: Protect the Next Traveler'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'The refuge is warm and breathing again, but a repaired door could also
-      become its only exit. What must remain beside the new door under the engineer''s
-      plan?
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Doran, Caldera Surveyor
+    Prompt: Let's test the draft with a little thread, never a flame.
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Test the draft with a thread
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-action
@@ -1394,9 +1313,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: A separate marked escape route
-      Response: A separate marked escape route. The practical protection remains
-        in place after the first success; a second keeper can now test your response
-        to a changed tactical pattern.
+      Response: The thread dances upward. The air flows just right.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-balance-solve
@@ -1411,12 +1328,9 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-mine-breath-extension-1
     Title: 'Act I: The Mine That Must Breathe: The Overlooked Margin'
     Speaker: Kael, Hearth Keeper
-    Prompt: A rescued apprentice preserved a draft test made with a light thread,
-      not a flame. It allows the air route to be inspected without risking the same
-      danger again. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Doran found one more clue about the stuffy mine refuge. Come and see!
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-balance
@@ -1424,10 +1338,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A rescued apprentice preserved a draft test made with a light thread,
-        not a flame. It allows the air route to be inspected without risking the
-        same danger again. Its practical requirement is recorded: Test the rising
-        draft with the preserved light thread.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-extension-1-inspect
@@ -1442,16 +1353,9 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-mine-breath-extension-2
     Title: 'Act I: The Mine That Must Breathe: Read the Margin''s Requirement'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'A rescued apprentice preserved a draft test made with a light thread,
-      not a flame. It allows the air route to be inspected without risking the same
-      danger again. Which requirement follows from the margin you inspected at the
-      previous location?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-extension-1
@@ -1481,8 +1385,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Test the rising draft with the preserved light thread
-      Response: Test the rising draft with the preserved light thread. The overlooked
-        evidence now has a working place in the plan, rather than a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-extension-2-solve
@@ -1497,30 +1400,23 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-mine-breath-conclusion
     Title: 'Act I: The Mine That Must Breathe: The Lasting Resolution'
     Speaker: Kael, Hearth Keeper
-    Prompt: The mine can reopen under a breathing and escape rule. Decide whether
-      its safety record should be held by the miners' refuge or jointly by the mine
-      and kiln keepers. The mechanism, witness, contradiction and ongoing protection
-      are all recorded; choose who will carry that work after your party leaves.
+    Prompt: The mine refuge is warm and fresh. Everyone can breathe easy again.
     QuestId: emberfall-peaks-act-mine-breath
-    Objective: 
+    Objective: Tell Kael the good news
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-extension-2
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The sealed-vent rule replaced an older shared-air design. A separate
-        marked escape route. The community preserves the complete evidence and its
-        chosen public resolution.
+      Response: One warm place saved, {player}. Next, the nursery!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Test the rising draft with the preserved light thread. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: One warm place saved, {player}. Next, the nursery!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-conclusion-paired
@@ -1582,22 +1478,18 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-nursery-cradle-witness
     Title: 'Act II: The Ashflower Cradle: Hear the Witness'
-    Speaker: Kael, Hearth Keeper
-    Prompt: The nursery's carrying cradle keeps its inner stone warm but scorches
-      the bridge rope around it. A tender finds that a ceremonial metal band was
-      added over the old clay's breathing cuts.
+    Speaker: Anya, Hearth Neighbor
+    Prompt: Oh dear! Our coal cradle is scorching the bridge ropes. Somebody put
+      a metal ring around the clay!
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Visit Anya at the nursery
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The nursery's carrying cradle keeps its inner stone warm but scorches
-        the bridge rope around it. A tender finds that a ceremonial metal band was
-        added over the old clay's breathing cuts. The testimony is recorded with
-        its source; compare it with the independent record before deciding the case.
+      Response: That ring traps the heat. Let's find out how the cradle should work.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-witness-listen
@@ -1612,21 +1504,17 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-nursery-cradle-record
     Title: 'Act II: The Ashflower Cradle: Inspect the Independent Record'
     Speaker: Kael, Hearth Keeper
-    Prompt: The cradle maker's design separates a porous inner cup from a cool outer
-      frame. Air must cross the cuts while the living coal sits above, never directly
-      against, the rope supports.
+    Prompt: 'The cradle maker drew two parts: a clay cup with air cuts, and a cool
+      frame.'
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Read the cradle maker's plan
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The cradle maker's design separates a porous inner cup from a cool
-        outer frame. Air must cross the cuts while the living coal sits above, never
-        directly against, the rope supports. Its symbols and conditions remain available
-        in your journal for the mechanisms ahead.
+      Response: Air gets in and the rope stays cool. Clever!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-record-inspect
@@ -1641,33 +1529,23 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-nursery-cradle-approach
     Title: 'Act II: The Ashflower Cradle: Choose Your Investigation'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The nursery''s carrying cradle keeps its inner stone warm but scorches
-      the bridge rope around it. A tender finds that a ceremonial metal band was
-      added over the old clay''s breathing cuts.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can ask the clay tenders or the rope carriers. Who should we ask first?
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-record
     Choices:
     - Id: route-a
       Caption: Work with the nursery's clay tenders
-      Response: The tenders preserve the original porous clay rather than replacing
-        it with a shiny sealed cup. Its breathing cuts can be restored without throwing
-        away the nursery's history.
+      Response: Great. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Inspect the bridge carriers' rope frame
-      Response: The carriers show how a raised stone foot kept the coal away from
-        the frame. Their repair restores a load path as well as a safe carrying distance.
+      Response: Great. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-approach-route-b
@@ -1681,25 +1559,17 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-nursery-cradle-mechanism
     Title: 'Act II: The Ashflower Cradle: Restore the Working Mechanism'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'The cradle offers a sealed metal band and an open clay frame. Follow
-      the maker''s separated cup-and-frame design to carry the coal without scorching
-      its supports.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Anya, Hearth Neighbor
+    Prompt: Open the air cuts and lift the coal above the rope.
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Open the air cuts
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-approach
     Choices:
     - Id: solve
       Caption: Open the clay cuts and raise the coal above the rope frame
-      Response: Open the clay cuts and raise the coal above the rope frame. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: The cup breathes, and the rope stays cool.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-mechanism-solve
@@ -1736,16 +1606,11 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-nursery-cradle-dispute
     Title: 'Act II: The Ashflower Cradle: Test the Contradiction'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'A trader blames weak rope and offers a heavier replacement. The scorch
-      pattern lies directly beneath the sealed cup, while the surviving rope away
-      from it is intact.
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Speaker: Anya, Hearth Neighbor
+    Prompt: A trader says the rope is weak and sells a thicker one. But the scorch
+      is under the cup!
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Talk to Anya about the trader
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
@@ -1762,9 +1627,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The altered cradle, not the rope's strength, caused the scorch
-      Response: The altered cradle, not the rope's strength, caused the scorch. The
-        hearing must now respond to what the evidence establishes instead of repeating
-        the original accusation.
+      Response: The rope was fine! The cradle was changed. Good eyes, {player}.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-dispute-solve
@@ -1794,27 +1657,16 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-nursery-cradle-action
     Title: 'Act II: The Ashflower Cradle: Act on the Finding'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'A trader blames weak rope and offers a heavier replacement. The scorch
-      pattern lies directly beneath the sealed cup, while the surviving rope away
-      from it is intact.
-
-
-      The finding is recorded: The altered cradle, not
-      the rope''s strength, caused the scorch. Use the assistance established on
-      your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's test the open cradle with a warm stone first.
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Test the cradle with a warm stone
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Work with the nursery''s clay tenders'
-      Response: The tenders preserve the original porous clay rather than replacing
-        it with a shiny sealed cup. Its breathing cuts can be restored without throwing
-        away the nursery's history. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: Warm, not hot! It is safe to carry real coal.
       RequiredFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-approach-route-a
       GrantedFlags:
@@ -1822,10 +1674,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Inspect the bridge carriers'' rope frame'
-      Response: The carriers show how a raised stone foot kept the coal away from
-        the frame. Their repair restores a load path as well as a safe carrying distance.
-        You put that evidence to work while preserving the other community's right
-        to be heard.
+      Response: Warm, not hot! It is safe to carry real coal.
       RequiredFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-approach-route-b
       GrantedFlags:
@@ -1840,16 +1689,10 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-nursery-cradle-balance
     Title: 'Act II: The Ashflower Cradle: Protect the Next Traveler'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'The nursery needs the repaired cradle and the bridge crew needs a safe
-      return. Which test should happen before a living coal is carried across?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Anya, Hearth Neighbor
+    Prompt: We will write down the maker's plan for everyone to read.
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Share the cradle plan
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-action
@@ -1865,9 +1708,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Test the open frame with a harmless warm stone
-      Response: Test the open frame with a harmless warm stone. The practical protection
-        remains in place after the first success; a second keeper can now test your
-        response to a changed tactical pattern.
+      Response: Now the clay tenders and the rope carriers share the credit.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-balance-solve
@@ -1896,12 +1737,9 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-nursery-cradle-extension-1
     Title: 'Act II: The Ashflower Cradle: The Overlooked Margin'
     Speaker: Kael, Hearth Keeper
-    Prompt: The maker's margin credits the first bridge carriers for the raised feet.
-      A nursery-only copy erased their contribution when the metal band was installed.
-      This independent margin changes how the act's first conclusion must be preserved;
-      inspect it before the final hearing.
+    Prompt: Anya found one more clue about the coal cradle. Come and see!
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
@@ -1909,10 +1747,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'The maker''s margin credits the first bridge carriers for the raised
-        feet. A nursery-only copy erased their contribution when the metal band was
-        installed. Its practical requirement is recorded: Restore both clay tenders
-        and bridge carriers to the design record.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-extension-1-inspect
@@ -1927,16 +1762,9 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-nursery-cradle-extension-2
     Title: 'Act II: The Ashflower Cradle: Read the Margin''s Requirement'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The maker''s margin credits the first bridge carriers for the raised
-      feet. A nursery-only copy erased their contribution when the metal band was
-      installed. Which requirement follows from the margin you inspected at the previous
-      location?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-1
@@ -1952,9 +1780,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Restore both clay tenders and bridge carriers to the design record
-      Response: Restore both clay tenders and bridge carriers to the design record.
-        The overlooked evidence now has a working place in the plan, rather than
-        a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-extension-2-solve
@@ -1983,30 +1809,23 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-nursery-cradle-conclusion
     Title: 'Act II: The Ashflower Cradle: The Lasting Resolution'
     Speaker: Kael, Hearth Keeper
-    Prompt: The cradle can carry warmth safely between communities. Decide whether
-      its pattern should be shared as a teaching model or entrusted to a joint nursery-and-bridge
-      workshop. The mechanism, witness, contradiction and ongoing protection are
-      all recorded; choose who will carry that work after your party leaves.
+    Prompt: The cradle carries warmth safely now! Both villages can share it.
     QuestId: emberfall-peaks-act-nursery-cradle
-    Objective: 
+    Objective: Tell Kael about the cradle
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-2
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The altered cradle, not the rope's strength, caused the scorch. Test
-        the open frame with a harmless warm stone. The community preserves the complete
-        evidence and its chosen public resolution.
+      Response: Great work, {player}. Last, the big shared chimney!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Restore both clay tenders and bridge carriers to the design record.
-        Two independently held records preserve both the repair and the right to
-        question how it is maintained.
+      Response: Great work, {player}. Last, the big shared chimney!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-conclusion-paired
@@ -2069,21 +1888,16 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-witness
     Title: 'Act III: The Caldera''s Public Flue: Hear the Witness'
     Speaker: Kael, Hearth Keeper
-    Prompt: The upper caldera keeps a private hearth while lower refuges lose their
-      draft. Old soot marks join both to a flue whose shared damper has been hidden
-      behind a crown crest.
+    Prompt: Up here, one hearth burns bright. But the villages below are freezing!
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Climb to the caldera
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The upper caldera keeps a private hearth while lower refuges lose
-        their draft. Old soot marks join both to a flue whose shared damper has been
-        hidden behind a crown crest. The testimony is recorded with its source; compare
-        it with the independent record before deciding the case.
+      Response: The big hearth must be stealing the draft. Let's look at the chimney.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-witness-listen
@@ -2098,22 +1912,16 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-record
     Title: 'Act III: The Caldera''s Public Flue: Inspect the Independent Record'
     Speaker: Kael, Hearth Keeper
-    Prompt: The flue plan marks the public draft with paired arrows and a private
-      kiln feed with a single arrow. It warns that narrowing the paired channel can
-      make a stronger private flame while starving every shelter below.
+    Prompt: A plan shows a shared chimney. Two arrows mean it is for everyone.
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Read the chimney plan
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The flue plan marks the public draft with paired arrows and a private
-        kiln feed with a single arrow. It warns that narrowing the paired channel
-        can make a stronger private flame while starving every shelter below. Its
-        symbols and conditions remain available in your journal for the mechanisms
-        ahead.
+      Response: A shared chimney for shared warmth. Got it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-record-inspect
@@ -2128,34 +1936,24 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-approach
     Title: 'Act III: The Caldera''s Public Flue: Choose Your Investigation'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The upper caldera keeps a private hearth while lower refuges lose their
-      draft. Old soot marks join both to a flue whose shared damper has been hidden
-      behind a crown crest.
-
-
-      Two approaches can establish what happened. Choose
-      whom to work beside first; their evidence determines the assistance you can
-      later use.'
+    Prompt: We can visit the cold villages or ask the upper hearth to open its plan
+      room. Which one first?
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Choose where to look first
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-record
     Choices:
     - Id: route-a
       Caption: Inspect the lower refuges' soot lines
-      Response: The lower tenders show matching soot from several separate shelters.
-        Their evidence identifies a shared cause rather than a series of failed private
-        fires.
+      Response: Perfect. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Ask the upper hearth to open its plan room
-      Response: The upper keeper preserves the hidden damper's original handle. Its
-        paired arrows reveal that the crown crest covered a public control, not a
-        private ornament.
+      Response: Perfect. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-approach-route-b
@@ -2169,16 +1967,10 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-public-flue-mechanism
     Title: 'Act III: The Caldera''s Public Flue: Restore the Working Mechanism'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'At the crest-covered damper a single and a paired channel compete for
-      draft. Use the original plan to reopen the mountain''s shelter route before
-      increasing private heat.
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Speaker: Ignis, Flameward Sentinel
+    Prompt: Open the shared draft first. Then feed the private fire.
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Open the shared draft
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-approach
@@ -2201,9 +1993,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Restore the paired public draft before the private feed
-      Response: Restore the paired public draft before the private feed. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Whoosh! Warm air flows down to the villages.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-mechanism-solve
@@ -2224,16 +2014,11 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-public-flue-dispute
     Title: 'Act III: The Caldera''s Public Flue: Test the Contradiction'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'An upper steward argues that the strongest hearth proves the public
-      flue works. Matching lower soot lines show that strength at one outlet can
-      hide deprivation at the others.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Ignis, Flameward Sentinel
+    Prompt: Someone says a strong flame proves the system works. But the villages
+      are still cold!
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Talk to Ignis about the big fire
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-mechanism
@@ -2265,9 +2050,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: One strong outlet does not prove a shared system is healthy
-      Response: One strong outlet does not prove a shared system is healthy. The
-        hearing must now respond to what the evidence establishes instead of repeating
-        the original accusation.
+      Response: One strong fire is not enough. Everybody must be warm.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-dispute-solve
@@ -2282,27 +2065,16 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-action
     Title: 'Act III: The Caldera''s Public Flue: Act on the Finding'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'An upper steward argues that the strongest hearth proves the public
-      flue works. Matching lower soot lines show that strength at one outlet can
-      hide deprivation at the others.
-
-
-      The finding is recorded: One strong
-      outlet does not prove a shared system is healthy. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's keep the shared handle in the open, where everyone can reach it.
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Keep the shared handle in view
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the lower refuges'' soot lines'
-      Response: The lower tenders show matching soot from several separate shelters.
-        Their evidence identifies a shared cause rather than a series of failed private
-        fires. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Now nobody can hide it behind a pretty crest.
       RequiredFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-approach-route-a
       GrantedFlags:
@@ -2311,10 +2083,7 @@ MonoBehaviour:
     - Id: route-b
       Caption: 'Apply the assistance from: Ask the upper hearth to open its plan
         room'
-      Response: The upper keeper preserves the hidden damper's original handle. Its
-        paired arrows reveal that the crown crest covered a public control, not a
-        private ornament. You put that evidence to work while preserving the other
-        community's right to be heard.
+      Response: Now nobody can hide it behind a pretty crest.
       RequiredFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-approach-route-b
       GrantedFlags:
@@ -2329,16 +2098,10 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-public-flue-balance
     Title: 'Act III: The Caldera''s Public Flue: Protect the Next Traveler'
-    Speaker: Kael, Hearth Keeper
-    Prompt: 'The reopened damper can again be hidden by its decorative crest. Which
-      arrangement allows the mountain to inspect the promise it now shares?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Ignis, Flameward Sentinel
+    Prompt: Upper and lower villages will take turns checking the chimney.
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Plan who checks the chimney
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-action
@@ -2368,9 +2131,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the paired-arrow control visible and jointly inspectable
-      Response: Keep the paired-arrow control visible and jointly inspectable. The
-        practical protection remains in place after the first success; a second keeper
-        can now test your response to a changed tactical pattern.
+      Response: Sharing the job keeps everyone warm and fair.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-balance-solve
@@ -2385,12 +2146,9 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-extension-1
     Title: 'Act III: The Caldera''s Public Flue: The Overlooked Margin'
     Speaker: Kael, Hearth Keeper
-    Prompt: The first flue keeper's duty record rotates inspection between upper
-      and lower shelters. Shared access was designed into maintenance as well as
-      into the channel. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Ignis found one more clue about the shared chimney. Come and see!
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-balance
@@ -2398,10 +2156,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'The first flue keeper''s duty record rotates inspection between
-        upper and lower shelters. Shared access was designed into maintenance as
-        well as into the channel. Its practical requirement is recorded: Restore
-        the rotating upper-and-lower inspection duty.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-extension-1-inspect
@@ -2416,16 +2171,9 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-extension-2
     Title: 'Act III: The Caldera''s Public Flue: Read the Margin''s Requirement'
     Speaker: Kael, Hearth Keeper
-    Prompt: 'The first flue keeper''s duty record rotates inspection between upper
-      and lower shelters. Shared access was designed into maintenance as well as
-      into the channel. Which requirement follows from the margin you inspected at
-      the previous location?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-extension-1
@@ -2455,8 +2203,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Restore the rotating upper-and-lower inspection duty
-      Response: Restore the rotating upper-and-lower inspection duty. The overlooked
-        evidence now has a working place in the plan, rather than a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-extension-2-solve
@@ -2471,30 +2218,26 @@ MonoBehaviour:
     NodeId: adv-emberfall-peaks-act-public-flue-conclusion
     Title: 'Act III: The Caldera''s Public Flue: The Lasting Resolution'
     Speaker: Kael, Hearth Keeper
-    Prompt: The caldera's heat can reach its refuges without a hidden claim. Decide
-      whether the crest should frame the visible public handle or move to the archive
-      beside the old plan. The mechanism, witness, contradiction and ongoing protection
-      are all recorded; choose who will carry that work after your party leaves.
+    Prompt: The sacred flame burns strong and the whole mountain is warm! You did
+      it, {player}.
     QuestId: emberfall-peaks-act-public-flue
-    Objective: 
+    Objective: Tell Kael the sacred flame is safe
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-extension-2
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: One strong outlet does not prove a shared system is healthy. Keep
-        the paired-arrow control visible and jointly inspectable. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: 'The flame remembers its promise: warmth for everyone. Now the Crown
+        Guardian awaits!'
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Restore the rotating upper-and-lower inspection duty. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: 'The flame remembers its promise: warmth for everyone. Now the Crown
+        Guardian awaits!'
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-conclusion-paired

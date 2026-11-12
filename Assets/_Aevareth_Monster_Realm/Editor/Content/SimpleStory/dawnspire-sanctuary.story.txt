@@ -1,0 +1,65 @@
+# Dawnspire Sanctuary - The Fading Sanctuary
+world: dawnspire-sanctuary
+title: The Fading Sanctuary
+speaker A: Avel, Garden Keeper
+speaker E: Elian, Solar Scribe
+speaker O: Oriel, Garden Neighbor
+speaker S: Sol, Ivorygate Sentinel
+speaker C: Ciela, Dawn Duelist
+speaker G: Dawnspire Guardian
+lead: A
+helper a1: Elian
+thing a1: the old gate promise
+helper a2: Oriel
+thing a2: the garden water
+helper a3: Elian
+thing a3: the council notice
+
+node.keeper | A | | Welcome to the sanctuary, {player}! Everyone is welcome here.
+node.lorekeeper | A | | Light reaches farther when no wall claims it. // These gardens were made as a refuge, never a prize.
+node.traveler | E | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | C | | Good morning! Want a friendly match at sunrise?
+node.sentinel | S | | Bright heart, {player}! Show me your bond and the shrine will open.
+node.guardian | G | | Let the dawn find every creature. Show me your bond!
+
+main-1 | A | Look at the dim sanctuary light | Look, {player}. The sanctuary light is weak. // Frightened travelers are being turned away at the gate. | That is not what this place is for. Let's change it.
+main-2 | A | Choose who to listen to first | The gate travelers and the orchard families both worry. // Who should we hear first? | Good choice! We will listen to both.
+main-3 | A | Set the three mirror reflections | The mirror pool shows a bench, a spring and an open gate. // Which order matches the first promise? | Bench, spring, open gate! Rest, water, welcome.
+main-4 | A | Show the council your helpers' proof | Bring the travelers' seal and the orchard map to the garden council. | The council nods. Welcome and water can live together.
+main-5 | A | Answer the Lumen Fountain | The Lumen Fountain asks: whose reflection belongs in the garden? // Founders, keepers, or every traveler? | Every traveler! The gate opens, and the sanctuary glows like dawn.
+ra | A | Thank the gate travelers again | Remember the travelers? Their old seal promised a welcome with no crest. // Let's thank them! | Their seal opened the council meeting.
+rb | A | Thank the orchard families again | Remember the orchard families? Their map found a public water branch. // Let's thank them! | Their map shows welcome and water can live together.
+
+a1.witness | E | Meet Elian at the gate | {player}, travelers keep getting turned away at the gate! // They do not have the new family crest. | That does not sound like the garden I know. Let's check the old promise.
+a1.record | A | Read the founding mural | The founding mural shows a bench, a spring and an open gate. // The new wall crest was added later. | Rest, water, welcome. That is the first promise.
+a1.approach | A | Choose who to ask first | We can listen to the travelers or ask the orchard families. // Who first? | Good. Let's go!
+a1.mechanism | E | Set the mirrors in order | Set the mirrors: bench, spring, then open gate. | Shine! The old promise glows on the gate.
+a1.dispute | E | Talk to Elian about the new rule | A new rule says the crest proves who belongs. // But the mural has no crest at all! | The first promise was: everyone is welcome.
+a1.action | A | Open the gate to the caravan | Let's open the gate to the waiting caravan. | The travelers step in and breathe out. Thank you, {player}!
+a1.balance | E | Post the old promise at the gate | We will post the old promise at the gate for everyone. | Now anyone can read it. No one is turned away.
+a1.conclusion | A | Tell Avel the gate is open | The gate stands open again! // The light is a little brighter. | One promise remembered, {player}. Now the water.
+
+a2.witness | O | Meet Oriel at the flower beds | The fountain is overflowing, but my flower beds are dry! // Something blocks the water. | Plenty of water, but none for the beds. Let's follow the pipe.
+a2.record | A | Read the water map | A map shows a public branch hidden behind a decorative crest. | A secret branch! The crest hides it.
+a2.approach | A | Choose where to look first | We can ask the garden neighbors or check the fountain. // Who first? | Nice. Let's go!
+a2.mechanism | O | Open the public water branch | Open the public branch just a little bit. | Splash! Water rolls into the outer beds.
+a2.dispute | O | Talk to Oriel about the fountain | Some say we must keep the water for the fountain. // But the fountain is already full! | Sharing does not empty the spring. It makes the garden bloom.
+a2.action | A | Tend the beds together | Let's let travelers and neighbors tend the beds together. | Tiny sprouts pop up. Everyone smiles.
+a2.balance | O | Water a sunny bed and a shady bed | We will water a sunny bed and a shady bed, so the test is fair. | Now everyone can see the water works.
+a2.conclusion | A | Tell Avel about the garden | The outer beds are green again! // The sanctuary is blooming. | Next, the garden council.
+
+a3.witness | E | Meet Elian at the council | A traveler asked for a council meeting, but the notice is posted inside the closed gate! // They cannot read it. | Let's put the notice where everyone can see.
+a3.record | A | Read the old council page | An old page records the traveler's reply in the margin. // The new copy left it out! | A missing reply! That is not fair.
+a3.approach | A | Choose who to ask first | We can ask the traveler or check the council papers. // Who first? | Good call. Let's go!
+a3.mechanism | E | Add the reply to the notice | Put both the question and the reply in the notice. | Scratch, scratch. The notice is complete.
+a3.dispute | E | Talk to Elian about the decision | Some say the council already decided. // But the traveler was never heard. | Listening comes first, then deciding.
+a3.action | A | Hold the meeting with the traveler | Let's hold the meeting with the traveler in the room. | Everyone listens. The council smiles and nods.
+a3.balance | E | Keep the notice where all can see | We will keep the notice in the plaza and the papers in the library. | Anyone can find them now.
+a3.conclusion | A | Tell Avel the council is fair | The council is fair again! // The sanctuary light is shining. | The dawn is back, {player}. Let's meet the Dawnspire Guardian!
+
+trial.a1.a | C | | Good morning, challenger! Show me your sunrise spirit!
+trial.a1.b | O | | A welcome needs strength too. Show me yours!
+trial.a2.a | C | | Water and light! Ready for a battle?
+trial.a2.b | O | | You helped the garden grow. Now show me your moves!
+trial.a3.a | C | | The council is watching. Do your best!
+trial.a3.b | O | | One more battle, and the dawn is yours!

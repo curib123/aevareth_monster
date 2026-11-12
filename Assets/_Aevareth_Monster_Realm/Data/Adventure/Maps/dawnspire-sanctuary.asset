@@ -99,10 +99,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Avel, Garden Keeper
     Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: The dawn mirrors still shine, but their garden gates no longer open.
-      The Lumen Sigil was meant to welcome every traveler. Walk the aqueduct cloisters,
-      remember the sanctuary's first vow and bring the guardian a reason to open
-      its doors.
+    Dialogue: Welcome to the sanctuary, {player}! Everyone is welcome here.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -303,9 +300,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Avel, Garden Keeper
     Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Light reaches farther when no wall claims it. These gardens were planted
-      as a refuge, never a prize. Carry that invitation through the marble gate and
-      let your companion answer for its kindness.
+    Dialogue: Light reaches farther when no wall claims it. These gardens were made
+      as a refuge, never a prize.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -425,8 +421,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sol, Ivorygate Sentinel
     Portrait: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: Bright heart, {player}! Show me your bond and the shrine will open.
     TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
@@ -516,8 +511,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Dawnspire Guardian
     Portrait: {fileID: 0}
-    Dialogue: Let the dawn find every creature. Show that your bond can welcome those
-      who arrive in shadow.
+    Dialogue: Let the dawn find every creature. Show me your bond!
     TrainerMonster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1329,8 +1323,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Elian, Solar Scribe
     Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1692,8 +1686,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ciela, Dawn Duelist
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Good morning! Want a friendly match at sunrise?
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
@@ -2909,9 +2902,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ciela, Dawn Duelist
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Good morning, challenger! Show me your sunrise spirit!
     TrainerMonster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
@@ -2993,9 +2984,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Oriel, Garden Neighbor
     Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: A welcome needs strength too. Show me yours!
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
@@ -3601,9 +3590,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ciela, Dawn Duelist
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Water and light! Ready for a battle?
     TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
@@ -3685,9 +3672,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Oriel, Garden Neighbor
     Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You helped the garden grow. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
@@ -4293,9 +4278,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ciela, Dawn Duelist
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The council is watching. Do your best!
     TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
@@ -4377,9 +4360,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Oriel, Garden Neighbor
     Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, and the dawn is yours!
     TrainerMonster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}

@@ -1,0 +1,72 @@
+# Tideglass Coast - The Lost Beacon
+world: tideglass-coast
+title: The Lost Beacon
+speaker M: Mira, Tide Keeper
+speaker C: Captain Neris
+speaker N: Neri, Harbor Neighbor
+speaker O: Oren, Tide Archivist
+speaker E: Selen, Reef Sentinel
+speaker F: Finn, Surf Trainer
+speaker G: The Crown Guardian
+lead: M
+helper: Captain Neris
+thing: the stuck rescue crates
+helper a1: Captain Neris
+thing a1: the stuck rescue crates
+helper a2: Neri
+thing a2: the gasping reef stair
+helper a3: Oren
+thing a3: the wreck's rescue lamp
+
+node.keeper | M | | Welcome to Tideglass Coast, {player}! The sea feels calmer with you here.
+node.keeper#silent-beacon | M | | Hello, {player}! I'm Mira. The lighthouse beacon has gone dark. // Ships are lost and travelers are stranded. Please help us light it again!
+node.keeper#restore-the-beacon | M | | You brought the living root-spark! // Root and wave will light the beacon together. Watch, {player}!
+node.lorekeeper | M | | Long ago, a guardian promised to keep every sea creature safe. // Selen the Reef Sentinel still guards that promise.
+node.traveler | O | | Tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster. They already have homes!
+node.sparring | C | | Fancy a friendly match? Show me how your monster swims!
+node.sentinel | E | | You and your monster make a fine crew. Show me your bond and the shrine will open!
+node.guardian | G | | You came a long way, {player}. Show me your bond!
+node.villager | N | | Hello, {player}! Careful on the pier. The waves are friendly today.
+node.rival | F | | Surf's up! Want to train together?
+
+main-1 | M | Look at the dark lighthouse | Look, {player}. The beacon is dark. // It needs the Echo Pearl's song to shine, but the pearl is lost. | Let's help the stranded travelers first. They may know where it went.
+main-2 | M | Choose who to help first | A diver and a harbor pilot both know hidden paths. // Who should we visit first? | Good choice! The other will help us soon.
+main-3 | M | Set the harbor tide-lock | The tide-lock has three steps. // Open the harbor, close the wreck, then feed the beacon stair. | Click, clunk, whoosh! The water settles and the stair is safe.
+main-4 | M | Open the pearl chamber with your helper | The pearl chamber is full of pressure. // Our helper knows how to let it out safely. | Hiss... the pressure is gone! The chamber door opens.
+main-5 | M | Turn the beacon lenses | The beacon has three lenses: sea, forest and sky. // Which two should face each other? | Sea and forest! The beacon wakes with a golden glow.
+ra | M | Thank the diver again | Remember the diver? Their sea chart kept us safe. // Let's say thank you! | The chart helped us let the pressure out safely.
+rb | M | Thank the harbor pilot again | Remember the harbor pilot? Their shortcut saved the day. // Let's say thank you! | The shortcut drained the pearl chamber without a splash.
+
+a1.witness | C | Meet Captain Neris at the harbor | Ahoy, {player}! Our rescue crates arrived, but nobody can use them. // They are stuck behind the customs door! | That is odd. Let's check the crate stamps.
+a1.record | M | Read the crate stamps | Look at the stamps. A round mark means rescue. A square mark means regular cargo. // Our crates have the round mark! | Round means rescue. Easy!
+a1.approach | M | Pick who to visit first | We can talk to the customs clerk or the rescue crew first. // Who do you want to visit? | Good pick. Let's go!
+a1.mechanism | C | Stamp the crates with the round mark | The clerk stamped every crate with a square by mistake. // Can you pick the round mark? | Stamp! The rescue crates are free.
+a1.dispute | C | Ask Neris about the missing crates | Some say the sailors lost the crates. // But they were here all along! | The crates were never lost. They were just stamped the wrong way!
+a1.action | M | Carry the crates to the travelers | Let's carry the rescue crates to the travelers right now. | Everyone gets blankets and food. They thank you, {player}!
+a1.balance | C | Post a sign at the customs door | Let's post a sign so this never happens again. | A new sign says: Round mark? Rescue first!
+a1.conclusion | M | Tell Mira the good news | The stuck crates are free and the travelers are cozy. // One mystery solved! | The beacon is still dark, but we are getting closer. Next, the reef!
+
+a2.witness | N | Visit the reef stair | {player}, the old reef stair gasps like a sleepy whale! // People say it is cursed. | It sounds like air, not a curse. Let's look closer.
+a2.record | M | Read the diver's drawing | A diver's drawing shows two air vents. // A hollow circle is air. A filled dot is the drain. | Air first, drain second. Got it!
+a2.approach | M | Choose which vent to check | We can check the shell-covered vent or the drain by the shore. // Which one first? | Nice. Let's go!
+a2.mechanism | N | Open the air vent, then the drain | Open the hollow circle vent first. Then the drain. | Whoosh! The trapped air floats out. The stair stops gasping.
+a2.dispute | N | Talk to Neri about the shell | Someone says moving the pretty shell is rude. // But it covers the air vent! | We keep the shell and give the vent room. Everybody wins!
+a2.action | M | Keep the air vent open | Let's keep the air vent open while the drain is checked. | Nice and steady. The stair is calm now.
+a2.balance | N | Plan who watches the water | Next time, one friend watches the water while another turns the vents. | Teamwork keeps the reef stair safe for everyone.
+a2.conclusion | M | Tell Mira about the stair | The reef stair is quiet and safe! // Little crabs are using it as a slide. | You are a real coast helper, {player}. Next, the sunken wreck!
+
+a3.witness | O | Meet Oren at the sunken wreck | In the old wreck, I found a signal slate. // The crew asked the harbor to keep the rescue lamp low. | But the harbor lamp was high. Maybe the crew never saw it.
+a3.record | M | Read the ship's signal book | The ship's book says: high lamp for trading, low lamp for rescue. | So help should shine low. Simple!
+a3.approach | M | Choose where to look first | We can read the crew's slates or check the harbor balcony. // Where should we look first? | Great! Let's look together.
+a3.mechanism | O | Lower the rescue lamp | Lower the lamp to the rescue spot and keep the way back clear. | Click! The lamp shines low and warm. Now it can really be seen!
+a3.dispute | O | Talk to Oren about the statue | A statue says the harbor sent help. // But the crew's slates tell a different story. | A lamp is only help if people can see it.
+a3.action | M | Put the crew's note by the statue | Let's put the crew's note next to the statue so everyone knows. | Now the true story is told. The crew would be happy.
+a3.balance | O | Write down how the lamp was fixed | We should write down who fixed the lamp, and how. | Now future harbor keepers know what to do.
+a3.conclusion | M | Go back to Mira | The wreck's story is told fairly now. // And something is shining in the sand! | We will find out what it is soon, {player}.
+
+trial.a1.a | C | | Ready for a deck match? Show me your sea legs!
+trial.a1.b | N | | Let's see if you are as kind as you are strong!
+trial.a2.a | C | | The reef is watching. Do your best!
+trial.a2.b | N | | You fixed the stair. Now show me your moves!
+trial.a3.a | C | | Last battle before the wreck. Ready?
+trial.a3.b | N | | You are almost at the beacon. One more battle!

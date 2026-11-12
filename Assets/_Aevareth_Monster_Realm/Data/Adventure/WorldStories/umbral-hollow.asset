@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: umbral-hollow
   Chapters:
   - MapId: umbral-hollow
-    Title: Names for the Patient Watch
+    Title: The Forgotten Voices
     Index: 7
     MinHours: 7.5
     MaxHours: 10
@@ -76,19 +76,16 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-1
     Title: 'Names for the Patient Watch: The Evidence'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'An old watch ledger records three duties: hear a name, carry its lantern,
-      keep its place. Nyra finds a later register that lists only titles. The missing
-      names were erased by the register, not taken by the darkness itself.'
+    Prompt: Listen, {player}. Whispering voices echo through the hollow. Some people
+      think something scary has woken up.
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Listen to the strange voices
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: 'You preserve the watch''s order: name, lantern, place. Echoes in
-        the crypt answer deliberate calls; you can listen again without spending
-        an item.'
+      Response: I think the voices are asking for something. Let's find out what.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-main-1-record
@@ -103,11 +100,10 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-2
     Title: 'Names for the Patient Watch: The First Road'
     Speaker: Nyra, Vigil Keeper
-    Prompt: One trail follows the forgotten choir, another the abandoned watch quarters.
-      Choose whose testimony to recover first; each remembers a different part of
-      the erased register.
+    Prompt: The choir ghosts and the old watch rooms both hold clues. Where should
+      we go first?
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Choose where to listen first
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-1
@@ -115,17 +111,14 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Follow the choir's echoes
-      Response: The choir teaches the lost names as a shared refrain. It can carry
-        the names through the silent cathedral without choosing one voice above the
-        others.
+      Response: Good choice! We will visit the other soon.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Search the watch quarters
-      Response: The watch quarters hold a civilian name-roll behind the rank ledger.
-        It can restore names that the official register hid.
+      Response: Good choice! We will visit the other soon.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-main-2-route-b
@@ -140,14 +133,10 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'Names for the Patient Watch: The Mechanism'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'Three crypt lanterns bear a blank nameplate, a flame and an empty seat.
-      Which order follows the first watch''s duty?
-
-
-      A wrong arrangement is
-      safe to reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: Three lanterns show a name, a flame and an empty seat. Which order follows
+      the first watch?
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Light the three crypt lanterns
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-2
@@ -155,8 +144,7 @@ MonoBehaviour:
     Choices:
     - Id: solve
       Caption: Name the traveler, carry the lantern, keep the seat
-      Response: The lanterns answer with names instead of ranks. A forgotten cathedral
-        passage opens without banishing its patient creatures.
+      Response: Name, flame, seat! The names come back, one by one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-main-3-solve
@@ -193,21 +181,17 @@ MonoBehaviour:
     NodeId: adv-route-a
     Title: Follow the choir's echoes
     Speaker: Nyra, Vigil Keeper
-    Prompt: The choir teaches the lost names as a shared refrain. It can carry the
-      names through the silent cathedral without choosing one voice above the others.
-      Investigate the route's evidence here before returning to resolve the shared
-      mechanism.
+    Prompt: Remember the choir ghosts? They taught us a shared song of names. Let's
+      thank them!
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Thank the choir ghosts again
     Kind: 5
     RequiredFlags:
     - adventure-choice-umbral-hollow-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The choir teaches the lost names as a shared refrain. It can carry
-        the names through the silent cathedral without choosing one voice above the
-        others.
+      Response: Their song carries every name through the cathedral.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-route-a-witness
@@ -222,19 +206,17 @@ MonoBehaviour:
     NodeId: adv-route-b
     Title: Search the watch quarters
     Speaker: Nyra, Vigil Keeper
-    Prompt: The watch quarters hold a civilian name-roll behind the rank ledger.
-      It can restore names that the official register hid. Investigate the route's
-      evidence here before returning to resolve the shared mechanism.
+    Prompt: Remember the watch rooms? They had a list of everyday helpers. Let's
+      thank them!
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Thank the watch rooms again
     Kind: 5
     RequiredFlags:
     - adventure-choice-umbral-hollow-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The watch quarters hold a civilian name-roll behind the rank ledger.
-        It can restore names that the official register hid.
+      Response: Their list brings back the names the register hid.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-route-b-witness
@@ -249,10 +231,9 @@ MonoBehaviour:
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'Names for the Patient Watch: The Shared Resolution'
     Speaker: Nyra, Vigil Keeper
-    Prompt: At the obsidian register, use the choir's refrain or civilian name-roll
-      to restore the lost names. The watch must remember people, not demand obedience.
+    Prompt: At the old register, our helpers know how to bring the names back.
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Read the lost names with your helpers
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-3
@@ -260,9 +241,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Follow the choir''s echoes'
-      Response: The choir teaches the lost names as a shared refrain. It can carry
-        the names through the silent cathedral without choosing one voice above the
-        others. The second community now receives the same care.
+      Response: The page glows. Names appear where ranks used to be.
       RequiredFlags:
       - adventure-choice-umbral-hollow-main-2-route-a
       - adventure-complete-umbral-hollow-route-a
@@ -271,9 +250,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Search the watch quarters'
-      Response: The watch quarters hold a civilian name-roll behind the rank ledger.
-        It can restore names that the official register hid. The first community
-        now shares its aid with its neighbor.
+      Response: The page glows. Names appear where ranks used to be.
       RequiredFlags:
       - adventure-choice-umbral-hollow-main-2-route-b
       - adventure-complete-umbral-hollow-route-b
@@ -290,15 +267,10 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'Names for the Patient Watch: The Last Promise'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'The Dusk Reliquary offers a seat to an unfamiliar, feared creature.
-      The watch can extinguish its lantern or keep its place while learning its name.
-      What honors the oldest ledger?
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Prompt: A scary-looking creature asks for a seat. Do we put out its lantern or
+      keep its place?
     QuestId: umbral-hollow-promise
-    Objective: 
+    Objective: Keep a seat for a lost voice
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-4
@@ -320,9 +292,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep its place and learn its name
-      Response: The cathedral remembers every recovered name. Nyra's vigil becomes
-        a welcome in the dark, and the guardian hears the voices its register once
-        concealed.
+      Response: Keep its place and learn its name! The voices go quiet and smile.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-main-5-solve
@@ -1480,22 +1450,18 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-witness
     Title: 'Act I: The Civilian Register: Hear the Witness'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: The watch's public ledger lists ranks but leaves blank spaces beside
-      the people who supplied its refuge. A civilian copy preserves those names beside
-      the same dates and duties.
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: '{player}, the watch book lists only rank titles. The ordinary helpers''
+      names are gone!'
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Meet Veyra at the old register
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The watch's public ledger lists ranks but leaves blank spaces beside
-        the people who supplied its refuge. A civilian copy preserves those names
-        beside the same dates and duties. The testimony is recorded with its source;
-        compare it with the independent record before deciding the case.
+      Response: Names do not just vanish. Let's find them.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-witness-listen
@@ -1510,21 +1476,17 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-record
     Title: 'Act I: The Civilian Register: Inspect the Independent Record'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The first register uses an open lantern for a person and a barred lantern
-      for an unverified entry. Rank is written beneath the name, never in place of
-      it, and corrections must keep the earlier mark visible.
+    Prompt: On the back of the page is a child's thank-you drawing. It names someone
+      who kept the lantern lit.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Turn the page over
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The first register uses an open lantern for a person and a barred
-        lantern for an unverified entry. Rank is written beneath the name, never
-        in place of it, and corrections must keep the earlier mark visible. Its symbols
-        and conditions remain available in your journal for the mechanisms ahead.
+      Response: A real name! Not just a rank.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-record-inspect
@@ -1539,33 +1501,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-approach
     Title: 'Act I: The Civilian Register: Choose Your Investigation'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'The watch''s public ledger lists ranks but leaves blank spaces beside
-      the people who supplied its refuge. A civilian copy preserves those names beside
-      the same dates and duties.
-
-
-      Two approaches can establish what happened.
-      Choose whom to work beside first; their evidence determines the assistance
-      you can later use.'
+    Prompt: We can follow the choir echoes or search the watch rooms. Which first?
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Choose where to search first
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-record
     Choices:
     - Id: route-a
       Caption: Visit the civilian record keepers
-      Response: The civilian keepers preserve matching duty dates and family notes.
-        Their record can restore names without inventing duties no one performed.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Compare the watch's public ledger
-      Response: The watch clerk finds a copying order that replaced names with ranks.
-        Its dated instruction explains the blanks more precisely than a story about
-        creatures stealing memory.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-approach-route-b
@@ -1579,16 +1531,10 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-mechanism
     Title: 'Act I: The Civilian Register: Restore the Working Mechanism'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The register desk offers a person''s open lantern, a barred unverified
-      entry and a rank field. Use the original key to restore a verified civilian
-      without making a title stand in for a name.
-
-
-      A wrong arrangement is
-      safe to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: 'Light the three lanterns in order: name, flame, seat.'
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Light the three lanterns in order
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-approach
@@ -1611,9 +1557,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Write the verified name first and rank beneath it
-      Response: Write the verified name first and rank beneath it. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Whoosh! Soft light fills the crypt.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-mechanism-solve
@@ -1634,16 +1578,10 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-dispute
     Title: 'Act I: The Civilian Register: Test the Contradiction'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'A commander says the nameless public copy proves civilians never helped
-      the watch. The matched dates and copying order explain why that absence was
-      produced.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: Some say the dark took the names. But the register hid them on purpose!
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Talk to Veyra about the missing names
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-mechanism
@@ -1675,9 +1613,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The missing names were removed by a copying rule
-      Response: The missing names were removed by a copying rule. The hearing must
-        now respond to what the evidence establishes instead of repeating the original
-        accusation.
+      Response: The dark did not take them. Somebody wrote them out.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-dispute-solve
@@ -1692,26 +1628,16 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-action
     Title: 'Act I: The Civilian Register: Act on the Finding'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'A commander says the nameless public copy proves civilians never helped
-      the watch. The matched dates and copying order explain why that absence was
-      produced.
-
-
-      The finding is recorded: The missing names were removed by
-      a copying rule. Use the assistance established on your chosen investigation
-      route; an unrelated title or a stronger companion cannot replace that evidence.'
+    Prompt: Let's write the helpers' names back in the book.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Write the helpers' names back
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Visit the civilian record keepers'
-      Response: The civilian keepers preserve matching duty dates and family notes.
-        Their record can restore names without inventing duties no one performed.
-        You put that evidence to work while preserving the other community's right
-        to be heard.
+      Response: Scritch, scratch. Every name is home again.
       RequiredFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-approach-route-a
       GrantedFlags:
@@ -1719,10 +1645,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Compare the watch''s public ledger'
-      Response: The watch clerk finds a copying order that replaced names with ranks.
-        Its dated instruction explains the blanks more precisely than a story about
-        creatures stealing memory. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: Scritch, scratch. Every name is home again.
       RequiredFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-approach-route-b
       GrantedFlags:
@@ -1737,16 +1660,10 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-balance
     Title: 'Act I: The Civilian Register: Protect the Next Traveler'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The corrected register could hide its earlier blanks under clean ink.
-      Which correction practice follows the first register''s rule?
-
-
-      A wrong
-      arrangement is safe to reset. Review the recorded clues or use the hint, then
-      try again.'
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: We will keep the old and the new book side by side.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Keep the old and new book together
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-action
@@ -1776,9 +1693,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the earlier mark and the source of each restored name visible
-      Response: Keep the earlier mark and the source of each restored name visible.
-        The practical protection remains in place after the first success; a second
-        keeper can now test your response to a changed tactical pattern.
+      Response: Now no name can be lost again.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-balance-solve
@@ -1793,12 +1708,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-1
     Title: 'Act I: The Civilian Register: The Overlooked Margin'
     Speaker: Nyra, Vigil Keeper
-    Prompt: A civilian letter records a watchkeeper admitting uncertainty rather
-      than guessing a missing name. The open space was an invitation to find evidence,
-      not permission to invent it. This independent margin changes how the act's
-      first conclusion must be preserved; inspect it before the final hearing.
+    Prompt: Veyra found one more clue about the watch book. Come and see!
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-balance
@@ -1806,10 +1718,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A civilian letter records a watchkeeper admitting uncertainty rather
-        than guessing a missing name. The open space was an invitation to find evidence,
-        not permission to invent it. Its practical requirement is recorded: Leave
-        unverified names open for evidence instead of guessing.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-1-inspect
@@ -1824,16 +1733,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-2
     Title: 'Act I: The Civilian Register: Read the Margin''s Requirement'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'A civilian letter records a watchkeeper admitting uncertainty rather
-      than guessing a missing name. The open space was an invitation to find evidence,
-      not permission to invent it. Which requirement follows from the margin you
-      inspected at the previous location?
-
-
-      A wrong arrangement is safe to
-      reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-1
@@ -1863,9 +1765,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Leave unverified names open for evidence instead of guessing
-      Response: Leave unverified names open for evidence instead of guessing. The
-        overlooked evidence now has a working place in the plan, rather than a decorative
-        mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-2-solve
@@ -1880,30 +1780,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-3
     Title: 'Act I: The Civilian Register: Who Can Verify the Correction?'
     Speaker: Nyra, Vigil Keeper
-    Prompt: Two civilians named Amren appear in the refuge records in different years.
-      One entry supplies food and the other repairs lanterns; their family marks
-      differ. Choose whether the affected witnesses or paired independent keepers
-      should present this new inspection; preserve its specific result for the next
-      mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Ask Veyra who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The missing names were removed by a copying rule. The original witnesses
-        present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Leave unverified names open for evidence instead of guessing. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-3-independent
@@ -1918,14 +1811,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-4
     Title: 'Independent Inspection: civilian names'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'Which record avoids merging two people''s lives merely because their
-      names match?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-3
@@ -1941,9 +1829,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep each name with its year, family mark and duty
-      Response: Keep each name with its year, family mark and duty. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-4-solve
@@ -1972,31 +1858,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-5
     Title: 'Act I: The Civilian Register: Care During the Repair'
     Speaker: Nyra, Vigil Keeper
-    Prompt: A register keeper preserves a doubtful civilian name with a barred lantern,
-      then a later source verifies it. The correction key requires retaining the
-      old doubt mark beside its new source. People still need care while this newly
-      observed condition is corrected. Choose a temporary supervised arrangement
-      or a clearly marked alternate refuge, preserving the inspection result for
-      the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Keep the earlier mark and the source of each restored name visible.
-        Shared witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Leave unverified names open for evidence instead of guessing. The
-        alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-5-alternate
@@ -2011,14 +1889,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-6
     Title: 'Independent Inspection: civilian names'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'How should the verified entry be corrected without inventing certainty
-      about its earlier state?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-5
@@ -2048,9 +1921,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the doubt mark with the verifying source and correction
-      Response: Keep the doubt mark with the verifying source and correction. The
-        new inspection now has a tested consequence in the repair, and its result
-        remains available for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-6-solve
@@ -2065,31 +1936,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-extension-7
     Title: 'Act I: The Civilian Register: Preserve an Honest Disagreement'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The public register can now be read, but fragile originals are kept behind
-      a locked case without a way to request inspection. The preservation rule permits
-      source-safe supervised viewing. The corrected hearing must preserve this additional
-      evidence without hiding the earlier disagreement. Choose a paired account or
-      an annotated original and keep the new inspection result available for independent
-      review.
+    Prompt: Someone sees it differently, and that is okay. Let's hear them out.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Hear a different view
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-6
     Choices:
     - Id: paired
       Caption: Keep the objection beside its independent answer
-      Response: The missing names were removed by a copying rule. Both positions
-        remain visible, with the evidence that distinguishes them.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-7-paired
       Correct: 1
     - Id: annotated
       Caption: Annotate the original claim with its sources and correction
-      Response: Leave unverified names open for evidence instead of guessing. The
-        original survives with a traceable explanation of what its evidence did and
-        did not establish.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-7-annotated
@@ -2104,31 +1967,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-civilian-names-conclusion
     Title: 'Act I: The Civilian Register: The Lasting Resolution'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The watch can remember its neighbors without losing the record of their
-      erasure. Decide whether the matched registers should stay together in the cathedral
-      or remain in paired public custody. The mechanism, witness, contradiction and
-      ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The names are back where they belong! The hollow feels warmer.
     QuestId: umbral-hollow-act-civilian-names
-    Objective: 
+    Objective: Tell Nyra the names are back
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-7
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The missing names were removed by a copying rule. Keep the earlier
-        mark and the source of each restored name visible. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: One voice answered, {player}. More are calling.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Leave unverified names open for evidence instead of guessing. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: One voice answered, {player}. More are calling.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-conclusion-paired
@@ -2190,22 +2045,18 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-witness
     Title: 'Act II: The Choir''s Unfinished Measure: Hear the Witness'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: A cathedral choir repeats a perfect final note that drowns out voices
-      in the lower hall. An older score leaves its last measure empty and labels
-      it for the answer beyond the singers' circle.
+    Speaker: Lumi, Vigil Neighbor
+    Prompt: The choir hall echoes with a strange song! The last note seems to wait
+      for something.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Meet Lumi in the choir hall
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A cathedral choir repeats a perfect final note that drowns out voices
-        in the lower hall. An older score leaves its last measure empty and labels
-        it for the answer beyond the singers' circle. The testimony is recorded with
-        its source; compare it with the independent record before deciding the case.
+      Response: It sounds like a question. Let's listen again.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-witness-listen
@@ -2220,21 +2071,17 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-record
     Title: 'Act II: The Choir''s Unfinished Measure: Inspect the Independent Record'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The score's key separates a held note from an answering rest. The lower
-      hall carries quiet voices through a hollow beam, which must remain open before
-      the singers resume the refrain.
+    Prompt: 'The old song sheet has an empty bar at the end. A note says: leave it
+      quiet, so someone can answer.'
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Read the old song sheet
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The score's key separates a held note from an answering rest. The
-        lower hall carries quiet voices through a hollow beam, which must remain
-        open before the singers resume the refrain. Its symbols and conditions remain
-        available in your journal for the mechanisms ahead.
+      Response: A quiet place for a reply. How lovely!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-record-inspect
@@ -2249,33 +2096,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-approach
     Title: 'Act II: The Choir''s Unfinished Measure: Choose Your Investigation'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'A cathedral choir repeats a perfect final note that drowns out voices
-      in the lower hall. An older score leaves its last measure empty and labels
-      it for the answer beyond the singers'' circle.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can ask the singers or look around the hall. Who first?
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-record
     Choices:
     - Id: route-a
       Caption: Listen from the lower hall
-      Response: The lower witnesses sing into the hollow beam and hear the final
-        note cover their reply. Their quiet voices provide a test of the score's
-        missing rest.
+      Response: Great. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Study the singers' oldest score
-      Response: The oldest score marks the final empty measure deliberately. Its
-        margin names listeners outside the choir as part of the song's intended company.
+      Response: Great. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-approach-route-b
@@ -2289,16 +2126,10 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-mechanism
     Title: 'Act II: The Choir''s Unfinished Measure: Restore the Working Mechanism'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The choir stand offers a held ending or an answering rest. Use the score''s
-      key and the lower hall''s hollow beam to give the unseen listeners an audible
-      place.
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Lumi, Vigil Neighbor
+    Prompt: Leave the last bar quiet.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Leave the last bar quiet
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-approach
@@ -2321,9 +2152,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Open the hollow beam and leave the answering rest
-      Response: Open the hollow beam and leave the answering rest. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Silence... and then a soft voice answers back.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-mechanism-solve
@@ -2344,16 +2173,11 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-dispute
     Title: 'Act II: The Choir''s Unfinished Measure: Test the Contradiction'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The conductor calls the lower voices an interruption because they were
-      absent from recent performances. The older score and functioning beam show
-      that the performance removed their part.
-
-
-      A wrong arrangement is safe
-      to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Lumi, Vigil Neighbor
+    Prompt: Someone wants to fill the silence with a loud final note. But then no
+      one can answer!
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Talk to Lumi about the loud note
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-mechanism
@@ -2385,9 +2209,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The unanswered voices belong to the original arrangement
-      Response: The unanswered voices belong to the original arrangement. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: Quiet is not empty. It is room for a friend.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-dispute-solve
@@ -2402,27 +2224,16 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-action
     Title: 'Act II: The Choir''s Unfinished Measure: Act on the Finding'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'The conductor calls the lower voices an interruption because they were
-      absent from recent performances. The older score and functioning beam show
-      that the performance removed their part.
-
-
-      The finding is recorded: The
-      unanswered voices belong to the original arrangement. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's open the hall so the answering voice can be heard.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Open the hall for the reply
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Listen from the lower hall'
-      Response: The lower witnesses sing into the hollow beam and hear the final
-        note cover their reply. Their quiet voices provide a test of the score's
-        missing rest. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: The reply floats through the hall. Everybody listens.
       RequiredFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-approach-route-a
       GrantedFlags:
@@ -2430,10 +2241,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Study the singers'' oldest score'
-      Response: The oldest score marks the final empty measure deliberately. Its
-        margin names listeners outside the choir as part of the song's intended company.
-        You put that evidence to work while preserving the other community's right
-        to be heard.
+      Response: The reply floats through the hall. Everybody listens.
       RequiredFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-approach-route-b
       GrantedFlags:
@@ -2448,16 +2256,11 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-balance
     Title: 'Act II: The Choir''s Unfinished Measure: Protect the Next Traveler'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The choir now pauses, but an ornamental curtain still covers the beam
-      on festival days. Which condition must remain before an answering rest can
-      work?
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Lumi, Vigil Neighbor
+    Prompt: We will teach the song to the village and keep one quiet place for new
+      voices.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Teach the song to the village
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-action
@@ -2487,9 +2290,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the listeners' sound path open as well as leaving silence
-      Response: Keep the listeners' sound path open as well as leaving silence. The
-        practical protection remains in place after the first success; a second keeper
-        can now test your response to a changed tactical pattern.
+      Response: Now the song grows with every visitor.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-balance-solve
@@ -2504,12 +2305,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-1
     Title: 'Act II: The Choir''s Unfinished Measure: The Overlooked Margin'
     Speaker: Nyra, Vigil Keeper
-    Prompt: A singer's letter credits a frightened visitor with first answering the
-      old refrain. The choir's tradition grew through a voice that its newer rule
-      would exclude. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Lumi found one more clue about the choir echo. Come and see!
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-balance
@@ -2517,10 +2315,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A singer''s letter credits a frightened visitor with first answering
-        the old refrain. The choir''s tradition grew through a voice that its newer
-        rule would exclude. Its practical requirement is recorded: Preserve the visitor''s
-        first answer as part of the choir''s origin.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-1-inspect
@@ -2535,16 +2330,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-2
     Title: 'Act II: The Choir''s Unfinished Measure: Read the Margin''s Requirement'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'A singer''s letter credits a frightened visitor with first answering
-      the old refrain. The choir''s tradition grew through a voice that its newer
-      rule would exclude. Which requirement follows from the margin you inspected
-      at the previous location?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-1
@@ -2574,9 +2362,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Preserve the visitor's first answer as part of the choir's origin
-      Response: Preserve the visitor's first answer as part of the choir's origin.
-        The overlooked evidence now has a working place in the plan, rather than
-        a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-2-solve
@@ -2591,30 +2377,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-3
     Title: 'Act II: The Choir''s Unfinished Measure: Who Can Verify the Correction?'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The lower hall returns the singers' final note as an echo, but the visitor's
-      reply has different words. The old score marks repeated sound with a curved
-      line and new words with an open bracket. Choose whether the affected witnesses
-      or paired independent keepers should present this new inspection; preserve
-      its specific result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Ask Lumi who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The unanswered voices belong to the original arrangement. The original
-        witnesses present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Preserve the visitor's first answer as part of the choir's origin.
-        Independent keepers compare the old claim, witness and repaired condition
-        without erasing their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-3-independent
@@ -2629,14 +2408,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-4
     Title: 'Independent Inspection: answering choir'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'What should the choir count as the neighbor''s independent answer?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-3
@@ -2652,9 +2426,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The different words marked by an open bracket
-      Response: The different words marked by an open bracket. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-4-solve
@@ -2683,30 +2455,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-5
     Title: 'Act II: The Choir''s Unfinished Measure: Care During the Repair'
     Speaker: Nyra, Vigil Keeper
-    Prompt: A cloth curtain softens the lower hall's reply while a hard ornamental
-      panel reflects the choir into it. A keeper's sketch records a clear opening
-      between both materials. People still need care while this newly observed condition
-      is corrected. Choose a temporary supervised arrangement or a clearly marked
-      alternate refuge, preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Keep the listeners' sound path open as well as leaving silence. Shared
-        witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Preserve the visitor's first answer as part of the choir's origin.
-        The alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-5-alternate
@@ -2721,14 +2486,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-6
     Title: 'Independent Inspection: answering choir'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'Which acoustic route follows the inspection rather than simply making
-      every singer louder?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-5
@@ -2758,9 +2518,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Restore the clear opening for the lower reply
-      Response: Restore the clear opening for the lower reply. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-6-solve
@@ -2775,30 +2533,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-extension-7
     Title: 'Act II: The Choir''s Unfinished Measure: Preserve an Honest Disagreement'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The choir records an answered refrain but edits out the visitor's disagreement
-      in the published performance. An uncut rehearsal preserves the different words.
-      The corrected hearing must preserve this additional evidence without hiding
-      the earlier disagreement. Choose a paired account or an annotated original
-      and keep the new inspection result available for independent review.
+    Prompt: Someone sees it differently, and that is okay. Let's hear them out.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Hear a different view
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-6
     Choices:
     - Id: paired
       Caption: Keep the objection beside its independent answer
-      Response: The unanswered voices belong to the original arrangement. Both positions
-        remain visible, with the evidence that distinguishes them.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-7-paired
       Correct: 1
     - Id: annotated
       Caption: Annotate the original claim with its sources and correction
-      Response: Preserve the visitor's first answer as part of the choir's origin.
-        The original survives with a traceable explanation of what its evidence did
-        and did not establish.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-7-annotated
@@ -2813,31 +2564,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-answering-choir-conclusion
     Title: 'Act II: The Choir''s Unfinished Measure: The Lasting Resolution'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The cathedral can hear a neighbor answer again. Decide whether the renewed
-      refrain should begin in the lower hall or with the singers inviting an unfamiliar
-      voice into the answering measure. The mechanism, witness, contradiction and
-      ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The choir has its answer! The hall sounds warm.
     QuestId: umbral-hollow-act-answering-choir
-    Objective: 
+    Objective: Tell Nyra the choir has its answer
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-7
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The unanswered voices belong to the original arrangement. Keep the
-        listeners' sound path open as well as leaving silence. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: Next, the secret refuge.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Preserve the visitor's first answer as part of the choir's origin.
-        Two independently held records preserve both the repair and the right to
-        question how it is maintained.
+      Response: Next, the secret refuge.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-conclusion-paired
@@ -2899,23 +2642,17 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-witness
     Title: 'Act III: The Door Behind the Crown: Hear the Witness'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: A reliquary's crown plaque hides a refuge door whose map is still carved
-      into the floor. Visitors are told the door was ceremonial, yet worn handrails
-      lead from it toward an old public stair.
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: There is a refuge hidden behind a statue. But no one can find the door!
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Meet Veyra by the statue
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A reliquary's crown plaque hides a refuge door whose map is still
-        carved into the floor. Visitors are told the door was ceremonial, yet worn
-        handrails lead from it toward an old public stair. The testimony is recorded
-        with its source; compare it with the independent record before deciding the
-        case.
+      Response: A hidden door for lost travelers. Let's open it.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-witness-listen
@@ -2930,21 +2667,17 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-record
     Title: 'Act III: The Door Behind the Crown: Inspect the Independent Record'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The refuge plan marks a lifting counterweight with an open hand and an
-      exit lock with a closed fist. It requires the public stair and inside release
-      to be verified before anyone enters the restored room.
+    Prompt: A floor plan shows a counterweight that lifts the statue. The chain nearby
+      is a lock, not a lever.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Read the floor plan
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The refuge plan marks a lifting counterweight with an open hand and
-        an exit lock with a closed fist. It requires the public stair and inside
-        release to be verified before anyone enters the restored room. Its symbols
-        and conditions remain available in your journal for the mechanisms ahead.
+      Response: Lift the counterweight, leave the chain.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-record-inspect
@@ -2959,33 +2692,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-approach
     Title: 'Act III: The Door Behind the Crown: Choose Your Investigation'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'A reliquary''s crown plaque hides a refuge door whose map is still carved
-      into the floor. Visitors are told the door was ceremonial, yet worn handrails
-      lead from it toward an old public stair.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can try the counterweight or the exit door. Which first?
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Choose which part to try first
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-record
     Choices:
     - Id: route-a
       Caption: Trace the handrails to the public stair
-      Response: The stair keeper clears a collapsed sign and preserves the worn rails.
-        Their alignment proves that the hidden door served movement, not merely a
-        ceremony.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Inspect the reliquary's lifting mechanism
-      Response: The reliquary keeper exposes the open-hand counterweight beside the
-        closed-fist lock. You record the symbols before moving either control.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-approach-route-b
@@ -2999,16 +2722,10 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-mechanism
     Title: 'Act III: The Door Behind the Crown: Restore the Working Mechanism'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The door mechanism offers an open hand and a closed fist. Follow the
-      refuge plan to lift the crown cover while preserving the exit release.
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: Raise the open counterweight.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Raise the counterweight
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-approach
@@ -3024,9 +2741,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Lift with the open-hand counterweight and leave the exit unlocked
-      Response: Lift with the open-hand counterweight and leave the exit unlocked.
-        The mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Rumble! The statue rises and a warm room appears.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-mechanism-solve
@@ -3054,16 +2769,11 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-dispute
     Title: 'Act III: The Door Behind the Crown: Test the Contradiction'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'A curator says opening the room would invent a public purpose for a
-      sacred object. The floor plan and worn rails show that refuge use was hidden
-      by the plaque, not invented now.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: Some say the refuge should stay hidden. But lost travelers need to find
+      it.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Talk to Veyra about the secret
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-mechanism
@@ -3088,9 +2798,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The reliquary covered an older working refuge entrance
-      Response: The reliquary covered an older working refuge entrance. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: A hidden refuge helps no one. Let's mark the path.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-dispute-solve
@@ -3112,27 +2820,16 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-action
     Title: 'Act III: The Door Behind the Crown: Act on the Finding'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'A curator says opening the room would invent a public purpose for a
-      sacred object. The floor plan and worn rails show that refuge use was hidden
-      by the plaque, not invented now.
-
-
-      The finding is recorded: The reliquary
-      covered an older working refuge entrance. Use the assistance established on
-      your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's put a lantern sign at every fork.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Put a lantern sign at each fork
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Trace the handrails to the public stair'
-      Response: The stair keeper clears a collapsed sign and preserves the worn rails.
-        Their alignment proves that the hidden door served movement, not merely a
-        ceremony. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Now the way is easy to find.
       RequiredFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-approach-route-a
       GrantedFlags:
@@ -3140,10 +2837,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Inspect the reliquary''s lifting mechanism'
-      Response: The reliquary keeper exposes the open-hand counterweight beside the
-        closed-fist lock. You record the symbols before moving either control. You
-        put that evidence to work while preserving the other community's right to
-        be heard.
+      Response: Now the way is easy to find.
       RequiredFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-approach-route-b
       GrantedFlags:
@@ -3158,16 +2852,10 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-balance
     Title: 'Act III: The Door Behind the Crown: Protect the Next Traveler'
-    Speaker: Nyra, Vigil Keeper
-    Prompt: 'The outer door opens, but the inside release has not been tested from
-      the refuge. What remains before travelers can use the room safely?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Veyra, Hollow Chronicler
+    Prompt: We will check that the inside latch opens easily.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Check the inside latch opens
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-action
@@ -3190,9 +2878,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Verify the inside release and public stair from the traveler's side
-      Response: Verify the inside release and public stair from the traveler's side.
-        The practical protection remains in place after the first success; a second
-        keeper can now test your response to a changed tactical pattern.
+      Response: Anyone inside can leave whenever they like.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-balance-solve
@@ -3214,12 +2900,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-1
     Title: 'Act III: The Door Behind the Crown: The Overlooked Margin'
     Speaker: Nyra, Vigil Keeper
-    Prompt: An evacuation note records a keeper leaving the crown display to escort
-      frightened creatures through this door. Their duty joined remembrance with
-      practical refuge. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Veyra found one more clue about the hidden refuge door. Come and see!
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-balance
@@ -3227,10 +2910,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'An evacuation note records a keeper leaving the crown display to
-        escort frightened creatures through this door. Their duty joined remembrance
-        with practical refuge. Its practical requirement is recorded: Keep practical
-        refuge and remembrance in the same duty record.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-1-inspect
@@ -3245,16 +2925,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-2
     Title: 'Act III: The Door Behind the Crown: Read the Margin''s Requirement'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'An evacuation note records a keeper leaving the crown display to escort
-      frightened creatures through this door. Their duty joined remembrance with
-      practical refuge. Which requirement follows from the margin you inspected at
-      the previous location?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-1
@@ -3277,9 +2950,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep practical refuge and remembrance in the same duty record
-      Response: Keep practical refuge and remembrance in the same duty record. The
-        overlooked evidence now has a working place in the plan, rather than a decorative
-        mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-2-solve
@@ -3301,29 +2972,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-3
     Title: 'Act III: The Door Behind the Crown: Who Can Verify the Correction?'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The inside release lifts its latch, but a new display pin stops the door
-      after a hand's width. The refuge plan shows no pin in the escape arc. Choose
-      whether the affected witnesses or paired independent keepers should present
-      this new inspection; preserve its specific result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Ask Veyra who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The reliquary covered an older working refuge entrance. The original
-        witnesses present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Keep practical refuge and remembrance in the same duty record. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-3-independent
@@ -3338,23 +3003,16 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-4
     Title: 'Independent Inspection: refuge exit'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'Which repair restores an actual inside exit rather than a working handle
-      on a blocked door?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-3
     Choices:
     - Id: solve
       Caption: Remove the display pin from the escape arc
-      Response: Remove the display pin from the escape arc. The new inspection now
-        has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-4-solve
@@ -3392,30 +3050,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-5
     Title: 'Act III: The Door Behind the Crown: Care During the Repair'
     Speaker: Nyra, Vigil Keeper
-    Prompt: A rescue sign points toward the reopened refuge from the cathedral but
-      not from the public stair. A traveler arriving from below reaches an unmarked
-      fork. People still need care while this newly observed condition is corrected.
-      Choose a temporary supervised arrangement or a clearly marked alternate refuge,
-      preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Verify the inside release and public stair from the traveler's side.
-        Shared witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Keep practical refuge and remembrance in the same duty record. The
-        alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-5-alternate
@@ -3430,14 +3081,9 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-6
     Title: 'Independent Inspection: refuge exit'
     Speaker: Nyra, Vigil Keeper
-    Prompt: 'Which sign arrangement makes the route discoverable from both entry
-      directions?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-5
@@ -3460,9 +3106,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Mark the fork from the public stair as well as the cathedral
-      Response: Mark the fork from the public stair as well as the cathedral. The
-        new inspection now has a tested consequence in the repair, and its result
-        remains available for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-6-solve
@@ -3484,31 +3128,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-extension-7
     Title: 'Act III: The Door Behind the Crown: Preserve an Honest Disagreement'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The refuge's first new resident reports that the inside release can be
-      reached only while standing on a keeper's stool. The emergency plan places
-      releases within the resident's own reach. The corrected hearing must preserve
-      this additional evidence without hiding the earlier disagreement. Choose a
-      paired account or an annotated original and keep the new inspection result
-      available for independent review.
+    Prompt: Someone sees it differently, and that is okay. Let's hear them out.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Hear a different view
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-6
     Choices:
     - Id: paired
       Caption: Keep the objection beside its independent answer
-      Response: The reliquary covered an older working refuge entrance. Both positions
-        remain visible, with the evidence that distinguishes them.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-7-paired
       Correct: 1
     - Id: annotated
       Caption: Annotate the original claim with its sources and correction
-      Response: Keep practical refuge and remembrance in the same duty record. The
-        original survives with a traceable explanation of what its evidence did and
-        did not establish.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-7-annotated
@@ -3523,31 +3159,23 @@ MonoBehaviour:
     NodeId: adv-umbral-hollow-act-refuge-exit-conclusion
     Title: 'Act III: The Door Behind the Crown: The Lasting Resolution'
     Speaker: Nyra, Vigil Keeper
-    Prompt: The hidden room can again shelter travelers with an independent exit.
-      Decide whether its crown plaque should frame the reopened door or stand beside
-      the full refuge plan in the public stair hall. The mechanism, witness, contradiction
-      and ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The refuge is open to all! The hollow no longer feels scary.
     QuestId: umbral-hollow-act-refuge-exit
-    Objective: 
+    Objective: Tell Nyra the refuge is open
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-7
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The reliquary covered an older working refuge entrance. Verify the
-        inside release and public stair from the traveler's side. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: Peace at last, {player}. Now the Hollowcrown Guardian awaits.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Keep practical refuge and remembrance in the same duty record. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: Peace at last, {player}. Now the Hollowcrown Guardian awaits.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-conclusion-paired

@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: tideglass-coast
   Chapters:
   - MapId: tideglass-coast
-    Title: The Harbor That Remembers
+    Title: The Lost Beacon
     Index: 1
     MinHours: 4.5
     MaxHours: 6
@@ -58,18 +58,16 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-1
     Title: 'The Harbor That Remembers: The Evidence'
     Speaker: Mira, Tide Keeper
-    Prompt: At the old tide-lock, a carved ledger pairs an open shell with the harbor,
-      a closed shell with the wreck and a star with the beacon. Mira points out that
-      these are valve positions, not a schedule tied to the real moon.
+    Prompt: Look, {player}. The beacon is dark. It needs the Echo Pearl's song to
+      shine, but the pearl is lost.
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Look at the dark lighthouse
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: 'The ledger records a safe order: open the harbor inlet, isolate
-        the wreck channel, then feed the beacon stair. You may reset the lock freely.'
+      Response: Let's help the stranded travelers first. They may know where it went.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-main-1-record
@@ -84,11 +82,10 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-2
     Title: 'The Harbor That Remembers: The First Road'
     Speaker: Mira, Tide Keeper
-    Prompt: A diver knows a path below the reef; a harbor pilot can lead you along
-      the broken causeway. Choose whose route to investigate first; neither route
-      requires waiting for a tide.
+    Prompt: A diver and a harbor pilot both know hidden paths. Who should we visit
+      first?
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Choose who to help first
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-1
@@ -96,16 +93,14 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Explore the diver's reef path
-      Response: The diver lends a pressure chart. It reveals which lower valve can
-        release water without flooding the pearl chamber.
+      Response: Good choice! The other will help us soon.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Survey the pilot's causeway
-      Response: The pilot's causeway survey uncovers an emergency bypass. It can
-        drain the pearl chamber through a safe upper channel.
+      Response: Good choice! The other will help us soon.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-main-2-route-b
@@ -120,15 +115,10 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'The Harbor That Remembers: The Mechanism'
     Speaker: Mira, Tide Keeper
-    Prompt: 'The tide-lock has harbor, wreck and beacon controls. The ledger warns
-      that feeding the wreck before isolating it floods the stair. Set the safe sequence.
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: The tide-lock has three steps. Open the harbor, close the wreck, then
+      feed the beacon stair.
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Set the harbor tide-lock
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-2
@@ -151,8 +141,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Harbor open, wreck closed, beacon fed
-      Response: Water runs beneath the causeway instead of across it. The drowned
-        stair becomes a reversible route to the wreck district.
+      Response: Click, clunk, whoosh! The water settles and the stair is safe.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-main-3-solve
@@ -174,19 +163,16 @@ MonoBehaviour:
     NodeId: adv-route-a
     Title: Explore the diver's reef path
     Speaker: Mira, Tide Keeper
-    Prompt: The diver lends a pressure chart. It reveals which lower valve can release
-      water without flooding the pearl chamber. Investigate the route's evidence
-      here before returning to resolve the shared mechanism.
+    Prompt: Remember the diver? Their sea chart kept us safe. Let's say thank you!
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Thank the diver again
     Kind: 5
     RequiredFlags:
     - adventure-choice-tideglass-coast-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The diver lends a pressure chart. It reveals which lower valve can
-        release water without flooding the pearl chamber.
+      Response: The chart helped us let the pressure out safely.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-route-a-witness
@@ -201,19 +187,17 @@ MonoBehaviour:
     NodeId: adv-route-b
     Title: Survey the pilot's causeway
     Speaker: Mira, Tide Keeper
-    Prompt: The pilot's causeway survey uncovers an emergency bypass. It can drain
-      the pearl chamber through a safe upper channel. Investigate the route's evidence
-      here before returning to resolve the shared mechanism.
+    Prompt: Remember the harbor pilot? Their shortcut saved the day. Let's say thank
+      you!
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Thank the harbor pilot again
     Kind: 5
     RequiredFlags:
     - adventure-choice-tideglass-coast-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The pilot's causeway survey uncovers an emergency bypass. It can
-        drain the pearl chamber through a safe upper channel.
+      Response: The shortcut drained the pearl chamber without a splash.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-route-b-witness
@@ -228,10 +212,10 @@ MonoBehaviour:
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'The Harbor That Remembers: The Shared Resolution'
     Speaker: Mira, Tide Keeper
-    Prompt: The pearl chamber still holds pressure. Use the pressure chart or the
-      emergency bypass from your chosen route to release it safely.
+    Prompt: The pearl chamber is full of pressure. Our helper knows how to let it
+      out safely.
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Open the pearl chamber with your helper
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-3
@@ -239,9 +223,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Explore the diver''s reef path'
-      Response: The diver lends a pressure chart. It reveals which lower valve can
-        release water without flooding the pearl chamber. The second community now
-        receives the same care.
+      Response: Hiss... the pressure is gone! The chamber door opens.
       RequiredFlags:
       - adventure-choice-tideglass-coast-main-2-route-a
       - adventure-complete-tideglass-coast-route-a
@@ -250,9 +232,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Survey the pilot''s causeway'
-      Response: The pilot's causeway survey uncovers an emergency bypass. It can
-        drain the pearl chamber through a safe upper channel. The first community
-        now shares its aid with its neighbor.
+      Response: Hiss... the pressure is gone! The chamber door opens.
       RequiredFlags:
       - adventure-choice-tideglass-coast-main-2-route-b
       - adventure-complete-tideglass-coast-route-b
@@ -269,23 +249,17 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'The Harbor That Remembers: The Last Promise'
     Speaker: Mira, Tide Keeper
-    Prompt: 'Two beacon lenses face sea and forest, while a third faces the empty
-      sky. The pearl''s song answers root and wave. Which pair must face one another?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: 'The beacon has three lenses: sea, forest and sky. Which two should face
+      each other?'
     QuestId: tideglass-coast-promise
-    Objective: 
+    Objective: Turn the beacon lenses
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-4
     Choices:
     - Id: solve
       Caption: Sea and forest lenses
-      Response: The harbor lights answer the forest. Mira preserves the lock chart
-        so future travelers can cross without waiting or taking a dangerous shortcut.
+      Response: Sea and forest! The beacon wakes with a golden glow.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-main-5-solve
@@ -1116,23 +1090,18 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-harbor-ledger-witness
     Title: 'Act I: The Harbor''s Two Ledgers: Hear the Witness'
-    Speaker: Mira, Tide Keeper
-    Prompt: Harbor workers are blamed for an empty rescue store. A cargo ledger records
-      every crate delivered, while the rescue keeper's ledger records the same crates
-      waiting behind a locked customs door.
+    Speaker: Captain Neris
+    Prompt: Ahoy, {player}! Our rescue crates arrived, but nobody can use them. They
+      are stuck behind the customs door!
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Meet Captain Neris at the harbor
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: Harbor workers are blamed for an empty rescue store. A cargo ledger
-        records every crate delivered, while the rescue keeper's ledger records the
-        same crates waiting behind a locked customs door. The testimony is recorded
-        with its source; compare it with the independent record before deciding the
-        case.
+      Response: That is odd. Let's check the crate stamps.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-witness-listen
@@ -1147,21 +1116,17 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-harbor-ledger-record
     Title: 'Act I: The Harbor''s Two Ledgers: Inspect the Independent Record'
     Speaker: Mira, Tide Keeper
-    Prompt: The old harbor charter uses an open ring for emergency passage and a
-      square for taxable cargo. A rescue crate bears the ring even when it travels
-      on the same cart as ordinary goods.
+    Prompt: Look at the stamps. A round mark means rescue. A square mark means regular
+      cargo. Our crates have the round mark!
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Read the crate stamps
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The old harbor charter uses an open ring for emergency passage and
-        a square for taxable cargo. A rescue crate bears the ring even when it travels
-        on the same cart as ordinary goods. Its symbols and conditions remain available
-        in your journal for the mechanisms ahead.
+      Response: Round means rescue. Easy!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-record-inspect
@@ -1176,34 +1141,24 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-harbor-ledger-approach
     Title: 'Act I: The Harbor''s Two Ledgers: Choose Your Investigation'
     Speaker: Mira, Tide Keeper
-    Prompt: 'Harbor workers are blamed for an empty rescue store. A cargo ledger
-      records every crate delivered, while the rescue keeper''s ledger records the
-      same crates waiting behind a locked customs door.
-
-
-      Two approaches can
-      establish what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can talk to the customs clerk or the rescue crew first. Who do you
+      want to visit?
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Pick who to visit first
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-record
     Choices:
     - Id: route-a
       Caption: Inspect the cargo seals with customs
-      Response: The customs clerk admits that a replacement stamp used a square for
-        every crate. You preserve the mismatched seal so the error can be corrected
-        without accusing the carriers.
+      Response: Good pick. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Hear the rescue crew at the locked store
-      Response: The rescue crew shows an intact open-ring label under a later square
-        stamp. Their supplies arrived, but an overwritten category kept them from
-        being used.
+      Response: Good pick. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-approach-route-b
@@ -1217,25 +1172,18 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-harbor-ledger-mechanism
     Title: 'Act I: The Harbor''s Two Ledgers: Restore the Working Mechanism'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The store''s release board asks which seal controls emergency supplies.
-      Apply the original harbor charter rather than the most recent stamp layered
-      over it.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Captain Neris
+    Prompt: The clerk stamped every crate with a square by mistake. Can you pick
+      the round mark?
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Stamp the crates with the round mark
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-approach
     Choices:
     - Id: solve
       Caption: Honor the open-ring emergency passage
-      Response: Honor the open-ring emergency passage. The mechanism now follows
-        the recorded condition; a keeper's practical trial can test that it remains
-        safe under pressure.
+      Response: Stamp! The rescue crates are free.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-mechanism-solve
@@ -1272,16 +1220,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-harbor-ledger-dispute
     Title: 'Act I: The Harbor''s Two Ledgers: Test the Contradiction'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'A merchant argues that matching delivery and storage dates prove a theft
-      happened in between. The two ledgers instead describe the same crates on opposite
-      sides of one customs rule.
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Speaker: Captain Neris
+    Prompt: Some say the sailors lost the crates. But they were here all along!
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Ask Neris about the missing crates
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
@@ -1298,9 +1240,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The supplies were delayed by classification, not stolen
-      Response: The supplies were delayed by classification, not stolen. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: The crates were never lost. They were just stamped the wrong way!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-dispute-solve
@@ -1330,27 +1270,16 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-harbor-ledger-action
     Title: 'Act I: The Harbor''s Two Ledgers: Act on the Finding'
     Speaker: Mira, Tide Keeper
-    Prompt: 'A merchant argues that matching delivery and storage dates prove a theft
-      happened in between. The two ledgers instead describe the same crates on opposite
-      sides of one customs rule.
-
-
-      The finding is recorded: The supplies were
-      delayed by classification, not stolen. Use the assistance established on your
-      chosen investigation route; an unrelated title or a stronger companion cannot
-      replace that evidence.'
+    Prompt: Let's carry the rescue crates to the travelers right now.
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Carry the crates to the travelers
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the cargo seals with customs'
-      Response: The customs clerk admits that a replacement stamp used a square for
-        every crate. You preserve the mismatched seal so the error can be corrected
-        without accusing the carriers. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: Everyone gets blankets and food. They thank you, {player}!
       RequiredFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-approach-route-a
       GrantedFlags:
@@ -1358,10 +1287,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Hear the rescue crew at the locked store'
-      Response: The rescue crew shows an intact open-ring label under a later square
-        stamp. Their supplies arrived, but an overwritten category kept them from
-        being used. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Everyone gets blankets and food. They thank you, {player}!
       RequiredFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-approach-route-b
       GrantedFlags:
@@ -1376,16 +1302,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-harbor-ledger-balance
     Title: 'Act I: The Harbor''s Two Ledgers: Protect the Next Traveler'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The rescue store is open, but its new rule would exempt every merchant
-      cart. How can the charter preserve emergency access without erasing the ordinary
-      cargo category?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Captain Neris
+    Prompt: Let's post a sign so this never happens again.
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Post a sign at the customs door
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-action
@@ -1401,9 +1321,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Classify each crate by its purpose, not its shared cart
-      Response: Classify each crate by its purpose, not its shared cart. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: 'A new sign says: Round mark? Rescue first!'
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-balance-solve
@@ -1432,12 +1350,10 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-harbor-ledger-extension-1
     Title: 'Act I: The Harbor''s Two Ledgers: The Overlooked Margin'
     Speaker: Mira, Tide Keeper
-    Prompt: An older clerk's annotation records an appeal route for wrongly stamped
-      goods. Its existence means the charter expected mistakes to be corrected publicly.
-      This independent margin changes how the act's first conclusion must be preserved;
-      inspect it before the final hearing.
+    Prompt: Captain Neris found one more clue about the stuck rescue crates. Come
+      and see!
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-balance
@@ -1445,10 +1361,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'An older clerk''s annotation records an appeal route for wrongly
-        stamped goods. Its existence means the charter expected mistakes to be corrected
-        publicly. Its practical requirement is recorded: Preserve an accessible appeal
-        beside the release board.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-extension-1-inspect
@@ -1463,30 +1376,23 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-harbor-ledger-conclusion
     Title: 'Act I: The Harbor''s Two Ledgers: The Lasting Resolution'
     Speaker: Mira, Tide Keeper
-    Prompt: The rescue store can serve the harbor again. Decide whether customs and
-      rescuers should sign one corrected ledger or keep paired ledgers with an explicit
-      shared appeal. The mechanism, witness, contradiction and ongoing protection
-      are all recorded; choose who will carry that work after your party leaves.
+    Prompt: The stuck crates are free and the travelers are cozy. One mystery solved!
     QuestId: tideglass-coast-act-harbor-ledger
-    Objective: 
+    Objective: Tell Mira the good news
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-extension-1
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The supplies were delayed by classification, not stolen. Classify
-        each crate by its purpose, not its shared cart. The community preserves the
-        complete evidence and its chosen public resolution.
+      Response: The beacon is still dark, but we are getting closer. Next, the reef!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Preserve an accessible appeal beside the release board. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: The beacon is still dark, but we are getting closer. Next, the reef!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-conclusion-paired
@@ -1548,23 +1454,18 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-reef-air-witness
     Title: 'Act II: The Reef''s Breathing Stair: Hear the Witness'
-    Speaker: Mira, Tide Keeper
-    Prompt: A reef stair is called cursed because travelers hear it gasp. A diver
-      points out that its air chambers were built to breathe through two vents, and
-      one vent is now hidden under a decorative shell.
+    Speaker: Neri, Harbor Neighbor
+    Prompt: '{player}, the old reef stair gasps like a sleepy whale! People say it
+      is cursed.'
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Visit the reef stair
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A reef stair is called cursed because travelers hear it gasp. A diver
-        points out that its air chambers were built to breathe through two vents,
-        and one vent is now hidden under a decorative shell. The testimony is recorded
-        with its source; compare it with the independent record before deciding the
-        case.
+      Response: It sounds like air, not a curse. Let's look closer.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-witness-listen
@@ -1579,21 +1480,17 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-reef-air-record
     Title: 'Act II: The Reef''s Breathing Stair: Inspect the Independent Record'
     Speaker: Mira, Tide Keeper
-    Prompt: The diver's sketch marks the upper vent with a hollow circle and the
-      drain with a filled dot. Opening the hollow-circle vent before the dotted drain
-      releases trapped air without pulling water onto the stair.
+    Prompt: A diver's drawing shows two air vents. A hollow circle is air. A filled
+      dot is the drain.
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Read the diver's drawing
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The diver's sketch marks the upper vent with a hollow circle and
-        the drain with a filled dot. Opening the hollow-circle vent before the dotted
-        drain releases trapped air without pulling water onto the stair. Its symbols
-        and conditions remain available in your journal for the mechanisms ahead.
+      Response: Air first, drain second. Got it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-record-inspect
@@ -1608,33 +1505,24 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-reef-air-approach
     Title: 'Act II: The Reef''s Breathing Stair: Choose Your Investigation'
     Speaker: Mira, Tide Keeper
-    Prompt: 'A reef stair is called cursed because travelers hear it gasp. A diver
-      points out that its air chambers were built to breathe through two vents, and
-      one vent is now hidden under a decorative shell.
-
-
-      Two approaches can
-      establish what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can check the shell-covered vent or the drain by the shore. Which
+      one first?
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Choose which vent to check
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-record
     Choices:
     - Id: route-a
       Caption: Inspect the upper shell-covered vent
-      Response: Beneath the shell you find a working vent covered for a ceremony.
-        Its keeper agrees to preserve the ceremony elsewhere so the stair can breathe.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Trace the lower drain from the shore
-      Response: The drain's pressure marks match the diver's sketch. Its shore keeper
-        offers a removable guide that prevents the dotted control being mistaken
-        for the air vent.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-approach-route-b
@@ -1648,16 +1536,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-reef-air-mechanism
     Title: 'Act II: The Reef''s Breathing Stair: Restore the Working Mechanism'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The reef board exposes a hollow-circle control and a dotted control.
-      Use the diver''s pressure sketch to release the trapped air before draining
-      the chamber.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Neri, Harbor Neighbor
+    Prompt: Open the hollow circle vent first. Then the drain.
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Open the air vent, then the drain
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-approach
@@ -1673,9 +1555,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Open the hollow-circle air vent before the dotted drain
-      Response: Open the hollow-circle air vent before the dotted drain. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Whoosh! The trapped air floats out. The stair stops gasping.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-mechanism-solve
@@ -1703,16 +1583,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-reef-air-dispute
     Title: 'Act II: The Reef''s Breathing Stair: Test the Contradiction'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'A ceremonial caretaker says uncovering the vent insults the harbor''s
-      history. The original builder''s sketch shows that the vent, not its later
-      cover, made the stair possible.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Neri, Harbor Neighbor
+    Prompt: Someone says moving the pretty shell is rude. But it covers the air vent!
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Talk to Neri about the shell
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-mechanism
@@ -1737,9 +1611,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Preserving the stair requires preserving its breathing function
-      Response: Preserving the stair requires preserving its breathing function.
-        The hearing must now respond to what the evidence establishes instead of
-        repeating the original accusation.
+      Response: We keep the shell and give the vent room. Everybody wins!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-dispute-solve
@@ -1761,27 +1633,16 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-reef-air-action
     Title: 'Act II: The Reef''s Breathing Stair: Act on the Finding'
     Speaker: Mira, Tide Keeper
-    Prompt: 'A ceremonial caretaker says uncovering the vent insults the harbor''s
-      history. The original builder''s sketch shows that the vent, not its later
-      cover, made the stair possible.
-
-
-      The finding is recorded: Preserving
-      the stair requires preserving its breathing function. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's keep the air vent open while the drain is checked.
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Keep the air vent open
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the upper shell-covered vent'
-      Response: Beneath the shell you find a working vent covered for a ceremony.
-        Its keeper agrees to preserve the ceremony elsewhere so the stair can breathe.
-        You put that evidence to work while preserving the other community's right
-        to be heard.
+      Response: Nice and steady. The stair is calm now.
       RequiredFlags:
       - adventure-choice-tideglass-coast-act-reef-air-approach-route-a
       GrantedFlags:
@@ -1789,10 +1650,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Trace the lower drain from the shore'
-      Response: The drain's pressure marks match the diver's sketch. Its shore keeper
-        offers a removable guide that prevents the dotted control being mistaken
-        for the air vent. You put that evidence to work while preserving the other
-        community's right to be heard.
+      Response: Nice and steady. The stair is calm now.
       RequiredFlags:
       - adventure-choice-tideglass-coast-act-reef-air-approach-route-b
       GrantedFlags:
@@ -1807,16 +1665,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-reef-air-balance
     Title: 'Act II: The Reef''s Breathing Stair: Protect the Next Traveler'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The stair now breathes safely, but saltwater still reaches one step.
-      Which route should remain open while the drain is inspected from the shore?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Neri, Harbor Neighbor
+    Prompt: Next time, one friend watches the water while another turns the vents.
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Plan who watches the water
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-action
@@ -1839,9 +1691,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the upper air vent open throughout the inspection
-      Response: Keep the upper air vent open throughout the inspection. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Teamwork keeps the reef stair safe for everyone.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-balance-solve
@@ -1863,12 +1713,9 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-reef-air-extension-1
     Title: 'Act II: The Reef''s Breathing Stair: The Overlooked Margin'
     Speaker: Mira, Tide Keeper
-    Prompt: A tidekeeper's maintenance note pairs each vent inspection with a shore
-      observer. One person must see the water while the other operates the controls.
-      This independent margin changes how the act's first conclusion must be preserved;
-      inspect it before the final hearing.
+    Prompt: Neri found one more clue about the gasping reef stair. Come and see!
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-balance
@@ -1876,10 +1723,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A tidekeeper''s maintenance note pairs each vent inspection with
-        a shore observer. One person must see the water while the other operates
-        the controls. Its practical requirement is recorded: Use a shore observer
-        and a vent keeper together.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-extension-1-inspect
@@ -1894,30 +1738,23 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-reef-air-conclusion
     Title: 'Act II: The Reef''s Breathing Stair: The Lasting Resolution'
     Speaker: Mira, Tide Keeper
-    Prompt: The breathing stair becomes a safe reef route. Decide whether its maintenance
-      lesson should be taught by divers or jointly by divers and ceremonial caretakers.
-      The mechanism, witness, contradiction and ongoing protection are all recorded;
-      choose who will carry that work after your party leaves.
+    Prompt: The reef stair is quiet and safe! Little crabs are using it as a slide.
     QuestId: tideglass-coast-act-reef-air
-    Objective: 
+    Objective: Tell Mira about the stair
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-extension-1
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: Preserving the stair requires preserving its breathing function.
-        Keep the upper air vent open throughout the inspection. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: You are a real coast helper, {player}. Next, the sunken wreck!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Use a shore observer and a vent keeper together. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: You are a real coast helper, {player}. Next, the sunken wreck!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-conclusion-paired
@@ -1979,22 +1816,18 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-wreck-voices-witness
     Title: 'Act III: The Wreck''s Unheard Crew: Hear the Witness'
-    Speaker: Mira, Tide Keeper
-    Prompt: A captain's monument says the wreck's crew ignored orders. In the lower
-      hold you find a signal slate asking the harbor to keep its rescue light low,
-      where the fog could not hide it.
+    Speaker: Oren, Tide Archivist
+    Prompt: In the old wreck, I found a signal slate. The crew asked the harbor to
+      keep the rescue lamp low.
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Meet Oren at the sunken wreck
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A captain's monument says the wreck's crew ignored orders. In the
-        lower hold you find a signal slate asking the harbor to keep its rescue light
-        low, where the fog could not hide it. The testimony is recorded with its
-        source; compare it with the independent record before deciding the case.
+      Response: But the harbor lamp was high. Maybe the crew never saw it.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-witness-listen
@@ -2009,21 +1842,16 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-wreck-voices-record
     Title: 'Act III: The Wreck''s Unheard Crew: Inspect the Independent Record'
     Speaker: Mira, Tide Keeper
-    Prompt: The ship's signal book distinguishes a high trading lamp from a low rescue
-      lamp. Its final intact instruction says to answer a rescue call with the low
-      lamp and leave the return channel clear.
+    Prompt: 'The ship''s book says: high lamp for trading, low lamp for rescue.'
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Read the ship's signal book
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The ship's signal book distinguishes a high trading lamp from a low
-        rescue lamp. Its final intact instruction says to answer a rescue call with
-        the low lamp and leave the return channel clear. Its symbols and conditions
-        remain available in your journal for the mechanisms ahead.
+      Response: So help should shine low. Simple!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-record-inspect
@@ -2038,33 +1866,24 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-wreck-voices-approach
     Title: 'Act III: The Wreck''s Unheard Crew: Choose Your Investigation'
     Speaker: Mira, Tide Keeper
-    Prompt: 'A captain''s monument says the wreck''s crew ignored orders. In the
-      lower hold you find a signal slate asking the harbor to keep its rescue light
-      low, where the fog could not hide it.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can read the crew's slates or check the harbor balcony. Where should
+      we look first?
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Choose where to look first
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-record
     Choices:
     - Id: route-a
       Caption: Read the crew's lower-hold slates
-      Response: The crew slates repeat the rescue request with three different hands.
-        Their agreement gives the lower hold a voice the monument omitted.
+      Response: Great! Let's look together.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Inspect the harbor's old signal balcony
-      Response: The balcony mechanism was fixed at trading height during a public
-        festival. Its bracket explains why an answered signal could still be invisible
-        to the crew.
+      Response: Great! Let's look together.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-approach-route-b
@@ -2078,16 +1897,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-wreck-voices-mechanism
     Title: 'Act III: The Wreck''s Unheard Crew: Restore the Working Mechanism'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The wreck''s surviving lamp mechanism offers trading height and rescue
-      height. Use the signal book to restore the answer the crew needed rather than
-      the brightest display above the fog.
-
-
-      A wrong arrangement is safe to
-      reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Oren, Tide Archivist
+    Prompt: Lower the lamp to the rescue spot and keep the way back clear.
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Lower the rescue lamp
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-approach
@@ -2110,9 +1923,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Lower the lamp to the rescue position and clear the return channel
-      Response: Lower the lamp to the rescue position and clear the return channel.
-        The mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Click! The lamp shines low and warm. Now it can really be seen!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-mechanism-solve
@@ -2133,16 +1944,11 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-wreck-voices-dispute
     Title: 'Act III: The Wreck''s Unheard Crew: Test the Contradiction'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The monument treats a high lamp as proof that help was sent. The crew''s
-      repeated slate request and the fixed balcony bracket contradict that account.
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Oren, Tide Archivist
+    Prompt: A statue says the harbor sent help. But the crew's slates tell a different
+      story.
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Talk to Oren about the statue
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
@@ -2174,9 +1980,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: An answer can fail if it cannot reach the people calling
-      Response: An answer can fail if it cannot reach the people calling. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: A lamp is only help if people can see it.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-dispute-solve
@@ -2191,26 +1995,16 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-wreck-voices-action
     Title: 'Act III: The Wreck''s Unheard Crew: Act on the Finding'
     Speaker: Mira, Tide Keeper
-    Prompt: 'The monument treats a high lamp as proof that help was sent. The crew''s
-      repeated slate request and the fixed balcony bracket contradict that account.
-
-
-      The
-      finding is recorded: An answer can fail if it cannot reach the people calling.
-      Use the assistance established on your chosen investigation route; an unrelated
-      title or a stronger companion cannot replace that evidence.'
+    Prompt: Let's put the crew's note next to the statue so everyone knows.
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Put the crew's note by the statue
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Read the crew''s lower-hold slates'
-      Response: The crew slates repeat the rescue request with three different hands.
-        Their agreement gives the lower hold a voice the monument omitted. You put
-        that evidence to work while preserving the other community's right to be
-        heard.
+      Response: Now the true story is told. The crew would be happy.
       RequiredFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-approach-route-a
       GrantedFlags:
@@ -2218,10 +2012,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Inspect the harbor''s old signal balcony'
-      Response: The balcony mechanism was fixed at trading height during a public
-        festival. Its bracket explains why an answered signal could still be invisible
-        to the crew. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Now the true story is told. The crew would be happy.
       RequiredFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-approach-route-b
       GrantedFlags:
@@ -2236,16 +2027,10 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-wreck-voices-balance
     Title: 'Act III: The Wreck''s Unheard Crew: Protect the Next Traveler'
-    Speaker: Mira, Tide Keeper
-    Prompt: 'The harbor can preserve the captain''s monument or record the crew without
-      erasing the ship''s history. Which evidence must remain visible in either case?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Oren, Tide Archivist
+    Prompt: We should write down who fixed the lamp, and how.
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Write down how the lamp was fixed
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-action
@@ -2275,9 +2060,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the crew's request beside the signal mechanism's failure
-      Response: Keep the crew's request beside the signal mechanism's failure. The
-        practical protection remains in place after the first success; a second keeper
-        can now test your response to a changed tactical pattern.
+      Response: Now future harbor keepers know what to do.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-balance-solve
@@ -2292,12 +2075,9 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-wreck-voices-extension-1
     Title: 'Act III: The Wreck''s Unheard Crew: The Overlooked Margin'
     Speaker: Mira, Tide Keeper
-    Prompt: A final slate records a shore apprentice who tried to move the fixed
-      bracket. The apprentice's testimony was filed as a repair note rather than
-      rescue evidence. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Oren found one more clue about the wreck's rescue lamp. Come and see!
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-balance
@@ -2305,10 +2085,7 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A final slate records a shore apprentice who tried to move the fixed
-        bracket. The apprentice''s testimony was filed as a repair note rather than
-        rescue evidence. Its practical requirement is recorded: Treat the repair
-        note as a witness to the failed rescue.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-extension-1-inspect
@@ -2323,31 +2100,24 @@ MonoBehaviour:
     NodeId: adv-tideglass-coast-act-wreck-voices-conclusion
     Title: 'Act III: The Wreck''s Unheard Crew: The Lasting Resolution'
     Speaker: Mira, Tide Keeper
-    Prompt: The wreck now carries a fuller history toward the beacon. Decide whether
-      its recovered crew names belong on the harbor monument or on a new crew-led
-      memorial beside the low rescue lamp. The mechanism, witness, contradiction
-      and ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The wreck's story is told fairly now. And something is shining in the
+      sand!
     QuestId: tideglass-coast-act-wreck-voices
-    Objective: 
+    Objective: Go back to Mira
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-extension-1
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: An answer can fail if it cannot reach the people calling. Keep the
-        crew's request beside the signal mechanism's failure. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: We will find out what it is soon, {player}.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Treat the repair note as a witness to the failed rescue. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: We will find out what it is soon, {player}.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-conclusion-paired

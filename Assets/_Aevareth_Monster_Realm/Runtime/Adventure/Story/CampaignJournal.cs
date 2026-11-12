@@ -13,6 +13,11 @@ namespace Aevareth.Adventure
 
         public static string Title => "Concord of the Ten Realms";
 
+        /// <summary>The one primary HUD objective for a chapter's next main stop: its short instruction when authored.</summary>
+        public static string StopObjective(RealmChapter chapter, AdventureActivity activity) =>
+            chapter.Title + " · " + (string.IsNullOrWhiteSpace(activity.Objective)
+                ? activity.Title + ". Follow its clue in the Journey Journal." : activity.Objective);
+
         /// <summary>Location of the existing journal milestone; this reads saved evidence only.</summary>
         public static bool TryGetDestination(WorldProgress p, out string mapId, out string nodeId)
         {

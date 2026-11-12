@@ -1,0 +1,68 @@
+# Emberfall Peaks - The Dying Flame
+world: emberfall-peaks
+title: The Dying Flame
+speaker K: Kael, Hearth Keeper
+speaker D: Doran, Caldera Surveyor
+speaker A: Anya, Hearth Neighbor
+speaker I: Ignis, Flameward Sentinel
+speaker R: Rhea, Cinder Duelist
+speaker G: Caldera Crown Guardian
+lead: K
+helper a1: Doran
+thing a1: the stuffy mine refuge
+helper a2: Anya
+thing a2: the coal cradle
+helper a3: Ignis
+thing a3: the shared chimney
+lead a3: K
+
+node.keeper | K | | Stay warm, {player}! The flame is glad you are here.
+node.keeper#restored-road | K | | Hi, {player}! I'm Kael. The sacred flame that warms our villages is fading. // Please help us find out why. Start at the mine refuge!
+node.keeper#older-road | K | | Welcome back, {player}! The sacred flame is still weak. // Let's help the villages stay warm together.
+node.lorekeeper | K | | Fire is a shelter first, not a weapon. // Long ago we shared its warmth with everyone. Remember that, {player}.
+node.traveler | D | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | R | | Want to practice? Let's see what your team has learned!
+node.sentinel | I | | You have come far, {player}! Show me your bond and the shrine will open.
+node.guardian | G | | Let your strength protect the small. Show me your bond, {player}!
+
+main-1 | K | Look at the weak sacred flame | Look, {player}. The sacred flame is tiny now. // It warms every village on this mountain. We must save it! | Let's help the cold villages first.
+main-2 | K | Pick a village to warm first | The cold mine refuge and the nursery both need warm coal. // Which one should we warm first? | Good pick! They will help each other later.
+main-3 | K | Set the three kiln vents | The old kiln has three vents. // Shelter first, shared flue second, crown last. | Whoomph! The kiln glows steady, not wild.
+main-4 | K | Carry the coal to the other village | The coal travels in a special cradle. // Our new friends know how to carry it safely. | Warm at last! The second village glows with coal-light.
+main-5 | K | Share the last ember | One ember is left. Does it belong to the crown, to the keeper, or to everyone who is cold? | To everyone! Both villages glow, and Kael smiles.
+ra | K | Thank the miners again | Remember the miners? They fixed the cradle's stone feet. // Let's thank them! | Now the coal can cross the basalt gate safely.
+rb | K | Thank the nursery tenders again | Remember the nursery tenders? They lined the cradle with clay. // Let's thank them! | Now the coal can cross the bridge without a single scorch.
+
+a1.witness | D | Meet Doran at the mine refuge | {player}! The miners' refuge is warm, but everyone feels dizzy. // Something is wrong with the air! | Dizzy from stuffy air? Let's check the vents.
+a1.record | K | Read the old engineer's slate | An engineer's slate says: fresh air in low, hot air out high. // Then add heat. | Air first, heat after. Simple!
+a1.approach | K | Choose which vent to check first | We can check the low air door or climb to the high vent. // Which one first? | Nice. Let's go!
+a1.mechanism | D | Open the low and high vents | Open the low door and the high vent first. Then feed the kiln. | Whoosh! Fresh air blows through. The miners cheer.
+a1.dispute | D | Talk to Doran about the foreman | The foreman says every vent must stay shut to keep the heat. // But that makes people dizzy! | Shut vents trap stale air. Open vents keep everyone safe and warm.
+a1.action | K | Mark a second way out | Let's mark a second way out, in case one door gets blocked. | A bright arrow shows the safe exit. Good thinking!
+a1.balance | D | Test the draft with a thread | Let's test the draft with a little thread, never a flame. | The thread dances upward. The air flows just right.
+a1.conclusion | K | Tell Kael the good news | The mine refuge is warm and fresh. // Everyone can breathe easy again. | One warm place saved, {player}. Next, the nursery!
+
+a2.witness | A | Visit Anya at the nursery | Oh dear! Our coal cradle is scorching the bridge ropes. // Somebody put a metal ring around the clay! | That ring traps the heat. Let's find out how the cradle should work.
+a2.record | K | Read the cradle maker's plan | The cradle maker drew two parts: a clay cup with air cuts, and a cool frame. | Air gets in and the rope stays cool. Clever!
+a2.approach | K | Choose who to ask first | We can ask the clay tenders or the rope carriers. // Who should we ask first? | Great. Let's go!
+a2.mechanism | A | Open the air cuts | Open the air cuts and lift the coal above the rope. | The cup breathes, and the rope stays cool.
+a2.dispute | A | Talk to Anya about the trader | A trader says the rope is weak and sells a thicker one. // But the scorch is under the cup! | The rope was fine! The cradle was changed. Good eyes, {player}.
+a2.action | K | Test the cradle with a warm stone | Let's test the open cradle with a warm stone first. | Warm, not hot! It is safe to carry real coal.
+a2.balance | A | Share the cradle plan | We will write down the maker's plan for everyone to read. | Now the clay tenders and the rope carriers share the credit.
+a2.conclusion | K | Tell Kael about the cradle | The cradle carries warmth safely now! // Both villages can share it. | Great work, {player}. Last, the big shared chimney!
+
+a3.witness | K | Climb to the caldera | Up here, one hearth burns bright. // But the villages below are freezing! | The big hearth must be stealing the draft. Let's look at the chimney.
+a3.record | K | Read the chimney plan | A plan shows a shared chimney. Two arrows mean it is for everyone. | A shared chimney for shared warmth. Got it!
+a3.approach | K | Choose where to look first | We can visit the cold villages or ask the upper hearth to open its plan room. // Which one first? | Perfect. Let's go!
+a3.mechanism | I | Open the shared draft | Open the shared draft first. Then feed the private fire. | Whoosh! Warm air flows down to the villages.
+a3.dispute | I | Talk to Ignis about the big fire | Someone says a strong flame proves the system works. // But the villages are still cold! | One strong fire is not enough. Everybody must be warm.
+a3.action | K | Keep the shared handle in view | Let's keep the shared handle in the open, where everyone can reach it. | Now nobody can hide it behind a pretty crest.
+a3.balance | I | Plan who checks the chimney | Upper and lower villages will take turns checking the chimney. | Sharing the job keeps everyone warm and fair.
+a3.conclusion | K | Tell Kael the sacred flame is safe | The sacred flame burns strong and the whole mountain is warm! // You did it, {player}. | The flame remembers its promise: warmth for everyone. Now the Crown Guardian awaits!
+
+trial.a1.a | R | | Let's see if you are as warm as you are brave!
+trial.a1.b | A | | Show me you will not give up when it gets tough!
+trial.a2.a | R | | Careful, hot coals ahead! Show me your skills!
+trial.a2.b | A | | You fixed the cradle. Now show me your moves!
+trial.a3.a | R | | Last test before the flame. Ready?
+trial.a3.b | A | | One more battle, then the chimney is yours!

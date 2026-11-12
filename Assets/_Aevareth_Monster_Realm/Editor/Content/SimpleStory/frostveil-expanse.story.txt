@@ -1,0 +1,65 @@
+# Frostveil Expanse - The Frozen Promise
+world: frostveil-expanse
+title: The Frozen Promise
+speaker E: Eira, Aurora Keeper
+speaker U: Ulric, Ice Archivist
+speaker N: Nessa, Fjord Neighbor
+speaker K: Kiri, Wintergate Sentinel
+speaker B: Bjorn, Snow Ranger
+speaker G: Glaciercrown Guardian
+lead: E
+helper a1: Ulric
+thing a1: the shelter signs
+helper a2: Nessa
+thing a2: the fjord sled
+helper a3: Bjorn
+thing a3: the blue chamber lantern
+
+node.keeper | E | | Welcome back, {player}! The aurora is brighter with you here.
+node.lorekeeper | E | | A winter shelter is never full while someone waits outside. // Our ancestors carved that promise in the glacier.
+node.traveler | U | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | B | | Want a friendly match in the snow? Show me your team!
+node.sentinel | K | | Brave and warm-hearted, {player}. Show me your bond and the shrine will open.
+node.guardian | G | | Stay strong without closing your heart. One lantern can light another.
+
+main-1 | E | Look at the dim aurora | Look up, {player}. The aurora is fading and the cold is creeping closer. // Some travelers have not come back. | Let's find them before the night gets longer.
+main-2 | E | Choose which group to find first | Surveyors wait on the fjord, and a family hides in the blue caves. // Who first? | Good pick! The other group will help us soon.
+main-3 | E | Turn the three glacier mirrors | Three mirrors show a door, a lantern and a star. // Which order guides travelers safely? | Door, lantern, star! The glacier lights a safe path.
+main-4 | E | Reveal the missing shelter | One panel on the ice map is blank. Our new friends carry something that fits it. | A hidden shelter glows on the map. Warm lights ahead!
+main-5 | E | Keep the last shelter door open | The last shelter can bar its door, or share its beds and open it. // Which one is right? | Open door! That is why the Concord began: we keep each other warm.
+ra | E | Thank the surveyors again | Remember the surveyors? Their glass map shows the safe way. // Let's thank them! | Their map shows a path through the glacier wall.
+rb | E | Thank the cave family again | Remember the cave family? Their covered lantern glows without cracking the ice. // Let's thank them! | Their lantern lights the missing shelter.
+
+a1.witness | U | Meet Ulric at the shelters | {player}, the shelter signs are all the same snowflake now. // Nobody can tell which rooms are full! | Travelers could get turned away. Let's fix the signs.
+a1.record | E | Read the old shelter board | The old board used a solid door for full and an open door for free. // Someone swapped them for a pretty snowflake. | Two marks, two meanings. Got it!
+a1.approach | E | Choose where to look first | We can check the cold rooms or ask the board keeper. // Which first? | Good call. Let's go!
+a1.mechanism | U | Put the door marks back | Put the solid-door and open-door marks back. | Click! Now travelers can see which rooms are free.
+a1.dispute | U | Talk to Ulric about the snowflake | Some say a pretty sign is better than a plain one. // But travelers need the truth. | Plain and clear is best. Good thinking!
+a1.action | E | Dry the beds and clear the vents | Let's dry the wet beds and clear the air vents. | Warm and cozy! Now the rooms are really ready.
+a1.balance | U | Check the signs every night | We will check the signs every night. | No more mix-ups. Travelers can rest.
+a1.conclusion | E | Tell Eira the good news | The shelter signs are clear again! // Travelers are finding warm rooms. | One path saved, {player}. Now the fjord.
+
+a2.witness | N | Meet Nessa at the fjord | Our supply sled is stuck on the fjord! // The ice feels thin in the middle. | Careful now. Let's find the safe way across.
+a2.record | E | Read the old tracks | Old tracks follow a rooted ridge, not the sparkly shortcut. // Sparkles mean thin ice. | Follow the roots, skip the sparkles.
+a2.approach | E | Choose who to ask first | We can scout the ridge or ask the sled team. // Which first? | Nice. Let's go!
+a2.mechanism | N | Put the guide flag on the safe bank | Put the guide flag back on the stable bank. | Flap! The flag shows the safe path.
+a2.dispute | N | Talk to Nessa about the shortcut | A trader says the shiny shortcut is faster. // But the old tracks avoid it! | Fast is no good if the ice breaks. Stay on the ridge!
+a2.action | E | Level the weighing beam | Let's level the weighing beam before loading the sled. | Now every sled carries a fair load.
+a2.balance | N | Add arrows for both directions | We will add arrows that work from both directions. | Anyone can follow them, coming or going.
+a2.conclusion | E | Tell Eira about the fjord | The fjord is safe to cross! // The supply sled is moving again. | Next, the blue glacier.
+
+a3.witness | B | Meet Bjorn in the blue chamber | Travelers keep getting lost in the blue chamber. // The exit lantern is hiding behind a new case. | No wonder! Let's find a better spot for it.
+a3.record | E | Read the visitor's sketch | A visitor sketched what they could see from the far turn. // They could not see the lantern at all! | We must put it where travelers really walk.
+a3.approach | E | Choose who to ask first | We can ask the curator or the lost travelers. // Who first? | Good. Let's go!
+a3.mechanism | B | Move the lantern where it can be seen | Place the lantern where it can be seen from the far turn. | Glow! A warm light shines through the blue ice.
+a3.dispute | B | Talk to Bjorn about the curator | The curator says the lantern looks best near the door. // But looking best is not helping. | Helping beats looking pretty. Good thinking, {player}.
+a3.action | E | Turn the lantern toward the path | Let's turn the lantern so it shines on the path. | Now nobody can miss the way out.
+a3.balance | B | Keep a spare lantern ready | We will keep a spare lantern ready, just in case. | Safe and ready for any storm.
+a3.conclusion | E | Tell Eira the exit is lit | The glacier exit is lit! // Every lost traveler has found the way. | The aurora is almost bright again. Let's meet the Glaciercrown Guardian!
+
+trial.a1.a | B | | Ready for a snow match? Show me your best!
+trial.a1.b | N | | Let's see if your heart is as warm as your team!
+trial.a2.a | B | | The ice is slippery. Stay sharp!
+trial.a2.b | N | | You saved the sled. Now show me your moves!
+trial.a3.a | B | | Last match before the glacier. Ready?
+trial.a3.b | N | | One more battle, and the aurora is yours!

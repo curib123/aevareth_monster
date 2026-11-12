@@ -112,19 +112,27 @@ namespace Aevareth.Tests.EditMode
         [TestCaseSource(nameof(Worlds))]
         public void TheHudObjectiveIsTheOneShortInstructionForTheNextMainStop(string world)
         {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
             var catalog = RealmAdventureCatalog.Load();
-            var commerce = CommerceCatalog.Load();
+            var chapter = catalog.Chapters.Single(c => c.MapId == world);
+            foreach (string id in chapter.MainActivityIds)
+            {
+                string objective = CampaignJournal.StopObjective(chapter, catalog.FindActivity(id));
+                Assert.That(objective, Is.EqualTo(chapter.Title + " · " + catalog.FindActivity(id).Objective), id);
+                Assert.That(objective, Does.Not.Contain("Journal"), "The objective must not send players to the Journal.");
+            }
+        }
+
+        [Test]
+        public void ANewSaveShowsTheFirstShortObjectiveOfTheStartingWorld()
+        {
+            var catalog = RealmAdventureCatalog.Load();
             var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root.TrimEnd('/') + "/Data/Adventure/Monsters" })
                 .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
             var session = new WorldSession();
-            Assert.That(session.TryInitializeAdventure(catalog, commerce, "leafkit", monsters), Is.True, session.LastError);
-            session.SelectMap(map);
-            var chapter = catalog.Chapters.Single(c => c.MapId == world);
-            var first = catalog.FindActivity(chapter.MainActivityIds[0]);
-            string objective = session.GetQuestObjective();
-            Assert.That(objective, Is.EqualTo(chapter.Title + " · " + first.Objective));
-            Assert.That(objective, Does.Not.Contain("Journal"), "The objective must not send players to the Journal.");
+            Assert.That(session.TryInitializeAdventure(catalog, CommerceCatalog.Load(), "leafkit", monsters), Is.True, session.LastError);
+            session.SelectMap(AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset"));
+            var chapter = catalog.Chapters.Single(c => c.MapId == "verdant-reach");
+            Assert.That(session.GetQuestObjective(), Is.EqualTo(chapter.Title + " · " + catalog.FindActivity(chapter.MainActivityIds[0]).Objective));
         }
 
         [TestCaseSource(nameof(Worlds))]

@@ -1,0 +1,65 @@
+# Zephyr Heights - The Broken Sky Bridges
+world: zephyr-heights
+title: The Broken Sky Bridges
+speaker S: Sora, Bell Keeper
+speaker I: Ilyan, Cloud Cartographer
+speaker P: Pella, Sky Gardener
+speaker A: Aren, Aerie Sentinel
+speaker T: Taren, Sky Racer
+speaker G: Cloudcrown Guardian
+lead: S
+helper a1: Ilyan
+thing a1: the bridge anchor
+helper a2: Pella
+thing a2: the weather bells
+helper a3: Pella
+thing a3: the folded ramp
+
+node.keeper | S | | The wind is kind today, {player}! Thank you for helping us.
+node.lorekeeper | S | | A bridge holds because every rope helps another. // Our monsters are like that too, {player}.
+node.traveler | I | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | T | | Race you? A friendly match with a flying start!
+node.sentinel | A | | Fly high, {player}! Show me your bond and the shrine will open.
+node.guardian | G | | A free wind can keep a promise too. Let your bond ring across the sky!
+
+main-1 | S | Look at the silent sky bells | Look, {player}. The sky bells are silent. // Without their call, the floating islands drift apart. | Let's find out why. The bridges first!
+main-2 | S | Choose which team to help first | The rope pilgrims and the bell builders both want to help. // Who should we visit first? | Good choice! The other team will join us soon.
+main-3 | S | Play the Wind Organ's three pipes | The Wind Organ has three pipes: anchor, bridge and bell. // Which should we play first? | Anchor, bridge, bell! The first chord steadies the islands.
+main-4 | S | Fix the last pipe with your helpers | The last pipe shakes. Our helpers know a special knot and brace. | Steady! The pipe sings, and both islands hold hands.
+main-5 | S | Ring the Gale Belfry bell | At the Belfry, one rope can pull alone or share its weight between two islands. // Which is right? | Share the pull! The sky bells ring and the bridges feel strong.
+ra | S | Thank the rope pilgrims again | Remember the rope pilgrims? Their special knot keeps two islands together. // Let's thank them! | Their knot shares the pull between both islands.
+rb | S | Thank the bell builders again | Remember the bell builders? Their brace holds the last pipe still. // Let's thank them! | Their brace helps the last pipe sing.
+
+a1.witness | I | Meet Ilyan at the bridge | {player}! The monastery wants to keep the biggest anchor to itself. // They asked the lower island to cut its rope! | That would drop a whole bridge! Let's check the old rules.
+a1.record | S | Read the old bridge rules | The rules show three ropes: one for each island and one for rescue. // The middle stone is for everyone. | A shared stone for a shared bridge. Got it!
+a1.approach | S | Choose who to visit first | We can ask the lower rope keepers or check the monastery's anchor stone. // Who first? | Good. Let's go!
+a1.mechanism | I | Keep all three ropes in place | Keep both island ropes and the rescue rope in place. | Twang! Three ropes hold steady. The bridge hums.
+a1.dispute | I | Talk to Ilyan about the tallest tower | The court says the tallest tower owns the anchor. // But the stone has three equal grooves! | Being tall does not make something yours. The stone is shared!
+a1.action | S | Keep the rescue rope free for all | Let's keep the rescue rope free for everyone, with no toll. | Anyone in trouble can use it. How kind!
+a1.balance | I | Plan to warn the other island | Before moving any rope, we will tell the other island first. | No more surprises for travelers.
+a1.conclusion | S | Tell Sora the good news | The bridge anchor is shared again. // Both islands are happy. | One bridge saved, {player}! The weather bells are next.
+
+a2.witness | P | Meet Pella at the orchard | The bells say the weather is calm, but my orchard flags are flapping hard! // Something is off. | Let's check the tower weathervane.
+a2.record | S | Read the old weather book | The weather book says to check two vanes before ringing the all-clear. // A festival vane is just for show. | Two real vanes, then the all-clear. Got it!
+a2.approach | S | Choose which vane to check | We can check the tower vane or the orchard flags. // Which one first? | Perfect. Let's look!
+a2.mechanism | P | Compare two working vanes | Compare two working vanes. Label the festival vane as decoration. | The festival vane keeps its sparkle, but only for show.
+a2.dispute | P | Talk to Pella about the apprentice | A bell apprentice got blamed for a false warning. // But they were only being careful! | Careful friends should be thanked, not blamed. Good catch!
+a2.action | S | Clear the banner from the lower vane | Let's move the banner that blocks the lower vane. | Now both vanes spin freely. The wind tells the truth.
+a2.balance | P | Write down who rings the bells | We will write down who rings the bells, and why. | Now everyone can trust the bells.
+a2.conclusion | S | Tell Sora about the bells | The bells ring true now. // Even the orchard flags nod along. | Next stop: the monastery garden, {player}!
+
+a3.witness | P | Visit the monastery garden | Look, {player}. A little monster cannot climb to the bell stair. // The garden says everyone is welcome! | A sign is not a door. Let's find a way up.
+a3.record | S | Read the gardener's plan | The plan shows a hidden ramp behind a planter. // It has a landing, a rest shelf and a top step. | A real ramp! Let's unfold it.
+a3.approach | S | Choose where to start | We can walk the lower path with the little monster, or look at the folded ramp. // Which first? | Nice choice. Let's go!
+a3.mechanism | P | Unfold the whole ramp | Unfold the landing, the rest shelf and the top step. | Clack, clack, clack! The ramp is open from bottom to top.
+a3.dispute | P | Talk to Pella about the sign | The steward says the garden is open because the sign says so. // But nobody could climb! | A welcome sign is not enough. The path has to work too.
+a3.action | S | Keep the rest shelf clear | Let's keep the rest shelf clear so everyone can pause. | Now the climb is easy and cozy.
+a3.balance | P | Add a low handle for small friends | We will add a low handle so small friends can open the gate. | Even the smallest monster can open it now.
+a3.conclusion | S | Ring the bell stair with Sora | The little monster rings the bell stair! // Everyone cheers. | The sky is ready for its guardian. Let's go, {player}!
+
+trial.a1.a | T | | Ready for a sky race? Show me your speed!
+trial.a1.b | P | | Let's see if you are as steady as a bridge rope!
+trial.a2.a | T | | The wind is picking up. Do your best!
+trial.a2.b | P | | You fixed the bells. Now show me your moves!
+trial.a3.a | T | | Last race before the garden. Ready?
+trial.a3.b | P | | One more battle, and the sky is yours!

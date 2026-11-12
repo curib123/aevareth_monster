@@ -99,23 +99,18 @@ MonoBehaviour:
       RequiredStoryFlags:
       - lanterns-beacon-restored
       GrantedStoryFlag: emberfall-peaks-welcomed
-      Dialogue: Root and tide are singing again. Our caldera's refuges still need
-        a shared hearth. Study the kiln maker's evidence, choose whom to warm first,
-        and carry that care to the guardian.
+      Dialogue: Hi, {player}! I'm Kael. The sacred flame that warms our villages
+        is fading. Please help us find out why. Start at the mine refuge!
     - Id: older-road
       RequiredStoryFlags: []
       GrantedStoryFlag: emberfall-peaks-welcomed
-      Dialogue: Welcome back to the mountain road. Our caldera's refuges need a shared
-        hearth. Lira and Mira still keep their lantern promises along the road behind
-        you; here, study the kiln maker's evidence and help our communities share
-        their warmth.
+      Dialogue: Welcome back, {player}! The sacred flame is still weak. Let's help
+        the villages stay warm together.
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
     Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Root and tide are singing again, but our caldera hearth has gone cold.
-      The Ember Sigil warms every refuge on this mountain. Carry a coal from the
-      old kiln, hear the firekeepers' vow and earn the crown guardian's trust.
+    Dialogue: Stay warm, {player}! The flame is glad you are here.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -314,9 +309,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
     Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Fire is a shelter before it is a weapon. Our hearthkeepers once shared
-      its warmth freely. Carry that promise through the basalt gate; the Ember Sigil
-      must belong to every creature who needs a home.
+    Dialogue: Fire is a shelter first, not a weapon. Long ago we shared its warmth
+      with everyone. Remember that, {player}.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -434,8 +428,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ignis, Flameward Sentinel
     Portrait: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: You have come far, {player}! Show me your bond and the shrine will
+      open.
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
@@ -523,8 +517,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Caldera Crown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Let your strength shelter the small. Show the caldera that its living
-      flame can travel with a patient heart.
+    Dialogue: Let your strength protect the small. Show me your bond, {player}!
     TrainerMonster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1324,8 +1317,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Doran, Caldera Surveyor
     Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1687,8 +1680,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Rhea, Cinder Duelist
     Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Want to practice? Let's see what your team has learned!
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
@@ -2754,9 +2746,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Rhea, Cinder Duelist
     Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Let's see if you are as warm as you are brave!
     TrainerMonster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
@@ -2834,9 +2824,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Anya, Hearth Neighbor
     Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Show me you will not give up when it gets tough!
     TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
@@ -3292,9 +3280,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Rhea, Cinder Duelist
     Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Careful, hot coals ahead! Show me your skills!
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
@@ -3374,9 +3360,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Anya, Hearth Neighbor
     Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You fixed the cradle. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
@@ -3832,9 +3816,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Rhea, Cinder Duelist
     Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Last test before the flame. Ready?
     TrainerMonster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
@@ -3914,9 +3896,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Anya, Hearth Neighbor
     Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, then the chimney is yours!
     TrainerMonster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}

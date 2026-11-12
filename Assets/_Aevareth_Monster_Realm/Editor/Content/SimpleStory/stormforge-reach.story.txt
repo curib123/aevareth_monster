@@ -1,0 +1,65 @@
+# Stormforge Reach - The Silent Storm
+world: stormforge-reach
+title: The Silent Storm
+speaker I: Iona, Circuit Keeper
+speaker P: Petra, Relay Historian
+speaker T: Tessa, Tram Neighbor
+speaker R: Rook, Stormgate Sentinel
+speaker V: Voss, Relay Striker
+speaker G: Stormspire Guardian
+lead: I
+helper a1: Petra
+thing a1: the dim lamps
+helper a2: Tessa
+thing a2: the stalled tram
+helper a3: Petra
+thing a3: the little machine
+
+node.keeper | I | | Stay charged, {player}! The city is brighter with you here.
+node.lorekeeper | I | | Power that is hoarded turns into a storm. // The first smiths built this circuit to share light, {player}.
+node.traveler | P | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | V | | Ready for a spark of a match? Show me what your monster can do!
+node.sentinel | R | | Nice work, {player}! Show me your bond and the shrine will open.
+node.guardian | G | | Hold steady in the thunder. Show me your bond, {player}!
+
+main-1 | I | Look at the dark power lines | Look, {player}. The city lights are flickering. // The storm towers have gone quiet. | Let's check the neighborhoods first.
+main-2 | I | Choose which district to light first | The dark commons and the stalled tram both need power. // Which one first? | Good pick! The other crew will help us finish.
+main-3 | I | Set the three relay switches | The relay has three switches: ground, homes, then supply. // Supply always goes last! | Zzzap! The power flows in the right order.
+main-4 | I | Fix the central coil with your helpers | The old coil has a gap. Our new friends have the missing piece. | Click! The gap is closed, and power reaches both neighborhoods.
+main-5 | I | Share the last power switch | The last switch can power only the crown, or share power with every home. // Which is right? | Share it! Homes, tram and forge all glow together.
+ra | I | Thank the commons crew again | Remember the commons crew? Their grounding braid keeps the relay safe. // Let's thank them! | Their braid shields the relay while every district reconnects.
+rb | I | Thank the tram crew again | Remember the tram crew? Their spare coil completed the relay. // Let's thank them! | Their coil finished the job without dimming the commons.
+
+a1.witness | P | Meet Petra at the commons | {player}! The commons lamps dim every time the forge lights up. // People think the forge is stealing power. | Hmm. Two meters, two stories. Let's compare them.
+a1.record | I | Read the two meter books | Two meter books agree on how much power we send. // A scorch mark joins the two return wires. | The wires are joined! That is a clue.
+a1.approach | I | Choose which meter to check | We can check the commons meter or the forge meter. // Which one first? | Good. Let's go!
+a1.mechanism | P | Ground the wire, then connect homes | Join the ground wire first, then the homes. Supply goes last. | Fzzt! The lamps glow steady and the forge keeps humming.
+a1.dispute | P | Talk to Petra about the forge | Nobody is stealing! The shared return wire is just burned. // Both meters told the truth. | Two true numbers, one broken wire. Good detective work, {player}!
+a1.action | I | Fix the wire and show both crews | Let's fix the wire and show both crews. | Both crews shake hands. The lamps stay bright.
+a1.balance | P | Check the meters together | We will check the meters together every week. | Now small problems get found early.
+a1.conclusion | I | Tell Iona the good news | The commons lamps shine steady! // The forge is happy too. | First light is back, {player}. Next, the tram!
+
+a2.witness | T | Meet Tessa at the tram station | The tram stopped with people inside! // The station board says it is empty. | That sign is wrong! Let's find out why.
+a2.record | I | Read the tram sheet | The tram sheet shows a square for the service latch and a triangle for the brake. // The square opens the door below. | Square for the latch, triangle for the brake. Careful!
+a2.approach | I | Choose what to check first | We can check the station lamp or the tram door sensor. // Which one first? | Nice. Let's go!
+a2.mechanism | T | Open the square service latch | Use the square latch. Never touch the triangle brake. | Click! The door opens and nobody rolls away.
+a2.dispute | T | Talk to Tessa about the board | The board counts a stopped motor as an empty tram. // But there are people inside! | A stopped motor does not mean an empty tram. Good thinking!
+a2.action | I | Use the door sensor on the board | Let's use the door sensor to show who is inside. | Now the board is honest. Everyone inside is safe.
+a2.balance | T | Keep a guide at the tram door | A guide will wait at the door until everyone is out. | Nobody is left behind. Thanks, {player}!
+a2.conclusion | I | Tell Iona about the tram | The tram is back on the rails! // The passengers send their thanks. | Next, a very special little machine.
+
+a3.witness | P | Visit the little machine | {player}, a helper machine keeps repeating an old worker's greeting. // Is it broken? | I do not think so. Let's look at its memory.
+a3.record | I | Read the machine's memory strip | Its memory strip has two kinds of notes. // A small open circle marks a message it chose to keep. | A chosen greeting! That is special.
+a3.approach | I | Choose who to ask first | We can ask the worker's friends or read the strip again. // Which first? | Good call. Let's go!
+a3.mechanism | P | Keep the open-circle greeting | Keep the greeting marked with the open circle. | Beep boop! The machine glows and says hello.
+a3.dispute | P | Talk to Petra about the machine | Some say it is only a machine, so its greeting does not matter. // Do you agree? | I do not. It chose to remember a friend.
+a3.action | I | Give the machine a place in the hall | Let's give the machine a place in the workers' hall. | It rolls to a seat and everyone claps.
+a3.balance | P | Save its greeting and the worker's name | We will save its greeting, along with the worker's name. | Now the greeting will always be remembered.
+a3.conclusion | I | Tell Iona the power is back | The machine has a home, and the city has its power. // Great work, {player}. | Now let's meet the Stormspire Guardian!
+
+trial.a1.a | V | | Let's see if you can keep up with a lightning striker!
+trial.a1.b | T | | Show me you are ready for a real match!
+trial.a2.a | V | | The tram is waiting. Show me your speed!
+trial.a2.b | T | | You saved the tram. Now show me your moves!
+trial.a3.a | V | | The machine is watching. Ready?
+trial.a3.b | T | | One more battle, then the power is yours!

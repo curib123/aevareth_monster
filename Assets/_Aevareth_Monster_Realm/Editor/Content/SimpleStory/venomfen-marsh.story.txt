@@ -1,0 +1,65 @@
+# Venomfen Marsh - The Poisoned Spring
+world: venomfen-marsh
+title: The Poisoned Spring
+speaker T: Tavi, Fen Apothecary
+speaker M: Moss, Fen Naturalist
+speaker F: Fern, Clinic Neighbor
+speaker B: Briar, Fenward Sentinel
+speaker V: Vela, Mire Tracker
+speaker G: Sporecrown Guardian
+lead: T
+helper a1: Fern
+thing a1: the clinic water
+helper a2: Moss
+thing a2: the old drain
+helper a3: Fern
+thing a3: the stilt village
+
+node.keeper | T | | Welcome to the fen, {player}! Watch your step and drink only clean water.
+node.lorekeeper | T | | Every bitter leaf can shelter life when we understand it. // The old sporekeepers kept this balance, {player}.
+node.traveler | M | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | V | | Mire tracks lead right to you! Want a friendly match?
+node.sentinel | B | | Sharp eyes, {player}. Show me your bond and the shrine will open.
+node.guardian | G | | Know the life you protect. Show me that patience can turn venom into medicine.
+
+main-1 | T | Look at the cloudy healing pool | Look, {player}. The healing pool is cloudy and bitter. // The little marsh monsters are getting sick. | Let's find where the trouble starts. Do not drink it!
+main-2 | T | Choose which trail to follow first | The clinic blames the farmers, and the farmers blame an old drain. // Which should we check first? | Good pick! We will look at both, fairly.
+main-3 | T | Mix the healing remedy | The test tray has a reed filter, a bitter leaf and clean water. // What order makes safe medicine? | Filter, leaf, water! The little pool turns clear.
+main-4 | T | Open the old drain with your helpers | The old research drain is blocked. Our new friends know how to open it. | Gurgle! Clean water runs free, and tiny frogs hop back.
+main-5 | T | Answer the Mire Spring | The Mire Spring asks: is this bitter leaf poison or medicine? // How do we treat it? | With care and balance! The spring runs clear. And now we know: every realm's trouble is linked.
+ra | T | Thank the clinic again | Remember the clinic? Their dated sample showed when the water changed. // Let's thank them! | Their sample proved how to make safe medicine.
+rb | T | Thank the farmers again | Remember the farmers? Their map found the blocked drain. // Let's thank them! | Their map showed that farms are part of the fix.
+
+a1.witness | F | Meet Fern at the clinic | {player}! Our medicine bottle has something odd in it. // The apothecary's sealed jar is fine! | Strange! Two jars, one problem. Let's test.
+a1.record | T | Look at the public tap | Both the clinic and the apothecary use the same old public tap. // It is rusty! | The tap! That is where they meet.
+a1.approach | T | Choose what to test first | We can test the tap or ask the apothecary. // Which first? | Good call. Let's go!
+a1.mechanism | F | Test with two clean cups | Use two clean cups for a fair test. | Plink! The test is fair and clear.
+a1.dispute | F | Talk to Fern about the jars | Some say the apothecary caused it. // But the sealed jar is clean. | The jar is clean. The tap is the culprit!
+a1.action | T | Fix the tap together | Let's fix the tap together, clinic and farmers. | Clank! The tap runs clear again.
+a1.balance | F | Keep a clean sample for later | We will keep a clean sample for later. | Now we can always compare.
+a1.conclusion | T | Tell Tavi the water is clean | The clinic water is clean! // Everyone trusts each other again. | One trouble spot fixed, {player}. Now the old drain.
+
+a2.witness | M | Meet Moss at the old drain | The old research drain has been shut for years. // Something upstream is leaking into the marsh. | Let's see what is hiding in there.
+a2.record | T | Read the research notes | The research notes mark good remedies with a circle. // Failed ones have a broken line. | Circle is good, broken line is bad. Easy!
+a2.approach | T | Choose where to look first | We can read the notes or follow the channel. // Which first? | Nice. Let's go!
+a2.mechanism | M | Open the circled drain | Open the circled drain, not the broken-line one. | Whoosh! The clean upstream water runs free.
+a2.dispute | M | Talk to Moss about the fancy mixture | A fancy-named mixture is in the old files. // But it has a broken line, so it failed. | Fancy names do not make medicine work.
+a2.action | T | Share the tested recipe | Let's share the tested recipe with the whole village. | Everyone gets a copy. Healers and farmers cheer.
+a2.balance | M | Keep the old notes in a safe place | We will keep the old notes in a safe archive. | Now nobody will repeat the old mistake.
+a2.conclusion | T | Tell Tavi the drain is clean | The drain flows clean! // The marsh is waking up. | Next, the stilt village.
+
+a3.witness | F | Meet Fern at the stilt village | The stilt village is tipping! // Someone filled the reed channel with stones. | Stones push the houses. Let's take them out.
+a3.record | T | Read the old village plan | The old plan shows soft reeds that let water pass underneath. | Soft reeds, flowing water. Clever!
+a3.approach | T | Choose who to ask first | We can ask the elders or check the stones. // Who first? | Good. Let's go!
+a3.mechanism | F | Take out the stones | Take out the stones and reopen the reed channel. | Splish! The houses settle and the water flows.
+a3.dispute | F | Talk to Fern about heavy stones | Some say heavy stones make it stronger. // But the plan says the opposite. | Stronger is not always heavier. Good eyes, {player}.
+a3.action | T | Add a hatch to check the channel | Let's leave a hatch so we can check the channel. | A small door lets anyone peek at the water.
+a3.balance | F | Name a friend to watch the channel | We will name a friend to watch the channel. | Now someone always knows if it gets blocked.
+a3.conclusion | T | Tell Tavi the village is steady | The stilt village is steady! // The healing spring runs clear again. | The last clue is near, {player}. Let's meet the Sporecrown Guardian!
+
+trial.a1.a | V | | Fresh tracks! Ready for a marsh match?
+trial.a1.b | F | | Let's see if you are as careful as you are brave!
+trial.a2.a | V | | The drain is waiting. Show me your skills!
+trial.a2.b | F | | You cleaned the drain. Now show me your moves!
+trial.a3.a | V | | Last tracks before the village. Ready?
+trial.a3.b | F | | One more battle, then the spring is yours!
