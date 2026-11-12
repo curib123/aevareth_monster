@@ -233,7 +233,7 @@ namespace Aevareth.UI
                         impactHold = !_reducedMotion && attacking ? critical ? CriticalImpactHoldSeconds : ImpactHoldSeconds : 0f;
                         PlayCue(_active.Cue(blocked ? 3 : 2), skill, blocked ? 3 : 2, critical);
                         // A damaging hit briefly ducks the battle music under its impact cue.
-                        if (attacking && !blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .6f : .72f);
+                        if (attacking && !blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .45f : .55f);
                         ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
                     }
                     if (!recovered && time >= recoveryTime - .000001f)

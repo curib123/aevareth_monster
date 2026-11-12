@@ -121,8 +121,13 @@ namespace Aevareth.UI
                 case "Battle": cue = state.ResultCommitted ? "" : BattleCue(state.EncounterMap, state.EncounterNode, adventure); break;
                 default: cue = ""; break;
             }
-            return new Context(cue, state.Loading ? .35f : state.ModalVisible || state.TutorialVisible ? .48f : 1f);
+            // Battle music sits under the skill, hit and capture sounds so they stay clear.
+            float bed = state.SceneName == "Battle" ? BattleMusicLevel : 1f;
+            return new Context(cue, state.Loading ? .35f : state.ModalVisible || state.TutorialVisible ? Mathf.Min(bed, .48f) : bed);
         }
+
+        /// <summary>Music level during battle, before the player's music volume (about -7 dB).</summary>
+        public const float BattleMusicLevel = .45f;
 
         public static string WorldCue(string mapId)
         {

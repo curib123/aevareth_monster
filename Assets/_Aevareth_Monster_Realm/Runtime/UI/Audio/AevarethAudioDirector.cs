@@ -27,7 +27,7 @@ namespace Aevareth.UI
         public string CurrentCueId => _target >= 0 ? _voiceIds[_target] : "";
         public int VoiceCount => 2;
 
-        public const float ImpactDuckAttack = .04f, ImpactDuckHold = .12f, ImpactDuckRelease = .32f;
+        public const float ImpactDuckAttack = .04f, ImpactDuckHold = .16f, ImpactDuckRelease = .4f;
         private static double _impactAt = double.NegativeInfinity;
         private static float _impactGain = 1f;
         /// <summary>Real time of the latest skill-impact duck.</summary>

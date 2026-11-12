@@ -101,10 +101,11 @@ the theoretical marker time would separate the sound from the frame it belongs t
   adjustments) are unchanged.
 * `BattleCinematicPlayer.ImpactHoldSeconds` and `CriticalImpactHoldSeconds` name the existing hold
   values; behaviour is unchanged.
-* A damaging hit briefly ducks the battle music under its impact cue:
-  * `AevarethAudioDirector.DuckForImpact` dips the music to 0.72 (−2.9 dB), or to 0.60 (−4.4 dB)
-    on a critical hit;
-  * the dip ramps in over 40 ms, holds for 120 ms and returns over 320 ms;
+* Battle music sits lower than the sounds:
+  * the Battle scene plays its music at 0.45 of the player's music volume (about -7 dB), via
+    `MusicContextResolver.BattleMusicLevel`;
+  * a damaging hit also dips it to 0.55 (−5.2 dB), or 0.45 on a critical hit, ramping in over 40 ms,
+    holding 160 ms and returning over 400 ms;
   * blocked hits, buffs and shields do not duck.
 
   The duck multiplies the music level in the director's existing per-frame volume path, and the
