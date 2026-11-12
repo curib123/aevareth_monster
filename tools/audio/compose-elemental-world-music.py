@@ -411,10 +411,6 @@ class Score(calm.Score):
             wanted = (half is None or (half == 'first' and cursor < self.eighths / 2)
                       or (half == 'second' and cursor >= self.eighths / 2))
             if degree is not None and wanted:
-                for _ in range(part.get('harm', 0)):       # a chord tone below, so the line never clashes
-                    degree -= 1
-                    while degree % 7 not in ctx.chord_degrees:
-                        degree -= 1
                 shifted = degree + part.get('shift', 0) + 7 * part.get('octave', 0)
                 add_vel = (part['vel'] + (3 if cursor == 0 else -2)) * ctx.level
                 self.add(index, ctx.start + (cursor + part.get('delay', 0)) * .5,
@@ -460,11 +456,6 @@ class Score(calm.Score):
             self.add(index, ctx.start + offset * .5 + part.get('lag', .0125), part.get('len', 2) * .5 * .9, pitch,
                      round((strong if offset in part.get('strong', (0,)) else weak) * ctx.level))
 
-    def role_kit(self, index, part, ctx):
-        """General MIDI percussion: one pattern per bar, cycling every len(patterns) bars."""
-        for offset, key, velocity in part['patterns'][ctx.local % len(part['patterns'])]:
-            self.add(index, ctx.start + offset * .5, .12, key, round(velocity * ctx.level), rigid=offset == 0)
-
     def role_glint(self, index, part, ctx):
         low, high = part['ladder']
         tones = self.ladder(ctx, low, high)
@@ -480,9 +471,6 @@ class Score(calm.Score):
                         'rel': p.get('rel', 0 if i == 0 else -9), 'send': p.get('send', 1.0), 'tone': p.get('tone'),
                         'notes': []}
                        for i, p in enumerate(spec['parts'])]
-        for track, part in zip(self.tracks, spec['parts']):
-            if part.get('drums'):
-                track['drums'] = True
         self.counters = [0] * len(self.tracks)
         bar = 0
         for name, source, tags_text in spec['form']:
@@ -498,21 +486,19 @@ class Score(calm.Score):
                 if 'ornament' in tags:
                     notes = ornament(notes)
                 ctx = SimpleNamespace(bar=bar, local=local, tags=tags, roots=roots, level=level, notes=notes,
-                                      first_degree=first, start=bar * self.bar_q, chord=self.chord(root),
-                                      chord_degrees=chord_degrees)
+                                      first_degree=first, start=bar * self.bar_q, chord=self.chord(root))
                 for index, part in enumerate(spec['parts']):
                     if self.active(part, tags, local):
                         getattr(self, 'role_' + part['role'])(index, part, ctx)
                 bar += 1
         seconds = round(bar * self.bar_q * 60 / spec['bpm'] * RATE) / RATE
-        session = {'id': spec['id'], 'label': spec['label'], 'kind': spec.get('kind', 'original-elemental-world')}
-        session.update({k: spec[k] for k in ('world', 'element', 'keeper', 'sync', 'battle', 'story') if k in spec})
-        session.update({'bpm': spec['bpm'], 'meter': spec['meter'], 'beatsPerBar': self.meter['beats'],
-                        'beatUnit': self.meter['unit'], 'bars': bar, 'loop': True, 'durationSeconds': seconds,
-                        'key': f"tonic MIDI {spec['tonic']} {spec['mode']}", 'transitionSeconds': spec.get('transition', calm.TRANSITION_SECONDS),
-                        'form': ' '.join(n for n, _, _ in spec['form']), 'space': spec['space'], 'bed': spec.get('bed'),
-                        'tracks': [t for t in self.tracks if t['notes']]})
-        return session
+        return {'id': spec['id'], 'label': spec['label'], 'kind': 'original-elemental-world', 'world': spec['world'],
+                'element': spec['element'], 'keeper': spec['keeper'], 'sync': spec['sync'], 'bpm': spec['bpm'],
+                'meter': spec['meter'], 'beatsPerBar': self.meter['beats'], 'beatUnit': self.meter['unit'],
+                'bars': bar, 'loop': True, 'durationSeconds': seconds,
+                'key': f"tonic MIDI {spec['tonic']} {spec['mode']}", 'transitionSeconds': calm.TRANSITION_SECONDS,
+                'form': ' '.join(n for n, _, _ in spec['form']), 'space': spec['space'], 'bed': spec['bed'],
+                'tracks': [t for t in self.tracks if t['notes']]}
 
 
 def check(spec):
@@ -548,22 +534,19 @@ def check(spec):
           f"{100 * chord_time / sounding:.0f}%; leaps above an octave: {leaps}")
 
 
-def export_session(session, folder=SESSIONS):
-    folder.mkdir(parents=True, exist_ok=True)
-    write_text(folder / f"{session['id']}.json", json.dumps(session, indent=2) + '\n')
+def export_session(session):
+    SESSIONS.mkdir(parents=True, exist_ok=True)
+    write_text(SESSIONS / f"{session['id']}.json", json.dumps(session, indent=2) + '\n')
     midi = mido.MidiFile(type=1, ticks_per_beat=960)
     tempo = mido.MidiTrack()
     midi.tracks.append(tempo)
     tempo.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(session['bpm'])))
     tempo.append(mido.MetaMessage('time_signature', numerator=session['beatsPerBar'], denominator=session['beatUnit']))
-    melodic = iter(c for c in range(16) if c != 9)
-    for part in session['tracks']:
-        channel = 9 if part.get('drums') else next(melodic)
+    for channel, part in enumerate(session['tracks']):
         track = mido.MidiTrack()
         midi.tracks.append(track)
         track.append(mido.MetaMessage('track_name', name=part['name']))
-        if not part.get('drums'):
-            track.append(mido.Message('program_change', channel=channel, program=part['program']))
+        track.append(mido.Message('program_change', channel=channel, program=part['program']))
         track.append(mido.Message('control_change', channel=channel, control=10, value=round((part['pan'] + 1) * 63.5)))
         events = []
         for beat, length, key, velocity in part['notes']:
@@ -573,7 +556,7 @@ def export_session(session, folder=SESSIONS):
             track.append(mido.Message('note_on' if on else 'note_off', channel=channel, note=key,
                                       velocity=velocity, time=tick - last))
             last = tick
-    midi.save(str(folder / f"{session['id']}.mid"))
+    midi.save(str(SESSIONS / f"{session['id']}.mid"))
 
 
 def render_part(session, part, soundfont):
@@ -583,10 +566,7 @@ def render_part(session, part, soundfont):
     data = np.zeros((frames + tail, 2), np.float32)
     synth = tinysoundfont.Synth(gain=-8, samplerate=RATE)
     bank = synth.sfload(str(soundfont))
-    if part.get('drums'):
-        synth.program_select(0, bank, 128, 0)          # the General MIDI drum kit
-    else:
-        synth.program_select(0, bank, 0, part['program'])
+    synth.program_select(0, bank, 0, part['program'])
     synth.control_change(0, 10, round((part['pan'] + 1) * 63.5))
     second = 60 / session['bpm']
     events = []
@@ -694,8 +674,7 @@ def render(session, soundfont, work):
         dry += stem * gain
         send += stem * gain * part['send']
     mix = dry + reverb(send, session['space']) * session['space']['wet']
-    if session.get('bed'):
-        mix += ambience(session['bed'], frames, float(np.sqrt((mix ** 2).mean())))
+    mix += ambience(session['bed'], frames, float(np.sqrt((mix ** 2).mean())))
     premaster = work / f'{cue}.premaster.wav'
     sf.write(premaster, mix, RATE, subtype='FLOAT')
     stats = calm.loudness(premaster)
@@ -708,8 +687,8 @@ def render(session, soundfont, work):
     final = calm.loudness(ogg)
     premaster.unlink()
     notes = sum(len(t['notes']) for t in session['tracks'])
-    report = {'id': cue, **{k: session[k] for k in ('world', 'element', 'battle') if k in session},
-              'meter': session['meter'], 'bpm': session['bpm'], 'bars': session['bars'], 'durationSeconds': frames / RATE,
+    report = {'id': cue, 'world': session['world'], 'element': session['element'], 'meter': session['meter'],
+              'bpm': session['bpm'], 'bars': session['bars'], 'durationSeconds': frames / RATE,
               'decodedSeconds': len(decoded) / rate, 'sampleRate': rate, 'masterGainDb': gain_db,
               'lufsI': float(final['input_i']), 'truePeakDbtp': float(final['input_tp']),
               'loudnessRangeLu': float(final['input_lra']), 'oggBytes': ogg.stat().st_size,
@@ -731,42 +710,41 @@ def install(sessions, work):
         shutil.copyfile(source, MUSIC / source.name)
         cue.update({'gain': 1, 'durationSeconds': session['durationSeconds'], 'bpm': session['bpm'],
                     'beatsPerBar': session['beatsPerBar'], 'beatUnit': session['beatUnit'],
-                    'transitionSeconds': session['transitionSeconds']})
+                    'transitionSeconds': calm.TRANSITION_SECONDS})
     write_text(CATALOG, json.dumps(document, indent=2) + '\n')
     print(f'Installed {len(sessions)} OGG files and updated their catalog entries; no .meta file was touched.')
 
 
-def main(pieces=None, sessions_dir=SESSIONS, work_dir='AudioProduction/ElementalWorlds', doc=__doc__):
-    pieces = PIECES if pieces is None else pieces
-    parser = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--only', nargs='*', help='cue ids to render (default: every cue)')
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--only', nargs='*', help='cue ids to render (default: all nine)')
     parser.add_argument('--check', action='store_true', help='print voice ranges and melody checks only')
     parser.add_argument('--source-only', action='store_true', help='export sessions without rendering')
     parser.add_argument('--install', action='store_true', help='copy rendered OGGs into Resources and patch the catalog')
-    parser.add_argument('--work-dir', type=Path, default=ROOT / work_dir,
-                        help=f'ignored folder for masters and OGGs (default: {work_dir})')
+    parser.add_argument('--work-dir', type=Path, default=ROOT / 'AudioProduction/ElementalWorlds',
+                        help='ignored folder for masters and OGGs (default: AudioProduction/ElementalWorlds)')
     parser.add_argument('--soundfont', type=Path, default=ROOT / 'AudioProduction/GeneralUser-GS/GeneralUser-GS.sf2')
     args = parser.parse_args()
-    specs = [spec for spec in pieces if not args.only or spec['id'] in args.only]
+    specs = [spec for spec in PIECES if not args.only or spec['id'] in args.only]
     if args.check:
         for spec in specs:
             check(spec)
         return
     sessions = [Score(spec).build() for spec in specs]
     for session in sessions:
-        export_session(session, sessions_dir)
+        export_session(session)
     if args.source_only:
         return
     if args.install:
         install(sessions, args.work_dir)
         return
-    measurements = sessions_dir / 'measurements.json'
+    measurements = SESSIONS / 'measurements.json'
     reports = {r['id']: r for r in json.loads(measurements.read_text(encoding='utf-8'))} if measurements.exists() else {}
     for session in sessions:                      # rendering a subset keeps the other cues' measurements
         reports[session['id']] = render(session, args.soundfont, args.work_dir)
     reference, _ = sf.read(REFERENCE, dtype='float32', always_2d=True)
     reports['reference:bgm_character_oath'] = {'id': 'reference:bgm_character_oath', **calm.describe(reference)}
-    ordered = [reports[piece['id']] for piece in pieces if piece['id'] in reports]
+    ordered = [reports[piece['id']] for piece in PIECES if piece['id'] in reports]
     write_text(measurements, json.dumps(ordered + [reports['reference:bgm_character_oath']], indent=2) + '\n')
 
 
