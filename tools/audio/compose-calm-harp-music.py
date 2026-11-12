@@ -1,6 +1,6 @@
 """Original calm harp-led 6/8 loops for the screens that share the Character Creation sound.
 
-Cues: Title/Onboarding, Starter Selection, Atlas, Home and all ten elemental world fields.
+Cues: Title/Onboarding, Starter Selection, Atlas, Home and the Verdant Reach field.
 The palette, mix and mastering follow bgm_character_oath: orchestral-harp lead,
 plucked harp, high harp sparkle, soft strings, acoustic bass and a sparse woodwind
 echo, 6/8 at about 100 BPM, mastered to -23 LUFS with catalog gain 1.
@@ -32,8 +32,7 @@ RATE = 48000
 BEATS_PER_BAR = 3.0          # 6/8 measured in quarter notes, as the catalog and MIDI tempo do
 TRANSITION_SECONDS = 1.35    # same menu/world handoff as the other music beds
 MODES = {'major': [0, 2, 4, 5, 7, 9, 11], 'dorian': [0, 2, 3, 5, 7, 9, 10],
-         'mixolydian': [0, 2, 4, 5, 7, 9, 10], 'lydian': [0, 2, 4, 6, 7, 9, 11],
-         'minor': [0, 2, 3, 5, 7, 8, 10]}
+         'mixolydian': [0, 2, 4, 5, 7, 9, 10], 'lydian': [0, 2, 4, 6, 7, 9, 11]}
 
 # name, GM program, stereo pan, mix gain: the Character Creation arrangement's own balance.
 VOICES = [('Lead harp', 46, -.08, .72), ('Plucked harp', 46, -.25, .47), ('Harp sparkle', 46, .25, .38),
@@ -96,99 +95,6 @@ PIECES = [
                        '12:2 14:1 10:3', '13:3 15:2 13:1', '12:2 10:1 8:3', '11:3 13:2 15:1'],
                  'C': ['9:3 11:2 13:1', '15:3 13:2 10:1', '12:2 14:1 12:3', '11:3 9:2 7:1',
                        '13:2 11:1 9:3', '10:2 13:1 15:3', '14:3 12:2 14:1', '13:3 10:3']}),
-    # The other nine elemental fields: each keeps its brief's mode and featured voice (as the echo) in the same harp sound.
-    dict(id='bgm_world_tideglass_coast', label='Tideglass Coast: safe harbor',
-         tonic=55, mode='mixolydian', bpm=88, echo=74,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('B2', 'B', 'ornament echo dense')],
-         chords={'A': [0, 5, 3, 0, 1, 6, 3, 4], 'B': [3, 0, 5, 1, 3, 6, 0, 4]},
-         melody={'A': ['7:3 9:2 11:1', '12:3 9:2 7:1', '10:2 12:1 14:3', '11:3 9:2 7:1',
-                       '8:2 10:1 12:3', '13:3 10:2 8:1', '14:2 12:1 10:3', '11:3 8:2 6:1'],
-                 'B': ['7:2 10:1 12:3', '11:3 14:2 11:1', '12:3 9:2 12:1', '10:2 8:1 12:3',
-                       '14:3 12:2 10:1', '13:2 10:1 8:3', '9:3 11:2 9:1', '13:2 11:1 8:3']}),
-    dict(id='bgm_world_emberfall_peaks', label='Emberfall Peaks: the living coal',
-         tonic=57, mode='minor', bpm=100, echo=70, echo_shift=-7,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('C', 'C', 'dense'),
-               ('A3', 'A', 'ornament echo')],
-         chords={'A': [0, 5, 2, 6, 0, 3, 5, 4], 'B': [3, 5, 6, 0, 3, 2, 6, 4],
-                 'C': [5, 2, 6, 0, 5, 3, 6, 4]},
-         melody={'A': ['7:3 9:2 11:1', '9:3 7:2 5:1', '11:2 9:1 6:3', '10:3 8:2 6:1',
-                       '7:2 9:1 11:3', '12:3 10:2 7:1', '9:2 7:1 5:3', '11:3 8:2 6:1'],
-                 'B': ['10:2 12:1 14:3', '12:3 9:2 7:1', '13:2 10:1 8:3', '11:3 9:2 7:1',
-                       '7:2 10:1 12:3', '13:3 11:2 9:1', '10:2 8:1 6:3', '8:2 11:1 13:3'],
-                 'C': ['9:3 12:2 9:1', '11:3 9:2 6:1', '10:3 8:2 10:1', '9:2 7:1 4:3',
-                       '5:2 7:1 9:3', '10:2 12:1 10:3', '13:3 10:2 8:1', '11:3 8:3']}),
-    dict(id='bgm_world_zephyr_heights', label='Zephyr Heights: answered bells',
-         tonic=48, mode='lydian', bpm=100, echo=73,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('C', 'C', 'dense'),
-               ('A3', 'A', 'ornament echo')],
-         chords={'A': [0, 1, 4, 5, 0, 2, 1, 4], 'B': [2, 5, 1, 4, 2, 0, 1, 4],
-                 'C': [0, 4, 5, 2, 1, 5, 1, 4]},
-         melody={'A': ['9:2 11:1 14:3', '15:3 12:2 10:1', '11:2 13:1 15:3', '16:3 14:2 12:1',
-                       '14:2 16:1 18:3', '16:3 13:2 11:1', '10:2 12:1 15:3', '18:2 15:1 13:3'],
-                 'B': ['13:3 16:2 13:1', '14:2 16:1 19:3', '17:3 15:2 12:1', '15:2 13:1 11:3',
-                       '9:2 11:1 13:3', '14:3 16:2 14:1', '12:2 15:1 17:3', '18:3 15:2 13:1'],
-                 'C': ['11:3 14:2 11:1', '13:2 15:1 18:3', '16:3 14:2 12:1', '13:3 16:2 18:1',
-                       '15:2 12:1 10:3', '12:2 14:1 16:3', '17:3 15:2 12:1', '13:2 15:1 11:3']}),
-    dict(id='bgm_world_stormforge_reach', label='Stormforge Reach: shared repair',
-         tonic=50, mode='dorian', bpm=112, echo=71, echo_shift=-7,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('C', 'C', 'dense'),
-               ('A3', 'A', 'ornament echo')],
-         chords={'A': [0, 6, 3, 0, 2, 6, 3, 4], 'B': [3, 6, 2, 0, 3, 1, 6, 4],
-                 'C': [2, 6, 3, 0, 2, 3, 6, 4]},
-         melody={'A': ['7:2 9:1 11:3', '13:3 10:2 8:1', '10:2 12:1 14:3', '11:3 9:2 7:1',
-                       '9:2 11:1 13:3', '13:3 15:2 13:1', '14:2 12:1 10:3', '15:3 13:2 11:1'],
-                 'B': ['12:3 14:2 12:1', '13:2 15:1 17:3', '16:3 13:2 11:1', '14:2 11:1 9:3',
-                       '10:2 12:1 14:3', '15:3 12:2 10:1', '13:3 10:2 13:1', '11:2 13:1 15:3'],
-                 'C': ['16:3 13:2 16:1', '15:3 13:2 10:1', '14:2 12:1 10:3', '11:3 14:2 11:1',
-                       '9:2 13:1 11:3', '12:2 14:1 17:3', '15:2 13:1 10:3', '11:3 13:2 15:1']}),
-    dict(id='bgm_world_frostveil_expanse', label='Frostveil Expanse: the sheltered door',
-         tonic=54, mode='minor', bpm=80, echo=79, sparse=True,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('B2', 'B', 'ornament echo')],
-         chords={'A': [0, 2, 5, 6, 0, 3, 6, 4], 'B': [5, 6, 0, 2, 5, 3, 6, 4]},
-         melody={'A': ['9:3 11:3', '13:3 11:3', '12:3 9:3', '10:3 8:3',
-                       '7:2 9:1 11:3', '12:3 10:2 7:1', '8:2 10:1 13:3', '11:3 8:3'],
-                 'B': ['12:3 9:2 7:1', '13:3 10:2 8:1', '9:2 11:1 14:3', '13:3 11:2 9:1',
-                       '7:3 9:2 12:1', '10:3 12:2 14:1', '13:2 10:1 8:3', '8:3 11:3']}),
-    dict(id='bgm_world_dawnspire_sanctuary', label='Dawnspire Sanctuary: shared water',
-         tonic=46, mode='lydian', bpm=88, echo=73,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('C', 'C', 'duet dense'),
-               ('A3', 'A', 'ornament echo')],
-         chords={'A': [0, 4, 5, 1, 0, 2, 5, 4], 'B': [5, 2, 1, 4, 5, 0, 1, 4],
-                 'C': [0, 5, 2, 4, 1, 5, 1, 4]},
-         melody={'A': ['11:2 14:1 16:3', '15:3 13:2 11:1', '12:2 14:1 16:3', '17:3 15:2 12:1',
-                       '16:3 14:2 11:1', '13:2 16:1 18:3', '19:3 16:2 14:1', '15:3 13:2 11:1'],
-                 'B': ['12:3 14:2 16:1', '13:3 16:2 13:1', '15:2 17:1 19:3', '18:3 15:2 13:1',
-                       '16:2 14:1 12:3', '14:3 16:2 14:1', '12:2 15:1 17:3', '13:3 15:2 18:1'],
-                 'C': ['16:3 14:2 16:1', '19:3 16:2 14:1', '13:2 16:1 18:3', '15:3 13:2 11:1',
-                       '17:2 15:1 12:3', '14:2 16:1 19:3', '17:3 15:2 12:1', '18:2 15:1 13:3']}),
-    dict(id='bgm_world_umbral_hollow', label='Umbral Hollow: names restored',
-         tonic=47, mode='minor', bpm=76, echo=69, echo_shift=-7, sparse=True,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('B2', 'B', 'ornament echo')],
-         chords={'A': [0, 5, 3, 4, 0, 2, 6, 4], 'B': [3, 6, 2, 5, 3, 0, 6, 4]},
-         melody={'A': ['9:3 11:3', '14:3 12:3', '10:3 12:2 14:1', '15:3 13:2 11:1',
-                       '14:3 11:2 9:1', '9:2 11:1 13:3', '17:3 15:2 13:1', '11:3 13:2 15:1'],
-                 'B': ['14:3 12:2 10:1', '13:2 15:1 17:3', '16:3 13:2 11:1', '12:2 14:1 16:3',
-                       '10:3 14:2 12:1', '11:3 14:2 16:1', '17:3 15:2 13:1', '15:3 13:3']}),
-    dict(id='bgm_world_venomfen_marsh', label='Venomfen Marsh: measured preparation',
-         tonic=55, mode='dorian', bpm=96, echo=68, echo_shift=0,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('C', 'C', 'dense'),
-               ('A3', 'A', 'ornament echo')],
-         chords={'A': [0, 2, 6, 3, 0, 6, 1, 4], 'B': [3, 0, 2, 6, 3, 2, 6, 4],
-                 'C': [6, 2, 3, 0, 6, 1, 3, 4]},
-         melody={'A': ['7:2 9:1 11:3', '13:3 11:2 9:1', '10:2 8:1 6:3', '7:2 10:1 12:3',
-                       '11:3 9:2 7:1', '6:2 8:1 10:3', '12:3 10:2 8:1', '8:2 11:1 13:3'],
-                 'B': ['12:3 10:2 7:1', '11:3 9:2 11:1', '13:2 11:1 9:3', '10:3 13:2 10:1',
-                       '7:2 10:1 12:3', '9:2 11:1 13:3', '13:3 10:2 8:1', '11:3 8:2 6:1'],
-                 'C': ['8:2 10:1 13:3', '11:3 9:2 6:1', '7:2 10:1 14:3', '11:3 14:2 11:1',
-                       '10:3 8:2 10:1', '12:2 10:1 8:3', '7:3 10:2 12:1', '13:2 11:1 8:3']}),
-    dict(id='bgm_world_astral_reverie', label='Astral Reverie: answering voices',
-         tonic=51, mode='lydian', bpm=76, echo=8,
-         form=[('A', 'A', ''), ('B', 'B', ''), ('A2', 'A', 'ornament echo'), ('B2', 'B', 'ornament echo duet dense')],
-         chords={'A': [0, 5, 2, 1, 0, 2, 1, 4], 'B': [5, 1, 4, 0, 5, 2, 1, 4]},
-         melody={'A': ['9:3 11:2 14:1', '12:3 14:2 12:1', '13:3 11:2 9:1', '15:2 12:1 10:3',
-                       '14:3 11:2 9:1', '9:2 11:1 13:3', '12:3 15:2 12:1', '15:3 13:2 11:1'],
-                 'B': ['14:3 12:2 9:1', '15:3 12:2 10:1', '13:2 15:1 11:3', '14:2 11:1 9:3',
-                       '9:2 12:1 14:3', '16:3 13:2 11:1', '10:2 12:1 15:3', '13:3 11:3']}),
 ]
 
 
@@ -288,10 +194,7 @@ class Score:
                 # Plucked harp: low root, then chord tones in the middle register.
                 pluck = [(0, self.fit(chord[0], 44, 55)), (1.0, self.fit(chord[1], 59, 70)),
                          (1.5, self.fit(chord[2], 65, 76)), (2.5, self.fit(chord[1], 59, 70))]
-                sparse = spec.get('sparse', False)   # glacial and dark worlds leave more air
                 for beat, pitch in pluck:
-                    if sparse and beat in (1.0, 2.5):
-                        continue
                     add(1, start + beat + .0125, .32, pitch, round((44 if beat == 0 else 46) * level))
                 # Harp sparkle: soft eighth-note broken chord in the high register.
                 tones = sorted(self.fit(c, 60, 90) + 12 * k for c in chord for k in (-1, 0, 1)
@@ -300,8 +203,6 @@ class Score:
                 pattern = ([0, 1, 2, 3, 2, 1], [0, 2, 3, 4, 3, 2], [0, 1, 3, 2, 4, 2])[(bar // 2) % 3]
                 count = 4 if local == 7 and not dense else 6
                 for step in range(count):
-                    if sparse and step % 3:
-                        continue
                     pitch = tones[min(len(tones) - 1, base + pattern[step])]
                     add(2, start + step * .5 + .05625, .4, pitch, round((41 if step % 3 == 0 else 37) * level))
                 # Soft strings hold the chord for the whole bar; dense returns add a fourth voice.
@@ -315,11 +216,10 @@ class Score:
                 bass_root = self.fit(chord[0], 43, 54)
                 add(4, start, 1.4, bass_root, 54)
                 add(4, start + 1.5, 1.25, bass_root if local % 2 == 0 else self.fit(chord[2], 43, 57), 46)
-                # Woodwind echo: the bar's opening pitch, shifted by `echo_shift` scale degrees (an octave up
-                # by default, down for low reeds), answering after the lead's first pulse.
+                # Woodwind echo: the bar's opening pitch an octave up, answering after the lead's first pulse.
                 if 'echo' in tags and local % 2 == 0 and first_degree is not None:
-                    echo_pitch = self.pitch(first_degree + spec.get('echo_shift', 7))
-                    if 52 <= echo_pitch <= 88:
+                    echo_pitch = self.pitch(first_degree + 7)
+                    if echo_pitch <= 88:
                         add(5, start + 1.5, 1.35, echo_pitch, 38)
                 bar += 1
         seconds = bar * BEATS_PER_BAR * 60 / spec['bpm']
@@ -457,7 +357,7 @@ def install(sessions, work):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--only', nargs='*', help='cue ids to render (default: every cue)')
+    parser.add_argument('--only', nargs='*', help='cue ids to render (default: all five)')
     parser.add_argument('--source-only', action='store_true', help='export sessions without rendering')
     parser.add_argument('--install', action='store_true', help='copy rendered OGGs into Resources and patch the catalog')
     parser.add_argument('--work-dir', type=Path, default=ROOT / 'AudioProduction/CalmHarp',
@@ -472,15 +372,10 @@ def main():
     if args.install:
         install(sessions, args.work_dir)
         return
-    reports = {r['id']: r for r in json.loads((SESSIONS / 'measurements.json').read_text(encoding='utf-8'))} \
-        if (SESSIONS / 'measurements.json').exists() else {}
-    for session in sessions:                      # rendering a subset keeps the other cues' measurements
-        reports[session['id']] = render(session, args.soundfont, args.work_dir)
+    reports = [render(session, args.soundfont, args.work_dir) for session in sessions]
     reference, _ = sf.read(REFERENCE, dtype='float32', always_2d=True)
-    reports['reference:bgm_character_oath'] = {'id': 'reference:bgm_character_oath', **describe(reference)}
-    ordered = [reports[piece['id']] for piece in PIECES if piece['id'] in reports]
-    write_text(SESSIONS / 'measurements.json',
-               json.dumps(ordered + [reports['reference:bgm_character_oath']], indent=2) + '\n')
+    reports.append({'id': 'reference:bgm_character_oath', **describe(reference)})
+    write_text(SESSIONS / 'measurements.json', json.dumps(reports, indent=2) + '\n')
 
 
 if __name__ == '__main__':
