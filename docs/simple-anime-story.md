@@ -26,7 +26,7 @@ to 10 words ("Fix the lookout lanterns"). The HUD shows only that objective; the
 World ids, activity ids, flags, rewards, quest order, chapter order, guardians and save formats are unchanged. Each world still has
 the same stops in the same order; only the words, speakers and objectives changed. Every act follows the same friendly shape: meet
 someone in trouble, find a clue, choose whom to help, fix it, battle, hear a wrong accusation, help, make it last, battle,
-celebrate. Optional side quests, champions, hidden guardians and the Battle Tower keep their earlier wording.
+celebrate. Champions, hidden guardians and the Battle Tower keep their earlier wording. The optional side quests are retired (see below).
 
 ## Editing the story
 
@@ -60,8 +60,15 @@ location from `ExplorationGuidance.NextStep`; walking right or left never change
 Re-run `Tools/Aevareth/Story/Measure Dialogue Portraits And Release Borrowed Art` when portraits are added. Rowan and Neri showed the
 playable Wanderer and Wayfarer illustrations; they now use the portraitless presentation.
 
+## Side quests
+
+The 45 optional side-quest investigations (three steps each) are out of play. `RealmQuest.Retired` is set by
+`Tools/Aevareth/Story/Retire Side Quests` after a check that no identifier, flag or reward changes. Retired activities never open, are
+never guided to and are not listed in the Journal. Their road nodes stay unlocked and walkable with no event, because the quest
+chains sit on the main road between other locations. All ids, flags, nodes and saved progress are unchanged, and the ten
+hidden-guardian investigations stay in play because they lead to monster captures.
+
 ## Limits
 
 - The portrait art itself is cropped: world portraits are edge-to-edge cards. Layout cannot restore art that is not in the file.
-- Optional side quests keep their long wording and can still open when a player walks over their trigger.
 - Nothing was listened to or played on a device; see the verification notes in the commit history for what was run.
