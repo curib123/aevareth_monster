@@ -441,7 +441,7 @@ namespace Aevareth.UI
         private const float SupportReplaceFadeSeconds = .15f;
 
         /// <summary>
-        /// A new buff, debuff or shield replaces the receiving monster's previous effect of the same category.
+        /// A new buff, debuff or shield replaces the receiving monster's current effect (one effect per monster).
         /// Start that effect's quiet fade-out just before the impact marker so it has finished when the new
         /// effect is revealed.
         /// </summary>

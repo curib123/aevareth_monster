@@ -43,12 +43,17 @@ namespace Aevareth.Adventure
             var effects = skill.Effects;
             if (IsDamaging(skill))
             {
-                ResolveEffectHits(caster, target, skill, effects, player);
-                if (skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
+                bool blocked = ResolveEffectHits(caster, target, skill, effects, player);
+                if (skill.Kind == SkillKind.Debuff && skill.Status != StatusKind.None)
+                {
+                    if (blocked) LastMessage += " The shield blocked " + skill.Status + ".";
+                    else InstallSupport(caster, target, skill);
+                }
                 return;
             }
             if (skill.Kind == SkillKind.Debuff)
             {
+                if (ShieldBlocks(target)) { LastMessage += " The shield blocked it."; return; }
                 if (skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
                 if (effects.Applies != ElementalCondition.None) ApplyCondition(target, effects.Applies, effects.ConditionTurns);
                 return;
@@ -74,7 +79,8 @@ namespace Aevareth.Adventure
             }
         }
 
-        private void ResolveEffectHits(Fighter caster, Fighter target, BattleSkill skill, SkillEffects effects, bool player)
+        /// <returns>True when the shield absorbed the whole cast, which blocks any debuff or condition it carries.</returns>
+        private bool ResolveEffectHits(Fighter caster, Fighter target, BattleSkill skill, SkillEffects effects, bool player)
         {
             float chance = Math.Min(.75f, CriticalChanceAgainst(caster, target) + effects.CriticalBonusPoints / 100f);
             bool critical = chance > 0f && _random.NextDouble() < chance;
@@ -117,7 +123,11 @@ namespace Aevareth.Adventure
                 ConsumeHitDurations(caster, target, absorbed);
                 if (effects.Applies != ElementalCondition.Mark) ConsumeMark(target);
                 if (combo && effects.ConsumesCondition && target.Condition == effects.Exploits) ClearCondition(target);
-                if (effects.Applies != ElementalCondition.None && target.Hp > 0) ApplyCondition(target, effects.Applies, effects.ConditionTurns);
+                if (effects.Applies != ElementalCondition.None && target.Hp > 0)
+                {
+                    if (Blocked(damage, absorbed)) LastMessage += " The shield blocked the " + ConditionWord(effects.Applies) + " condition.";
+                    else ApplyCondition(target, effects.Applies, effects.ConditionTurns);
+                }
             }
             int steal = effects.LifestealPercent + (skill.Behavior == SkillBehavior.Drain ? 20 : 0);
             int healing = ApplyHitPassive(caster, damage) + (steal > 0 && caster.Hp > 0 ? Heal(caster, (int)((long)damage * steal / 100L)) : 0);
@@ -141,13 +151,14 @@ namespace Aevareth.Adventure
             if (disrupted > 0) LastMessage += " A skill use was disrupted.";
             int effectiveness = caster.Rules.Effectiveness(skill.Element, target.Element);
             LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
+            return Blocked(damage, absorbed);
         }
 
-        /// <summary>Installs a condition into the single Debuff slot, replacing any debuff; re-applying refreshes, never stacks.</summary>
+        /// <summary>A condition is a debuff: it replaces the target's current effect of any kind; re-applying refreshes, never stacks.</summary>
         private void ApplyCondition(Fighter target, ElementalCondition condition, int turns)
         {
             if (condition == ElementalCondition.None || turns <= 0) return;
-            ClearCategory(target, Debuffs);
+            ClearEffects(target);
             target.Condition = condition;
             target.ConditionTurns = Math.Min(SkillEffects.MaxConditionTurns, turns);
             LastMessage += " " + target.Name + " is " + ConditionWord(condition) + " for " + target.ConditionTurns + (target.ConditionTurns == 1 ? " round." : " rounds.");

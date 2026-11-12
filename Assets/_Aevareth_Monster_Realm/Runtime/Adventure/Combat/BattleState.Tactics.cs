@@ -16,7 +16,8 @@ namespace Aevareth.Adventure
             bool playerDebuffed = HasAny(_player, Debuffs) || _player.Condition != ElementalCondition.None;
             bool enemyHarmed = HasAny(_enemy, Debuffs) || _enemy.Condition != ElementalCondition.None;
             if (skill.Kind == SkillKind.Buff && skill.Status != StatusKind.None)
-                score = !enemyBuffed && (long)_enemy.Hp * 2 >= EnemyMaxHp ? 480 : -1;
+                // One effect per monster: a buff would replace the opponent's own active shield, so it waits.
+                score = !enemyBuffed && _enemy.Shield == 0 && (long)_enemy.Hp * 2 >= EnemyMaxHp ? 480 : -1;
             else if (skill.Kind == SkillKind.Debuff &&
                      (skill.Status != StatusKind.None || skill.Effects != null && skill.Effects.Applies != ElementalCondition.None))
                 score = playerDebuffed ? -1 : 440;   // a second debuff would only replace the current one

@@ -38,8 +38,9 @@ rejected on support skills, reflection on non-shields, and a condition plus a De
 
 ## Elemental conditions
 
-One condition per monster, sharing the **single Debuff slot**: installing a condition clears Weaken, Poison and Sunder, and
-installing one of those clears the condition. The one-Buff, one-Debuff and one-Shield slot architecture is preserved.
+A condition is a debuff under the one-effect rule (`docs/battle-skills.md`): installing it ends the monster's current
+buff, debuff or shield, and any later buff, debuff or shield ends the condition. A condition carried by a hit that the
+shield absorbs completely, or by a cast without a hit against an intact shield, is blocked.
 
 | Condition | Element | Effect |
 | --- | --- | --- |

@@ -123,6 +123,39 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(statuses.ActiveCount, Is.Zero);
         }
 
+        /// <summary>One active effect per monster, live: a buff replaces the active shield and the two are never drawn together.</summary>
+        [UnityTest]
+        public IEnumerator ABuffReplacesTheActiveShieldOnScreenWithoutOverlap()
+        {
+            yield return OpenAuthoredSkillBattle("bramblekin", "grass-root-aegis", 40, 0, false, new[] { "grass-grove-focus" });
+            var screen = CurrentBattleScreen(); var battle = screen.State;
+            var statuses = screen.GetComponent<SkillStatusController>();
+            int buffSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-grove-focus");
+            int shieldSlot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == "grass-root-aegis");
+            yield return Click(FindButton("BattleMoveButton" + shieldSlot)); yield return WaitForBattleAction();
+            Assume.That(battle.PlayerShield, Is.GreaterThan(0), "The opponent's attack must leave the shield standing for this check.");
+            var shield = statuses.Find(false, StatusKind.None);
+            Assert.That(shield, Is.Not.Null);
+
+            yield return Click(FindButton("BattleMoveButton" + buffSlot));
+            bool overlapped = false;
+            float deadline = Time.realtimeSinceStartup + 30f;
+            while (Time.realtimeSinceStartup < deadline && !FindButton("BattleRetreatButton", false).interactable)
+            {
+                if (statuses.Find(false, StatusKind.Empower) != null && shield.gameObject.activeSelf) overlapped = true;
+                yield return null;
+            }
+            yield return WaitForBattleAction();
+            Assert.That(overlapped, Is.False, "The shield is gone before the buff is revealed.");
+            Assert.That(battle.PlayerShield, Is.Zero, "Combat replaced the shield: its protection ends with it.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.GreaterThan(0));
+            Assert.That(statuses.Find(false, StatusKind.None), Is.Null);
+            Assert.That(statuses.Find(false, StatusKind.Empower), Is.Not.Null);
+            Assert.That(statuses.ActiveCount, Is.EqualTo(1));
+            yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
+            Assert.That(statuses.ActiveCount, Is.Zero);
+        }
+
         private static void SeedTurnBasedStatusSkills()
         {
             // The starter now begins with a single level-1 move. Give this fixture an

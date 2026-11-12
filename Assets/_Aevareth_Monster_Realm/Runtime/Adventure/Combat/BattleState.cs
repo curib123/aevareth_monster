@@ -307,6 +307,7 @@ namespace Aevareth.Adventure
         private void ResolveMove(Fighter caster, Fighter target, BattleSkill skill, bool player)
         {
             if (skill != null && skill.Effects != null) { ResolveEffectMove(caster, target, skill, player); return; }
+            bool blocked = false;
             if (skill == null || IsDamaging(skill))
             {
                 float chance = CriticalChanceAgainst(caster, target);
@@ -358,30 +359,38 @@ namespace Aevareth.Adventure
                     LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
                 }
                 if (skill == null || skill.Kind != SkillKind.Debuff) return;
+                blocked = Blocked(damage, absorbed);
+            }
+            else if (skill.Kind == SkillKind.Debuff) blocked = ShieldBlocks(target);
+            if (blocked && skill.Status != StatusKind.None)
+            {
+                LastMessage += " The shield blocked " + skill.Status + ".";
+                return;
             }
             InstallSupport(caster, target, skill);
         }
 
-        /// <summary>Installs a shield, buff or debuff into its single slot (shared by the standard and modular paths).</summary>
+        /// <summary>A debuff whose hit the shield absorbed completely is blocked: it applies nothing, and the shield stays.</summary>
+        private static bool Blocked(int damage, int absorbed) => damage <= 0 && absorbed > 0;
+
+        /// <summary>
+        /// A debuff without a hit cannot get past an intact shield. A debuff replaces a shield only when its hit breaks or
+        /// pierces it, so replacement can never strip a shield for free.
+        /// </summary>
+        private static bool ShieldBlocks(Fighter target) => target.Shield > 0;
+
+        /// <summary>
+        /// Installs a shield, buff or debuff into the monster's single effect slot (shared by the standard and modular paths).
+        /// A monster holds at most ONE Buff, Debuff or Shield: the newest successfully applied effect replaces whatever was
+        /// active, whoever applied it, and the replaced effect's modifiers, protection and remaining duration end first.
+        /// </summary>
         private void InstallSupport(Fighter caster, Fighter target, BattleSkill skill)
         {
             int duration = Math.Max(1, Math.Min(5, skill.DurationTurns));
             if (skill.Kind == SkillKind.Shield)
             {
-                // Shield, Buff and Debuff each own one slot per monster. A new shield
-                // replaces only the previous shield; an active buff or debuff stays.
-                ClearShield(caster);
+                ClearEffects(caster);
                 bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
-                if (cleansing)
-                {
-                    ClearCondition(caster);
-                    caster.StatusTurns[(int)StatusKind.Poison] = 0;
-                    caster.StatusTurns[(int)StatusKind.Weaken] = 0;
-                    caster.StatusTurns[(int)StatusKind.Sunder] = 0;
-                    caster.StatusHits[(int)StatusKind.Poison] = 0;
-                    caster.StatusHits[(int)StatusKind.Weaken] = 0;
-                    caster.StatusHits[(int)StatusKind.Sunder] = 0;
-                }
                 caster.Shield = Saturate(Math.Max(1L, (long)caster.Stats.MaxHp * (cleansing ? 20 : 30) / 100));
                 caster.ShieldHits = skill.DurationHits;
                 caster.ShieldTurns = caster.ShieldHits > 0 ? 1 : duration;
@@ -390,11 +399,8 @@ namespace Aevareth.Adventure
             else
             {
                 Fighter receiver = skill.Kind == SkillKind.Buff ? caster : target;
-                // A new buff replaces the receiver's previous buff, and a new debuff its previous debuff.
-                // The prior effect's counters are zeroed before the replacement is installed.
-                if (skill.Status != StatusKind.None) ClearCategory(receiver, skill.Kind == SkillKind.Buff ? Buffs : Debuffs);
-                // An elemental condition shares the single Debuff slot.
-                if (skill.Status != StatusKind.None && skill.Kind == SkillKind.Debuff) ClearCondition(receiver);
+                // The new buff or debuff replaces the receiver's current effect of any kind: buff, debuff, condition or shield.
+                if (skill.Status != StatusKind.None) ClearEffects(receiver);
                 if (skill.Status != StatusKind.None)
                 {
                     receiver.StatusHits[(int)skill.Status] = skill.DurationHits;
@@ -404,11 +410,41 @@ namespace Aevareth.Adventure
             }
         }
 
-        // The three single-effect categories. Statuses of one category never coexist on one monster.
+        // Status families (presentation, tactics and cleansing). A monster still holds only one effect in total.
         private static readonly StatusKind[] Buffs = { StatusKind.Empower, StatusKind.Guard, StatusKind.Focus };
         private static readonly StatusKind[] Debuffs = { StatusKind.Weaken, StatusKind.Poison, StatusKind.Sunder };
 
         private static void ClearShield(Fighter fighter) => fighter.Shield = fighter.ShieldHits = fighter.ShieldTurns = fighter.ShieldReflect = 0;
+
+        /// <summary>Ends the monster's current effect, whatever it is: its modifiers, protection and remaining duration.</summary>
+        private static void ClearEffects(Fighter fighter)
+        {
+            ClearShield(fighter);
+            ClearCategory(fighter, Buffs);
+            ClearCategory(fighter, Debuffs);
+            ClearCondition(fighter);
+        }
+
+        /// <summary>
+        /// Saved mid-battle states from before the one-effect rule may hold several effects. They resume with one, in a
+        /// fixed, documented order: the shield, else the buff, else the debuff or condition. New battles never need this.
+        /// </summary>
+        private static void KeepSingleEffect(Fighter fighter)
+        {
+            bool shield = fighter.Shield > 0, buff = Holds(fighter, Buffs);
+            bool debuff = Holds(fighter, Debuffs) || fighter.Condition != ElementalCondition.None;
+            if ((shield ? 1 : 0) + (buff ? 1 : 0) + (debuff ? 1 : 0) <= 1) return;
+            if (shield) ClearCategory(fighter, Buffs);
+            ClearCategory(fighter, Debuffs);
+            ClearCondition(fighter);
+        }
+
+        private static bool Holds(Fighter fighter, StatusKind[] family)
+        {
+            foreach (var status in family)
+                if (fighter.StatusTurns[(int)status] > 0 || fighter.StatusHits[(int)status] > 0) return true;
+            return false;
+        }
 
         private static void ClearCategory(Fighter fighter, StatusKind[] category)
         {
@@ -562,7 +598,8 @@ namespace Aevareth.Adventure
                 if (skill.Kind == SkillKind.Shield)
                     score = _enemy.Shield == 0 && (long)_enemy.Hp * 100 < (long)EnemyMaxHp * 45 ? 1000 : -1;
                 else if (skill.Kind == SkillKind.Buff)
-                    score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 1 ? 500 : -1;
+                    // A buff would replace the opponent's own active shield (one effect per monster), so it waits.
+                    score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && _enemy.Shield == 0 && TurnNumber % 3 == 1 ? 500 : -1;
                 else if (skill.Kind == SkillKind.Debuff)
                     score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;
                 else
@@ -603,6 +640,7 @@ namespace Aevareth.Adventure
                 if (skill.Kind == SkillKind.Shield)
                     score = _enemy.Shield == 0 && (long)_enemy.Hp * 100 < (long)EnemyMaxHp * 45 ? 1000 : -1;
                 else if (skill.Kind == SkillKind.Buff)
+                    // Version-1 checkpoints keep their original opponent choices exactly.
                     score = skill.Status != StatusKind.None && _enemy.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 1 ? 500 : -1;
                 else if (skill.Kind == SkillKind.Debuff)
                     score = skill.Status != StatusKind.None && _player.StatusTurns[(int)skill.Status] == 0 && TurnNumber % 3 == 2 ? 450 : -1;

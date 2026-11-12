@@ -114,8 +114,8 @@ namespace Aevareth.UI
             { ChangeFighter(true,_observedEnemy,battle.ActiveEnemyIndex); _observedEnemy = battle.ActiveEnemyIndex; }
             if (_observedTurn != battle.TurnNumber)
             {
-                ObserveCast(battle.LastPlayerSkill, false);
-                ObserveCast(battle.LastEnemySkill, true);
+                ObserveCast(battle.LastPlayerSkill, false, battle, false);
+                ObserveCast(battle.LastEnemySkill, true, battle, false);
                 _observedTurn = battle.TurnNumber;
             }
             SynchronizeFighter(battle, false, _player);
@@ -136,17 +136,18 @@ namespace Aevareth.UI
             if(_fighterSources.TryGetValue(next*2+side,out var restored))System.Array.Copy(restored,0,_sources,start,SlotsPerFighter);
         }
 
-        private void ObserveCast(BattleSkill skill, bool enemyCaster)
+        private void ObserveCast(BattleSkill skill, bool enemyCaster, BattleState battle, bool playerPhase)
         {
             if (!SkillStatusPresentation.Supports(skill)) return;
             bool receiver = skill.Kind == SkillKind.Debuff ? !enemyCaster : enemyCaster;
             int slot = skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
             int start = receiver ? SlotsPerFighter : 0;
-            // Shield, buff and debuff each own one slot per monster. Discard the previous animation of the
-            // SAME category at the confirmed cast marker, before the new effect is revealed.
+            // One Buff, Debuff or Shield per monster: at the confirmed cast marker the receiver's previous effect, of any
+            // kind, is discarded before the new one is revealed. An effect that is still active (a debuff blocked by the
+            // shield leaves that shield in place) keeps its view and source.
             for (int sibling = 0; sibling < SlotsPerFighter; sibling++)
             {
-                if (sibling == slot || Category(sibling) != Category(slot)) continue;
+                if (sibling == slot || (battle != null && Turns(battle, receiver, sibling, playerPhase) > 0)) continue;
                 Hide(start + sibling);
                 _sources[start + sibling] = null;
             }
@@ -157,12 +158,12 @@ namespace Aevareth.UI
         {
             int start = enemy ? SlotsPerFighter : 0;
             int count = 0;
-            int activeShield = -1, activeBuff = -1, activeDebuff = -1;
+            int active = -1;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
             {
                 if (Turns(battle, enemy, slot, playerPhase) <= 0) continue;
                 count++;
-                if (slot == 0) activeShield = slot; else if (slot <= (int)StatusKind.Focus) activeBuff = slot; else activeDebuff = slot;
+                active = slot;
             }
             int badge = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
@@ -171,11 +172,10 @@ namespace Aevareth.UI
                 int index = start + slot, turns = Turns(battle, enemy, slot, playerPhase);
                 if (turns <= 0 || art == null)
                 {
-                    // An expired effect may play its normal exit. A REPLACED effect (another
-                    // status of the same category is now active) disappears immediately
-                    // instead of overlapping its replacement, including item replacements.
-                    int replacement = slot == 0 ? activeShield : slot <= (int)StatusKind.Focus ? activeBuff : activeDebuff;
-                    bool replaced = replacement >= 0 && slot != replacement;
+                    // An expired effect may play its normal exit. A REPLACED effect (any other
+                    // effect is now active on this monster) disappears immediately instead of
+                    // overlapping its replacement, including item replacements.
+                    bool replaced = active >= 0 && slot != active;
                     Hide(index, !replaced);
                     if (turns <= 0) _sources[index] = null;
                     continue;
@@ -213,9 +213,10 @@ namespace Aevareth.UI
         }
 
         /// <summary>
-        /// A new buff or debuff replaces the previous effect of its own category on the receiving monster (a shield
-        /// replaces only a shield, which keeps its single slot). Fade that effect out quietly just before the
-        /// activation marker so it is gone, rather than cut, when the new effect is revealed.
+        /// A new buff, debuff or shield replaces the receiving monster's current effect of any kind (one effect per
+        /// monster). Fade that effect out quietly just before the activation marker so it is gone, rather than cut, when
+        /// the new effect is revealed. A debuff may still be blocked by the receiver's shield at contact, so a shield is
+        /// never pre-faded by a debuff: if the debuff lands, the shield is removed at the marker instead.
         /// Idempotent per effect; reduced motion keeps the immediate removal.
         /// </summary>
         public void BeginReplacementFade(BattleSkill skill, bool enemyCaster, float seconds, bool reducedMotion)
@@ -225,16 +226,13 @@ namespace Aevareth.UI
             int start = receiver ? SlotsPerFighter : 0, slot = SlotOf(skill);
             for (int previous = 0; previous < SlotsPerFighter; previous++)
             {
-                if (previous == slot || Category(previous) != Category(slot)) continue;
+                if (previous == slot || (previous == 0 && skill.Kind == SkillKind.Debuff)) continue;
                 var view = _views[start + previous];
                 if (view != null && view.gameObject.activeSelf) view.BeginReplaceFade(seconds);
             }
         }
 
         private static int SlotOf(BattleSkill skill) => skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
-
-        /// <summary>0 = shield, 1 = buff (Empower, Guard, Focus), 2 = debuff (Weaken, Poison, Sunder).</summary>
-        private static int Category(int slot) => slot == 0 ? 0 : slot <= (int)StatusKind.Focus ? 1 : 2;
 
         /// <summary>Restores any effect that began a replacement fade when the replacing cast does not resolve.</summary>
         public void CancelReplacementFade()
@@ -247,8 +245,11 @@ namespace Aevareth.UI
         public void PresentActivation(BattleState battle,BattleSkill skill,bool enemyCaster)
         {
             if(battle==null || !SkillStatusPresentation.Supports(skill) || _battle!=battle)return;
-            ObserveCast(skill,enemyCaster);
+            ObserveCast(skill,enemyCaster,battle,!enemyCaster);
             bool receiver=skill.Kind==SkillKind.Debuff?!enemyCaster:enemyCaster;
+            // An effect that is still active after this cast (the cast was blocked) stops any replacement fade.
+            for(int i=0,first=receiver?SlotsPerFighter:0;i<SlotsPerFighter;i++)
+                if(_views[first+i]!=null && _views[first+i].IsReplacing && Turns(battle,receiver,i,!enemyCaster)>0)_views[first+i].CancelReplaceFade();
             SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status,!enemyCaster);
             int start=receiver?SlotsPerFighter:0,count=0,badge=0;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)count++;

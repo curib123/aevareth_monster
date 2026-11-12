@@ -237,7 +237,8 @@ namespace Aevareth.Adventure
                 case ItemEffect.Heal:return target.Hp>=target.Stats.MaxHp?"Your companion already has full HP.":string.Empty;
                 case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":IsAncientGuardian?"Ancient guardians cannot be captured with a Prism.":LegendaryNeedsOneHp?"Reduce this Legendary monster to exactly 1 HP before capture.":string.Empty;
                 case ItemEffect.Empower:return target.StatusTurns[(int)StatusKind.Empower]>0?"Empower is already active.":string.Empty;
-                case ItemEffect.Weaken:return _enemy.StatusTurns[(int)StatusKind.Weaken]>0?"Weaken is already active.":string.Empty;
+                case ItemEffect.Weaken:return _enemy.Shield>0?"The opponent's shield would block Weaken.":
+                    _enemy.StatusTurns[(int)StatusKind.Weaken]>0?"Weaken is already active.":string.Empty;
                 default:return "This item is unavailable.";
             }
         }
@@ -285,21 +286,21 @@ namespace Aevareth.Adventure
             }
             else if(item.Effect==ItemEffect.Shield)
             {
-                // A shield replaces only the previous shield; an active buff stays.
-                ClearShield(target);
+                // One effect per monster: the shield replaces the current buff, debuff or shield.
+                ClearEffects(target);
                 target.Shield=Saturate(Math.Max(1L,(long)target.Stats.MaxHp*item.Percent/100));
                 target.ShieldHits=0;target.ShieldTurns=item.DurationTurns;
                 LastMessage+=" A shield protects "+target.Name+" for "+item.DurationTurns+(item.DurationTurns==1?" turn.":" turns.");
             }
             else if(item.Effect==ItemEffect.Empower)
             {
-                // Empower items share the single buff slot with buff skills.
-                ClearCategory(target,Buffs);
+                // One effect per monster: Empower replaces the current buff, debuff or shield.
+                ClearEffects(target);
                 target.StatusTurns[(int)StatusKind.Empower]=item.DurationTurns;
                 target.StatusHits[(int)StatusKind.Empower]=0;
                 LastMessage+=" "+target.Name+" gained Empower.";
             }
-            else if(item.Effect==ItemEffect.Weaken){ClearCategory(_enemy,Debuffs);ClearCondition(_enemy);_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
+            else if(item.Effect==ItemEffect.Weaken){ClearEffects(_enemy);_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
             int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:item.Effect==ItemEffect.Shield?1:0;
             CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }
@@ -507,6 +508,7 @@ namespace Aevareth.Adventure
             Array.Clear(fighter.StatusHits,0,fighter.StatusHits.Length);
             if(snapshot.statusHits!=null)Array.Copy(snapshot.statusHits,fighter.StatusHits,fighter.StatusHits.Length);
             fighter.Condition=(ElementalCondition)snapshot.condition;fighter.ConditionTurns=snapshot.conditionTurns;fighter.ShieldReflect=snapshot.shieldReflect;
+            KeepSingleEffect(fighter);
         }
         private static void RestoreMoves(BattleMoveSnapshot[] saved,IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {

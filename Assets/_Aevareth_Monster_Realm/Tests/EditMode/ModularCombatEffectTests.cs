@@ -163,9 +163,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyHpAfterPlayerAction - battle.LastEnemyReflected), "Reflection is direct and never chains.");
         }
 
-        [Test] public void ConditionsAndDebuffStatusesShareTheSingleDebuffSlot()
+        [Test] public void ConditionsAndDebuffStatusesReplaceEachOther()
         {
-            var battle = Lab(new[] { P("Bramblequake Stomp"), P("Quarry Dust") });
+            // An opponent that only attacks: its own buff would (correctly) replace whatever debuff it carries.
+            var battle = Lab(new[] { P("Bramblequake Stomp"), P("Quarry Dust") }, Production("grass-leaf-dart"));
             Use(battle, 0);
             Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Rooted));
             Use(battle, 1);

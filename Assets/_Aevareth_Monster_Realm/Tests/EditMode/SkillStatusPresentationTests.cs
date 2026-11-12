@@ -152,7 +152,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ABuffAndAShieldKeepSeparateSlotsAndBothStayVisible()
+        public void AShieldReplacesTheBuffViewSoOnlyOneEffectIsVisible()
         {
             var battle = Battle();
             _view.Synchronize(battle);
@@ -160,11 +160,11 @@ namespace Aevareth.Tests.EditMode
             _view.PresentActivation(battle, battle.Skills[2], false);
             Assert.That(battle.TryUseSkill(3), Is.True);
             _view.PresentActivation(battle, battle.Skills[3], false);
-            Assert.That(_view.Find(false, StatusKind.Empower), Is.Not.Null, "A shield no longer replaces the buff.");
+            Assert.That(_view.Find(false, StatusKind.Empower), Is.Null, "One effect per monster: the shield replaces the buff.");
             Assert.That(_view.Find(false, StatusKind.None), Is.Not.Null);
-            Assert.That(_view.ActiveCount, Is.EqualTo(2));
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
             _view.Synchronize(battle);
-            Assert.That(_view.ActiveCount, Is.EqualTo(2));
+            Assert.That(_view.ActiveCount, Is.EqualTo(1));
         }
 
         [Test]

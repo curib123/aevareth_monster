@@ -554,7 +554,50 @@ with a sonic boom and returns. Original 16-frame atlas and runes come from
 prefab once and registers it in the catalog, rune library and UI theme. Contact particles and
 the target reaction use the shared helpers also used by Lightning Strike.
 
+## One active effect per monster, 2026-11-12
+
+Supersedes the three independent slots of 2026-11-11 (below), at the owner's request. Each monster, on either side,
+holds at most **one** active Buff (Empower, Guard, Focus), Debuff (Weaken, Poison, Sunder or an elemental condition)
+or Shield. The newest successfully applied effect replaces the current one, whoever applied it:
+
+| Active | New effect | Result |
+| --- | --- | --- |
+| Buff | Shield (own) | The buff ends; the shield is installed |
+| Shield | Buff (own) | The shield ends; the buff is installed |
+| Buff | Debuff that lands | The buff ends; the debuff is installed |
+| Debuff | Buff (own) | The debuff ends; the buff is installed |
+| Shield | Debuff that lands | The shield ends; the debuff is installed |
+| Debuff | Shield (own) | The debuff ends; the shield is installed |
+| Any | Same type | Replaced, never stacked |
+
+Safeguards:
+
+1. **A replacement happens only after the new effect is successfully applied.** A blocked debuff, or a cast that
+   installs no status, leaves the current effect untouched.
+2. **The previous effect is removed completely**: its modifiers, remaining shield HP, reflection, hit counters, turns and
+   any condition (`BattleState.ClearEffects`).
+3. **The new effect receives its own full hit-based budget**; nothing carries over. A recast refreshes to the budget.
+4. **Usage limits, resistance and blocking stay meaningful.** A shield blocks any debuff that cannot get through it. A debuff
+   whose hit the shield absorbs completely is blocked (nothing is applied and the shield keeps protecting). A debuff
+   without a hit (zero-power debuffs, conditions without a hit, the Weakening Flask) cannot pass an intact shield; the
+   flask is refused instead of wasted. A debuff replaces a shield only when its hit breaks or pierces it, so a
+   shield can never be stripped for free. Elemental resistance still lowers a debuff's hit, so a resisted hit is more
+   easily blocked.
+
+Skills (standard and modular paths), items and elemental conditions use the same owner. Hit-based expiry and
+battle-end clearing are unchanged. Mid-battle checkpoints saved before this rule may hold several effects; they still
+load and resume with one, in a fixed order: the shield, else the buff, else the debuff (`KeepSingleEffect`).
+Opponents never cast a buff over their own active shield (both planners and the tiered tactics).
+
+`SkillStatusController` mirrors the single slot. At the activation marker the receiver's previous view is removed,
+and any effect still active after the cast (a blocked debuff) keeps its view and art. Just before the marker the
+replaced view fades out; a debuff never pre-fades a shield, because the shield may still block it. `SingleStatusSlotTests`
+covers every transition on both sides, blocked and unblocked debuffs, items, conditions, fresh budgets, legacy
+checkpoints, opponent tactics and the presentation.
+
 ## One Buff, one Debuff, one Shield per monster, 2026-11-11
+
+*Superseded on 2026-11-12 by the one-effect rule above; kept as history.*
 
 Each monster holds at most one effect per category, and the three slots are independent:
 **Buff** (Empower, Guard, Focus), **Debuff** (Weaken, Poison, Sunder) and **Shield**. A new effect
