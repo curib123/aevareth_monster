@@ -13,6 +13,14 @@ namespace Aevareth.UI
         [SerializeField] private MonsterCardPanel _panel;
         [SerializeField] private HomeScreen _home;
         [SerializeField] private Button _detailsButton;
+        [Tooltip("Silhouette-to-colour recovery reveal on this card's portrait (shared material).")]
+        [SerializeField] private MonsterRecoveryReveal _reveal;
+        [Tooltip("Authored Zzz glyphs, recovery motes, burst, +HP and full-recovery confirmation over the portrait.")]
+        [SerializeField] private SleepRecoveryFx _fx;
+        private Rect _visible = new Rect(0f, 0f, 1f, 1f);
+        private Sprite _visibleSprite;
+        private static MonsterStageSizing _sizing;
+        private static CommerceUiTheme _theme;
         public Button DetailsButton=>_detailsButton;
         private void OnEnable(){if(_detailsButton!=null)_detailsButton.onClick.AddListener(OpenDetails);}
         private void OpenDetails(){if(_monster!=null&&_home!=null)_home.OpenMonsterDetails(_monster.Id);}
@@ -90,6 +98,15 @@ namespace Aevareth.UI
             }
             // Sizing owns sizeDelta; motion always starts from the authored transform, never a previous breath.
             _portrait.rectTransform.localScale = _baseScale;
+            if (_portrait.sprite != _visibleSprite)
+            {
+                // The reveal follows the visible body of the shown front/back sprite, never its transparent padding.
+                _visibleSprite = _portrait.sprite;
+                if (_sizing == null) _sizing = MonsterStageSizing.Load();
+                if (_theme == null) _theme = CommerceUiTheme.Load();
+                Rect fallback = _theme != null ? _theme.VisibleBounds(_visibleSprite) : new Rect(0f, 0f, 1f, 1f);
+                _visible = _sizing != null ? _sizing.VisibleBounds(_visibleSprite, fallback) : fallback;
+            }
             _fillTarget = maximum > 0 ? (float)hp / maximum : 0;
             _zzz.enabled = _sleeping || _sleep.Blend > .01f;
             if (_glow != null) { _glow.enabled = (_sleeping || _sleep.Blend > .01f) && hp > 0; _glow.rectTransform.anchorMax = new Vector2(_fillTarget, 1f); }
@@ -116,10 +133,23 @@ namespace Aevareth.UI
                 glow.a = (reduced ? .15f : .12f + (Mathf.Sin(time * 2.5f) + 1f) * .07f) * blend + (reduced ? 0f : flash * .45f);
                 _glow.color = glow;
             }
+            PresentRecovery(blend, time, reduced);
             if (blend <= .01f) { if (!_sleeping && _zzz.enabled) _zzz.enabled = false; return; }
-            float drift = reduced ? .3f : Mathf.Repeat(time * .23f, 1f);
-            _zzz.rectTransform.anchoredPosition = _zzzPosition + new Vector2(drift * 10f, drift * 35f);
-            Color z = _zzz.color; z.a = (reduced ? .7f : Mathf.Sin(drift * Mathf.PI) * .9f) * blend; _zzz.color = z;
+            // A gentle bob for the Zzz anchor; its glyphs rise on their own loop.
+            _zzz.rectTransform.anchoredPosition = _zzzPosition + (reduced ? Vector2.zero : new Vector2(0f, Mathf.Sin(time * 1.7f) * 4f));
+            Color z = _zzz.color; z.a = (reduced ? .7f : .85f) * blend; _zzz.color = z;
+        }
+
+        /// <summary>Silhouette reveal, Zzz, motes and recovery feedback; visual only, driven by the real sleep and HP state.</summary>
+        private void PresentRecovery(float blend, float now, bool reducedMotion)
+        {
+            bool reducedFlash = AevarethUiPreferences.ReducedFlash;
+            bool hasEvent = _sleep.TryTakeRecoveryEvent(out int gained, out bool recovered);
+            if (_reveal != null) _reveal.Present(blend, _sleep.Reveal, _sleep.Flash(now) * (reducedFlash ? .5f : 1f), _visible);
+            if (_fx == null) return;
+            if (blend <= .01f && !_sleeping) { _fx.Hide(); return; }
+            if (hasEvent) _fx.Pulse(gained, recovered, now);
+            _fx.Present(blend, _sleep.Reveal, _visible, now, reducedMotion, reducedFlash);
         }
         private void OnDisable()
         {
@@ -129,6 +159,8 @@ namespace Aevareth.UI
             _portrait.rectTransform.localRotation = _baseRotation;
             var restored = _portrait.color; restored.a = 1f; _portrait.color = restored;
             _zzz.rectTransform.anchoredPosition = _zzzPosition;
+            if (_reveal != null) _reveal.Clear();
+            if (_fx != null) _fx.Hide();
         }
     }
 }

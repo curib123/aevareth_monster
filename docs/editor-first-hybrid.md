@@ -40,7 +40,9 @@ both the portrait and its animated Zzz aligned to the artwork rather than the
 transparent PNG padding. Rest cards and collection rows follow the same state.
 The explicit `Author Home Sleep Control`, `Author Home Sleep Effect`, and
 `Author Home Sleeping Sprite Bounds` Editor tools add these bindings to the
-existing Home scene without rebuilding it.
+existing Home scene without rebuilding it. `Author Sleep Recovery Visuals` adds
+the HP-driven silhouette reveal, Zzz glyphs, motes and recovery feedback to the
+hero and the rest-card template (see `docs/sleep-recovery-visuals.md`).
 
 Sleep presentation starts automatically when HP is below half. A manual choice
 is session-local: a companion manually put to sleep stays asleep until woken,

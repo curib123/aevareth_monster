@@ -21,6 +21,11 @@ namespace Aevareth.UI
         [SerializeField] private Image _hero, _hpFill, _shadow;
         [SerializeField] private Text _coins, _heroMeta, _objective;
         [SerializeField] private Text _heroSleepZzz;
+        [Tooltip("Silhouette-to-colour recovery reveal on the hero portrait (shared material).")]
+        [SerializeField] private MonsterRecoveryReveal _heroReveal;
+        [Tooltip("Authored Zzz glyphs, recovery motes, burst, +HP and full-recovery confirmation over the hero.")]
+        [SerializeField] private SleepRecoveryFx _heroFx;
+        private Rect _heroVisible = new Rect(0f, 0f, 1f, 1f);
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
         [SerializeField] private RectTransform _collection;
@@ -151,13 +156,33 @@ namespace Aevareth.UI
             {
                 bool reduced = AevarethUiPreferences.ReducedMotion;
                 float phase = reduced ? .3f : Mathf.Repeat(Time.unscaledTime * .23f, 1f);
-                _heroSleepZzz.rectTransform.anchoredPosition = _heroZzzPosition + new Vector2(phase * 10f, phase * 25f);
+                // A gentle bob for the Zzz anchor; its glyphs rise on their own loop.
+                _heroSleepZzz.rectTransform.anchoredPosition = _heroZzzPosition + (reduced ? Vector2.zero : new Vector2(0f, Mathf.Sin(Time.unscaledTime * 1.7f) * 6f));
                 Color color = _heroSleepZzz.color;
                 color.a = (reduced ? .8f : .7f + .25f * Mathf.Sin(phase * Mathf.PI)) * blend;
                 _heroSleepZzz.color = color;
             }
+            PresentHeroRecovery(blend);
             if (_isSanctuary && allowed && _inputRestoredFrame != Time.frameCount && EventSystem.current?.currentInputModule is InputSystemUIInputModule input &&
                 input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) ShowHome();
+        }
+
+        /// <summary>Silhouette reveal, Zzz, motes and recovery feedback; visual only, driven by the real sleep and HP state.</summary>
+        private void PresentHeroRecovery(float blend)
+        {
+            float now = Time.unscaledTime;
+            bool reducedMotion = AevarethUiPreferences.ReducedMotion, reducedFlash = AevarethUiPreferences.ReducedFlash;
+            bool shown = !_isSanctuary && _hero != null && _hero.enabled;
+            bool hasEvent = _heroSleep.TryTakeRecoveryEvent(out int gained, out bool recovered);
+            if (_heroReveal != null)
+            {
+                float pulse = _heroSleep.Flash(now) * (reducedFlash ? .5f : 1f);
+                if (shown) _heroReveal.Present(blend, _heroSleep.Reveal, pulse, _heroVisible); else _heroReveal.Clear();
+            }
+            if (_heroFx == null) return;
+            if (!shown || blend <= .01f && !_heroSleeping) { _heroFx.Hide(); return; }
+            if (hasEvent) _heroFx.Pulse(gained, recovered, now);
+            _heroFx.Present(blend, _heroSleep.Reveal, _heroVisible, now, reducedMotion, reducedFlash);
         }
 
         public void RefreshParty(WorldSession world, MonsterDefinition active)
@@ -253,6 +278,7 @@ namespace Aevareth.UI
                 Vector2 anchor = new Vector2(Mathf.Clamp01(visible.xMax), Mathf.Clamp01(visible.yMax));
                 _heroSleepZzz.rectTransform.anchorMin = _heroSleepZzz.rectTransform.anchorMax = anchor;
             }
+            _heroVisible = visible;
             if (_gildedLayout != null) { FitGildedHero(visible); return; }
             // Reserve the collection strip first; compact hosts reduce the hero rather than overlap HP/status text.
             float feet = _collection != null ? NameplateY(h) + 110f : h * .49f;

@@ -45,7 +45,20 @@ namespace Aevareth.Tests.EditMode
             Assert.That(zzz, Is.Not.Null);
             Assert.That(zzz.transform.IsChildOf(hero.transform), Is.True);
             Assert.That(zzz.raycastTarget, Is.False);
-            Assert.That(zzz.text, Is.EqualTo("Zzz"));
+            // The anchor follows the visible head; three authored, staggered Z glyphs inside it replace its own text.
+            var fx = (SleepRecoveryFx)fields.FindProperty("_heroFx").objectReferenceValue;
+            Assert.That(fx, Is.Not.Null, "The hero's sleep overlay is authored.");
+            var glyphs = new SerializedObject(fx).FindProperty("_zs");
+            Assert.That(glyphs.arraySize, Is.EqualTo(3));
+            for (int i = 0; i < glyphs.arraySize; i++)
+            {
+                var glyph = (Text)glyphs.GetArrayElementAtIndex(i).objectReferenceValue;
+                Assert.That(glyph, Is.Not.Null);
+                Assert.That(glyph.transform.parent, Is.SameAs(zzz.transform), "Each Z rises from the head anchor.");
+                Assert.That(glyph.text.ToUpperInvariant(), Is.EqualTo("Z"));
+                Assert.That(glyph.raycastTarget, Is.False);
+            }
+            Assert.That(zzz.text, Is.Empty, "The anchor's single-line glyphs retire in favour of the staggered Z's.");
         }
 
         [Test] public void HomeAndRestCardHaveFramingBoundsForEveryBackFacingForm()
