@@ -3075,6 +3075,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-main-4
     - dawnspire-sanctuary-main-5
     Optional: 0
+    Retired: 0
   - Id: dawnspire-sanctuary-travelers-petition
     MapId: dawnspire-sanctuary
     Title: The Petition at the Gate
@@ -3085,6 +3086,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-travelers-petition-mechanism
     - dawnspire-sanctuary-travelers-petition-resolution
     Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-mural-forgery
     MapId: dawnspire-sanctuary
     Title: Gold Paint Over an Empty Seat
@@ -3095,6 +3097,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-mural-forgery-mechanism
     - dawnspire-sanctuary-mural-forgery-resolution
     Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-aqueduct-garden
     MapId: dawnspire-sanctuary
     Title: Water for the Outer Beds
@@ -3105,6 +3108,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-aqueduct-garden-mechanism
     - dawnspire-sanctuary-aqueduct-garden-resolution
     Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-shadow-archive
     MapId: dawnspire-sanctuary
     Title: A Letter to the Hollow
@@ -3115,6 +3119,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-shadow-archive-mechanism
     - dawnspire-sanctuary-shadow-archive-resolution
     Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-hearing-keeper
     MapId: dawnspire-sanctuary
     Title: The Keeper Who Listened
@@ -3125,6 +3130,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-hearing-keeper-mechanism
     - dawnspire-sanctuary-hearing-keeper-resolution
     Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-legendary-investigation
     MapId: dawnspire-sanctuary
     Title: The Hidden Guardian of Dawnspire Sanctuary
@@ -3135,6 +3141,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-legendary-invitation
     - dawnspire-sanctuary-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: dawnspire-sanctuary-act-founders-gate
     MapId: dawnspire-sanctuary
     Title: 'Act I: The Founders'' Unbarred Gate'
@@ -3160,6 +3167,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-founders-gate-extension-6
     - dawnspire-sanctuary-act-founders-gate-conclusion
     Optional: 0
+    Retired: 0
   - Id: dawnspire-sanctuary-act-public-water
     MapId: dawnspire-sanctuary
     Title: 'Act II: The Aqueduct''s Hidden Branch'
@@ -3185,6 +3193,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-public-water-extension-6
     - dawnspire-sanctuary-act-public-water-conclusion
     Optional: 0
+    Retired: 0
   - Id: dawnspire-sanctuary-act-open-council
     MapId: dawnspire-sanctuary
     Title: 'Act III: The Hearing Beneath the Mural'
@@ -3210,6 +3219,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-open-council-extension-6
     - dawnspire-sanctuary-act-open-council-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: dawnspire-sanctuary-champion
     MapId: dawnspire-sanctuary

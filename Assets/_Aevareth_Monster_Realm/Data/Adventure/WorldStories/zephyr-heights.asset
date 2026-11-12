@@ -2562,6 +2562,7 @@ MonoBehaviour:
     - zephyr-heights-main-4
     - zephyr-heights-main-5
     Optional: 0
+    Retired: 0
   - Id: zephyr-heights-courier-testimony
     MapId: zephyr-heights
     Title: Letters Across the Cloud Sea
@@ -2572,6 +2573,7 @@ MonoBehaviour:
     - zephyr-heights-courier-testimony-mechanism
     - zephyr-heights-courier-testimony-resolution
     Optional: 1
+    Retired: 1
   - Id: zephyr-heights-bell-history
     MapId: zephyr-heights
     Title: The Unstruck Bell
@@ -2582,6 +2584,7 @@ MonoBehaviour:
     - zephyr-heights-bell-history-mechanism
     - zephyr-heights-bell-history-resolution
     Optional: 1
+    Retired: 1
   - Id: zephyr-heights-lower-gardens
     MapId: zephyr-heights
     Title: A Path for Grounded Wings
@@ -2592,6 +2595,7 @@ MonoBehaviour:
     - zephyr-heights-lower-gardens-mechanism
     - zephyr-heights-lower-gardens-resolution
     Optional: 1
+    Retired: 1
   - Id: zephyr-heights-wind-sails
     MapId: zephyr-heights
     Title: Sails Without a Race
@@ -2602,6 +2606,7 @@ MonoBehaviour:
     - zephyr-heights-wind-sails-mechanism
     - zephyr-heights-wind-sails-resolution
     Optional: 1
+    Retired: 1
   - Id: zephyr-heights-legendary-investigation
     MapId: zephyr-heights
     Title: The Hidden Guardian of Zephyr Heights
@@ -2612,6 +2617,7 @@ MonoBehaviour:
     - zephyr-heights-legendary-invitation
     - zephyr-heights-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: zephyr-heights-act-anchor-rights
     MapId: zephyr-heights
     Title: 'Act I: The Pilgrims'' Anchor Court'
@@ -2633,6 +2639,7 @@ MonoBehaviour:
     - zephyr-heights-act-anchor-rights-extension-3
     - zephyr-heights-act-anchor-rights-conclusion
     Optional: 0
+    Retired: 0
   - Id: zephyr-heights-act-weather-record
     MapId: zephyr-heights
     Title: 'Act II: The Bellwright''s False Calm'
@@ -2655,6 +2662,7 @@ MonoBehaviour:
     - zephyr-heights-act-weather-record-extension-3
     - zephyr-heights-act-weather-record-conclusion
     Optional: 0
+    Retired: 0
   - Id: zephyr-heights-act-garden-access
     MapId: zephyr-heights
     Title: 'Act III: The Monastery''s Lower Door'
@@ -2677,6 +2685,7 @@ MonoBehaviour:
     - zephyr-heights-act-garden-access-extension-3
     - zephyr-heights-act-garden-access-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: zephyr-heights-champion
     MapId: zephyr-heights

@@ -3696,6 +3696,7 @@ MonoBehaviour:
     - astral-reverie-main-4
     - astral-reverie-main-5
     Optional: 0
+    Retired: 0
   - Id: astral-reverie-keepers-history
     MapId: astral-reverie
     Title: The Vows and Their Witnesses
@@ -3706,6 +3707,7 @@ MonoBehaviour:
     - astral-reverie-keepers-history-mechanism
     - astral-reverie-keepers-history-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-companion-memory
     MapId: astral-reverie
     Title: The Companion Outside the Dream
@@ -3716,6 +3718,7 @@ MonoBehaviour:
     - astral-reverie-companion-memory-mechanism
     - astral-reverie-companion-memory-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-contradictory-archive
     MapId: astral-reverie
     Title: Two True Accounts
@@ -3727,6 +3730,7 @@ MonoBehaviour:
     - astral-reverie-contradictory-archive-mechanism
     - astral-reverie-contradictory-archive-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-dream-sequence
     MapId: astral-reverie
     Title: Rooms That Remember Forward
@@ -3738,6 +3742,7 @@ MonoBehaviour:
     - astral-reverie-dream-sequence-mechanism
     - astral-reverie-dream-sequence-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-unwritten-letter
     MapId: astral-reverie
     Title: The Letter Selene Never Sent
@@ -3748,6 +3753,7 @@ MonoBehaviour:
     - astral-reverie-unwritten-letter-mechanism
     - astral-reverie-unwritten-letter-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-star-cartographer
     MapId: astral-reverie
     Title: The Star Missing from the Chart
@@ -3758,6 +3764,7 @@ MonoBehaviour:
     - astral-reverie-star-cartographer-mechanism
     - astral-reverie-star-cartographer-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-assembly-seat
     MapId: astral-reverie
     Title: The Eleventh Seat
@@ -3769,6 +3776,7 @@ MonoBehaviour:
     - astral-reverie-assembly-seat-mechanism
     - astral-reverie-assembly-seat-resolution
     Optional: 1
+    Retired: 1
   - Id: astral-reverie-legendary-investigation
     MapId: astral-reverie
     Title: The Hidden Guardian of Astral Reverie
@@ -3779,6 +3787,7 @@ MonoBehaviour:
     - astral-reverie-legendary-invitation
     - astral-reverie-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: astral-reverie-act-vow-provenance
     MapId: astral-reverie
     Title: 'Act I: The Observatory''s Perfect Account'
@@ -3807,6 +3816,7 @@ MonoBehaviour:
     - astral-reverie-act-vow-provenance-extension-9
     - astral-reverie-act-vow-provenance-conclusion
     Optional: 0
+    Retired: 0
   - Id: astral-reverie-act-memory-refuge
     MapId: astral-reverie
     Title: 'Act II: The Companion''s Unchosen Room'
@@ -3835,6 +3845,7 @@ MonoBehaviour:
     - astral-reverie-act-memory-refuge-extension-9
     - astral-reverie-act-memory-refuge-conclusion
     Optional: 0
+    Retired: 0
   - Id: astral-reverie-act-assembly-neighbor
     MapId: astral-reverie
     Title: 'Act III: The Assembly''s Open Seat'
@@ -3863,6 +3874,7 @@ MonoBehaviour:
     - astral-reverie-act-assembly-neighbor-extension-9
     - astral-reverie-act-assembly-neighbor-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: astral-reverie-champion
     MapId: astral-reverie

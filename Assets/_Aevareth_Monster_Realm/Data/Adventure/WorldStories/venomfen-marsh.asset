@@ -3440,6 +3440,7 @@ MonoBehaviour:
     - venomfen-marsh-main-4
     - venomfen-marsh-main-5
     Optional: 0
+    Retired: 0
   - Id: venomfen-marsh-apothecary-case
     MapId: venomfen-marsh
     Title: The Accused Apothecary
@@ -3450,6 +3451,7 @@ MonoBehaviour:
     - venomfen-marsh-apothecary-case-mechanism
     - venomfen-marsh-apothecary-case-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-medicine-caravan
     MapId: venomfen-marsh
     Title: The Caravan's Bitter Cargo
@@ -3460,6 +3462,7 @@ MonoBehaviour:
     - venomfen-marsh-medicine-caravan-mechanism
     - venomfen-marsh-medicine-caravan-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-fungal-partners
     MapId: venomfen-marsh
     Title: The Root and the Glowcap
@@ -3470,6 +3473,7 @@ MonoBehaviour:
     - venomfen-marsh-fungal-partners-mechanism
     - venomfen-marsh-fungal-partners-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-research-station
     MapId: venomfen-marsh
     Title: The Closed Research Ledger
@@ -3480,6 +3484,7 @@ MonoBehaviour:
     - venomfen-marsh-research-station-mechanism
     - venomfen-marsh-research-station-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-apex-evidence
     MapId: venomfen-marsh
     Title: The Hunter's Empty Net
@@ -3490,6 +3495,7 @@ MonoBehaviour:
     - venomfen-marsh-apex-evidence-mechanism
     - venomfen-marsh-apex-evidence-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-reed-village
     MapId: venomfen-marsh
     Title: The Village Above the Water
@@ -3501,6 +3507,7 @@ MonoBehaviour:
     - venomfen-marsh-reed-village-mechanism
     - venomfen-marsh-reed-village-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-legendary-investigation
     MapId: venomfen-marsh
     Title: The Hidden Guardian of Venomfen Marsh
@@ -3511,6 +3518,7 @@ MonoBehaviour:
     - venomfen-marsh-legendary-invitation
     - venomfen-marsh-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: venomfen-marsh-act-clinic-samples
     MapId: venomfen-marsh
     Title: 'Act I: The Clinic''s Broken Chain'
@@ -3538,6 +3546,7 @@ MonoBehaviour:
     - venomfen-marsh-act-clinic-samples-extension-8
     - venomfen-marsh-act-clinic-samples-conclusion
     Optional: 0
+    Retired: 0
   - Id: venomfen-marsh-act-research-drain
     MapId: venomfen-marsh
     Title: 'Act II: The Research Channel''s Return'
@@ -3565,6 +3574,7 @@ MonoBehaviour:
     - venomfen-marsh-act-research-drain-extension-8
     - venomfen-marsh-act-research-drain-conclusion
     Optional: 0
+    Retired: 0
   - Id: venomfen-marsh-act-spore-foundation
     MapId: venomfen-marsh
     Title: 'Act III: The Village That Bends'
@@ -3592,6 +3602,7 @@ MonoBehaviour:
     - venomfen-marsh-act-spore-foundation-extension-8
     - venomfen-marsh-act-spore-foundation-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: venomfen-marsh-champion
     MapId: venomfen-marsh

@@ -2924,6 +2924,7 @@ MonoBehaviour:
     - frostveil-expanse-main-4
     - frostveil-expanse-main-5
     Optional: 0
+    Retired: 0
   - Id: frostveil-expanse-lost-expedition
     MapId: frostveil-expanse
     Title: The Last Expedition Note
@@ -2935,6 +2936,7 @@ MonoBehaviour:
     - frostveil-expanse-lost-expedition-mechanism
     - frostveil-expanse-lost-expedition-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-food-route
     MapId: frostveil-expanse
     Title: The Shared Winter Table
@@ -2945,6 +2947,7 @@ MonoBehaviour:
     - frostveil-expanse-food-route-mechanism
     - frostveil-expanse-food-route-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-aurora-cipher
     MapId: frostveil-expanse
     Title: The Aurora in the Margins
@@ -2955,6 +2958,7 @@ MonoBehaviour:
     - frostveil-expanse-aurora-cipher-mechanism
     - frostveil-expanse-aurora-cipher-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-migration-refuge
     MapId: frostveil-expanse
     Title: Tracks Across Thin Ice
@@ -2965,6 +2969,7 @@ MonoBehaviour:
     - frostveil-expanse-migration-refuge-mechanism
     - frostveil-expanse-migration-refuge-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-frozen-song
     MapId: frostveil-expanse
     Title: The Song Under the Lake
@@ -2975,6 +2980,7 @@ MonoBehaviour:
     - frostveil-expanse-frozen-song-mechanism
     - frostveil-expanse-frozen-song-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-legendary-investigation
     MapId: frostveil-expanse
     Title: The Hidden Guardian of Frostveil Expanse
@@ -2985,6 +2991,7 @@ MonoBehaviour:
     - frostveil-expanse-legendary-invitation
     - frostveil-expanse-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: frostveil-expanse-act-shelter-line
     MapId: frostveil-expanse
     Title: 'Act I: The Shelter with No Space'
@@ -3008,6 +3015,7 @@ MonoBehaviour:
     - frostveil-expanse-act-shelter-line-extension-5
     - frostveil-expanse-act-shelter-line-conclusion
     Optional: 0
+    Retired: 0
   - Id: frostveil-expanse-act-fjord-crossing
     MapId: frostveil-expanse
     Title: 'Act II: The Fjord''s Quiet Weight'
@@ -3032,6 +3040,7 @@ MonoBehaviour:
     - frostveil-expanse-act-fjord-crossing-extension-5
     - frostveil-expanse-act-fjord-crossing-conclusion
     Optional: 0
+    Retired: 0
   - Id: frostveil-expanse-act-glacier-exit
     MapId: frostveil-expanse
     Title: 'Act III: The Glacier''s Returning Light'
@@ -3056,6 +3065,7 @@ MonoBehaviour:
     - frostveil-expanse-act-glacier-exit-extension-5
     - frostveil-expanse-act-glacier-exit-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: frostveil-expanse-champion
     MapId: frostveil-expanse

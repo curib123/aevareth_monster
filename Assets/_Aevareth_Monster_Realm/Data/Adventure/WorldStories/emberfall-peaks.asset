@@ -2338,6 +2338,7 @@ MonoBehaviour:
     - emberfall-peaks-main-4
     - emberfall-peaks-main-5
     Optional: 0
+    Retired: 0
   - Id: emberfall-peaks-kiln-crew
     MapId: emberfall-peaks
     Title: Footprints in the Warm Ash
@@ -2348,6 +2349,7 @@ MonoBehaviour:
     - emberfall-peaks-kiln-crew-mechanism
     - emberfall-peaks-kiln-crew-resolution
     Optional: 1
+    Retired: 1
   - Id: emberfall-peaks-shared-furnace
     MapId: emberfall-peaks
     Title: The Furnace with Two Doors
@@ -2358,6 +2360,7 @@ MonoBehaviour:
     - emberfall-peaks-shared-furnace-mechanism
     - emberfall-peaks-shared-furnace-resolution
     Optional: 1
+    Retired: 1
   - Id: emberfall-peaks-ash-relic
     MapId: emberfall-peaks
     Title: The Clay That Carries Fire
@@ -2368,6 +2371,7 @@ MonoBehaviour:
     - emberfall-peaks-ash-relic-mechanism
     - emberfall-peaks-ash-relic-resolution
     Optional: 1
+    Retired: 1
   - Id: emberfall-peaks-legendary-investigation
     MapId: emberfall-peaks
     Title: The Hidden Guardian of Emberfall Peaks
@@ -2378,6 +2382,7 @@ MonoBehaviour:
     - emberfall-peaks-legendary-invitation
     - emberfall-peaks-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: emberfall-peaks-act-mine-breath
     MapId: emberfall-peaks
     Title: 'Act I: The Mine That Must Breathe'
@@ -2399,6 +2404,7 @@ MonoBehaviour:
     - emberfall-peaks-act-mine-breath-extension-2
     - emberfall-peaks-act-mine-breath-conclusion
     Optional: 0
+    Retired: 0
   - Id: emberfall-peaks-act-nursery-cradle
     MapId: emberfall-peaks
     Title: 'Act II: The Ashflower Cradle'
@@ -2419,6 +2425,7 @@ MonoBehaviour:
     - emberfall-peaks-act-nursery-cradle-extension-2
     - emberfall-peaks-act-nursery-cradle-conclusion
     Optional: 0
+    Retired: 0
   - Id: emberfall-peaks-act-public-flue
     MapId: emberfall-peaks
     Title: 'Act III: The Caldera''s Public Flue'
@@ -2439,6 +2446,7 @@ MonoBehaviour:
     - emberfall-peaks-act-public-flue-extension-2
     - emberfall-peaks-act-public-flue-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: emberfall-peaks-champion
     MapId: emberfall-peaks

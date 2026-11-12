@@ -2075,6 +2075,7 @@ MonoBehaviour:
     - verdant-reach-main-4
     - verdant-reach-main-5
     Optional: 0
+    Retired: 0
   - Id: verdant-reach-lost-cartographer
     MapId: verdant-reach
     Title: The Map Beneath the Moss
@@ -2086,6 +2087,7 @@ MonoBehaviour:
     - verdant-reach-lost-cartographer-mechanism
     - verdant-reach-lost-cartographer-resolution
     Optional: 1
+    Retired: 1
   - Id: verdant-reach-grove-boundary
     MapId: verdant-reach
     Title: A Line Through the Grove
@@ -2096,6 +2098,7 @@ MonoBehaviour:
     - verdant-reach-grove-boundary-mechanism
     - verdant-reach-grove-boundary-resolution
     Optional: 1
+    Retired: 1
   - Id: verdant-reach-legendary-investigation
     MapId: verdant-reach
     Title: The Hidden Guardian of Verdant Reach
@@ -2106,6 +2109,7 @@ MonoBehaviour:
     - verdant-reach-legendary-invitation
     - verdant-reach-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: verdant-reach-act-ranger-network
     MapId: verdant-reach
     Title: 'Act I: The Rangers'' Broken Circle'
@@ -2125,6 +2129,7 @@ MonoBehaviour:
     - verdant-reach-act-ranger-network-balance
     - verdant-reach-act-ranger-network-conclusion
     Optional: 0
+    Retired: 0
   - Id: verdant-reach-act-willow-refuge
     MapId: verdant-reach
     Title: 'Act II: The Willow Refuge Hearing'
@@ -2143,6 +2148,7 @@ MonoBehaviour:
     - verdant-reach-act-willow-refuge-balance
     - verdant-reach-act-willow-refuge-conclusion
     Optional: 0
+    Retired: 0
   - Id: verdant-reach-act-hollow-witness
     MapId: verdant-reach
     Title: 'Act III: The Hollow Heart''s Witness'
@@ -2162,6 +2168,7 @@ MonoBehaviour:
     - verdant-reach-act-hollow-witness-balance
     - verdant-reach-act-hollow-witness-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: verdant-reach-champion
     MapId: verdant-reach

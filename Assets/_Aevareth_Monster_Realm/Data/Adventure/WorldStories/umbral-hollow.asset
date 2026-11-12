@@ -3291,6 +3291,7 @@ MonoBehaviour:
     - umbral-hollow-main-4
     - umbral-hollow-main-5
     Optional: 0
+    Retired: 0
   - Id: umbral-hollow-watchkeepers-name
     MapId: umbral-hollow
     Title: The Watchkeeper Without a Name
@@ -3301,6 +3302,7 @@ MonoBehaviour:
     - umbral-hollow-watchkeepers-name-mechanism
     - umbral-hollow-watchkeepers-name-resolution
     Optional: 1
+    Retired: 1
   - Id: umbral-hollow-village-fear
     MapId: umbral-hollow
     Title: The Creature at the Threshold
@@ -3311,6 +3313,7 @@ MonoBehaviour:
     - umbral-hollow-village-fear-mechanism
     - umbral-hollow-village-fear-resolution
     Optional: 1
+    Retired: 1
   - Id: umbral-hollow-lost-choir
     MapId: umbral-hollow
     Title: A Rest Between the Notes
@@ -3321,6 +3324,7 @@ MonoBehaviour:
     - umbral-hollow-lost-choir-mechanism
     - umbral-hollow-lost-choir-resolution
     Optional: 1
+    Retired: 1
   - Id: umbral-hollow-buried-refuge
     MapId: umbral-hollow
     Title: The Door Behind the Reliquary
@@ -3331,6 +3335,7 @@ MonoBehaviour:
     - umbral-hollow-buried-refuge-mechanism
     - umbral-hollow-buried-refuge-resolution
     Optional: 1
+    Retired: 1
   - Id: umbral-hollow-patient-relic
     MapId: umbral-hollow
     Title: The Lantern That Keeps a Place
@@ -3341,6 +3346,7 @@ MonoBehaviour:
     - umbral-hollow-patient-relic-mechanism
     - umbral-hollow-patient-relic-resolution
     Optional: 1
+    Retired: 1
   - Id: umbral-hollow-false-register
     MapId: umbral-hollow
     Title: The Register's Missing Ink
@@ -3351,6 +3357,7 @@ MonoBehaviour:
     - umbral-hollow-false-register-mechanism
     - umbral-hollow-false-register-resolution
     Optional: 1
+    Retired: 1
   - Id: umbral-hollow-legendary-investigation
     MapId: umbral-hollow
     Title: The Hidden Guardian of Umbral Hollow
@@ -3361,6 +3368,7 @@ MonoBehaviour:
     - umbral-hollow-legendary-invitation
     - umbral-hollow-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: umbral-hollow-act-civilian-names
     MapId: umbral-hollow
     Title: 'Act I: The Civilian Register'
@@ -3386,6 +3394,7 @@ MonoBehaviour:
     - umbral-hollow-act-civilian-names-extension-7
     - umbral-hollow-act-civilian-names-conclusion
     Optional: 0
+    Retired: 0
   - Id: umbral-hollow-act-answering-choir
     MapId: umbral-hollow
     Title: 'Act II: The Choir''s Unfinished Measure'
@@ -3411,6 +3420,7 @@ MonoBehaviour:
     - umbral-hollow-act-answering-choir-extension-7
     - umbral-hollow-act-answering-choir-conclusion
     Optional: 0
+    Retired: 0
   - Id: umbral-hollow-act-refuge-exit
     MapId: umbral-hollow
     Title: 'Act III: The Door Behind the Crown'
@@ -3436,6 +3446,7 @@ MonoBehaviour:
     - umbral-hollow-act-refuge-exit-extension-7
     - umbral-hollow-act-refuge-exit-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: umbral-hollow-champion
     MapId: umbral-hollow

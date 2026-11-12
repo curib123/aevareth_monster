@@ -2215,6 +2215,7 @@ MonoBehaviour:
     - tideglass-coast-main-4
     - tideglass-coast-main-5
     Optional: 0
+    Retired: 0
   - Id: tideglass-coast-diver-salvage
     MapId: tideglass-coast
     Title: The Diver's Unclaimed Bell
@@ -2225,6 +2226,7 @@ MonoBehaviour:
     - tideglass-coast-diver-salvage-mechanism
     - tideglass-coast-diver-salvage-resolution
     Optional: 1
+    Retired: 1
   - Id: tideglass-coast-lens-keeper
     MapId: tideglass-coast
     Title: The Lens That Faces Home
@@ -2235,6 +2237,7 @@ MonoBehaviour:
     - tideglass-coast-lens-keeper-mechanism
     - tideglass-coast-lens-keeper-resolution
     Optional: 1
+    Retired: 1
   - Id: tideglass-coast-convoy-current
     MapId: tideglass-coast
     Title: The Quiet Current
@@ -2245,6 +2248,7 @@ MonoBehaviour:
     - tideglass-coast-convoy-current-mechanism
     - tideglass-coast-convoy-current-resolution
     Optional: 1
+    Retired: 1
   - Id: tideglass-coast-legendary-investigation
     MapId: tideglass-coast
     Title: The Hidden Guardian of Tideglass Coast
@@ -2255,6 +2259,7 @@ MonoBehaviour:
     - tideglass-coast-legendary-invitation
     - tideglass-coast-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: tideglass-coast-act-harbor-ledger
     MapId: tideglass-coast
     Title: 'Act I: The Harbor''s Two Ledgers'
@@ -2274,6 +2279,7 @@ MonoBehaviour:
     - tideglass-coast-act-harbor-ledger-extension-1
     - tideglass-coast-act-harbor-ledger-conclusion
     Optional: 0
+    Retired: 0
   - Id: tideglass-coast-act-reef-air
     MapId: tideglass-coast
     Title: 'Act II: The Reef''s Breathing Stair'
@@ -2294,6 +2300,7 @@ MonoBehaviour:
     - tideglass-coast-act-reef-air-extension-1
     - tideglass-coast-act-reef-air-conclusion
     Optional: 0
+    Retired: 0
   - Id: tideglass-coast-act-wreck-voices
     MapId: tideglass-coast
     Title: 'Act III: The Wreck''s Unheard Crew'
@@ -2313,6 +2320,7 @@ MonoBehaviour:
     - tideglass-coast-act-wreck-voices-extension-1
     - tideglass-coast-act-wreck-voices-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: tideglass-coast-champion
     MapId: tideglass-coast

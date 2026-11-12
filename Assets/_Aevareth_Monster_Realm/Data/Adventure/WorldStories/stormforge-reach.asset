@@ -2706,6 +2706,7 @@ MonoBehaviour:
     - stormforge-reach-main-4
     - stormforge-reach-main-5
     Optional: 0
+    Retired: 0
   - Id: stormforge-reach-power-theft
     MapId: stormforge-reach
     Title: The Missing Light
@@ -2716,6 +2717,7 @@ MonoBehaviour:
     - stormforge-reach-power-theft-mechanism
     - stormforge-reach-power-theft-resolution
     Optional: 1
+    Retired: 1
   - Id: stormforge-reach-automaton-name
     MapId: stormforge-reach
     Title: A Name Beyond the Serial
@@ -2727,6 +2729,7 @@ MonoBehaviour:
     - stormforge-reach-automaton-name-mechanism
     - stormforge-reach-automaton-name-resolution
     Optional: 1
+    Retired: 1
   - Id: stormforge-reach-storm-observatory
     MapId: stormforge-reach
     Title: The Grounded Observatory
@@ -2737,6 +2740,7 @@ MonoBehaviour:
     - stormforge-reach-storm-observatory-mechanism
     - stormforge-reach-storm-observatory-resolution
     Optional: 1
+    Retired: 1
   - Id: stormforge-reach-underforge
     MapId: stormforge-reach
     Title: The Door Below the Tram
@@ -2747,6 +2751,7 @@ MonoBehaviour:
     - stormforge-reach-underforge-mechanism
     - stormforge-reach-underforge-resolution
     Optional: 1
+    Retired: 1
   - Id: stormforge-reach-legendary-investigation
     MapId: stormforge-reach
     Title: The Hidden Guardian of Stormforge Reach
@@ -2757,6 +2762,7 @@ MonoBehaviour:
     - stormforge-reach-legendary-invitation
     - stormforge-reach-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: stormforge-reach-act-commons-return
     MapId: stormforge-reach
     Title: 'Act I: The Commons'' Missing Return'
@@ -2780,6 +2786,7 @@ MonoBehaviour:
     - stormforge-reach-act-commons-return-extension-4
     - stormforge-reach-act-commons-return-conclusion
     Optional: 0
+    Retired: 0
   - Id: stormforge-reach-act-tram-priority
     MapId: stormforge-reach
     Title: 'Act II: The Workers'' Stalled Tram'
@@ -2803,6 +2810,7 @@ MonoBehaviour:
     - stormforge-reach-act-tram-priority-extension-4
     - stormforge-reach-act-tram-priority-conclusion
     Optional: 0
+    Retired: 0
   - Id: stormforge-reach-act-machine-testimony
     MapId: stormforge-reach
     Title: 'Act III: The Witness in the Workshop'
@@ -2826,6 +2834,7 @@ MonoBehaviour:
     - stormforge-reach-act-machine-testimony-extension-4
     - stormforge-reach-act-machine-testimony-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: stormforge-reach-champion
     MapId: stormforge-reach
