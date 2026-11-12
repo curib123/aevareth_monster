@@ -27,6 +27,30 @@ namespace Aevareth.UI
         public string CurrentCueId => _target >= 0 ? _voiceIds[_target] : "";
         public int VoiceCount => 2;
 
+        public const float ImpactDuckAttack = .04f, ImpactDuckHold = .12f, ImpactDuckRelease = .32f;
+        private static double _impactAt = double.NegativeInfinity;
+        private static float _impactGain = 1f;
+        /// <summary>Real time of the latest skill-impact duck.</summary>
+        public static double LastImpactDuckAt => _impactAt;
+
+        /// <summary>A damaging skill impact briefly lowers the music so the hit reads clearly, then restores it.
+        /// Presentation only: it multiplies the music level for under half a second and changes nothing else.</summary>
+        public static void DuckForImpact(float gain)
+        {
+            _impactAt = Time.realtimeSinceStartupAsDouble;
+            _impactGain = Mathf.Clamp(gain, .4f, 1f);
+        }
+
+        /// <summary>Music gain `elapsed` seconds after an impact: a quick dip to `gain`, a short hold, a smooth return.</summary>
+        public static float ImpactDuck(double elapsed, float gain)
+        {
+            if (elapsed < 0 || elapsed >= ImpactDuckAttack + ImpactDuckHold + ImpactDuckRelease) return 1f;
+            float depth = elapsed < ImpactDuckAttack ? Mathf.SmoothStep(0f, 1f, (float)elapsed / ImpactDuckAttack) :
+                elapsed < ImpactDuckAttack + ImpactDuckHold ? 1f :
+                1f - Mathf.SmoothStep(0f, 1f, (float)(elapsed - ImpactDuckAttack - ImpactDuckHold) / ImpactDuckRelease);
+            return Mathf.Lerp(1f, Mathf.Clamp(gain, .4f, 1f), depth);
+        }
+
         private void Awake()
         {
             _catalog = GameMusicCatalog.Load();
@@ -245,8 +269,9 @@ namespace Aevareth.UI
         }
         private void ApplyVolumes()
         {
+            float impact = ImpactDuck(Time.realtimeSinceStartupAsDouble - _impactAt, _impactGain);
             for (int i = 0; i < 2; i++)
-                if (_voices[i] != null) _voices[i].volume = _muted ? 0f : _volume * _duck * _weights[i] * _gains[i];
+                if (_voices[i] != null) _voices[i].volume = _muted ? 0f : _volume * _duck * impact * _weights[i] * _gains[i];
         }
         private void OnApplicationPause(bool paused) { _paused = paused; ApplySuspension(); }
         private void OnApplicationFocus(bool focused) { _focusLost = !focused; ApplySuspension(); }
