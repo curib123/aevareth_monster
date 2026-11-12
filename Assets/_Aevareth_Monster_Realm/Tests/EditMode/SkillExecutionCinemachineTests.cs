@@ -76,10 +76,10 @@ namespace Aevareth.Tests.EditMode
                 {
                     var mix=BattleSoundMix.Sample(skill,phase,false);
                     Assert.That(mix.x,Is.InRange(.82f,1.13f),id+" pitch");
-                    Assert.That(mix.y,Is.InRange(.2f,.76f),id+" volume");
+                    Assert.That(mix.y,Is.InRange(.2f,.95f),id+" volume");
                 }
                 var critical=BattleSoundMix.Sample(skill,2,true);
-                Assert.That(critical.y,Is.LessThanOrEqualTo(.76f));
+                Assert.That(critical.y,Is.LessThanOrEqualTo(.95f));
             }
         }
 

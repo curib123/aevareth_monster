@@ -18,11 +18,11 @@ namespace Aevareth.Tests.EditMode
                 for(int phase=0;phase<4;phase++)
                 {
                     var mix=(Vector2)sample.Invoke(null,new object[]{skill,phase,false});
-                    Assert.That(mix.x,Is.InRange(.8f,1.15f)); Assert.That(mix.y,Is.InRange(.2f,.8f));
+                    Assert.That(mix.x,Is.InRange(.8f,1.15f)); Assert.That(mix.y,Is.InRange(.2f,.95f));
                     if(phase==2 && skill.Kind!=SkillKind.Buff && skill.Kind!=SkillKind.Shield)
                     {
                         var critical=(Vector2)sample.Invoke(null,new object[]{skill,phase,true});
-                        Assert.That(critical.y,Is.GreaterThan(mix.y).And.LessThanOrEqualTo(.8f));
+                        Assert.That(critical.y,Is.GreaterThan(mix.y).And.LessThanOrEqualTo(.95f));
                     }
                 }
         }

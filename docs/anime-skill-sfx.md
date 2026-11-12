@@ -96,7 +96,7 @@ the theoretical marker time would separate the sound from the frame it belongs t
 
 * `BattleSoundMix` no longer changes playback pitch: it was 0.90–1.08, by role, element and
   phase. That offset existed to tell apart skills that shared generic clips. On the new cues it would
-  stretch baked beats by up to 10% and detune the tonal layers. All five phase gains (charge 0.36,
+  stretch baked beats by up to 10% and detune the tonal layers. All five phase gains (multiplied by 1.3, about +2.3 dB, so skills sit above the battle music; before that: charge 0.36,
   release 0.54, impact 0.67, block 0.46, recovery 0.24, with the support, behaviour and critical
   adjustments) are unchanged.
 * `BattleCinematicPlayer.ImpactHoldSeconds` and `CriticalImpactHoldSeconds` name the existing hold
