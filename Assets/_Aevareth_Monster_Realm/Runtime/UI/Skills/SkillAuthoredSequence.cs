@@ -197,6 +197,8 @@ namespace Aevareth.UI
                 rect.localRotation = Quaternion.Euler(0, 0, angle);
                 track.SampleColor(age, softFlash);
             }
+            // Glows copy the frame each original track has just shown, so they cannot run ahead or behind it.
+            SampleGlows(time, duration, reduced, softFlash);
             SampleParticles(Particles, from, to, projectile, time, duration, direction, reduced, softFlash, blocked);
             if (UseParticleImpacts)
             {
@@ -263,6 +265,7 @@ namespace Aevareth.UI
                 if (track.Image != null) track.Image.enabled = false;
                 track.RestoreColor();
             }
+            ResetGlows();
             ResetParticles(Particles);
             ResetParticles(ImpactParticles);
             if (ImpactGraph != null) ImpactGraph.ResetEffect();

@@ -194,12 +194,16 @@ namespace Aevareth.Editor
             _root = new GameObject("Independent Skill Preview", typeof(RectTransform), typeof(Canvas));
             _preview.AddSingleGO(_root);
             var canvas = _root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = camera;
+            // The same per-vertex channels as the battle cast canvas, so elemental glow layers preview as in battle.
+            canvas.additionalShaderChannels |= SkillShaderParticlePolishAuthoring.GlowChannels;
             var rect = (RectTransform)_root.transform; rect.sizeDelta = new Vector2(1080, 1920); rect.localScale = Vector3.one * .001f;
             _caster = Actor("Caster"); _receiver = Actor("Receiver");
             _instance = Instantiate(_prefab, rect, false);
             var effect = (RectTransform)_instance.transform;
             effect.anchorMin = Vector2.zero; effect.anchorMax = Vector2.one;
             effect.offsetMin = effect.offsetMax = Vector2.zero; effect.localScale = Vector3.one;
+            // The preview always shows the glow layers, whatever the Editor's own quality level.
+            if (_instance.AuthoredSequence != null) _instance.AuthoredSequence.GlowMinimumQuality = 0;
             _instance.BeginCast(1, false);
         }
 

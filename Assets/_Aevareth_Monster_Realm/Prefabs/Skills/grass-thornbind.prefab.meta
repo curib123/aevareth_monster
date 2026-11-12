@@ -5,6 +5,7 @@ labels:
 - aevareth-illustrated-accent-peak
 - aevareth-illustrated-skill-layers
 - aevareth-particle-skill-impacts
+- aevareth-shader-particle-polish
 PrefabImporter:
   externalObjects: {}
   userData: 
