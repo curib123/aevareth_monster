@@ -205,7 +205,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Rowan, Traveling Scholar
-    Portrait: {fileID: 21300000, guid: cc2e9faca5a02d843879277eb78e6751, type: 3}
+    Portrait: {fileID: 0}
     Dialogue: Every creature has a story. Weaken a wild companion before offering
       a capture orb. Trainers' partners already have a home.
     TrainerMonster: {fileID: 0}
@@ -677,7 +677,7 @@ MonoBehaviour:
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Neri, Local Villager
-    Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
+    Portrait: {fileID: 0}
     Dialogue: A good day to you and your companion! The view is lovely today. Take
       your time and enjoy the trail.
     TrainerMonster: {fileID: 0}

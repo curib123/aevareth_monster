@@ -21667,14 +21667,14 @@ MonoBehaviour:
   - Key: node/verdant-reach/traveler/base
     Lines:
     - Speaker: Rowan, Traveling Scholar
-      Portrait: {fileID: 21300000, guid: cc2e9faca5a02d843879277eb78e6751, type: 3}
+      Portrait: {fileID: 0}
       Expression: 
       Text: Every creature has a story. Weaken a wild companion before offering a
         capture orb. Trainers' partners already have a home.
   - Key: node/verdant-reach/villager/base
     Lines:
     - Speaker: Neri, Local Villager
-      Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
+      Portrait: {fileID: 0}
       Expression: 
       Text: A good day to you and your companion! The view is lovely today. Take
         your time and enjoy the trail.
@@ -21972,7 +21972,7 @@ MonoBehaviour:
     Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
     Expressions: []
   - Name: Neri, Local Villager
-    Portrait: {fileID: 21300000, guid: 36dfc1e25a18a5a43b1eb9f3d6d77b88, type: 3}
+    Portrait: {fileID: 0}
     Expressions: []
   - Name: Nightgate Sentinel
     Portrait: {fileID: 0}
@@ -21987,7 +21987,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Rowan, Traveling Scholar
-    Portrait: {fileID: 21300000, guid: cc2e9faca5a02d843879277eb78e6751, type: 3}
+    Portrait: {fileID: 0}
     Expressions: []
   - Name: Selene
     Portrait: {fileID: 0}
