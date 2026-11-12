@@ -140,8 +140,10 @@ namespace Aevareth.Adventure
                     SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
                 new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180),
                 new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct),
-                new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,200,SkillKind.Direct),
-                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,maxUses:5),
+                // Distinct roles (2026-11-12): Moonclaw Rend is Dark's lifesteal strike (180% + Drain) and Orbitfall Breaker
+                // the shield breaker (Shatter); both keep one gameplay hit, their uses and their presentation.
+                new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,180,SkillKind.Direct,behavior:SkillBehavior.Drain),
+                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,behavior:SkillBehavior.Shatter,maxUses:5),
                 new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,160)
             };
             All=Array.AsReadOnly(active);

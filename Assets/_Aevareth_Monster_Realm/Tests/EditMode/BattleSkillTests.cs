@@ -70,13 +70,15 @@ namespace Aevareth.Tests.EditMode
             var rend = BattleSkills.Find("dark-moonclaw-rend");
             Assert.That(rend.Element, Is.EqualTo(MapElement.Dark));
             Assert.That(rend.Kind, Is.EqualTo(SkillKind.Direct));
-            Assert.That(rend.PowerPercent, Is.EqualTo(200));
+            Assert.That(rend.PowerPercent, Is.EqualTo(180), "Dark's lifesteal strike (2026-11-12): 180% with Drain.");
+            Assert.That(rend.Behavior, Is.EqualTo(SkillBehavior.Drain));
             Assert.That(rend.MaxUses, Is.EqualTo(15));
             var orbit = BattleSkills.Find("psychic-orbitfall-breaker");
             Assert.That(orbit.Element, Is.EqualTo(MapElement.Psychic));
             Assert.That(orbit.Kind, Is.EqualTo(SkillKind.Direct));
             Assert.That(orbit.PowerPercent, Is.EqualTo(200));
             Assert.That(orbit.MaxUses, Is.EqualTo(5), "A skill may set its own cap; the other direct strikes keep 15.");
+            Assert.That(orbit.Behavior, Is.EqualTo(SkillBehavior.Shatter), "Its five uses buy a distinct role: breaking shields.");
             var ravens = BattleSkills.Find("dark-nightraven-volley");
             Assert.That(ravens.Element, Is.EqualTo(MapElement.Dark));
             Assert.That(ravens.Kind, Is.EqualTo(SkillKind.Ranged));

@@ -580,3 +580,22 @@ because persistent art is already capped at a compact 180 px baseline (`Thornbin
 their authored size. Opt-in capture evidence: `AdventureFlowTests.StatusScaleCapture` and `CastScaleCapture`
 (set `AEVARETH_SKILL_RUNTIME_CAPTURE_DIR`, run with graphics); `stillTolerance: 10f` turns off the strict
 stillness and bounds assertions that the slow batch Editor trips. Not checked on a device.
+
+## Distinct roles for Moonclaw Rend and Orbitfall Breaker, 2026-11-12
+
+An audit of the twelve production skills found two without a distinct purpose. Orbitfall Breaker was strictly dominated
+(200%, 5 uses, against three other 200% Direct strikes with 15 uses), and Moonclaw Rend duplicated those strikes exactly.
+Both keep their id, element, Direct movement, single gameplay hit, uses and presentation:
+
+| Skill | Before | Now | Role |
+| --- | --- | --- | --- |
+| Orbitfall Breaker | 200% Direct, 5 uses | 200% Direct, 5 uses, **Shatter** | Breaks a shield before its hit |
+| Moonclaw Rend | 200% Direct, 15 uses | **180%** Direct, 15 uses, **Drain** | Dark lifesteal: trades power for sustain |
+
+Both use existing, tested behaviours, so skill cards, descriptions and opponent tactics (Shatter against shields, Drain
+when low) already describe and use them. The other ten keep their values: they differ by kind, element, uses, piercing or
+status. Lightning Strike (180%, 25 uses) remains the strongest sustainable ranged attack; it is also Aquafin's tuned opener
+(`docs/starter-balance.md`), so changing it needs a playtest first.
+
+The modular effect engine, elemental conditions, combos, tiered opponent tactics and the 100-skill developer prototype
+catalog are documented in `docs/combat-effects-and-prototypes.md`. No production skill uses them yet.

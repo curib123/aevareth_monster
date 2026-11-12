@@ -25,7 +25,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.Element, Is.EqualTo(MapElement.Dark));
             Assert.That(skill.Kind, Is.EqualTo(SkillKind.Direct));
             Assert.That(skill.Type, Is.EqualTo(SkillType.Attack));
-            Assert.That(skill.PowerPercent, Is.EqualTo(200), "One damaging hit, the same strength as the other direct strikes.");
+            Assert.That(skill.PowerPercent, Is.EqualTo(180), "One damaging hit; Dark's lifesteal strike trades 20 points of power for Drain.");
+            Assert.That(skill.Behavior, Is.EqualTo(SkillBehavior.Drain));
             Assert.That(skill.MaxUses, Is.EqualTo(15));
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Status, Is.EqualTo(StatusKind.None), "No status: the claw flurry is visual and resolves as one hit.");
