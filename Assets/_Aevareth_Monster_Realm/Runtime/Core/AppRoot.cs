@@ -18,7 +18,16 @@ namespace Aevareth.Core
         public JourneyProfile SavedProfile=>_savedProfile;
 
         public JourneyProfile Profile => _profile;
-        public WorldSession World => _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath));
+        public WorldSession World
+        {
+            get
+            {
+                var world = _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath));
+                // The world's single first-capture guarantee exists only while the saved journey still owes that lesson.
+                world.TutorialCaptureOffered = _savedProfile.ShouldOfferLesson(TutorialLesson.Capture);
+                return world;
+            }
+        }
         public bool HasCompleteProfile => _savedProfile.IsComplete &&
             _profile.CharacterId == _savedProfile.CharacterId && _profile.StarterId == _savedProfile.StarterId &&
             _profile.CharacterName == _savedProfile.CharacterName && _profile.CharacterAge == _savedProfile.CharacterAge;
@@ -89,6 +98,11 @@ namespace Aevareth.Core
         public bool AdvanceHomeTutorial(int expectedStep)=>TrySaveProfile(_profile.AdvanceHomeTutorial(expectedStep));
         public bool CompleteHomeTutorial(int finalStep)=>TrySaveProfile(_profile.CompleteHomeTutorial(finalStep));
         public bool SkipHomeTutorial()=>TrySaveProfile(_profile.SkipHomeTutorial());
+        /// <summary>Battle, capture and item lessons commit through the same journey profile transaction.</summary>
+        public bool AdvanceLesson(TutorialLesson lesson,int expectedStep)=>TrySaveProfile(_profile.AdvanceLesson(lesson,expectedStep));
+        public bool CompleteLesson(TutorialLesson lesson,int finalStep)=>TrySaveProfile(_profile.CompleteLesson(lesson,finalStep));
+        public bool SkipLesson(TutorialLesson lesson)=>TrySaveProfile(_profile.SkipLesson(lesson));
+        public bool MarkItemTutorialSeen(int lesson)=>TrySaveProfile(_profile.MarkItemTutorialSeen(lesson));
         private bool TrySaveProfile(JourneyProfile profile)
         {
             if(!string.IsNullOrEmpty(ProfileLoadError))return false;

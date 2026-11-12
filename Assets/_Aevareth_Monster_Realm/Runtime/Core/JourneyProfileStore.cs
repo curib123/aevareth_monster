@@ -20,6 +20,13 @@ namespace Aevareth.Core
             public int tutorialPage;
             public int homeTutorialStatus;
             public int homeTutorialStep;
+            // Version 5: battle, capture and item lessons.
+            public int battleTutorialStatus;
+            public int battleTutorialStep;
+            public int captureTutorialStatus;
+            public int captureTutorialStep;
+            public bool itemTutorialsOffered;
+            public int itemTutorialsSeen;
         }
 
         public string FilePath { get; }
@@ -62,7 +69,17 @@ namespace Aevareth.Core
                 var onboarding=(JourneyOnboardingStage)data.onboardingStage;
                 // Version 3 predates the Home tutorial: established journeys keep it as an optional replay only.
                 var home=data.version<4?(onboarding==JourneyOnboardingStage.Complete?HomeTutorialStatus.NotOffered:HomeTutorialStatus.Pending):(HomeTutorialStatus)data.homeTutorialStatus;
-                return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,onboarding,data.tutorialPage,home,data.version<4?0:data.homeTutorialStep);
+                if(data.version<5)
+                {
+                    // Version 4 predates the battle, capture and item lessons. A journey still owing the Home tutorial has not
+                    // adventured yet, so it receives them; every other established journey keeps its familiar battles.
+                    var owed=home==HomeTutorialStatus.Pending?HomeTutorialStatus.Pending:HomeTutorialStatus.NotOffered;
+                    return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,onboarding,data.tutorialPage,home,data.version<4?0:data.homeTutorialStep,
+                        owed,0,owed,0,owed==HomeTutorialStatus.Pending,0);
+                }
+                return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,onboarding,data.tutorialPage,home,data.homeTutorialStep,
+                    (HomeTutorialStatus)data.battleTutorialStatus,data.battleTutorialStep,(HomeTutorialStatus)data.captureTutorialStatus,data.captureTutorialStep,
+                    data.itemTutorialsOffered,data.itemTutorialsSeen);
             }
             catch (ArgumentException)
             {
@@ -90,7 +107,13 @@ namespace Aevareth.Core
                 onboardingStage=(int)profile.OnboardingStage,
                 tutorialPage=profile.TutorialPage,
                 homeTutorialStatus=(int)profile.HomeTutorial,
-                homeTutorialStep=profile.HomeTutorialStep
+                homeTutorialStep=profile.HomeTutorialStep,
+                battleTutorialStatus=(int)profile.BattleTutorial,
+                battleTutorialStep=profile.BattleTutorialStep,
+                captureTutorialStatus=(int)profile.CaptureTutorial,
+                captureTutorialStep=profile.CaptureTutorialStep,
+                itemTutorialsOffered=profile.ItemTutorialsOffered,
+                itemTutorialsSeen=profile.ItemTutorialsSeen
             };
             string temporaryPath = FilePath + ".tmp-" + Guid.NewGuid().ToString("N");
             try
