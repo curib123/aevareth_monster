@@ -5,9 +5,10 @@ saved world stories into original medieval fantasy anime RPG exploration music.
 They describe production intentions; key, mode, tempo, orchestration, duration,
 loop quality and listening comfort have not been verified in replacement audio.
 
-Verdant Reach is the exception: its field music is now a calm harp loop that shares
-Character Creation's sound ([details](calm-harp-music.md)), not the brief below.
-The other nine worlds are unchanged.
+The shipped field music for all ten worlds is now a calm harp loop sharing Character
+Creation's sound ([details](calm-harp-music.md)). Each keeps its brief's mode and featured
+voice where that sound allows, but not the briefs' meters or 240-second length, so
+the briefs and the table below record the earlier direction rather than what plays.
 
 All briefs target 240-second instrumental pieces. A natural chamber-orchestra
 palette connects the worlds, while each has a distinct featured voice and

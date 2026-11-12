@@ -9,21 +9,12 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SuppliedOstTests
     {
-        // Home and Verdant Reach left this set when they were replaced by the calm harp loops
-        // (see CalmHarpMusicTests); the other ten supplied recordings are unchanged.
-        [Test] public void TheTenPreferredRecordingsKeepTheirExactPayloadAndCorrectGameSlot()
+        // Home and all ten elemental fields now play the calm harp loops (see CalmHarpMusicTests);
+        // the ordinary wild-battle recording is the one supplied recording still in the game.
+        [Test] public void TheSuppliedWildBattleRecordingKeepsItsExactPayloadAndCorrectGameSlot()
         {
             var expected=new Dictionary<string,string>
             {
-                {"bgm_world_emberfall_peaks","cf059096f22448f39f4a3add0aebc59dcc876c672c7a92655b95bf848996912f"},
-                {"bgm_world_tideglass_coast","0c33d24596932e66cf09ce6bc91b8e1f6d0761db7a7f36d7fa76f07d0084d639"},
-                {"bgm_world_frostveil_expanse","b7ea0e5157890e5ac491ea48cddd8da18ac5e621b4df38225003449a0e1b59c4"},
-                {"bgm_world_stormforge_reach","012edbc3df2f3391c7dbd0d86a69f2ecdc43e2ef0c465e95f98f5cc419fd7b45"},
-                {"bgm_world_umbral_hollow","7ee7ba2a3c8d3e465cdb8591df24009767e895c4e2633a8f570a61fd077b7920"},
-                {"bgm_world_dawnspire_sanctuary","7ef36c4000ca240d3498557ee19114946293784033c2527799f3a3e8f068359d"},
-                {"bgm_world_zephyr_heights","2f0b13ba76d5e0f9059eddd3a55500be8eec9bfe53920754802389e4a436c055"},
-                {"bgm_world_venomfen_marsh","acb1fa09a2817bc5ecec0f6330496c2588778a1398f4e37ee116220388a07440"},
-                {"bgm_world_astral_reverie","8efccb45be3f690c17e29b5a00b8bde4dceff840a7956c2cf2f51e0660f58daf"},
                 {"bgm_battle_wild","6b1741bc84c3e567b49e8abfcb8fe7ad2856ed787f70568f9e83ef35625fc925"},
             };
             using(var catalog=GameMusicCatalog.Load())
