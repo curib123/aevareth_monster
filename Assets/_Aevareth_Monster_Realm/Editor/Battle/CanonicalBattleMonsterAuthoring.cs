@@ -183,6 +183,9 @@ namespace Aevareth.Editor
 
         private static void AuthorOverlay(GameObject target, Canvas parent, int order, bool interactive)
         {
+            // A separately sorted canvas is culled by its own GameObject layer, not its parent's, so an overlay on
+            // a layer outside the battle camera's culling mask never renders (the invisible capture Prism).
+            if (target.layer != parent.gameObject.layer) target.layer = parent.gameObject.layer;
             Canvas canvas = target.GetComponent<Canvas>();
             bool added = canvas == null;
             if (canvas == null)

@@ -80,6 +80,8 @@ namespace Aevareth.Editor
                     var player=data.FindProperty("_playerArt").objectReferenceValue as Image;
                     if(player==null)throw new InvalidOperationException("Retain the authored player artwork before item authoring.");
                     var image=new GameObject("Battle Item Effect",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                    // Share the arena's layer: a later overlay Canvas on this object is culled by its own layer.
+                    image.gameObject.layer=player.gameObject.layer;
                     image.transform.SetParent(player.transform.parent,false);image.preserveAspect=true;image.raycastTarget=false;
                     image.rectTransform.sizeDelta=Vector2.one*170;image.gameObject.SetActive(false);
                     data.FindProperty("_itemPulse").objectReferenceValue=image;

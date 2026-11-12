@@ -26,6 +26,28 @@
 
 ## Not verified
 - The audio is signal-validated (levels, length, uniqueness, tension and element variety); nobody has listened to it, on a phone speaker or otherwise.
-- The motes emit, but they are not clearly visible in the batch camera captures, so their look is unconfirmed. The Prism icon itself is also absent from those captures, as it was before this work.
+- The motes emit, but they are not clearly visible in the batch camera captures, so their look is unconfirmed. The Prism icon itself was also absent from those captures; see the fix below.
 - Android performance and a device run were not tested for this change.
 - The remaining skills (Leaf Dart, Grove Focus, Root Aegis, Thornbind, Seed Lance, Pressure Needle) keep their existing cues, which are quieter than the newer skills' (about 7 dB lower impact RMS).
+
+## Invisible capture Prism fixed, 2026-11-12
+
+**Root cause.** The thrown Prism is drawn by `BattleScreen._itemPulse` (`Battle Item Effect`). That object was created on the
+Default layer (0) by `EditorFirstHybridAuthoring`; later, `CanonicalBattleMonsterAuthoring.AuthorOverlay` gave it its own
+override-sorting Canvas (order 30) so it draws above the SpriteRenderer fighters. A separately sorted canvas is culled by its
+own GameObject layer, and the Battle camera renders only the UI layer (culling mask 32). The Prism, and every battle item pulse,
+was therefore active, correctly positioned and given the right sprite, but never rendered. The other twelve overlay canvases were
+already on the UI layer. Existing PlayMode tests asserted `activeInHierarchy` and the sprite, which stayed true while it was culled.
+
+**Fix.** `Battle Item Effect` now uses the UI layer (a one-line scene change; GUIDs, file IDs and every other value unchanged).
+`EditorFirstHybridAuthoring` creates it on the arena's layer, and `AuthorOverlay` aligns any overlay with its parent canvas layer,
+so re-running either explicit tool cannot reintroduce the problem.
+
+**Evidence** (Unity 6000.5.6f1, graphics batch Editor, fresh `AEVARETH_TEST_SESSION` tokens):
+- `BattleCapturePrismVisibilityTests` was red before the fix: the layer test named `Battle Item Effect`, and the render test found
+  that an active Land Prism changed 0.0% of its on-screen area. After the fix both pass; the render test covers all ten elemental
+  Prisms in flight and over the target (20 camera frames). Greater Prisms were retired earlier and fold into these ten.
+- The existing `BattlePreviewRenderTests`, `BattleIrisRenderTests`, `PrismMotesTests` and `PrismAndSleepAudioTests` pass (22/22).
+- PlayMode: interrupted, failed and successful (saved, reloaded) captures pass. The successful-capture journey needs a warmed
+  World Map: the first load in a fresh batch process took 128-180 s, which alone exceeds that test's 180 s timeout.
+- Not verified on an Android device.

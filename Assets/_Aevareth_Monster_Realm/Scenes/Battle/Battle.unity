@@ -42882,7 +42882,7 @@ GameObject:
   - component: {fileID: 1709273001}
   - component: {fileID: 1709273000}
   - component: {fileID: 1709273002}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Battle Item Effect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
