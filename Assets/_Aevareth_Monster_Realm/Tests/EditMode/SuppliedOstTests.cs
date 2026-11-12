@@ -9,12 +9,12 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SuppliedOstTests
     {
-        [Test] public void TheTwelvePreferredRecordingsKeepTheirExactPayloadAndCorrectGameSlot()
+        // Home and Verdant Reach left this set when they were replaced by the calm harp loops
+        // (see CalmHarpMusicTests); the other ten supplied recordings are unchanged.
+        [Test] public void TheTenPreferredRecordingsKeepTheirExactPayloadAndCorrectGameSlot()
         {
             var expected=new Dictionary<string,string>
             {
-                {"bgm_home_lanternrest","98b47975c471942bb7a537081bde40a6e34d2c38db900339bc74f3c62fc69436"},
-                {"bgm_world_verdant_reach","4da12d8a8fde4c798a7f8e6341d15a2a5e7192b1c6dfd8616d585ae5fbaa6fc9"},
                 {"bgm_world_emberfall_peaks","cf059096f22448f39f4a3add0aebc59dcc876c672c7a92655b95bf848996912f"},
                 {"bgm_world_tideglass_coast","0c33d24596932e66cf09ce6bc91b8e1f6d0761db7a7f36d7fa76f07d0084d639"},
                 {"bgm_world_frostveil_expanse","b7ea0e5157890e5ac491ea48cddd8da18ac5e621b4df38225003449a0e1b59c4"},
