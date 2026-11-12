@@ -36,6 +36,19 @@ namespace Aevareth.UI
         private GameObject _returnFocus,_revealedFocus;
         public bool IsOpen=>_drawer!=null&&_drawer.gameObject.activeSelf;
         public bool IsPrismSelection=>IsOpen&&_selected!=null&&_selected.IsPrism;
+        /// <summary>The item whose details are shown, or null (read-only access for lessons).</summary>
+        public ItemDefinition SelectedItem=>IsOpen?_selected:null;
+        public Button UseButton=>IsOpen&&_use!=null&&_use.gameObject.activeInHierarchy?_use:null;
+        public Button CloseButton=>IsOpen?_close:null;
+        /// <summary>Scrolls an item row into view, as keyboard focus does (used before a lesson highlights it).</summary>
+        public void Reveal(Button row){if(IsOpen&&row!=null&&_scroll!=null&&row.transform.IsChildOf(_products))CommerceUi.Reveal(_scroll,row.gameObject);}
+        /// <summary>The visible row for an item id, or null when the drawer is closed.</summary>
+        public Button RowFor(string itemId)
+        {
+            if(!IsOpen||string.IsNullOrEmpty(itemId))return null;
+            foreach(var row in _buttons)if(row!=null&&row.gameObject.activeInHierarchy&&row.name=="BattleItem_"+itemId)return row;
+            return null;
+        }
         private void OnEnable(){_launcher?.onClick.AddListener(Open);}
         private void OnDisable(){_launcher?.onClick.RemoveListener(Open);Close();}
         public void OpenPrisms()=>Open();

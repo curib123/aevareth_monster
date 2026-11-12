@@ -22,7 +22,7 @@ change the existing C# namespaces, assemblies, gameplay authority or saved IDs.
 | `Runtime/UI/Shaders` | Existing UI text shader variants, includes and their vendor license |
 | `Art`, `Animations` | Imported artwork and authored animation assets |
 | `Data/Adventure` | Authored monster, map and skill data |
-| `Data/Tutorial` | Authored tutorial sequences (see `docs/home-tutorial.md`) |
+| `Data/Tutorial` | Authored tutorial sequences and lesson wording (see `docs/home-tutorial.md`, `docs/battle-lessons.md`) |
 | `Prefabs` | Authored reusable hierarchies and templates, grouped by owner |
 | `Resources/Aevareth` | Assets deliberately loaded through existing Resources keys |
 | `Scenes/<screen>` | Saved screen composition and serialized bindings |

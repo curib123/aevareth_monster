@@ -164,7 +164,8 @@ namespace Aevareth.UI
             while (elapsed < duration)
             {
                 SetCaptureReturnProgress(elapsed / duration);
-                elapsed += Time.unscaledDeltaTime;
+                // A lesson explaining the new companion pauses the countdown rather than leaving mid-sentence.
+                if (!TutorialHoldsResult) elapsed += Time.unscaledDeltaTime;
                 yield return null;
             }
             SetCaptureReturnProgress(1f);

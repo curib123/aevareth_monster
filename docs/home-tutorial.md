@@ -60,7 +60,8 @@ asks), `HomeScreen` raises `NavigationStarted(path)` once a scene load has reall
 
 ## Persistence
 
-Progress lives in the journey profile (`journey-profile.json`, schema **4**), so it travels with autosave,
+Progress lives in the journey profile (`journey-profile.json`, schema **4**; schema **5** adds the battle, capture and item
+lessons described in `docs/battle-lessons.md`), so it travels with autosave,
 New Game, Load Game and `.aevsave` exports with no new save path, no PlayerPrefs and no format change to
 `WorldProgress`. New fields: `homeTutorialStatus` (`NotOffered`, `Pending`, `Completed`, `Skipped`) and
 `homeTutorialStep` (completed steps).

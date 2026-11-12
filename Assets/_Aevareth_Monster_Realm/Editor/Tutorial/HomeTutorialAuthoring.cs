@@ -463,7 +463,7 @@ namespace Aevareth.Editor
             }
         }
 
-        private static SaveDialog BuildSkipDialog(Transform canvas)
+        internal static SaveDialog BuildSkipDialog(Transform canvas)
         {
             var theme = CommerceUiTheme.Load();
             if (theme == null) throw new InvalidOperationException("The commerce theme is missing.");

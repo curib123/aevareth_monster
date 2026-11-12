@@ -28,6 +28,8 @@ namespace Aevareth.UI
         private bool _interaction=true;
         private bool _capturePending;
         public bool Inline => _inline;
+        /// <summary>The authored card button for an equipped slot (read-only access for lessons).</summary>
+        public Button MoveButton(int index) => _moveButtons != null && index >= 0 && index < _moveButtons.Length ? _moveButtons[index] : null;
         public void SetCapturePending(bool pending) { if (_capturePending == pending) return; _capturePending = pending; if (!pending) Refresh(); }
         public void SetInteraction(bool available) { _interaction=available; Refresh(); }
         public void FocusMoves() => FocusFirst();

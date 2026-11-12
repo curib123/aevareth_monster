@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c256adc78bb24174bdd2d54d85b7e4fb, type: 3}
+  m_Name: BattleTutorialScript
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.BattleTutorialScript
+  Speaker: Lira
+  GuidePortrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+  SkipLabel: Skip lesson
+  SkipTitle: Skip this lesson?
+  SkipBody: Battles and captures work exactly the same either way.
+  SkipYes: Skip
+  SkipNo: Keep learning
+  FallbackSeconds: 8
+  Introduction:
+  - Here we go, {player}! {companion} is your fighter, standing closest to you. {enemy}
+    waits across the field.
+  - Each panel shows a monster's name, level and HP. The top panel is {enemy}'s and
+    the lower one is {companion}'s. A monster whose HP reaches zero can no longer
+    fight.
+  Skills:
+  - The cards at the bottom are {companion}'s equipped skills. Each card shows the
+    skill's element, its type and how many uses are left.
+  - Ranged and Direct skills attack. Buffs strengthen {companion}, Debuffs weaken
+    the opponent and Shields absorb damage. A dimmed card has no uses left, and resting
+    at Home refills every skill.
+  OpenSlots: 'Empty slots fill up as {companion} grows: a new skill can be learned
+    every five levels.'
+  SkillPrompt:
+  - Let's attack! Tap {skill} to use it. It has {uses} uses left.
+  NoReadySkill:
+  - None of {companion}'s attacks can be used right now. Try an item from your bag,
+    or retreat safely and rest at Home to refill skill uses.
+  AttackEffective: '{skill} dealt {damage} damage. Super effective! {element} skills
+    hit {enemyelement} monsters harder.'
+  AttackNeutral: '{skill} dealt {damage} damage. That was a neutral matchup: no bonus
+    and no penalty.'
+  AttackResisted: '{skill} dealt {damage} damage. {enemyelement} monsters resist
+    {element} skills, so this hit was weaker than usual.'
+  AttackBlocked: A shield absorbed that hit. Shields soak up damage until they break,
+    then attacks land normally again.
+  Effectiveness:
+  - 'Every skill card shows its matchup before you choose: an advantage hits harder,
+    a disadvantage hits softer, and neutral is in between. Picking the right element
+    is the quickest way to win.'
+  Stats:
+  - '{companion} has four stats. HP ({hp}) is how much damage it can take. Offense
+    ({offence}) powers its attacks, and Defense ({defence}) softens the hits it receives.'
+  - Critical Chance ({critical}%) is the chance of an extra-strong hit. All four
+    grow as {companion} levels up.
+  Winning:
+  - Now win the battle! Keep choosing attacks until {enemy}'s HP runs out. If {companion}
+    gets badly hurt, a healing item from your bag can turn things around.
+  RewardsWithCoins: Victory! {companion} earned {experience} experience, and you
+    collected {coins} coins.
+  RewardsWithoutCoins: Victory! {companion} earned {experience} experience.
+  RewardsExplained:
+  - Experience raises {companion}'s level. Higher levels bring stronger stats, a
+    new skill every five levels and, in time, evolution.
+  - Spend coins in the Shop on healing items and Prisms. Your journey is off to a
+    great start!
+  NotWon:
+  - That one got away. It happens to every Wayfarer! Rest at Home to recover HP and
+    skill uses, then let's try again.
+  CaptureIntroduction:
+  - A wild {enemy}! Wild monsters can join your team when you capture them with a
+    Prism.
+  - Monsters that belong to trainers and Ancient Guardians can never be captured,
+    and a Legendary monster must first be brought down to exactly 1 HP.
+  CaptureOpenBag:
+  - Your Prisms are in the item bag. Tap the bag to open it.
+  CaptureNoPrism:
+  - You have no Prisms right now. Pick some up in the Shop, then capture a wild monster
+    on your next adventure.
+  CaptureChoosePrism:
+  - Each Prism belongs to an element. One that matches the monster's element works
+    best, so choose the {prism}.
+  CaptureThrow:
+  - 'The capture chance is shown before you throw: it''s {chance}% right now. Weakening
+    a monster first raises the chance.'
+  - This is your very first capture, so I'll lend the Prism a little of my strength.
+    Throw it!
+  CaptureSuccess:
+  - '{enemy} joined your team! Every companion you capture waits in your Codex.'
+  - To bring {enemy} into battle, open the Codex at Home, choose {enemy} and add
+    it to your party. Up to four companions can travel together.
+  ItemLessons:
+  - Effect: 0
+    Bit: 0
+    Lines:
+    - '{companion} is hurt! Healing items restore HP. Open your bag and look at the
+      {item}.'
+    Limitations:
+    - 'Using an item takes your turn. Healing can''t revive a fainted monster or
+      go above full HP, and stronger draughts restore more. Use it now or save it:
+      the choice is yours.'
+  - Effect: 4
+    Bit: 1
+    Lines:
+    - One of your companions has fainted and can't fight until it's revived. The
+      {item} brings it back with part of its HP.
+    Limitations:
+    - Revival only works on a fainted companion, and using it takes your turn. Resting
+      at Home also restores your team for free.
+  - Effect: 5
+    Bit: 2
+    Lines:
+    - One of {companion}'s skills has run out of uses. The {item} refills the uses
+      of every skill it knows.
+    Limitations:
+    - Using it takes your turn. Resting at Home refills skill uses for free, so it's
+      best saved for long adventures.
+  - Effect: 2
+    Bit: 3
+    Lines:
+    - Trainers fight hard. The {item} raises {companion}'s Offense for a few turns.
+    Limitations:
+    - A monster holds one buff at a time, so a new buff replaces the old one. Using
+      it takes your turn.
+  - Effect: 3
+    Bit: 4
+    Lines:
+    - The {item} lowers {enemy}'s Offense for a few turns, so its attacks hurt less.
+    Limitations:
+    - A monster holds one debuff at a time, so a new debuff replaces the old one.
+      Using it takes your turn.
+  - Effect: 6
+    Bit: 5
+    Lines:
+    - '{companion} is suffering from a harmful effect. The {item} removes Poison,
+      Weaken and Sunder.'
+    Limitations:
+    - It only helps while a harmful effect is active, and using it takes your turn.
+  - Effect: 7
+    Bit: 6
+    Lines:
+    - '{companion} is getting worn down. The {item} wraps it in a shield that absorbs
+      damage for a few turns.'
+    Limitations:
+    - A monster holds one shield at a time, so a new shield replaces the old one.
+      Using it takes your turn.
