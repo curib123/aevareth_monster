@@ -1,167 +1,126 @@
-"""Original synthesized cues for the Psychic skill Orbitfall Breaker (mono, 16-bit, 44.1 kHz).
+"""Orbitfall Breaker (Psychic, Direct, Shatter): gravity rings gather while the monster turns
+ghostly, it rushes along a curved orbit, lands a spiral strike, a crescent sweep and a gravity smash
+that breaks shields, then the rings collapse and it returns along a lower arc and reforms.
 
-charge   a gravity hum swells while glassy rings form around the monster (0.03 - 0.28 of the cast)
-release  the rush: a phasing, doppler-bent whoosh as the monster curves across the arena (0.28)
-impact   the three strikes (starts at the contact marker, 0.56 of the cast): the spiral strike at 0.00 s, the crescent
-         sweep at 0.16 s and the gravity smash at 0.42 s
-block    a guarded hit: a muffled thud and a dull glass tick
-recovery the reformation: rings collapse inward, then the monster settles with a soft chime
-
-Timing contract with Editor/Skills/OrbitfallBreakerAuthoring.cs: the cast lasts 2.6 s; the crescent frames start 0.156 s
-and 0.325 s after the contact marker and the smash frame 0.416 s after it.
-
-Run from the repository root:  python tools/audio/orbitfall-breaker.py
+Beats from Prefabs/Skills/psychic-orbitfall-breaker.prefab (caster animates after contact):
+  charge   four ring frames (0.03-0.218) pulse; the monster ghosts to 0.38 opacity
+  release  the orbital rush (0.28-0.56) rising to the top of the arc (lift 110 at 0.40) and
+           diving into contact
+  impact   spiral strike at 0.56 (shake 8); the crescent sweep starts at 0.62 and connects at the
+           recoil key 0.635; the monster rises (0.66-0.70) and the gravity smash lands at 0.72
+           (shake 16, recoil 38)
+  block    the same three beats deflected
+  recovery the rings collapse (0.82, 0.87); the monster returns along a lower arc (0.84-0.95)
+           and reforms (0.84-0.94)
 """
-import os
-import wave
-
 import numpy as np
-from scipy.signal import butter, sosfilt
 
-SR = 44100
-OUT = os.path.join("Assets", "_Aevareth_Monster_Realm", "Audio", "Skills", "V2")
-rng = np.random.default_rng(20261111)
+from anime_sfx import dsp, elements as el, foley
+from anime_sfx.score import SkillScore
 
-
-def tt(d):
-    return np.arange(int(SR * d)) / SR
+SKILL_ID = 'psychic-orbitfall-breaker'
+N = el.norm
 
 
-def noise(n):
-    return rng.standard_normal(n)
+def score():
+    s = SkillScore(SKILL_ID)
+    space = s.space(0.6, 17101, low_rt=0.6, high_rt=0.4, brightness=8000)
+
+    # --- charge ---------------------------------------------------------------
+    c = s.cue('charge')
+    n = c.n
+    f = dsp.ramp(n, [(0, 110), (c.length, 147)], 'exp')
+    drone = dsp.sine(f, n) + 0.8 * dsp.sine(f * 1.5 * 1.004, n)
+    drone = dsp.ring_mod(drone, dsp.ramp(n, [(0, 3.0), (c.length, 9.0)]), 0.55)            # Orbiting wobble.
+    drone = dsp.freq_shift(drone, dsp.ramp(n, [(0, 0), (c.length, 55)]))                   # Rising, otherworldly.
+    c.add(N(drone) * dsp.swell(n, 0.0, c.length, c.length + 0.05, 1.2), gain=0.35)
+    c.add(el.hollow(n, c.at(0.04), c.length, 17110, f0=73.4, notch_from=600, notch_to=2600), gain=0.2)
+    for k in range(4):
+        m = dsp.samples(0.3)
+        ping = el.psi_pulse(m, 0.0, 17120 + k, f0=520 * 1.12 ** k, ring=150 + 30 * k, length=0.14, shift=-200)
+        click = dsp.hp(foley.glass(m, 0.0, 2600 * 1.08 ** k, 17125 + k, decay=0.03), 1500)
+        c.hit('ring %d gathers' % (k + 1), c.frame('Gravity rings', k), N(click) * 0.6, N(ping) * 0.6, np.zeros(1),
+              space=space, send=0.3, gain=0.55 + 0.1 * k, duck=k > 0)
+    c.notes = 'a ring-modulated, upward-shifting gravity drone; a psychic ping on each ring frame'
+
+    # --- release: the orbital rush ----------------------------------------------
+    r = s.cue('release')
+    n = r.n
+    top = r.at(0.40)
+    r.add(el.warp(n, 0.0, r.length, 17130, f_from=180, f_to=720, ring=70, shift_to=-120), gain=0.3)
+    whoosh = foley.whoosh(n, 0.0, top, r.length + 0.02, 17131, f_lo=280, f_hi=2600, q=1.0)
+    whoosh = dsp.freq_shift(whoosh, dsp.ramp(n, [(0, 0), (top, 90), (r.length, -60)]))       # Doppler-like bend.
+    r.add(whoosh, gain=0.5)
+    m = dsp.samples(0.3)
+    push = el.psi_pulse(m, 0.0, 17132, f0=330, ring=90, length=0.12, shift=200)
+    r.hit('orbital launch', 0.0, N(dsp.hp(foley.knock(m, 0.0, 17133, f=1800, decay=0.006), 1000)) * 0.6, N(push) * 0.6,
+          np.zeros(1), space=space, send=0.2, duck=False)
+    r.beat('top of the arc', top, 0.40, verify=False)
+    r.notes = 'a ring-modulated warp and a whoosh bending up to the top of the arc and down into contact'
+
+    # --- impact: three strikes -----------------------------------------------------
+    i = s.cue('impact')
+    n = i.n
+    m = dsp.samples(0.5)
+    snap = dsp.ring_mod(dsp.hp(dsp.noise(dsp.samples(0.012), 17140), 1500) * dsp.ad(dsp.samples(0.012), 0.0003, 0.003),
+                        2900, 0.8)
+    spiral = dsp.freq_shift(dsp.sine(dsp.ramp(m, [(0, 900), (0.2, 1600)], 'exp'), m) * dsp.ad(m, 0.002, 0.06),
+                            dsp.ramp(m, [(0, 0), (0.2, 260)]))
+    knock = foley.knock(m, 0.0, 17141, f=760, decay=0.02) + 0.6 * foley.thump(m, 0.0, 115, 17142, drop=1.8, decay=0.05)
+    i.hit('spiral strike', 0.0, N(snap), 0.55 * N(knock) + 0.4 * N(spiral), np.zeros(1), space=space, send=0.15,
+          gain=0.8)
+    sweep_from, sweep_hit = i.at(0.62), i.at(0.635)
+    i.add(foley.whoosh(n, sweep_from - 0.02, sweep_hit, sweep_hit + 0.08, 17150, f_lo=900, f_hi=4800, q=1.6), gain=0.35)
+    m = dsp.samples(0.4)
+    slash = dsp.freq_shift(foley.glass(m, 0.0, 1240, 17151, decay=0.08), dsp.ramp(m, [(0, 0), (0.15, -140)]))
+    i.hit('crescent sweep', sweep_hit, N(dsp.hp(foley.knock(m, 0.0, 17152, f=2400, decay=0.005), 1200)) * 0.6,
+          0.5 * N(slash) + 0.4 * N(foley.knock(m, 0.0, 17153, f=820, decay=0.02)), np.zeros(1), space=space, send=0.2,
+          gain=0.75)
+    rise_from, smash = i.at(0.66), i.at(0.72)
+    i.add(el.suck(n, smash, smash - rise_from + 0.02, 17154, space, lo=200, hi=4000), gain=0.45)
+    m = dsp.samples(0.75)
+    crack = foley.stone_crack(m, 0.0, 17160, size=1.3)
+    gravity = foley.thump(m, 0.0, 52, 17161, drop=3.0, decay=0.15, harmonics=0.7, click=0.5)
+    boom = dsp.ring_mod(dsp.lp(dsp.noise(m, 17162, 'brown'), 500), 41.0, 0.7) * dsp.ad(m, 0.002, 0.12)
+    shards = sum(foley.glass(m, 0.006 + 0.012 * k, 900 * 1.29 ** k, 17163 + k, decay=0.1, gain=0.7 / (k + 1)) for k in range(5))
+    bend = dsp.shimmer_space(N(gravity) + N(shards), space, dsp.ramp(m, [(0, 0), (0.75, -160)]), wet_hp=150,
+                             wet_lp=6000) * dsp.ad(m, 0.02, 0.22)
+    i.hit('gravity smash', smash, 0.8 * N(dsp.hp(crack, 500)), 0.95 * N(gravity) + 0.45 * N(boom) + 0.4 * N(shards),
+          0.5 * N(bend), space=space, send=0.2, gain=1.0)
+    i.trim = 1.0            # The smash is the largest psychic blow (shake 16).
+    i.notes = ('spiral strike (ring-mod snap, rising spiral chirp), crescent sweep (whoosh into a down-shifted ring), '
+               'an inhale as the monster rises, gravity smash with a falling, space-bending tail')
+
+    # --- block -----------------------------------------------------------------------
+    b = s.cue('block')
+    for k, (when, f) in enumerate(((0.56, 1500), (0.635, 1700), (0.72, 1300))):
+        m = dsp.samples(0.4)
+        ward = foley.glass(m, 0.0, f, 17170 + k, decay=0.14)
+        pulse = el.psi_pulse(m, 0.0, 17175 + k, f0=f / 3, ring=120, length=0.1, shift=-120)
+        b.hit('deflected strike %d' % (k + 1), b.at(when), N(dsp.hp(foley.knock(m, 0.0, 17180 + k, f=1600, decay=0.006), 900)) * 0.6,
+              0.5 * N(ward) + 0.35 * N(pulse) + 0.3 * N(foley.thump(m, 0.0, 120, 17185 + k, drop=1.3, decay=0.04)),
+              np.zeros(1), space=space, send=0.2, gain=0.6 + (0.2 if k == 2 else 0))
+    b.notes = 'the three strikes ring off a ward'
+
+    # --- recovery ---------------------------------------------------------------------
+    v = s.cue('recovery')
+    n = v.n
+    for k in range(2):
+        m = dsp.samples(0.25)
+        fall = el.psi_pulse(m, 0.0, 17190 + k, f0=660 / 1.2 ** k, ring=110, length=0.12, shift=-300)
+        v.hit('rings collapse %d' % (k + 1), v.frame('Rings collapse', k),
+              N(dsp.hp(foley.glass(m, 0.0, 2200 / 1.15 ** k, 17192 + k, decay=0.03), 1500)) * 0.5, N(fall) * 0.6,
+              np.zeros(1), space=space, send=0.3, gain=0.6 - 0.15 * k, duck=False)
+    back_from, back_to, crest = v.at(0.84), v.at(0.95), v.at(0.89)
+    v.add(dsp.freq_shift(foley.whoosh(n, back_from, crest, back_to, 17195, f_lo=300, f_hi=1900, q=1.0),
+                         dsp.ramp(n, [(back_from, 40), (back_to, -80)])), gain=0.4)
+    v.add(el.riser(n, back_from, v.at(0.94), 17196, 600, 3600, q=2.0), gain=0.2)
+    v.add(dsp.partials([293.7, 440, 587.3], [1, 0.6, 0.4], [0.05, 0.04, 0.03], n, at=v.at(0.94), seed=17197), gain=0.18)
+    v.notes = 'falling pings as the rings collapse, a curved return whoosh, a soft reform swell and chime'
+    return s
 
 
-def band(x, lo, hi, order=2):
-    return sosfilt(butter(order, [lo, min(hi, SR / 2 - 100)], btype="band", fs=SR, output="sos"), x)
-
-
-def low(x, hz, order=2):
-    return sosfilt(butter(order, hz, btype="low", fs=SR, output="sos"), x)
-
-
-def high(x, hz, order=2):
-    return sosfilt(butter(order, hz, btype="high", fs=SR, output="sos"), x)
-
-
-def sweep_noise(t, f0, f1, q=.45):
-    n = len(t)
-    out = np.zeros(n)
-    steps = 24
-    edges = np.linspace(0, n, steps + 1, dtype=int)
-    src = noise(n)
-    for i in range(steps):
-        f = f0 * (f1 / f0) ** ((i + .5) / steps)
-        seg = band(src, f * (1 - q), f * (1 + q))
-        out[edges[i]:edges[i + 1]] = seg[edges[i]:edges[i + 1]]
-    return out
-
-
-def env(t, attack, hold, release):
-    d = t[-1] + 1 / SR
-    e = np.minimum(1, t / max(attack, 1e-4))
-    e *= np.where(t > attack + hold, np.exp(-(t - attack - hold) * (4.6 / max(release, 1e-3))), 1)
-    e *= np.minimum(1, (d - t) / .04)
-    return e
-
-
-def norm(x, peak):
-    return x / np.max(np.abs(x)) * peak
-
-
-def fm_bell(t, at, f, ratio=2.7, index=3.0, decay=7.0, gain=.3):
-    """A glassy, slightly inharmonic ping."""
-    s = np.clip(t - at, 0, None)
-    gate = (t >= at).astype(float)
-    return np.sin(2 * np.pi * f * s + index * np.exp(-s * decay) * np.sin(2 * np.pi * f * ratio * s)) * np.exp(-s * decay) * gate * gain
-
-
-def phased(x, rate, depth=.7, base=.0025):
-    """A swept short delay mixed back in (flanger), for a telekinetic shimmer."""
-    n = len(x)
-    t = np.arange(n) / SR
-    delay = (base * (1 + depth * np.sin(2 * np.pi * rate * t))) * SR
-    idx = np.clip(np.arange(n) - delay, 0, n - 1).astype(int)
-    return x + x[idx]
-
-
-def save(name, x):
-    os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "psychic-orbitfall-breaker-%s.wav" % name)
-    with wave.open(path, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
-    print("wrote", path, "%.2fs" % (len(x) / SR), "peak %.2f" % np.abs(x).max(), "rms %.3f" % np.sqrt((x ** 2).mean()))
-
-
-def charge():
-    t = tt(1.05)
-    k = t / t[-1]
-    hum = sum(a * np.sin(2 * np.pi * np.cumsum(f * (1 + .6 * k ** 1.4)) / SR) for f, a in ((92, .5), (138, .45), (184.6, .4), (277, .25)))
-    orbit = 1 + .45 * np.sin(2 * np.pi * (5 + 7 * k) * t)
-    pings = sum(fm_bell(t, at, f, gain=.34) for at, f in ((.14, 880), (.31, 1175), (.48, 1568), (.66, 2093)))
-    breath = sweep_noise(t, 250, 2600, q=.6) * k ** 2 * .35
-    x = (hum * orbit * .9 + pings + breath) * env(t, .1, .6, .22)
-    return norm(high(low(x, 8000), 60), .72)
-
-
-def release():
-    t = tt(.9)
-    k = t / t[-1]
-    whoosh = sweep_noise(t, 300, 2800, q=.5) * np.exp(-((t - .3) / .22) ** 2) * 1.2
-    whoosh += sweep_noise(t, 2800, 500, q=.55) * np.exp(-((t - .58) / .2) ** 2) * .8
-    bend = np.sin(2 * np.pi * np.cumsum(1250 * np.exp(-k * 2.2) + 210) / SR) * np.exp(-((t - .3) / .3) ** 2) * .38
-    pull = np.sin(2 * np.pi * np.cumsum(58 + 90 * np.exp(-((t - .2) / .2) ** 2)) / SR) * np.exp(-k * 2.4) * .9
-    x = phased(whoosh, 7.5, .8) * .75 + bend + pull
-    x *= np.minimum(1, t / .004) * np.minimum(1, (t[-1] - t) / .08)
-    return norm(low(x, 9000), .78)
-
-
-def impact():
-    t = tt(1.35)
-    # 0.00 s spiral strike: a twisting upward glide with a snapping hit
-    s0 = np.clip(t, 0, None)
-    spiral = np.sin(2 * np.pi * np.cumsum(420 + 1500 * np.minimum(t / .22, 1) ** 1.6) / SR) * np.exp(-s0 * 7) * .5
-    spiral += fm_bell(t, 0, 1320, index=4, decay=9, gain=.4)
-    hit0 = band(noise(len(t)), 900, 6500) * np.exp(-s0 * 34) * .9 + np.sin(2 * np.pi * np.cumsum(150 * np.exp(-s0 * 25) + 70) / SR) * np.exp(-s0 * 20) * .9
-    # 0.16 s crescent sweep: an airy slice that bends down
-    s1 = np.clip(t - .16, 0, None); g1 = (t >= .16).astype(float)
-    sweep = sweep_noise(t, 4200, 700, q=.5) * np.exp(-s1 * 9) * g1 * .95
-    edge = band(noise(len(t)), 2500, 7000) * np.exp(-s1 * 40) * g1 * .55 + fm_bell(t, .16, 1760, decay=11, gain=.3)
-    # 0.42 s gravity smash: sub boom, a collapsing whirr, a shock ring and glass
-    s2 = np.clip(t - .42, 0, None); g2 = (t >= .42).astype(float)
-    boom = np.sin(2 * np.pi * np.cumsum(72 * np.exp(-s2 * 6) + 30) / SR) * np.exp(-s2 * 4.6) * 1.35 * g2
-    body = np.sin(2 * np.pi * np.cumsum(180 * np.exp(-s2 * 10) + 84) / SR) * np.exp(-s2 * 8) * 1.0 * g2
-    whirr = sweep_noise(t, 1500, 160, q=.55) * np.exp(-s2 * 5) * g2 * .85
-    ring = band(noise(len(t)), 700, 3800) * np.exp(-s2 * 14) * g2 * .8
-    glass = sum(fm_bell(t, .42 + d, f, decay=6, gain=.26) for d, f in ((0, 1046), (.04, 1568), (.09, 2349)))
-    x = spiral + hit0 + sweep + edge + boom + body + whirr + ring + glass
-    x *= np.minimum(1, t / .0015) * np.minimum(1, (t[-1] - t) / .09)
-    return norm(np.tanh(x * .5), .85)
-
-
-def block():
-    t = tt(.6)
-    thud = np.sin(2 * np.pi * np.cumsum(120 * np.exp(-t * 16) + 60) / SR) * np.exp(-t * 13) * .9
-    tick = low(band(noise(len(t)), 800, 4500), 3500) * np.exp(-t * 28) * .5
-    bell = fm_bell(t, 0, 640, ratio=2.2, index=2, decay=14, gain=.35)
-    x = (thud + tick + bell) * np.minimum(1, t / .002) * np.minimum(1, (t[-1] - t) / .05)
-    return norm(x, .5)
-
-
-def recovery():
-    t = tt(.95)
-    k = t / t[-1]
-    suck = sweep_noise(t, 220, 2400, q=.6) * np.exp(-((t - .28) / .2) ** 2) * .9
-    rings = sum(fm_bell(t, at, f, decay=8, gain=.28) for at, f in ((.05, 2093), (.14, 1568), (.23, 1175)))
-    settle = (fm_bell(t, .42, 784, ratio=2.0, index=1.2, decay=4.2, gain=.55) + fm_bell(t, .5, 1175, ratio=2.0, index=1.0, decay=4.2, gain=.4))
-    sigh = np.sin(2 * np.pi * np.cumsum(86 - 20 * k) / SR) * np.exp(-k * 3) * .5
-    x = (suck + rings + settle + sigh) * env(t, .05, .2, .4)
-    return norm(low(x, 7000), .55)
-
-
-if __name__ == "__main__":
-    for name, fn in (("charge", charge), ("release", release), ("impact", impact),
-                     ("block", block), ("recovery", recovery)):
-        save(name, fn())
+if __name__ == '__main__':
+    import os, runpy, sys
+    sys.argv[1:1] = [os.path.basename(__file__)[:-3]]
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render-skill-sfx.py'), run_name='__main__')
