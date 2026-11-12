@@ -13,6 +13,11 @@ namespace Aevareth.Adventure
 
         public static string Title => "Concord of the Ten Realms";
 
+        /// <summary>The one primary HUD objective for a chapter's next main stop: its short instruction when authored.</summary>
+        public static string StopObjective(RealmChapter chapter, AdventureActivity activity) =>
+            chapter.Title + " · " + (string.IsNullOrWhiteSpace(activity.Objective)
+                ? activity.Title + ". Follow its clue in the Journey Journal." : activity.Objective);
+
         /// <summary>Location of the existing journal milestone; this reads saved evidence only.</summary>
         public static bool TryGetDestination(WorldProgress p, out string mapId, out string nodeId)
         {
@@ -34,49 +39,49 @@ namespace Aevareth.Adventure
             return !p.HasStoryFlag(AdventureFlags.EpilogueDone);
         }
 
+        /// <summary>Short, plain next step in the form "Place — what to do". Reading it never writes a save.</summary>
         public static string Objective(WorldProgress p)
         {
             if (p == null || !p.HasStoryFlag("lanterns-heart-failing"))
-                return "A fading light — meet Lira at the forest lantern in Verdant Reach.";
+                return "Verdant Reach — meet Lira at the forest lantern.";
             if (!p.HasCompleted("verdant-reach", "guardian"))
-                return "The forest's trust — follow the forest trail and earn the Crown Guardian's blessing.";
+                return "Verdant Reach — follow the forest trail to the Crown Guardian.";
             if (!p.HasStoryFlag("lanterns-sea-beacon"))
-                return "Across root and wave — take the lantern passage to Tideglass Coast and speak to Mira.";
+                return "Tideglass Coast — take the lantern road and meet Mira.";
             if (!p.HasStoryFlag("lanterns-echo-pearl"))
-                return "The lost song — explore the Sunken Ruins and recover the echo pearl from the shipwreck.";
+                return "Tideglass Coast — find the Echo Pearl in the shipwreck.";
             if (!p.HasStoryFlag("lanterns-hidden-root-open"))
-                return "A memory in the roots — bring the pearl's song back to Lira in Verdant Reach.";
+                return "Verdant Reach — bring the Echo Pearl to Lira.";
             if (!p.HasStoryFlag("lanterns-root-spark"))
-                return "The hidden heart — find the Hollow Heart, face the Root Warden, and collect the living root-spark.";
+                return "Verdant Reach — find the root-spark at the Hollow Heart.";
             if (!p.HasStoryFlag("lanterns-beacon-restored"))
-                return "Lanterns beneath the tide — return the living root-spark to Mira at Tideglass Harbor.";
+                return "Tideglass Coast — bring the root-spark to Mira.";
             if (!p.HasStoryFlag("lanterns-homecoming"))
-                return "A new dawn — visit Lira once more to share the restored lantern song.";
+                return "Verdant Reach — tell Lira the beacon shines again.";
             if (!p.HasStoryFlag("sanctuary-epilogue"))
-                return "A place to belong — return Home to celebrate your homecoming with your companions. Rest happens automatically.";
+                return "Home — celebrate with your companions. Rest happens automatically.";
             if (!p.HasCompleted("tideglass-coast", "guardian"))
-                return "The tidekeeper's trust — return to Tideglass Coast, follow the upper coast trail and defeat its Crown Guardian to open the road to Emberfall Peaks.";
+                return "Tideglass Coast — defeat the Crown Guardian to open the road to Emberfall Peaks.";
             for (int i = 0; i < SigilWorldIds.Length; i++)
             {
                 string id = SigilWorldIds[i], name = SigilWorldNames[i];
                 // Completed guardian records also cover earlier Fire saves which predate the new sigil flags.
                 if (p.HasCompleted(id, "guardian")) continue;
                 if (!p.HasCompleted(id, "keeper") && !p.HasStoryFlag(id + "-welcomed"))
-                    return name + " — follow the lantern road from " + (i == 0 ? "Tideglass Coast" : SigilWorldNames[i - 1]) +
-                        " and meet " + Keepers[i] + " to learn how its sigil can join the concord.";
+                    return name + " — meet " + Keepers[i] + " the keeper.";
                 if (!p.HasCompleted(id, "lorekeeper") && !p.HasStoryFlag(id + "-oath"))
-                    return name + " — follow the wild trails, befriend its native companions and listen at " + Promises[i] + ".";
+                    return name + " — hear " + Keepers[i] + "'s promise.";
                 if (!p.HasCompleted(id, "sentinel"))
-                    return name + " — carry the keeper's promise to the shrine sentinel and earn passage to the sigil altar.";
+                    return name + " — take the promise to the shrine sentinel.";
                 if (!p.HasCompleted(id, "shrine"))
-                    return name + " — the sentinel has opened the way. Visit the sigil shrine above its gate.";
-                return name + " — challenge the crown guardian to unite its sigil with the concord. " +
-                    (i + 1 < SigilWorldIds.Length ? "Its blessing opens the road to " + SigilWorldNames[i + 1] + "."
-                        : "Then follow the Concord Homecoming road back to Verdant Reach.");
+                    return name + " — visit the sigil shrine above the gate.";
+                return name + " — challenge the Crown Guardian. " +
+                    (i + 1 < SigilWorldIds.Length ? "It opens the road to " + SigilWorldNames[i + 1] + "."
+                        : "Then follow the road back to Verdant Reach.");
             }
             if (!p.HasStoryFlag("concord-homecoming"))
-                return "Concord Homecoming — all ten guardians have answered. Follow the passage beside Astral Reverie's crown back to Verdant Reach, then bring your companions Home.";
-            return "The concord shines — story complete. All ten realms now answer one another. Return Home, enjoy time with your companions and explore every road together.";
+                return "Concord Homecoming — all ten guardians answered. Take the Astral Reverie passage to Verdant Reach, then go Home.";
+            return "The concord shines — story complete. All ten realms answer one another. Return Home and enjoy your companions.";
         }
         public static string Story => "Lira's forest lanterns are fading, and Mira's sea beacon has lost its song. " +
             "The old bond between root and wave can only be restored by a keeper who earns the guardians' trust. " +

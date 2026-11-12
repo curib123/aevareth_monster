@@ -99,10 +99,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Selene, Dream Keeper
     Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: Nine roads have carried you here. Our observatories once dreamed of
-      a concord where every realm could answer another. Follow the star bridges,
-      gather the dream's missing memory and ask the Astral Sigil to complete that
-      promise.
+    Dialogue: Welcome to Astral Reverie, {player}! Friends from every realm are with
+      us tonight.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -305,9 +303,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Selene, Dream Keeper
     Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: A dream becomes real through the lives it changes. Root, tide, hearth,
-      wind, storm, frost, dawn, dusk and mire now answer one another. Carry their
-      promises to the final guardian, then bring your companions home.
+    Dialogue: A dream becomes real through the lives it changes. Every realm has
+      answered you, {player}.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -429,8 +426,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Vega, Starward Sentinel
     Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: You carried ten realms here. Show me your bond and the shrine will
+      open.
     TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
@@ -521,8 +518,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Reveriecrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: You have carried every realm's hope. Let this last bond complete the
-      concord, and let every road lead home.
+    Dialogue: You carried every realm's hope. Complete the Concord, {player}, and
+      let every road lead home.
     TrainerMonster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1343,8 +1340,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Oris, Dream Astronomer
     Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1706,8 +1703,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lyren, Star Duelist
     Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Star duel? Show me how bright your bond is!
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
@@ -3035,9 +3031,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lyren, Star Duelist
     Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Star duel! Show me your brightest bond!
     TrainerMonster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
@@ -3119,9 +3113,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Aster, Memory Witness
     Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Let's see if your promises are as strong as your team!
     TrainerMonster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
@@ -3838,9 +3830,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lyren, Star Duelist
     Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The memories are watching. Ready?
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
@@ -3922,9 +3912,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Aster, Memory Witness
     Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You found the quiet room. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
@@ -4641,9 +4629,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lyren, Star Duelist
     Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The last duel before the assembly. Do your best!
     TrainerMonster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
@@ -4725,9 +4711,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Aster, Memory Witness
     Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, and the Concord is whole!
     TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}

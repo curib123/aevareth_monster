@@ -99,9 +99,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tavi, Fen Apothecary
     Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Our marsh gives both medicine and venom, but its healing pools have
-      fallen silent. Follow the stilt paths, learn the sporekeepers' balance and
-      seek the Mire Sigil. The fen needs care, not conquest.
+    Dialogue: Welcome to the fen, {player}! Watch your step and drink only clean
+      water.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -304,9 +303,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tavi, Fen Apothecary
     Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Every bitter leaf can shelter another life when it is understood. The
-      sporekeepers tended this balance together. Carry their remedy past the reed
-      gate and show the guardian a bond built on care.
+    Dialogue: Every bitter leaf can shelter life when we understand it. The old sporekeepers
+      kept this balance, {player}.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -426,8 +424,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Briar, Fenward Sentinel
     Portrait: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: Sharp eyes, {player}. Show me your bond and the shrine will open.
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
@@ -517,8 +514,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sporecrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Know the life you protect. Let your companion show that patience can
-      turn venom toward healing.
+    Dialogue: Know the life you protect. Show me that patience can turn venom into
+      medicine.
     TrainerMonster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1336,8 +1333,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Moss, Fen Naturalist
     Portrait: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1699,8 +1696,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Vela, Mire Tracker
     Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Mire tracks lead right to you! Want a friendly match?
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
@@ -2990,9 +2986,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Vela, Mire Tracker
     Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Fresh tracks! Ready for a marsh match?
     TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
@@ -3074,9 +3068,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Fern, Clinic Neighbor
     Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Let's see if you are as careful as you are brave!
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
@@ -3756,9 +3748,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Vela, Mire Tracker
     Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The drain is waiting. Show me your skills!
     TrainerMonster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
@@ -3840,9 +3830,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Fern, Clinic Neighbor
     Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You cleaned the drain. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
@@ -4522,9 +4510,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Vela, Mire Tracker
     Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Last tracks before the village. Ready?
     TrainerMonster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
@@ -4606,9 +4592,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Fern, Clinic Neighbor
     Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, then the spring is yours!
     TrainerMonster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}

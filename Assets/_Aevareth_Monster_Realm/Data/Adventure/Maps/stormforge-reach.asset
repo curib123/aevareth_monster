@@ -99,9 +99,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Iona, Circuit Keeper
     Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Our storm towers once shared their power with every home. One broken
-      relay now traps the lightning above the forge. Follow the copper channels,
-      restore the old circuit's promise and seek the Storm Sigil.
+    Dialogue: Stay charged, {player}! The city is brighter with you here.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -302,9 +300,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Iona, Circuit Keeper
     Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Power that is hoarded becomes a storm. The first smiths built this
-      circuit to give light away. Carry their charge through the conductor gate and
-      let the guardian judge your bond.
+    Dialogue: Power that is hoarded turns into a storm. The first smiths built this
+      circuit to share light, {player}.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -422,8 +419,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Rook, Stormgate Sentinel
     Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: Nice work, {player}! Show me your bond and the shrine will open.
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
@@ -511,8 +507,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Stormspire Guardian
     Portrait: {fileID: 0}
-    Dialogue: Hold your course through thunder. Show that the storm's strength can
-      become a light for others.
+    Dialogue: Hold steady in the thunder. Show me your bond, {player}!
     TrainerMonster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1318,8 +1313,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Petra, Relay Historian
     Portrait: {fileID: 1021794376, guid: 441d33df79823354e98019735a4d07e3, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1681,8 +1676,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Voss, Relay Striker
     Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Ready for a spark of a match? Show me what your monster can do!
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
@@ -2822,9 +2816,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Voss, Relay Striker
     Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Let's see if you can keep up with a lightning striker!
     TrainerMonster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
@@ -2904,9 +2896,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tessa, Tram Neighbor
     Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Show me you are ready for a real match!
     TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
@@ -3436,9 +3426,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Voss, Relay Striker
     Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The tram is waiting. Show me your speed!
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
@@ -3518,9 +3506,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tessa, Tram Neighbor
     Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You saved the tram. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
@@ -4050,9 +4036,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Voss, Relay Striker
     Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The machine is watching. Ready?
     TrainerMonster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
@@ -4132,9 +4116,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tessa, Tram Neighbor
     Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, then the power is yours!
     TrainerMonster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}

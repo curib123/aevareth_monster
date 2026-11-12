@@ -1,0 +1,65 @@
+# Astral Reverie - The Broken Concord
+world: astral-reverie
+title: The Broken Concord
+speaker S: Selene, Dream Keeper
+speaker O: Oris, Dream Astronomer
+speaker A: Aster, Memory Witness
+speaker V: Vega, Starward Sentinel
+speaker L: Lyren, Star Duelist
+speaker G: Reveriecrown Guardian
+lead: S
+helper a1: Oris
+thing a1: the ten vows
+helper a2: Aster
+thing a2: the quiet room
+helper a3: Oris
+thing a3: the open seat
+
+node.keeper | S | | Welcome to Astral Reverie, {player}! Friends from every realm are with us tonight.
+node.lorekeeper | S | | A dream becomes real through the lives it changes. // Every realm has answered you, {player}.
+node.traveler | O | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | L | | Star duel? Show me how bright your bond is!
+node.sentinel | V | | You carried ten realms here. Show me your bond and the shrine will open.
+node.guardian | G | | You carried every realm's hope. Complete the Concord, {player}, and let every road lead home.
+
+main-1 | S | Look at the fading star bridges | Look, {player}. The star bridges between the ten realms are fading. // Their shared memories are getting mixed up. | Let's put the memories back in order.
+main-2 | S | Choose which archive to enter first | The observatory keeps the keepers' promises. The library keeps the companions' stories. // Which first? | Good choice! Both will help us.
+main-3 | S | Open the three dream doors | Three dream doors show a promise, a neighbor and an empty seat. // Which order makes the memory whole? | Promise, neighbor, empty seat! A bright memory rises.
+main-4 | S | Show the assembly the true memory | The assembly wants one perfect ruler. Show them the signed promises and the companions' stories. | They listen. A living Concord needs many voices.
+main-5 | S | Light the final orrery | The orrery shows one perfect star, or ten different lights that answer each other. // Which do we choose? | Ten lights and one seat for a friend! The memory becomes a promise we can keep.
+ra | S | Thank the star keepers again | Remember the star keepers? Their signed promises helped us test the assembly. // Let's thank them! | Their record shows leaders should keep their word.
+rb | S | Thank the memory keepers again | Remember the memory keepers? Their library holds every sheltered friend. // Let's thank them! | Their stories show what the Concord changed.
+
+a1.witness | O | Meet Oris at the observatory | {player}, ten keepers made promises, but nobody remembers how they ended. // Lira, Mira, Kael and the others are all in the notes. | Their stories must be put back together.
+a1.record | S | Read the companions' notes | Each promise has a note from a companion who was there. // The notes tell what really happened. | Promises and stories, side by side.
+a1.approach | S | Choose which book to read first | We can read the keepers' promises or the companions' notes. // Which first? | Good. Let's go!
+a1.mechanism | O | Match each promise with its note | Match each promise with its companion's note. | Click! Ten promises glow, each with a friend.
+a1.dispute | O | Talk to Oris about the two books | Two books name different heroes. // But both are right in a way. | A promise and a helping hand worked together.
+a1.action | S | Write both stories in one book | Let's write both stories in one shared book. | Now every hero shares the page.
+a1.balance | O | Leave room for different views | We will leave room for different views. | A good book lets people see things differently.
+a1.conclusion | S | Tell Selene the promises are mended | The ten promises are back in order! // The star bridges glow a little brighter. | One memory mended, {player}. Next, the lost companion.
+
+a2.witness | A | Meet Aster at the memory rooms | A shy companion stands outside every memory room. // Every room wants it to be a hero. | That is a lot of pressure. Let's follow its paw prints.
+a2.record | S | Read the dream guide | The dream guide says every room should let a visitor enter, leave or say no. | Everyone gets to choose. Nice rule.
+a2.approach | S | Choose where to look first | We can follow the paw prints or ask the room keepers. // Which first? | Great. Let's go!
+a2.mechanism | A | Keep the doors open | Leave the doors open until the companion picks one. | The little friend steps into a quiet room and smiles.
+a2.dispute | A | Talk to Aster about the quiet room | A keeper says the quiet room means the companion did not matter. // Do you agree? | No way! Quiet is a choice too.
+a2.action | S | Keep the exit open | Let's keep the exit open so the companion can leave any time. | A room feels safer when you can leave.
+a2.balance | A | Let the companion name its room | We will let the companion name its room, in its own time. | Maybe tomorrow. Maybe never. That is okay.
+a2.conclusion | S | Tell Selene about the quiet room | The companion chose its own room! // The memories feel kind again. | Next, the assembly.
+
+a3.witness | O | Meet Oris at the assembly | The assembly has ten sigil seats and one plain chair. // A perfect dream wants to swap the plain chair for a throne. | A throne cannot hear anyone. Let's keep the chair.
+a3.record | S | Read the old margin note | The old margin says: leave room for a voice that is not here yet. | A seat for a friend we have not met.
+a3.approach | S | Choose who to hear first | We can read the margin or listen to travelers outside. // Which first? | Good call. Let's go!
+a3.mechanism | O | Keep ten lights and one open seat | Keep ten answering lights and one open seat. | Ting! The plain chair glows softly.
+a3.dispute | O | Talk to Oris about the silence | The perfect dream says silence means yes. // But the travelers outside cannot reply. | Silence is not a yes. We must ask them.
+a3.action | S | Invite the first traveler to speak | Let's invite the first traveler, and let them speak freely. | The traveler says what they think. Everyone listens.
+a3.balance | O | Visit the neighbors later | We will visit our neighbors later and see how the choice felt. | A good choice keeps getting better.
+a3.conclusion | S | Tell Selene the seat is open | The open seat is back! // The ten realms hear each other again. | The Concord is almost whole, {player}. Let's meet the Reveriecrown Guardian.
+
+trial.a1.a | L | | Star duel! Show me your brightest bond!
+trial.a1.b | A | | Let's see if your promises are as strong as your team!
+trial.a2.a | L | | The memories are watching. Ready?
+trial.a2.b | A | | You found the quiet room. Now show me your moves!
+trial.a3.a | L | | The last duel before the assembly. Do your best!
+trial.a3.b | A | | One more battle, and the Concord is whole!

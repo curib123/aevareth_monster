@@ -1,0 +1,65 @@
+# Umbral Hollow - The Forgotten Voices
+world: umbral-hollow
+title: The Forgotten Voices
+speaker N: Nyra, Vigil Keeper
+speaker V: Veyra, Hollow Chronicler
+speaker L: Lumi, Vigil Neighbor
+speaker S: Shade, Nightgate Sentinel
+speaker C: Corvin, Night Duelist
+speaker G: Hollowcrown Guardian
+lead: N
+helper a1: Veyra
+thing a1: the watch book
+helper a2: Lumi
+thing a2: the choir echo
+helper a3: Veyra
+thing a3: the hidden refuge door
+
+node.keeper | N | | Welcome to the hollow, {player}. We keep a lantern lit for you.
+node.lorekeeper | N | | Darkness does not mean being alone. // The first watch kept a place for everyone the daylight forgot.
+node.traveler | V | | Travel tip: weaken a wild monster before using a capture orb. // Never capture a trainer's monster!
+node.sparring | C | | Care for a night match? Show me what your team can do!
+node.sentinel | S | | Quiet courage, {player}. Show me your bond and the shrine will open.
+node.guardian | G | | Stand with what others fear. A true bond can light the deepest hollow.
+
+main-1 | N | Listen to the strange voices | Listen, {player}. Whispering voices echo through the hollow. // Some people think something scary has woken up. | I think the voices are asking for something. Let's find out what.
+main-2 | N | Choose where to listen first | The choir ghosts and the old watch rooms both hold clues. // Where should we go first? | Good choice! We will visit the other soon.
+main-3 | N | Light the three crypt lanterns | Three lanterns show a name, a flame and an empty seat. // Which order follows the first watch? | Name, flame, seat! The names come back, one by one.
+main-4 | N | Read the lost names with your helpers | At the old register, our helpers know how to bring the names back. | The page glows. Names appear where ranks used to be.
+main-5 | N | Keep a seat for a lost voice | A scary-looking creature asks for a seat. // Do we put out its lantern or keep its place? | Keep its place and learn its name! The voices go quiet and smile.
+ra | N | Thank the choir ghosts again | Remember the choir ghosts? They taught us a shared song of names. // Let's thank them! | Their song carries every name through the cathedral.
+rb | N | Thank the watch rooms again | Remember the watch rooms? They had a list of everyday helpers. // Let's thank them! | Their list brings back the names the register hid.
+
+a1.witness | V | Meet Veyra at the old register | {player}, the watch book lists only rank titles. // The ordinary helpers' names are gone! | Names do not just vanish. Let's find them.
+a1.record | N | Turn the page over | On the back of the page is a child's thank-you drawing. // It names someone who kept the lantern lit. | A real name! Not just a rank.
+a1.approach | N | Choose where to search first | We can follow the choir echoes or search the watch rooms. // Which first? | Good. Let's go!
+a1.mechanism | V | Light the three lanterns in order | Light the three lanterns in order: name, flame, seat. | Whoosh! Soft light fills the crypt.
+a1.dispute | V | Talk to Veyra about the missing names | Some say the dark took the names. // But the register hid them on purpose! | The dark did not take them. Somebody wrote them out.
+a1.action | N | Write the helpers' names back | Let's write the helpers' names back in the book. | Scritch, scratch. Every name is home again.
+a1.balance | V | Keep the old and new book together | We will keep the old and the new book side by side. | Now no name can be lost again.
+a1.conclusion | N | Tell Nyra the names are back | The names are back where they belong! // The hollow feels warmer. | One voice answered, {player}. More are calling.
+
+a2.witness | L | Meet Lumi in the choir hall | The choir hall echoes with a strange song! // The last note seems to wait for something. | It sounds like a question. Let's listen again.
+a2.record | N | Read the old song sheet | The old song sheet has an empty bar at the end. // A note says: leave it quiet, so someone can answer. | A quiet place for a reply. How lovely!
+a2.approach | N | Choose who to ask first | We can ask the singers or look around the hall. // Who first? | Great. Let's go!
+a2.mechanism | L | Leave the last bar quiet | Leave the last bar quiet. | Silence... and then a soft voice answers back.
+a2.dispute | L | Talk to Lumi about the loud note | Someone wants to fill the silence with a loud final note. // But then no one can answer! | Quiet is not empty. It is room for a friend.
+a2.action | N | Open the hall for the reply | Let's open the hall so the answering voice can be heard. | The reply floats through the hall. Everybody listens.
+a2.balance | L | Teach the song to the village | We will teach the song to the village and keep one quiet place for new voices. | Now the song grows with every visitor.
+a2.conclusion | N | Tell Nyra the choir has its answer | The choir has its answer! // The hall sounds warm. | Next, the secret refuge.
+
+a3.witness | V | Meet Veyra by the statue | There is a refuge hidden behind a statue. // But no one can find the door! | A hidden door for lost travelers. Let's open it.
+a3.record | N | Read the floor plan | A floor plan shows a counterweight that lifts the statue. // The chain nearby is a lock, not a lever. | Lift the counterweight, leave the chain.
+a3.approach | N | Choose which part to try first | We can try the counterweight or the exit door. // Which first? | Good call. Let's go!
+a3.mechanism | V | Raise the counterweight | Raise the open counterweight. | Rumble! The statue rises and a warm room appears.
+a3.dispute | V | Talk to Veyra about the secret | Some say the refuge should stay hidden. // But lost travelers need to find it. | A hidden refuge helps no one. Let's mark the path.
+a3.action | N | Put a lantern sign at each fork | Let's put a lantern sign at every fork. | Now the way is easy to find.
+a3.balance | V | Check the inside latch opens | We will check that the inside latch opens easily. | Anyone inside can leave whenever they like.
+a3.conclusion | N | Tell Nyra the refuge is open | The refuge is open to all! // The hollow no longer feels scary. | Peace at last, {player}. Now the Hollowcrown Guardian awaits.
+
+trial.a1.a | C | | A quiet night for a match. Show me your best!
+trial.a1.b | L | | Let's see if your heart shines in the dark!
+trial.a2.a | C | | The echoes are listening. Ready?
+trial.a2.b | L | | You gave the song an answer. Now show me your moves!
+trial.a3.a | C | | The last match before the refuge. Do your best!
+trial.a3.b | L | | One more battle, and the hollow is safe!

@@ -31,7 +31,7 @@ namespace Aevareth.Tests.EditMode
 
                 panel.Bind(owner);
                 Assert.That(worldName.text, Is.EqualTo("Verdant Reach"));
-                Assert.That(objective.text, Is.EqualTo("meet Lira at the forest lantern in Verdant Reach."));
+                Assert.That(objective.text, Is.EqualTo("meet Lira at the forest lantern."));
 
                 typeof(WorldProgress).GetMethod("GrantStoryFlag", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(session.Progress, new object[] { "lanterns-heart-failing" });

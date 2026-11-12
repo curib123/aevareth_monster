@@ -135,7 +135,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(dialogue, Is.Not.Null, "The authored dialogue must be visible.");
             yield return UiAuditRecorder.Capture("dialogue-before-acknowledgement");
             string initial = dialogue.CurrentText;
-            for (int taps = 0; taps < 100 && dialogue.IsOpen && dialogue.CurrentText == initial; taps++)
+            // A conversation may have several short turns; a new conversation starts at line 0 with new text.
+            for (int taps = 0; taps < 100 && dialogue.IsOpen && !(dialogue.LineIndex == 0 && dialogue.CurrentText != initial); taps++)
             {
                 yield return new WaitForSecondsRealtime(.14f);
                 yield return Click(dialogue);

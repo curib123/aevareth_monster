@@ -16,7 +16,9 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTreasureChest _chest;
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
         [SerializeField] private bool _onlyWhenAvailable;
+        [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
         private bool _handled;
+        private float _retryAt;
 
         public void BindOwner(WorldMapScreen owner)
         {
@@ -68,7 +70,7 @@ namespace Aevareth.UI
 
         private void TryEnter(Collider2D other)
         {
-            if (_handled || _owner == null || !_owner.CanProcessPlatformerStory ||
+            if (_handled || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
                 _owner.CurrentMap == null || string.IsNullOrWhiteSpace(_worldId) ||
                 !string.Equals(_owner.CurrentMap.Id, _worldId, System.StringComparison.Ordinal) ||
                 _player == null || other.attachedRigidbody != _player ||
@@ -85,6 +87,13 @@ namespace Aevareth.UI
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
             else if (_chest == null && _respawn != null) _respawn.ReturnToCheckpoint();
+            else if (_chest != null)
+            {
+                // A chest that could not open (for example a failed save) tries again shortly instead of
+                // staying shut until the player walks away and back. Collected chests never reach here.
+                _handled = false;
+                _retryAt = Time.unscaledTime + _chestRetrySeconds;
+            }
         }
     }
 }

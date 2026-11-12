@@ -99,10 +99,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nyra, Vigil Keeper
     Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: The hollow has kept watch over forgotten creatures for centuries. Now
-      our lanterns lose their names, and the deep grows fearful. Follow the catacomb
-      causeways, hear the vigil's oldest promise and ask the Dusk Sigil to remember
-      us.
+    Dialogue: Welcome to the hollow, {player}. We keep a lantern lit for you.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -305,9 +302,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nyra, Vigil Keeper
     Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Darkness need never mean abandonment. The first watch kept a place
-      for those the daylight passed by. Carry their names through the obsidian gate;
-      the guardian remembers every one.
+    Dialogue: Darkness does not mean being alone. The first watch kept a place for
+      everyone the daylight forgot.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -427,8 +423,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Shade, Nightgate Sentinel
     Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: Quiet courage, {player}. Show me your bond and the shrine will open.
     TrainerMonster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
@@ -518,8 +513,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Hollowcrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Stand beside what others fear. A faithful bond can keep a lantern burning
-      in the deepest hollow.
+    Dialogue: Stand with what others fear. A true bond can light the deepest hollow.
     TrainerMonster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1334,8 +1328,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Veyra, Hollow Chronicler
     Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1697,8 +1691,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Corvin, Night Duelist
     Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Care for a night match? Show me what your team can do!
     TrainerMonster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
@@ -2951,9 +2944,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Corvin, Night Duelist
     Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: A quiet night for a match. Show me your best!
     TrainerMonster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
@@ -3035,9 +3026,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lumi, Vigil Neighbor
     Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Let's see if your heart shines in the dark!
     TrainerMonster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
@@ -3680,9 +3669,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Corvin, Night Duelist
     Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The echoes are listening. Ready?
     TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
@@ -3764,9 +3751,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lumi, Vigil Neighbor
     Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You gave the song an answer. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
@@ -4409,9 +4394,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Corvin, Night Duelist
     Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The last match before the refuge. Do your best!
     TrainerMonster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
@@ -4493,9 +4476,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lumi, Vigil Neighbor
     Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, and the hollow is safe!
     TrainerMonster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}

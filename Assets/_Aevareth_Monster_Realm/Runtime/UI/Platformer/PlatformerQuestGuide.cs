@@ -5,11 +5,14 @@ using UnityEngine.UI;
 namespace Aevareth.UI
 {
     /// <summary>
-    /// Non-interactive, editor-authored waypoint medallion. The active journey route is
-    /// always read from WorldMapScreen; this component never mutates progress or saves.
+    /// Non-interactive, editor-authored waypoint medallion. The active journey objective is always read
+    /// from WorldMapScreen; this component never mutates progress, moves the player or saves.
     /// </summary>
     public sealed class PlatformerQuestGuide : MonoBehaviour
     {
+        /// <summary>Where the small arrow points. Only the active objective decides it, never the player's heading.</summary>
+        public enum Aim { Arrived, Right, Left, Up, Down }
+
         [Serializable]
         private sealed class AuthoredRoute
         {
@@ -34,21 +37,35 @@ namespace Aevareth.UI
         [SerializeField, Min(0f)] private float _pulseAmount = .07f;
         [SerializeField, Min(.05f)] private float _refreshSeconds = .25f;
         [SerializeField, Min(.1f)] private float _nearDistance = 1.4f;
-        [SerializeField, Min(.1f)] private float _verticalHintDistance = 6f;
+        [SerializeField, Min(.1f)] private float _verticalHint = .45f;
+        [SerializeField, Range(0f, 1f)] private float _arrivalScale = .12f;
+        [SerializeField, Min(1f)] private float _turnDegreesPerSecond = 900f;
+
+        [Header("Wayfarer palette")]
+        [SerializeField] private Color _ahead = new Color(.96f, .90f, .74f, 1f);   // warm cream
+        [SerializeField] private Color _behind = new Color(.80f, .58f, .32f, 1f);  // muted bronze
 
         private WorldMapScreen _owner;
         private PlatformerAdventureView _course;
         private PlatformerStoryPoint[] _points = Array.Empty<PlatformerStoryPoint>();
         private PlatformerStoryPoint _target;
+        private PlatformerRoutePlanner.Graph _graph;
         private float _nextRefreshAt;
         private string _worldId;
         private string _locationId;
         private Transform[] _activeWaypoints = Array.Empty<Transform>();
         private int _lastReachedWaypoint = -1;
+        private float _angle;
+        private bool _lastLeft;
+        private Vector3 _medallionScale = Vector3.one;
         public int NextWaypointIndex => Mathf.Min(_lastReachedWaypoint + 1, _activeWaypoints.Length);
 
         public string GuidedLocationId => _locationId;
         public bool HasTarget => _target != null;
+        /// <summary>The most recent aim shown, for tests and diagnostics.</summary>
+        public Aim CurrentAim { get; private set; } = Aim.Arrived;
+        /// <summary>The spot the arrow currently aims at (a route stop, or the objective itself).</summary>
+        public Vector2 CurrentGuidePoint { get; private set; }
 
         public void Bind(WorldMapScreen owner, PlatformerAdventureView course)
         {
@@ -57,9 +74,12 @@ namespace Aevareth.UI
             // Includes scene-only story points and authored prefab points.
             _points = course != null ? course.GetComponentsInChildren<PlatformerStoryPoint>(true) :
                 Array.Empty<PlatformerStoryPoint>();
+            // The course's own platforms and ladders. Read once per binding; no objects are created.
+            _graph = course != null ? PlatformerRoutePlanner.FromCourse(course.transform) : null;
             _locationId = null;
             _activeWaypoints = Array.Empty<Transform>();
             _lastReachedWaypoint = -1;
+            if (_medallion != null) _medallionScale = _medallion.rectTransform.localScale;
             RefreshTarget();
         }
 
@@ -119,15 +139,35 @@ namespace Aevareth.UI
             return lastReached + 1;
         }
 
+        /// <summary>
+        /// Chooses the arrow direction from where the next stop lies. Facing never matters: an objective
+        /// behind the player points left even if the previous one was to the right.
+        /// </summary>
+        public static Aim Classify(Vector2 delta, float nearDistance, float verticalHint, bool previouslyLeft)
+        {
+            if (delta.magnitude <= nearDistance) return Aim.Arrived;
+            float across = Mathf.Abs(delta.x), height = Mathf.Abs(delta.y);
+            if (height >= verticalHint && across <= height * .75f + .6f) return delta.y > 0f ? Aim.Up : Aim.Down;
+            if (across < .15f) return previouslyLeft ? Aim.Left : Aim.Right;
+            return delta.x < 0f ? Aim.Left : Aim.Right;
+        }
+
         private Vector2 GuidancePosition(Vector2 player)
         {
-            if (_activeWaypoints.Length == 0) return _target.GuidePosition;
-            int next = SuggestNextWaypoint(player, _activeWaypoints, _lastReachedWaypoint,
-                _waypointReach, _waypointVerticalTolerance);
-            _lastReachedWaypoint = next - 1;
-            if (next >= 0 && next < _activeWaypoints.Length && _activeWaypoints[next] != null)
-                return _activeWaypoints[next].position;
-            return _target.GuidePosition;
+            if (_activeWaypoints.Length > 0)
+            {
+                int next = SuggestNextWaypoint(player, _activeWaypoints, _lastReachedWaypoint,
+                    _waypointReach, _waypointVerticalTolerance);
+                _lastReachedWaypoint = next - 1;
+                if (next >= 0 && next < _activeWaypoints.Length && _activeWaypoints[next] != null)
+                    return _activeWaypoints[next].position;
+                return _target.GuidePosition;
+            }
+            // No authored route: follow the course's real platforms. Falling, respawning or a new
+            // objective simply plans again from wherever the avatar now stands.
+            Vector2 goal = _target.GuidePosition;
+            if (_graph != null && _graph.TryNext(player, goal, out Vector2 stop, out _)) return stop;
+            return goal;
         }
 
         private void OnEnable()
@@ -152,32 +192,43 @@ namespace Aevareth.UI
                 return;
             }
 
-            Vector2 delta = GuidancePosition(_player.position) - _player.position;
-            float magnitude = delta.magnitude;
-            // Point toward the actual saved checkpoint, not toward distant quest text.
-            float angle;
-            if (magnitude <= _nearDistance) angle = 90f; // "Here": gentle upward resting cue.
-            else if (Mathf.Abs(delta.y) > 1f && Mathf.Abs(delta.x) < _verticalHintDistance)
-                angle = delta.y > 0f ? 90f : -90f;
-            else angle = delta.x >= 0f ? 0f : 180f;
-
-            if (_direction != null)
-                _direction.localRotation = Quaternion.Euler(0f, 0f, angle);
+            Vector2 guide = GuidancePosition(_player.position);
+            CurrentGuidePoint = guide;
+            Vector2 delta = guide - _player.position;
+            // Arrival is judged against the objective itself, not a take-off spot along the way.
+            Vector2 toObjective = _target.GuidePosition - _player.position;
+            Aim aim = toObjective.magnitude <= _nearDistance ? Aim.Arrived
+                : Classify(delta, 0f, _verticalHint, _lastLeft);
+            if (aim == Aim.Left) _lastLeft = true; else if (aim == Aim.Right) _lastLeft = false;
+            CurrentAim = aim;
 
             float wave = .5f + .5f * Mathf.Sin(Time.unscaledTime * 2.4f);
-            _fade.alpha = Mathf.Clamp01(_opacity + wave * _pulseAmount);
-
-            // Soft bronze when the player has moved past a required quest point.
+            float scale = 1f;
+            if (aim == Aim.Arrived)
+            {
+                // A quiet "you are here": the arrow rests and the medallion breathes a little.
+                scale = 1f + wave * _arrivalScale;
+            }
+            else
+            {
+                float target = aim == Aim.Right ? 0f : aim == Aim.Left ? 180f : aim == Aim.Up ? 90f : -90f;
+                _angle = Mathf.MoveTowardsAngle(_angle, target, _turnDegreesPerSecond * Time.unscaledDeltaTime);
+                if (_direction != null) _direction.localRotation = Quaternion.Euler(0f, 0f, _angle);
+            }
             if (_arrow != null)
-                _arrow.color = magnitude > _nearDistance &&
-                    delta.x < -_nearDistance
-                    ? new Color(1f, .75f, .42f, 1f)
-                    : Color.white;
+            {
+                _arrow.enabled = aim != Aim.Arrived;
+                // Bronze while the objective lies behind the player, cream when it is ahead or above.
+                _arrow.color = aim == Aim.Left ? _behind : _ahead;
+            }
+            if (_medallion != null) _medallion.rectTransform.localScale = _medallionScale * scale;
+            _fade.alpha = Mathf.Clamp01(_opacity + wave * _pulseAmount);
         }
 
         private void OnDisable()
         {
             if (_fade != null) _fade.alpha = 0f;
+            if (_medallion != null) _medallion.rectTransform.localScale = _medallionScale;
         }
     }
 }

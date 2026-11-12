@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: venomfen-marsh
   Chapters:
   - MapId: venomfen-marsh
-    Title: Medicine in the Living Fen
+    Title: The Poisoned Spring
     Index: 8
     MinHours: 8
     MaxHours: 11
@@ -79,23 +79,23 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-1
     Title: 'Medicine in the Living Fen: The Evidence'
     Speaker: Tavi, Fen Apothecary
-    Prompt: At a silent pool, Tavi's field notes compare a bitter leaf, a cleansing
-      reed and clear water. The leaves soothe only after the reed removes stagnant
-      residue. None of the notes ask for a rare drop or repeated harvest.
+    Prompt: Look, {player}. The healing pool is cloudy and bitter. The little marsh
+      monsters are getting sick.
     QuestId: venomfen-marsh-promise
+    Objective: Look at the cloudy healing pool
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: You record reed-filter, measured leaf, clean water. Tavi provides
-        a reusable test tray; failed mixtures return their samples and reveal a clue.
+      Response: Let's find where the trouble starts. Do not drink it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-main-1-record
       Correct: 1
     RewardCoins: 0
     RewardExperience: 820
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-2
@@ -103,10 +103,10 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-2
     Title: 'Medicine in the Living Fen: The First Road'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A village clinic blames the mushroom farmers, while the farmers point
-      toward an abandoned research channel. Choose which evidence route to inspect
-      first before asking either group to change its practice.
+    Prompt: The clinic blames the farmers, and the farmers blame an old drain. Which
+      should we check first?
     QuestId: venomfen-marsh-promise
+    Objective: Choose which trail to follow first
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-1
@@ -114,22 +114,21 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Inspect the clinic's water records
-      Response: The clinic records reveal the first day the water changed. Its marked
-        sample proves that the remedy must remove residue before soothing symptoms.
+      Response: Good pick! We will look at both, fairly.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Trace the farmers' research channel
-      Response: The channel survey exposes a blocked research drain. Its clean upstream
-        sample proves that the farms are part of the remedy, not the source of blame.
+      Response: Good pick! We will look at both, fairly.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-main-2-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 940
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-3
@@ -137,14 +136,10 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'Medicine in the Living Fen: The Mechanism'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'The test tray holds a cleansing reed, bitter leaf and clean water. What
-      sequence follows Tavi''s notes without sealing contamination beneath medicine?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: The test tray has a reed filter, a bitter leaf and clean water. What
+      order makes safe medicine?
     QuestId: venomfen-marsh-promise
+    Objective: Mix the healing remedy
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-2
@@ -160,8 +155,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Filter with reed, measure leaf, add clean water
-      Response: The test pool clears and tiny wetland creatures return. You keep
-        a proven recipe rather than consuming a unique quest ingredient.
+      Response: Filter, leaf, water! The little pool turns clear.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-main-3-solve
@@ -182,6 +176,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1180
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-route-a
@@ -189,25 +184,24 @@ MonoBehaviour:
     NodeId: adv-route-a
     Title: Inspect the clinic's water records
     Speaker: Tavi, Fen Apothecary
-    Prompt: The clinic records reveal the first day the water changed. Its marked
-      sample proves that the remedy must remove residue before soothing symptoms.
-      Investigate the route's evidence here before returning to resolve the shared
-      mechanism.
+    Prompt: Remember the clinic? Their dated sample showed when the water changed.
+      Let's thank them!
     QuestId: venomfen-marsh-promise
+    Objective: Thank the clinic again
     Kind: 5
     RequiredFlags:
     - adventure-choice-venomfen-marsh-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The clinic records reveal the first day the water changed. Its marked
-        sample proves that the remedy must remove residue before soothing symptoms.
+      Response: Their sample proved how to make safe medicine.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-route-a-witness
       Correct: 1
     RewardCoins: 0
     RewardExperience: 930
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-route-b
@@ -215,25 +209,24 @@ MonoBehaviour:
     NodeId: adv-route-b
     Title: Trace the farmers' research channel
     Speaker: Tavi, Fen Apothecary
-    Prompt: The channel survey exposes a blocked research drain. Its clean upstream
-      sample proves that the farms are part of the remedy, not the source of blame.
-      Investigate the route's evidence here before returning to resolve the shared
-      mechanism.
+    Prompt: Remember the farmers? Their map found the blocked drain. Let's thank
+      them!
     QuestId: venomfen-marsh-promise
+    Objective: Thank the farmers again
     Kind: 5
     RequiredFlags:
     - adventure-choice-venomfen-marsh-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The channel survey exposes a blocked research drain. Its clean upstream
-        sample proves that the farms are part of the remedy, not the source of blame.
+      Response: Their map showed that farms are part of the fix.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-route-b-witness
       Correct: 1
     RewardCoins: 0
     RewardExperience: 930
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-4
@@ -241,9 +234,9 @@ MonoBehaviour:
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'Medicine in the Living Fen: The Shared Resolution'
     Speaker: Tavi, Fen Apothecary
-    Prompt: Present the clinic's dated sample or the research channel survey. Use
-      it to repair the drain and let farmers and healers share the restored pools.
+    Prompt: The old research drain is blocked. Our new friends know how to open it.
     QuestId: venomfen-marsh-promise
+    Objective: Open the old drain with your helpers
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-3
@@ -251,9 +244,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Inspect the clinic''s water records'
-      Response: The clinic records reveal the first day the water changed. Its marked
-        sample proves that the remedy must remove residue before soothing symptoms.
-        The second community now receives the same care.
+      Response: Gurgle! Clean water runs free, and tiny frogs hop back.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-main-2-route-a
       - adventure-complete-venomfen-marsh-route-a
@@ -262,9 +253,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Trace the farmers'' research channel'
-      Response: The channel survey exposes a blocked research drain. Its clean upstream
-        sample proves that the farms are part of the remedy, not the source of blame.
-        The first community now shares its aid with its neighbor.
+      Response: Gurgle! Clean water runs free, and tiny frogs hop back.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-main-2-route-b
       - adventure-complete-venomfen-marsh-route-b
@@ -273,6 +262,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1310
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-5
@@ -280,14 +270,10 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'Medicine in the Living Fen: The Last Promise'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'The Mire Spring offers a bitter leaf as poison or medicine. The field
-      notes insist that its effect depends on understanding, preparation and balance.
-      Which response restores the spring?
-
-
-      A wrong arrangement is safe to
-      reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: 'The Mire Spring asks: is this bitter leaf poison or medicine? How do
+      we treat it?'
     QuestId: venomfen-marsh-promise
+    Objective: Answer the Mire Spring
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-4
@@ -317,15 +303,15 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Prepare the balanced remedy together
-      Response: The apothecaries and sporekeepers tend the same clear spring. Tavi
-        names the restored drain in the journal so future suspicion can be tested
-        against evidence.
+      Response: 'With care and balance! The spring runs clear. And now we know: every
+        realm''s trouble is linked.'
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-main-5-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1570
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-poison
       Count: 2
@@ -338,144 +324,138 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-canopy
     MapId: venomfen-marsh
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-ruins
     MapId: venomfen-marsh
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-sentinel
     MapId: venomfen-marsh
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-guardian
     MapId: venomfen-marsh
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-sparring
     MapId: venomfen-marsh
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-evidence
@@ -486,6 +466,7 @@ MonoBehaviour:
     Prompt: A clinic bottle contains residue absent from the apothecary's sealed
       batch. A supply note shows both passed through a corroded public tap.
     QuestId: venomfen-marsh-apothecary-case
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -500,6 +481,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-mechanism
@@ -514,6 +496,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: venomfen-marsh-apothecary-case
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apothecary-case-evidence
@@ -549,6 +532,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-resolution
@@ -567,6 +551,7 @@ MonoBehaviour:
       Hold a joint water-testing
       lesson and preserve the sealed sample as a reference.'
     QuestId: venomfen-marsh-apothecary-case
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apothecary-case-mechanism
@@ -591,6 +576,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -603,6 +589,7 @@ MonoBehaviour:
     Prompt: A medicine crate bears a leaf symbol and a measured cup. A warning marks
       raw samples with a crossed cup; the road inspectors confused the two labels.
     QuestId: venomfen-marsh-medicine-caravan
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -617,6 +604,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-medicine-caravan-mechanism
@@ -631,6 +619,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-medicine-caravan
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-medicine-caravan-evidence
@@ -666,6 +655,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-medicine-caravan-resolution
@@ -684,6 +674,7 @@ MonoBehaviour:
       Train the
       inspectors beside the caravan so later shipments can pass without another escort.'
     QuestId: venomfen-marsh-medicine-caravan
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-medicine-caravan-mechanism
@@ -708,6 +699,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -720,6 +712,7 @@ MonoBehaviour:
     Prompt: Glowcaps flourish where old roots touch clean water, but die in the channel's
       stagnant pocket. The roots remain healthy beside surviving caps.
     QuestId: venomfen-marsh-fungal-partners
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -734,6 +727,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-fungal-partners-mechanism
@@ -748,6 +742,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-fungal-partners
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-fungal-partners-evidence
@@ -784,6 +779,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-fungal-partners-resolution
@@ -802,6 +798,7 @@ MonoBehaviour:
       Help farmers transplant a small
       paired nursery while the original pocket recovers.'
     QuestId: venomfen-marsh-fungal-partners
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-fungal-partners-mechanism
@@ -824,6 +821,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -836,6 +834,7 @@ MonoBehaviour:
     Prompt: A research ledger separates tested remedies with a circle from abandoned
       mixtures with a broken line. A warning page was filed under the wrong symbol.
     QuestId: venomfen-marsh-research-station
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -850,6 +849,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-research-station-mechanism
@@ -864,6 +864,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: venomfen-marsh-research-station
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-research-station-evidence
@@ -901,6 +902,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-research-station-resolution
@@ -919,6 +921,7 @@ MonoBehaviour:
       Keep the originals in a staffed
       research archive and teach a safe public version.'
     QuestId: venomfen-marsh-research-station
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-research-station-mechanism
@@ -941,6 +944,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -953,6 +957,7 @@ MonoBehaviour:
     Prompt: A hunter blames an apex creature for missing fish, but an unbroken net
       blocks the spawning channel. The creature's tracks stop before the blockage.
     QuestId: venomfen-marsh-apex-evidence
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -967,6 +972,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apex-evidence-mechanism
@@ -981,6 +987,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-apex-evidence
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apex-evidence-evidence
@@ -1017,6 +1024,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apex-evidence-resolution
@@ -1035,6 +1043,7 @@ MonoBehaviour:
       Replace the net with a shared
       observation station and teach the hunter a sustainable route.'
     QuestId: venomfen-marsh-apex-evidence
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apex-evidence-mechanism
@@ -1058,6 +1067,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1071,6 +1081,7 @@ MonoBehaviour:
       reeds carrying water beneath it, while recent stone fill pushes against the
       supports.
     QuestId: venomfen-marsh-reed-village
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -1085,6 +1096,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-reed-village-mechanism
@@ -1099,6 +1111,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: venomfen-marsh-reed-village
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-reed-village-evidence
@@ -1135,6 +1148,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-reed-village-resolution
@@ -1153,6 +1167,7 @@ MonoBehaviour:
       Move the most
       fragile rooms to a new flexible platform while preserving the recovered channel.'
     QuestId: venomfen-marsh-reed-village
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-reed-village-mechanism
@@ -1177,6 +1192,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1190,6 +1206,7 @@ MonoBehaviour:
       of Medicine in the Living Fen. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
     QuestId: venomfen-marsh-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1226,6 +1243,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 970
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-invitation
@@ -1241,6 +1259,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1280,6 +1299,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1100
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-resolution
@@ -1291,6 +1311,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: venomfen-marsh-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1307,6 +1328,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 1280
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1315,153 +1337,145 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-elite-camp
     MapId: venomfen-marsh
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-camp
     MapId: venomfen-marsh
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-09-camp
     MapId: venomfen-marsh
     NodeId: adv-concord-tower-09-camp
     Title: Tower 9 Rest Landing
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-09-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-19-camp
     MapId: venomfen-marsh
     NodeId: adv-concord-tower-19-camp
     Title: Tower 19 Rest Landing
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-19-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-act-clinic-samples-witness
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-witness
     Title: 'Act I: The Clinic''s Broken Chain: Hear the Witness'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: A healer is accused after a prepared remedy turns bitter at the clinic.
-      The healer's sealed reference sample is clear, while the clinic's bottle carries
-      a faint ring matching its corroded rinse tap.
+    Speaker: Fern, Clinic Neighbor
+    Prompt: '{player}! Our medicine bottle has something odd in it. The apothecary''s
+      sealed jar is fine!'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Meet Fern at the clinic
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A healer is accused after a prepared remedy turns bitter at the clinic.
-        The healer's sealed reference sample is clear, while the clinic's bottle
-        carries a faint ring matching its corroded rinse tap. The testimony is recorded
-        with its source; compare it with the independent record before deciding the
-        case.
+      Response: Strange! Two jars, one problem. Let's test.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-record
@@ -1469,27 +1483,24 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-record
     Title: 'Act I: The Clinic''s Broken Chain: Inspect the Independent Record'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The sample book requires a source sample, a transfer record and a receiving
-      sample. A clean sealed source does not establish that every later container
-      stayed clean, and every comparison must use the same measured dilution.
+    Prompt: Both the clinic and the apothecary use the same old public tap. It is
+      rusty!
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Look at the public tap
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The sample book requires a source sample, a transfer record and a
-        receiving sample. A clean sealed source does not establish that every later
-        container stayed clean, and every comparison must use the same measured dilution.
-        Its symbols and conditions remain available in your journal for the mechanisms
-        ahead.
+      Response: The tap! That is where they meet.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-approach
@@ -1497,54 +1508,40 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-approach
     Title: 'Act I: The Clinic''s Broken Chain: Choose Your Investigation'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'A healer is accused after a prepared remedy turns bitter at the clinic.
-      The healer''s sealed reference sample is clear, while the clinic''s bottle
-      carries a faint ring matching its corroded rinse tap.
-
-
-      Two approaches
-      can establish what happened. Choose whom to work beside first; their evidence
-      determines the assistance you can later use.'
+    Prompt: We can test the tap or ask the apothecary. Which first?
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Choose what to test first
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-record
     Choices:
     - Id: route-a
       Caption: Inspect the healer's sealed reference
-      Response: The healer opens the reference with an independent witness and preserves
-        its seal. Its clear measured sample becomes evidence rather than a demand
-        to trust a professional title.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Trace the clinic's transfer containers
-      Response: The clinic attendant finds the same ring in bottles rinsed at the
-        tap. Their transfer record identifies a shared step after the remedy left
-        the healer.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-mechanism
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-mechanism
     Title: 'Act I: The Clinic''s Broken Chain: Restore the Working Mechanism'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The test bench has source, transfer and receiving samples. Use the sample
-      book to compare equal dilutions before deciding where the remedy changed.
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Use two clean cups for a fair test.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Test with two clean cups
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-approach
@@ -1560,9 +1557,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Compare equally measured source, transfer and receiving samples
-      Response: Compare equally measured source, transfer and receiving samples.
-        The mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Plink! The test is fair and clear.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-mechanism-solve
@@ -1583,21 +1578,17 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-dispute
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-dispute
     Title: 'Act I: The Clinic''s Broken Chain: Test the Contradiction'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'A witness calls the healer''s clear source proof that the clinic imagined
-      the harm. The corroded rinse ring shows how the remedy could change after leaving
-      a valid source.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Some say the apothecary caused it. But the sealed jar is clean.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Talk to Fern about the jars
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
@@ -1622,9 +1613,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: A clean source and a contaminated receiving bottle can both be real
-      Response: A clean source and a contaminated receiving bottle can both be real.
-        The hearing must now respond to what the evidence establishes instead of
-        repeating the original accusation.
+      Response: The jar is clean. The tap is the culprit!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-dispute-solve
@@ -1638,6 +1627,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-action
@@ -1645,26 +1635,16 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-action
     Title: 'Act I: The Clinic''s Broken Chain: Act on the Finding'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'A witness calls the healer''s clear source proof that the clinic imagined
-      the harm. The corroded rinse ring shows how the remedy could change after leaving
-      a valid source.
-
-
-      The finding is recorded: A clean source and a contaminated
-      receiving bottle can both be real. Use the assistance established on your chosen
-      investigation route; an unrelated title or a stronger companion cannot replace
-      that evidence.'
+    Prompt: Let's fix the tap together, clinic and farmers.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Fix the tap together
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the healer''s sealed reference'
-      Response: The healer opens the reference with an independent witness and preserves
-        its seal. Its clear measured sample becomes evidence rather than a demand
-        to trust a professional title. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: Clank! The tap runs clear again.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-approach-route-a
       GrantedFlags:
@@ -1672,10 +1652,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Trace the clinic''s transfer containers'
-      Response: The clinic attendant finds the same ring in bottles rinsed at the
-        tap. Their transfer record identifies a shared step after the remedy left
-        the healer. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Clank! The tap runs clear again.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-approach-route-b
       GrantedFlags:
@@ -1683,21 +1660,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 780
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-balance
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-balance
     Title: 'Act I: The Clinic''s Broken Chain: Protect the Next Traveler'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The tap is repaired, but the clinic wants to discard its earlier receiving
-      samples to protect its reputation. What must remain for a fair finding?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Fern, Clinic Neighbor
+    Prompt: We will keep a clean sample for later.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Keep a clean sample for later
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-action
@@ -1720,9 +1693,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Preserve the damaged samples with the repair and comparison record
-      Response: Preserve the damaged samples with the repair and comparison record.
-        The practical protection remains in place after the first success; a second
-        keeper can now test your response to a changed tactical pattern.
+      Response: Now we can always compare.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-balance-solve
@@ -1736,6 +1707,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-1
@@ -1743,11 +1715,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-1
     Title: 'Act I: The Clinic''s Broken Chain: The Overlooked Margin'
     Speaker: Tavi, Fen Apothecary
-    Prompt: An older clinic note requires an attendant from outside the disputed
-      batch to witness comparisons. Independence was part of the procedure, not an
-      insult to either professional. This independent margin changes how the act's
-      first conclusion must be preserved; inspect it before the final hearing.
+    Prompt: Fern found one more clue about the clinic water. Come and see!
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-balance
@@ -1755,16 +1725,14 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'An older clinic note requires an attendant from outside the disputed
-        batch to witness comparisons. Independence was part of the procedure, not
-        an insult to either professional. Its practical requirement is recorded:
-        Use an independent witness for the equal-dilution comparison.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-1-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-2
@@ -1772,15 +1740,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-2
     Title: 'Act I: The Clinic''s Broken Chain: Read the Margin''s Requirement'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'An older clinic note requires an attendant from outside the disputed
-      batch to witness comparisons. Independence was part of the procedure, not an
-      insult to either professional. Which requirement follows from the margin you
-      inspected at the previous location?
-
-
-      A wrong arrangement is safe to
-      reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-1
@@ -1803,9 +1765,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Use an independent witness for the equal-dilution comparison
-      Response: Use an independent witness for the equal-dilution comparison. The
-        overlooked evidence now has a working place in the plan, rather than a decorative
-        mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-2-solve
@@ -1819,6 +1779,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-3
@@ -1826,36 +1787,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-3
     Title: 'Act I: The Clinic''s Broken Chain: Who Can Verify the Correction?'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A comparison uses one clean glass and one glass rinsed at the suspect
-      tap. The sample book specifies identical clean containers before equal dilution
-      can isolate the remedy's effect. Choose whether the affected witnesses or paired
-      independent keepers should present this new inspection; preserve its specific
-      result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Ask Fern who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: A clean source and a contaminated receiving bottle can both be real.
-        The original witnesses present the correction with the margin preserved beside
-        their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Use an independent witness for the equal-dilution comparison. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-3-independent
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-4
@@ -1863,22 +1818,16 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-4
     Title: 'Independent Inspection: clinic samples'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'Which preparation makes the sample comparison test the remedy rather
-      than the container?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-3
     Choices:
     - Id: solve
       Caption: Use identical clean containers for both samples
-      Response: Use identical clean containers for both samples. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-4-solve
@@ -1908,6 +1857,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-5
@@ -1915,35 +1865,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-5
     Title: 'Act I: The Clinic''s Broken Chain: Care During the Repair'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A clinic reference label records the preparation date, but its copy omits
-      the receiving container and dilution. Two different receiving tests now appear
-      to be the same sample. People still need care while this newly observed condition
-      is corrected. Choose a temporary supervised arrangement or a clearly marked
-      alternate refuge, preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Preserve the damaged samples with the repair and comparison record.
-        Shared witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Use an independent witness for the equal-dilution comparison. The
-        alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-5-alternate
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-6
@@ -1951,13 +1896,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
     Title: 'Independent Inspection: clinic samples'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'Which information should remain with each sample''s result?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-5
@@ -1980,9 +1921,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep source, container, dilution and receiving date together
-      Response: Keep source, container, dilution and receiving date together. The
-        new inspection now has a tested consequence in the repair, and its result
-        remains available for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-6-solve
@@ -1996,6 +1935,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-7
@@ -2003,36 +1943,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-7
     Title: 'Act I: The Clinic''s Broken Chain: Preserve an Honest Disagreement'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A healed patient reports a bad reaction to one prepared leaf despite
-      the corrected water chain. Tavi's notes distinguish individual response from
-      contamination shared by every bottle. The corrected hearing must preserve this
-      additional evidence without hiding the earlier disagreement. Choose a paired
-      account or an annotated original and keep the new inspection result available
-      for independent review.
+    Prompt: Someone sees it differently, and that is okay. Let's hear them out.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Hear a different view
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-6
     Choices:
     - Id: paired
       Caption: Keep the objection beside its independent answer
-      Response: A clean source and a contaminated receiving bottle can both be real.
-        Both positions remain visible, with the evidence that distinguishes them.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-7-paired
       Correct: 1
     - Id: annotated
       Caption: Annotate the original claim with its sources and correction
-      Response: Use an independent witness for the equal-dilution comparison. The
-        original survives with a traceable explanation of what its evidence did and
-        did not establish.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-7-annotated
       Correct: 1
     RewardCoins: 0
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-8
@@ -2040,13 +1974,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-extension-8
     Title: 'Independent Inspection: clinic samples'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'Which conclusion fits a single differing response after shared-chain
-      tests are clear?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: Time for one last check, just to be safe.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Do one final check
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-7
@@ -2054,9 +1984,7 @@ MonoBehaviour:
     - Id: solve
       Caption: Investigate the individual's response without dismissing it or blaming
         every bottle
-      Response: Investigate the individual's response without dismissing it or blaming
-        every bottle. The new inspection now has a tested consequence in the repair,
-        and its result remains available for independent checking.
+      Response: All good! The work is done right.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-8-solve
@@ -2086,6 +2014,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-conclusion
@@ -2093,114 +2022,103 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-clinic-samples-conclusion
     Title: 'Act I: The Clinic''s Broken Chain: The Lasting Resolution'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The remedy can reach patients through a repaired chain. Decide whether
-      the healer and clinic should teach the case publicly or preserve a shared reference
-      kit for future independent tests. The mechanism, witness, contradiction and
-      ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The clinic water is clean! Everyone trusts each other again.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: Tell Tavi the water is clean
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-8
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: A clean source and a contaminated receiving bottle can both be real.
-        Preserve the damaged samples with the repair and comparison record. The community
-        preserves the complete evidence and its chosen public resolution.
+      Response: One trouble spot fixed, {player}. Now the old drain.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Use an independent witness for the equal-dilution comparison. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: One trouble spot fixed, {player}. Now the old drain.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-conclusion-paired
       Correct: 1
     RewardCoins: 166
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-trial-a-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-witness
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-witness
     Title: 'Act II: The Research Channel''s Return: Hear the Witness'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: The fen's research station is blamed for every bitter pool, but its closed
-      drain points toward a single stagnant pocket. A surviving channel board distinguishes
-      experiments from a tested clean-water return.
+    Speaker: Moss, Fen Naturalist
+    Prompt: The old research drain has been shut for years. Something upstream is
+      leaking into the marsh.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Meet Moss at the old drain
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The fen's research station is blamed for every bitter pool, but its
-        closed drain points toward a single stagnant pocket. A surviving channel
-        board distinguishes experiments from a tested clean-water return. The testimony
-        is recorded with its source; compare it with the independent record before
-        deciding the case.
+      Response: Let's see what is hiding in there.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-record
@@ -2208,27 +2126,24 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-record
     Title: 'Act II: The Research Channel''s Return: Inspect the Independent Record'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The station key marks tested routes with an intact circle and abandoned
-      trials with a broken line. The clean return requires a reed filter before the
-      medicine bed, and neither route may empty into an occupied drinking pool.
+    Prompt: The research notes mark good remedies with a circle. Failed ones have
+      a broken line.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Read the research notes
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The station key marks tested routes with an intact circle and abandoned
-        trials with a broken line. The clean return requires a reed filter before
-        the medicine bed, and neither route may empty into an occupied drinking pool.
-        Its symbols and conditions remain available in your journal for the mechanisms
-        ahead.
+      Response: Circle is good, broken line is bad. Easy!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-approach
@@ -2236,53 +2151,40 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-approach
     Title: 'Act II: The Research Channel''s Return: Choose Your Investigation'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'The fen''s research station is blamed for every bitter pool, but its
-      closed drain points toward a single stagnant pocket. A surviving channel board
-      distinguishes experiments from a tested clean-water return.
-
-
-      Two approaches
-      can establish what happened. Choose whom to work beside first; their evidence
-      determines the assistance you can later use.'
+    Prompt: We can read the notes or follow the channel. Which first?
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Choose where to look first
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-record
     Choices:
     - Id: route-a
       Caption: Inspect the station's route board
-      Response: The board keeper preserves the tested circle beside the abandoned
-        broken line. The two routes can be compared without reviving an unsafe experiment.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Follow the stagnant pocket upstream
-      Response: The upstream survey finds clear water before a collapsed return gate.
-        Its result narrows the cause to the shared drain rather than every plant
-        below it.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-mechanism
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-mechanism
     Title: 'Act II: The Research Channel''s Return: Restore the Working Mechanism'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The station offers an intact-circle return and a broken-line experimental
-      drain. Use the key to reopen the tested route through its reed filter before
-      the medicine bed.
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Speaker: Moss, Fen Naturalist
+    Prompt: Open the circled drain, not the broken-line one.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Open the circled drain
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-approach
@@ -2312,30 +2214,25 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Use the intact-circle return and filter before the medicine bed
-      Response: Use the intact-circle return and filter before the medicine bed.
-        The mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Whoosh! The clean upstream water runs free.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-mechanism-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-dispute
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-dispute
     Title: 'Act II: The Research Channel''s Return: Test the Contradiction'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'A village speaker wants every station channel sealed because one pocket
-      is stagnant. The clear upstream sample and collapsed gate identify a repairable
-      return, not proof that all water movement is harmful.
-
-
-      A wrong arrangement
-      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Moss, Fen Naturalist
+    Prompt: A fancy-named mixture is in the old files. But it has a broken line,
+      so it failed.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Talk to Moss about the fancy mixture
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-mechanism
@@ -2343,9 +2240,7 @@ MonoBehaviour:
     Choices:
     - Id: solve
       Caption: The collapsed tested return explains the stagnant pocket
-      Response: The collapsed tested return explains the stagnant pocket. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: Fancy names do not make medicine work.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-dispute-solve
@@ -2376,6 +2271,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-action
@@ -2383,26 +2279,16 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-action
     Title: 'Act II: The Research Channel''s Return: Act on the Finding'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'A village speaker wants every station channel sealed because one pocket
-      is stagnant. The clear upstream sample and collapsed gate identify a repairable
-      return, not proof that all water movement is harmful.
-
-
-      The finding is
-      recorded: The collapsed tested return explains the stagnant pocket. Use the
-      assistance established on your chosen investigation route; an unrelated title
-      or a stronger companion cannot replace that evidence.'
+    Prompt: Let's share the tested recipe with the whole village.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Share the tested recipe
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the station''s route board'
-      Response: The board keeper preserves the tested circle beside the abandoned
-        broken line. The two routes can be compared without reviving an unsafe experiment.
-        You put that evidence to work while preserving the other community's right
-        to be heard.
+      Response: Everyone gets a copy. Healers and farmers cheer.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-approach-route-a
       GrantedFlags:
@@ -2410,10 +2296,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Follow the stagnant pocket upstream'
-      Response: The upstream survey finds clear water before a collapsed return gate.
-        Its result narrows the cause to the shared drain rather than every plant
-        below it. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Everyone gets a copy. Healers and farmers cheer.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-approach-route-b
       GrantedFlags:
@@ -2421,30 +2304,24 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 780
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-balance
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-balance
     Title: 'Act II: The Research Channel''s Return: Protect the Next Traveler'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The reed filter clears the return, but its easy outlet points toward
-      a drinking pool. Which original restriction must determine the final connection?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Moss, Fen Naturalist
+    Prompt: We will keep the old notes in a safe archive.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Keep the old notes in a safe place
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-action
     Choices:
     - Id: solve
       Caption: Route the return away from the occupied drinking pool
-      Response: Route the return away from the occupied drinking pool. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Now nobody will repeat the old mistake.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-balance-solve
@@ -2474,6 +2351,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-1
@@ -2481,11 +2359,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-1
     Title: 'Act II: The Research Channel''s Return: The Overlooked Margin'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A station letter records villagers rejecting an unsafe trial while preserving
-      the successful return. Their refusal helped create the tested route now needed
-      to heal the fen. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Moss found one more clue about the old drain. Come and see!
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-balance
@@ -2493,16 +2369,14 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A station letter records villagers rejecting an unsafe trial while
-        preserving the successful return. Their refusal helped create the tested
-        route now needed to heal the fen. Its practical requirement is recorded:
-        Credit the villagers'' refusal in the tested return''s history.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-1-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-2
@@ -2510,24 +2384,16 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-2
     Title: 'Act II: The Research Channel''s Return: Read the Margin''s Requirement'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'A station letter records villagers rejecting an unsafe trial while preserving
-      the successful return. Their refusal helped create the tested route now needed
-      to heal the fen. Which requirement follows from the margin you inspected at
-      the previous location?
-
-
-      A wrong arrangement is safe to reset. Review
-      the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-1
     Choices:
     - Id: solve
       Caption: Credit the villagers' refusal in the tested return's history
-      Response: Credit the villagers' refusal in the tested return's history. The
-        overlooked evidence now has a working place in the plan, rather than a decorative
-        mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-2-solve
@@ -2557,6 +2423,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-3
@@ -2564,35 +2431,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-3
     Title: 'Act II: The Research Channel''s Return: Who Can Verify the Correction?'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A harmless colored tracer placed upstream reaches the reed return but
-      not the sealed experimental drain. The test key says a tracer records connection,
-      not whether a mixture is medicinal. Choose whether the affected witnesses or
-      paired independent keepers should present this new inspection; preserve its
-      specific result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Ask Moss who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The collapsed tested return explains the stagnant pocket. The original
-        witnesses present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Credit the villagers' refusal in the tested return's history. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-3-independent
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-4
@@ -2600,13 +2462,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-4
     Title: 'Independent Inspection: research drain'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'What does this tracer test establish about the reopened route?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-3
@@ -2629,9 +2487,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: It establishes the connected return path, not medicinal safety
-      Response: It establishes the connected return path, not medicinal safety. The
-        new inspection now has a tested consequence in the repair, and its result
-        remains available for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-4-solve
@@ -2645,6 +2501,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-5
@@ -2652,35 +2509,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-5
     Title: 'Act II: The Research Channel''s Return: Care During the Repair'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The tested return drains cleanly, but a maintenance map reverses its
-      upstream and downstream arrows. Its observation posts are labeled by fixed
-      dock names that do not reverse. People still need care while this newly observed
-      condition is corrected. Choose a temporary supervised arrangement or a clearly
-      marked alternate refuge, preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Route the return away from the occupied drinking pool. Shared witnesses
-        keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Credit the villagers' refusal in the tested return's history. The
-        alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-5-alternate
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-6
@@ -2688,22 +2540,16 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-6
     Title: 'Independent Inspection: research drain'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'How should the map be corrected so future inspectors compare the same
-      locations?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-5
     Choices:
     - Id: solve
       Caption: Align arrows with the fixed named docks and observed flow
-      Response: Align arrows with the fixed named docks and observed flow. The new
-        inspection now has a tested consequence in the repair, and its result remains
-        available for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-6-solve
@@ -2733,6 +2579,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-7
@@ -2740,36 +2587,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-7
     Title: 'Act II: The Research Channel''s Return: Preserve an Honest Disagreement'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The repaired return improves one pool while a separate spring remains
-      bitter. Its sample lacks the tracer that reached the return pool, showing a
-      different water route. The corrected hearing must preserve this additional
-      evidence without hiding the earlier disagreement. Choose a paired account or
-      an annotated original and keep the new inspection result available for independent
-      review.
+    Prompt: Someone sees it differently, and that is okay. Let's hear them out.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Hear a different view
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-6
     Choices:
     - Id: paired
       Caption: Keep the objection beside its independent answer
-      Response: The collapsed tested return explains the stagnant pocket. Both positions
-        remain visible, with the evidence that distinguishes them.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-7-paired
       Correct: 1
     - Id: annotated
       Caption: Annotate the original claim with its sources and correction
-      Response: Credit the villagers' refusal in the tested return's history. The
-        original survives with a traceable explanation of what its evidence did and
-        did not establish.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-7-annotated
       Correct: 1
     RewardCoins: 0
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-8
@@ -2777,13 +2618,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-extension-8
     Title: 'Independent Inspection: research drain'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'What should the investigators do before claiming the whole fen is repaired?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: Time for one last check, just to be safe.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Do one final check
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-7
@@ -2806,9 +2643,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Trace and test the separate spring's own route
-      Response: Trace and test the separate spring's own route. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: All good! The work is done right.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-8-solve
@@ -2822,6 +2657,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-conclusion
@@ -2829,114 +2665,102 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-research-drain-conclusion
     Title: 'Act II: The Research Channel''s Return: The Lasting Resolution'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The research channel can serve the fen with a visible distinction between
-      test and evidence. Decide whether its board should be staffed by station keepers
-      and villagers together or placed at paired upstream and downstream inspection
-      points. The mechanism, witness, contradiction and ongoing protection are all
-      recorded; choose who will carry that work after your party leaves.
+    Prompt: The drain flows clean! The marsh is waking up.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: Tell Tavi the drain is clean
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-8
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The collapsed tested return explains the stagnant pocket. Route the
-        return away from the occupied drinking pool. The community preserves the
-        complete evidence and its chosen public resolution.
+      Response: Next, the stilt village.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Credit the villagers' refusal in the tested return's history. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: Next, the stilt village.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-conclusion-paired
       Correct: 1
     RewardCoins: 166
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-trial-a-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
     Title: 'Act II: The Research Channel''s Return: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
     Title: 'Act II: The Research Channel''s Return: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-witness
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-witness
     Title: 'Act III: The Village That Bends: Hear the Witness'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: A reed village leans after stone was packed beneath its flexible platforms.
-      A builder blames glowcap roots, but the oldest rooted supports remain straight
-      beside channels where water still passes freely.
+    Speaker: Fern, Clinic Neighbor
+    Prompt: The stilt village is tipping! Someone filled the reed channel with stones.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Meet Fern at the stilt village
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A reed village leans after stone was packed beneath its flexible
-        platforms. A builder blames glowcap roots, but the oldest rooted supports
-        remain straight beside channels where water still passes freely. The testimony
-        is recorded with its source; compare it with the independent record before
-        deciding the case.
+      Response: Stones push the houses. Let's take them out.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-record
@@ -2944,27 +2768,23 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-record
     Title: 'Act III: The Village That Bends: Inspect the Independent Record'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The foundation plan marks bending reed bundles as supports and open channels
-      as relief paths. It warns that rigid fill moves water pressure into the occupied
-      platform rather than making a flexible village stronger.
+    Prompt: The old plan shows soft reeds that let water pass underneath.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Read the old village plan
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The foundation plan marks bending reed bundles as supports and open
-        channels as relief paths. It warns that rigid fill moves water pressure into
-        the occupied platform rather than making a flexible village stronger. Its
-        symbols and conditions remain available in your journal for the mechanisms
-        ahead.
+      Response: Soft reeds, flowing water. Clever!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-approach
@@ -2972,54 +2792,40 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-approach
     Title: 'Act III: The Village That Bends: Choose Your Investigation'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'A reed village leans after stone was packed beneath its flexible platforms.
-      A builder blames glowcap roots, but the oldest rooted supports remain straight
-      beside channels where water still passes freely.
-
-
-      Two approaches can
-      establish what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can ask the elders or check the stones. Who first?
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-record
     Choices:
     - Id: route-a
       Caption: Inspect the healthy rooted supports
-      Response: The rooted supports reveal healthy glowcaps sharing the clear channel.
-        Their condition separates a living partnership from the pressure introduced
-        beside it.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Hear the builders beside the stone fill
-      Response: The builders preserve their fill plan and admit the channel was treated
-        as unused space. Their account gives the repair a traceable cause without
-        making a person the only lesson.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-mechanism
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-mechanism
     Title: 'Act III: The Village That Bends: Restore the Working Mechanism'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The foundation board offers rigid fill or flexible reeds with relief
-      channels. Use the original plan to restore movement beneath the occupied platform.
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Take out the stones and reopen the reed channel.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Take out the stones
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-approach
@@ -3042,9 +2848,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Remove the rigid fill and restore flexible reeds and open channels
-      Response: Remove the rigid fill and restore flexible reeds and open channels.
-        The mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Splish! The houses settle and the water flows.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-mechanism-solve
@@ -3058,21 +2862,17 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-dispute
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-dispute
     Title: 'Act III: The Village That Bends: Test the Contradiction'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The village wants to cut every glowcap root because some damaged supports
-      carry fungi. The healthy rooted channel shows why association alone does not
-      establish the cause of the tilt.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Some say heavy stones make it stronger. But the plan says the opposite.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Talk to Fern about heavy stones
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
@@ -3104,15 +2904,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Pressure from blocked relief paths explains the tilted supports
-      Response: Pressure from blocked relief paths explains the tilted supports.
-        The hearing must now respond to what the evidence establishes instead of
-        repeating the original accusation.
+      Response: Stronger is not always heavier. Good eyes, {player}.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-dispute-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-action
@@ -3120,26 +2919,16 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-action
     Title: 'Act III: The Village That Bends: Act on the Finding'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'The village wants to cut every glowcap root because some damaged supports
-      carry fungi. The healthy rooted channel shows why association alone does not
-      establish the cause of the tilt.
-
-
-      The finding is recorded: Pressure
-      from blocked relief paths explains the tilted supports. Use the assistance
-      established on your chosen investigation route; an unrelated title or a stronger
-      companion cannot replace that evidence.'
+    Prompt: Let's leave a hatch so we can check the channel.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Add a hatch to check the channel
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the healthy rooted supports'
-      Response: The rooted supports reveal healthy glowcaps sharing the clear channel.
-        Their condition separates a living partnership from the pressure introduced
-        beside it. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: A small door lets anyone peek at the water.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-approach-route-a
       GrantedFlags:
@@ -3147,10 +2936,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Hear the builders beside the stone fill'
-      Response: The builders preserve their fill plan and admit the channel was treated
-        as unused space. Their account gives the repair a traceable cause without
-        making a person the only lesson. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: A small door lets anyone peek at the water.
       RequiredFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-approach-route-b
       GrantedFlags:
@@ -3158,21 +2944,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 780
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-balance
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-balance
     Title: 'Act III: The Village That Bends: Protect the Next Traveler'
-    Speaker: Tavi, Fen Apothecary
-    Prompt: 'The channel is open, but a new storage rack would again narrow it under
-      the platform. Which maintenance rule preserves the repaired foundation?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Fern, Clinic Neighbor
+    Prompt: We will name a friend to watch the channel.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Name a friend to watch the channel
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-action
@@ -3202,15 +2984,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep the relief channel clear under occupied and storage platforms
-      Response: Keep the relief channel clear under occupied and storage platforms.
-        The practical protection remains in place after the first success; a second
-        keeper can now test your response to a changed tactical pattern.
+      Response: Now someone always knows if it gets blocked.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-balance-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-1
@@ -3218,11 +2999,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-1
     Title: 'Act III: The Village That Bends: The Overlooked Margin'
     Speaker: Tavi, Fen Apothecary
-    Prompt: An elder's model allows a small platform to bend while a rigid copy cracks.
-      It was used to teach why care for the wetland belongs inside the village's
-      engineering. This independent margin changes how the act's first conclusion
-      must be preserved; inspect it before the final hearing.
+    Prompt: Fern found one more clue about the stilt village. Come and see!
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-balance
@@ -3230,16 +3009,14 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'An elder''s model allows a small platform to bend while a rigid
-        copy cracks. It was used to teach why care for the wetland belongs inside
-        the village''s engineering. Its practical requirement is recorded: Use the
-        bending model to test changes before loading homes.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-1-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-2
@@ -3247,15 +3024,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-2
     Title: 'Act III: The Village That Bends: Read the Margin''s Requirement'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'An elder''s model allows a small platform to bend while a rigid copy
-      cracks. It was used to teach why care for the wetland belongs inside the village''s
-      engineering. Which requirement follows from the margin you inspected at the
-      previous location?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-1
@@ -3285,14 +3056,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Use the bending model to test changes before loading homes
-      Response: Use the bending model to test changes before loading homes. The overlooked
-        evidence now has a working place in the plan, rather than a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-2-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-3
@@ -3300,36 +3071,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-3
     Title: 'Act III: The Village That Bends: Who Can Verify the Correction?'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The elder's small flexible model bends safely, but a builder scales up
-      its platform without scaling its reed bundles. The original plan relates support
-      to the occupied load. Choose whether the affected witnesses or paired independent
-      keepers should present this new inspection; preserve its specific result for
-      the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Ask Fern who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: Pressure from blocked relief paths explains the tilted supports.
-        The original witnesses present the correction with the margin preserved beside
-        their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Use the bending model to test changes before loading homes. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-3-independent
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-4
@@ -3337,13 +3102,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-4
     Title: 'Independent Inspection: spore foundation'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'Which check is needed before treating the small model as proof the larger
-      home is supported?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-3
@@ -3359,9 +3120,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Match the support capacity to the larger occupied load
-      Response: Match the support capacity to the larger occupied load. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-4-solve
@@ -3382,6 +3141,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-5
@@ -3389,36 +3149,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-5
     Title: 'Act III: The Village That Bends: Care During the Repair'
     Speaker: Tavi, Fen Apothecary
-    Prompt: A repaired channel carries water under the homes, but stored medicine
-      crates narrow its inspection opening. The foundation rule requires both free
-      flow and a way to inspect the relief path. People still need care while this
-      newly observed condition is corrected. Choose a temporary supervised arrangement
-      or a clearly marked alternate refuge, preserving the inspection result for
-      the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Keep the relief channel clear under occupied and storage platforms.
-        Shared witnesses keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Use the bending model to test changes before loading homes. The alternate
-        refuge keeps the affected people safe while independent keepers verify the
-        final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-5-alternate
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-6
@@ -3426,13 +3180,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-6
     Title: 'Independent Inspection: spore foundation'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'What must change before the village can call the foundation maintainable?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: One last little problem is hiding here. Can you spot it?
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Find the last small problem
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-5
@@ -3462,15 +3212,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Clear an inspection opening as well as the flowing channel
-      Response: Clear an inspection opening as well as the flowing channel. The new
-        inspection now has a tested consequence in the repair, and its result remains
-        available for independent checking.
+      Response: Found it! You have sharp eyes.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-6-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-7
@@ -3478,35 +3227,30 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-7
     Title: 'Act III: The Village That Bends: Preserve an Honest Disagreement'
     Speaker: Tavi, Fen Apothecary
-    Prompt: An independent villager finds the reed channel narrowed again after storage
-      moved overnight. The new maintenance rule names a role but not anyone who can
-      answer its warning. The corrected hearing must preserve this additional evidence
-      without hiding the earlier disagreement. Choose a paired account or an annotated
-      original and keep the new inspection result available for independent review.
+    Prompt: Someone sees it differently, and that is okay. Let's hear them out.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Hear a different view
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-6
     Choices:
     - Id: paired
       Caption: Keep the objection beside its independent answer
-      Response: Pressure from blocked relief paths explains the tilted supports.
-        Both positions remain visible, with the evidence that distinguishes them.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-7-paired
       Correct: 1
     - Id: annotated
       Caption: Annotate the original claim with its sources and correction
-      Response: Use the bending model to test changes before loading homes. The original
-        survives with a traceable explanation of what its evidence did and did not
-        establish.
+      Response: We listened, and now everyone understands each other.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-7-annotated
       Correct: 1
     RewardCoins: 0
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-8
@@ -3514,13 +3258,9 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-extension-8
     Title: 'Independent Inspection: spore foundation'
     Speaker: Tavi, Fen Apothecary
-    Prompt: 'Which addition makes the warning actionable without waiting for another
-      damaged platform?
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Prompt: Time for one last check, just to be safe.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Do one final check
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-7
@@ -3536,9 +3276,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Name reachable responders and preserve the inspection report
-      Response: Name reachable responders and preserve the inspection report. The
-        new inspection now has a tested consequence in the repair, and its result
-        remains available for independent checking.
+      Response: All good! The work is done right.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-8-solve
@@ -3559,6 +3297,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-conclusion
@@ -3566,93 +3305,86 @@ MonoBehaviour:
     NodeId: adv-venomfen-marsh-act-spore-foundation-conclusion
     Title: 'Act III: The Village That Bends: The Lasting Resolution'
     Speaker: Tavi, Fen Apothecary
-    Prompt: The village can stand by moving with its wetland again. Decide whether
-      its foundation lesson should be taught by elders and builders together or kept
-      as a public pair of flexible and rigid models. The mechanism, witness, contradiction
-      and ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The stilt village is steady! The healing spring runs clear again.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: Tell Tavi the village is steady
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-8
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: Pressure from blocked relief paths explains the tilted supports.
-        Keep the relief channel clear under occupied and storage platforms. The community
-        preserves the complete evidence and its chosen public resolution.
+      Response: The last clue is near, {player}. Let's meet the Sporecrown Guardian!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Use the bending model to test changes before loading homes. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: The last clue is near, {player}. Let's meet the Sporecrown Guardian!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-conclusion-paired
       Correct: 1
     RewardCoins: 166
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-trial-a-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     Title: 'Act III: The Village That Bends: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     Title: 'Act III: The Village That Bends: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: venomfen-marsh-promise
     MapId: venomfen-marsh
     Title: Medicine in the Living Fen
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - venomfen-marsh-main-1
     - venomfen-marsh-act-clinic-samples-witness
@@ -3708,6 +3440,7 @@ MonoBehaviour:
     - venomfen-marsh-main-4
     - venomfen-marsh-main-5
     Optional: 0
+    Retired: 0
   - Id: venomfen-marsh-apothecary-case
     MapId: venomfen-marsh
     Title: The Accused Apothecary
@@ -3718,6 +3451,7 @@ MonoBehaviour:
     - venomfen-marsh-apothecary-case-mechanism
     - venomfen-marsh-apothecary-case-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-medicine-caravan
     MapId: venomfen-marsh
     Title: The Caravan's Bitter Cargo
@@ -3728,6 +3462,7 @@ MonoBehaviour:
     - venomfen-marsh-medicine-caravan-mechanism
     - venomfen-marsh-medicine-caravan-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-fungal-partners
     MapId: venomfen-marsh
     Title: The Root and the Glowcap
@@ -3738,6 +3473,7 @@ MonoBehaviour:
     - venomfen-marsh-fungal-partners-mechanism
     - venomfen-marsh-fungal-partners-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-research-station
     MapId: venomfen-marsh
     Title: The Closed Research Ledger
@@ -3748,6 +3484,7 @@ MonoBehaviour:
     - venomfen-marsh-research-station-mechanism
     - venomfen-marsh-research-station-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-apex-evidence
     MapId: venomfen-marsh
     Title: The Hunter's Empty Net
@@ -3758,6 +3495,7 @@ MonoBehaviour:
     - venomfen-marsh-apex-evidence-mechanism
     - venomfen-marsh-apex-evidence-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-reed-village
     MapId: venomfen-marsh
     Title: The Village Above the Water
@@ -3769,6 +3507,7 @@ MonoBehaviour:
     - venomfen-marsh-reed-village-mechanism
     - venomfen-marsh-reed-village-resolution
     Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-legendary-investigation
     MapId: venomfen-marsh
     Title: The Hidden Guardian of Venomfen Marsh
@@ -3779,6 +3518,7 @@ MonoBehaviour:
     - venomfen-marsh-legendary-invitation
     - venomfen-marsh-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: venomfen-marsh-act-clinic-samples
     MapId: venomfen-marsh
     Title: 'Act I: The Clinic''s Broken Chain'
@@ -3806,6 +3546,7 @@ MonoBehaviour:
     - venomfen-marsh-act-clinic-samples-extension-8
     - venomfen-marsh-act-clinic-samples-conclusion
     Optional: 0
+    Retired: 0
   - Id: venomfen-marsh-act-research-drain
     MapId: venomfen-marsh
     Title: 'Act II: The Research Channel''s Return'
@@ -3833,6 +3574,7 @@ MonoBehaviour:
     - venomfen-marsh-act-research-drain-extension-8
     - venomfen-marsh-act-research-drain-conclusion
     Optional: 0
+    Retired: 0
   - Id: venomfen-marsh-act-spore-foundation
     MapId: venomfen-marsh
     Title: 'Act III: The Village That Bends'
@@ -3860,6 +3602,7 @@ MonoBehaviour:
     - venomfen-marsh-act-spore-foundation-extension-8
     - venomfen-marsh-act-spore-foundation-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: venomfen-marsh-champion
     MapId: venomfen-marsh

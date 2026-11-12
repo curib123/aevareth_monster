@@ -1,0 +1,493 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2919874b87458f54b8c1a1ec99b3b552, type: 3}
+  m_Name: DialoguePortraitLayout
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.DialoguePortraitLayout
+  _entries:
+  - Sprite: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005524862
+      y: 0.009668509
+      width: 0.9944751
+      height: 0.9461326
+    Bleeds: 0
+  - Sprite: {fileID: 21300000, guid: 5d6987376de0d8447ad3373a44fc1add, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0.9981584
+      height: 0.99585634
+    Bleeds: 0
+  - Sprite: {fileID: 21300000, guid: ed7192c63684d184680092ae8b144c62, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 0.9979282
+    Bleeds: 0
+  - Sprite: {fileID: 21300000, guid: 4b969aa784145c74aa4264ca9c5530da, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 1
+    Bleeds: 0
+  - Sprite: {fileID: 21300000, guid: 92dbe5855c7d69a4b9c7e6ff2a53df75, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 0.9986188
+    Bleeds: 1
+  - Sprite: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005263158
+      y: 0
+      width: 0.9894737
+      height: 0.99602383
+    Bleeds: 0
+  - Sprite: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005235602
+      y: 0
+      width: 0.9921466
+      height: 0.995992
+    Bleeds: 0
+  - Sprite: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.003929273
+      width: 0.9947644
+      height: 0.9941061
+    Bleeds: 0
+  - Sprite: {fileID: 887035045, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005277045
+      y: 0.003960396
+      width: 0.99472296
+      height: 0.9920792
+    Bleeds: 0
+  - Sprite: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.004210526
+      width: 1
+      height: 0.99157894
+    Bleeds: 1
+  - Sprite: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0041753654
+      width: 0.99473685
+      height: 0.99164927
+    Bleeds: 0
+  - Sprite: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0019646366
+      width: 0.994709
+      height: 0.9980354
+    Bleeds: 0
+  - Sprite: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005263158
+      y: 0.003968254
+      width: 0.99210525
+      height: 0.99206346
+    Bleeds: 0
+  - Sprite: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005263158
+      y: 0
+      width: 0.99210525
+      height: 1
+    Bleeds: 0
+  - Sprite: {fileID: -359307793, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.002617801
+      y: 0.003929273
+      width: 0.9973822
+      height: 0.99607074
+    Bleeds: 0
+  - Sprite: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.004
+      width: 0.997389
+      height: 0.994
+    Bleeds: 0
+  - Sprite: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.002617801
+      y: 0.003992016
+      width: 0.9973822
+      height: 0.994012
+    Bleeds: 0
+  - Sprite: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005235602
+      y: 0.004
+      width: 0.9895288
+      height: 0.992
+    Bleeds: 0
+  - Sprite: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.002617801
+      y: 0.0040899795
+      width: 0.9973822
+      height: 0.993865
+    Bleeds: 0
+  - Sprite: {fileID: 159088401, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.002
+      width: 0.9947644
+      height: 0.994
+    Bleeds: 0
+  - Sprite: {fileID: -1532323296, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005221932
+      y: 0.002
+      width: 0.9947781
+      height: 0.994
+    Bleeds: 0
+  - Sprite: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.003976143
+      width: 1
+      height: 0.9920477
+    Bleeds: 0
+  - Sprite: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0055710305
+      y: 0.003992016
+      width: 0.9888579
+      height: 0.99201596
+    Bleeds: 0
+  - Sprite: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005249344
+      y: 0.0020449897
+      width: 0.9947507
+      height: 0.99591005
+    Bleeds: 0
+  - Sprite: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.002079002
+      width: 1
+      height: 0.99376297
+    Bleeds: 0
+  - Sprite: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.002004008
+      width: 0.9947507
+      height: 0.993988
+    Bleeds: 0
+  - Sprite: {fileID: 1341035195, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005263158
+      y: 0.0020661156
+      width: 0.99210525
+      height: 0.9958678
+    Bleeds: 0
+  - Sprite: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0019417476
+      width: 1
+      height: 0.9961165
+    Bleeds: 1
+  - Sprite: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0037807184
+      width: 1
+      height: 0.9943289
+    Bleeds: 1
+  - Sprite: {fileID: 1021794376, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0053333333
+      y: 0
+      width: 0.992
+      height: 0.99601597
+    Bleeds: 0
+  - Sprite: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0053475937
+      y: 0
+      width: 0.9919786
+      height: 0.9980198
+    Bleeds: 0
+  - Sprite: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.002004008
+      width: 0.99469495
+      height: 0.993988
+    Bleeds: 0
+  - Sprite: {fileID: -47625762, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0026809652
+      y: 0.003976143
+      width: 0.9919571
+      height: 0.9920477
+    Bleeds: 0
+  - Sprite: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.004149378
+      width: 0.99450547
+      height: 0.99170125
+    Bleeds: 0
+  - Sprite: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005291005
+      y: 0.00407332
+      width: 0.99206346
+      height: 0.99389005
+    Bleeds: 0
+  - Sprite: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005221932
+      y: 0.0019607844
+      width: 0.9947781
+      height: 0.9941176
+    Bleeds: 0
+  - Sprite: {fileID: -2097167336, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.001984127
+      width: 1
+      height: 0.99404764
+    Bleeds: 0
+  - Sprite: {fileID: -592053056, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.001968504
+      width: 0.997389
+      height: 0.9940945
+    Bleeds: 0
+  - Sprite: {fileID: 1987019125, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005221932
+      y: 0.0019569471
+      width: 0.9947781
+      height: 0.9941292
+    Bleeds: 0
+  - Sprite: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0026737968
+      y: 0.004040404
+      width: 0.9919786
+      height: 0.9919192
+    Bleeds: 0
+  - Sprite: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.005249344
+      y: 0.004048583
+      width: 0.9895013
+      height: 0.9919028
+    Bleeds: 0
+  - Sprite: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0053619305
+      y: 0.004032258
+      width: 0.9919571
+      height: 0.9939516
+    Bleeds: 0
+  - Sprite: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0026737968
+      y: 0.0040241447
+      width: 0.9973262
+      height: 0.9919517
+    Bleeds: 0
+  - Sprite: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0053475937
+      y: 0.002016129
+      width: 0.98930484
+      height: 0.9939516
+    Bleeds: 0
+  - Sprite: {fileID: -1682304298, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0053475937
+      y: 0.004040404
+      width: 0.98930484
+      height: 0.9919192
+    Bleeds: 0
+  - Sprite: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.004016064
+      width: 1
+      height: 0.99196786
+    Bleeds: 1
+  - Sprite: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.003960396
+      width: 1
+      height: 0.9920792
+    Bleeds: 0
+  - Sprite: {fileID: -95773093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0026041667
+      y: 0.0019267823
+      width: 0.9973958
+      height: 0.99421966
+    Bleeds: 1
+  - Sprite: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 0.99610895
+    Bleeds: 0
+  - Sprite: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 0.9961612
+    Bleeds: 1
+  - Sprite: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 1
+      height: 0.996139
+    Bleeds: 1
+  - Sprite: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0038834952
+      width: 1
+      height: 0.9941748
+    Bleeds: 1
+  - Sprite: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0038387715
+      width: 0.9973684
+      height: 0.99232244
+    Bleeds: 0
+  - Sprite: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0.0026737968
+      y: 0.003960396
+      width: 0.9973262
+      height: 0.9920792
+    Bleeds: 0
+  - Sprite: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.003960396
+      width: 1
+      height: 0.9960396
+    Bleeds: 0
+  - Sprite: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.003960396
+      width: 1
+      height: 0.9960396
+    Bleeds: 1
+  - Sprite: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.003960396
+      width: 0.99733335
+      height: 0.9960396
+    Bleeds: 1
+  - Sprite: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.0020533882
+      width: 1
+      height: 0.99383986
+    Bleeds: 0
+  - Sprite: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
+    Visible:
+      serializedVersion: 2
+      x: 0
+      y: 0.004032258
+      width: 1
+      height: 0.9919355
+    Bleeds: 0
+  _maxSize: {x: 520, y: 700}
+  _maxWidthFraction: 0.62
+  _sideMargin: 36
+  _topMargin: 80
+  _overlap: 4
+  _cardScale: 0.94

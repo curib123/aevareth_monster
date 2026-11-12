@@ -185,6 +185,15 @@ namespace Aevareth.Adventure
                 if (activity != null && activity.MapId == mapId && activity.NodeId == nodeId) return activity;
             return null;
         }
+        public RealmQuest FindQuest(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            foreach (RealmQuest quest in Quests)
+                if (quest != null && quest.Id == id) return quest;
+            return null;
+        }
+        /// <summary>True for an activity of a quest that has been taken out of play.</summary>
+        public bool IsRetired(AdventureActivity activity) => activity != null && FindQuest(activity.QuestId)?.Retired == true;
         public RealmChallenge FindChallenge(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;

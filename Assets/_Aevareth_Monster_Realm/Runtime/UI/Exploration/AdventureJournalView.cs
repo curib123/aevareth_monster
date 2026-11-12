@@ -175,7 +175,7 @@ namespace Aevareth.UI
                 bool tales=false;
                 foreach(var quest in _catalog.Quests)
                 {
-                    if(quest==null||!string.IsNullOrEmpty(quest.MapId)&&quest.MapId!=worldId||quest.Optional!=_sideQuests)continue;
+                    if(quest==null||quest.Retired||!string.IsNullOrEmpty(quest.MapId)&&quest.MapId!=worldId||quest.Optional!=_sideQuests)continue;
                     int completed=0;
                     foreach(var id in quest.ActivityIds)if(_session.IsAdventureComplete(id))completed++;
                     if(completed==0)continue;   // nothing done yet, nothing to tell
@@ -210,7 +210,7 @@ namespace Aevareth.UI
             if(index==0)
             {
                 var empty=Row("Journal Empty",0,1);float top=18;
-                RowText("No Current Quests",empty,_sideQuests?"Nothing here yet. Help the people you meet on the road, and their tales will be kept here.":"No tales have been told in this realm yet.",ref top,38);FinishRow(empty,top+18);
+                RowText("No Current Quests",empty,_sideQuests?"Nothing here yet. Wild habitats and hidden guardians will appear here as you find them.":"No tales have been told in this realm yet.",ref top,38);FinishRow(empty,top+18);
             }
             _list.sizeDelta=new Vector2(0,Mathf.Max(1,_rowTop));_panel.Ready();
             Canvas.ForceUpdateCanvases();_entries.StopMovement();_entries.verticalNormalizedPosition=_tabScroll[TabIndex];

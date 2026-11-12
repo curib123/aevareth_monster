@@ -444,6 +444,8 @@ namespace Aevareth.Adventure
         {
             ValidateNode(map, node);
             if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
+            // A retired side quest leaves its stretch of road in place, with nothing to do on it.
+            if (IsRetiredAdventureNode(map, node)) return false;
             // A previously completed guardian can be challenged once for its newly authored reward.
             if (HasUnclaimedGuardianReward(node)) return true;
             // An expansion investigation can reuse a landing credited by an older save.

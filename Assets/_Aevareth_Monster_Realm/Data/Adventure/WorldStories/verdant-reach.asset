@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: verdant-reach
   Chapters:
   - MapId: verdant-reach
-    Title: The Refuge Beneath the Roots
+    Title: The Fading Forest
     Index: 0
     MinHours: 4
     MaxHours: 5
@@ -54,36 +54,35 @@ MonoBehaviour:
     MapId: verdant-reach
     NodeId: trail-keeper-path-brook-1
     Title: 'The Refuge Beneath the Roots: The Evidence'
-    Speaker: Lira
-    Prompt: Three ranger slates survive beside a dry woodland channel. A fern curls
-      toward running water, a moth faces the sheltered grove, and a crown points
-      uphill. Lira asks you to study their order before moving the sluice stones.
+    Speaker: Lira, Grove Keeper
+    Prompt: Look, {player}! This lantern is almost out. The forest heart gives it
+      light. I think the heart is tired.
     QuestId: verdant-reach-promise
+    Objective: Check the flickering lantern
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: 'You copy the ranger signs: water first, shelter second, crown last.
-        The channels were built to shelter small creatures, never to drain the grove
-        for the shrine.'
+      Response: Let's ask the lookouts. Someone may have seen something.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-main-1-record
       Correct: 1
     RewardCoins: 0
     RewardExperience: 180
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-2
     MapId: verdant-reach
     NodeId: trail-keeper-path-brook-2
     Title: 'The Refuge Beneath the Roots: The First Road'
-    Speaker: Lira
-    Prompt: The channel can first reach the injured creatures at Fern Refuge or the
-      families trapped at Willow Bridge. Both can be saved; your first route determines
-      who can help restore the shared channel.
+    Speaker: Lira, Grove Keeper
+    Prompt: 'Two groups need help: the fern shelter and the willow bridge. Who should
+      we visit first?'
     QuestId: verdant-reach-promise
+    Objective: Choose which helpers to visit first
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-main-1
@@ -91,37 +90,32 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Reach Fern Refuge first
-      Response: The refuge tenders show you how roots carry water without being cut.
-        Their woven supports will hold the final sluice.
+      Response: Good pick! The other group will help us later.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Stabilize Willow Bridge first
-      Response: The bridge families anchor a safe crossing. Their recovered ranger
-        winch can lift the final sluice without cutting a root.
+      Response: Good pick! The other group will help us later.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-main-2-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 220
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-3
     MapId: verdant-reach
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'The Refuge Beneath the Roots: The Mechanism'
-    Speaker: Lira
-    Prompt: 'The fern, moth and crown levers feed three channels. The ranger slates
-      said water, shelter, crown. Which order restores the woodland without emptying
-      the refuge?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Lira, Grove Keeper
+    Prompt: 'Three levers control the forest water. The old signs say: water, then
+      shelter, then crown.'
     QuestId: verdant-reach-promise
+    Objective: Open the forest water channels
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-main-2
@@ -151,75 +145,74 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Fern, moth, then crown
-      Response: The lower channel fills, then the shelter pool, then the shrine basin.
-        Fresh tracks reveal a route toward the Hollow Heart.
+      Response: Fern, nest, crown! The water flows and the forest sighs happily.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-main-3-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-route-a
     MapId: verdant-reach
     NodeId: adv-route-a
     Title: Reach Fern Refuge first
-    Speaker: Lira
-    Prompt: The refuge tenders show you how roots carry water without being cut.
-      Their woven supports will hold the final sluice. Investigate the route's evidence
-      here before returning to resolve the shared mechanism.
+    Speaker: Lira, Grove Keeper
+    Prompt: Remember the fern helpers? They rescued a hurt monster. Let's thank them!
     QuestId: verdant-reach-promise
+    Objective: Thank your first helpers again
     Kind: 5
     RequiredFlags:
     - adventure-choice-verdant-reach-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The refuge tenders show you how roots carry water without being cut.
-        Their woven supports will hold the final sluice.
+      Response: They built a strong brace for the last gate.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-route-a-witness
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-route-b
     MapId: verdant-reach
     NodeId: adv-route-b
     Title: Stabilize Willow Bridge first
-    Speaker: Lira
-    Prompt: The bridge families anchor a safe crossing. Their recovered ranger winch
-      can lift the final sluice without cutting a root. Investigate the route's evidence
-      here before returning to resolve the shared mechanism.
+    Speaker: Lira, Grove Keeper
+    Prompt: Remember the bridge families? They made a safe crossing. Let's thank
+      them!
     QuestId: verdant-reach-promise
+    Objective: Thank your first helpers again
     Kind: 5
     RequiredFlags:
     - adventure-choice-verdant-reach-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The bridge families anchor a safe crossing. Their recovered ranger
-        winch can lift the final sluice without cutting a root.
+      Response: They lent us a winch to lift the last gate.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-route-b-witness
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-4
     MapId: verdant-reach
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'The Refuge Beneath the Roots: The Shared Resolution'
-    Speaker: Lira
-    Prompt: The final sluice is jammed against a living root. Use the help earned
-      on your chosen rescue route; cutting the root would silence the woodland channel
-      again.
+    Speaker: Lira, Grove Keeper
+    Prompt: The last gate is stuck on a living root. Our new friends know how to
+      lift it without hurting the root.
     QuestId: verdant-reach-promise
+    Objective: Finish the last gate with your helpers
     Kind: 5
     RequiredFlags:
     - adventure-complete-verdant-reach-main-3
@@ -227,9 +220,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Reach Fern Refuge first'
-      Response: The refuge tenders show you how roots carry water without being cut.
-        Their woven supports will hold the final sluice. The second community now
-        receives the same care.
+      Response: Lift together... there! Lira smiles. The forest loves teamwork.
       RequiredFlags:
       - adventure-choice-verdant-reach-main-2-route-a
       - adventure-complete-verdant-reach-route-a
@@ -238,9 +229,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Stabilize Willow Bridge first'
-      Response: The bridge families anchor a safe crossing. Their recovered ranger
-        winch can lift the final sluice without cutting a root. The first community
-        now shares its aid with its neighbor.
+      Response: Lift together... there! Lira smiles. The forest loves teamwork.
       RequiredFlags:
       - adventure-choice-verdant-reach-main-2-route-b
       - adventure-complete-verdant-reach-route-b
@@ -249,21 +238,18 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-5
     MapId: verdant-reach
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'The Refuge Beneath the Roots: The Last Promise'
-    Speaker: Lira
-    Prompt: 'The heart''s three bowls bear river, nest and crown signs. Water already
-      reaches the river bowl. Which bowl must receive the next share before the crown?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Lira, Grove Keeper
+    Prompt: 'The Heart has three bowls: river, nest and crown. Which bowl gets water
+      next?'
     QuestId: verdant-reach-promise
+    Objective: Fill the three bowls at the Heart
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-main-4
@@ -278,8 +264,8 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The nest shelter bowl
-      Response: The refuge and shrine share the same current. Lira marks the safe
-        woodland route on your journal; the guardian can now judge the restored promise.
+      Response: The nest bowl! Safe homes come first. The Heart glows, and the guardian
+        is ready for you.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-main-5-solve
@@ -300,6 +286,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-land
       Count: 2
@@ -313,23 +300,22 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-brook-1
     Title: Shelter before wild meadow
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-wild-canopy
@@ -337,23 +323,22 @@ MonoBehaviour:
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-wild-ruins
@@ -361,23 +346,22 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-lorekeeper-1
     Title: Shelter before wild ruins
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-sentinel
@@ -385,23 +369,22 @@ MonoBehaviour:
     NodeId: trail-sentinel-path-rise-1
     Title: Shelter before sentinel
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-guardian
@@ -409,23 +392,22 @@ MonoBehaviour:
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-sparring
@@ -433,23 +415,22 @@ MonoBehaviour:
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-rival
@@ -457,23 +438,22 @@ MonoBehaviour:
     NodeId: adv-camp-rival
     Title: Shelter before rival
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-rival-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-root-warden
@@ -481,23 +461,22 @@ MonoBehaviour:
     NodeId: adv-camp-root-warden
     Title: Shelter before root warden
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-camp-root-warden-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-lost-cartographer-evidence
@@ -508,6 +487,7 @@ MonoBehaviour:
     Prompt: A torn ranger map marks smooth bark for a safe bank and clawed bark for
       a washed-out ford. The cartographer's dropped compass lies beside smooth bark.
     QuestId: verdant-reach-lost-cartographer
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -522,6 +502,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 100
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-lost-cartographer-mechanism
@@ -536,6 +517,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: verdant-reach-lost-cartographer
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-lost-cartographer-evidence
@@ -572,6 +554,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 150
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-lost-cartographer-resolution
@@ -590,6 +573,7 @@ MonoBehaviour:
       Ask the rangers
       to open a rope return; the cartographer marks a new rescue route on their map.'
     QuestId: verdant-reach-lost-cartographer
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-lost-cartographer-mechanism
@@ -614,6 +598,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 45
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -626,6 +611,7 @@ MonoBehaviour:
     Prompt: Two village boundary stones disagree, but a shared watering hollow predates
       both inscriptions. Small companions use trails from both settlements.
     QuestId: verdant-reach-grove-boundary
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -640,6 +626,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 100
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-grove-boundary-mechanism
@@ -654,6 +641,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: verdant-reach-grove-boundary
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-grove-boundary-evidence
@@ -690,6 +678,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 150
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-grove-boundary-resolution
@@ -709,6 +698,7 @@ MonoBehaviour:
       markers around the hollow; the villages preserve their names and the creatures''
       passage.'
     QuestId: verdant-reach-grove-boundary
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-grove-boundary-mechanism
@@ -733,6 +723,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 45
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -746,6 +737,7 @@ MonoBehaviour:
       of The Refuge Beneath the Roots. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
     QuestId: verdant-reach-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -782,6 +774,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-legendary-invitation
@@ -797,6 +790,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: verdant-reach-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -836,6 +830,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-legendary-resolution
@@ -847,6 +842,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: verdant-reach-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -863,6 +859,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -872,24 +869,23 @@ MonoBehaviour:
     NodeId: adv-champion-camp
     Title: Champion's Rest
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-elite-camp
@@ -897,24 +893,23 @@ MonoBehaviour:
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-legendary-camp
@@ -922,24 +917,23 @@ MonoBehaviour:
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-epilogue
@@ -953,6 +947,7 @@ MonoBehaviour:
       in a new expedition journal; the champions, hidden guardian investigations
       and Tower remain voluntary journeys.
     QuestId: concord-homecoming
+    Objective: 
     Kind: 7
     RequiredFlags:
     - lanterns-beacon-restored
@@ -977,6 +972,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: concord-tower-01-camp
@@ -984,24 +980,23 @@ MonoBehaviour:
     NodeId: adv-concord-tower-01-camp
     Title: Tower 1 Rest Landing
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-01-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-11-camp
@@ -1009,135 +1004,115 @@ MonoBehaviour:
     NodeId: adv-concord-tower-11-camp
     Title: Tower 11 Rest Landing
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-11-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-act-ranger-network-witness
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-witness
     Title: 'Act I: The Rangers'' Broken Circle: Hear the Witness'
-    Speaker: Lira
-    Prompt: Ranger Oren has stopped sending travelers toward the crown because two
-      lookout signals disagree. One lantern points to a flooded bank while the other
-      points to a shelter that its keeper insists is empty.
+    Speaker: Neri, Local Villager
+    Prompt: '{player}! The two lookout lanterns will not agree. One says the shelter
+      is safe. The other says it is empty!'
     QuestId: verdant-reach-act-ranger-network
+    Objective: Meet Neri at the lookout
     Kind: 0
     RequiredFlags:
     - adventure-complete-verdant-reach-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: Ranger Oren has stopped sending travelers toward the crown because
-        two lookout signals disagree. One lantern points to a flooded bank while
-        the other points to a shelter that its keeper insists is empty. The testimony
-        is recorded with its source; compare it with the independent record before
-        deciding the case.
+      Response: Hmm, someone is wrong. Let's look for a clue.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 120
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-record
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-record
     Title: 'Act I: The Rangers'' Broken Circle: Inspect the Independent Record'
-    Speaker: Lira
-    Prompt: 'A ranger duty slate records that a steady lantern means shelter and
-      a covered lantern means a blocked path. Its reverse shows a shared bell rope:
-      both lookouts must acknowledge a warning before either clears it.'
+    Speaker: Lira, Grove Keeper
+    Prompt: Look! A ranger slate. A steady light means shelter. A covered light means
+      danger.
     QuestId: verdant-reach-act-ranger-network
+    Objective: Read the old ranger slate
     Kind: 0
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: 'A ranger duty slate records that a steady lantern means shelter
-        and a covered lantern means a blocked path. Its reverse shows a shared bell
-        rope: both lookouts must acknowledge a warning before either clears it. Its
-        symbols and conditions remain available in your journal for the mechanisms
-        ahead.'
+      Response: Now we can read the lanterns!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 140
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-approach
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-approach
     Title: 'Act I: The Rangers'' Broken Circle: Choose Your Investigation'
-    Speaker: Lira
-    Prompt: 'Ranger Oren has stopped sending travelers toward the crown because two
-      lookout signals disagree. One lantern points to a flooded bank while the other
-      points to a shelter that its keeper insists is empty.
-
-
-      Two approaches
-      can establish what happened. Choose whom to work beside first; their evidence
-      determines the assistance you can later use.'
+    Speaker: Lira, Grove Keeper
+    Prompt: We can help the flooded bank or the quiet shelter first. Which feels
+      right to you, {player}?
     QuestId: verdant-reach-act-ranger-network
+    Objective: Choose who to help first
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-record
     Choices:
     - Id: route-a
       Caption: Inspect the flooded lookout
-      Response: The lookout keeper reveals a jammed lantern cover. You free it with
-        the keeper watching, preserving the warning rather than pretending the flood
-        has ended.
+      Response: Good choice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Visit the supposedly empty shelter
-      Response: A family is living below the shelter's raised floor. Their quiet
-        warning explains why an apparently empty building must keep its shelter lantern
-        lit.
+      Response: Good choice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 160
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-mechanism
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-mechanism
     Title: 'Act I: The Rangers'' Broken Circle: Restore the Working Mechanism'
-    Speaker: Lira
-    Prompt: 'At the first signal post the cover and steady flame have been placed
-      on the wrong arms. Use the duty slate learned at the ranger station to distinguish
-      a blocked bank from an occupied shelter.
-
-
-      A wrong arrangement is safe
-      to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Neri, Local Villager
+    Prompt: The lantern covers are on the wrong sides! Can you swap them?
     QuestId: verdant-reach-act-ranger-network
+    Objective: Fix the lookout lanterns
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-approach
@@ -1153,9 +1128,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Cover the bank lantern and keep the shelter steady
-      Response: Cover the bank lantern and keep the shelter steady. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Click! The shelter lantern glows warm and steady again.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-mechanism-solve
@@ -1176,21 +1149,17 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 180
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-dispute
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-dispute
     Title: 'Act I: The Rangers'' Broken Circle: Test the Contradiction'
-    Speaker: Lira
-    Prompt: 'The ranger''s relief partner blames a creature for moving the signal.
-      Oren''s slate records the shared bell rope, and you have just seen a mechanical
-      cover jam; which finding fits both observations?
-
-
-      A wrong arrangement
-      is safe to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Neri, Local Villager
+    Prompt: Some people blame a sneaky monster. But that does not feel right to me.
     QuestId: verdant-reach-act-ranger-network
+    Objective: Ask Neri what went wrong
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-mechanism
@@ -1215,9 +1184,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The warning failed between the two lookout keepers
-      Response: The warning failed between the two lookout keepers. The hearing must
-        now respond to what the evidence establishes instead of repeating the original
-        accusation.
+      Response: Nobody is to blame. The two lookouts just never heard each other!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-dispute-solve
@@ -1231,33 +1198,24 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-action
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-action
     Title: 'Act I: The Rangers'' Broken Circle: Act on the Finding'
-    Speaker: Lira
-    Prompt: 'The ranger''s relief partner blames a creature for moving the signal.
-      Oren''s slate records the shared bell rope, and you have just seen a mechanical
-      cover jam; which finding fits both observations?
-
-
-      The finding is recorded:
-      The warning failed between the two lookout keepers. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Speaker: Lira, Grove Keeper
+    Prompt: Let's ring both bells so both lookouts hear the warning.
     QuestId: verdant-reach-act-ranger-network
+    Objective: Ring the lookout bells
     Kind: 5
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the flooded lookout'
-      Response: The lookout keeper reveals a jammed lantern cover. You free it with
-        the keeper watching, preserving the warning rather than pretending the flood
-        has ended. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Ding dong! They both answered. Great teamwork, {player}!
       RequiredFlags:
       - adventure-choice-verdant-reach-act-ranger-network-approach-route-a
       GrantedFlags:
@@ -1265,10 +1223,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Visit the supposedly empty shelter'
-      Response: A family is living below the shelter's raised floor. Their quiet
-        warning explains why an apparently empty building must keep its shelter lantern
-        lit. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Ding dong! They both answered. Great teamwork, {player}!
       RequiredFlags:
       - adventure-choice-verdant-reach-act-ranger-network-approach-route-b
       GrantedFlags:
@@ -1276,21 +1231,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 220
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-balance
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-balance
     Title: 'Act I: The Rangers'' Broken Circle: Protect the Next Traveler'
-    Speaker: Lira
-    Prompt: 'Both lookouts can now hear one bell, but only one keeper has answered.
-      Decide when the circle is safe to clear using the acknowledgment rule on the
-      slate.
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Neri, Local Villager
+    Prompt: Let's make sure the signals keep working for travelers.
     QuestId: verdant-reach-act-ranger-network
+    Objective: Make the signals safe for everyone
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-action
@@ -1313,9 +1264,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Wait for both keepers' acknowledgment, not a clock
-      Response: Wait for both keepers' acknowledgment, not a clock. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Now anyone can read them. The little monsters feel safer already.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-balance-solve
@@ -1329,18 +1278,17 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-conclusion
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-ranger-network-conclusion
     Title: 'Act I: The Rangers'' Broken Circle: The Lasting Resolution'
-    Speaker: Lira
-    Prompt: The ranger circle can reopen with its full warning rule preserved. Decide
-      whether its first public record belongs at the village shelter or at both lookout
-      posts. The mechanism, witness, contradiction and ongoing protection are all
-      recorded; choose who will carry that work after your party leaves.
+    Speaker: Lira, Grove Keeper
+    Prompt: The lookout lanterns shine again! Where should we keep the ranger slate?
     QuestId: verdant-reach-act-ranger-network
+    Objective: Tell Lira the good news
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-balance
@@ -1348,24 +1296,21 @@ MonoBehaviour:
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The warning failed between the two lookout keepers. Wait for both
-        keepers' acknowledgment, not a clock. The community preserves the complete
-        evidence and its chosen public resolution.
+      Response: At the village shelter, where everyone can see it. One lantern fixed!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Record both lookout keepers as equal witnesses. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: At the village shelter, where everyone can see it. One lantern fixed!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-conclusion-paired
       Correct: 1
     RewardCoins: 70
     RewardExperience: 320
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-trial-a-camp
@@ -1373,24 +1318,23 @@ MonoBehaviour:
     NodeId: adv-verdant-reach-act-ranger-network-trial-a-camp
     Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-trial-b-camp
@@ -1398,131 +1342,114 @@ MonoBehaviour:
     NodeId: adv-verdant-reach-act-ranger-network-trial-b-camp
     Title: 'Act I: The Rangers'' Broken Circle: Trial Shelter'
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-verdant-reach-act-ranger-network-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-ranger-network-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-witness
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-witness
     Title: 'Act II: The Willow Refuge Hearing: Hear the Witness'
-    Speaker: Lira
-    Prompt: The willow families are accused of diverting water from the grove. Their
-      cups are dry, yet fresh mud marks a raised garden channel above the bridge.
+    Speaker: Neri, Local Villager
+    Prompt: The willow pond is full of mud! The pond monsters cannot drink.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Visit the willow pond
     Kind: 0
     RequiredFlags:
     - adventure-complete-verdant-reach-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: The willow families are accused of diverting water from the grove.
-        Their cups are dry, yet fresh mud marks a raised garden channel above the
-        bridge. The testimony is recorded with its source; compare it with the independent
-        record before deciding the case.
+      Response: Poor little ones. Let's find where the mud comes from.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 120
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-record
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-record
     Title: 'Act II: The Willow Refuge Hearing: Inspect the Independent Record'
-    Speaker: Lira
-    Prompt: A bridge plan labels the high channel as rain overflow and the lower
-      channel as refuge water. A note warns that opening the high gate before clearing
-      the lower screen forces mud into the drinking pool.
+    Speaker: Rowan, Traveling Scholar
+    Prompt: This bridge plan shows two water gates. Open the top gate first and mud
+      floods the pond.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Study the bridge plan with Rowan
     Kind: 0
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: A bridge plan labels the high channel as rain overflow and the lower
-        channel as refuge water. A note warns that opening the high gate before clearing
-        the lower screen forces mud into the drinking pool. Its symbols and conditions
-        remain available in your journal for the mechanisms ahead.
+      Response: Clean gate first, then the top one. Got it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 140
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-approach
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-approach
     Title: 'Act II: The Willow Refuge Hearing: Choose Your Investigation'
-    Speaker: Lira
-    Prompt: 'The willow families are accused of diverting water from the grove. Their
-      cups are dry, yet fresh mud marks a raised garden channel above the bridge.
-
-
-      Two
-      approaches can establish what happened. Choose whom to work beside first; their
-      evidence determines the assistance you can later use.'
+    Speaker: Lira, Grove Keeper
+    Prompt: The pond families and the gardeners both want to help. Who should we
+      ask first?
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Pick a helper to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-record
     Choices:
     - Id: route-a
       Caption: Hear the bridge families beside their cups
-      Response: The families preserve yesterday's clear-water cloth as a comparison
-        sample. Its fine grit differs from the garden mud and can identify which
-        channel needs repair.
+      Response: Great! They will tell us what they know.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Trace the raised garden channel
-      Response: The upper gardeners reveal an overflow board fitted backward after
-        the last storm. They offer the board as evidence rather than asking you to
-        blame their neighbors.
+      Response: Great! They will tell us what they know.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 160
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-mechanism
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-mechanism
     Title: 'Act II: The Willow Refuge Hearing: Restore the Working Mechanism'
-    Speaker: Lira
-    Prompt: 'Two gates feed the willow pool. Follow the bridge plan to make drinking
-      water safe before reopening the overflow path; no rain or real-world weather
-      is required.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Rowan, Traveling Scholar
+    Prompt: Clear the lower screen first. Then open the top gate.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Open the water gates in order
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-approach
@@ -1545,9 +1472,8 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Clear the lower screen before opening the high overflow
-      Response: Clear the lower screen before opening the high overflow. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Whoosh! Clear water runs into the pond. The pond monsters splash
+        for joy!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-mechanism-solve
@@ -1561,21 +1487,18 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 180
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-dispute
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-dispute
     Title: 'Act II: The Willow Refuge Hearing: Test the Contradiction'
-    Speaker: Lira
-    Prompt: 'The hearing sees fresh garden mud and assumes that the gardeners stole
-      clean water. Compare the plan''s channel labels with the dry cups before deciding
-      what the mud actually proves.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Neri, Local Villager
+    Prompt: Someone says the gardeners stole the water. But the mud tells a different
+      story.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Listen to the gardeners
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-mechanism
@@ -1607,32 +1530,24 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Overflow reached the pool because the lower screen was blocked
-      Response: Overflow reached the pool because the lower screen was blocked. The
-        hearing must now respond to what the evidence establishes instead of repeating
-        the original accusation.
+      Response: The screen was just blocked! The gardeners did nothing wrong.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-dispute-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-action
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-action
     Title: 'Act II: The Willow Refuge Hearing: Act on the Finding'
-    Speaker: Lira
-    Prompt: 'The hearing sees fresh garden mud and assumes that the gardeners stole
-      clean water. Compare the plan''s channel labels with the dry cups before deciding
-      what the mud actually proves.
-
-
-      The finding is recorded: Overflow reached
-      the pool because the lower screen was blocked. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Speaker: Lira, Grove Keeper
+    Prompt: Let's clear the blocked gate together.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Clear the blocked water gate
     Kind: 5
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-dispute
@@ -1640,10 +1555,7 @@ MonoBehaviour:
     - Id: route-a
       Caption: 'Apply the assistance from: Hear the bridge families beside their
         cups'
-      Response: The families preserve yesterday's clear-water cloth as a comparison
-        sample. Its fine grit differs from the garden mud and can identify which
-        channel needs repair. You put that evidence to work while preserving the
-        other community's right to be heard.
+      Response: All clear! Water flows to the pond and the garden. Everyone cheers.
       RequiredFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-approach-route-a
       GrantedFlags:
@@ -1651,10 +1563,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Trace the raised garden channel'
-      Response: The upper gardeners reveal an overflow board fitted backward after
-        the last storm. They offer the board as evidence rather than asking you to
-        blame their neighbors. You put that evidence to work while preserving the
-        other community's right to be heard.
+      Response: All clear! Water flows to the pond and the garden. Everyone cheers.
       RequiredFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-approach-route-b
       GrantedFlags:
@@ -1662,21 +1571,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 220
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-balance
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-balance
     Title: 'Act II: The Willow Refuge Hearing: Protect the Next Traveler'
-    Speaker: Lira
-    Prompt: 'The reopened pool can supply the refuge and the garden, but the keeper
-      proposes sealing the refuge branch to prevent future disputes. Which arrangement
-      follows the two-channel plan?
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Rowan, Traveling Scholar
+    Prompt: Let's leave the gates easy to check next time.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Make the gates easy to check
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-action
@@ -1706,27 +1611,24 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep clean refuge flow and a separate overflow route
-      Response: Keep clean refuge flow and a separate overflow route. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Now both sides can look after the water. No more muddy surprises!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-balance-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-conclusion
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-willow-refuge-conclusion
     Title: 'Act II: The Willow Refuge Hearing: The Lasting Resolution'
-    Speaker: Lira
-    Prompt: Clean water reaches both sides of the bridge. Decide whether to hold
-      the next inspection as a shared lesson or entrust each side with checking its
-      neighbor's channel. The mechanism, witness, contradiction and ongoing protection
-      are all recorded; choose who will carry that work after your party leaves.
+    Speaker: Lira, Grove Keeper
+    Prompt: The pond is sparkling again! The little monsters came back to play.
     QuestId: verdant-reach-act-willow-refuge
+    Objective: Tell Lira about the pond
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-balance
@@ -1734,24 +1636,21 @@ MonoBehaviour:
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: Overflow reached the pool because the lower screen was blocked. Keep
-        clean refuge flow and a separate overflow route. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: You are a real forest helper, {player}. The Heart is getting stronger.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Give both communities access to inspect their shared channels. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: You are a real forest helper, {player}. The Heart is getting stronger.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-conclusion-paired
       Correct: 1
     RewardCoins: 70
     RewardExperience: 320
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-trial-a-camp
@@ -1759,24 +1658,23 @@ MonoBehaviour:
     NodeId: adv-verdant-reach-act-willow-refuge-trial-a-camp
     Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-trial-b-camp
@@ -1784,143 +1682,121 @@ MonoBehaviour:
     NodeId: adv-verdant-reach-act-willow-refuge-trial-b-camp
     Title: 'Act II: The Willow Refuge Hearing: Trial Shelter'
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-verdant-reach-act-willow-refuge-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-willow-refuge-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-witness
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-witness
     Title: 'Act III: The Hollow Heart''s Witness: Hear the Witness'
-    Speaker: Lira
-    Prompt: Beneath the Hollow Heart a broken memorial calls the Root Warden a thief
-      of light. A smaller stone beside it thanks the same warden for keeping frightened
-      creatures alive through a dark winter.
+    Speaker: Lira, Grove Keeper
+    Prompt: This is the Hollow Heart, the center of the forest. An old sign says
+      the Root Warden stole its light. That cannot be right...
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Go to the Hollow Heart
     Kind: 0
     RequiredFlags:
     - adventure-complete-verdant-reach-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: Beneath the Hollow Heart a broken memorial calls the Root Warden
-        a thief of light. A smaller stone beside it thanks the same warden for keeping
-        frightened creatures alive through a dark winter. The testimony is recorded
-        with its source; compare it with the independent record before deciding the
-        case.
+      Response: Let's find the truth, {player}.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 120
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-record
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-record
     Title: 'Act III: The Hollow Heart''s Witness: Inspect the Independent Record'
-    Speaker: Lira
-    Prompt: The shelter record says a root-spark must leave through a living channel
-      and a witness must keep that channel nourished. A crown-shaped lock is only
-      a transport brace; it was never meant to seal the heart.
+    Speaker: Lira, Grove Keeper
+    Prompt: 'A little stone says: Thank you, Warden, for keeping us warm. So the
+      Warden kept the monsters safe!'
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Read the old winter stone
     Kind: 0
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The shelter record says a root-spark must leave through a living
-        channel and a witness must keep that channel nourished. A crown-shaped lock
-        is only a transport brace; it was never meant to seal the heart. Its symbols
-        and conditions remain available in your journal for the mechanisms ahead.
+      Response: The Warden is a friend, not a thief!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 140
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-approach
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-approach
     Title: 'Act III: The Hollow Heart''s Witness: Choose Your Investigation'
-    Speaker: Lira
-    Prompt: 'Beneath the Hollow Heart a broken memorial calls the Root Warden a thief
-      of light. A smaller stone beside it thanks the same warden for keeping frightened
-      creatures alive through a dark winter.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Speaker: Lira, Grove Keeper
+    Prompt: We can follow the living roots, or read the winter stone again.
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Choose how to reach the Heart
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-record
     Choices:
     - Id: route-a
       Caption: Study the winter shelter record
-      Response: The winter record preserves the names of creatures who survived beneath
-        the roots. Their descendants can witness a gift freely carried out rather
-        than a treasure taken by force.
+      Response: Good idea. Let's try it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Follow the living root channel
-      Response: The living channel reaches a neglected spring. You clear its path
-        with the tenders, giving the heart a source that remains after a spark leaves
-        it.
+      Response: Good idea. Let's try it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 160
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-mechanism
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-mechanism
     Title: 'Act III: The Hollow Heart''s Witness: Restore the Working Mechanism'
-    Speaker: Lira
-    Prompt: 'The transport brace has been mistaken for a permanent lock. Use the
-      shelter record to prepare a living route before opening it, so the heart can
-      keep nourishing those who remain.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Lira, Grove Keeper
+    Prompt: The roots are dry. Please water the root channel first.
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Water the living root
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-approach
     Choices:
     - Id: solve
       Caption: Nourish the living channel before releasing the brace
-      Response: Nourish the living channel before releasing the brace. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: The roots drink it up, and the Heart glows a little brighter.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-mechanism-solve
@@ -1950,21 +1826,17 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 180
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-dispute
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-dispute
     Title: 'Act III: The Hollow Heart''s Witness: Test the Contradiction'
-    Speaker: Lira
-    Prompt: 'The old accusation treats a light kept for shelter as stolen property.
-      Compare it with the named winter survivors and the record''s living-channel
-      rule.
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Lira, Grove Keeper
+    Prompt: Some say the Warden hoards the light. Do you believe that, {player}?
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Talk about the old rumor
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-mechanism
@@ -1981,9 +1853,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The warden preserved a refuge, not a private hoard
-      Response: The warden preserved a refuge, not a private hoard. The hearing must
-        now respond to what the evidence establishes instead of repeating the original
-        accusation.
+      Response: Not me! The names on the stone show who the light protected.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-dispute-solve
@@ -2005,32 +1875,24 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-action
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-action
     Title: 'Act III: The Hollow Heart''s Witness: Act on the Finding'
-    Speaker: Lira
-    Prompt: 'The old accusation treats a light kept for shelter as stolen property.
-      Compare it with the named winter survivors and the record''s living-channel
-      rule.
-
-
-      The finding is recorded: The warden preserved a refuge, not a
-      private hoard. Use the assistance established on your chosen investigation
-      route; an unrelated title or a stronger companion cannot replace that evidence.'
+    Speaker: Lira, Grove Keeper
+    Prompt: Let's keep the roots fed so the Warden can share its light.
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Help the Warden share the light
     Kind: 5
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Study the winter shelter record'
-      Response: The winter record preserves the names of creatures who survived beneath
-        the roots. Their descendants can witness a gift freely carried out rather
-        than a treasure taken by force. You put that evidence to work while preserving
-        the other community's right to be heard.
+      Response: The Warden nods. The Heart hums a happy song.
       RequiredFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-approach-route-a
       GrantedFlags:
@@ -2038,10 +1900,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Follow the living root channel'
-      Response: The living channel reaches a neglected spring. You clear its path
-        with the tenders, giving the heart a source that remains after a spark leaves
-        it. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: The Warden nods. The Heart hums a happy song.
       RequiredFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-approach-route-b
       GrantedFlags:
@@ -2049,21 +1908,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 220
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-balance
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-balance
     Title: 'Act III: The Hollow Heart''s Witness: Protect the Next Traveler'
-    Speaker: Lira
-    Prompt: 'The heart can offer one spark while its channels remain alive. Should
-      the witness seal the remaining spring or keep tending the source after the
-      gift leaves?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Lira, Grove Keeper
+    Prompt: Let's leave the little spring open, so the Heart never runs dry.
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Keep the little spring open
     Kind: 1
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-action
@@ -2079,9 +1934,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep tending the source after the gift leaves
-      Response: Keep tending the source after the gift leaves. The practical protection
-        remains in place after the first success; a second keeper can now test your
-        response to a changed tactical pattern.
+      Response: Now the Heart can share its light and stay strong.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-balance-solve
@@ -2102,19 +1955,17 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-conclusion
     MapId: verdant-reach
     NodeId: adv-verdant-reach-act-hollow-witness-conclusion
     Title: 'Act III: The Hollow Heart''s Witness: The Lasting Resolution'
-    Speaker: Lira
-    Prompt: The Root Warden can be approached with a repaired history and a living
-      channel. Decide whether the witness record should remain beneath the Heart
-      or travel as a copied promise to Mira. The mechanism, witness, contradiction
-      and ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Speaker: Lira, Grove Keeper
+    Prompt: The Hollow Heart is stronger now. The Warden wants to meet you one day!
     QuestId: verdant-reach-act-hollow-witness
+    Objective: Go back to Lira
     Kind: 2
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-balance
@@ -2122,24 +1973,21 @@ MonoBehaviour:
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The warden preserved a refuge, not a private hoard. Keep tending
-        the source after the gift leaves. The community preserves the complete evidence
-        and its chosen public resolution.
+      Response: Soon, {player}. First, let's get ready for the road ahead.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Record both the carried gift and the refuge left alive. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: Soon, {player}. First, let's get ready for the road ahead.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-conclusion-paired
       Correct: 1
     RewardCoins: 70
     RewardExperience: 320
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-trial-a-camp
@@ -2147,24 +1995,23 @@ MonoBehaviour:
     NodeId: adv-verdant-reach-act-hollow-witness-trial-a-camp
     Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-trial-b-camp
@@ -2172,31 +2019,31 @@ MonoBehaviour:
     NodeId: adv-verdant-reach-act-hollow-witness-trial-b-camp
     Title: 'Act III: The Hollow Heart''s Witness: Trial Shelter'
     Speaker: A Lantern Road Tender
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-verdant-reach-act-hollow-witness-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-verdant-reach-act-hollow-witness-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: verdant-reach-promise
     MapId: verdant-reach
     Title: The Refuge Beneath the Roots
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - verdant-reach-main-1
     - verdant-reach-act-ranger-network-witness
@@ -2228,6 +2075,7 @@ MonoBehaviour:
     - verdant-reach-main-4
     - verdant-reach-main-5
     Optional: 0
+    Retired: 0
   - Id: verdant-reach-lost-cartographer
     MapId: verdant-reach
     Title: The Map Beneath the Moss
@@ -2239,6 +2087,7 @@ MonoBehaviour:
     - verdant-reach-lost-cartographer-mechanism
     - verdant-reach-lost-cartographer-resolution
     Optional: 1
+    Retired: 1
   - Id: verdant-reach-grove-boundary
     MapId: verdant-reach
     Title: A Line Through the Grove
@@ -2249,6 +2098,7 @@ MonoBehaviour:
     - verdant-reach-grove-boundary-mechanism
     - verdant-reach-grove-boundary-resolution
     Optional: 1
+    Retired: 1
   - Id: verdant-reach-legendary-investigation
     MapId: verdant-reach
     Title: The Hidden Guardian of Verdant Reach
@@ -2259,6 +2109,7 @@ MonoBehaviour:
     - verdant-reach-legendary-invitation
     - verdant-reach-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: verdant-reach-act-ranger-network
     MapId: verdant-reach
     Title: 'Act I: The Rangers'' Broken Circle'
@@ -2278,6 +2129,7 @@ MonoBehaviour:
     - verdant-reach-act-ranger-network-balance
     - verdant-reach-act-ranger-network-conclusion
     Optional: 0
+    Retired: 0
   - Id: verdant-reach-act-willow-refuge
     MapId: verdant-reach
     Title: 'Act II: The Willow Refuge Hearing'
@@ -2296,6 +2148,7 @@ MonoBehaviour:
     - verdant-reach-act-willow-refuge-balance
     - verdant-reach-act-willow-refuge-conclusion
     Optional: 0
+    Retired: 0
   - Id: verdant-reach-act-hollow-witness
     MapId: verdant-reach
     Title: 'Act III: The Hollow Heart''s Witness'
@@ -2315,6 +2168,7 @@ MonoBehaviour:
     - verdant-reach-act-hollow-witness-balance
     - verdant-reach-act-hollow-witness-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: verdant-reach-champion
     MapId: verdant-reach

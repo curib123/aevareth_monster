@@ -87,7 +87,7 @@ namespace Aevareth.Adventure
         {
             if(map==null||node==null)return null;_adventureMaps[map.Id]=map;
             var catalog=AdventureCatalog;var activity=catalog!=null?(!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id)):null;
-            if(activity==null||activity.MapId!=map.Id||activity.NodeId!=node.Id)return null;
+            if(activity==null||activity.MapId!=map.Id||activity.NodeId!=node.Id||catalog.IsRetired(activity))return null;
             return activity.Kind==AdventureKind.Camp||!IsAdventureComplete(activity.Id)?activity:null;
         }
         public string AdventureActivityError(AdventureActivity activity)
@@ -112,7 +112,7 @@ namespace Aevareth.Adventure
         {
             _adventureResponseId=activityId;_adventureResponse=string.Empty;
             if(catalog==null||catalog!=AdventureCatalog)return AdventureFail(activityId,"Use the current authored adventure catalog.");
-            var activity=catalog.FindActivity(activityId);if(activity==null)return AdventureFail(activityId,"This activity is unavailable.");
+            var activity=catalog.FindActivity(activityId);if(activity==null||catalog.IsRetired(activity))return AdventureFail(activityId,"This activity is unavailable.");
             string operation="adventure:"+activityId+":"+choiceId;
             if(!CheckCommerceReceipt(transactionId,operation,out bool done))return AdventureFail(activityId,LastError);
             if(done){_adventureResponse="Your choice is already saved.";return true;}
@@ -200,12 +200,20 @@ namespace Aevareth.Adventure
             }
             updated.RecordCommerceReceipt(transactionId,operation);return CommitCommerce(updated);
         }
+        /// <summary>True for a road node whose side quest was retired. It stays walkable and unlocked, but has no event.</summary>
+        private bool IsRetiredAdventureNode(MapDefinition map,MapNodeDefinition node)
+        {
+            var catalog=AdventureCatalog;if(catalog==null||map==null||node==null)return false;
+            var activity=!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id);
+            return activity!=null&&activity.MapId==map.Id&&activity.NodeId==node.Id&&catalog.IsRetired(activity);
+        }
         private string AdventureNodeLockedReason(MapDefinition map,MapNodeDefinition node)
         {
             if(map==null||node==null)return string.Empty;_adventureMaps[map.Id]=map;
             if (Progress.HasStoryFlag(AdventureFlags.Initialized) && !PostgameRules.IsLegacy(Progress) &&
                 AdventureCatalog != null && !AdventureCatalog.IsWorldStoryValid(map.Id))
                 return "This realm's story is unavailable. Your progress is preserved.";
+            if(IsRetiredAdventureNode(map,node))return string.Empty;
             if(node.AdventureRequiredFlags!=null&&node.AdventureRequiredFlags.Length>0&&!(node.Id=="guardian"&&PostgameRules.IsLegacy(Progress)))
                 if(!PostgameRules.HasFlags(Progress,node.AdventureRequiredFlags))return "Follow this realm's journal clues and complete the required investigations first.";
             return string.Empty;
@@ -255,7 +263,7 @@ namespace Aevareth.Adventure
             if(PostgameRules.MainAdventureComplete(Progress))return "Complete the remaining world stories and required quests before the Concord Homecoming.";
             if(Progress.HasStoryFlag(AdventureFlags.Initialized)&&catalog?.Chapters!=null)
                 foreach(var chapter in catalog.Chapters)if(chapter!=null&&chapter.MapId==Progress.CurrentMapId&&chapter.MainActivityIds!=null)
-                    foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return chapter.Title+" · "+activity.Title+". Follow its clue in the Journey Journal.";}
+                    foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return CampaignJournal.StopObjective(chapter,activity);}
             return CampaignJournal.Objective(Progress);
         }
     }

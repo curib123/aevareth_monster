@@ -99,9 +99,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Eira, Aurora Keeper
     Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: Our aurora used to guide lost companions through the white nights.
-      Its reflection is fading beneath the fjord. Follow the old shelter route, listen
-      to the glacier's memory and win the Frost Sigil's quiet light.
+    Dialogue: Welcome back, {player}! The aurora is brighter with you here.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -303,8 +301,7 @@ MonoBehaviour:
     Speaker: Eira, Aurora Keeper
     Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
     Dialogue: A winter shelter is never full while someone waits outside. Our ancestors
-      carved that promise into the glacier. Take its memory beyond the ice gate and
-      let the guardian see whom you protect.
+      carved that promise in the glacier.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -424,7 +421,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Kiri, Wintergate Sentinel
     Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
+    Dialogue: Brave and warm-hearted, {player}. Show me your bond and the shrine
       will open.
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     TrainerTeam:
@@ -515,8 +512,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Glaciercrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Endure without closing your heart. The longest night ends when one
-      lantern answers another.
+    Dialogue: Stay strong without closing your heart. One lantern can light another.
     TrainerMonster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1325,8 +1321,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ulric, Ice Archivist
     Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1688,8 +1684,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Bjorn, Snow Ranger
     Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Want a friendly match in the snow? Show me your team!
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
@@ -2866,9 +2861,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Bjorn, Snow Ranger
     Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Ready for a snow match? Show me your best!
     TrainerMonster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
@@ -2948,9 +2941,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nessa, Fjord Neighbor
     Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Let's see if your heart is as warm as your team!
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
@@ -3517,9 +3508,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Bjorn, Snow Ranger
     Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The ice is slippery. Stay sharp!
     TrainerMonster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
@@ -3599,9 +3588,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nessa, Fjord Neighbor
     Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You saved the sled. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
@@ -4168,9 +4155,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Bjorn, Snow Ranger
     Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Last match before the glacier. Ready?
     TrainerMonster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
@@ -4250,9 +4235,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nessa, Fjord Neighbor
     Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, and the aurora is yours!
     TrainerMonster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}

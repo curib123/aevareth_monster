@@ -15,6 +15,8 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform _safeArea, _panel;
         [SerializeField] private CanvasGroup _fade, _backdropFade, _captureFade;
         [SerializeField] private Image _portrait;
+        [Tooltip("Shared framing for character portraits. Measured once by the explicit Editor tool.")]
+        [SerializeField] private DialoguePortraitLayout _portraitLayout;
         [SerializeField] private RawImage _backdrop;
         [SerializeField] private Text _speaker, _indicator, _error;
         [SerializeField] private TextMeshProUGUI _body;
@@ -316,7 +318,18 @@ namespace Aevareth.UI
             rect.anchoredPosition = new Vector2(0, _panelPosition.y + _panel.sizeDelta.y - 4);
             rect.sizeDelta = new Vector2(Mathf.Min(520 * scale, width * .55f), Mathf.Min(700 * scale, height - _panel.sizeDelta.y - 80 * scale));
             var sizing = MonsterStageSizing.Load();
-            if (sizing == null || !sizing.TryGetForm(_portrait.sprite, out _, out _)) return;
+            bool monster = sizing != null && sizing.TryGetForm(_portrait.sprite, out _, out _);
+            if (!monster && _portraitLayout != null && _portrait.sprite != null)
+            {
+                // Characters: fit the art that can actually be seen, uniformly, inside the safe area.
+                float panelTop = _panelPosition.y + _panel.sizeDelta.y;
+                _portraitLayout.Fit(_portrait.sprite, scale, width, height - panelTop, panelTop, out var fitted, out var position);
+                _portrait.preserveAspect = true;
+                rect.sizeDelta = fitted;
+                rect.anchoredPosition = position;
+                return;
+            }
+            if (!monster) return;
             var slot = new Rect((Vector2)rect.localPosition + rect.rect.min, rect.rect.size);
             MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Dialogue);
         }

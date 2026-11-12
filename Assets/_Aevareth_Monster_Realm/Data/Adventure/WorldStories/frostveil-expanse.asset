@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldId: frostveil-expanse
   Chapters:
   - MapId: frostveil-expanse
-    Title: Shelters of the Long Aurora
+    Title: The Frozen Promise
     Index: 5
     MinHours: 6.5
     MaxHours: 8.5
@@ -70,23 +70,23 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-1
     Title: 'Shelters of the Long Aurora: The Evidence'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'A glacier relief reflects three shelter signs: an open door, a covered
-      lantern and a guiding star. Eira explains that the glacier holds a memory of
-      welcoming a traveler, protecting their light and only then sending them onward.'
+    Prompt: Look up, {player}. The aurora is fading and the cold is creeping closer.
+      Some travelers have not come back.
     QuestId: frostveil-expanse-promise
+    Objective: Look at the dim aurora
     Kind: 0
     RequiredFlags: []
     Choices:
     - Id: record
       Caption: Record the evidence
-      Response: You trace door, lantern, star. The reflection plates turn by hand
-        and hold their positions until you change them.
+      Response: Let's find them before the night gets longer.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-main-1-record
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-2
@@ -94,10 +94,10 @@ MonoBehaviour:
     NodeId: trail-keeper-path-brook-2
     Title: 'Shelters of the Long Aurora: The First Road'
     Speaker: Eira, Aurora Keeper
-    Prompt: Lost surveyors wait on the surface fjord while a family shelters in blue
-      caverns. Choose a route to reach one first; both groups can help reveal the
-      glacier's oldest memory.
+    Prompt: Surveyors wait on the fjord, and a family hides in the blue caves. Who
+      first?
     QuestId: frostveil-expanse-promise
+    Objective: Choose which group to find first
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-1
@@ -105,22 +105,21 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: Follow the surface shelter route
-      Response: The surveyors lend a shelter map etched on frostglass. It reveals
-        a safe reflection angle through the glacier's outer wall.
+      Response: Good pick! The other group will help us soon.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-main-2-route-a
       Correct: 1
     - Id: route-b
       Caption: Enter the blue caverns
-      Response: The cavern family lends an old covered lantern. Its steady glow reveals
-        the glacier's memory without cracking the ice.
+      Response: Good pick! The other group will help us soon.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-main-2-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-3
@@ -128,14 +127,10 @@ MonoBehaviour:
     NodeId: trail-wild-meadow-path-bridge-1
     Title: 'Shelters of the Long Aurora: The Mechanism'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'Three reflection plates show door, lantern and star. Which sequence
-      follows the winter relief and guides travelers safely through the glacier?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: Three mirrors show a door, a lantern and a star. Which order guides travelers
+      safely?
     QuestId: frostveil-expanse-promise
+    Objective: Turn the three glacier mirrors
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-2
@@ -143,8 +138,7 @@ MonoBehaviour:
     Choices:
     - Id: solve
       Caption: Open door, covered lantern, guiding star
-      Response: The glacier reflects a line of open shelters. A quiet cavern route
-        appears beneath the fjord.
+      Response: Door, lantern, star! The glacier lights a safe path.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-main-3-solve
@@ -172,6 +166,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 850
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-route-a
@@ -179,24 +174,24 @@ MonoBehaviour:
     NodeId: adv-route-a
     Title: Follow the surface shelter route
     Speaker: Eira, Aurora Keeper
-    Prompt: The surveyors lend a shelter map etched on frostglass. It reveals a safe
-      reflection angle through the glacier's outer wall. Investigate the route's
-      evidence here before returning to resolve the shared mechanism.
+    Prompt: Remember the surveyors? Their glass map shows the safe way. Let's thank
+      them!
     QuestId: frostveil-expanse-promise
+    Objective: Thank the surveyors again
     Kind: 5
     RequiredFlags:
     - adventure-choice-frostveil-expanse-main-2-route-a
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The surveyors lend a shelter map etched on frostglass. It reveals
-        a safe reflection angle through the glacier's outer wall.
+      Response: Their map shows a path through the glacier wall.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-route-a-witness
       Correct: 1
     RewardCoins: 0
     RewardExperience: 675
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-route-b
@@ -204,24 +199,24 @@ MonoBehaviour:
     NodeId: adv-route-b
     Title: Enter the blue caverns
     Speaker: Eira, Aurora Keeper
-    Prompt: The cavern family lends an old covered lantern. Its steady glow reveals
-      the glacier's memory without cracking the ice. Investigate the route's evidence
-      here before returning to resolve the shared mechanism.
+    Prompt: Remember the cave family? Their covered lantern glows without cracking
+      the ice. Let's thank them!
     QuestId: frostveil-expanse-promise
+    Objective: Thank the cave family again
     Kind: 5
     RequiredFlags:
     - adventure-choice-frostveil-expanse-main-2-route-b
     Choices:
     - Id: witness
       Caption: Work with this route's witnesses
-      Response: The cavern family lends an old covered lantern. Its steady glow reveals
-        the glacier's memory without cracking the ice.
+      Response: Their lantern lights the missing shelter.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-route-b-witness
       Correct: 1
     RewardCoins: 0
     RewardExperience: 675
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-4
@@ -229,9 +224,10 @@ MonoBehaviour:
     NodeId: trail-wild-canopy-lorekeeper-1
     Title: 'Shelters of the Long Aurora: The Shared Resolution'
     Speaker: Eira, Aurora Keeper
-    Prompt: A blank panel interrupts the shelter line. Use the frostglass map or
-      covered lantern from your rescue route to reveal the missing refuge.
+    Prompt: One panel on the ice map is blank. Our new friends carry something that
+      fits it.
     QuestId: frostveil-expanse-promise
+    Objective: Reveal the missing shelter
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-3
@@ -239,9 +235,7 @@ MonoBehaviour:
     Choices:
     - Id: route-a
       Caption: 'Use the help from: Follow the surface shelter route'
-      Response: The surveyors lend a shelter map etched on frostglass. It reveals
-        a safe reflection angle through the glacier's outer wall. The second community
-        now receives the same care.
+      Response: A hidden shelter glows on the map. Warm lights ahead!
       RequiredFlags:
       - adventure-choice-frostveil-expanse-main-2-route-a
       - adventure-complete-frostveil-expanse-route-a
@@ -250,9 +244,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Use the help from: Enter the blue caverns'
-      Response: The cavern family lends an old covered lantern. Its steady glow reveals
-        the glacier's memory without cracking the ice. The first community now shares
-        its aid with its neighbor.
+      Response: A hidden shelter glows on the map. Warm lights ahead!
       RequiredFlags:
       - adventure-choice-frostveil-expanse-main-2-route-b
       - adventure-complete-frostveil-expanse-route-b
@@ -261,6 +253,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 950
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-5
@@ -268,14 +261,10 @@ MonoBehaviour:
     NodeId: trail-wild-ruins-path-rise-1
     Title: 'Shelters of the Long Aurora: The Last Promise'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'The aurora shrine remembers one final traveler outside a crowded shelter.
-      Its door can be barred or its sleeping places shared. What completes the winter
-      vow?
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Prompt: The last shelter can bar its door, or share its beds and open it. Which
+      one is right?
     QuestId: frostveil-expanse-promise
+    Objective: Keep the last shelter door open
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-4
@@ -297,8 +286,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Share the shelter and open its door
-      Response: The aurora reflects every open shelter. Eira can guide the lost by
-        a living promise whose final door remains open.
+      Response: 'Open door! That is why the Concord began: we keep each other warm.'
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-main-5-solve
@@ -312,6 +300,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1150
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-ice
       Count: 2
@@ -324,144 +313,138 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-canopy
     MapId: frostveil-expanse
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-ruins
     MapId: frostveil-expanse
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-sentinel
     MapId: frostveil-expanse
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-guardian
     MapId: frostveil-expanse
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-sparring
     MapId: frostveil-expanse
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-evidence
@@ -473,6 +456,7 @@ MonoBehaviour:
       its ink began to freeze. Their final sketch shows a low shelter under three
       blue arches.
     QuestId: frostveil-expanse-lost-expedition
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -487,6 +471,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-mechanism
@@ -500,6 +485,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-lost-expedition
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-lost-expedition-evidence
@@ -537,6 +523,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-resolution
@@ -556,6 +543,7 @@ MonoBehaviour:
       the blue-arch shelter as a winter base and help the expedition complete a safe
       survey.'
     QuestId: frostveil-expanse-lost-expedition
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-lost-expedition-mechanism
@@ -580,6 +568,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -592,6 +581,7 @@ MonoBehaviour:
     Prompt: Two villages claim a supply sled. Its packing list marks half the food
       for each settlement and a third empty compartment for stranded travelers.
     QuestId: frostveil-expanse-food-route
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -606,6 +596,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-food-route-mechanism
@@ -619,6 +610,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-food-route
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-food-route-evidence
@@ -655,6 +647,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-food-route-resolution
@@ -673,6 +666,7 @@ MonoBehaviour:
       Let each village
       carry the other''s portion to establish a mutual shelter route.'
     QuestId: frostveil-expanse-food-route
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-food-route-mechanism
@@ -697,6 +691,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -709,6 +704,7 @@ MonoBehaviour:
     Prompt: 'An astronomer''s notes repeat three shapes beside the aurora: a door,
       a lantern and a star. Their brightness varies, but their order never does.'
     QuestId: frostveil-expanse-aurora-cipher
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -723,6 +719,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-aurora-cipher-mechanism
@@ -736,6 +733,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-aurora-cipher
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-aurora-cipher-evidence
@@ -772,6 +770,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-aurora-cipher-resolution
@@ -790,6 +789,7 @@ MonoBehaviour:
       Teach the village the
       three-shape cipher so each shelter can send a clear message.'
     QuestId: frostveil-expanse-aurora-cipher
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-aurora-cipher-mechanism
@@ -814,6 +814,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -826,6 +827,7 @@ MonoBehaviour:
     Prompt: A migratory herd avoids a sparkling shortcut. Its older tracks follow
       a matte ridge with roots visible through the snow.
     QuestId: frostveil-expanse-migration-refuge
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -840,6 +842,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-migration-refuge-mechanism
@@ -853,6 +856,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-migration-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-migration-refuge-evidence
@@ -889,6 +893,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-migration-refuge-resolution
@@ -907,6 +912,7 @@ MonoBehaviour:
       Build a low guide fence that
       leads travelers and creatures toward the same rooted ridge.'
     QuestId: frostveil-expanse-migration-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-migration-refuge-mechanism
@@ -931,6 +937,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -943,6 +950,7 @@ MonoBehaviour:
     Prompt: A fisher hears notes beneath a frozen lake. Air holes align with old
       bridge supports, and each note changes when a support is tapped gently.
     QuestId: frostveil-expanse-frozen-song
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -957,6 +965,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-frozen-song-mechanism
@@ -970,6 +979,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-frozen-song
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-frozen-song-evidence
@@ -1006,6 +1016,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-frozen-song-resolution
@@ -1024,6 +1035,7 @@ MonoBehaviour:
       Record the song in the
       shelter archive and cushion the supports to protect the fishers'' quiet.'
     QuestId: frostveil-expanse-frozen-song
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-frozen-song-mechanism
@@ -1048,6 +1060,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1061,6 +1074,7 @@ MonoBehaviour:
       of Shelters of the Long Aurora. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
     QuestId: frostveil-expanse-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1096,6 +1110,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 700
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-invitation
@@ -1111,6 +1126,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: frostveil-expanse-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1150,6 +1166,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 800
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-resolution
@@ -1161,6 +1178,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: frostveil-expanse-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1177,6 +1195,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 950
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1185,152 +1204,145 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-elite-camp
     MapId: frostveil-expanse
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-camp
     MapId: frostveil-expanse
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-06-camp
     MapId: frostveil-expanse
     NodeId: adv-concord-tower-06-camp
     Title: Tower 6 Rest Landing
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-06-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-16-camp
     MapId: frostveil-expanse
     NodeId: adv-concord-tower-16-camp
     Title: Tower 16 Rest Landing
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-16-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-act-shelter-line-witness
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-witness
     Title: 'Act I: The Shelter with No Space: Hear the Witness'
-    Speaker: Eira, Aurora Keeper
-    Prompt: A winter shelter hangs a full sign while one room holds only unused ceremonial
-      bedding. Eira's oldest visitor list names travelers who slept there before
-      it was reserved for officials.
+    Speaker: Ulric, Ice Archivist
+    Prompt: '{player}, the shelter signs are all the same snowflake now. Nobody can
+      tell which rooms are full!'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Meet Ulric at the shelters
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-1
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: A winter shelter hangs a full sign while one room holds only unused
-        ceremonial bedding. Eira's oldest visitor list names travelers who slept
-        there before it was reserved for officials. The testimony is recorded with
-        its source; compare it with the independent record before deciding the case.
+      Response: Travelers could get turned away. Let's fix the signs.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-record
@@ -1338,26 +1350,24 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-record
     Title: 'Act I: The Shelter with No Space: Inspect the Independent Record'
     Speaker: Eira, Aurora Keeper
-    Prompt: The shelter charter distinguishes occupied beds from reserved stores.
-      It requires a dry place, a covered lantern and a marked onward route before
-      a traveler is sent outside.
+    Prompt: The old board used a solid door for full and an open door for free. Someone
+      swapped them for a pretty snowflake.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Read the old shelter board
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The shelter charter distinguishes occupied beds from reserved stores.
-        It requires a dry place, a covered lantern and a marked onward route before
-        a traveler is sent outside. Its symbols and conditions remain available in
-        your journal for the mechanisms ahead.
+      Response: Two marks, two meanings. Got it!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-approach
@@ -1365,63 +1375,47 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-approach
     Title: 'Act I: The Shelter with No Space: Choose Your Investigation'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'A winter shelter hangs a full sign while one room holds only unused
-      ceremonial bedding. Eira''s oldest visitor list names travelers who slept there
-      before it was reserved for officials.
-
-
-      Two approaches can establish
-      what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can check the cold rooms or ask the board keeper. Which first?
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Choose where to look first
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-record
     Choices:
     - Id: route-a
       Caption: Hear the travelers beside the full sign
-      Response: The travelers show dry footprints that stop beneath the unused room's
-        window. Their need is for a safe place now, not a claim to the officials'
-        titles.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Inspect the room listed as reserved stores
-      Response: The store keeper finds enough dry bedding behind the ceremonial screen.
-        The reservation category had hidden usable shelter without adding another
-        occupied bed.
+      Response: Good call. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-mechanism
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-mechanism
     Title: 'Act I: The Shelter with No Space: Restore the Working Mechanism'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'The shelter board counts occupied beds and reserved stores as the same
-      thing. Use the charter to distinguish actual capacity from a category that
-      can be changed deliberately.
-
-
-      A wrong arrangement is safe to reset.
-      Review the recorded clues or use the hint, then try again.'
+    Speaker: Ulric, Ice Archivist
+    Prompt: Put the solid-door and open-door marks back.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Put the door marks back
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-approach
     Choices:
     - Id: solve
       Caption: Count occupied beds separately and open the dry reserved room
-      Response: Count occupied beds separately and open the dry reserved room. The
-        mechanism now follows the recorded condition; a keeper's practical trial
-        can test that it remains safe under pressure.
+      Response: Click! Now travelers can see which rooms are free.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-mechanism-solve
@@ -1451,21 +1445,18 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-dispute
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-dispute
     Title: 'Act I: The Shelter with No Space: Test the Contradiction'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'An official says opening the room would abandon tradition. The oldest
-      visitor list records ordinary winter travelers in that same room before its
-      reservation changed.
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Speaker: Ulric, Ice Archivist
+    Prompt: Some say a pretty sign is better than a plain one. But travelers need
+      the truth.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Talk to Ulric about the snowflake
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
@@ -1482,9 +1473,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The reservation is newer than the shared shelter practice
-      Response: The reservation is newer than the shared shelter practice. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: Plain and clear is best. Good thinking!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-dispute-solve
@@ -1506,6 +1495,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-action
@@ -1513,26 +1503,16 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-action
     Title: 'Act I: The Shelter with No Space: Act on the Finding'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'An official says opening the room would abandon tradition. The oldest
-      visitor list records ordinary winter travelers in that same room before its
-      reservation changed.
-
-
-      The finding is recorded: The reservation is newer
-      than the shared shelter practice. Use the assistance established on your chosen
-      investigation route; an unrelated title or a stronger companion cannot replace
-      that evidence.'
+    Prompt: Let's dry the wet beds and clear the air vents.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Dry the beds and clear the vents
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Hear the travelers beside the full sign'
-      Response: The travelers show dry footprints that stop beneath the unused room's
-        window. Their need is for a safe place now, not a claim to the officials'
-        titles. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Warm and cozy! Now the rooms are really ready.
       RequiredFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-approach-route-a
       GrantedFlags:
@@ -1540,10 +1520,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Inspect the room listed as reserved stores'
-      Response: The store keeper finds enough dry bedding behind the ceremonial screen.
-        The reservation category had hidden usable shelter without adding another
-        occupied bed. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Warm and cozy! Now the rooms are really ready.
       RequiredFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-approach-route-b
       GrantedFlags:
@@ -1551,21 +1528,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 570
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-balance
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-balance
     Title: 'Act I: The Shelter with No Space: Protect the Next Traveler'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'The travelers can rest, but the onward map points across an uninspected
-      ridge. Which condition remains before the shelter can call their route ready?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Speaker: Ulric, Ice Archivist
+    Prompt: We will check the signs every night.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Check the signs every night
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-action
@@ -1581,9 +1554,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Mark a safe onward route as well as a dry bed
-      Response: Mark a safe onward route as well as a dry bed. The practical protection
-        remains in place after the first success; a second keeper can now test your
-        response to a changed tactical pattern.
+      Response: No more mix-ups. Travelers can rest.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-balance-solve
@@ -1604,6 +1575,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 615
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-1
@@ -1611,11 +1583,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-1
     Title: 'Act I: The Shelter with No Space: The Overlooked Margin'
     Speaker: Eira, Aurora Keeper
-    Prompt: The visitor book records a neighboring village sending spare bedding
-      during the hardest winter. Its help was later omitted from the official store
-      inventory. This independent margin changes how the act's first conclusion must
-      be preserved; inspect it before the final hearing.
+    Prompt: Ulric found one more clue about the shelter signs. Come and see!
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-balance
@@ -1623,16 +1593,14 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'The visitor book records a neighboring village sending spare bedding
-        during the hardest winter. Its help was later omitted from the official store
-        inventory. Its practical requirement is recorded: Record the neighboring
-        village''s bedding as shared provision.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-1-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-2
@@ -1640,15 +1608,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-2
     Title: 'Act I: The Shelter with No Space: Read the Margin''s Requirement'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'The visitor book records a neighboring village sending spare bedding
-      during the hardest winter. Its help was later omitted from the official store
-      inventory. Which requirement follows from the margin you inspected at the previous
-      location?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-1
@@ -1664,9 +1626,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Record the neighboring village's bedding as shared provision
-      Response: Record the neighboring village's bedding as shared provision. The
-        overlooked evidence now has a working place in the plan, rather than a decorative
-        mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-2-solve
@@ -1687,6 +1647,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-3
@@ -1694,35 +1655,30 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-3
     Title: 'Act I: The Shelter with No Space: Who Can Verify the Correction?'
     Speaker: Eira, Aurora Keeper
-    Prompt: The shelter inspection finds one room's bedding dry on top but wet beneath
-      the folded stack. A ventilation mark on the shelf was covered by a new ceremonial
-      board. Choose whether the affected witnesses or paired independent keepers
-      should present this new inspection; preserve its specific result for the next
-      mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Ask Ulric who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The reservation is newer than the shared shelter practice. The original
-        witnesses present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Record the neighboring village's bedding as shared provision. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-3-independent
       Correct: 1
     RewardCoins: 0
     RewardExperience: 370
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-4
@@ -1730,13 +1686,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-4
     Title: 'Independent Inspection: shelter line'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'Which repair makes the newly opened room a real dry refuge instead of
-      merely changing its capacity label?
-
-
-      A wrong arrangement is safe to
-      reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-3
@@ -1766,15 +1718,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Uncover shelf ventilation and replace the wet bedding
-      Response: Uncover shelf ventilation and replace the wet bedding. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-4-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 425
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-5
@@ -1782,35 +1733,30 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-extension-5
     Title: 'Act I: The Shelter with No Space: Care During the Repair'
     Speaker: Eira, Aurora Keeper
-    Prompt: A relief keeper marks full rooms with a solid door and available rooms
-      with an open door. A copying clerk replaced both with the same decorative snowflake.
-      People still need care while this newly observed condition is corrected. Choose
-      a temporary supervised arrangement or a clearly marked alternate refuge, preserving
-      the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Mark a safe onward route as well as a dry bed. Shared witnesses keep
-        this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Record the neighboring village's bedding as shared provision. The
-        alternate refuge keeps the affected people safe while independent keepers
-        verify the final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-5-alternate
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-conclusion
@@ -1818,114 +1764,102 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-shelter-line-conclusion
     Title: 'Act I: The Shelter with No Space: The Lasting Resolution'
     Speaker: Eira, Aurora Keeper
-    Prompt: The shelter can offer honest capacity and a safe next road. Decide whether
-      its room should remain a permanent public refuge or rotate between travel groups
-      under a visible occupancy record. The mechanism, witness, contradiction and
-      ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The shelter signs are clear again! Travelers are finding warm rooms.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: Tell Eira the good news
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-5
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The reservation is newer than the shared shelter practice. Mark a
-        safe onward route as well as a dry bed. The community preserves the complete
-        evidence and its chosen public resolution.
+      Response: One path saved, {player}. Now the fjord.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Record the neighboring village's bedding as shared provision. Two
-        independently held records preserve both the repair and the right to question
-        how it is maintained.
+      Response: One path saved, {player}. Now the fjord.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-conclusion-paired
       Correct: 1
     RewardCoins: 130
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-trial-a-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
     Title: 'Act I: The Shelter with No Space: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-trial-b-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
     Title: 'Act I: The Shelter with No Space: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-witness
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-witness
     Title: 'Act II: The Fjord''s Quiet Weight: Hear the Witness'
-    Speaker: Eira, Aurora Keeper
-    Prompt: Two fjord villages dispute a supply crossing after its ice bridge cracked.
-      A heavy ceremonial sled crossed safely once, but the regular supply route bends
-      toward rooted ground that the ceremony ignored.
+    Speaker: Nessa, Fjord Neighbor
+    Prompt: Our supply sled is stuck on the fjord! The ice feels thin in the middle.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Meet Nessa at the fjord
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-2
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: Two fjord villages dispute a supply crossing after its ice bridge
-        cracked. A heavy ceremonial sled crossed safely once, but the regular supply
-        route bends toward rooted ground that the ceremony ignored. The testimony
-        is recorded with its source; compare it with the independent record before
-        deciding the case.
+      Response: Careful now. Let's find the safe way across.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-record
@@ -1933,28 +1867,24 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-record
     Title: 'Act II: The Fjord''s Quiet Weight: Inspect the Independent Record'
     Speaker: Eira, Aurora Keeper
-    Prompt: A survey sheet marks rooted banks with a branching sign and unsupported
-      ice with a hollow diamond. It requires distributing a load across the rooted
-      route rather than treating one successful heavy crossing as proof of permanent
-      safety.
+    Prompt: Old tracks follow a rooted ridge, not the sparkly shortcut. Sparkles
+      mean thin ice.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Read the old tracks
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: A survey sheet marks rooted banks with a branching sign and unsupported
-        ice with a hollow diamond. It requires distributing a load across the rooted
-        route rather than treating one successful heavy crossing as proof of permanent
-        safety. Its symbols and conditions remain available in your journal for the
-        mechanisms ahead.
+      Response: Follow the roots, skip the sparkles.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-approach
@@ -1962,53 +1892,40 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-approach
     Title: 'Act II: The Fjord''s Quiet Weight: Choose Your Investigation'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'Two fjord villages dispute a supply crossing after its ice bridge cracked.
-      A heavy ceremonial sled crossed safely once, but the regular supply route bends
-      toward rooted ground that the ceremony ignored.
-
-
-      Two approaches can
-      establish what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can scout the ridge or ask the sled team. Which first?
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-record
     Choices:
     - Id: route-a
       Caption: Inspect the rooted supply-bank route
-      Response: The supply carriers show repeated tracks along stable roots. Their
-        route preserves a history of support rather than a story about a single impressive
-        crossing.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Compare the ceremonial crossing record
-      Response: The ceremonial log records temporary supports removed after the parade.
-        Its successful crossing depended on conditions that no longer exist.
+      Response: Nice. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-mechanism
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-mechanism
     Title: 'Act II: The Fjord''s Quiet Weight: Restore the Working Mechanism'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'The fjord route board offers a hollow-diamond shortcut and a branching-root
-      path. Apply the survey sheet to a supply load using the supports that remain
-      today.
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Speaker: Nessa, Fjord Neighbor
+    Prompt: Put the guide flag back on the stable bank.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Put the guide flag on the safe bank
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-approach
@@ -2031,9 +1948,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Distribute the load along the rooted bank route
-      Response: Distribute the load along the rooted bank route. The mechanism now
-        follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Flap! The flag shows the safe path.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-mechanism-solve
@@ -2047,21 +1962,18 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-dispute
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-dispute
     Title: 'Act II: The Fjord''s Quiet Weight: Test the Contradiction'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'A village speaker blames the latest supply carrier for the crack. The
-      ceremonial log and survey marks show why the route itself lacked its earlier
-      supports.
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Nessa, Fjord Neighbor
+    Prompt: A trader says the shiny shortcut is faster. But the old tracks avoid
+      it!
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Talk to Nessa about the shortcut
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
@@ -2093,15 +2005,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The crossing conditions changed before the latest carrier arrived
-      Response: The crossing conditions changed before the latest carrier arrived.
-        The hearing must now respond to what the evidence establishes instead of
-        repeating the original accusation.
+      Response: Fast is no good if the ice breaks. Stay on the ridge!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-dispute-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-action
@@ -2109,26 +2020,16 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-action
     Title: 'Act II: The Fjord''s Quiet Weight: Act on the Finding'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'A village speaker blames the latest supply carrier for the crack. The
-      ceremonial log and survey marks show why the route itself lacked its earlier
-      supports.
-
-
-      The finding is recorded: The crossing conditions changed
-      before the latest carrier arrived. Use the assistance established on your chosen
-      investigation route; an unrelated title or a stronger companion cannot replace
-      that evidence.'
+    Prompt: Let's level the weighing beam before loading the sled.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Level the weighing beam
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Inspect the rooted supply-bank route'
-      Response: The supply carriers show repeated tracks along stable roots. Their
-        route preserves a history of support rather than a story about a single impressive
-        crossing. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Now every sled carries a fair load.
       RequiredFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-approach-route-a
       GrantedFlags:
@@ -2136,10 +2037,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Compare the ceremonial crossing record'
-      Response: The ceremonial log records temporary supports removed after the parade.
-        Its successful crossing depended on conditions that no longer exist. You
-        put that evidence to work while preserving the other community's right to
-        be heard.
+      Response: Now every sled carries a fair load.
       RequiredFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-approach-route-b
       GrantedFlags:
@@ -2147,21 +2045,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 570
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-balance
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-balance
     Title: 'Act II: The Fjord''s Quiet Weight: Protect the Next Traveler'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'The rooted path is safe, but a narrow rest landing could force every
-      sled to stop on one span. Which loading rule follows the survey''s distribution
-      principle?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Nessa, Fjord Neighbor
+    Prompt: We will add arrows that work from both directions.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Add arrows for both directions
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-action
@@ -2191,15 +2085,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Keep resting loads separated on the rooted landings
-      Response: Keep resting loads separated on the rooted landings. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Anyone can follow them, coming or going.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-balance-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 615
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-1
@@ -2207,11 +2100,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-1
     Title: 'Act II: The Fjord''s Quiet Weight: The Overlooked Margin'
     Speaker: Eira, Aurora Keeper
-    Prompt: An older survey lists both villages as joint inspectors of the landing
-      roots. The disagreement grew after one village's inspection column was erased.
-      This independent margin changes how the act's first conclusion must be preserved;
-      inspect it before the final hearing.
+    Prompt: Nessa found one more clue about the fjord sled. Come and see!
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
@@ -2219,16 +2110,14 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'An older survey lists both villages as joint inspectors of the landing
-        roots. The disagreement grew after one village''s inspection column was erased.
-        Its practical requirement is recorded: Restore both villages'' independent
-        landing inspections.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-1-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-2
@@ -2236,15 +2125,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-2
     Title: 'Act II: The Fjord''s Quiet Weight: Read the Margin''s Requirement'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'An older survey lists both villages as joint inspectors of the landing
-      roots. The disagreement grew after one village''s inspection column was erased.
-      Which requirement follows from the margin you inspected at the previous location?
-
-
-      A
-      wrong arrangement is safe to reset. Review the recorded clues or use the hint,
-      then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-1
@@ -2274,14 +2157,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Restore both villages' independent landing inspections
-      Response: Restore both villages' independent landing inspections. The overlooked
-        evidence now has a working place in the plan, rather than a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-2-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-3
@@ -2289,35 +2172,30 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-3
     Title: 'Act II: The Fjord''s Quiet Weight: Who Can Verify the Correction?'
     Speaker: Eira, Aurora Keeper
-    Prompt: A surveyor finds the rooted landing intact but a guide flag frozen into
-      the center of the unsupported span. Its old socket remains on the stable bank.
-      Choose whether the affected witnesses or paired independent keepers should
-      present this new inspection; preserve its specific result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Ask Nessa who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The crossing conditions changed before the latest carrier arrived.
-        The original witnesses present the correction with the margin preserved beside
-        their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Restore both villages' independent landing inspections. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-3-independent
       Correct: 1
     RewardCoins: 0
     RewardExperience: 370
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-4
@@ -2325,13 +2203,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-4
     Title: 'Independent Inspection: fjord crossing'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'Which placement gives a new carrier accurate guidance to the rooted
-      route?
-
-
-      A wrong arrangement is safe to reset. Review the recorded clues
-      or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-3
@@ -2347,9 +2221,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Return the guide flag to its stable-bank socket
-      Response: Return the guide flag to its stable-bank socket. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-4-solve
@@ -2370,6 +2242,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 425
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-5
@@ -2377,35 +2250,30 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-extension-5
     Title: 'Act II: The Fjord''s Quiet Weight: Care During the Repair'
     Speaker: Eira, Aurora Keeper
-    Prompt: The fjord team checks its weighing beam against a known reference sled.
-      Ice packed beneath one foot tilts the beam before any supply is added. People
-      still need care while this newly observed condition is corrected. Choose a
-      temporary supervised arrangement or a clearly marked alternate refuge, preserving
-      the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Keep resting loads separated on the rooted landings. Shared witnesses
-        keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Restore both villages' independent landing inspections. The alternate
-        refuge keeps the affected people safe while independent keepers verify the
-        final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-5-alternate
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-conclusion
@@ -2413,113 +2281,103 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-fjord-crossing-conclusion
     Title: 'Act II: The Fjord''s Quiet Weight: The Lasting Resolution'
     Speaker: Eira, Aurora Keeper
-    Prompt: The fjord can carry supplies without a contest of blame. Decide whether
-      the rooted route should be maintained by mixed crews or by neighbors inspecting
-      each other's landings. The mechanism, witness, contradiction and ongoing protection
-      are all recorded; choose who will carry that work after your party leaves.
+    Prompt: The fjord is safe to cross! The supply sled is moving again.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: Tell Eira about the fjord
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-5
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The crossing conditions changed before the latest carrier arrived.
-        Keep resting loads separated on the rooted landings. The community preserves
-        the complete evidence and its chosen public resolution.
+      Response: Next, the blue glacier.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Restore both villages' independent landing inspections. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: Next, the blue glacier.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-conclusion-paired
       Correct: 1
     RewardCoins: 130
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-trial-a-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-trial-b-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-witness
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-witness
     Title: 'Act III: The Glacier''s Returning Light: Hear the Witness'
-    Speaker: Eira, Aurora Keeper
-    Prompt: Inside the glacier, a reflection corridor leads visitors toward an impressive
-      blue chamber but hides the small shelter door behind them. A rescue keeper
-      finds older lantern hooks facing both directions.
+    Speaker: Bjorn, Snow Ranger
+    Prompt: Travelers keep getting lost in the blue chamber. The exit lantern is
+      hiding behind a new case.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Meet Bjorn in the blue chamber
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-3
     Choices:
     - Id: listen
       Caption: Hear the witness and preserve the account
-      Response: Inside the glacier, a reflection corridor leads visitors toward an
-        impressive blue chamber but hides the small shelter door behind them. A rescue
-        keeper finds older lantern hooks facing both directions. The testimony is
-        recorded with its source; compare it with the independent record before deciding
-        the case.
+      Response: No wonder! Let's find a better spot for it.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-witness-listen
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-record
@@ -2527,26 +2385,24 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-record
     Title: 'Act III: The Glacier''s Returning Light: Inspect the Independent Record'
     Speaker: Eira, Aurora Keeper
-    Prompt: The glacier guide pairs every outward star reflection with a returning
-      covered lantern. It warns that a beautiful forward path is incomplete unless
-      a traveler can also identify the shelter route back.
+    Prompt: A visitor sketched what they could see from the far turn. They could
+      not see the lantern at all!
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Read the visitor's sketch
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-witness
     Choices:
     - Id: inspect
       Caption: Inspect and record the original evidence
-      Response: The glacier guide pairs every outward star reflection with a returning
-        covered lantern. It warns that a beautiful forward path is incomplete unless
-        a traveler can also identify the shelter route back. Its symbols and conditions
-        remain available in your journal for the mechanisms ahead.
+      Response: We must put it where travelers really walk.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-record-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-approach
@@ -2554,63 +2410,47 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-approach
     Title: 'Act III: The Glacier''s Returning Light: Choose Your Investigation'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'Inside the glacier, a reflection corridor leads visitors toward an impressive
-      blue chamber but hides the small shelter door behind them. A rescue keeper
-      finds older lantern hooks facing both directions.
-
-
-      Two approaches can
-      establish what happened. Choose whom to work beside first; their evidence determines
-      the assistance you can later use.'
+    Prompt: We can ask the curator or the lost travelers. Who first?
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Choose who to ask first
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-record
     Choices:
     - Id: route-a
       Caption: Trace the outward star reflections
-      Response: The star guide preserves the forward route while marking where its
-        view conceals the shelter door. A good destination no longer has to erase
-        the way home.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-approach-route-a
       Correct: 1
     - Id: route-b
       Caption: Follow the returning lantern hooks
-      Response: The rescue keeper restores a covered lantern at the hidden return
-        hook. Its light reveals the shelter door without melting or breaking the
-        glacier wall.
+      Response: Good. Let's go!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-approach-route-b
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-mechanism
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-mechanism
     Title: 'Act III: The Glacier''s Returning Light: Restore the Working Mechanism'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'The corridor''s plates can display an outward star or a covered return
-      lantern. Use the glacier guide to build a complete route through the blue chamber
-      and back to shelter.
-
-
-      A wrong arrangement is safe to reset. Review the
-      recorded clues or use the hint, then try again.'
+    Speaker: Bjorn, Snow Ranger
+    Prompt: Place the lantern where it can be seen from the far turn.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Move the lantern where it can be seen
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-approach
     Choices:
     - Id: solve
       Caption: Pair each outward reflection with a visible return lantern
-      Response: Pair each outward reflection with a visible return lantern. The mechanism
-        now follows the recorded condition; a keeper's practical trial can test that
-        it remains safe under pressure.
+      Response: Glow! A warm light shines through the blue ice.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-mechanism-solve
@@ -2640,21 +2480,18 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-dispute
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-dispute
     Title: 'Act III: The Glacier''s Returning Light: Test the Contradiction'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'A curator calls the rescue hooks later damage because they interrupt
-      the chamber''s symmetry. Their position beneath the original ice-carved guide
-      shows they belonged to its earliest route.
-
-
-      A wrong arrangement is safe
-      to reset. Review the recorded clues or use the hint, then try again.'
+    Speaker: Bjorn, Snow Ranger
+    Prompt: The curator says the lantern looks best near the door. But looking best
+      is not helping.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Talk to Bjorn about the curator
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
@@ -2671,9 +2508,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: The return hooks are part of the original safe design
-      Response: The return hooks are part of the original safe design. The hearing
-        must now respond to what the evidence establishes instead of repeating the
-        original accusation.
+      Response: Helping beats looking pretty. Good thinking, {player}.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-dispute-solve
@@ -2695,6 +2530,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-action
@@ -2702,26 +2538,16 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-action
     Title: 'Act III: The Glacier''s Returning Light: Act on the Finding'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'A curator calls the rescue hooks later damage because they interrupt
-      the chamber''s symmetry. Their position beneath the original ice-carved guide
-      shows they belonged to its earliest route.
-
-
-      The finding is recorded:
-      The return hooks are part of the original safe design. Use the assistance established
-      on your chosen investigation route; an unrelated title or a stronger companion
-      cannot replace that evidence.'
+    Prompt: Let's turn the lantern so it shines on the path.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Turn the lantern toward the path
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-dispute
     Choices:
     - Id: route-a
       Caption: 'Apply the assistance from: Trace the outward star reflections'
-      Response: The star guide preserves the forward route while marking where its
-        view conceals the shelter door. A good destination no longer has to erase
-        the way home. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Now nobody can miss the way out.
       RequiredFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-approach-route-a
       GrantedFlags:
@@ -2729,10 +2555,7 @@ MonoBehaviour:
       Correct: 1
     - Id: route-b
       Caption: 'Apply the assistance from: Follow the returning lantern hooks'
-      Response: The rescue keeper restores a covered lantern at the hidden return
-        hook. Its light reveals the shelter door without melting or breaking the
-        glacier wall. You put that evidence to work while preserving the other community's
-        right to be heard.
+      Response: Now nobody can miss the way out.
       RequiredFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-approach-route-b
       GrantedFlags:
@@ -2740,21 +2563,17 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 570
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-balance
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-balance
     Title: 'Act III: The Glacier''s Returning Light: Protect the Next Traveler'
-    Speaker: Eira, Aurora Keeper
-    Prompt: 'The chamber now has a return signal, but its shelter door is labeled
-      only from inside the refuge. What must be corrected before the route welcomes
-      a first visitor?
-
-
-      A wrong arrangement is safe to reset. Review the recorded
-      clues or use the hint, then try again.'
+    Speaker: Bjorn, Snow Ranger
+    Prompt: We will keep a spare lantern ready, just in case.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Keep a spare lantern ready
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-action
@@ -2770,9 +2589,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Label the shelter door from the approaching corridor
-      Response: Label the shelter door from the approaching corridor. The practical
-        protection remains in place after the first success; a second keeper can
-        now test your response to a changed tactical pattern.
+      Response: Safe and ready for any storm.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-balance-solve
@@ -2793,6 +2610,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 615
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-1
@@ -2800,11 +2618,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-1
     Title: 'Act III: The Glacier''s Returning Light: The Overlooked Margin'
     Speaker: Eira, Aurora Keeper
-    Prompt: A keeper's margin records the names of travelers who corrected the first
-      route map. The glacier's memory was maintained through feedback rather than
-      one perfect original drawing. This independent margin changes how the act's
-      first conclusion must be preserved; inspect it before the final hearing.
+    Prompt: Bjorn found one more clue about the blue chamber lantern. Come and see!
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Look at one more clue
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-balance
@@ -2812,16 +2628,14 @@ MonoBehaviour:
     Choices:
     - Id: inspect
       Caption: Compare the overlooked margin
-      Response: 'A keeper''s margin records the names of travelers who corrected
-        the first route map. The glacier''s memory was maintained through feedback
-        rather than one perfect original drawing. Its practical requirement is recorded:
-        Preserve traveler corrections beside the original guide.'
+      Response: Good eye, {player}! That helps a lot.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-1-inspect
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-2
@@ -2829,15 +2643,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-2
     Title: 'Act III: The Glacier''s Returning Light: Read the Margin''s Requirement'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'A keeper''s margin records the names of travelers who corrected the
-      first route map. The glacier''s memory was maintained through feedback rather
-      than one perfect original drawing. Which requirement follows from the margin
-      you inspected at the previous location?
-
-
-      A wrong arrangement is safe
-      to reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: One small part is still loose. Can you help fix it?
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Fix one small detail
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-1
@@ -2852,8 +2660,7 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Preserve traveler corrections beside the original guide
-      Response: Preserve traveler corrections beside the original guide. The overlooked
-        evidence now has a working place in the plan, rather than a decorative mention.
+      Response: There! Everything fits now.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-2-solve
@@ -2874,6 +2681,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-3
@@ -2881,35 +2689,30 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-3
     Title: 'Act III: The Glacier''s Returning Light: Who Can Verify the Correction?'
     Speaker: Eira, Aurora Keeper
-    Prompt: A return lantern reflects clearly from inside the blue chamber but is
-      hidden by a new case when viewed from the far turn. A visitor's sketch marks
-      the sight line from that turn. Choose whether the affected witnesses or paired
-      independent keepers should present this new inspection; preserve its specific
-      result for the next mechanism.
+    Prompt: Who should check our work? A friend from here, or a trusted visitor?
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Ask Bjorn who can help
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-2
     Choices:
     - Id: witnesses
       Caption: Let the affected witnesses present their evidence
-      Response: The return hooks are part of the original safe design. The original
-        witnesses present the correction with the margin preserved beside their account.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-3-witnesses
       Correct: 1
     - Id: independent
       Caption: Ask paired independent keepers to present the comparison
-      Response: Preserve traveler corrections beside the original guide. Independent
-        keepers compare the old claim, witness and repaired condition without erasing
-        their differences.
+      Response: Good idea! Two sets of eyes are better than one.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-3-independent
       Correct: 1
     RewardCoins: 0
     RewardExperience: 370
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-4
@@ -2917,13 +2720,9 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-4
     Title: 'Independent Inspection: glacier exit'
     Speaker: Eira, Aurora Keeper
-    Prompt: 'The return signal works for the curator but not for an approaching visitor.
-      Which test should control its placement?
-
-
-      A wrong arrangement is safe
-      to reset. Review the recorded clues or use the hint, then try again.'
+    Prompt: Let's test it one more time to be sure.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Test the fix once more
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-3
@@ -2953,15 +2752,14 @@ MonoBehaviour:
       Correct: 0
     - Id: solve
       Caption: Use the visitor's sight line from the far turn
-      Response: Use the visitor's sight line from the far turn. The new inspection
-        now has a tested consequence in the repair, and its result remains available
-        for independent checking.
+      Response: It works! Nice and steady.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-4-solve
       Correct: 1
     RewardCoins: 0
     RewardExperience: 425
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-5
@@ -2969,35 +2767,30 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-extension-5
     Title: 'Act III: The Glacier''s Returning Light: Care During the Repair'
     Speaker: Eira, Aurora Keeper
-    Prompt: A shelter map labels left and right from the guide's departure point,
-      while visitors arrive from the opposite end. Fixed carved door symbols remain
-      the same from either direction. People still need care while this newly observed
-      condition is corrected. Choose a temporary supervised arrangement or a clearly
-      marked alternate refuge, preserving the inspection result for the next test.
+    Prompt: While we fix this, let's keep everyone safe and cozy.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Help the people nearby
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-4
     Choices:
     - Id: supervised
       Caption: Keep the repaired route under shared supervision
-      Response: Label the shelter door from the approaching corridor. Shared witnesses
-        keep this condition available while the hearing is completed.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-5-supervised
       Correct: 1
     - Id: alternate
       Caption: Open a clearly marked alternate refuge during the hearing
-      Response: Preserve traveler corrections beside the original guide. The alternate
-        refuge keeps the affected people safe while independent keepers verify the
-        final record.
+      Response: Everyone is comfy. Thank you, {player}!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-5-alternate
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-conclusion
@@ -3005,93 +2798,86 @@ MonoBehaviour:
     NodeId: adv-frostveil-expanse-act-glacier-exit-conclusion
     Title: 'Act III: The Glacier''s Returning Light: The Lasting Resolution'
     Speaker: Eira, Aurora Keeper
-    Prompt: The glacier can lead visitors outward and home again. Decide whether
-      its corrected guide should be taught through a rescue walk or kept as paired
-      forward-and-return plates at every chamber. The mechanism, witness, contradiction
-      and ongoing protection are all recorded; choose who will carry that work after
-      your party leaves.
+    Prompt: The glacier exit is lit! Every lost traveler has found the way.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: Tell Eira the exit is lit
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-5
     Choices:
     - Id: public
       Caption: Preserve the work as a shared public promise
-      Response: The return hooks are part of the original safe design. Label the
-        shelter door from the approaching corridor. The community preserves the complete
-        evidence and its chosen public resolution.
+      Response: The aurora is almost bright again. Let's meet the Glaciercrown Guardian!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-conclusion-public
       Correct: 1
     - Id: paired
       Caption: Entrust paired keepers with independent copies
-      Response: Preserve traveler corrections beside the original guide. Two independently
-        held records preserve both the repair and the right to question how it is
-        maintained.
+      Response: The aurora is almost bright again. Let's meet the Glaciercrown Guardian!
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-conclusion-paired
       Correct: 1
     RewardCoins: 130
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-trial-a-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-trial-b-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: frostveil-expanse-promise
     MapId: frostveil-expanse
     Title: Shelters of the Long Aurora
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - frostveil-expanse-main-1
     - frostveil-expanse-act-shelter-line-witness
@@ -3138,6 +2924,7 @@ MonoBehaviour:
     - frostveil-expanse-main-4
     - frostveil-expanse-main-5
     Optional: 0
+    Retired: 0
   - Id: frostveil-expanse-lost-expedition
     MapId: frostveil-expanse
     Title: The Last Expedition Note
@@ -3149,6 +2936,7 @@ MonoBehaviour:
     - frostveil-expanse-lost-expedition-mechanism
     - frostveil-expanse-lost-expedition-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-food-route
     MapId: frostveil-expanse
     Title: The Shared Winter Table
@@ -3159,6 +2947,7 @@ MonoBehaviour:
     - frostveil-expanse-food-route-mechanism
     - frostveil-expanse-food-route-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-aurora-cipher
     MapId: frostveil-expanse
     Title: The Aurora in the Margins
@@ -3169,6 +2958,7 @@ MonoBehaviour:
     - frostveil-expanse-aurora-cipher-mechanism
     - frostveil-expanse-aurora-cipher-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-migration-refuge
     MapId: frostveil-expanse
     Title: Tracks Across Thin Ice
@@ -3179,6 +2969,7 @@ MonoBehaviour:
     - frostveil-expanse-migration-refuge-mechanism
     - frostveil-expanse-migration-refuge-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-frozen-song
     MapId: frostveil-expanse
     Title: The Song Under the Lake
@@ -3189,6 +2980,7 @@ MonoBehaviour:
     - frostveil-expanse-frozen-song-mechanism
     - frostveil-expanse-frozen-song-resolution
     Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-legendary-investigation
     MapId: frostveil-expanse
     Title: The Hidden Guardian of Frostveil Expanse
@@ -3199,6 +2991,7 @@ MonoBehaviour:
     - frostveil-expanse-legendary-invitation
     - frostveil-expanse-legendary-resolution
     Optional: 1
+    Retired: 0
   - Id: frostveil-expanse-act-shelter-line
     MapId: frostveil-expanse
     Title: 'Act I: The Shelter with No Space'
@@ -3222,6 +3015,7 @@ MonoBehaviour:
     - frostveil-expanse-act-shelter-line-extension-5
     - frostveil-expanse-act-shelter-line-conclusion
     Optional: 0
+    Retired: 0
   - Id: frostveil-expanse-act-fjord-crossing
     MapId: frostveil-expanse
     Title: 'Act II: The Fjord''s Quiet Weight'
@@ -3246,6 +3040,7 @@ MonoBehaviour:
     - frostveil-expanse-act-fjord-crossing-extension-5
     - frostveil-expanse-act-fjord-crossing-conclusion
     Optional: 0
+    Retired: 0
   - Id: frostveil-expanse-act-glacier-exit
     MapId: frostveil-expanse
     Title: 'Act III: The Glacier''s Returning Light'
@@ -3270,6 +3065,7 @@ MonoBehaviour:
     - frostveil-expanse-act-glacier-exit-extension-5
     - frostveil-expanse-act-glacier-exit-conclusion
     Optional: 0
+    Retired: 0
   Challenges:
   - Id: frostveil-expanse-champion
     MapId: frostveil-expanse

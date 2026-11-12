@@ -21,6 +21,8 @@ namespace Aevareth.Adventure
     [Serializable] public sealed class AdventureActivity
     {
         public string Id, MapId, NodeId, Title, Speaker, Prompt, QuestId;
+        /// <summary>Short instruction (4 to 10 words) shown as the one primary objective. Empty keeps the older wording.</summary>
+        public string Objective;
         public AdventureKind Kind;
         public string[] RequiredFlags = Array.Empty<string>();
         public AdventureChoice[] Choices = Array.Empty<AdventureChoice>();
@@ -34,6 +36,8 @@ namespace Aevareth.Adventure
         public string Id, MapId, Title, Summary;
         public string[] ActivityIds = Array.Empty<string>();
         public bool Optional;
+        /// <summary>Taken out of play. Ids, flags and saved progress stay valid; the quest never opens, is never guided to and is not listed.</summary>
+        public bool Retired;
     }
 
     [Serializable] public sealed class RealmChapter

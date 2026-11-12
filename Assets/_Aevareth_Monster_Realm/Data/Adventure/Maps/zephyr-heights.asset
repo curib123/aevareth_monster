@@ -99,9 +99,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sora, Bell Keeper
     Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: The sky bells have fallen silent. Without their call, the floating
-      terraces drift apart. Follow the pilgrim bridges, listen at the wind organ
-      and ask the guardian to lend the Gale Sigil's voice to our concord.
+    Dialogue: The wind is kind today, {player}! Thank you for helping us.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -302,9 +300,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sora, Bell Keeper
     Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: A bridge holds because each rope carries another. So it is with our
-      companions. The wind organ remembers that vow; take its song to the guardian
-      above the cloud sea.
+    Dialogue: A bridge holds because every rope helps another. Our monsters are like
+      that too, {player}.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -422,8 +419,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Aren, Aerie Sentinel
     Portrait: {fileID: 2086082385, guid: a340681b68703a142b0905801e83a7fe, type: 3}
-    Dialogue: Carry our promise with courage. Show me your bond, and the sigil shrine
-      will open.
+    Dialogue: Fly high, {player}! Show me your bond and the shrine will open.
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
@@ -511,8 +507,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Cloudcrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: A free wind may still keep a promise. Let your companion's courage
-      ring across the heights.
+    Dialogue: A free wind can keep a promise too. Let your bond ring across the sky!
     TrainerMonster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
     TrainerTeam: []
     WildPool: []
@@ -1315,8 +1310,8 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ilyan, Cloud Cartographer
     Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
-    Dialogue: The roads are safer when we travel together. Weaken a wild companion
-      before offering an orb; the guardians and trainers already have partners.
+    Dialogue: 'Travel tip: weaken a wild monster before using a capture orb. Never
+      capture a trainer''s monster!'
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
@@ -1678,8 +1673,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Taren, Sky Racer
     Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: Our companions grow stronger through patient practice. Shall we test
-      what this road has taught us?
+    Dialogue: Race you? A friendly match with a flying start!
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
@@ -2782,9 +2776,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Taren, Sky Racer
     Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Ready for a sky race? Show me your speed!
     TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
@@ -2864,9 +2856,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Pella, Sky Gardener
     Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: Let's see if you are as steady as a bridge rope!
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
@@ -3359,9 +3349,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Taren, Sky Racer
     Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: The wind is picking up. Do your best!
     TrainerMonster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
@@ -3441,9 +3429,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Pella, Sky Gardener
     Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: You fixed the bells. Now show me your moves!
     TrainerMonster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
@@ -3936,9 +3922,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Taren, Sky Racer
     Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: Your evidence established the mechanism's safe condition. Demonstrate
-      a patient battle plan while the keeper tests that care under pressure; recovery
-      remains free at the adjacent shelter.
+    Dialogue: Last race before the garden. Ready?
     TrainerMonster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
@@ -4018,9 +4002,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Pella, Sky Gardener
     Portrait: {fileID: -1223910932, guid: a340681b68703a142b0905801e83a7fe, type: 3}
-    Dialogue: The second trial changes the earlier tactical pattern. Read the opponent's
-      preparation, protect your recovery and vary your response; this is a finite
-      story trial, never a repeat-win requirement.
+    Dialogue: One more battle, and the sky is yours!
     TrainerMonster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}

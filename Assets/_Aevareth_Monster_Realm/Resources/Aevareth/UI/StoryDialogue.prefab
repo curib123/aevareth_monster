@@ -195,6 +195,7 @@ MonoBehaviour:
   _backdropFade: {fileID: 7118936039246048530}
   _captureFade: {fileID: 733132157781017005}
   _portrait: {fileID: 6028145392486542786}
+  _portraitLayout: {fileID: 11400000, guid: 79dfdbb917a663c45b99c9cf0ad3b50f, type: 2}
   _backdrop: {fileID: 5277262207647234572}
   _speaker: {fileID: 7358286130885177755}
   _indicator: {fileID: 2183694485553388262}
