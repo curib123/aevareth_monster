@@ -236,12 +236,20 @@ namespace Aevareth.Adventure
             }
         }
         internal bool TryUseItem(ItemDefinition item) => TryUseItem(item,ActivePlayerIndex);
-        internal bool TryUseItem(ItemDefinition item,int targetPartyIndex)
+        internal bool TryUseItem(ItemDefinition item,int targetPartyIndex) => UseItem(item,targetPartyIndex,false);
+        /// <summary>The first-capture lesson's single attempt. Only an otherwise legal Prism attempt (positive chance) succeeds;
+        /// trainer, guardian and Legendary rules still apply, and the same random value is still drawn.</summary>
+        internal bool TryUseGuaranteedCaptureItem(ItemDefinition item,int targetPartyIndex) => UseItem(item,targetPartyIndex,true);
+        private bool UseItem(ItemDefinition item,int targetPartyIndex,bool guaranteedCapture)
         {
             if(ItemUseError(item,targetPartyIndex).Length>0)return false;
             int actor=ActivePlayerIndex;
             if(item.Effect==ItemEffect.Capture)
-            { ResolveCapture(PrismChance(item.PrismElement));RecordPartyOutcome(actor,false,0);RecordSuccessfulCapture(actor);return true; }
+            {
+                double chance=PrismChance(item.PrismElement);
+                ResolveCapture(guaranteedCapture&&chance>0?1.0:chance);
+                RecordPartyOutcome(actor,false,0);RecordSuccessfulCapture(actor);return true;
+            }
             BeginTurn();LastMessage=_player.Name+" used "+item.DisplayName+".";
             Fighter target=item.TargetsCompanion?
                 (_playerParty!=null?_playerParty[targetPartyIndex].Fighter:_player):null;

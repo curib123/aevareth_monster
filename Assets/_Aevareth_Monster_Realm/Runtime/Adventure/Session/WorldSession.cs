@@ -882,6 +882,8 @@ namespace Aevareth.Adventure
             }
             if (captured)
             {
+                // Any successful capture uses the journey's single first-capture guarantee, in this same atomic save.
+                updated.ClaimCommerce(TutorialCaptureClaim);
                 // A starter or previously trained species retains its own progression when captured.
                 bool newlyCaptured = updated.Capture(Encounter.Enemy.Id);
                 if (newlyCaptured &&

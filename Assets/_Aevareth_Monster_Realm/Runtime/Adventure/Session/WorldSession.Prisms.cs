@@ -43,6 +43,30 @@ namespace Aevareth.Adventure
             if(amount>0&&!updated.ChangeItem(prismId,amount))return CommerceFail("These Prisms could not be stored.");
             updated.RecordCommerceReceipt(transactionId,operation);return CommitCommerce(updated);
         }
+        /// <summary>Recorded with the journey's first successful Prism capture, in the same atomic save.</summary>
+        public const string TutorialCaptureClaim="tutorial:first-capture:v1";
+        /// <summary>
+        /// Set by the journey owner while the first-capture lesson is owed (never persisted in the world document).
+        /// With <see cref="TutorialCaptureClaim"/> it bounds the guarantee to one capture per journey.
+        /// </summary>
+        public bool TutorialCaptureOffered { get; set; }
+        public bool HasUsedTutorialCapture=>Progress.HasCommerceClaim(TutorialCaptureClaim);
+        /// <summary>
+        /// The first-capture lesson's single guaranteed success: an owed, unused lesson, a wild Common or Rare opponent outside
+        /// hidden-Legendary nodes, and an attempt that is legal under the normal rules (positive chance).
+        /// </summary>
+        public bool IsTutorialCaptureGuaranteed(BattleState battle,ItemDefinition item=null)
+        {
+            if(!TutorialCaptureOffered||HasUsedTutorialCapture||battle==null||!ReferenceEquals(battle,_activeBattle)||battle.IsOver)return false;
+            var encounter=Encounter??_activeBattleEncounter;
+            if(encounter==null||encounter.IsTrainer||encounter.Node==null||encounter.Node.Trigger!=NodeTrigger.Wild||encounter.Node.Legendary||
+                HiddenLegendary(encounter.Node)!=null)return false;
+            var enemy=battle.EnemyMonster??encounter.Enemy;
+            if(enemy==null||(enemy.Type!=MonsterType.Common&&enemy.Type!=MonsterType.Rare))return false;
+            var prism=item==null?null:CanonicalItem(item.Id);
+            MapElement element=prism!=null&&prism.IsPrism?prism.PrismElement:enemy.Element;
+            return battle.PrismChance(element)>0;
+        }
         public double PrismCaptureChance(BattleState battle,ItemDefinition item)
         {
             var canonical=item==null?null:CanonicalItem(item.Id);

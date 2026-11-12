@@ -38,7 +38,9 @@ namespace Aevareth.Adventure
             if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
             if(expectedTurn!=battle.TurnNumber)return CommerceFail("This confirmation belongs to an earlier turn.");
             string error=BattleItemUseError(battle,item,targetIndex);if(error.Length>0)return CommerceFail(error);
-            var preview=battle.CopyForTransaction();if(!preview.TryUseItem(item,targetIndex))return CommerceFail("This item cannot be used now.");
+            bool guaranteed=item.Effect==ItemEffect.Capture&&IsTutorialCaptureGuaranteed(battle,item);
+            var preview=battle.CopyForTransaction();
+            if(!(guaranteed?preview.TryUseGuaranteedCaptureItem(item,targetIndex):preview.TryUseItem(item,targetIndex)))return CommerceFail("This item cannot be used now.");
             var updated=Progress.Copy();if(!updated.ChangeItem(item.Id,-1))return CommerceFail("No items remaining.");
             updated.RecordCommerceReceipt(transactionId,operation);return CommitBattleTurn(battle,preview,updated);
         }
