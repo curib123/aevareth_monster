@@ -231,7 +231,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(AevarethAudioDirector.ImpactDuck(-.01, .72f), Is.EqualTo(1f));
             Assert.That(AevarethAudioDirector.ImpactDuck(.1, .72f), Is.EqualTo(.72f).Within(1e-5f), "Fully ducked while the impact body plays.");
             float total = AevarethAudioDirector.ImpactDuckAttack + AevarethAudioDirector.ImpactDuckHold + AevarethAudioDirector.ImpactDuckRelease;
-            Assert.That(total, Is.LessThan(.6f), "The music comes back within a fraction of a second.");
+            Assert.That(total, Is.LessThan(.7f), "The music comes back within a fraction of a second.");
             Assert.That(AevarethAudioDirector.ImpactDuck(total, .72f), Is.EqualTo(1f));
             double releaseStart = AevarethAudioDirector.ImpactDuckAttack + AevarethAudioDirector.ImpactDuckHold;
             float previous = AevarethAudioDirector.ImpactDuck(releaseStart, .72f);

@@ -14,6 +14,8 @@ namespace Aevareth.UI
         /// existed to tell apart skills that shared generic clips.)
         /// </summary>
         public const float AuthoredPitch = 1f;
+        /// <summary>Skill sounds are 1.3x (about +2.3 dB) the original phase gains so they sit above the battle music.</summary>
+        public const float SkillLevel = 1.3f, MaxGain = .95f;
 
         public static Vector2 Sample(BattleSkill skill, int phase, bool critical)
         {
@@ -25,7 +27,7 @@ namespace Aevareth.UI
             if (phase == 2) gain += support ? -.025f : .045f;
             else if (phase == 1) gain += .018f;
             // Reserve headroom for overlapping release and impact transients.
-            return new Vector2(AuthoredPitch, Mathf.Clamp(gain,.2f,.76f));
+            return new Vector2(AuthoredPitch, Mathf.Clamp(gain * SkillLevel,.2f,MaxGain));
         }
     }
 }
