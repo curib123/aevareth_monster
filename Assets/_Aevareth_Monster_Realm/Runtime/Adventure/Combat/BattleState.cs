@@ -92,7 +92,7 @@ namespace Aevareth.Adventure
 
         private BattleState(MonsterDefinition player,MonsterDefinition enemy,bool isTrainer,int seed,int playerLevel,int enemyLevel,
             int? currentHp,MonsterStats? playerStats,IReadOnlyList<BattleSkill> equippedSkills,IReadOnlyDictionary<string,int> remainingUses,int? enemySkillSeed,
-            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,bool legendary,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint)
+            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,bool legendary,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint,bool labEquipment=false)
         {
             ValidateMonster(player, nameof(player));
             ValidateMonster(enemy, nameof(enemy));
@@ -115,7 +115,8 @@ namespace Aevareth.Adventure
                     throw new ArgumentOutOfRangeException(nameof(currentHp), "A battle companion needs positive current HP.");
                 _player.Hp = currentHp.Value;
             }
-            Skills = ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats), PlayerLevel, player, _player.Stats);
+            Skills = labEquipment ? LabEquipment(equippedSkills) :
+                ValidateEquipment(equippedSkills ?? DefaultEquipment(player, PlayerLevel, _player.Stats), PlayerLevel, player, _player.Stats);
             var enemySkills = new List<BattleSkill>();
             EnemySkillSeed = enemySkillSeed ?? SkillLearning.Seed(seed, enemy.Id);
             IReadOnlyList<BattleSkill> available=enemyEquipment??EnemyLoadouts.For(enemy,EnemyLevel,_enemy.Stats,EnemySkillSeed,Strategy);
@@ -123,7 +124,7 @@ namespace Aevareth.Adventure
             var enemyIds=new HashSet<string>(StringComparer.Ordinal);
             foreach(var move in available)
             {
-                if(!SkillLearning.Eligible(move,enemy,EnemyLevel,_enemy.Stats)||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.",nameof(enemyEquipment));
+                if(move==null||(!labEquipment&&!SkillLearning.Eligible(move,enemy,EnemyLevel,_enemy.Stats))||!enemyIds.Add(move.Id))throw new ArgumentException("Enemy equipment contains locked, unknown or duplicate moves.",nameof(enemyEquipment));
                 enemySkills.Add(move);
             }
             _enemySkills = enemySkills.AsReadOnly();
@@ -266,6 +267,7 @@ namespace Aevareth.Adventure
             LastEnemyActed = LastPlayerCritical = LastEnemyCritical = false;
             LastPlayerDamage = LastEnemyDamage = LastPlayerShieldAbsorbed = LastEnemyShieldAbsorbed = 0;
             LastPlayerHealing = LastEnemyHealing = LastPlayerPoisonDamage = LastEnemyPoisonDamage = 0;
+            ClearLastEffects();
         }
 
         private void CompleteTurn()
@@ -288,6 +290,7 @@ namespace Aevareth.Adventure
             }
             ResolveMove(_enemy, _player, move, false);
             if (CheckKnockout()) return;
+            if (TickBurns()) return;
             Decay(_player);
             Decay(_enemy);
             PlanEnemyIntent();
@@ -303,12 +306,17 @@ namespace Aevareth.Adventure
 
         private void ResolveMove(Fighter caster, Fighter target, BattleSkill skill, bool player)
         {
+            if (skill != null && skill.Effects != null) { ResolveEffectMove(caster, target, skill, player); return; }
             if (skill == null || IsDamaging(skill))
             {
-                float chance = CriticalChance(caster);
+                float chance = CriticalChanceAgainst(caster, target);
                 bool critical = chance > 0f && _random.NextDouble() < chance;
-                if (skill != null && skill.Behavior == SkillBehavior.Shatter) target.Shield = target.ShieldTurns = target.ShieldHits = 0;
-                int damage = AbsorbAndHurt(target, Damage(caster, target, skill, critical), out int absorbed);
+                if (skill != null && skill.Behavior == SkillBehavior.Shatter) ClearShield(target);
+                int casterBefore = caster.Hp;
+                int damage = AbsorbAndHurt(target, Damage(caster, target, skill, critical), out int absorbed, caster);
+                int reflected = casterBefore - caster.Hp;
+                if (player) LastPlayerReflected = reflected; else LastEnemyReflected = reflected;
+                if (reflected > 0) LastMessage += " The shield reflected " + reflected + " damage.";
                 // A hit applies its existing modifiers first. Statuses installed by this
                 // same move are applied below, so they never spend a hit immediately.
                 if (damage > 0 || absorbed > 0)
@@ -322,14 +330,10 @@ namespace Aevareth.Adventure
                     }
                     else LastEnemyPoisonDamage = poison;
                     ConsumeHitDurations(caster, target, absorbed);
+                    ConsumeMark(target);
                 }
                 int healing = ApplyHitPassive(caster, damage);
-                if (skill != null && skill.Behavior == SkillBehavior.Drain)
-                {
-                    int drained = Math.Min(caster.Stats.MaxHp - caster.Hp, damage / 5);
-                    caster.Hp += drained;
-                    healing += drained;
-                }
+                if (skill != null && skill.Behavior == SkillBehavior.Drain) healing += Heal(caster, damage / 5);
                 if (player)
                 {
                     LastPlayerDamage = damage;
@@ -355,6 +359,12 @@ namespace Aevareth.Adventure
                 }
                 if (skill == null || skill.Kind != SkillKind.Debuff) return;
             }
+            InstallSupport(caster, target, skill);
+        }
+
+        /// <summary>Installs a shield, buff or debuff into its single slot (shared by the standard and modular paths).</summary>
+        private void InstallSupport(Fighter caster, Fighter target, BattleSkill skill)
+        {
             int duration = Math.Max(1, Math.Min(5, skill.DurationTurns));
             if (skill.Kind == SkillKind.Shield)
             {
@@ -364,6 +374,7 @@ namespace Aevareth.Adventure
                 bool cleansing = skill.Behavior == SkillBehavior.Cleanse;
                 if (cleansing)
                 {
+                    ClearCondition(caster);
                     caster.StatusTurns[(int)StatusKind.Poison] = 0;
                     caster.StatusTurns[(int)StatusKind.Weaken] = 0;
                     caster.StatusTurns[(int)StatusKind.Sunder] = 0;
@@ -382,6 +393,8 @@ namespace Aevareth.Adventure
                 // A new buff replaces the receiver's previous buff, and a new debuff its previous debuff.
                 // The prior effect's counters are zeroed before the replacement is installed.
                 if (skill.Status != StatusKind.None) ClearCategory(receiver, skill.Kind == SkillKind.Buff ? Buffs : Debuffs);
+                // An elemental condition shares the single Debuff slot.
+                if (skill.Status != StatusKind.None && skill.Kind == SkillKind.Debuff) ClearCondition(receiver);
                 if (skill.Status != StatusKind.None)
                 {
                     receiver.StatusHits[(int)skill.Status] = skill.DurationHits;
@@ -395,7 +408,7 @@ namespace Aevareth.Adventure
         private static readonly StatusKind[] Buffs = { StatusKind.Empower, StatusKind.Guard, StatusKind.Focus };
         private static readonly StatusKind[] Debuffs = { StatusKind.Weaken, StatusKind.Poison, StatusKind.Sunder };
 
-        private static void ClearShield(Fighter fighter) => fighter.Shield = fighter.ShieldHits = fighter.ShieldTurns = 0;
+        private static void ClearShield(Fighter fighter) => fighter.Shield = fighter.ShieldHits = fighter.ShieldTurns = fighter.ShieldReflect = 0;
 
         private static void ClearCategory(Fighter fighter, StatusKind[] category)
         {
@@ -406,15 +419,23 @@ namespace Aevareth.Adventure
             }
         }
 
-        private static int Damage(Fighter caster, Fighter target, BattleSkill skill, bool critical)
+        private static int Damage(Fighter caster, Fighter target, BattleSkill skill, bool critical, int powerOverride = -1, int extraPiercePercent = 0)
         {
-            int power = skill != null ? Math.Max(0, skill.PowerPercent) : 100;
+            int power = powerOverride >= 0 ? powerOverride : skill != null ? Math.Max(0, skill.PowerPercent) : 100;
             int effectiveness = skill != null ? caster.Rules.Effectiveness(skill.Element, target.Element) : 100;
             long raw = (long)Offence(caster) * power;
             long defence = Defence(target);
-            if (skill != null && skill.Behavior == SkillBehavior.Piercing) defence /= 2;
+            // Frostbite turns a Piercing hit's half-defence into none; Rooted weakens defence against Direct strikes.
+            if (skill != null && skill.Behavior == SkillBehavior.Piercing) defence = target.Condition == ElementalCondition.Frostbite ? 0 : defence / 2;
+            if (skill != null && skill.Kind == SkillKind.Direct && target.Condition == ElementalCondition.Rooted) defence = (defence * 70L + 50L) / 100L;
+            if (extraPiercePercent > 0) defence = defence * (100L - Math.Min(100, extraPiercePercent)) / 100L;
             long damage = Math.Max(caster.Rules.minimumDamage, (raw + 50L) / 100L - defence * caster.Rules.defencePercent/100L);
             damage = Math.Max(caster.Rules.minimumDamage, (damage * effectiveness + 50L) / 100L);
+            if (skill != null && target.Condition == ElementalCondition.Soaked)
+            {
+                if (skill.Element == MapElement.Electric) damage = (damage * 130L + 50L) / 100L;
+                else if (skill.Element == MapElement.Fire) damage = Math.Max(caster.Rules.minimumDamage, (damage * 80L + 50L) / 100L);
+            }
             if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1L, (damage * 90L + 50L) / 100L);
             int rarity = RarityAdvantagePercent(caster.Type, target.Type);
             if (rarity != 100) damage = Math.Max(caster.Rules.minimumDamage, (damage * rarity + 50L) / 100L);
@@ -434,11 +455,15 @@ namespace Aevareth.Adventure
             return gap == 1 ? balance.RarityAdvantageOneTierPercent : gap == 2 ? balance.RarityAdvantageTwoTierPercent : 100;
         }
 
-        private static int AbsorbAndHurt(Fighter target, int damage, out int absorbed)
+        /// <param name="attacker">Receives a reflecting shield's single, non-chaining reflection.</param>
+        /// <param name="shieldPiercePercent">Share of the hit that passes straight through the shield.</param>
+        private static int AbsorbAndHurt(Fighter target, int damage, out int absorbed, Fighter attacker = null, int shieldPiercePercent = 0)
         {
-            absorbed = Math.Min(target.Shield, damage);
+            int reflectPercent = target.ShieldReflect;
+            int shieldable = shieldPiercePercent > 0 ? (int)((long)damage * (100 - Math.Min(100, shieldPiercePercent)) / 100L) : damage;
+            absorbed = Math.Min(target.Shield, shieldable);
             target.Shield -= absorbed;
-            if (target.Shield == 0) target.ShieldTurns = target.ShieldHits = 0;
+            if (target.Shield == 0) target.ShieldTurns = target.ShieldHits = target.ShieldReflect = 0;
             int dealt = Math.Min(target.Hp, damage - absorbed);
 #if AEVARETH_ANDROID_CHEAT_TEST
             // Device-only immortal arena: both caster and defender still take
@@ -446,6 +471,8 @@ namespace Aevareth.Adventure
             dealt = Math.Min(dealt, Math.Max(0, target.Hp - 1));
 #endif
             target.Hp -= dealt;
+            if (attacker != null && attacker != target && absorbed > 0 && reflectPercent > 0 && attacker.Hp > 0)
+                attacker.Hp -= Math.Min(attacker.Hp, Math.Max(1, (int)((long)absorbed * reflectPercent / 100L)));
             return dealt;
         }
 
@@ -458,7 +485,7 @@ namespace Aevareth.Adventure
             ConsumeStatusHit(target, StatusKind.Sunder);
             ConsumeStatusHit(target, StatusKind.Poison);
             if (absorbed > 0 && target.ShieldHits > 0 && --target.ShieldHits == 0)
-                target.Shield = target.ShieldTurns = 0;
+                target.Shield = target.ShieldTurns = target.ShieldReflect = 0;
         }
 
         private static void ConsumeStatusHit(Fighter fighter, StatusKind status)
@@ -475,9 +502,7 @@ namespace Aevareth.Adventure
                 Math.Min(caster.Rules.version==1?30:caster.Rules.renewalMaximumHeal, Saturate((long)caster.Stats.MaxHp * (caster.Rules.version==1?15:caster.Rules.renewalMaxHpPercent) / 100L)) :
                 caster.Passive == PassiveKind.Siphon ? Saturate(((long)damage + 2L) / 5L) : 0;
             if(caster.Passive==PassiveKind.Renewal&&caster.Rules.version>=2)healing=Math.Min(healing,Saturate((long)damage*caster.Rules.renewalDamagePercent/100));
-            healing = Math.Min(caster.Stats.MaxHp - caster.Hp, healing);
-            caster.Hp += healing;
-            return healing;
+            return Heal(caster, healing);
         }
 
         private int ApplyPoison(Fighter target)
@@ -553,6 +578,12 @@ namespace Aevareth.Adventure
                     if(skill.Behavior==SkillBehavior.Cleanse&&(_enemy.StatusTurns[(int)StatusKind.Poison]>0||_enemy.StatusTurns[(int)StatusKind.Weaken]>0))score+=900;
                     if(skill.Behavior==SkillBehavior.Drain&&_enemy.Hp<EnemyMaxHp/2)score+=150;
                 }
+                // A knockout stays the first priority; tactics and effects only rank the remaining choices.
+                if (score < 2000)
+                {
+                    if (DifficultyTier >= 2) score = TacticalScore(skill, score);
+                    if (skill.Effects != null) score += EffectScore(skill);
+                }
                 if (score <= bestScore) continue;
                 bestScore = score;
                 best = skill;
@@ -606,13 +637,15 @@ namespace Aevareth.Adventure
 
         private static float CriticalChance(Fighter fighter) => Math.Min(0.75f, Math.Max(0f, fighter.Stats.CriticalChance +
             (fighter.Passive == PassiveKind.Precision ? 0.1f : 0f) +
-            (fighter.StatusTurns[(int)StatusKind.Focus] > 0 ? 0.15f : 0f)));
+            (fighter.StatusTurns[(int)StatusKind.Focus] > 0 ? 0.15f : 0f) -
+            (fighter.Condition == ElementalCondition.Shock ? 0.15f : 0f)));
 
         private static void Decay(Fighter fighter)
         {
             for (int i = 1; i < fighter.StatusTurns.Length; i++)
                 if (fighter.StatusHits[i] == 0 && fighter.StatusTurns[i] > 0) fighter.StatusTurns[i]--;
-            if (fighter.ShieldHits == 0 && fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = 0;
+            if (fighter.ShieldHits == 0 && fighter.ShieldTurns > 0 && --fighter.ShieldTurns == 0) fighter.Shield = fighter.ShieldReflect = 0;
+            if (fighter.ConditionTurns > 0 && --fighter.ConditionTurns == 0) fighter.Condition = ElementalCondition.None;
         }
 
         private static string StatusSummary(Fighter fighter)
@@ -681,6 +714,11 @@ namespace Aevareth.Adventure
             internal int Shield;
             internal int ShieldTurns;
             internal int ShieldHits;
+            /// <summary>The single elemental condition (shares the Debuff slot) and its remaining rounds.</summary>
+            internal ElementalCondition Condition;
+            internal int ConditionTurns;
+            /// <summary>Share of absorbed damage the current shield reflects once (0 for ordinary shields).</summary>
+            internal int ShieldReflect;
 
             internal Fighter(MonsterDefinition definition, MonsterStats stats,CombatRuleSnapshot rules)
             {
@@ -698,13 +736,16 @@ namespace Aevareth.Adventure
                 Name=source.Name;Element=source.Element;Type=source.Type;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
                 Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
                 Array.Copy(source.StatusHits,StatusHits,StatusHits.Length);
+                Condition=source.Condition;ConditionTurns=source.ConditionTurns;ShieldReflect=source.ShieldReflect;
             }
 
             internal void ClearStatuses()
             {
                 Array.Clear(StatusTurns, 0, StatusTurns.Length);
                 Array.Clear(StatusHits, 0, StatusHits.Length);
-                Shield = ShieldTurns = ShieldHits = 0;
+                Shield = ShieldTurns = ShieldHits = ShieldReflect = 0;
+                Condition = ElementalCondition.None;
+                ConditionTurns = 0;
             }
         }
     }

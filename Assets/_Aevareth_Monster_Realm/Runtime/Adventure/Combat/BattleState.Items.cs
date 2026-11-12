@@ -20,13 +20,18 @@ namespace Aevareth.Adventure
         // Missing fields in older saves represent the original turn-only rules.
         public int shieldHits;
         public int[] statusHits;
-        internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone(),shieldHits=shieldHits,statusHits=statusHits==null?null:(int[])statusHits.Clone()};
+        // Missing in older saves: no elemental condition and an ordinary shield.
+        public int condition,conditionTurns,shieldReflect;
+        internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone(),shieldHits=shieldHits,statusHits=statusHits==null?null:(int[])statusHits.Clone(),
+            condition=condition,conditionTurns=conditionTurns,shieldReflect=shieldReflect};
         internal bool IsValid => Valid(false);
         internal bool Valid(bool allowFainted)
         {
             if(hp<0||(!allowFainted&&hp==0)||energy<0||energy>60||shield<0||shieldTurns<0||shieldTurns>5||statuses==null||statuses.Length!=Enum.GetValues(typeof(StatusKind)).Length) return false;
             foreach(int turns in statuses) if(turns<0||turns>5) return false;
             if(shieldHits<0||shieldHits>100||(shieldHits>0&&(shield<=0||shieldTurns!=1)))return false;
+            if(!Enum.IsDefined(typeof(ElementalCondition),condition)||conditionTurns<0||conditionTurns>SkillEffects.MaxConditionTurns||
+                (condition==0)!=(conditionTurns==0)||shieldReflect<0||shieldReflect>40||(shieldReflect>0&&shield<=0))return false;
             if(statusHits!=null)
             {
                 if(statusHits.Length!=statuses.Length||statusHits[0]!=0)return false;
@@ -148,6 +153,7 @@ namespace Aevareth.Adventure
         private static bool SameFighter(BattleFighterSnapshot a,BattleFighterSnapshot b)
         {
             if(a==null||b==null||a.hp!=b.hp||a.energy!=b.energy||a.shield!=b.shield||a.shieldTurns!=b.shieldTurns||a.shieldHits!=b.shieldHits||
+                a.condition!=b.condition||a.conditionTurns!=b.conditionTurns||a.shieldReflect!=b.shieldReflect||
                 a.statuses==null||b.statuses==null||a.statuses.Length!=b.statuses.Length)return false;
             for(int i=0;i<a.statuses.Length;i++)if(a.statuses[i]!=b.statuses[i]||
                 (a.statusHits==null?0:a.statusHits[i])!=(b.statusHits==null?0:b.statusHits[i]))return false;
@@ -274,6 +280,7 @@ namespace Aevareth.Adventure
             {
                 foreach(var status in new[]{StatusKind.Poison,StatusKind.Weaken,StatusKind.Sunder})
                 {target.StatusTurns[(int)status]=0;target.StatusHits[(int)status]=0;}
+                ClearCondition(target);
                 LastMessage+=" "+target.Name+" was cleansed.";
             }
             else if(item.Effect==ItemEffect.Shield)
@@ -292,7 +299,7 @@ namespace Aevareth.Adventure
                 target.StatusHits[(int)StatusKind.Empower]=0;
                 LastMessage+=" "+target.Name+" gained Empower.";
             }
-            else if(item.Effect==ItemEffect.Weaken){ClearCategory(_enemy,Debuffs);_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
+            else if(item.Effect==ItemEffect.Weaken){ClearCategory(_enemy,Debuffs);ClearCondition(_enemy);_enemy.StatusTurns[(int)StatusKind.Weaken]=item.DurationTurns;_enemy.StatusHits[(int)StatusKind.Weaken]=0;}
             int support=item.Effect==ItemEffect.Empower?2:item.Effect==ItemEffect.Weaken?4:item.Effect==ItemEffect.Shield?1:0;
             CompleteTurn();RecordPartyOutcome(actor,true,support);return true;
         }
@@ -309,7 +316,7 @@ namespace Aevareth.Adventure
             var uses=_playerParty!=null?_playerParty[partyIndex].Uses:_playerUses;
             foreach(var skill in skills)uses[skill.Id]=Math.Min(skill.MaxUses,uses[skill.Id]+item.SkillUsesRestored(skill));
         }
-        private static bool HasHarmfulStatus(Fighter fighter)=>fighter.StatusTurns[(int)StatusKind.Poison]>0||
+        private static bool HasHarmfulStatus(Fighter fighter)=>fighter.Condition!=ElementalCondition.None||fighter.StatusTurns[(int)StatusKind.Poison]>0||
             fighter.StatusTurns[(int)StatusKind.Weaken]>0||fighter.StatusTurns[(int)StatusKind.Sunder]>0;
         internal BattleState CopyForTransaction()
         {
@@ -380,7 +387,8 @@ namespace Aevareth.Adventure
             }
             return snapshot;
         }
-        private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone(),shieldHits=fighter.ShieldHits,statusHits=(int[])fighter.StatusHits.Clone()};
+        private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone(),shieldHits=fighter.ShieldHits,statusHits=(int[])fighter.StatusHits.Clone(),
+            condition=(int)fighter.Condition,conditionTurns=fighter.ConditionTurns,shieldReflect=fighter.ShieldReflect};
         private static BattleMoveSnapshot[] SnapshotMoves(IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {var moves=new BattleMoveSnapshot[skills.Count];for(int i=0;i<skills.Count;i++)moves[i]=new BattleMoveSnapshot{id=skills[i].Id,uses=uses[skills[i].Id]};return moves;}
         internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats)
@@ -498,6 +506,7 @@ namespace Aevareth.Adventure
             Array.Copy(snapshot.statuses,fighter.StatusTurns,fighter.StatusTurns.Length);
             Array.Clear(fighter.StatusHits,0,fighter.StatusHits.Length);
             if(snapshot.statusHits!=null)Array.Copy(snapshot.statusHits,fighter.StatusHits,fighter.StatusHits.Length);
+            fighter.Condition=(ElementalCondition)snapshot.condition;fighter.ConditionTurns=snapshot.conditionTurns;fighter.ShieldReflect=snapshot.shieldReflect;
         }
         private static void RestoreMoves(BattleMoveSnapshot[] saved,IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {

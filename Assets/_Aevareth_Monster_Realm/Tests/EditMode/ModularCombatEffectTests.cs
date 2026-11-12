@@ -1,0 +1,220 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    /// <summary>
+    /// The modular effect engine and elemental combos, exercised through Editor lab battles with the wave-one prototypes.
+    /// Fighters have no critical chance, so damage comparisons are exact; each pay-off is measured against an otherwise
+    /// identical battle without its setup.
+    /// </summary>
+    public sealed class ModularCombatEffectTests
+    {
+        private readonly List<Object> _assets = new List<Object>();
+        private Dictionary<string, BattleSkill> _prototypes;
+
+        [OneTimeSetUp] public void LoadCatalog() => _prototypes = SkillPrototypeCatalog.Load().ToDictionary(p => p.Record.name, p => p.Skill);
+
+        [TearDown] public void DestroyFixtures()
+        {
+            foreach (var asset in _assets) Object.DestroyImmediate(asset);
+            _assets.Clear();
+        }
+
+        private MonsterDefinition Monster(string id, MapElement element, int hp = 400)
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            monster.Id = id; monster.DisplayName = id; monster.Element = element;
+            monster.MaxHp = hp; monster.Attack = 30; monster.Defence = 12; monster.CritPercent = 0;
+            _assets.Add(monster);
+            return monster;
+        }
+
+        private BattleSkill P(string name) => _prototypes[name];
+        private static BattleSkill Production(string id) => BattleSkills.Find(id);
+
+        private BattleState Lab(BattleSkill[] player, params BattleSkill[] enemy) =>
+            BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 11, 20, 20, player,
+                enemy.Length > 0 ? enemy : new[] { Production("grass-grove-focus") });
+
+        private static int Use(BattleState battle, int slot)
+        {
+            Assert.That(battle.TryUseSkill(slot), Is.True, battle.LastMessage);
+            return battle.LastPlayerDamage;
+        }
+
+        [Test] public void ProductionSkillsCarryNoModularEffects()
+        {
+            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.Empty,
+                "Production skills resolve through the unchanged standard path until their presentation exists.");
+        }
+
+        [Test] public void WaterSoakedAmplifiesElectricAndTidecallArcConsumesIt()
+        {
+            var combo = Lab(new[] { P("Brine Veil"), P("Tidecall Arc") });
+            Use(combo, 0);
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
+            int amplified = Use(combo, 1);
+            Assert.That(combo.LastPlayerCombo, Is.True);
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.None), "The combo consumes Soaked.");
+            int plain = Use(Lab(new[] { P("Brine Veil"), P("Tidecall Arc") }), 1);
+            Assert.That(amplified, Is.InRange(plain * 1.55, plain * 2.0), "Soaked (+30%) and the exploit (+35%) stack once; bonuses scale offence before defence.");
+        }
+
+        [Test] public void FireBurnTicksEachRoundAndEmberwakeGaleConsumesIt()
+        {
+            var combo = Lab(new[] { P("Cinder Brand"), P("Emberwake Gale") });
+            Use(combo, 0);
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.Burn));
+            Assert.That(combo.LastEnemyBurnDamage, Is.EqualTo(Math.Max(1, combo.EnemyMaxHp / 20)), "Burn deals 5% of maximum HP at the round's end.");
+            int finisher = Use(combo, 1);
+            Assert.That(combo.LastPlayerCombo, Is.True);
+            Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(combo.LastEnemyBurnDamage, Is.Zero, "A consumed Burn no longer ticks.");
+            int plain = Use(Lab(new[] { P("Cinder Brand"), P("Emberwake Gale") }), 1);
+            Assert.That(finisher, Is.InRange(plain * 1.3, plain * 1.6));
+        }
+
+        [Test] public void LandRootedStrengthensDirectStrikesOnly()
+        {
+            var direct = Production("electric-lightning-dash");
+            var ranged = Production("grass-leaf-dart");
+            var rooted = Lab(new[] { P("Bramblequake Stomp"), direct, ranged });
+            Use(rooted, 0);
+            Assert.That(rooted.EnemyCondition, Is.EqualTo(ElementalCondition.Rooted));
+            int rootedDirect = Use(rooted, 1);
+            int plainDirect = Use(Lab(new[] { P("Bramblequake Stomp"), direct, ranged }), 1);
+            Assert.That(rootedDirect, Is.GreaterThan(plainDirect), "Direct strikes meet 30% less defence.");
+            var rangedCase = Lab(new[] { P("Bramblequake Stomp"), direct, ranged });
+            Use(rangedCase, 0);
+            int rootedRanged = Use(rangedCase, 2);
+            Assert.That(rootedRanged, Is.EqualTo(Use(Lab(new[] { P("Bramblequake Stomp"), direct, ranged }), 2)), "Ranged attacks are unaffected.");
+        }
+
+        [Test] public void IceFrostbiteLetsPiercingIgnoreAllDefenceAndMultiHitsAreCounted()
+        {
+            var piercing = Production("grass-seed-lance");
+            var frost = Lab(new[] { P("Rimeshard Volley"), piercing });
+            Use(frost, 0);
+            Assert.That(frost.LastPlayerHits, Is.EqualTo(3), "Three confirmed gameplay hits.");
+            Assert.That(frost.EnemyCondition, Is.EqualTo(ElementalCondition.Frostbite));
+            int pierced = Use(frost, 1);
+            Assert.That(pierced, Is.GreaterThan(Use(Lab(new[] { P("Rimeshard Volley"), piercing }), 1)));
+        }
+
+        [Test] public void PoisonChargesFuelVenomRuptureAndEnd()
+        {
+            var venom = Lab(new[] { P("Blightdart"), P("Venom Rupture") });
+            Use(venom, 0);
+            Assert.That(venom.GetStatusHits(true, StatusKind.Poison) + venom.GetStatusTurns(true, StatusKind.Poison), Is.GreaterThan(0));
+            int burst = Use(venom, 1);
+            Assert.That(venom.LastPlayerCombo, Is.True);
+            Assert.That(venom.GetStatusHits(true, StatusKind.Poison) + venom.GetStatusTurns(true, StatusKind.Poison), Is.Zero, "The charges are consumed.");
+            int plain = Use(Lab(new[] { P("Blightdart"), P("Venom Rupture") }), 1);
+            Assert.That(burst, Is.InRange(plain * 1.2, plain * 1.6), "At most three charges, 12% each.");
+        }
+
+        [Test] public void DarkCurseHalvesTheVictimsHealing()
+        {
+            var lifesteal = P("Shadowsip");
+            var cursed = Lab(new[] { P("Hexfang Bite") }, lifesteal);
+            Use(cursed, 0);
+            Assert.That(cursed.EnemyCondition, Is.EqualTo(ElementalCondition.Curse));
+            Assert.That(cursed.LastEnemySkill, Is.SameAs(lifesteal));
+            int missing = cursed.EnemyMaxHp - cursed.EnemyHpAfterPlayerAction;
+            Assert.That(cursed.LastEnemyHealing, Is.EqualTo(Math.Min(missing, cursed.LastEnemyDamage * 30 / 100 / 2)), "A Curse halves lifesteal.");
+        }
+
+        [Test] public void LightPurgeCleansesACurseBeforeItsBuffAndRecovery()
+        {
+            var battle = Lab(new[] { P("Dawnward Purge") }, P("Withering Curse"));
+            Use(battle, 0);
+            Assert.That(battle.PlayerCondition, Is.EqualTo(ElementalCondition.Curse), "The opponent's Dark setup lands.");
+            Use(battle, 0);
+            StringAssert.Contains("was cleansed", battle.LastMessage);
+            Assert.That(battle.GetStatusHits(false, StatusKind.Guard) + battle.GetStatusTurns(false, StatusKind.Guard), Is.GreaterThan(0));
+        }
+
+        [Test] public void PsychicMarkIsSpentByTheNextHitAndDisruptionTakesOneUse()
+        {
+            var foe = Production("grass-leaf-dart");
+            var battle = Lab(new[] { P("Psyshard Sigil"), Production("grass-leaf-dart") }, foe);
+            Use(battle, 0);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Mark));
+            Assert.That(battle.LastPlayerDisrupted, Is.EqualTo(1));
+            StringAssert.Contains("/" + foe.MaxUses + " uses", battle.EnemyIntent);
+            StringAssert.Contains((foe.MaxUses - 2) + "/", battle.EnemyIntent, "One disrupted use plus one cast.");
+            Use(battle, 1);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None), "The next landed hit spends the mark.");
+        }
+
+        [Test] public void AReflectingShieldReturnsPartOfAbsorbedDamageOnce()
+        {
+            var battle = Lab(new[] { P("Monolith Ward") }, Production("grass-leaf-dart"));
+            Use(battle, 0);
+            Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0));
+            Assert.That(battle.LastEnemyReflected, Is.EqualTo(Math.Max(1, battle.LastEnemyShieldAbsorbed * 25 / 100)));
+            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyHpAfterPlayerAction - battle.LastEnemyReflected), "Reflection is direct and never chains.");
+        }
+
+        [Test] public void ConditionsAndDebuffStatusesShareTheSingleDebuffSlot()
+        {
+            var battle = Lab(new[] { P("Bramblequake Stomp"), P("Quarry Dust") });
+            Use(battle, 0);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Rooted));
+            Use(battle, 1);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None), "Sunder replaces the condition.");
+            Assert.That(battle.GetStatusHits(true, StatusKind.Sunder) + battle.GetStatusTurns(true, StatusKind.Sunder), Is.GreaterThan(0));
+            Use(battle, 0);
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.Rooted));
+            Assert.That(battle.GetStatusHits(true, StatusKind.Sunder) + battle.GetStatusTurns(true, StatusKind.Sunder), Is.Zero, "The condition replaces Sunder.");
+        }
+
+        [Test] public void IdenticalLabBattlesResolveIdentically()
+        {
+            var skills = new[] { P("Hexfang Bite"), P("Rimeshard Volley"), P("Psyshard Sigil"), P("Venom Rupture") };
+            var first = Lab(skills, P("Shadowsip"), P("Cinder Brand"));
+            var second = Lab(skills, P("Shadowsip"), P("Cinder Brand"));
+            for (int turn = 0; turn < 6 && !first.IsOver; turn++)
+            {
+                Use(first, turn % 4); Use(second, turn % 4);
+                Assert.That(second.PlayerHp, Is.EqualTo(first.PlayerHp)); Assert.That(second.EnemyHp, Is.EqualTo(first.EnemyHp));
+                Assert.That(second.EnemyCondition, Is.EqualTo(first.EnemyCondition)); Assert.That(second.LastMessage, Is.EqualTo(first.LastMessage));
+            }
+        }
+
+        [Test] public void EffectValuesOutsideTheirBoundsAreRejected()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SkillEffects(hits: 5));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SkillEffects(lifestealPercent: 51));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SkillEffects(reflectPercent: 41));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SkillEffects(applies: ElementalCondition.Burn, conditionTurns: 5));
+            Assert.Throws<ArgumentException>(() => new SkillEffects(finisherThresholdPercent: 30));
+            Assert.Throws<ArgumentException>(() => new SkillEffects(consumesCondition: true));
+            Assert.That(SkillEffects.MaxBonusPercent, Is.EqualTo(60), "Every combined power bonus is capped.");
+        }
+
+        [Test] public void OlderBattleCheckpointsWithoutConditionFieldsStayValid()
+        {
+            var valid = typeof(BattleFighterSnapshot).GetMethod("Valid", BindingFlags.Instance | BindingFlags.NonPublic);
+            var legacy = JsonUtility.FromJson<BattleFighterSnapshot>("{\"hp\":10,\"energy\":60,\"shield\":0,\"shieldTurns\":0,\"statuses\":[0,0,0,0,0,0,0]}");
+            Assert.That(legacy.condition, Is.Zero);
+            Assert.That((bool)valid.Invoke(legacy, new object[] { false }), Is.True, "A checkpoint saved before conditions still resumes.");
+            var burning = JsonUtility.FromJson<BattleFighterSnapshot>("{\"hp\":10,\"energy\":60,\"statuses\":[0,0,0,0,0,0,0],\"condition\":1,\"conditionTurns\":2}");
+            Assert.That((bool)valid.Invoke(burning, new object[] { false }), Is.True);
+            foreach (string corrupt in new[]
+                     {
+                         "{\"hp\":10,\"energy\":60,\"statuses\":[0,0,0,0,0,0,0],\"condition\":9,\"conditionTurns\":2}",
+                         "{\"hp\":10,\"energy\":60,\"statuses\":[0,0,0,0,0,0,0],\"condition\":1,\"conditionTurns\":0}",
+                         "{\"hp\":10,\"energy\":60,\"statuses\":[0,0,0,0,0,0,0],\"shieldReflect\":20}"
+                     })
+                Assert.That((bool)valid.Invoke(JsonUtility.FromJson<BattleFighterSnapshot>(corrupt), new object[] { false }), Is.False, corrupt);
+        }
+    }
+}

@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+
+namespace Aevareth.Adventure
+{
+    /// <summary>
+    /// One elemental affliction per monster. It shares the single Debuff slot: installing a condition clears Weaken, Poison
+    /// and Sunder, and installing one of those clears the condition. Durations count down at the end of each round.
+    /// </summary>
+    public enum ElementalCondition
+    {
+        None = 0,
+        /// <summary>Fire: loses 5% of maximum HP at the end of each round.</summary>
+        Burn = 1,
+        /// <summary>Water: takes 30% more from Electric skills and 20% less from Fire skills.</summary>
+        Soaked = 2,
+        /// <summary>Electric: its critical chance drops by 15 points.</summary>
+        Shock = 3,
+        /// <summary>Ice: Piercing skills ignore all of its defence instead of half.</summary>
+        Frostbite = 4,
+        /// <summary>Land: Direct skills treat its defence as 30% lower.</summary>
+        Rooted = 5,
+        /// <summary>Dark: healing it receives from skills and passives is halved.</summary>
+        Curse = 6,
+        /// <summary>Psychic: the next hit against it gains 25 points of critical chance, then the mark fades.</summary>
+        Mark = 7
+    }
+
+    /// <summary>
+    /// Immutable, bounded modular effects layered on one skill. The battle resolver stays the single authority: these values
+    /// only change how that resolver calculates the one confirmed turn. Production skills carry none until their presentation,
+    /// HUD feedback and tests exist; developer prototypes use them in Editor lab battles.
+    /// </summary>
+    public sealed class SkillEffects
+    {
+        public const int MaxHits = 4, MaxBonusPercent = 60, MaxConditionTurns = 4, PoisonChargeBonusPercent = 12, MaxPoisonCharges = 3;
+
+        /// <summary>True gameplay hits (1-4). Power is split evenly; one critical roll covers the cast; the cast counts as one qualifying hit.</summary>
+        public int Hits { get; }
+        /// <summary>Extra share of the target's defence ignored (0-100), on top of the Piercing behaviour.</summary>
+        public int PiercePercent { get; }
+        /// <summary>Removes the target's shield before damage.</summary>
+        public bool BreakShield { get; }
+        /// <summary>Share of each hit that passes through a shield (0-50).</summary>
+        public int ShieldPiercePercent { get; }
+        /// <summary>Share of damage dealt restored to the caster (0-50); a Curse halves it.</summary>
+        public int LifestealPercent { get; }
+        /// <summary>Extra critical chance points for this cast (0-30); the overall 75% ceiling still applies.</summary>
+        public int CriticalBonusPoints { get; }
+        /// <summary>Finisher: target HP at or below this share of its maximum (0-60)...</summary>
+        public int FinisherThresholdPercent { get; }
+        /// <summary>...adds this much power (0-60).</summary>
+        public int FinisherBonusPercent { get; }
+        /// <summary>Condition installed on the target by a landed hit (or by a non-damaging Debuff cast).</summary>
+        public ElementalCondition Applies { get; }
+        public int ConditionTurns { get; }
+        /// <summary>Combo: if the target carries this condition, the cast gains <see cref="ExploitBonusPercent"/> power.</summary>
+        public ElementalCondition Exploits { get; }
+        public int ExploitBonusPercent { get; }
+        /// <summary>The exploited condition ends after the combo lands.</summary>
+        public bool ConsumesCondition { get; }
+        /// <summary>Venom finisher: each remaining Poison charge (at most three) adds 12% power, then the Poison ends.</summary>
+        public bool ConsumesPoison { get; }
+        /// <summary>Controlled recovery for the caster on a non-damaging cast (0-30% of maximum HP); a Curse halves it.</summary>
+        public int SelfHealPercent { get; }
+        /// <summary>Removes the caster's Weaken, Poison, Sunder and elemental condition.</summary>
+        public bool CleanseSelf { get; }
+        /// <summary>Shield skills: share of absorbed damage reflected once to the attacker (0-40). Reflection never chains.</summary>
+        public int ReflectPercent { get; }
+        /// <summary>Removes one use from the opponent's planned or last skill when it has more than one left (0 or 1).</summary>
+        public int DisruptUses { get; }
+
+        public SkillEffects(int hits = 1, int piercePercent = 0, bool breakShield = false, int shieldPiercePercent = 0,
+            int lifestealPercent = 0, int criticalBonusPoints = 0, int finisherThresholdPercent = 0, int finisherBonusPercent = 0,
+            ElementalCondition applies = ElementalCondition.None, int conditionTurns = 0,
+            ElementalCondition exploits = ElementalCondition.None, int exploitBonusPercent = 0, bool consumesCondition = false,
+            bool consumesPoison = false, int selfHealPercent = 0, bool cleanseSelf = false, int reflectPercent = 0, int disruptUses = 0)
+        {
+            Hits = Range(hits, 1, MaxHits, nameof(hits));
+            PiercePercent = Range(piercePercent, 0, 100, nameof(piercePercent));
+            BreakShield = breakShield;
+            ShieldPiercePercent = Range(shieldPiercePercent, 0, 50, nameof(shieldPiercePercent));
+            LifestealPercent = Range(lifestealPercent, 0, 50, nameof(lifestealPercent));
+            CriticalBonusPoints = Range(criticalBonusPoints, 0, 30, nameof(criticalBonusPoints));
+            FinisherThresholdPercent = Range(finisherThresholdPercent, 0, 60, nameof(finisherThresholdPercent));
+            FinisherBonusPercent = Range(finisherBonusPercent, 0, MaxBonusPercent, nameof(finisherBonusPercent));
+            if ((FinisherThresholdPercent == 0) != (FinisherBonusPercent == 0)) throw new ArgumentException("A finisher needs both a threshold and a bonus.");
+            if (!Enum.IsDefined(typeof(ElementalCondition), applies) || !Enum.IsDefined(typeof(ElementalCondition), exploits))
+                throw new ArgumentOutOfRangeException(nameof(applies));
+            Applies = applies;
+            ConditionTurns = applies == ElementalCondition.None ? Range(conditionTurns, 0, 0, nameof(conditionTurns)) :
+                Range(conditionTurns, 1, MaxConditionTurns, nameof(conditionTurns));
+            Exploits = exploits;
+            ExploitBonusPercent = exploits == ElementalCondition.None ? Range(exploitBonusPercent, 0, 0, nameof(exploitBonusPercent)) :
+                Range(exploitBonusPercent, 0, MaxBonusPercent, nameof(exploitBonusPercent));
+            if (consumesCondition && exploits == ElementalCondition.None) throw new ArgumentException("Only an exploited condition can be consumed.");
+            ConsumesCondition = consumesCondition;
+            ConsumesPoison = consumesPoison;
+            SelfHealPercent = Range(selfHealPercent, 0, 30, nameof(selfHealPercent));
+            CleanseSelf = cleanseSelf;
+            ReflectPercent = Range(reflectPercent, 0, 40, nameof(reflectPercent));
+            DisruptUses = Range(disruptUses, 0, 1, nameof(disruptUses));
+        }
+
+        private static int Range(int value, int minimum, int maximum, string name)
+        {
+            if (value < minimum || value > maximum) throw new ArgumentOutOfRangeException(name, value, "Expected " + minimum + "-" + maximum + ".");
+            return value;
+        }
+
+        /// <summary>Damage-only effects are meaningless on support skills, and support-only effects on attacks.</summary>
+        internal void Validate(SkillKind kind, int power)
+        {
+            bool damaging = kind == SkillKind.Ranged || kind == SkillKind.Direct || kind == SkillKind.Debuff && power > 0;
+            if (!damaging && (Hits > 1 || PiercePercent > 0 || BreakShield || ShieldPiercePercent > 0 || LifestealPercent > 0 ||
+                    CriticalBonusPoints > 0 || FinisherBonusPercent > 0 || Exploits != ElementalCondition.None || ConsumesPoison || DisruptUses > 0))
+                throw new ArgumentException("Damage effects need a damaging skill.");
+            if (ReflectPercent > 0 && kind != SkillKind.Shield) throw new ArgumentException("Only a shield reflects damage.");
+            if (Applies != ElementalCondition.None && kind != SkillKind.Debuff && !damaging)
+                throw new ArgumentException("A condition is applied by a damaging hit or a Debuff cast.");
+            if (SelfHealPercent > 0 && damaging) throw new ArgumentException("Controlled recovery belongs to support casts; attacks use lifesteal.");
+        }
+
+        /// <summary>Short, player-facing wording appended to the skill's description.</summary>
+        public string Describe()
+        {
+            var parts = new List<string>();
+            if (Hits > 1) parts.Add("Hits " + Hits + " times.");
+            if (BreakShield) parts.Add("Breaks the enemy shield first.");
+            if (ShieldPiercePercent > 0) parts.Add(ShieldPiercePercent + "% of each hit passes through shields.");
+            if (PiercePercent > 0) parts.Add("Ignores " + PiercePercent + "% more defence.");
+            if (CriticalBonusPoints > 0) parts.Add("+" + CriticalBonusPoints + " critical chance.");
+            if (LifestealPercent > 0) parts.Add("Restores " + LifestealPercent + "% of damage as HP.");
+            if (FinisherBonusPercent > 0) parts.Add("+" + FinisherBonusPercent + "% power below " + FinisherThresholdPercent + "% HP.");
+            if (Exploits != ElementalCondition.None)
+                parts.Add("+" + ExploitBonusPercent + "% power against " + Exploits + (ConsumesCondition ? ", ending it." : "."));
+            if (ConsumesPoison) parts.Add("Consumes Poison for +" + PoisonChargeBonusPercent + "% power per charge.");
+            if (Applies != ElementalCondition.None) parts.Add("Inflicts " + Applies + " for " + ConditionTurns + (ConditionTurns == 1 ? " round." : " rounds."));
+            if (DisruptUses > 0) parts.Add("Removes one use from the opponent's next skill.");
+            if (SelfHealPercent > 0) parts.Add("Restores " + SelfHealPercent + "% maximum HP.");
+            if (CleanseSelf) parts.Add("Cleanses the caster's harmful effects.");
+            if (ReflectPercent > 0) parts.Add("Reflects " + ReflectPercent + "% of absorbed damage once.");
+            return string.Join(" ", parts);
+        }
+    }
+}

@@ -39,6 +39,8 @@ namespace Aevareth.Adventure
         public int UnlockLevel { get; }
         public string Description { get; }
         public SkillBehavior Behavior { get; }
+        /// <summary>Optional modular effects resolved by the battle engine. Null for every production skill today.</summary>
+        public SkillEffects Effects { get; }
         public SkillRole Role => (SkillRole)Kind;
         public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
             UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
@@ -53,9 +55,14 @@ namespace Aevareth.Adventure
         internal BattleSkill(string id, string displayName, MapElement element, int energyCost, int powerPercent,
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
             int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
-            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0, int maxUses = 0)
+            int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0, int maxUses = 0,
+            SkillEffects effects = null)
         {
             if (maxUses < 0 || maxUses > 99) throw new ArgumentOutOfRangeException(nameof(maxUses));
+            effects?.Validate(kind, powerPercent);
+            if (effects != null && effects.Applies != ElementalCondition.None && kind == SkillKind.Debuff && status != StatusKind.None)
+                throw new ArgumentException("A condition and a debuff status would compete for the single Debuff slot.");
+            Effects = effects;
             if (durationHits < 0 || durationHits > 100 || (durationHits > 0 && kind != SkillKind.Buff && kind != SkillKind.Shield && kind != SkillKind.Debuff))
                 throw new ArgumentOutOfRangeException(nameof(durationHits));
             Id = id;
@@ -82,6 +89,12 @@ namespace Aevareth.Adventure
                 Describe(kind, status, powerPercent, duration) + (behavior == SkillBehavior.Piercing ? " Ignore half enemy defence." :
                 behavior == SkillBehavior.Drain ? " Restore 20% of damage dealt as HP." :
                 behavior == SkillBehavior.Shatter ? " Break the enemy shield before dealing damage." : string.Empty);
+            if (effects != null)
+            {
+                string extra = effects.Describe();
+                bool conditionOnly = (kind == SkillKind.Debuff || kind == SkillKind.Buff) && powerPercent <= 0 && status == StatusKind.None;
+                Description = conditionOnly ? extra : extra.Length > 0 ? Description + " " + extra : Description;
+            }
         }
 
         private static string Describe(SkillKind kind, StatusKind status, int power, string duration)
