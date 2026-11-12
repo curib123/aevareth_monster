@@ -5,9 +5,12 @@ saved world stories into original medieval fantasy anime RPG exploration music.
 They describe production intentions; key, mode, tempo, orchestration, duration,
 loop quality and listening comfort have not been verified in replacement audio.
 
-Verdant Reach is the exception: its field music is now a calm harp loop that shares
-Character Creation's sound ([details](calm-harp-music.md)), not the brief below.
-The other nine worlds are unchanged.
+Verdant Reach's field music is now a calm harp loop that shares Character Creation's
+sound ([details](calm-harp-music.md)), not the brief below. The other nine worlds each
+play their own calm elemental loop in their brief's tonic, mode and meter, with the
+brief's featured instruments and an element-specific accompaniment
+([details](elemental-world-music.md)). Those loops are 85 to 116 seconds rather than the
+briefs' 240, and Emberfall and Zephyr are slightly slower than their briefed tempos.
 
 All briefs target 240-second instrumental pieces. A natural chamber-orchestra
 palette connects the worlds, while each has a distinct featured voice and
@@ -68,12 +71,17 @@ The script refuses report output inside `Assets`.
 
 ## Current status
 
+The nine elemental fields now play original loops generated from these briefs
+([elemental-world-music.md](elemental-world-music.md)) and Verdant Reach plays its calm harp
+loop. Their measurements and limits are in those documents; they have not been auditioned.
+The paragraphs below describe the earlier supplied recordings that those loops replaced.
+
 The ten briefs are production input. The requested generation attempt did not
 start, so no replacement score was produced and the existing recordings remain
 active. No listening-quality, planned-key/tempo or professional-composition pass
 is claimed.
 
-The current ten catalog recordings decoded successfully and have ten distinct
+The earlier ten catalog recordings decoded successfully and have ten distinct
 SHA-256 hashes. They are stereo at 44,100 Hz, lasting approximately 36.226 to
 45.000 seconds. Their measured gain-adjusted integrated levels range from
 -23.08 to -22.81 LUFS. These are measurements of the existing recordings, not the

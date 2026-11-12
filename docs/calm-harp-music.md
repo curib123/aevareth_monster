@@ -13,7 +13,8 @@ Five screens share the harp-led sound of Character Creation (`bgm_character_oath
 They replace the earlier adapted title, starter and atlas arrangements and the two
 supplied recordings for Home and Verdant Reach. Cue ids, resource paths, `.meta` files
 and GUIDs are unchanged; routing in `MusicContextResolver` is untouched. The Home
-epilogue, Codex, battle, the other nine fields and every stinger keep their own music.
+epilogue, Codex, battle and every stinger keep their own music. The other nine fields
+have their own elemental loops ([elemental-world-music.md](elemental-world-music.md)).
 The replaced recordings remain in Git history (the commit before this change).
 
 ## Sound

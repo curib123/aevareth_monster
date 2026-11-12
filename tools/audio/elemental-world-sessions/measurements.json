@@ -1,0 +1,584 @@
+[
+  {
+    "id": "bgm_world_tideglass_coast",
+    "world": "tideglass-coast",
+    "element": "Water",
+    "meter": "6/8",
+    "bpm": 66,
+    "bars": 40,
+    "durationSeconds": 109.09091666666667,
+    "decodedSeconds": 109.09091666666667,
+    "sampleRate": 48000,
+    "masterGainDb": 11.689999999999998,
+    "lufsI": -22.96,
+    "truePeakDbtp": -8.71,
+    "loudnessRangeLu": 5.5,
+    "oggBytes": 1776439,
+    "oggSha256": "86d68e6d014599468e83e88b042ee9bb58cc2f671b555a3cc333849ff1cebef8",
+    "noteCount": 437,
+    "notesPerSecond": 4.01,
+    "stems": {
+      "Lead harp": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1325
+      },
+      "Bowed voice": {
+        "rel": -5,
+        "gainDb": -5.2,
+        "centroidHz": 1897
+      },
+      "Tide harp": {
+        "rel": -7,
+        "gainDb": -4.8,
+        "centroidHz": 558
+      },
+      "Pearl vibes": {
+        "rel": -10,
+        "gainDb": 5.3,
+        "centroidHz": 1097
+      },
+      "Cello": {
+        "rel": -12,
+        "gainDb": -17.3,
+        "centroidHz": 1309
+      },
+      "Bass": {
+        "rel": -11,
+        "gainDb": -8.4,
+        "centroidHz": 1528
+      },
+      "Low recorder": {
+        "rel": -9,
+        "gainDb": 7.5,
+        "centroidHz": 2004
+      }
+    },
+    "spectralCentroidHz": 1276.1765185820016,
+    "rolloff95Hz": 1050.9399270180606,
+    "seamJumpOverP999": 0.13452552258968353,
+    "samplePeak": 0.36692291498184204
+  },
+  {
+    "id": "bgm_world_emberfall_peaks",
+    "world": "emberfall-peaks",
+    "element": "Fire",
+    "meter": "3/4",
+    "bpm": 76,
+    "bars": 40,
+    "durationSeconds": 94.73683333333334,
+    "decodedSeconds": 94.73683333333334,
+    "sampleRate": 48000,
+    "masterGainDb": 4.93,
+    "lufsI": -22.97,
+    "truePeakDbtp": -10.51,
+    "loudnessRangeLu": 4.0,
+    "oggBytes": 1434675,
+    "oggSha256": "387d48eb8c0d9749ef096a7e6923fae5ed119cf2c112ca37cac52dbf5ddc1e99",
+    "noteCount": 376,
+    "notesPerSecond": 3.97,
+    "stems": {
+      "Cello": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1150
+      },
+      "Bassoon answer": {
+        "rel": -1,
+        "gainDb": 3.0,
+        "centroidHz": 1083
+      },
+      "Bassoon double": {
+        "rel": -9,
+        "gainDb": -1.7,
+        "centroidHz": 1022
+      },
+      "Hearth strings": {
+        "rel": -13,
+        "gainDb": 1.5,
+        "centroidHz": 1588
+      },
+      "Natural horn": {
+        "rel": -10,
+        "gainDb": 4.9,
+        "centroidHz": 423
+      },
+      "Bass": {
+        "rel": -10,
+        "gainDb": -0.9,
+        "centroidHz": 1157
+      },
+      "Frame drum": {
+        "rel": -12,
+        "gainDb": -6.2,
+        "centroidHz": 293
+      },
+      "Dulcimer": {
+        "rel": -8,
+        "gainDb": 13.5,
+        "centroidHz": 1629
+      },
+      "Embers": {
+        "rel": -9,
+        "gainDb": 6.0,
+        "centroidHz": 2252
+      }
+    },
+    "spectralCentroidHz": 1177.004466699264,
+    "rolloff95Hz": 1000.7723148863254,
+    "seamJumpOverP999": 0.030087271705269814,
+    "samplePeak": 0.29798099398612976
+  },
+  {
+    "id": "bgm_world_zephyr_heights",
+    "world": "zephyr-heights",
+    "element": "Air",
+    "meter": "3/4",
+    "bpm": 84,
+    "bars": 40,
+    "durationSeconds": 85.71429166666667,
+    "decodedSeconds": 85.71429166666667,
+    "sampleRate": 48000,
+    "masterGainDb": 7.0,
+    "lufsI": -22.96,
+    "truePeakDbtp": -9.56,
+    "loudnessRangeLu": 6.4,
+    "oggBytes": 1590244,
+    "oggSha256": "3981a375871bf01d36aa4363348935cbf6588fc683ebf840a2969f3b41489a4b",
+    "noteCount": 244,
+    "notesPerSecond": 2.85,
+    "stems": {
+      "Alto flute": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1350
+      },
+      "Viola harmonics": {
+        "rel": -3,
+        "gainDb": 7.7,
+        "centroidHz": 2460
+      },
+      "Light harp": {
+        "rel": -8,
+        "gainDb": -0.8,
+        "centroidHz": 678
+      },
+      "Wind organ": {
+        "rel": -12,
+        "gainDb": -2.1,
+        "centroidHz": 1191
+      },
+      "Soft chimes": {
+        "rel": -10,
+        "gainDb": 1.5,
+        "centroidHz": 4223
+      }
+    },
+    "spectralCentroidHz": 1898.1115806628522,
+    "rolloff95Hz": 2106.5098537145936,
+    "seamJumpOverP999": 0.045934904366731644,
+    "samplePeak": 0.332067608833313
+  },
+  {
+    "id": "bgm_world_stormforge_reach",
+    "world": "stormforge-reach",
+    "element": "Electric",
+    "meter": "5/4",
+    "bpm": 75,
+    "bars": 24,
+    "durationSeconds": 96.0,
+    "decodedSeconds": 96.0,
+    "sampleRate": 48000,
+    "masterGainDb": 5.489999999999998,
+    "lufsI": -22.96,
+    "truePeakDbtp": -11.22,
+    "loudnessRangeLu": 5.2,
+    "oggBytes": 1770736,
+    "oggSha256": "14acc83a9c95f7d7aff1b06ef4f8e5fee8f232ba91dca46958beb752cb1975b4",
+    "noteCount": 180,
+    "notesPerSecond": 1.88,
+    "stems": {
+      "Rounded cello": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1082
+      },
+      "Bass clarinet": {
+        "rel": -1,
+        "gainDb": 7.9,
+        "centroidHz": 851
+      },
+      "Clarinet unite": {
+        "rel": -5,
+        "gainDb": 3.8,
+        "centroidHz": 953
+      },
+      "Muted dulcimer": {
+        "rel": -8,
+        "gainDb": 15.9,
+        "centroidHz": 1480
+      },
+      "Plucked strings": {
+        "rel": -10,
+        "gainDb": -3.9,
+        "centroidHz": 1015
+      },
+      "Spark vibes": {
+        "rel": -11,
+        "gainDb": 5.6,
+        "centroidHz": 1103
+      },
+      "Restrained horn": {
+        "rel": -10,
+        "gainDb": 5.9,
+        "centroidHz": 411
+      },
+      "Warm strings": {
+        "rel": -13,
+        "gainDb": 1.9,
+        "centroidHz": 1307
+      },
+      "Bass": {
+        "rel": -9,
+        "gainDb": 1.0,
+        "centroidHz": 1644
+      },
+      "Low root": {
+        "rel": -12,
+        "gainDb": 0.9,
+        "centroidHz": 1675
+      }
+    },
+    "spectralCentroidHz": 1573.9795245523517,
+    "rolloff95Hz": 994.6458333333333,
+    "seamJumpOverP999": 0.037982434034347534,
+    "samplePeak": 0.2745424807071686
+  },
+  {
+    "id": "bgm_world_frostveil_expanse",
+    "world": "frostveil-expanse",
+    "element": "Ice",
+    "meter": "4/4",
+    "bpm": 60,
+    "bars": 24,
+    "durationSeconds": 96.0,
+    "decodedSeconds": 96.0,
+    "sampleRate": 48000,
+    "masterGainDb": 5.390000000000001,
+    "lufsI": -22.96,
+    "truePeakDbtp": -8.26,
+    "loudnessRangeLu": 6.0,
+    "oggBytes": 1572359,
+    "oggSha256": "643b7e9905608acdbf88a02378464815ffe81ed07d2d311e8a19048e98eafec2",
+    "noteCount": 108,
+    "notesPerSecond": 1.12,
+    "stems": {
+      "Alto flute": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1382
+      },
+      "Low viola": {
+        "rel": -11,
+        "gainDb": 0.3,
+        "centroidHz": 1136
+      },
+      "Aurora strings": {
+        "rel": -11,
+        "gainDb": 1.4,
+        "centroidHz": 1540
+      },
+      "Harp harmonics": {
+        "rel": -10,
+        "gainDb": -1.1,
+        "centroidHz": 2143
+      },
+      "Music box": {
+        "rel": -12,
+        "gainDb": -4.0,
+        "centroidHz": 2630
+      }
+    },
+    "spectralCentroidHz": 1318.4769177036324,
+    "rolloff95Hz": 1110.34375,
+    "seamJumpOverP999": 0.3066037893295288,
+    "samplePeak": 0.3864051401615143
+  },
+  {
+    "id": "bgm_world_dawnspire_sanctuary",
+    "world": "dawnspire-sanctuary",
+    "element": "Light",
+    "meter": "4/4",
+    "bpm": 66,
+    "bars": 32,
+    "durationSeconds": 116.36364583333334,
+    "decodedSeconds": 116.36364583333334,
+    "sampleRate": 48000,
+    "masterGainDb": 14.200000000000003,
+    "lufsI": -22.97,
+    "truePeakDbtp": -8.87,
+    "loudnessRangeLu": 5.5,
+    "oggBytes": 2206655,
+    "oggSha256": "df22ddfc93c0e55de1286f67b7d7a845240270d3973b25f6b0b271297c7bd371",
+    "noteCount": 414,
+    "notesPerSecond": 3.56,
+    "stems": {
+      "Warm harp": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1298
+      },
+      "Lyrical violins": {
+        "rel": -4,
+        "gainDb": -5.8,
+        "centroidHz": 2140
+      },
+      "Lute": {
+        "rel": -8,
+        "gainDb": -3.9,
+        "centroidHz": 1000
+      },
+      "Spring harp": {
+        "rel": -8,
+        "gainDb": -5.2,
+        "centroidHz": 1071
+      },
+      "Low horn": {
+        "rel": -12,
+        "gainDb": -5.1,
+        "centroidHz": 374
+      },
+      "Celesta": {
+        "rel": -11,
+        "gainDb": 1.6,
+        "centroidHz": 1796
+      },
+      "Voices": {
+        "rel": -13,
+        "gainDb": -7.1,
+        "centroidHz": 1424
+      },
+      "Bass": {
+        "rel": -10,
+        "gainDb": -12.2,
+        "centroidHz": 288
+      }
+    },
+    "spectralCentroidHz": 1714.1312986203898,
+    "rolloff95Hz": 2102.9677976100425,
+    "seamJumpOverP999": 0.16189001500606537,
+    "samplePeak": 0.3602326512336731
+  },
+  {
+    "id": "bgm_world_umbral_hollow",
+    "world": "umbral-hollow",
+    "element": "Dark",
+    "meter": "3/2",
+    "bpm": 90,
+    "bars": 24,
+    "durationSeconds": 96.0,
+    "decodedSeconds": 96.0,
+    "sampleRate": 48000,
+    "masterGainDb": 6.289999999999999,
+    "lufsI": -22.98,
+    "truePeakDbtp": -10.48,
+    "loudnessRangeLu": 5.3,
+    "oggBytes": 1544269,
+    "oggSha256": "28a18ed14eb11359f94c837c14470d3205e56bc762e28fdab4d1817a6e1f88eb",
+    "noteCount": 208,
+    "notesPerSecond": 2.17,
+    "stems": {
+      "English horn": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1655
+      },
+      "Bass viol": {
+        "rel": -2,
+        "gainDb": -1.0,
+        "centroidHz": 1299
+      },
+      "Bass viol warm": {
+        "rel": -6,
+        "gainDb": -4.8,
+        "centroidHz": 1548
+      },
+      "Wooden flute": {
+        "rel": -9,
+        "gainDb": -11.2,
+        "centroidHz": 1525
+      },
+      "Low organ": {
+        "rel": -13,
+        "gainDb": -7.1,
+        "centroidHz": 1113
+      },
+      "Soft voices": {
+        "rel": -15,
+        "gainDb": -3.1,
+        "centroidHz": 1215
+      },
+      "Candle harp": {
+        "rel": -10,
+        "gainDb": -7.4,
+        "centroidHz": 1058
+      },
+      "Watch bell": {
+        "rel": -12,
+        "gainDb": -0.6,
+        "centroidHz": 1155
+      },
+      "Bass": {
+        "rel": -12,
+        "gainDb": -5.1,
+        "centroidHz": 1694
+      }
+    },
+    "spectralCentroidHz": 1300.5318670155368,
+    "rolloff95Hz": 1761.4270833333333,
+    "seamJumpOverP999": 0.04051569104194641,
+    "samplePeak": 0.29929396510124207
+  },
+  {
+    "id": "bgm_world_venomfen_marsh",
+    "world": "venomfen-marsh",
+    "element": "Poison",
+    "meter": "7/8",
+    "bpm": 70,
+    "bars": 32,
+    "durationSeconds": 96.0,
+    "decodedSeconds": 96.0,
+    "sampleRate": 48000,
+    "masterGainDb": 6.100000000000001,
+    "lufsI": -22.96,
+    "truePeakDbtp": -13.77,
+    "loudnessRangeLu": 3.9,
+    "oggBytes": 1418416,
+    "oggSha256": "cb977bca254d4048de724c4c8c835fb1507dad65420749df22c2c1faf8cd0be6",
+    "noteCount": 226,
+    "notesPerSecond": 2.35,
+    "stems": {
+      "Warm oboe": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1558
+      },
+      "Plucked viol": {
+        "rel": -7,
+        "gainDb": 0.5,
+        "centroidHz": 536
+      },
+      "Viol breath": {
+        "rel": -9,
+        "gainDb": -1.6,
+        "centroidHz": 511
+      },
+      "Low cello": {
+        "rel": -12,
+        "gainDb": -10.0,
+        "centroidHz": 1279
+      },
+      "Sparse dulcimer": {
+        "rel": -11,
+        "gainDb": -0.7,
+        "centroidHz": 1772
+      },
+      "Dose marimba": {
+        "rel": -9,
+        "gainDb": -0.3,
+        "centroidHz": 2188
+      },
+      "Drop marimba": {
+        "rel": -11,
+        "gainDb": -1.8,
+        "centroidHz": 2274
+      },
+      "Damped drum": {
+        "rel": -13,
+        "gainDb": -6.9,
+        "centroidHz": 361
+      }
+    },
+    "spectralCentroidHz": 1340.4274878187068,
+    "rolloff95Hz": 1764.5833333333333,
+    "seamJumpOverP999": 0.11952724307775497,
+    "samplePeak": 0.20471784472465515
+  },
+  {
+    "id": "bgm_world_astral_reverie",
+    "world": "astral-reverie",
+    "element": "Psychic",
+    "meter": "4/4",
+    "bpm": 60,
+    "bars": 24,
+    "durationSeconds": 96.0,
+    "decodedSeconds": 96.0,
+    "sampleRate": 48000,
+    "masterGainDb": 16.78,
+    "lufsI": -22.96,
+    "truePeakDbtp": -10.37,
+    "loudnessRangeLu": 5.8,
+    "oggBytes": 1644963,
+    "oggSha256": "07d102fc6a1f3349a1f046995b2b155e40839252e237536061eef5e7392f853d",
+    "noteCount": 157,
+    "notesPerSecond": 1.64,
+    "stems": {
+      "Warm viola": {
+        "rel": 0,
+        "gainDb": 0.0,
+        "centroidHz": 1840
+      },
+      "Harp": {
+        "rel": -1,
+        "gainDb": -5.9,
+        "centroidHz": 1039
+      },
+      "Celesta echo": {
+        "rel": -9,
+        "gainDb": -2.1,
+        "centroidHz": 1812
+      },
+      "Celesta unite": {
+        "rel": -9,
+        "gainDb": -3.1,
+        "centroidHz": 1360
+      },
+      "Harp rise": {
+        "rel": -9,
+        "gainDb": -7.6,
+        "centroidHz": 572
+      },
+      "Strings": {
+        "rel": -13,
+        "gainDb": -8.6,
+        "centroidHz": 1673
+      },
+      "String harmonics": {
+        "rel": -13,
+        "gainDb": -11.7,
+        "centroidHz": 3134
+      },
+      "Starlight": {
+        "rel": -12,
+        "gainDb": -3.4,
+        "centroidHz": 1867
+      },
+      "Bass viol": {
+        "rel": -12,
+        "gainDb": -14.6,
+        "centroidHz": 1647
+      }
+    },
+    "spectralCentroidHz": 1734.8340329878524,
+    "rolloff95Hz": 2357.3541666666665,
+    "seamJumpOverP999": 0.1578608751296997,
+    "samplePeak": 0.3031635582447052
+  },
+  {
+    "id": "reference:bgm_character_oath",
+    "spectralCentroidHz": 1094.9328863760954,
+    "rolloff95Hz": 660.5833333333334,
+    "seamJumpOverP999": 0.08112595975399017,
+    "samplePeak": 0.2816491723060608
+  }
+]
