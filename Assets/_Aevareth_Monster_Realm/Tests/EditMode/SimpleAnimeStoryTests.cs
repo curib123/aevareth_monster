@@ -139,8 +139,12 @@ namespace Aevareth.Tests.EditMode
         public void BattleIntroductionsAndTownTalkAreShortToo(string world)
         {
             var script = Script(world);
+            var battleIntroductions = new[] { "node.sentinel", "node.root-warden", "node.guardian", "node.sparring", "node.rival" };
             foreach (var entry in script.Entries.Where(e => e.Key.StartsWith("node.") || e.Key.StartsWith("trial.")))
             {
+                // A trainer speaks once, then the shared battle prompt follows.
+                if (entry.Key.StartsWith("trial.") || battleIntroductions.Contains(entry.Key))
+                    Assert.That(entry.Prompt.Count, Is.EqualTo(1), entry.Key + " is a battle introduction and must be one turn.");
                 Assert.That(entry.Prompt.Count, Is.InRange(1, 3), entry.Key);
                 Assert.That(Words(SimpleStoryScript.Join(entry.Prompt)), Is.LessThanOrEqualTo(50), entry.Key);
                 foreach (var turn in entry.Prompt) Assert.That(Words(turn.Text), Is.LessThanOrEqualTo(26), entry.Key + ": " + turn.Text);

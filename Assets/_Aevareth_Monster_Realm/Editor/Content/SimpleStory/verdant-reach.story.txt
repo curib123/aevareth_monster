@@ -26,9 +26,9 @@ node.traveler | R | | Here is a tip: weaken a wild monster before you use a capt
 node.villager | N | | Hello, {player}! What a lovely day for a walk. Take your time!
 node.sparring | A | | Want a friendly match? Show me what your monster can do!
 node.rival | F | | I love training here. Want to practice together?
-node.sentinel | S | | You and your monster make a great team. // Show me your bond and the shrine will open!
+node.sentinel | S | | You and your monster make a great team. Show me your bond and the shrine will open!
 node.guardian | G | | You made it, {player}! Show me how strong your bond is!
-node.root-warden | T | | The Heart's light is for the whole forest. // Show me your bond is strong enough to carry it!
+node.root-warden | T | | The Heart's light is for the whole forest. Show me your bond is strong enough to carry it!
 node.hidden-root | L | | A living root-spark glows in your hands! // Mira can use it to light the sea beacon again.
 node.world-passage | L | | Follow the lantern road to Tideglass Coast. Good luck, {player}!
 

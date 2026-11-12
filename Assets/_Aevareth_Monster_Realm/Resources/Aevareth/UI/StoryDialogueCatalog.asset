@@ -19358,21 +19358,15 @@ MonoBehaviour:
     - Speaker: The Root Warden
       Portrait: {fileID: 0}
       Expression: 
-      Text: 'The Heart''s light is for the whole forest. '
-    - Speaker: The Root Warden
-      Portrait: {fileID: 0}
-      Expression: 
-      Text: Show me your bond is strong enough to carry it!
+      Text: The Heart's light is for the whole forest. Show me your bond is strong
+        enough to carry it!
   - Key: node/verdant-reach/sentinel/base
     Lines:
     - Speaker: The Shrine Sentinel
       Portrait: {fileID: 21300000, guid: 92dbe5855c7d69a4b9c7e6ff2a53df75, type: 3}
       Expression: 
-      Text: 'You and your monster make a great team. '
-    - Speaker: The Shrine Sentinel
-      Portrait: {fileID: 21300000, guid: 92dbe5855c7d69a4b9c7e6ff2a53df75, type: 3}
-      Expression: 
-      Text: Show me your bond and the shrine will open!
+      Text: You and your monster make a great team. Show me your bond and the shrine
+        will open!
   - Key: node/verdant-reach/sparring/base
     Lines:
     - Speaker: Ari, Wandering Trainer
