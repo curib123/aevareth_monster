@@ -191,7 +191,7 @@ namespace Aevareth.Tests.EditMode
             for (int i = 0; i < clips.Length; i++)
             {
                 var clip = clips[i];
-                Assert.That(clip.channels, Is.EqualTo(1)); Assert.That(clip.frequency, Is.EqualTo(44100));
+                Assert.That(clip.channels, Is.EqualTo(1)); Assert.That(clip.frequency, Is.EqualTo(48000), "48 kHz masters (tools/audio/render-skill-sfx.py).");
                 Assert.That(clip.length, Is.InRange(.4f, 1.5f), MoonclawRendAuthoring.Phases[i]);
                 var data = new float[clip.samples]; clip.GetData(data, 0);
                 float peak = data.Max(Mathf.Abs);

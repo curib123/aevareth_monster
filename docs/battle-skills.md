@@ -642,3 +642,11 @@ status. Lightning Strike (180%, 25 uses) remains the strongest sustainable range
 
 The modular effect engine, elemental conditions, combos, tiered opponent tactics and the 100-skill developer prototype
 catalog are documented in `docs/combat-effects-and-prototypes.md`. No production skill uses them yet.
+
+## Anime-style sound redesign, 2026-11-13
+
+Every production skill's five cast cues and the three persistent-status cue pairs were redesigned and
+re-timed against the saved animations. See `docs/anime-skill-sfx.md` for the method, the per-skill
+audit, validation and what was not verified. The audio notes in the older sections above describe the
+previous cues. Skill cues now play at their authored pitch (`BattleSoundMix`), and damaging hits
+briefly duck the battle music.

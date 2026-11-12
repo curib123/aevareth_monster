@@ -1,177 +1,113 @@
-"""Original synthesized cues for the Electric direct skill Lightning Dash (mono, 16-bit, 48 kHz), replacing the generic element-wide clips.
+"""Lightning Dash (Electric, Direct): the monster crouches and charges, dashes across the arena as
+a streak of lightning and strikes with a thunderburst that leaves residual sparks.
 
-charge   static builds around the monster: a rising electric whine, crackle ticks and a deepening hum (0 - 0.34 of the cast, 0.83 s)
-release  the dash: a sharp electric snap, a fast doppler whoosh and a crackling trail (starts at 0.34, 0.44 s long)
-impact   the strike: a thunder-crack transient, branching sparks, a low thump and a ringing decay (starts at the contact marker, 0.52)
-block    a guarded hit: a muffled zap and a deflecting clank
-recovery the charge bleeds off: decaying static, a fading hum and a few last crackles (starts at 0.83)
-
-Timing contract (docs/lightning-dash-contact.md, Editor/Skills/LightningDashAuthoring.cs): the cast lasts 2.45 s.
-Run from the repository root:  python tools/audio/lightning-dash.py
+Beats from Prefabs/Skills/electric-lightning-dash.prefab:
+  charge   four charge frames (0.04-0.15) spark; the monster crouches (lift -8 at 0.20) and pulls
+           back (advance -0.07 at 0.34) while the capacitor whine climbs
+  release  the dash (advance 0 -> 1 over 0.34-0.52) launched by a thunder crack
+  impact   thunderburst at 0.52 (shake 4.5, recoil 38) with discharge on the burst frames, then the
+           residual-spark frames (0.74-0.98)
+  block    the strike crackles against a ward
+  recovery static fizzles out. The monster holds its contact pose until the cast ends, so there
+           is no return whoosh (no visible return to sound).
 """
-import os
-import wave
-
 import numpy as np
-from scipy.signal import butter, sosfilt
 
-SR = 48000
-OUT = os.path.join("Assets", "_Aevareth_Monster_Realm", "Audio", "Skills", "LightningDash")
-rng = np.random.default_rng(20261113)
+from anime_sfx import dsp, elements as el, foley
+from anime_sfx.score import SkillScore
 
-
-def tt(d):
-    return np.arange(int(SR * d)) / SR
+SKILL_ID = 'electric-lightning-dash'
+N = el.norm
 
 
-def noise(n):
-    return rng.standard_normal(n)
+def score():
+    s = SkillScore(SKILL_ID)
+    space = s.space(0.32, 9101, low_rt=0.3, high_rt=0.22, brightness=9000,
+                    early=((0.007, 0.55), (0.013, 0.45), (0.019, 0.35), (0.031, 0.25)))  # A small metallic room.
+
+    # --- charge ---------------------------------------------------------------
+    c = s.cue('charge')
+    n = c.n
+    crouch = c.at(0.20)
+    carrier = dsp.ramp(n, [(0, 190), (crouch, 420), (c.length, 1250)], 'exp')
+    whine = dsp.fm(carrier, 2.01, dsp.ramp(n, [(0, 0.6), (c.length, 2.4)]), n) * dsp.swell(n, 0.0, c.length, c.length + 0.01, 1.6)
+    hum = el.hum(n, dsp.ramp(n, [(0, 98), (c.length, 196)], 'exp'), 9110) * dsp.swell(n, 0.0, 0.25, c.length + 0.05, 1.0)
+    sparks = foley.crackle(n, dsp.ramp(n, [(0, 60), (crouch, 500), (c.length, 2400)], 'exp'), 9111)
+    c.add(N(whine), gain=0.32)
+    c.add(N(hum), gain=0.3)
+    c.add(sparks, gain=0.3)
+    for k in range(4):
+        m = dsp.samples(0.2)
+        spark = el.zap(m, 0.0, 9120 + k, f_from=6800 - 500 * k, f_to=2200, length=0.04)
+        crack = foley.crackle(m, dsp.swell(m, 0, 0.002, 0.05) * 3500, 9125 + k)
+        c.hit('charge frame %d' % (k + 1), c.frame('Lightning charge', k), N(spark) * 0.6, N(crack) * 0.5,
+              np.zeros(1), space=space, send=0.15, gain=0.55 + 0.1 * k, duck=k > 0)
+    m = dsp.samples(0.25)
+    tension = foley.creak(m, dsp.ramp(m, [(0, 90), (0.25, 160)]), 9130, formants=(900, 2100, 4200), q=8) * \
+        dsp.ad(m, 0.004, 0.06)
+    c.hit('crouch', crouch, N(dsp.hp(foley.knock(m, 0, 9131, f=1500, decay=0.006), 800)) * 0.5, N(tension) * 0.4,
+          np.zeros(1), gain=0.5)
+    c.notes = 'FM capacitor whine and hum rising, crackle density building, a spark on each charge frame'
+
+    # --- release: the dash -----------------------------------------------------
+    r = s.cue('release')
+    n = r.n
+    m = dsp.samples(0.35)
+    launch = el.snap(m, 0.0, 9140, size=0.9)
+    streak = foley.whoosh(n, 0.0, r.length * 0.75, r.length + 0.02, 9141, f_lo=900, f_hi=6500, q=1.4)
+    buzz = dsp.ring_mod(dsp.bp(dsp.saw(dsp.ramp(n, [(0, 160), (r.length, 260)]), n), 1400, 0.8), 87.0, 0.6)
+    trail = foley.crackle(n, dsp.ramp(n, [(0, 2200), (r.length, 1200)]), 9142)
+    r.add(N(streak) * 0.7 + N(buzz) * 0.25 * dsp.swell(n, 0, 0.08, r.length + 0.02, 1.0), gain=0.75)
+    r.add(trail * dsp.swell(n, 0, 0.02, r.length, 1.0), gain=0.25)
+    r.hit('thunder-crack launch', 0.0, N(launch), N(el.zap(m, 0.0, 9143, 4800, 600, 0.08)) * 0.5, np.zeros(1),
+          space=space, send=0.12, duck=False)
+    r.notes = 'thunder-crack launch, then a ring-modulated zap that rushes with the dash'
+
+    # --- impact ---------------------------------------------------------------
+    i = s.cue('impact')
+    n = i.n
+    m = dsp.samples(1.0)
+    snap = el.snap(m, 0.0, 9150, size=1.2)
+    punch = foley.thump(m, 0.0, 92, 9151, drop=2.4, decay=0.085, harmonics=0.7, click=0.5)
+    knock = foley.knock(m, 0.0, 9152, f=850, decay=0.025)
+    burst = el.discharge(m, 0.0, 0.22, 9153, density=4200)
+    zap = el.zap(m, 0.003, 9154, 5200, 380, 0.12, index=4.0)
+    plate = dsp.shimmer_space(N(burst) + 0.6 * N(punch), space, dsp.ramp(m, [(0, -30), (1.0, -110)]), wet_hp=400) * \
+        dsp.ad(m, 0.01, 0.16)
+    i.hit('thunderburst', 0.0, N(snap), 0.8 * N(punch) + 0.45 * N(knock) + 0.5 * N(burst) + 0.35 * N(zap),
+          0.4 * N(plate), space=space, send=0.15)
+    for k in (1, 2, 3):
+        when = i.frame('Contact thunderburst', k)
+        i.add(el.discharge(n, when, 0.07, 9160 + k, density=2600), gain=0.2 / k)
+    for k in range(4):
+        when = i.frame('Residual sparks', k)
+        i.add(foley.crackle(n, dsp.swell(n, when, when + 0.002, when + 0.05) * 1500, 9170 + k), gain=0.1 * (1 - 0.2 * k))
+    i.notes = 'electric crack, punchy thump and knock, dense discharge; crackles on the burst and residual-spark frames'
+
+    # --- block ----------------------------------------------------------------
+    b = s.cue('block')
+    m = dsp.samples(0.6)
+    deflect = el.snap(m, 0.0, 9180, size=0.6)
+    ward = foley.glass(m, 0.0, 1480, 9181, decay=0.16) + 0.5 * foley.glass(m, 0.0, 2270, 9182, decay=0.1)
+    fizz = el.discharge(m, 0.004, 0.12, 9183, density=1800)
+    b.hit('dash meets the ward', 0.0, N(deflect) * 0.8, 0.6 * N(ward) + 0.3 * N(fizz) +
+          0.3 * N(foley.thump(m, 0.0, 130, 9184, drop=1.4, decay=0.04)), np.zeros(1), space=space, send=0.2)
+    b.notes = 'a deflected crack, a ringing ward and a short fizz'
+
+    # --- recovery ---------------------------------------------------------------
+    v = s.cue('recovery')
+    n = v.n
+    v.add(el.discharge(n, 0.0, v.length * 0.8, 9190, density=900), gain=0.35)
+    v.add(N(el.zap(n, v.length * 0.45, 9191, 3200, 260, 0.14, index=1.6)), gain=0.25)
+    hum = el.hum(n, dsp.ramp(n, [(0, 196), (v.length, 120)], 'exp'), 9192) * dsp.swell(n, 0, 0.01, v.length * 0.85, 1.0)
+    v.add(N(hum), gain=0.2)
+    v.beat('static fades', 0.0, s.tl.recovery, verify=False)
+    v.tail_fade = 0.05
+    v.notes = 'static fizzles out and the hum winds down'
+    return s
 
 
-def band(x, lo, hi, order=2):
-    return sosfilt(butter(order, [lo, min(hi, SR / 2 - 200)], btype="band", fs=SR, output="sos"), x)
-
-
-def low(x, hz, order=2):
-    return sosfilt(butter(order, hz, btype="low", fs=SR, output="sos"), x)
-
-
-def high(x, hz, order=2):
-    return sosfilt(butter(order, hz, btype="high", fs=SR, output="sos"), x)
-
-
-def expdec(t, tau):
-    return np.exp(-t / tau)
-
-
-def attack(t, a):
-    return np.minimum(1.0, t / max(a, 1e-4)) ** 2
-
-
-def sweep(t, f0, f1):
-    f = f0 * (f1 / f0) ** (t / max(t[-1], 1e-6))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR)
-
-
-def sweep_noise(t, f0, f1, q=.45, steps=28):
-    n = len(t)
-    out = np.zeros(n)
-    edges = np.linspace(0, n, steps + 1, dtype=int)
-    src = noise(n)
-    for i in range(steps):
-        f = f0 * (f1 / f0) ** ((i + .5) / steps)
-        out[edges[i]:edges[i + 1]] = band(src, f * (1 - q), f * (1 + q))[edges[i]:edges[i + 1]]
-    return out
-
-
-def place(total, parts):
-    out = np.zeros(int(SR * total))
-    for start, x, g in parts:
-        i = int(SR * start)
-        if i >= len(out):
-            continue
-        n = min(len(x), len(out) - i)
-        out[i:i + n] += g * x[:n]
-    return out
-
-
-def crackles(total, count, lo, hi, gain, spread=1.0, curve=1.0):
-    out = np.zeros(int(SR * total))
-    for _ in range(count):
-        i = int(SR * total * spread * rng.random() ** curve)
-        d = int(SR * rng.uniform(.004, .02))
-        c = band(noise(d), lo, hi) * np.exp(-np.arange(d) / (d / 4)) * rng.uniform(.3, 1) * gain
-        out[i:i + d] += c[:len(out) - i]
-    return out
-
-
-def verb(x, wet=.2):
-    out = x.copy()
-    for delay, gain, cut in ((.009, .5, 6000), (.017, .38, 4200), (.029, .27, 3000), (.043, .18, 2200)):
-        i = int(SR * delay)
-        out[i:] += wet * gain * low(x, cut)[:len(x) - i] * 2
-    return out
-
-
-def finish(x, peak_db=-3.0, rms_db=-17.0, fade_out=.05):
-    x = x - x.mean()
-    x[:int(SR * .002)] *= np.linspace(0, 1, int(SR * .002))
-    x[-int(SR * fade_out):] *= np.linspace(1, 0, int(SR * fade_out)) ** 1.5
-    active = x[np.abs(x) > np.abs(x).max() * .05]
-    x = x * (10 ** (rms_db / 20) / max(np.sqrt((active ** 2).mean()), 1e-9))
-    ceil = 10 ** (peak_db / 20)
-    x = np.tanh(x / ceil) * ceil
-    x[-1] = 0
-    return x
-
-
-def write(name, x):
-    os.makedirs(OUT, exist_ok=True)
-    pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
-    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    return len(x) / SR
-
-
-def charge():
-    d = .82
-    t = tt(d)
-    swell = (t / d) ** 1.6
-    whine = sweep(t, 220, 2100) * swell * .4
-    hum = np.sin(2 * np.pi * 60 * t) * .5 + np.sin(2 * np.pi * 120 * t) * .3 + np.sign(np.sin(2 * np.pi * 180 * t)) * .1
-    hum = low(hum, 900) * swell
-    ticks = crackles(d, 70, 1800, 9000, .6, curve=.55) * (.3 + swell)
-    static = band(noise(len(t)), 2500, 9000) * swell * .12
-    return finish(verb(whine + hum * .6 + ticks + static, .16), rms_db=-15)
-
-
-def release():
-    d = .44
-    t = tt(d)
-    snap = high(noise(int(SR * .03)), 1800) * expdec(tt(.03), .006) * 1.4
-    crack = sweep(tt(.2), 2600, 320) * expdec(tt(.2), .045) * .8
-    whoosh = sweep_noise(t, 3200, 700, .5) * attack(t, .01) * expdec(t, .12) * .9
-    buzz = np.sign(np.sin(2 * np.pi * 140 * t * (1 - .5 * t / d))) * expdec(t, .12) * .25
-    trail = crackles(d, 55, 2200, 10000, .55, curve=1.3)
-    return finish(verb(place(d, [(0, snap, 1), (0, crack, 1), (.005, whoosh, 1), (0, low(buzz, 1400), 1), (0, trail, 1)]), .2), rms_db=-12)
-
-
-def impact():
-    d = .78
-    t = tt(d)
-    transient = high(noise(int(SR * .05)), 1200) * expdec(tt(.05), .01) * 1.5
-    thunder = band(noise(int(SR * .5)), 70, 700) * attack(tt(.5), .004) * expdec(tt(.5), .13) * 1.1
-    thump = sweep(tt(.22), 150, 48) * expdec(tt(.22), .06) * 1.0
-    zaps = crackles(d, 42, 2800, 12000, .8, curve=1.7)
-    arcs = [(0.02 + k * .045, sweep(tt(.16), rng.uniform(1800, 3600), rng.uniform(400, 900)) * expdec(tt(.16), .035) * .35, 1) for k in range(5)]
-    ring = (np.sin(2 * np.pi * 880 * tt(.6)) * .18 + np.sin(2 * np.pi * 2210 * tt(.6)) * .1) * expdec(tt(.6), .18)
-    return finish(verb(place(d, [(0, transient, 1), (0, thunder, 1), (0, thump, 1), (0, zaps, 1), (.01, ring, 1)] + arcs), .24), rms_db=-12, fade_out=.12)
-
-
-def block():
-    d = .4
-    t = tt(d)
-    zap = band(noise(int(SR * .15)), 400, 2600) * expdec(tt(.15), .035) * .9
-    thud = sweep(tt(.14), 220, 90) * expdec(tt(.14), .04) * .7
-    clank = (np.sin(2 * np.pi * 1180 * tt(.3)) * .3 + np.sin(2 * np.pi * 2650 * tt(.3)) * .16) * expdec(tt(.3), .06)
-    return finish(verb(place(d, [(0, zap, 1), (0, thud, 1), (.005, clank, 1)]), .18), rms_db=-17, fade_out=.08)
-
-
-def recovery():
-    d = .42
-    t = tt(d)
-    fade = expdec(t, .11)
-    hum = low(np.sin(2 * np.pi * 90 * t) * .5 + np.sin(2 * np.pi * 180 * t) * .25, 700) * fade * attack(t, .02)
-    drain = sweep(t, 1600, 160) * fade * .22
-    static = band(noise(len(t)), 2400, 8500) * expdec(t, .07) * .12
-    last = crackles(d, 9, 2000, 8000, .5, spread=.7, curve=1.0) * fade
-    return finish(verb(hum + drain + static + last, .2), rms_db=-17, fade_out=.14)
-
-
-if __name__ == "__main__":
-    for name, fn in (("electric-lightning-dash-charge", charge), ("electric-lightning-dash-release", release),
-                     ("electric-lightning-dash-impact", impact), ("electric-lightning-dash-block", block),
-                     ("electric-lightning-dash-recovery", recovery)):
-        x = fn()
-        d = write(name, x)
-        print("%-34s %.2fs peak %.1f dBFS rms %.1f dBFS" % (name, d, 20 * np.log10(np.abs(x).max()), 20 * np.log10(np.sqrt((x ** 2).mean()))))
+if __name__ == '__main__':
+    import os, runpy, sys
+    sys.argv[1:1] = [os.path.basename(__file__)[:-3]]
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render-skill-sfx.py'), run_name='__main__')

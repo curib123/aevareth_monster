@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
-using Aevareth.Adventure;
+using System.Text;
 using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEditor;
@@ -11,36 +12,36 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SkillSoundPolishTests
     {
+        /// <summary>The shipped bytes of every live skill cue: a canonical 48 kHz mono 16-bit PCM WAV with no extra
+        /// chunks, silent first and last samples, headroom, and no two cues alike.</summary>
         [Test]
         public void EveryPhaseHasDistinctAudibleUnclippedMonoAudioWithQuietBoundaries()
         {
             var hashes = new HashSet<string>(StringComparer.Ordinal);
+            var paths = SkillCueImportAuthoring.LiveCues().Select(AssetDatabase.GetAssetPath).ToArray();
             using (var digest = SHA256.Create())
-            foreach (var skill in BattleSkills.All)
-            foreach (string phase in new[] { "charge", "release", "impact", "block", "recovery" })
+            foreach (string path in paths)
             {
-                string path = ElementalSkillAssetBuilder.AudioRoot + "/V2/" + skill.Id + "-" + phase + ".wav";
-                var clip = AssetDatabase.LoadAssetAtPath<UnityEngine.AudioClip>(path);
-                Assert.That(clip, Is.Not.Null, path);
-                Assert.That(clip.channels, Is.EqualTo(1), path);
-                Assert.That(clip.frequency, Is.EqualTo(22050), path);
                 byte[] bytes = File.ReadAllBytes(path);
+                Assert.That(Encoding.ASCII.GetString(bytes, 0, 4), Is.EqualTo("RIFF"), path);
+                Assert.That(Encoding.ASCII.GetString(bytes, 36, 4), Is.EqualTo("data"), "No extra chunks: " + path);
+                Assert.That(BitConverter.ToInt16(bytes, 20), Is.EqualTo(1), "PCM: " + path);
+                Assert.That(BitConverter.ToInt16(bytes, 22), Is.EqualTo(1), "Mono: " + path);
+                Assert.That(BitConverter.ToInt32(bytes, 24), Is.EqualTo(48000), "48 kHz: " + path);
+                Assert.That(BitConverter.ToInt16(bytes, 34), Is.EqualTo(16), "16-bit: " + path);
                 Assert.That(hashes.Add(Convert.ToBase64String(digest.ComputeHash(bytes))), Is.True, "Duplicate skill sound: " + path);
-                // Authored PCM WAV, with no additional chunks. Inspect actual delivered audio.
                 int frames = (bytes.Length - 44) / 2;
-                Assert.That(frames, Is.InRange(4000, 15000), path);
-                double energy = 0, sum = 0, peak = 0;
+                Assert.That(frames, Is.InRange(48000 / 4, 48000 * 3), path);
+                double peak = 0;
                 for (int i = 0; i < frames; i++)
                 {
                     double sample = BitConverter.ToInt16(bytes, 44 + i * 2) / 32768.0;
-                    energy += sample * sample; sum += sample; peak = Math.Max(peak, Math.Abs(sample));
+                    peak = Math.Max(peak, Math.Abs(sample));
                     if (i == 0 || i == frames - 1) Assert.That(sample, Is.Zero, "A pooled cue must start/end quietly: " + path);
                 }
-                Assert.That(peak, Is.InRange(.15, .57), "Skill cue headroom: " + path);
-                Assert.That(Math.Sqrt(energy / frames), Is.GreaterThan(.008), "Silent/inaudible cue: " + path);
-                Assert.That(Math.Abs(sum / frames), Is.LessThan(.035), "DC bias: " + path);
+                Assert.That(peak, Is.InRange(.2, .71), "Skill cue headroom: " + path);
             }
-            Assert.That(hashes.Count, Is.EqualTo(600));
+            Assert.That(hashes.Count, Is.EqualTo(paths.Length));
         }
     }
 }

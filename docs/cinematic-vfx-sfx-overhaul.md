@@ -28,7 +28,7 @@
 - The audio is signal-validated (levels, length, uniqueness, tension and element variety); nobody has listened to it, on a phone speaker or otherwise.
 - The motes emit, but they are not clearly visible in the batch camera captures, so their look is unconfirmed. The Prism icon itself was also absent from those captures; see the fix below.
 - Android performance and a device run were not tested for this change.
-- The remaining skills (Leaf Dart, Grove Focus, Root Aegis, Thornbind, Seed Lance, Pressure Needle) keep their existing cues, which are quieter than the newer skills' (about 7 dB lower impact RMS).
+- The remaining skills (Leaf Dart, Grove Focus, Root Aegis, Thornbind, Seed Lance, Pressure Needle) keep their existing cues, which are quieter than the newer skills' (about 7 dB lower impact RMS). Superseded on 2026-11-13: all twelve skills now share one loudness standard (`docs/anime-skill-sfx.md`).
 
 ## Invisible capture Prism fixed, 2026-11-12
 

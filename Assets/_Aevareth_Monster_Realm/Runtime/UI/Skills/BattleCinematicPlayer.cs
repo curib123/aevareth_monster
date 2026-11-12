@@ -21,6 +21,10 @@ namespace Aevareth.UI
         private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
         public const float ReleaseTime = 0.27f;
         public const float ContactTime = 0.53f;
+        /// <summary>Real seconds the presentation clock holds after an attack connects (none with reduced motion
+        /// or for self buffs and shields). Skill cues bake their post-contact beats with this hold.</summary>
+        public const float ImpactHoldSeconds = 0.065f;
+        public const float CriticalImpactHoldSeconds = 0.10f;
 
         [SerializeField] private BattleSkillPresentationCatalog _catalog;
         [SerializeField] private RectTransform _arena;
@@ -226,8 +230,10 @@ namespace Aevareth.UI
                         // Hold only this presentation clock. Combat, input and the rest of the game keep ticking.
                         elapsed = duration * contactTime;
                         time = contactTime;
-                        impactHold = !_reducedMotion && attacking ? critical ? 0.10f : 0.065f : 0f;
+                        impactHold = !_reducedMotion && attacking ? critical ? CriticalImpactHoldSeconds : ImpactHoldSeconds : 0f;
                         PlayCue(_active.Cue(blocked ? 3 : 2), skill, blocked ? 3 : 2, critical);
+                        // A damaging hit briefly ducks the battle music under its impact cue.
+                        if (attacking && !blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .6f : .72f);
                         ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
                     }
                     if (!recovered && time >= recoveryTime - .000001f)
