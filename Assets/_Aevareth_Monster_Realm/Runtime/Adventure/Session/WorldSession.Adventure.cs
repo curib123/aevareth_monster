@@ -255,7 +255,7 @@ namespace Aevareth.Adventure
             if(PostgameRules.MainAdventureComplete(Progress))return "Complete the remaining world stories and required quests before the Concord Homecoming.";
             if(Progress.HasStoryFlag(AdventureFlags.Initialized)&&catalog?.Chapters!=null)
                 foreach(var chapter in catalog.Chapters)if(chapter!=null&&chapter.MapId==Progress.CurrentMapId&&chapter.MainActivityIds!=null)
-                    foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return chapter.Title+" · "+activity.Title+". Follow its clue in the Journey Journal.";}
+                    foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return chapter.Title+" · "+(string.IsNullOrWhiteSpace(activity.Objective)?activity.Title+". Follow its clue in the Journey Journal.":activity.Objective);}
             return CampaignJournal.Objective(Progress);
         }
     }

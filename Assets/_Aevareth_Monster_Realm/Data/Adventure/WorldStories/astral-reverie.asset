@@ -87,6 +87,7 @@ MonoBehaviour:
       leaving an empty space for the tenth. The missing memory concerns who benefits
       from a concord, not who commands it.
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -101,6 +102,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 900
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-2
@@ -112,6 +114,7 @@ MonoBehaviour:
       the companions those vows protected. Choose which archive to enter first. Each
       supplies a different witness for the final assembly.
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-main-1
@@ -136,6 +139,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1030
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-3
@@ -151,6 +155,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-main-2
@@ -188,6 +193,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-route-a
@@ -199,6 +205,7 @@ MonoBehaviour:
       let the assembly test its leaders against their own words. Investigate the
       route's evidence here before returning to resolve the shared mechanism.
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-astral-reverie-main-2-route-a
@@ -213,6 +220,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1015
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-route-b
@@ -225,6 +233,7 @@ MonoBehaviour:
       changed. Investigate the route's evidence here before returning to resolve
       the shared mechanism.
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-astral-reverie-main-2-route-b
@@ -240,6 +249,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1015
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-4
@@ -251,6 +261,7 @@ MonoBehaviour:
       flawless ruler. Present the signed vows or the companions' testimony to show
       why a living concord must permit disagreement.
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-main-3
@@ -280,6 +291,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1430
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-5
@@ -295,6 +307,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-main-4
@@ -332,6 +345,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1710
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-psychic
       Count: 2
@@ -344,144 +358,138 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-wild-canopy
     MapId: astral-reverie
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-wild-ruins
     MapId: astral-reverie
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-sentinel
     MapId: astral-reverie
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-guardian
     MapId: astral-reverie
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-sparring
     MapId: astral-reverie
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-keepers-history-evidence
@@ -492,6 +500,7 @@ MonoBehaviour:
     Prompt: Ten public vows fill the observatory, but several have no witness notes.
       A companion's margin describes the refuge each vow actually changed.
     QuestId: astral-reverie-keepers-history
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -506,6 +515,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-keepers-history-mechanism
@@ -520,6 +530,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-keepers-history
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-keepers-history-evidence
@@ -556,6 +567,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-keepers-history-resolution
@@ -574,6 +586,7 @@ MonoBehaviour:
       Let each realm keep its original
       vow and circulate the companion testimonies among them.'
     QuestId: astral-reverie-keepers-history
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-keepers-history-mechanism
@@ -596,6 +609,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -608,6 +622,7 @@ MonoBehaviour:
     Prompt: A frightened companion appears outside every memory room. In each room
       an empty place bears the same small paw mark.
     QuestId: astral-reverie-companion-memory
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -622,6 +637,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-companion-memory-mechanism
@@ -636,6 +652,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-companion-memory
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-companion-memory-evidence
@@ -673,6 +690,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-companion-memory-resolution
@@ -691,6 +709,7 @@ MonoBehaviour:
       Build a quiet shared room between
       the memories so it can enter at its own pace.'
     QuestId: astral-reverie-companion-memory
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-companion-memory-mechanism
@@ -715,6 +734,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -728,6 +748,7 @@ MonoBehaviour:
       workers. Their dated sketches show the keeper holding a signal while workers
       repaired the span.
     QuestId: astral-reverie-contradictory-archive
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -742,6 +763,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-contradictory-archive-mechanism
@@ -756,6 +778,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: astral-reverie-contradictory-archive
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-contradictory-archive-evidence
@@ -793,6 +816,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-contradictory-archive-resolution
@@ -811,6 +835,7 @@ MonoBehaviour:
       Invite the descendants
       to annotate a new account while preserving both originals.'
     QuestId: astral-reverie-contradictory-archive
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-contradictory-archive-mechanism
@@ -835,6 +860,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -848,6 +874,7 @@ MonoBehaviour:
       offered it. A note warns that the memory was rearranged to make the consequence
       look like the cause.
     QuestId: astral-reverie-dream-sequence
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -862,6 +889,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-dream-sequence-mechanism
@@ -875,6 +903,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-dream-sequence
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-dream-sequence-evidence
@@ -911,6 +940,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-dream-sequence-resolution
@@ -929,6 +959,7 @@ MonoBehaviour:
       Keep both
       sequences accessible with a clear explanation so visitors can test the difference.'
     QuestId: astral-reverie-dream-sequence
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-dream-sequence-mechanism
@@ -953,6 +984,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -965,6 +997,7 @@ MonoBehaviour:
     Prompt: An unsent letter asks the other keepers for help. Its erased ending claims
       that asking would make Selene unworthy of the final sigil.
     QuestId: astral-reverie-unwritten-letter
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -979,6 +1012,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-unwritten-letter-mechanism
@@ -993,6 +1027,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: astral-reverie-unwritten-letter
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-unwritten-letter-evidence
@@ -1029,6 +1064,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-unwritten-letter-resolution
@@ -1047,6 +1083,7 @@ MonoBehaviour:
       Invite the keepers to a conversation
       and let Selene decide which words remain private.'
     QuestId: astral-reverie-unwritten-letter
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-unwritten-letter-mechanism
@@ -1069,6 +1106,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1081,6 +1119,7 @@ MonoBehaviour:
     Prompt: A perfect star chart leaves no space for a newly discovered light. The
       cartographer's older transparent sheet has open margins and corrections.
     QuestId: astral-reverie-star-cartographer
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -1095,6 +1134,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-cartographer-mechanism
@@ -1109,6 +1149,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-star-cartographer
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-star-cartographer-evidence
@@ -1145,6 +1186,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-cartographer-resolution
@@ -1163,6 +1205,7 @@ MonoBehaviour:
       Keep the perfect chart as
       a historical model and build a new shared observation layer.'
     QuestId: astral-reverie-star-cartographer
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-star-cartographer-mechanism
@@ -1187,6 +1230,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1200,6 +1244,7 @@ MonoBehaviour:
       inscription beneath the plain seat reads: for the one our present promises
       have not yet heard.'
     QuestId: astral-reverie-assembly-seat
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -1214,6 +1259,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-assembly-seat-mechanism
@@ -1227,6 +1273,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-assembly-seat
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-assembly-seat-evidence
@@ -1264,6 +1311,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 735
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-assembly-seat-resolution
@@ -1282,6 +1330,7 @@ MonoBehaviour:
       Give the seat to a rotating witness
       while preserving another open place beside the circle.'
     QuestId: astral-reverie-assembly-seat
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-assembly-seat-mechanism
@@ -1304,6 +1353,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 135
     RewardExperience: 920
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1317,6 +1367,7 @@ MonoBehaviour:
       of The Memory That Holds the Concord. Trace the promise your journey restored,
       or inspect the keeper's surviving records if this road predates your new journal.
     QuestId: astral-reverie-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1354,6 +1405,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1060
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-legendary-invitation
@@ -1369,6 +1421,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1408,6 +1461,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-legendary-resolution
@@ -1419,6 +1473,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: astral-reverie-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1435,6 +1490,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 1390
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1443,150 +1499,144 @@ MonoBehaviour:
     MapId: astral-reverie
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-elite-camp
     MapId: astral-reverie
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-legendary-camp
     MapId: astral-reverie
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-10-camp
     MapId: astral-reverie
     NodeId: adv-concord-tower-10-camp
     Title: Tower 10 Rest Landing
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-10-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-20-camp
     MapId: astral-reverie
     NodeId: adv-concord-tower-20-camp
     Title: Tower 20 Rest Landing
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-20-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-superboss-camp
     MapId: astral-reverie
     NodeId: adv-concord-superboss-camp
     Title: The Open Seat Shelter
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-superboss-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-act-vow-provenance-witness
@@ -1598,6 +1648,7 @@ MonoBehaviour:
       road. Ten neighboring archives preserve gifts, repairs and rescued companions
       that the perfect account leaves outside its frame.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-main-1
@@ -1615,6 +1666,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-record
@@ -1626,6 +1678,7 @@ MonoBehaviour:
       consequence that witness can inspect. A copied keeper's speech is not an independent
       source, even when another library stores it.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-witness
@@ -1642,6 +1695,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-approach
@@ -1658,6 +1712,7 @@ MonoBehaviour:
       establish what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-record
@@ -1682,6 +1737,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 655
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-mechanism
@@ -1697,6 +1753,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-approach
@@ -1735,6 +1792,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-dispute
@@ -1750,6 +1808,7 @@ MonoBehaviour:
       A wrong arrangement is
       safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-mechanism
@@ -1790,6 +1849,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 785
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-action
@@ -1807,6 +1867,7 @@ MonoBehaviour:
       established on your chosen investigation route; an unrelated title or a stronger
       companion cannot replace that evidence.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-dispute
@@ -1836,6 +1897,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 850
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-balance
@@ -1851,6 +1913,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-action
@@ -1889,6 +1952,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 915
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-1
@@ -1901,6 +1965,7 @@ MonoBehaviour:
       the concord meant to serve. This independent margin changes how the act's first
       conclusion must be preserved; inspect it before the final hearing.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-balance
@@ -1918,6 +1983,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 455
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-2
@@ -1934,6 +2000,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-1
@@ -1972,6 +2039,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-3
@@ -1985,6 +2053,7 @@ MonoBehaviour:
       independent keepers should present this new inspection; preserve its specific
       result for the next mechanism.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-2
@@ -2008,6 +2077,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 530
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-4
@@ -2022,6 +2092,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-3
@@ -2060,6 +2131,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-5
@@ -2074,6 +2146,7 @@ MonoBehaviour:
       or a clearly marked alternate refuge, preserving the inspection result for
       the next test.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-4
@@ -2097,6 +2170,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-6
@@ -2111,6 +2185,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-5
@@ -2150,6 +2225,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 625
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-7
@@ -2163,6 +2239,7 @@ MonoBehaviour:
       without hiding the earlier disagreement. Choose a paired account or an annotated
       original and keep the new inspection result available for independent review.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-6
@@ -2186,6 +2263,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-8
@@ -2199,6 +2277,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-7
@@ -2237,6 +2316,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 645
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-9
@@ -2250,6 +2330,7 @@ MonoBehaviour:
       to the people it affects. Decide whether their reply belongs in a public addendum
       or an independently held copy; neither may be mistaken for automatic agreement.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-8
@@ -2273,6 +2354,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-conclusion
@@ -2286,6 +2368,7 @@ MonoBehaviour:
       contradiction and ongoing protection are all recorded; choose who will carry
       that work after your party leaves.
     QuestId: astral-reverie-act-vow-provenance
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-extension-9
@@ -2310,56 +2393,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 178
     RewardExperience: 1040
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-trial-a-camp
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-trial-a-camp
     Title: 'Act I: The Observatory''s Perfect Account: Trial Shelter'
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-act-vow-provenance-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-trial-b-camp
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-vow-provenance-trial-b-camp
     Title: 'Act I: The Observatory''s Perfect Account: Trial Shelter'
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-astral-reverie-act-vow-provenance-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-act-vow-provenance-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-witness
@@ -2371,6 +2453,7 @@ MonoBehaviour:
       it. Each room assigns it a brave role, while its own paw marks lead toward
       a small quiet chamber the curators consider unfinished.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-main-2
@@ -2388,6 +2471,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-record
@@ -2399,6 +2483,7 @@ MonoBehaviour:
       memories. A room is a refuge only if its visitor may enter, leave and decline
       the story written there; a paw mark records an invitation, not consent.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-witness
@@ -2416,6 +2501,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-approach
@@ -2432,6 +2518,7 @@ MonoBehaviour:
       can establish what happened. Choose whom to work beside first; their evidence
       determines the assistance you can later use.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-record
@@ -2456,6 +2543,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 655
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-mechanism
@@ -2471,6 +2559,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-approach
@@ -2509,6 +2598,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-dispute
@@ -2524,6 +2614,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-mechanism
@@ -2564,6 +2655,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 785
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-action
@@ -2581,6 +2673,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-dispute
@@ -2609,6 +2702,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 850
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-balance
@@ -2624,6 +2718,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-action
@@ -2662,6 +2757,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 915
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-1
@@ -2674,6 +2770,7 @@ MonoBehaviour:
       other people's right to leave. This independent margin changes how the act's
       first conclusion must be preserved; inspect it before the final hearing.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-balance
@@ -2691,6 +2788,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 455
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-2
@@ -2707,6 +2805,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-1
@@ -2744,6 +2843,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-3
@@ -2757,6 +2857,7 @@ MonoBehaviour:
       paired independent keepers should present this new inspection; preserve its
       specific result for the next mechanism.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-2
@@ -2781,6 +2882,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 530
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-4
@@ -2795,6 +2897,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-3
@@ -2833,6 +2936,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-5
@@ -2846,6 +2950,7 @@ MonoBehaviour:
       a temporary supervised arrangement or a clearly marked alternate refuge, preserving
       the inspection result for the next test.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-4
@@ -2869,6 +2974,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-6
@@ -2883,6 +2989,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-5
@@ -2921,6 +3028,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 625
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-7
@@ -2935,6 +3043,7 @@ MonoBehaviour:
       paired account or an annotated original and keep the new inspection result
       available for independent review.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-6
@@ -2958,6 +3067,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-8
@@ -2971,6 +3081,7 @@ MonoBehaviour:
       A wrong arrangement is
       safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-7
@@ -3009,6 +3120,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 645
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-9
@@ -3023,6 +3135,7 @@ MonoBehaviour:
       addendum or an independently held copy; neither may be mistaken for automatic
       agreement.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-8
@@ -3046,6 +3159,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-conclusion
@@ -3059,6 +3173,7 @@ MonoBehaviour:
       and ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: astral-reverie-act-memory-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-extension-9
@@ -3083,56 +3198,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 178
     RewardExperience: 1040
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-trial-a-camp
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-trial-a-camp
     Title: 'Act II: The Companion''s Unchosen Room: Trial Shelter'
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-act-memory-refuge-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-trial-b-camp
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-memory-refuge-trial-b-camp
     Title: 'Act II: The Companion''s Unchosen Room: Trial Shelter'
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-astral-reverie-act-memory-refuge-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-act-memory-refuge-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-witness
@@ -3144,6 +3258,7 @@ MonoBehaviour:
       perfect agreement offers to replace the plain chair with a single throne that
       would speak for every future traveler.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-main-3
@@ -3160,6 +3275,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-record
@@ -3171,6 +3287,7 @@ MonoBehaviour:
       a place for a voice not yet present. Agreement must record who was heard; silence
       cannot be counted as consent from someone barred from the room.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-witness
@@ -3188,6 +3305,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-approach
@@ -3204,6 +3322,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-record
@@ -3228,6 +3347,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 655
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-mechanism
@@ -3243,6 +3363,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-approach
@@ -3281,6 +3402,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-dispute
@@ -3296,6 +3418,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-mechanism
@@ -3336,6 +3459,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 785
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-action
@@ -3353,6 +3477,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-dispute
@@ -3381,6 +3506,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 850
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-balance
@@ -3396,6 +3522,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-action
@@ -3434,6 +3561,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 915
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-1
@@ -3447,6 +3575,7 @@ MonoBehaviour:
       changes how the act's first conclusion must be preserved; inspect it before
       the final hearing.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-balance
@@ -3465,6 +3594,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 455
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-2
@@ -3481,6 +3611,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-1
@@ -3519,6 +3650,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-3
@@ -3532,6 +3664,7 @@ MonoBehaviour:
       or paired independent keepers should present this new inspection; preserve
       its specific result for the next mechanism.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-2
@@ -3556,6 +3689,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 530
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-4
@@ -3570,6 +3704,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-3
@@ -3608,6 +3743,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-5
@@ -3621,6 +3757,7 @@ MonoBehaviour:
       condition is corrected. Choose a temporary supervised arrangement or a clearly
       marked alternate refuge, preserving the inspection result for the next test.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-4
@@ -3644,6 +3781,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-6
@@ -3658,6 +3796,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-5
@@ -3696,6 +3835,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 625
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-7
@@ -3710,6 +3850,7 @@ MonoBehaviour:
       account or an annotated original and keep the new inspection result available
       for independent review.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-6
@@ -3733,6 +3874,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 550
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-8
@@ -3747,6 +3889,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-7
@@ -3785,6 +3928,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 645
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-9
@@ -3799,6 +3943,7 @@ MonoBehaviour:
       belongs in a public addendum or an independently held copy; neither may be
       mistaken for automatic agreement.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-8
@@ -3822,6 +3967,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-conclusion
@@ -3835,6 +3981,7 @@ MonoBehaviour:
       contradiction and ongoing protection are all recorded; choose who will carry
       that work after your party leaves.
     QuestId: astral-reverie-act-assembly-neighbor
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-extension-9
@@ -3859,63 +4006,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 178
     RewardExperience: 1040
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-trial-a-camp
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-trial-a-camp
     Title: 'Act III: The Assembly''s Open Seat: Trial Shelter'
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-act-assembly-neighbor-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-trial-b-camp
     MapId: astral-reverie
     NodeId: adv-astral-reverie-act-assembly-neighbor-trial-b-camp
     Title: 'Act III: The Assembly''s Open Seat: Trial Shelter'
-    Speaker: Oris, Dream Astronomer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-astral-reverie-act-assembly-neighbor-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-astral-reverie-act-assembly-neighbor-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: astral-reverie-promise
     MapId: astral-reverie
     Title: The Memory That Holds the Concord
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - astral-reverie-main-1
     - astral-reverie-act-vow-provenance-witness

@@ -83,6 +83,7 @@ MonoBehaviour:
       reed and clear water. The leaves soothe only after the reed removes stagnant
       residue. None of the notes ask for a rare drop or repeated harvest.
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -96,6 +97,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 820
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-2
@@ -107,6 +109,7 @@ MonoBehaviour:
       toward an abandoned research channel. Choose which evidence route to inspect
       first before asking either group to change its practice.
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-1
@@ -130,6 +133,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 940
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-3
@@ -145,6 +149,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-2
@@ -182,6 +187,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1180
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-route-a
@@ -194,6 +200,7 @@ MonoBehaviour:
       Investigate the route's evidence here before returning to resolve the shared
       mechanism.
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-venomfen-marsh-main-2-route-a
@@ -208,6 +215,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 930
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-route-b
@@ -220,6 +228,7 @@ MonoBehaviour:
       Investigate the route's evidence here before returning to resolve the shared
       mechanism.
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-venomfen-marsh-main-2-route-b
@@ -234,6 +243,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 930
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-4
@@ -244,6 +254,7 @@ MonoBehaviour:
     Prompt: Present the clinic's dated sample or the research channel survey. Use
       it to repair the drain and let farmers and healers share the restored pools.
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-3
@@ -273,6 +284,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1310
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-5
@@ -288,6 +300,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-4
@@ -326,6 +339,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1570
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-poison
       Count: 2
@@ -338,144 +352,138 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-canopy
     MapId: venomfen-marsh
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-ruins
     MapId: venomfen-marsh
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-sentinel
     MapId: venomfen-marsh
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-guardian
     MapId: venomfen-marsh
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-sparring
     MapId: venomfen-marsh
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-evidence
@@ -486,6 +494,7 @@ MonoBehaviour:
     Prompt: A clinic bottle contains residue absent from the apothecary's sealed
       batch. A supply note shows both passed through a corroded public tap.
     QuestId: venomfen-marsh-apothecary-case
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -500,6 +509,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-mechanism
@@ -514,6 +524,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: venomfen-marsh-apothecary-case
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apothecary-case-evidence
@@ -549,6 +560,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-resolution
@@ -567,6 +579,7 @@ MonoBehaviour:
       Hold a joint water-testing
       lesson and preserve the sealed sample as a reference.'
     QuestId: venomfen-marsh-apothecary-case
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apothecary-case-mechanism
@@ -591,6 +604,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -603,6 +617,7 @@ MonoBehaviour:
     Prompt: A medicine crate bears a leaf symbol and a measured cup. A warning marks
       raw samples with a crossed cup; the road inspectors confused the two labels.
     QuestId: venomfen-marsh-medicine-caravan
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -617,6 +632,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-medicine-caravan-mechanism
@@ -631,6 +647,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-medicine-caravan
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-medicine-caravan-evidence
@@ -666,6 +683,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-medicine-caravan-resolution
@@ -684,6 +702,7 @@ MonoBehaviour:
       Train the
       inspectors beside the caravan so later shipments can pass without another escort.'
     QuestId: venomfen-marsh-medicine-caravan
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-medicine-caravan-mechanism
@@ -708,6 +727,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -720,6 +740,7 @@ MonoBehaviour:
     Prompt: Glowcaps flourish where old roots touch clean water, but die in the channel's
       stagnant pocket. The roots remain healthy beside surviving caps.
     QuestId: venomfen-marsh-fungal-partners
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -734,6 +755,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-fungal-partners-mechanism
@@ -748,6 +770,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-fungal-partners
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-fungal-partners-evidence
@@ -784,6 +807,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-fungal-partners-resolution
@@ -802,6 +826,7 @@ MonoBehaviour:
       Help farmers transplant a small
       paired nursery while the original pocket recovers.'
     QuestId: venomfen-marsh-fungal-partners
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-fungal-partners-mechanism
@@ -824,6 +849,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -836,6 +862,7 @@ MonoBehaviour:
     Prompt: A research ledger separates tested remedies with a circle from abandoned
       mixtures with a broken line. A warning page was filed under the wrong symbol.
     QuestId: venomfen-marsh-research-station
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -850,6 +877,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-research-station-mechanism
@@ -864,6 +892,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: venomfen-marsh-research-station
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-research-station-evidence
@@ -901,6 +930,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-research-station-resolution
@@ -919,6 +949,7 @@ MonoBehaviour:
       Keep the originals in a staffed
       research archive and teach a safe public version.'
     QuestId: venomfen-marsh-research-station
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-research-station-mechanism
@@ -941,6 +972,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -953,6 +985,7 @@ MonoBehaviour:
     Prompt: A hunter blames an apex creature for missing fish, but an unbroken net
       blocks the spawning channel. The creature's tracks stop before the blockage.
     QuestId: venomfen-marsh-apex-evidence
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -967,6 +1000,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apex-evidence-mechanism
@@ -981,6 +1015,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-apex-evidence
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apex-evidence-evidence
@@ -1017,6 +1052,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apex-evidence-resolution
@@ -1035,6 +1071,7 @@ MonoBehaviour:
       Replace the net with a shared
       observation station and teach the hunter a sustainable route.'
     QuestId: venomfen-marsh-apex-evidence
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-apex-evidence-mechanism
@@ -1058,6 +1095,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1071,6 +1109,7 @@ MonoBehaviour:
       reeds carrying water beneath it, while recent stone fill pushes against the
       supports.
     QuestId: venomfen-marsh-reed-village
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -1085,6 +1124,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-reed-village-mechanism
@@ -1099,6 +1139,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: venomfen-marsh-reed-village
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-reed-village-evidence
@@ -1135,6 +1176,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-reed-village-resolution
@@ -1153,6 +1195,7 @@ MonoBehaviour:
       Move the most
       fragile rooms to a new flexible platform while preserving the recovered channel.'
     QuestId: venomfen-marsh-reed-village
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-reed-village-mechanism
@@ -1177,6 +1220,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 125
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1190,6 +1234,7 @@ MonoBehaviour:
       of Medicine in the Living Fen. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
     QuestId: venomfen-marsh-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1226,6 +1271,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 970
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-invitation
@@ -1241,6 +1287,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1280,6 +1327,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1100
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-resolution
@@ -1291,6 +1339,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: venomfen-marsh-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1307,6 +1356,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 1280
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1315,125 +1365,120 @@ MonoBehaviour:
     MapId: venomfen-marsh
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-elite-camp
     MapId: venomfen-marsh
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-camp
     MapId: venomfen-marsh
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-09-camp
     MapId: venomfen-marsh
     NodeId: adv-concord-tower-09-camp
     Title: Tower 9 Rest Landing
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-09-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-19-camp
     MapId: venomfen-marsh
     NodeId: adv-concord-tower-19-camp
     Title: Tower 19 Rest Landing
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-19-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-act-clinic-samples-witness
@@ -1445,6 +1490,7 @@ MonoBehaviour:
       The healer's sealed reference sample is clear, while the clinic's bottle carries
       a faint ring matching its corroded rinse tap.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-1
@@ -1462,6 +1508,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-record
@@ -1473,6 +1520,7 @@ MonoBehaviour:
       sample. A clean sealed source does not establish that every later container
       stayed clean, and every comparison must use the same measured dilution.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-witness
@@ -1490,6 +1538,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-approach
@@ -1506,6 +1555,7 @@ MonoBehaviour:
       can establish what happened. Choose whom to work beside first; their evidence
       determines the assistance you can later use.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-record
@@ -1530,6 +1580,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-mechanism
@@ -1545,6 +1596,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-approach
@@ -1583,6 +1635,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-dispute
@@ -1598,6 +1651,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
@@ -1638,6 +1692,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-action
@@ -1655,6 +1710,7 @@ MonoBehaviour:
       investigation route; an unrelated title or a stronger companion cannot replace
       that evidence.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-dispute
@@ -1683,6 +1739,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 780
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-balance
@@ -1698,6 +1755,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-action
@@ -1736,6 +1794,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-1
@@ -1748,6 +1807,7 @@ MonoBehaviour:
       insult to either professional. This independent margin changes how the act's
       first conclusion must be preserved; inspect it before the final hearing.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-balance
@@ -1765,6 +1825,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-2
@@ -1781,6 +1842,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-1
@@ -1819,6 +1881,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-3
@@ -1832,6 +1895,7 @@ MonoBehaviour:
       independent keepers should present this new inspection; preserve its specific
       result for the next mechanism.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-2
@@ -1856,6 +1920,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-4
@@ -1870,6 +1935,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-3
@@ -1908,6 +1974,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-5
@@ -1921,6 +1988,7 @@ MonoBehaviour:
       is corrected. Choose a temporary supervised arrangement or a clearly marked
       alternate refuge, preserving the inspection result for the next test.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-4
@@ -1944,6 +2012,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-6
@@ -1958,6 +2027,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-5
@@ -1996,6 +2066,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-7
@@ -2010,6 +2081,7 @@ MonoBehaviour:
       account or an annotated original and keep the new inspection result available
       for independent review.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-6
@@ -2033,6 +2105,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-8
@@ -2047,6 +2120,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-7
@@ -2086,6 +2160,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-conclusion
@@ -2099,6 +2174,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: venomfen-marsh-act-clinic-samples
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-extension-8
@@ -2123,56 +2199,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 166
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-trial-a-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-clinic-samples-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-clinic-samples-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-witness
@@ -2184,6 +2259,7 @@ MonoBehaviour:
       drain points toward a single stagnant pocket. A surviving channel board distinguishes
       experiments from a tested clean-water return.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-2
@@ -2201,6 +2277,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-record
@@ -2212,6 +2289,7 @@ MonoBehaviour:
       trials with a broken line. The clean return requires a reed filter before the
       medicine bed, and neither route may empty into an occupied drinking pool.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-witness
@@ -2229,6 +2307,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-approach
@@ -2245,6 +2324,7 @@ MonoBehaviour:
       can establish what happened. Choose whom to work beside first; their evidence
       determines the assistance you can later use.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-record
@@ -2268,6 +2348,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-mechanism
@@ -2283,6 +2364,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-approach
@@ -2321,6 +2403,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-dispute
@@ -2336,6 +2419,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-mechanism
@@ -2376,6 +2460,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-action
@@ -2393,6 +2478,7 @@ MonoBehaviour:
       assistance established on your chosen investigation route; an unrelated title
       or a stronger companion cannot replace that evidence.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-dispute
@@ -2421,6 +2507,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 780
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-balance
@@ -2436,6 +2523,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-action
@@ -2474,6 +2562,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-1
@@ -2486,6 +2575,7 @@ MonoBehaviour:
       to heal the fen. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-balance
@@ -2503,6 +2593,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-2
@@ -2519,6 +2610,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-1
@@ -2557,6 +2649,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-3
@@ -2570,6 +2663,7 @@ MonoBehaviour:
       paired independent keepers should present this new inspection; preserve its
       specific result for the next mechanism.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-2
@@ -2593,6 +2687,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-4
@@ -2607,6 +2702,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-3
@@ -2645,6 +2741,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-5
@@ -2658,6 +2755,7 @@ MonoBehaviour:
       condition is corrected. Choose a temporary supervised arrangement or a clearly
       marked alternate refuge, preserving the inspection result for the next test.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-4
@@ -2681,6 +2779,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-6
@@ -2695,6 +2794,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-5
@@ -2733,6 +2833,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-7
@@ -2747,6 +2848,7 @@ MonoBehaviour:
       an annotated original and keep the new inspection result available for independent
       review.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-6
@@ -2770,6 +2872,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-8
@@ -2784,6 +2887,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-7
@@ -2822,6 +2926,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-conclusion
@@ -2835,6 +2940,7 @@ MonoBehaviour:
       points. The mechanism, witness, contradiction and ongoing protection are all
       recorded; choose who will carry that work after your party leaves.
     QuestId: venomfen-marsh-act-research-drain
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-extension-8
@@ -2859,56 +2965,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 166
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-trial-a-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-a-camp
     Title: 'Act II: The Research Channel''s Return: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
     Title: 'Act II: The Research Channel''s Return: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-research-drain-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-research-drain-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-witness
@@ -2920,6 +3025,7 @@ MonoBehaviour:
       A builder blames glowcap roots, but the oldest rooted supports remain straight
       beside channels where water still passes freely.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-main-3
@@ -2937,6 +3043,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-record
@@ -2948,6 +3055,7 @@ MonoBehaviour:
       as relief paths. It warns that rigid fill moves water pressure into the occupied
       platform rather than making a flexible village stronger.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-witness
@@ -2965,6 +3073,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-approach
@@ -2981,6 +3090,7 @@ MonoBehaviour:
       establish what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-record
@@ -3005,6 +3115,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-mechanism
@@ -3020,6 +3131,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-approach
@@ -3058,6 +3170,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-dispute
@@ -3073,6 +3186,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
@@ -3113,6 +3227,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-action
@@ -3130,6 +3245,7 @@ MonoBehaviour:
       established on your chosen investigation route; an unrelated title or a stronger
       companion cannot replace that evidence.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-dispute
@@ -3158,6 +3274,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 780
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-balance
@@ -3173,6 +3290,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-action
@@ -3211,6 +3329,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-1
@@ -3223,6 +3342,7 @@ MonoBehaviour:
       engineering. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-balance
@@ -3240,6 +3360,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-2
@@ -3256,6 +3377,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-1
@@ -3293,6 +3415,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-3
@@ -3306,6 +3429,7 @@ MonoBehaviour:
       keepers should present this new inspection; preserve its specific result for
       the next mechanism.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-2
@@ -3330,6 +3454,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-4
@@ -3344,6 +3469,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-3
@@ -3382,6 +3508,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-5
@@ -3396,6 +3523,7 @@ MonoBehaviour:
       or a clearly marked alternate refuge, preserving the inspection result for
       the next test.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-4
@@ -3419,6 +3547,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-6
@@ -3433,6 +3562,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-5
@@ -3471,6 +3601,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-7
@@ -3484,6 +3615,7 @@ MonoBehaviour:
       without hiding the earlier disagreement. Choose a paired account or an annotated
       original and keep the new inspection result available for independent review.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-6
@@ -3507,6 +3639,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-8
@@ -3521,6 +3654,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-7
@@ -3559,6 +3693,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-conclusion
@@ -3572,6 +3707,7 @@ MonoBehaviour:
       and ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: venomfen-marsh-act-spore-foundation
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-extension-8
@@ -3596,63 +3732,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 166
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-trial-a-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     Title: 'Act III: The Village That Bends: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     Title: 'Act III: The Village That Bends: Trial Shelter'
-    Speaker: Moss, Fen Naturalist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-venomfen-marsh-act-spore-foundation-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-venomfen-marsh-act-spore-foundation-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: venomfen-marsh-promise
     MapId: venomfen-marsh
     Title: Medicine in the Living Fen
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - venomfen-marsh-main-1
     - venomfen-marsh-act-clinic-samples-witness

@@ -68,6 +68,7 @@ MonoBehaviour:
       rubbing explains that the anchor steadies the terrace, the bridge carries its
       neighbor and only then can the bell safely call across the heights.
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -81,6 +82,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-2
@@ -92,6 +94,7 @@ MonoBehaviour:
       the lower rope anchors or repair the upper bell framework first; each group
       offers a different way to carry the organ's final note.
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-1
@@ -115,6 +118,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-3
@@ -130,6 +134,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-2
@@ -167,6 +172,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 630
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-route-a
@@ -178,6 +184,7 @@ MonoBehaviour:
       the strain when the organ draws its strongest breath. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-zephyr-heights-main-2-route-a
@@ -192,6 +199,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 505
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-route-b
@@ -203,6 +211,7 @@ MonoBehaviour:
       steady while the neighboring terrace crosses. Investigate the route's evidence
       here before returning to resolve the shared mechanism.
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-zephyr-heights-main-2-route-b
@@ -217,6 +226,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 505
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-4
@@ -227,6 +237,7 @@ MonoBehaviour:
     Prompt: The final pipe shakes as two terraces pull against one another. Apply
       the paired knot or resonant brace earned on your chosen route.
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-3
@@ -256,6 +267,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 710
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-5
@@ -271,6 +283,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-4
@@ -307,6 +320,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 870
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-air
       Count: 2
@@ -319,144 +333,138 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-wild-canopy
     MapId: zephyr-heights
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-wild-ruins
     MapId: zephyr-heights
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-sentinel
     MapId: zephyr-heights
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-guardian
     MapId: zephyr-heights
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-sparring
     MapId: zephyr-heights
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-courier-testimony-evidence
@@ -467,6 +475,7 @@ MonoBehaviour:
     Prompt: A courier is blamed for a missing medicine letter. The delivery knot
       is intact, but a bell tower's address was repainted after the parcel left.
     QuestId: zephyr-heights-courier-testimony
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -481,6 +490,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-courier-testimony-mechanism
@@ -495,6 +505,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-courier-testimony
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-courier-testimony-evidence
@@ -531,6 +542,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-courier-testimony-resolution
@@ -550,6 +562,7 @@ MonoBehaviour:
       the tower to collect the medicine with a public correction to the courier''s
       record.'
     QuestId: zephyr-heights-courier-testimony
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-courier-testimony-mechanism
@@ -574,6 +587,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 75
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -586,6 +600,7 @@ MonoBehaviour:
     Prompt: A small bell has no striker. Its inscription says it rings when a neighboring
       bell answers through a hollow bridge beam.
     QuestId: zephyr-heights-bell-history
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -600,6 +615,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-bell-history-mechanism
@@ -613,6 +629,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-bell-history
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-bell-history-evidence
@@ -649,6 +666,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-bell-history-resolution
@@ -667,6 +685,7 @@ MonoBehaviour:
       Move the small bell
       beside the bridge''s surviving hollow beam and preserve the broken one as evidence.'
     QuestId: zephyr-heights-bell-history
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-bell-history-mechanism
@@ -691,6 +710,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 75
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -703,6 +723,7 @@ MonoBehaviour:
     Prompt: A flightless companion waits beneath an aerial gate. An old gardener's
       plan shows a ramp hidden behind a folded hanging bed.
     QuestId: zephyr-heights-lower-gardens
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -717,6 +738,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-lower-gardens-mechanism
@@ -731,6 +753,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-lower-gardens
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-lower-gardens-evidence
@@ -767,6 +790,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-lower-gardens-resolution
@@ -785,6 +809,7 @@ MonoBehaviour:
       Extend the
       lower garden toward the companion and mark the ramp for a later shared ascent.'
     QuestId: zephyr-heights-lower-gardens
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-lower-gardens-mechanism
@@ -809,6 +834,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 75
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -821,6 +847,7 @@ MonoBehaviour:
     Prompt: Two practice sails pull opposite ways. Their knots use identical strength,
       but one vane points at the wind's source and the other at its destination.
     QuestId: zephyr-heights-wind-sails
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -835,6 +862,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 250
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-wind-sails-mechanism
@@ -849,6 +877,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: zephyr-heights-wind-sails
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-wind-sails-evidence
@@ -885,6 +914,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-wind-sails-resolution
@@ -904,6 +934,7 @@ MonoBehaviour:
       one sail into a sheltered signal flag and use the other to teach the shared-load
       knot.'
     QuestId: zephyr-heights-wind-sails
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-wind-sails-mechanism
@@ -928,6 +959,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 75
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -941,6 +973,7 @@ MonoBehaviour:
       of The Wind Organ's Promise. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
     QuestId: zephyr-heights-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -976,6 +1009,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 520
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-legendary-invitation
@@ -991,6 +1025,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1030,6 +1065,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-legendary-resolution
@@ -1041,6 +1077,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: zephyr-heights-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1057,6 +1094,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 730
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1065,125 +1103,120 @@ MonoBehaviour:
     MapId: zephyr-heights
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-elite-camp
     MapId: zephyr-heights
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-legendary-camp
     MapId: zephyr-heights
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-04-camp
     MapId: zephyr-heights
     NodeId: adv-concord-tower-04-camp
     Title: Tower 4 Rest Landing
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-04-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-14-camp
     MapId: zephyr-heights
     NodeId: adv-concord-tower-14-camp
     Title: Tower 14 Rest Landing
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-14-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-act-anchor-rights-witness
@@ -1195,6 +1228,7 @@ MonoBehaviour:
       to cut its own rope. Pilgrim wear marks show that travelers once crossed in
       both directions from a shared stone bed.
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-1
@@ -1212,6 +1246,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 255
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-record
@@ -1223,6 +1258,7 @@ MonoBehaviour:
       mutual rescue. Its diagram marks the central stone as a common load bed, not
       the private property of the highest tower.
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-witness
@@ -1239,6 +1275,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-approach
@@ -1255,6 +1292,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-record
@@ -1278,6 +1316,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 325
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-mechanism
@@ -1293,6 +1332,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-approach
@@ -1331,6 +1371,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-dispute
@@ -1346,6 +1387,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
@@ -1386,6 +1428,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 395
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-action
@@ -1402,6 +1445,7 @@ MonoBehaviour:
       of a shared anchor. Use the assistance established on your chosen investigation
       route; an unrelated title or a stronger companion cannot replace that evidence.'
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-dispute
@@ -1430,6 +1474,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 430
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-balance
@@ -1445,6 +1490,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-action
@@ -1483,6 +1529,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 465
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-extension-1
@@ -1495,6 +1542,7 @@ MonoBehaviour:
       on the other. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-balance
@@ -1512,6 +1560,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 245
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-extension-2
@@ -1528,6 +1577,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-extension-1
@@ -1565,6 +1615,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-extension-3
@@ -1577,6 +1628,7 @@ MonoBehaviour:
       it. Choose whether the affected witnesses or paired independent keepers should
       present this new inspection; preserve its specific result for the next mechanism.
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-extension-2
@@ -1600,6 +1652,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-conclusion
@@ -1612,6 +1665,7 @@ MonoBehaviour:
       rope keeper. The mechanism, witness, contradiction and ongoing protection are
       all recorded; choose who will carry that work after your party leaves.
     QuestId: zephyr-heights-act-anchor-rights
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-extension-3
@@ -1636,56 +1690,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 106
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-trial-a-camp
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-trial-a-camp
     Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-act-anchor-rights-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-trial-b-camp
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-anchor-rights-trial-b-camp
     Title: 'Act I: The Pilgrims'' Anchor Court: Trial Shelter'
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-anchor-rights-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-act-anchor-rights-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-witness
@@ -1697,6 +1750,7 @@ MonoBehaviour:
       flags strain sideways. The bellwright's record uses a tower vane that was locked
       for a festival, not the lower garden's working vane.
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-2
@@ -1714,6 +1768,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 255
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-record
@@ -1725,6 +1780,7 @@ MonoBehaviour:
       is cleared. A fixed festival vane must be labeled display-only, and silence
       means inspect the readings rather than wait for a real storm to end.
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-witness
@@ -1742,6 +1798,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-approach
@@ -1758,6 +1815,7 @@ MonoBehaviour:
       can establish what happened. Choose whom to work beside first; their evidence
       determines the assistance you can later use.'
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-record
@@ -1781,6 +1839,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 325
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-mechanism
@@ -1796,6 +1855,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-approach
@@ -1834,6 +1894,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-dispute
@@ -1849,6 +1910,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-mechanism
@@ -1889,6 +1951,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 395
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-action
@@ -1906,6 +1969,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-dispute
@@ -1934,6 +1998,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 430
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-balance
@@ -1949,6 +2014,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-action
@@ -1987,6 +2053,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 465
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-extension-1
@@ -1999,6 +2066,7 @@ MonoBehaviour:
       every warning is perfect. This independent margin changes how the act's first
       conclusion must be preserved; inspect it before the final hearing.
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-balance
@@ -2016,6 +2084,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 245
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-extension-2
@@ -2032,6 +2101,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-extension-1
@@ -2069,6 +2139,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-extension-3
@@ -2082,6 +2153,7 @@ MonoBehaviour:
       independent keepers should present this new inspection; preserve its specific
       result for the next mechanism.
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-extension-2
@@ -2105,6 +2177,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-conclusion
@@ -2118,6 +2191,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: zephyr-heights-act-weather-record
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-extension-3
@@ -2142,56 +2216,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 106
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-trial-a-camp
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-trial-a-camp
     Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-act-weather-record-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-trial-b-camp
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-weather-record-trial-b-camp
     Title: 'Act II: The Bellwright''s False Calm: Trial Shelter'
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-weather-record-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-act-weather-record-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-witness
@@ -2203,6 +2276,7 @@ MonoBehaviour:
       cannot reach the bell stair. An unused ramp is folded behind a planter bearing
       the founders' open-door mark.
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-main-3
@@ -2219,6 +2293,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 255
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-record
@@ -2230,6 +2305,7 @@ MonoBehaviour:
       an upper bell threshold. The planter is a movable counterweight; locking it
       in place removes the entrance without changing the welcoming sign.
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-witness
@@ -2247,6 +2323,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-approach
@@ -2263,6 +2340,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-record
@@ -2286,6 +2364,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 325
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-mechanism
@@ -2301,6 +2380,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-approach
@@ -2339,6 +2419,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-dispute
@@ -2354,6 +2435,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-mechanism
@@ -2394,6 +2476,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 395
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-action
@@ -2411,6 +2494,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-dispute
@@ -2439,6 +2523,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 430
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-balance
@@ -2454,6 +2539,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-action
@@ -2492,6 +2578,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 465
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-extension-1
@@ -2504,6 +2591,7 @@ MonoBehaviour:
       garden, not a favor added afterward. This independent margin changes how the
       act's first conclusion must be preserved; inspect it before the final hearing.
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-balance
@@ -2521,6 +2609,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 245
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-extension-2
@@ -2537,6 +2626,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-extension-1
@@ -2575,6 +2665,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-extension-3
@@ -2588,6 +2679,7 @@ MonoBehaviour:
       keepers should present this new inspection; preserve its specific result for
       the next mechanism.
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-extension-2
@@ -2611,6 +2703,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-conclusion
@@ -2624,6 +2717,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: zephyr-heights-act-garden-access
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-extension-3
@@ -2648,63 +2742,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 106
     RewardExperience: 560
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-trial-a-camp
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-trial-a-camp
     Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-act-garden-access-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-trial-b-camp
     MapId: zephyr-heights
     NodeId: adv-zephyr-heights-act-garden-access-trial-b-camp
     Title: 'Act III: The Monastery''s Lower Door: Trial Shelter'
-    Speaker: Ilyan, Cloud Cartographer
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-zephyr-heights-act-garden-access-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-zephyr-heights-act-garden-access-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: zephyr-heights-promise
     MapId: zephyr-heights
     Title: The Wind Organ's Promise
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - zephyr-heights-main-1
     - zephyr-heights-act-anchor-rights-witness

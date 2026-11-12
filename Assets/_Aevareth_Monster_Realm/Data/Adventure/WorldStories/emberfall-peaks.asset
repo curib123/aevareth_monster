@@ -65,6 +65,7 @@ MonoBehaviour:
       flue and a narrow crown chimney. The oldest soot lies at the shelter, showing
       that the mountain once warmed its people before its monuments.'
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -79,6 +80,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-main-2
@@ -90,6 +92,7 @@ MonoBehaviour:
       Choose a safe route to warm one first; their residents will then help carry
       warmth to the other.
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-1
@@ -113,6 +116,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-main-3
@@ -128,6 +132,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-2
@@ -165,6 +170,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 520
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-route-a
@@ -176,6 +182,7 @@ MonoBehaviour:
       the basalt gate without drawing heat from living roots. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-emberfall-peaks-main-2-route-a
@@ -190,6 +197,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-route-b
@@ -201,6 +209,7 @@ MonoBehaviour:
       can cross the basalt gate without burning the refuge bridge. Investigate the
       route's evidence here before returning to resolve the shared mechanism.
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-emberfall-peaks-main-2-route-b
@@ -215,6 +224,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-main-4
@@ -226,6 +236,7 @@ MonoBehaviour:
       cradle prepared by the people you warmed first and restore the second refuge
       before approaching the crown.
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-3
@@ -255,6 +266,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-main-5
@@ -270,6 +282,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: emberfall-peaks-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-4
@@ -307,6 +320,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 730
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-fire
       Count: 2
@@ -319,144 +333,138 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-camp-wild-canopy
     MapId: emberfall-peaks
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-camp-wild-ruins
     MapId: emberfall-peaks
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-camp-sentinel
     MapId: emberfall-peaks
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-camp-guardian
     MapId: emberfall-peaks
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-camp-sparring
     MapId: emberfall-peaks
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-kiln-crew-evidence
@@ -467,6 +475,7 @@ MonoBehaviour:
     Prompt: Three sets of kiln boots stop at a vent marked with a shelter sign. The
       dangerous vent is marked by scorched feathers, not footprints.
     QuestId: emberfall-peaks-kiln-crew
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -481,6 +490,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-kiln-crew-mechanism
@@ -495,6 +505,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: emberfall-peaks-kiln-crew
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-kiln-crew-evidence
@@ -531,6 +542,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-kiln-crew-resolution
@@ -549,6 +561,7 @@ MonoBehaviour:
       Signal through the shared
       flue and guide the crew out above; the flue receives a rescue bell.'
     QuestId: emberfall-peaks-kiln-crew
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-kiln-crew-mechanism
@@ -573,6 +586,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 65
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -585,6 +599,7 @@ MonoBehaviour:
     Prompt: Two hearthkeepers accuse one another of stealing heat. A soot line joins
       both furnaces to a cracked common chimney.
     QuestId: emberfall-peaks-shared-furnace
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -599,6 +614,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-shared-furnace-mechanism
@@ -613,6 +629,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: emberfall-peaks-shared-furnace
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-shared-furnace-evidence
@@ -649,6 +666,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-shared-furnace-resolution
@@ -667,6 +685,7 @@ MonoBehaviour:
       Give each hearth its
       own safe outlet while keeping a shared emergency flue.'
     QuestId: emberfall-peaks-shared-furnace
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-shared-furnace-mechanism
@@ -691,6 +710,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 65
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -703,6 +723,7 @@ MonoBehaviour:
     Prompt: An ashflower pot is cool outside but warm within. Its maker's note warns
       against glazing the breathing holes shut.
     QuestId: emberfall-peaks-ash-relic
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -717,6 +738,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 200
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-ash-relic-mechanism
@@ -730,6 +752,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: emberfall-peaks-ash-relic
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-ash-relic-evidence
@@ -766,6 +789,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-ash-relic-resolution
@@ -784,6 +808,7 @@ MonoBehaviour:
       Donate
       the relic to the kiln refuge; a copied design lets the nursery make its own.'
     QuestId: emberfall-peaks-ash-relic
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-ash-relic-mechanism
@@ -808,6 +833,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 65
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -821,6 +847,7 @@ MonoBehaviour:
       of A Hearth for Every Refuge. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
     QuestId: emberfall-peaks-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -857,6 +884,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 430
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: emberfall-peaks-legendary-invitation
@@ -872,6 +900,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: emberfall-peaks-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -910,6 +939,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: emberfall-peaks-legendary-resolution
@@ -921,6 +951,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: emberfall-peaks-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -937,6 +968,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 620
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -945,125 +977,120 @@ MonoBehaviour:
     MapId: emberfall-peaks
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: emberfall-peaks-elite-camp
     MapId: emberfall-peaks
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: emberfall-peaks-legendary-camp
     MapId: emberfall-peaks
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-03-camp
     MapId: emberfall-peaks
     NodeId: adv-concord-tower-03-camp
     Title: Tower 3 Rest Landing
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-03-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-13-camp
     MapId: emberfall-peaks
     NodeId: adv-concord-tower-13-camp
     Title: Tower 13 Rest Landing
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-13-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: emberfall-peaks-act-mine-breath-witness
@@ -1075,6 +1102,7 @@ MonoBehaviour:
       A foreman's chalk mark labels the sealed upper vent as lost heat, while an
       older safety mark labels it shared air.
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-1
@@ -1091,6 +1119,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 210
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-record
@@ -1102,6 +1131,7 @@ MonoBehaviour:
       exhaust. The kiln may add heat only after that rising path is established,
       and every refuge needs an independent exit.
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-witness
@@ -1118,6 +1148,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-approach
@@ -1134,6 +1165,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-record
@@ -1158,6 +1190,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 270
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-mechanism
@@ -1173,6 +1206,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-approach
@@ -1211,6 +1245,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-dispute
@@ -1226,6 +1261,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
@@ -1266,6 +1302,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 330
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-action
@@ -1282,6 +1319,7 @@ MonoBehaviour:
       older shared-air design. Use the assistance established on your chosen investigation
       route; an unrelated title or a stronger companion cannot replace that evidence.'
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-dispute
@@ -1310,6 +1348,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-balance
@@ -1325,6 +1364,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-action
@@ -1363,6 +1403,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-extension-1
@@ -1375,6 +1416,7 @@ MonoBehaviour:
       danger again. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-balance
@@ -1392,6 +1434,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 210
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-extension-2
@@ -1408,6 +1451,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-extension-1
@@ -1445,6 +1489,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 260
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-conclusion
@@ -1457,6 +1502,7 @@ MonoBehaviour:
       and kiln keepers. The mechanism, witness, contradiction and ongoing protection
       are all recorded; choose who will carry that work after your party leaves.
     QuestId: emberfall-peaks-act-mine-breath
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-extension-2
@@ -1481,56 +1527,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 94
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-trial-a-camp
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-mine-breath-trial-a-camp
     Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-mine-breath-trial-b-camp
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-mine-breath-trial-b-camp
     Title: 'Act I: The Mine That Must Breathe: Trial Shelter'
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-mine-breath-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-mine-breath-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-witness
@@ -1542,6 +1587,7 @@ MonoBehaviour:
       the bridge rope around it. A tender finds that a ceremonial metal band was
       added over the old clay's breathing cuts.
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-2
@@ -1558,6 +1604,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 210
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-record
@@ -1569,6 +1616,7 @@ MonoBehaviour:
       frame. Air must cross the cuts while the living coal sits above, never directly
       against, the rope supports.
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-witness
@@ -1585,6 +1633,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-approach
@@ -1601,6 +1650,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-record
@@ -1624,6 +1674,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 270
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-mechanism
@@ -1639,6 +1690,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-approach
@@ -1677,6 +1729,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-dispute
@@ -1692,6 +1745,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
@@ -1732,6 +1786,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 330
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-action
@@ -1749,6 +1804,7 @@ MonoBehaviour:
       your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-dispute
@@ -1777,6 +1833,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-balance
@@ -1792,6 +1849,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-action
@@ -1830,6 +1888,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-extension-1
@@ -1842,6 +1901,7 @@ MonoBehaviour:
       This independent margin changes how the act's first conclusion must be preserved;
       inspect it before the final hearing.
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
@@ -1859,6 +1919,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 210
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-extension-2
@@ -1875,6 +1936,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-1
@@ -1913,6 +1975,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 260
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-conclusion
@@ -1925,6 +1988,7 @@ MonoBehaviour:
       workshop. The mechanism, witness, contradiction and ongoing protection are
       all recorded; choose who will carry that work after your party leaves.
     QuestId: emberfall-peaks-act-nursery-cradle
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-2
@@ -1949,56 +2013,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 94
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-trial-a-camp
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     Title: 'Act II: The Ashflower Cradle: Trial Shelter'
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-nursery-cradle-trial-b-camp
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     Title: 'Act II: The Ashflower Cradle: Trial Shelter'
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-nursery-cradle-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-witness
@@ -2010,6 +2073,7 @@ MonoBehaviour:
       draft. Old soot marks join both to a flue whose shared damper has been hidden
       behind a crown crest.
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-main-3
@@ -2026,6 +2090,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 210
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-record
@@ -2037,6 +2102,7 @@ MonoBehaviour:
       kiln feed with a single arrow. It warns that narrowing the paired channel can
       make a stronger private flame while starving every shelter below.
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-witness
@@ -2054,6 +2120,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-approach
@@ -2070,6 +2137,7 @@ MonoBehaviour:
       whom to work beside first; their evidence determines the assistance you can
       later use.'
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-record
@@ -2094,6 +2162,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 270
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-mechanism
@@ -2109,6 +2178,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-approach
@@ -2147,6 +2217,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-dispute
@@ -2162,6 +2233,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-mechanism
@@ -2202,6 +2274,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 330
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-action
@@ -2219,6 +2292,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-dispute
@@ -2248,6 +2322,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 360
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-balance
@@ -2263,6 +2338,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-action
@@ -2301,6 +2377,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-extension-1
@@ -2313,6 +2390,7 @@ MonoBehaviour:
       into the channel. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-balance
@@ -2330,6 +2408,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 210
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-extension-2
@@ -2346,6 +2425,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-extension-1
@@ -2383,6 +2463,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 260
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-conclusion
@@ -2395,6 +2476,7 @@ MonoBehaviour:
       beside the old plan. The mechanism, witness, contradiction and ongoing protection
       are all recorded; choose who will carry that work after your party leaves.
     QuestId: emberfall-peaks-act-public-flue
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-extension-2
@@ -2419,63 +2501,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 94
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-trial-a-camp
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-public-flue-trial-a-camp
     Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: emberfall-peaks-act-public-flue-trial-b-camp
     MapId: emberfall-peaks
     NodeId: adv-emberfall-peaks-act-public-flue-trial-b-camp
     Title: 'Act III: The Caldera''s Public Flue: Trial Shelter'
-    Speaker: Doran, Caldera Surveyor
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-emberfall-peaks-act-public-flue-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-emberfall-peaks-act-public-flue-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: emberfall-peaks-promise
     MapId: emberfall-peaks
     Title: A Hearth for Every Refuge
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - emberfall-peaks-main-1
     - emberfall-peaks-act-mine-breath-witness

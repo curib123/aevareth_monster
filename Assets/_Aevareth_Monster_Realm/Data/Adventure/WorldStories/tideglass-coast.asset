@@ -62,6 +62,7 @@ MonoBehaviour:
       a closed shell with the wreck and a star with the beacon. Mira points out that
       these are valve positions, not a schedule tied to the real moon.
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -75,6 +76,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 260
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-2
@@ -86,6 +88,7 @@ MonoBehaviour:
       the broken causeway. Choose whose route to investigate first; neither route
       requires waiting for a tide.
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-1
@@ -109,6 +112,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 310
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-3
@@ -124,6 +128,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-2
@@ -161,6 +166,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-route-a
@@ -172,6 +178,7 @@ MonoBehaviour:
       water without flooding the pearl chamber. Investigate the route's evidence
       here before returning to resolve the shared mechanism.
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-tideglass-coast-main-2-route-a
@@ -186,6 +193,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 335
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-route-b
@@ -197,6 +205,7 @@ MonoBehaviour:
       the pearl chamber through a safe upper channel. Investigate the route's evidence
       here before returning to resolve the shared mechanism.
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-tideglass-coast-main-2-route-b
@@ -211,6 +220,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 335
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-4
@@ -221,6 +231,7 @@ MonoBehaviour:
     Prompt: The pearl chamber still holds pressure. Use the pressure chart or the
       emergency bypass from your chosen route to release it safely.
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-3
@@ -250,6 +261,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-5
@@ -265,6 +277,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-4
@@ -301,6 +314,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-water
       Count: 2
@@ -313,168 +327,161 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: trail-wild-meadow-path-brook-1
     Title: Shelter before wild meadow
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-wild-canopy
     MapId: tideglass-coast
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-wild-ruins
     MapId: tideglass-coast
     NodeId: trail-wild-ruins-lorekeeper-1
     Title: Shelter before wild ruins
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-sentinel
     MapId: tideglass-coast
     NodeId: trail-sentinel-path-rise-1
     Title: Shelter before sentinel
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-guardian
     MapId: tideglass-coast
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-sparring
     MapId: tideglass-coast
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-rival
     MapId: tideglass-coast
     NodeId: adv-camp-rival
     Title: Shelter before rival
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-camp-rival-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-diver-salvage-evidence
@@ -485,6 +492,7 @@ MonoBehaviour:
     Prompt: A wreck bell carries a family seal on its rim and a harbor rescue mark
       inside. Its salvage record lists the diver as finder, not owner.
     QuestId: tideglass-coast-diver-salvage
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -499,6 +507,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 150
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-diver-salvage-mechanism
@@ -513,6 +522,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-diver-salvage
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-diver-salvage-evidence
@@ -549,6 +559,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 215
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-diver-salvage-resolution
@@ -567,6 +578,7 @@ MonoBehaviour:
       Place the bell at the
       public rescue pier with the family''s name and consent recorded.'
     QuestId: tideglass-coast-diver-salvage
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-diver-salvage-mechanism
@@ -591,6 +603,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 55
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -603,6 +616,7 @@ MonoBehaviour:
     Prompt: The lighthouse log says the cracked lens still focuses toward the forest,
       while a polished replacement points out to an empty horizon.
     QuestId: tideglass-coast-lens-keeper
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -617,6 +631,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 150
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-lens-keeper-mechanism
@@ -631,6 +646,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: tideglass-coast-lens-keeper
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-lens-keeper-evidence
@@ -667,6 +683,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 215
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-lens-keeper-resolution
@@ -686,6 +703,7 @@ MonoBehaviour:
       new lens to the recorded alignment; the old lens is preserved in the harbor
       archive.'
     QuestId: tideglass-coast-lens-keeper
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-lens-keeper-mechanism
@@ -710,6 +728,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 55
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -722,6 +741,7 @@ MonoBehaviour:
     Prompt: A stranded convoy's chart shows ribbonweed bending inland and foam circling
       the exposed rocks. The sheltered channel runs beside the ribbonweed.
     QuestId: tideglass-coast-convoy-current
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -736,6 +756,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 150
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-convoy-current-mechanism
@@ -750,6 +771,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-convoy-current
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-convoy-current-evidence
@@ -786,6 +808,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 215
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-convoy-current-resolution
@@ -804,6 +827,7 @@ MonoBehaviour:
       Give the pilot the chart
       and organize shore signals; the convoy records a repeatable safe route.'
     QuestId: tideglass-coast-convoy-current
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-convoy-current-mechanism
@@ -828,6 +852,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 55
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -841,6 +866,7 @@ MonoBehaviour:
       of The Harbor That Remembers. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
     QuestId: tideglass-coast-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -877,6 +903,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-legendary-invitation
@@ -892,6 +919,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -930,6 +958,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-legendary-resolution
@@ -941,6 +970,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: tideglass-coast-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -957,6 +987,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 510
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -965,125 +996,120 @@ MonoBehaviour:
     MapId: tideglass-coast
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-elite-camp
     MapId: tideglass-coast
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-legendary-camp
     MapId: tideglass-coast
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-02-camp
     MapId: tideglass-coast
     NodeId: adv-concord-tower-02-camp
     Title: Tower 2 Rest Landing
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-02-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-12-camp
     MapId: tideglass-coast
     NodeId: adv-concord-tower-12-camp
     Title: Tower 12 Rest Landing
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-12-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-act-harbor-ledger-witness
@@ -1095,6 +1121,7 @@ MonoBehaviour:
       every crate delivered, while the rescue keeper's ledger records the same crates
       waiting behind a locked customs door.
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-1
@@ -1112,6 +1139,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 165
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-record
@@ -1123,6 +1151,7 @@ MonoBehaviour:
       square for taxable cargo. A rescue crate bears the ring even when it travels
       on the same cart as ordinary goods.
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-witness
@@ -1139,6 +1168,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 190
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-approach
@@ -1155,6 +1185,7 @@ MonoBehaviour:
       establish what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-record
@@ -1179,6 +1210,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 215
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-mechanism
@@ -1194,6 +1226,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-approach
@@ -1232,6 +1265,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-dispute
@@ -1247,6 +1281,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
@@ -1287,6 +1322,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 265
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-action
@@ -1304,6 +1340,7 @@ MonoBehaviour:
       chosen investigation route; an unrelated title or a stronger companion cannot
       replace that evidence.'
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-dispute
@@ -1332,6 +1369,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-balance
@@ -1347,6 +1385,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-action
@@ -1385,6 +1424,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-extension-1
@@ -1397,6 +1437,7 @@ MonoBehaviour:
       This independent margin changes how the act's first conclusion must be preserved;
       inspect it before the final hearing.
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-balance
@@ -1414,6 +1455,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 175
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-conclusion
@@ -1426,6 +1468,7 @@ MonoBehaviour:
       shared appeal. The mechanism, witness, contradiction and ongoing protection
       are all recorded; choose who will carry that work after your party leaves.
     QuestId: tideglass-coast-act-harbor-ledger
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-extension-1
@@ -1450,56 +1493,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 82
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-trial-a-camp
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-harbor-ledger-trial-a-camp
     Title: 'Act I: The Harbor''s Two Ledgers: Trial Shelter'
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-trial-b-camp
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-harbor-ledger-trial-b-camp
     Title: 'Act I: The Harbor''s Two Ledgers: Trial Shelter'
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-harbor-ledger-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-harbor-ledger-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-witness
@@ -1511,6 +1553,7 @@ MonoBehaviour:
       points out that its air chambers were built to breathe through two vents, and
       one vent is now hidden under a decorative shell.
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-2
@@ -1528,6 +1571,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 165
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-record
@@ -1539,6 +1583,7 @@ MonoBehaviour:
       drain with a filled dot. Opening the hollow-circle vent before the dotted drain
       releases trapped air without pulling water onto the stair.
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-witness
@@ -1555,6 +1600,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 190
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-approach
@@ -1571,6 +1617,7 @@ MonoBehaviour:
       establish what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-record
@@ -1594,6 +1641,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 215
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-mechanism
@@ -1609,6 +1657,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-approach
@@ -1647,6 +1696,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-dispute
@@ -1662,6 +1712,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-mechanism
@@ -1702,6 +1753,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 265
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-action
@@ -1719,6 +1771,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-dispute
@@ -1747,6 +1800,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-balance
@@ -1762,6 +1816,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-action
@@ -1800,6 +1855,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-extension-1
@@ -1812,6 +1868,7 @@ MonoBehaviour:
       This independent margin changes how the act's first conclusion must be preserved;
       inspect it before the final hearing.
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-balance
@@ -1829,6 +1886,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 175
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-conclusion
@@ -1841,6 +1899,7 @@ MonoBehaviour:
       The mechanism, witness, contradiction and ongoing protection are all recorded;
       choose who will carry that work after your party leaves.
     QuestId: tideglass-coast-act-reef-air
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-extension-1
@@ -1865,56 +1924,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 82
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-trial-a-camp
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-reef-air-trial-a-camp
     Title: 'Act II: The Reef''s Breathing Stair: Trial Shelter'
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-trial-b-camp
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-reef-air-trial-b-camp
     Title: 'Act II: The Reef''s Breathing Stair: Trial Shelter'
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-reef-air-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-reef-air-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-witness
@@ -1926,6 +1984,7 @@ MonoBehaviour:
       hold you find a signal slate asking the harbor to keep its rescue light low,
       where the fog could not hide it.
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-main-3
@@ -1942,6 +2001,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 165
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-record
@@ -1953,6 +2013,7 @@ MonoBehaviour:
       lamp. Its final intact instruction says to answer a rescue call with the low
       lamp and leave the return channel clear.
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-witness
@@ -1969,6 +2030,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 190
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-approach
@@ -1985,6 +2047,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-record
@@ -2008,6 +2071,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 215
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-mechanism
@@ -2023,6 +2087,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-approach
@@ -2061,6 +2126,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 240
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-dispute
@@ -2076,6 +2142,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
@@ -2116,6 +2183,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 265
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-action
@@ -2132,6 +2200,7 @@ MonoBehaviour:
       Use the assistance established on your chosen investigation route; an unrelated
       title or a stronger companion cannot replace that evidence.'
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-dispute
@@ -2160,6 +2229,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 290
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-balance
@@ -2175,6 +2245,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-action
@@ -2213,6 +2284,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-extension-1
@@ -2225,6 +2297,7 @@ MonoBehaviour:
       rescue evidence. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-balance
@@ -2242,6 +2315,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 175
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-conclusion
@@ -2255,6 +2329,7 @@ MonoBehaviour:
       and ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: tideglass-coast-act-wreck-voices
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-extension-1
@@ -2279,63 +2354,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 82
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-trial-a-camp
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-wreck-voices-trial-a-camp
     Title: 'Act III: The Wreck''s Unheard Crew: Trial Shelter'
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-trial-b-camp
     MapId: tideglass-coast
     NodeId: adv-tideglass-coast-act-wreck-voices-trial-b-camp
     Title: 'Act III: The Wreck''s Unheard Crew: Trial Shelter'
-    Speaker: Oren, Tide Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-tideglass-coast-act-wreck-voices-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-tideglass-coast-act-wreck-voices-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: tideglass-coast-promise
     MapId: tideglass-coast
     Title: The Harbor That Remembers
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - tideglass-coast-main-1
     - tideglass-coast-act-harbor-ledger-witness

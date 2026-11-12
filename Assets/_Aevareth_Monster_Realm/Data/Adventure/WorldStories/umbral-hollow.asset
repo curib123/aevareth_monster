@@ -80,6 +80,7 @@ MonoBehaviour:
       keep its place. Nyra finds a later register that lists only titles. The missing
       names were erased by the register, not taken by the darkness itself.'
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -94,6 +95,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 740
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-2
@@ -105,6 +107,7 @@ MonoBehaviour:
       Choose whose testimony to recover first; each remembers a different part of
       the erased register.
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-1
@@ -129,6 +132,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 850
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-3
@@ -143,6 +147,7 @@ MonoBehaviour:
       A wrong arrangement is
       safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-2
@@ -180,6 +185,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1070
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-route-a
@@ -192,6 +198,7 @@ MonoBehaviour:
       Investigate the route's evidence here before returning to resolve the shared
       mechanism.
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-umbral-hollow-main-2-route-a
@@ -207,6 +214,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 845
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-route-b
@@ -218,6 +226,7 @@ MonoBehaviour:
       It can restore names that the official register hid. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-umbral-hollow-main-2-route-b
@@ -232,6 +241,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 845
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-4
@@ -242,6 +252,7 @@ MonoBehaviour:
     Prompt: At the obsidian register, use the choir's refrain or civilian name-roll
       to restore the lost names. The watch must remember people, not demand obedience.
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-3
@@ -271,6 +282,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1190
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-5
@@ -286,6 +298,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-4
@@ -323,6 +336,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1430
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-dark
       Count: 2
@@ -335,144 +349,138 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-wild-canopy
     MapId: umbral-hollow
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-wild-ruins
     MapId: umbral-hollow
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-sentinel
     MapId: umbral-hollow
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-guardian
     MapId: umbral-hollow
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-sparring
     MapId: umbral-hollow
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-watchkeepers-name-evidence
@@ -483,6 +491,7 @@ MonoBehaviour:
     Prompt: A rank ledger calls its keeper only Ninth Watch. A child's drawing on
       the reverse thanks someone named Amren for keeping a lantern lit.
     QuestId: umbral-hollow-watchkeepers-name
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -497,6 +506,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-watchkeepers-name-mechanism
@@ -511,6 +521,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: umbral-hollow-watchkeepers-name
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-watchkeepers-name-evidence
@@ -546,6 +557,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-watchkeepers-name-resolution
@@ -564,6 +576,7 @@ MonoBehaviour:
       Return the drawing
       to Amren''s memorial and preserve a copy in the watch ledger.'
     QuestId: umbral-hollow-watchkeepers-name
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-watchkeepers-name-mechanism
@@ -588,6 +601,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 115
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -600,6 +614,7 @@ MonoBehaviour:
     Prompt: Villagers fear scratches near their door. Lantern soot reveals the same
       marks beside a repaired latch, while their missing food remains untouched.
     QuestId: umbral-hollow-village-fear
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -614,6 +629,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-village-fear-mechanism
@@ -628,6 +644,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: umbral-hollow-village-fear
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-village-fear-evidence
@@ -664,6 +681,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-village-fear-resolution
@@ -682,6 +700,7 @@ MonoBehaviour:
       Leave a named welcome
       lantern and a thank-you at the threshold while giving the visitor space.'
     QuestId: umbral-hollow-village-fear
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-village-fear-mechanism
@@ -706,6 +725,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 115
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -718,6 +738,7 @@ MonoBehaviour:
     Prompt: A choir score has three notes followed by an empty measure. A marginal
       instruction says the silence lets another voice answer.
     QuestId: umbral-hollow-lost-choir
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -732,6 +753,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-lost-choir-mechanism
@@ -745,6 +767,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-lost-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-lost-choir-evidence
@@ -781,6 +804,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-lost-choir-resolution
@@ -799,6 +823,7 @@ MonoBehaviour:
       Restore the score in
       the cathedral and invite travelers to add their own answers.'
     QuestId: umbral-hollow-lost-choir
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-lost-choir-mechanism
@@ -823,6 +848,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 115
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -835,6 +861,7 @@ MonoBehaviour:
     Prompt: A floor plan marks a refuge door behind a movable reliquary. Its counterweight
       is drawn open, while a chain beside it locks the emergency exit.
     QuestId: umbral-hollow-buried-refuge
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -849,6 +876,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-buried-refuge-mechanism
@@ -863,6 +891,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: umbral-hollow-buried-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-buried-refuge-evidence
@@ -899,6 +928,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-buried-refuge-resolution
@@ -917,6 +947,7 @@ MonoBehaviour:
       Keep it as
       an emergency shelter and move its memorials where the village can tend them.'
     QuestId: umbral-hollow-buried-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-buried-refuge-mechanism
@@ -941,6 +972,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 115
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -953,6 +985,7 @@ MonoBehaviour:
     Prompt: A lantern relic holds one nameplate at a time. Its inscription says a
       new arrival's name may be welcomed without scraping the old name away.
     QuestId: umbral-hollow-patient-relic
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -967,6 +1000,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-patient-relic-mechanism
@@ -980,6 +1014,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-patient-relic
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-patient-relic-evidence
@@ -1016,6 +1051,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-patient-relic-resolution
@@ -1034,6 +1070,7 @@ MonoBehaviour:
       Return the original lantern
       to its family and begin a public linked memorial beside it.'
     QuestId: umbral-hollow-patient-relic
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-patient-relic-mechanism
@@ -1058,6 +1095,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 115
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1070,6 +1108,7 @@ MonoBehaviour:
     Prompt: Two copies of the same watch list differ only in civilian names. A clerk's
       note orders those names removed to make the watch appear self-sufficient.
     QuestId: umbral-hollow-false-register
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -1084,6 +1123,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-false-register-mechanism
@@ -1097,6 +1137,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-false-register
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-false-register-evidence
@@ -1133,6 +1174,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 605
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-false-register-resolution
@@ -1151,6 +1193,7 @@ MonoBehaviour:
       Place both copies in a public
       hearing and let descendants record the names in a new shared register.'
     QuestId: umbral-hollow-false-register
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-false-register-mechanism
@@ -1173,6 +1216,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 115
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1186,6 +1230,7 @@ MonoBehaviour:
       of Names for the Patient Watch. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
     QuestId: umbral-hollow-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1222,6 +1267,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 880
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-legendary-invitation
@@ -1237,6 +1283,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1275,6 +1322,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1000
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-legendary-resolution
@@ -1286,6 +1334,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: umbral-hollow-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1302,6 +1351,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 1170
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1310,125 +1360,120 @@ MonoBehaviour:
     MapId: umbral-hollow
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-elite-camp
     MapId: umbral-hollow
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-legendary-camp
     MapId: umbral-hollow
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-08-camp
     MapId: umbral-hollow
     NodeId: adv-concord-tower-08-camp
     Title: Tower 8 Rest Landing
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-08-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-18-camp
     MapId: umbral-hollow
     NodeId: adv-concord-tower-18-camp
     Title: Tower 18 Rest Landing
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-18-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-act-civilian-names-witness
@@ -1440,6 +1485,7 @@ MonoBehaviour:
       the people who supplied its refuge. A civilian copy preserves those names beside
       the same dates and duties.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-1
@@ -1456,6 +1502,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-record
@@ -1467,6 +1514,7 @@ MonoBehaviour:
       for an unverified entry. Rank is written beneath the name, never in place of
       it, and corrections must keep the earlier mark visible.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-witness
@@ -1483,6 +1531,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-approach
@@ -1499,6 +1548,7 @@ MonoBehaviour:
       Choose whom to work beside first; their evidence determines the assistance
       you can later use.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-record
@@ -1522,6 +1572,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 545
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-mechanism
@@ -1537,6 +1588,7 @@ MonoBehaviour:
       A wrong arrangement is
       safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-approach
@@ -1575,6 +1627,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-dispute
@@ -1590,6 +1643,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-mechanism
@@ -1630,6 +1684,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 655
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-action
@@ -1646,6 +1701,7 @@ MonoBehaviour:
       a copying rule. Use the assistance established on your chosen investigation
       route; an unrelated title or a stronger companion cannot replace that evidence.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-dispute
@@ -1674,6 +1730,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 710
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-balance
@@ -1689,6 +1746,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-action
@@ -1727,6 +1785,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 765
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-1
@@ -1739,6 +1798,7 @@ MonoBehaviour:
       not permission to invent it. This independent margin changes how the act's
       first conclusion must be preserved; inspect it before the final hearing.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-balance
@@ -1756,6 +1816,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 385
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-2
@@ -1772,6 +1833,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-1
@@ -1810,6 +1872,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-3
@@ -1823,6 +1886,7 @@ MonoBehaviour:
       should present this new inspection; preserve its specific result for the next
       mechanism.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-2
@@ -1846,6 +1910,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-4
@@ -1860,6 +1925,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-3
@@ -1898,6 +1964,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 515
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-5
@@ -1912,6 +1979,7 @@ MonoBehaviour:
       or a clearly marked alternate refuge, preserving the inspection result for
       the next test.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-4
@@ -1935,6 +2003,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-6
@@ -1949,6 +2018,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-5
@@ -1987,6 +2057,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 535
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-7
@@ -2001,6 +2072,7 @@ MonoBehaviour:
       an annotated original and keep the new inspection result available for independent
       review.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-6
@@ -2024,6 +2096,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-conclusion
@@ -2037,6 +2110,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: umbral-hollow-act-civilian-names
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-extension-7
@@ -2061,56 +2135,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 154
     RewardExperience: 880
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-trial-a-camp
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-trial-a-camp
     Title: 'Act I: The Civilian Register: Trial Shelter'
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-trial-b-camp
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-civilian-names-trial-b-camp
     Title: 'Act I: The Civilian Register: Trial Shelter'
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-civilian-names-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-civilian-names-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-witness
@@ -2122,6 +2195,7 @@ MonoBehaviour:
       in the lower hall. An older score leaves its last measure empty and labels
       it for the answer beyond the singers' circle.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-2
@@ -2138,6 +2212,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-record
@@ -2149,6 +2224,7 @@ MonoBehaviour:
       hall carries quiet voices through a hollow beam, which must remain open before
       the singers resume the refrain.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-witness
@@ -2165,6 +2241,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-approach
@@ -2181,6 +2258,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-record
@@ -2204,6 +2282,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 545
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-mechanism
@@ -2219,6 +2298,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-approach
@@ -2257,6 +2337,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-dispute
@@ -2272,6 +2353,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-mechanism
@@ -2312,6 +2394,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 655
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-action
@@ -2329,6 +2412,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-dispute
@@ -2357,6 +2441,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 710
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-balance
@@ -2372,6 +2457,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-action
@@ -2410,6 +2496,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 765
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-1
@@ -2422,6 +2509,7 @@ MonoBehaviour:
       would exclude. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-balance
@@ -2439,6 +2527,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 385
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-2
@@ -2455,6 +2544,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-1
@@ -2493,6 +2583,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-3
@@ -2506,6 +2597,7 @@ MonoBehaviour:
       or paired independent keepers should present this new inspection; preserve
       its specific result for the next mechanism.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-2
@@ -2529,6 +2621,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-4
@@ -2543,6 +2636,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-3
@@ -2581,6 +2675,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 515
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-5
@@ -2594,6 +2689,7 @@ MonoBehaviour:
       is corrected. Choose a temporary supervised arrangement or a clearly marked
       alternate refuge, preserving the inspection result for the next test.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-4
@@ -2617,6 +2713,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-6
@@ -2631,6 +2728,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-5
@@ -2669,6 +2767,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 535
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-7
@@ -2682,6 +2781,7 @@ MonoBehaviour:
       the earlier disagreement. Choose a paired account or an annotated original
       and keep the new inspection result available for independent review.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-6
@@ -2705,6 +2805,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-conclusion
@@ -2718,6 +2819,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: umbral-hollow-act-answering-choir
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-extension-7
@@ -2742,56 +2844,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 154
     RewardExperience: 880
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-trial-a-camp
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-trial-a-camp
     Title: 'Act II: The Choir''s Unfinished Measure: Trial Shelter'
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-trial-b-camp
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-answering-choir-trial-b-camp
     Title: 'Act II: The Choir''s Unfinished Measure: Trial Shelter'
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-answering-choir-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-answering-choir-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-witness
@@ -2803,6 +2904,7 @@ MonoBehaviour:
       into the floor. Visitors are told the door was ceremonial, yet worn handrails
       lead from it toward an old public stair.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-main-3
@@ -2820,6 +2922,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-record
@@ -2831,6 +2934,7 @@ MonoBehaviour:
       exit lock with a closed fist. It requires the public stair and inside release
       to be verified before anyone enters the restored room.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-witness
@@ -2847,6 +2951,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-approach
@@ -2863,6 +2968,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-record
@@ -2886,6 +2992,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 545
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-mechanism
@@ -2901,6 +3008,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-approach
@@ -2939,6 +3047,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-dispute
@@ -2954,6 +3063,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-mechanism
@@ -2994,6 +3104,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 655
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-action
@@ -3011,6 +3122,7 @@ MonoBehaviour:
       your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-dispute
@@ -3039,6 +3151,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 710
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-balance
@@ -3054,6 +3167,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-action
@@ -3092,6 +3206,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 765
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-1
@@ -3104,6 +3219,7 @@ MonoBehaviour:
       practical refuge. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-balance
@@ -3121,6 +3237,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 385
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-2
@@ -3137,6 +3254,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-1
@@ -3175,6 +3293,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-3
@@ -3187,6 +3306,7 @@ MonoBehaviour:
       whether the affected witnesses or paired independent keepers should present
       this new inspection; preserve its specific result for the next mechanism.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-2
@@ -3210,6 +3330,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 450
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-4
@@ -3224,6 +3345,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-3
@@ -3262,6 +3384,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 515
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-5
@@ -3275,6 +3398,7 @@ MonoBehaviour:
       Choose a temporary supervised arrangement or a clearly marked alternate refuge,
       preserving the inspection result for the next test.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-4
@@ -3298,6 +3422,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-6
@@ -3312,6 +3437,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-5
@@ -3350,6 +3476,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 535
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-7
@@ -3364,6 +3491,7 @@ MonoBehaviour:
       paired account or an annotated original and keep the new inspection result
       available for independent review.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-6
@@ -3387,6 +3515,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-conclusion
@@ -3400,6 +3529,7 @@ MonoBehaviour:
       and ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: umbral-hollow-act-refuge-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-extension-7
@@ -3424,63 +3554,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 154
     RewardExperience: 880
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-trial-a-camp
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-trial-a-camp
     Title: 'Act III: The Door Behind the Crown: Trial Shelter'
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-trial-b-camp
     MapId: umbral-hollow
     NodeId: adv-umbral-hollow-act-refuge-exit-trial-b-camp
     Title: 'Act III: The Door Behind the Crown: Trial Shelter'
-    Speaker: Veyra, Hollow Chronicler
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-umbral-hollow-act-refuge-exit-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-umbral-hollow-act-refuge-exit-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: umbral-hollow-promise
     MapId: umbral-hollow
     Title: Names for the Patient Watch
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - umbral-hollow-main-1
     - umbral-hollow-act-civilian-names-witness

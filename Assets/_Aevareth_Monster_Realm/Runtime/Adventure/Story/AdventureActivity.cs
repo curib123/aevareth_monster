@@ -21,6 +21,8 @@ namespace Aevareth.Adventure
     [Serializable] public sealed class AdventureActivity
     {
         public string Id, MapId, NodeId, Title, Speaker, Prompt, QuestId;
+        /// <summary>Short instruction (4 to 10 words) shown as the one primary objective. Empty keeps the older wording.</summary>
+        public string Objective;
         public AdventureKind Kind;
         public string[] RequiredFlags = Array.Empty<string>();
         public AdventureChoice[] Choices = Array.Empty<AdventureChoice>();

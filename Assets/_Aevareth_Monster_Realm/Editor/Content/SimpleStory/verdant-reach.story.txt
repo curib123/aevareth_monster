@@ -1,0 +1,79 @@
+# Verdant Reach - The Fading Forest
+# Format: key | speaker | objective | prompt turns | response turns     (turns are separated by " // ")
+# A turn may start with "X> " to use another speaker alias. Only existing characters speak.
+world: verdant-reach
+title: The Fading Forest
+speaker L: Lira, Grove Keeper
+speaker N: Neri, Local Villager
+speaker R: Rowan, Traveling Scholar
+speaker P: The Practical Keeper
+speaker W: The Neighbor's Witness
+speaker S: The Shrine Sentinel
+speaker T: The Root Warden
+speaker A: Ari, Wandering Trainer
+speaker F: Finn, Trail Trainer
+speaker G: The Crown Guardian
+helper: Neri
+thing: the lookout lanterns
+
+# Meeting Lira and the first clue
+node.keeper | L | | Welcome back, {player}! The forest feels brighter with you here.
+node.keeper#failing-heart | L | | Hi, {player}! I'm Lira, the Grove Keeper. // The forest lanterns are fading, and the little monsters are scared. // Will you help me? Follow the lantern path to begin!
+node.keeper#open-the-root | L | | You found the Echo Pearl! Listen to its song. // It can wake the hidden root under the Hollow Heart. // Go meet the Root Warden. Be brave, {player}!
+node.keeper#lanterns-home | L | | The lanterns are singing again! // You gave every scared monster a home. // Go home and rest. You made so many friends!
+node.lorekeeper | L | | Long ago, the guardian promised to protect every creature here. // The Shrine Sentinel still keeps that promise. Take it with you, {player}!
+node.traveler | R | | Here is a tip: weaken a wild monster before you use a capture orb. // Monsters that belong to trainers already have homes, so never capture those!
+node.villager | N | | Hello, {player}! What a lovely day for a walk. Take your time!
+node.sparring | A | | Want a friendly match? Show me what your monster can do!
+node.rival | F | | I love training here. Want to practice together?
+node.sentinel | S | | You and your monster make a great team. // Show me your bond and the shrine will open!
+node.guardian | G | | You made it, {player}! Show me how strong your bond is!
+node.root-warden | T | | The Heart's light is for the whole forest. // Show me your bond is strong enough to carry it!
+node.hidden-root | L | | A living root-spark glows in your hands! // Mira can use it to light the sea beacon again.
+node.world-passage | L | | Follow the lantern road to Tideglass Coast. Good luck, {player}!
+
+main-1 | L | Check the flickering lantern | Look, {player}! This lantern is almost out. // The forest heart gives it light. I think the heart is tired. | Let's ask the lookouts. Someone may have seen something.
+main-2 | L | Choose which helpers to visit first | Two groups need help: the fern shelter and the willow bridge. // Who should we visit first? | Good pick! The other group will help us later.
+main-3 | L | Open the forest water channels | Three levers control the forest water. // The old signs say: water, then shelter, then crown. | Fern, nest, crown! The water flows and the forest sighs happily.
+main-4 | L | Finish the last gate with your helpers | The last gate is stuck on a living root. // Our new friends know how to lift it without hurting the root. | Lift together... there! Lira smiles. The forest loves teamwork.
+main-5 | L | Fill the three bowls at the Heart | The Heart has three bowls: river, nest and crown. // Which bowl gets water next? | The nest bowl! Safe homes come first. The Heart glows, and the guardian is ready for you.
+ra | L | Thank your first helpers again | Remember the fern helpers? They rescued a hurt monster. // Let's thank them! | They built a strong brace for the last gate.
+rb | L | Thank your first helpers again | Remember the bridge families? They made a safe crossing. // Let's thank them! | They lent us a winch to lift the last gate.
+
+# Act 1 - The lookout lanterns
+a1.witness | N | Meet Neri at the lookout | {player}! The two lookout lanterns will not agree. // One says the shelter is safe. The other says it is empty! | Hmm, someone is wrong. Let's look for a clue.
+a1.record | L | Read the old ranger slate | Look! A ranger slate. // A steady light means shelter. A covered light means danger. | Now we can read the lanterns!
+a1.approach | L | Choose who to help first | We can help the flooded bank or the quiet shelter first. // Which feels right to you, {player}? | Good choice. Let's go!
+a1.mechanism | N | Fix the lookout lanterns | The lantern covers are on the wrong sides! Can you swap them? | Click! The shelter lantern glows warm and steady again.
+a1.dispute | N | Ask Neri what went wrong | Some people blame a sneaky monster. // But that does not feel right to me. | Nobody is to blame. The two lookouts just never heard each other!
+a1.action | L | Ring the lookout bells | Let's ring both bells so both lookouts hear the warning. | Ding dong! They both answered. Great teamwork, {player}!
+a1.balance | N | Make the signals safe for everyone | Let's make sure the signals keep working for travelers. | Now anyone can read them. The little monsters feel safer already.
+a1.conclusion | L | Tell Lira the good news | The lookout lanterns shine again! // Where should we keep the ranger slate? | At the village shelter, where everyone can see it. One lantern fixed!
+
+# Act 2 - The muddy willow pond
+a2.witness | N | Visit the willow pond | The willow pond is full of mud! // The pond monsters cannot drink. | Poor little ones. Let's find where the mud comes from.
+a2.record | R | Study the bridge plan with Rowan | This bridge plan shows two water gates. // Open the top gate first and mud floods the pond. | Clean gate first, then the top one. Got it!
+a2.approach | L | Pick a helper to ask first | The pond families and the gardeners both want to help. // Who should we ask first? | Great! They will tell us what they know.
+a2.mechanism | R | Open the water gates in order | Clear the lower screen first. Then open the top gate. | Whoosh! Clear water runs into the pond. The pond monsters splash for joy!
+a2.dispute | N | Listen to the gardeners | Someone says the gardeners stole the water. // But the mud tells a different story. | The screen was just blocked! The gardeners did nothing wrong.
+a2.action | L | Clear the blocked water gate | Let's clear the blocked gate together. | All clear! Water flows to the pond and the garden. Everyone cheers.
+a2.balance | R | Make the gates easy to check | Let's leave the gates easy to check next time. | Now both sides can look after the water. No more muddy surprises!
+a2.conclusion | L | Tell Lira about the pond | The pond is sparkling again! // The little monsters came back to play. | You are a real forest helper, {player}. The Heart is getting stronger.
+
+# Act 3 - The Hollow Heart
+a3.witness | L | Go to the Hollow Heart | This is the Hollow Heart, the center of the forest. // An old sign says the Root Warden stole its light. That cannot be right... | Let's find the truth, {player}.
+a3.record | L | Read the old winter stone | A little stone says: Thank you, Warden, for keeping us warm. // So the Warden kept the monsters safe! | The Warden is a friend, not a thief!
+a3.approach | L | Choose how to reach the Heart | We can follow the living roots, or read the winter stone again. | Good idea. Let's try it!
+a3.mechanism | L | Water the living root | The roots are dry. Please water the root channel first. | The roots drink it up, and the Heart glows a little brighter.
+a3.dispute | L | Talk about the old rumor | Some say the Warden hoards the light. // Do you believe that, {player}? | Not me! The names on the stone show who the light protected.
+a3.action | L | Help the Warden share the light | Let's keep the roots fed so the Warden can share its light. | The Warden nods. The Heart hums a happy song.
+a3.balance | L | Keep the little spring open | Let's leave the little spring open, so the Heart never runs dry. | Now the Heart can share its light and stay strong.
+a3.conclusion | L | Go back to Lira | The Hollow Heart is stronger now. // The Warden wants to meet you one day! | Soon, {player}. First, let's get ready for the road ahead.
+
+# Battle introductions (node dialogue of the trial trainers)
+trial.a1.a | P | | Let's test your team on the lookout path. Ready?
+trial.a1.b | W | | A good helper keeps promises. Show me yours!
+trial.a2.a | P | | Muddy paws, big hearts! Ready for a battle?
+trial.a2.b | W | | The pond is clean thanks to you. Now show me your skills!
+trial.a3.a | P | | The Heart is watching us. Show me your bond!
+trial.a3.b | W | | You are almost there, {player}. One more battle!

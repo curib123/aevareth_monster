@@ -74,6 +74,7 @@ MonoBehaviour:
       lantern and a guiding star. Eira explains that the glacier holds a memory of
       welcoming a traveler, protecting their light and only then sending them onward.'
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -87,6 +88,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-2
@@ -98,6 +100,7 @@ MonoBehaviour:
       caverns. Choose a route to reach one first; both groups can help reveal the
       glacier's oldest memory.
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-1
@@ -121,6 +124,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 670
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-3
@@ -136,6 +140,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-2
@@ -172,6 +177,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 850
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-route-a
@@ -183,6 +189,7 @@ MonoBehaviour:
       reflection angle through the glacier's outer wall. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-frostveil-expanse-main-2-route-a
@@ -197,6 +204,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 675
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-route-b
@@ -208,6 +216,7 @@ MonoBehaviour:
       the glacier's memory without cracking the ice. Investigate the route's evidence
       here before returning to resolve the shared mechanism.
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-frostveil-expanse-main-2-route-b
@@ -222,6 +231,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 675
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-4
@@ -232,6 +242,7 @@ MonoBehaviour:
     Prompt: A blank panel interrupts the shelter line. Use the frostglass map or
       covered lantern from your rescue route to reveal the missing refuge.
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-3
@@ -261,6 +272,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 950
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-5
@@ -276,6 +288,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: frostveil-expanse-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-4
@@ -312,6 +325,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 1150
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-ice
       Count: 2
@@ -324,144 +338,138 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-canopy
     MapId: frostveil-expanse
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-ruins
     MapId: frostveil-expanse
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-sentinel
     MapId: frostveil-expanse
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-guardian
     MapId: frostveil-expanse
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-sparring
     MapId: frostveil-expanse
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-evidence
@@ -473,6 +481,7 @@ MonoBehaviour:
       its ink began to freeze. Their final sketch shows a low shelter under three
       blue arches.
     QuestId: frostveil-expanse-lost-expedition
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -487,6 +496,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-mechanism
@@ -500,6 +510,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-lost-expedition
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-lost-expedition-evidence
@@ -537,6 +548,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-resolution
@@ -556,6 +568,7 @@ MonoBehaviour:
       the blue-arch shelter as a winter base and help the expedition complete a safe
       survey.'
     QuestId: frostveil-expanse-lost-expedition
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-lost-expedition-mechanism
@@ -580,6 +593,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -592,6 +606,7 @@ MonoBehaviour:
     Prompt: Two villages claim a supply sled. Its packing list marks half the food
       for each settlement and a third empty compartment for stranded travelers.
     QuestId: frostveil-expanse-food-route
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -606,6 +621,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-food-route-mechanism
@@ -619,6 +635,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-food-route
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-food-route-evidence
@@ -655,6 +672,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-food-route-resolution
@@ -673,6 +691,7 @@ MonoBehaviour:
       Let each village
       carry the other''s portion to establish a mutual shelter route.'
     QuestId: frostveil-expanse-food-route
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-food-route-mechanism
@@ -697,6 +716,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -709,6 +729,7 @@ MonoBehaviour:
     Prompt: 'An astronomer''s notes repeat three shapes beside the aurora: a door,
       a lantern and a star. Their brightness varies, but their order never does.'
     QuestId: frostveil-expanse-aurora-cipher
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -723,6 +744,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-aurora-cipher-mechanism
@@ -736,6 +758,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-aurora-cipher
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-aurora-cipher-evidence
@@ -772,6 +795,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-aurora-cipher-resolution
@@ -790,6 +814,7 @@ MonoBehaviour:
       Teach the village the
       three-shape cipher so each shelter can send a clear message.'
     QuestId: frostveil-expanse-aurora-cipher
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-aurora-cipher-mechanism
@@ -814,6 +839,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -826,6 +852,7 @@ MonoBehaviour:
     Prompt: A migratory herd avoids a sparkling shortcut. Its older tracks follow
       a matte ridge with roots visible through the snow.
     QuestId: frostveil-expanse-migration-refuge
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -840,6 +867,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-migration-refuge-mechanism
@@ -853,6 +881,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-migration-refuge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-migration-refuge-evidence
@@ -889,6 +918,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-migration-refuge-resolution
@@ -907,6 +937,7 @@ MonoBehaviour:
       Build a low guide fence that
       leads travelers and creatures toward the same rooted ridge.'
     QuestId: frostveil-expanse-migration-refuge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-migration-refuge-mechanism
@@ -931,6 +962,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -943,6 +975,7 @@ MonoBehaviour:
     Prompt: A fisher hears notes beneath a frozen lake. Air holes align with old
       bridge supports, and each note changes when a support is tapped gently.
     QuestId: frostveil-expanse-frozen-song
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -957,6 +990,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-frozen-song-mechanism
@@ -970,6 +1004,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-frozen-song
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-frozen-song-evidence
@@ -1006,6 +1041,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 475
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-frozen-song-resolution
@@ -1024,6 +1060,7 @@ MonoBehaviour:
       Record the song in the
       shelter archive and cushion the supports to protect the fishers'' quiet.'
     QuestId: frostveil-expanse-frozen-song
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-frozen-song-mechanism
@@ -1048,6 +1085,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 95
     RewardExperience: 600
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1061,6 +1099,7 @@ MonoBehaviour:
       of Shelters of the Long Aurora. Trace the promise your journey restored, or
       inspect the keeper's surviving records if this road predates your new journal.
     QuestId: frostveil-expanse-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1096,6 +1135,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 700
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-invitation
@@ -1111,6 +1151,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: frostveil-expanse-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1150,6 +1191,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 800
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-resolution
@@ -1161,6 +1203,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: frostveil-expanse-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1177,6 +1220,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 950
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1185,125 +1229,120 @@ MonoBehaviour:
     MapId: frostveil-expanse
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-elite-camp
     MapId: frostveil-expanse
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-camp
     MapId: frostveil-expanse
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-06-camp
     MapId: frostveil-expanse
     NodeId: adv-concord-tower-06-camp
     Title: Tower 6 Rest Landing
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-06-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-16-camp
     MapId: frostveil-expanse
     NodeId: adv-concord-tower-16-camp
     Title: Tower 16 Rest Landing
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-16-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-act-shelter-line-witness
@@ -1315,6 +1354,7 @@ MonoBehaviour:
       bedding. Eira's oldest visitor list names travelers who slept there before
       it was reserved for officials.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-1
@@ -1331,6 +1371,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-record
@@ -1342,6 +1383,7 @@ MonoBehaviour:
       It requires a dry place, a covered lantern and a marked onward route before
       a traveler is sent outside.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-witness
@@ -1358,6 +1400,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-approach
@@ -1374,6 +1417,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-record
@@ -1398,6 +1442,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-mechanism
@@ -1413,6 +1458,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-approach
@@ -1451,6 +1497,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-dispute
@@ -1466,6 +1513,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
@@ -1506,6 +1554,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-action
@@ -1523,6 +1572,7 @@ MonoBehaviour:
       investigation route; an unrelated title or a stronger companion cannot replace
       that evidence.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-dispute
@@ -1551,6 +1601,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 570
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-balance
@@ -1566,6 +1617,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-action
@@ -1604,6 +1656,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 615
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-1
@@ -1616,6 +1669,7 @@ MonoBehaviour:
       inventory. This independent margin changes how the act's first conclusion must
       be preserved; inspect it before the final hearing.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-balance
@@ -1633,6 +1687,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-2
@@ -1649,6 +1704,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-1
@@ -1687,6 +1743,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-3
@@ -1700,6 +1757,7 @@ MonoBehaviour:
       should present this new inspection; preserve its specific result for the next
       mechanism.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-2
@@ -1723,6 +1781,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 370
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-4
@@ -1737,6 +1796,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-3
@@ -1775,6 +1835,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 425
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-5
@@ -1788,6 +1849,7 @@ MonoBehaviour:
       a temporary supervised arrangement or a clearly marked alternate refuge, preserving
       the inspection result for the next test.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-4
@@ -1811,6 +1873,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-conclusion
@@ -1824,6 +1887,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: frostveil-expanse-act-shelter-line
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-extension-5
@@ -1848,56 +1912,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 130
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-trial-a-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-trial-a-camp
     Title: 'Act I: The Shelter with No Space: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-trial-b-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-shelter-line-trial-b-camp
     Title: 'Act I: The Shelter with No Space: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-shelter-line-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-shelter-line-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-witness
@@ -1909,6 +1972,7 @@ MonoBehaviour:
       A heavy ceremonial sled crossed safely once, but the regular supply route bends
       toward rooted ground that the ceremony ignored.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-2
@@ -1926,6 +1990,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-record
@@ -1938,6 +2003,7 @@ MonoBehaviour:
       route rather than treating one successful heavy crossing as proof of permanent
       safety.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-witness
@@ -1955,6 +2021,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-approach
@@ -1971,6 +2038,7 @@ MonoBehaviour:
       establish what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-record
@@ -1994,6 +2062,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-mechanism
@@ -2009,6 +2078,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-approach
@@ -2047,6 +2117,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-dispute
@@ -2062,6 +2133,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
@@ -2102,6 +2174,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-action
@@ -2119,6 +2192,7 @@ MonoBehaviour:
       investigation route; an unrelated title or a stronger companion cannot replace
       that evidence.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-dispute
@@ -2147,6 +2221,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 570
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-balance
@@ -2162,6 +2237,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-action
@@ -2200,6 +2276,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 615
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-1
@@ -2212,6 +2289,7 @@ MonoBehaviour:
       This independent margin changes how the act's first conclusion must be preserved;
       inspect it before the final hearing.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
@@ -2229,6 +2307,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-2
@@ -2245,6 +2324,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-1
@@ -2282,6 +2362,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-3
@@ -2294,6 +2375,7 @@ MonoBehaviour:
       Choose whether the affected witnesses or paired independent keepers should
       present this new inspection; preserve its specific result for the next mechanism.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-2
@@ -2318,6 +2400,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 370
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-4
@@ -2332,6 +2415,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-3
@@ -2370,6 +2454,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 425
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-5
@@ -2383,6 +2468,7 @@ MonoBehaviour:
       temporary supervised arrangement or a clearly marked alternate refuge, preserving
       the inspection result for the next test.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-4
@@ -2406,6 +2492,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-conclusion
@@ -2418,6 +2505,7 @@ MonoBehaviour:
       each other's landings. The mechanism, witness, contradiction and ongoing protection
       are all recorded; choose who will carry that work after your party leaves.
     QuestId: frostveil-expanse-act-fjord-crossing
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-5
@@ -2442,56 +2530,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 130
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-trial-a-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-trial-b-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     Title: 'Act II: The Fjord''s Quiet Weight: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-witness
@@ -2503,6 +2590,7 @@ MonoBehaviour:
       blue chamber but hides the small shelter door behind them. A rescue keeper
       finds older lantern hooks facing both directions.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-main-3
@@ -2520,6 +2608,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 345
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-record
@@ -2531,6 +2620,7 @@ MonoBehaviour:
       covered lantern. It warns that a beautiful forward path is incomplete unless
       a traveler can also identify the shelter route back.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-witness
@@ -2547,6 +2637,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-approach
@@ -2563,6 +2654,7 @@ MonoBehaviour:
       establish what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-record
@@ -2587,6 +2679,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 435
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-mechanism
@@ -2602,6 +2695,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-approach
@@ -2640,6 +2734,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 480
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-dispute
@@ -2655,6 +2750,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
@@ -2695,6 +2791,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 525
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-action
@@ -2712,6 +2809,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-dispute
@@ -2740,6 +2838,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 570
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-balance
@@ -2755,6 +2854,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-action
@@ -2793,6 +2893,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 615
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-1
@@ -2805,6 +2906,7 @@ MonoBehaviour:
       one perfect original drawing. This independent margin changes how the act's
       first conclusion must be preserved; inspect it before the final hearing.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-balance
@@ -2822,6 +2924,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 315
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-2
@@ -2838,6 +2941,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-1
@@ -2874,6 +2978,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-3
@@ -2887,6 +2992,7 @@ MonoBehaviour:
       independent keepers should present this new inspection; preserve its specific
       result for the next mechanism.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-2
@@ -2910,6 +3016,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 370
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-4
@@ -2924,6 +3031,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-3
@@ -2962,6 +3070,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 425
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-5
@@ -2975,6 +3084,7 @@ MonoBehaviour:
       condition is corrected. Choose a temporary supervised arrangement or a clearly
       marked alternate refuge, preserving the inspection result for the next test.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-4
@@ -2998,6 +3108,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-conclusion
@@ -3011,6 +3122,7 @@ MonoBehaviour:
       and ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: frostveil-expanse-act-glacier-exit
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-extension-5
@@ -3035,63 +3147,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 130
     RewardExperience: 720
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-trial-a-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-trial-b-camp
     MapId: frostveil-expanse
     NodeId: adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     Title: 'Act III: The Glacier''s Returning Light: Trial Shelter'
-    Speaker: Ulric, Ice Archivist
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-frostveil-expanse-act-glacier-exit-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-frostveil-expanse-act-glacier-exit-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: frostveil-expanse-promise
     MapId: frostveil-expanse
     Title: Shelters of the Long Aurora
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - frostveil-expanse-main-1
     - frostveil-expanse-act-shelter-line-witness

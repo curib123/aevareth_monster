@@ -78,6 +78,7 @@ MonoBehaviour:
       hides the bench behind a wall. The older garden welcomed travelers before judging
       their origin.
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -91,6 +92,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 660
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-2
@@ -102,6 +104,7 @@ MonoBehaviour:
       their water. Choose which community to hear first, then bring its evidence
       to a joint hearing.
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-1
@@ -125,6 +128,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-3
@@ -140,6 +144,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-2
@@ -177,6 +182,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 960
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-route-a
@@ -188,6 +194,7 @@ MonoBehaviour:
       a crest. Their testimony can open the joint hearing. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-dawnspire-sanctuary-main-2-route-a
@@ -202,6 +209,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-route-b
@@ -213,6 +221,7 @@ MonoBehaviour:
       proves that welcoming travelers need not empty the garden's spring. Investigate
       the route's evidence here before returning to resolve the shared mechanism.
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-dawnspire-sanctuary-main-2-route-b
@@ -227,6 +236,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 760
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-4
@@ -238,6 +248,7 @@ MonoBehaviour:
       orchard's public-channel survey. Your chosen evidence must protect both welcome
       and water.
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-3
@@ -267,6 +278,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1070
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-5
@@ -282,6 +294,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-4
@@ -319,6 +332,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1290
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-light
       Count: 2
@@ -331,144 +345,138 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-wild-canopy
     MapId: dawnspire-sanctuary
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-wild-ruins
     MapId: dawnspire-sanctuary
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-sentinel
     MapId: dawnspire-sanctuary
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-guardian
     MapId: dawnspire-sanctuary
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-sparring
     MapId: dawnspire-sanctuary
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-travelers-petition-evidence
@@ -479,6 +487,7 @@ MonoBehaviour:
     Prompt: A refused traveler's seal matches the founders' unbarred gate, while
       the modern gate rule demands a later family crest.
     QuestId: dawnspire-sanctuary-travelers-petition
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -493,6 +502,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-travelers-petition-mechanism
@@ -506,6 +516,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-travelers-petition
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-travelers-petition-evidence
@@ -542,6 +553,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-travelers-petition-resolution
@@ -560,6 +572,7 @@ MonoBehaviour:
       Create an independent
       refuge entrance while the council records and corrects the disputed rule.'
     QuestId: dawnspire-sanctuary-travelers-petition
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-travelers-petition-mechanism
@@ -584,6 +597,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 105
     RewardExperience: 680
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -596,6 +610,7 @@ MonoBehaviour:
     Prompt: Fresh gold hides an empty seat in the founding mural. A painter's invoice
       dates the covering to the year the gates closed.
     QuestId: dawnspire-sanctuary-mural-forgery
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -610,6 +625,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-mural-forgery-mechanism
@@ -624,6 +640,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: dawnspire-sanctuary-mural-forgery
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-mural-forgery-evidence
@@ -660,6 +677,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-mural-forgery-resolution
@@ -678,6 +696,7 @@ MonoBehaviour:
       Preserve both layers behind
       a clear panel so visitors can inspect how the vow was changed.'
     QuestId: dawnspire-sanctuary-mural-forgery
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-mural-forgery-mechanism
@@ -702,6 +721,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 105
     RewardExperience: 680
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -714,6 +734,7 @@ MonoBehaviour:
     Prompt: The outer garden withers while the fountain overflows. An aqueduct plan
       marks a public branch sealed by a decorative crest.
     QuestId: dawnspire-sanctuary-aqueduct-garden
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -728,6 +749,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-aqueduct-garden-mechanism
@@ -742,6 +764,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: dawnspire-sanctuary-aqueduct-garden
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-aqueduct-garden-evidence
@@ -778,6 +801,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-aqueduct-garden-resolution
@@ -796,6 +820,7 @@ MonoBehaviour:
       Use the public branch for
       a new refuge nursery while preserving the old outer beds as a memorial.'
     QuestId: dawnspire-sanctuary-aqueduct-garden
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-aqueduct-garden-mechanism
@@ -820,6 +845,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 105
     RewardExperience: 680
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -832,6 +858,7 @@ MonoBehaviour:
     Prompt: A sealed sanctuary letter thanks a dark-realm watchkeeper for sheltering
       lost children. Its return address points toward the garden's oldest open gate.
     QuestId: dawnspire-sanctuary-shadow-archive
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -846,6 +873,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-shadow-archive-mechanism
@@ -860,6 +888,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: dawnspire-sanctuary-shadow-archive
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-shadow-archive-evidence
@@ -897,6 +926,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-shadow-archive-resolution
@@ -915,6 +945,7 @@ MonoBehaviour:
       Preserve the original
       in a joint Light-Dark archive and invite both keepers to add testimony.'
     QuestId: dawnspire-sanctuary-shadow-archive
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-shadow-archive-mechanism
@@ -939,6 +970,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 105
     RewardExperience: 680
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -951,6 +983,7 @@ MonoBehaviour:
     Prompt: Three council minutes repeat the same objection, but only the oldest
       minute records the affected travelers' reply in the margin.
     QuestId: dawnspire-sanctuary-hearing-keeper
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -965,6 +998,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 400
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-hearing-keeper-mechanism
@@ -978,6 +1012,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-hearing-keeper
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-hearing-keeper-evidence
@@ -1015,6 +1050,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-hearing-keeper-resolution
@@ -1033,6 +1069,7 @@ MonoBehaviour:
       Ask an independent
       garden mediator to record a new hearing beside the unaltered originals.'
     QuestId: dawnspire-sanctuary-hearing-keeper
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-hearing-keeper-mechanism
@@ -1057,6 +1094,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 105
     RewardExperience: 680
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1070,6 +1108,7 @@ MonoBehaviour:
       of The Garden Without Walls. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
     QuestId: dawnspire-sanctuary-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1106,6 +1145,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 790
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-legendary-invitation
@@ -1121,6 +1161,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1160,6 +1201,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 900
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-legendary-resolution
@@ -1171,6 +1213,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: dawnspire-sanctuary-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1187,6 +1230,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 1060
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1195,125 +1239,120 @@ MonoBehaviour:
     MapId: dawnspire-sanctuary
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-elite-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-legendary-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-07-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-concord-tower-07-camp
     Title: Tower 7 Rest Landing
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-07-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-17-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-concord-tower-17-camp
     Title: Tower 17 Rest Landing
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-17-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-act-founders-gate-witness
@@ -1325,6 +1364,7 @@ MonoBehaviour:
       the founders' older open-door seal. A guard shows a newer rule that was added
       during a temporary garden closure.
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-1
@@ -1341,6 +1381,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-record
@@ -1352,6 +1393,7 @@ MonoBehaviour:
       Its open-door seal belongs to the traveler, while the later family crest records
       a garden steward's office rather than a right to refuge.
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-witness
@@ -1368,6 +1410,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-approach
@@ -1384,6 +1427,7 @@ MonoBehaviour:
       happened. Choose whom to work beside first; their evidence determines the assistance
       you can later use.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-record
@@ -1408,6 +1452,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-mechanism
@@ -1423,6 +1468,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-approach
@@ -1461,6 +1507,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-dispute
@@ -1476,6 +1523,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
@@ -1516,6 +1564,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-action
@@ -1533,6 +1582,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-dispute
@@ -1561,6 +1611,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 640
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-balance
@@ -1576,6 +1627,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-action
@@ -1614,6 +1666,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 690
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-1
@@ -1626,6 +1679,7 @@ MonoBehaviour:
       being welcomed. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
@@ -1643,6 +1697,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-2
@@ -1659,6 +1714,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-1
@@ -1695,6 +1751,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-3
@@ -1707,6 +1764,7 @@ MonoBehaviour:
       Choose whether the affected witnesses or paired independent keepers should
       present this new inspection; preserve its specific result for the next mechanism.
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-2
@@ -1731,6 +1789,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-4
@@ -1745,6 +1804,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-3
@@ -1783,6 +1843,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-5
@@ -1796,6 +1857,7 @@ MonoBehaviour:
       Choose a temporary supervised arrangement or a clearly marked alternate refuge,
       preserving the inspection result for the next test.
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-4
@@ -1819,6 +1881,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-6
@@ -1833,6 +1896,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-5
@@ -1871,6 +1935,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-conclusion
@@ -1883,6 +1948,7 @@ MonoBehaviour:
       order's full history. The mechanism, witness, contradiction and ongoing protection
       are all recorded; choose who will carry that work after your party leaves.
     QuestId: dawnspire-sanctuary-act-founders-gate
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-6
@@ -1907,56 +1973,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 142
     RewardExperience: 800
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-trial-a-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
     Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-trial-b-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
     Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-witness
@@ -1968,6 +2033,7 @@ MonoBehaviour:
       central fountain overflows while an old aqueduct branch ends behind a decorative
       crest above the outer beds.
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-2
@@ -1984,6 +2050,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-record
@@ -1995,6 +2062,7 @@ MonoBehaviour:
       overflow. It requires the public measure to be set before the ornament fills,
       and its inspection mark belongs on both sides of the wall.
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-witness
@@ -2012,6 +2080,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-approach
@@ -2028,6 +2097,7 @@ MonoBehaviour:
       Choose whom to work beside first; their evidence determines the assistance
       you can later use.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-record
@@ -2052,6 +2122,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-mechanism
@@ -2067,6 +2138,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-approach
@@ -2105,6 +2177,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-dispute
@@ -2120,6 +2193,7 @@ MonoBehaviour:
       A wrong arrangement is
       safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
@@ -2160,6 +2234,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-action
@@ -2177,6 +2252,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-dispute
@@ -2206,6 +2282,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 640
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-balance
@@ -2221,6 +2298,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-action
@@ -2259,6 +2337,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 690
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-1
@@ -2271,6 +2350,7 @@ MonoBehaviour:
       favor. This independent margin changes how the act's first conclusion must
       be preserved; inspect it before the final hearing.
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-balance
@@ -2288,6 +2368,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-2
@@ -2304,6 +2385,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-1
@@ -2342,6 +2424,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-3
@@ -2355,6 +2438,7 @@ MonoBehaviour:
       keepers should present this new inspection; preserve its specific result for
       the next mechanism.
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-2
@@ -2378,6 +2462,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-4
@@ -2392,6 +2477,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-3
@@ -2430,6 +2516,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-5
@@ -2444,6 +2531,7 @@ MonoBehaviour:
       or a clearly marked alternate refuge, preserving the inspection result for
       the next test.
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-4
@@ -2467,6 +2555,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-6
@@ -2481,6 +2570,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-5
@@ -2519,6 +2609,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-conclusion
@@ -2532,6 +2623,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: dawnspire-sanctuary-act-public-water
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-extension-6
@@ -2556,56 +2648,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 142
     RewardExperience: 800
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-trial-a-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-public-water-trial-a-camp
     Title: 'Act II: The Aqueduct''s Hidden Branch: Trial Shelter'
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-trial-b-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-public-water-trial-b-camp
     Title: 'Act II: The Aqueduct''s Hidden Branch: Trial Shelter'
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-public-water-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-public-water-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-witness
@@ -2617,6 +2708,7 @@ MonoBehaviour:
       A painter's rubbing preserves an empty bench under fresh gold paint, and an
       old minute records a traveler's unanswered petition.
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-main-3
@@ -2634,6 +2726,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 390
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-record
@@ -2645,6 +2738,7 @@ MonoBehaviour:
       inspectable record of the decision. The empty bench represents the next unheard
       traveler, not a missing founder's throne.
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-witness
@@ -2661,6 +2755,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 440
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-approach
@@ -2677,6 +2772,7 @@ MonoBehaviour:
       can establish what happened. Choose whom to work beside first; their evidence
       determines the assistance you can later use.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-record
@@ -2701,6 +2797,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-mechanism
@@ -2716,6 +2813,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-approach
@@ -2754,6 +2852,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-dispute
@@ -2769,6 +2868,7 @@ MonoBehaviour:
       A wrong arrangement is safe
       to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
@@ -2809,6 +2909,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-action
@@ -2826,6 +2927,7 @@ MonoBehaviour:
       established on your chosen investigation route; an unrelated title or a stronger
       companion cannot replace that evidence.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-dispute
@@ -2854,6 +2956,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 640
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-balance
@@ -2869,6 +2972,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-action
@@ -2907,6 +3011,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 690
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-1
@@ -2919,6 +3024,7 @@ MonoBehaviour:
       This independent margin changes how the act's first conclusion must be preserved;
       inspect it before the final hearing.
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-balance
@@ -2936,6 +3042,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 350
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-2
@@ -2952,6 +3059,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-1
@@ -2990,6 +3098,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-3
@@ -3003,6 +3112,7 @@ MonoBehaviour:
       keepers should present this new inspection; preserve its specific result for
       the next mechanism.
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-2
@@ -3027,6 +3137,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-4
@@ -3041,6 +3152,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-3
@@ -3079,6 +3191,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 470
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-5
@@ -3092,6 +3205,7 @@ MonoBehaviour:
       is corrected. Choose a temporary supervised arrangement or a clearly marked
       alternate refuge, preserving the inspection result for the next test.
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-4
@@ -3115,6 +3229,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-6
@@ -3129,6 +3244,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-5
@@ -3167,6 +3283,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 490
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-conclusion
@@ -3180,6 +3297,7 @@ MonoBehaviour:
       ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: dawnspire-sanctuary-act-open-council
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-extension-6
@@ -3204,63 +3322,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 142
     RewardExperience: 800
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-trial-a-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-open-council-trial-a-camp
     Title: 'Act III: The Hearing Beneath the Mural: Trial Shelter'
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-trial-b-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-open-council-trial-b-camp
     Title: 'Act III: The Hearing Beneath the Mural: Trial Shelter'
-    Speaker: Elian, Solar Scribe
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-act-open-council-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-dawnspire-sanctuary-act-open-council-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: dawnspire-sanctuary-promise
     MapId: dawnspire-sanctuary
     Title: The Garden Without Walls
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - dawnspire-sanctuary-main-1
     - dawnspire-sanctuary-act-founders-gate-witness

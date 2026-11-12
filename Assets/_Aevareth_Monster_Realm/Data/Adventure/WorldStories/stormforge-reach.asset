@@ -71,6 +71,7 @@ MonoBehaviour:
       with arrows. An old fuse sketch shows why a circuit must close its return before
       taking storm power. A third symbol marks the homes the forge once served.
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -85,6 +86,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-main-2
@@ -96,6 +98,7 @@ MonoBehaviour:
       stranded workers. Choose which circuit to repair first; its crew will help
       finish the central relay.
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-1
@@ -119,6 +122,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 580
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-main-3
@@ -134,6 +138,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-2
@@ -171,6 +176,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 740
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-route-a
@@ -182,6 +188,7 @@ MonoBehaviour:
       the central relay while every district reconnects. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-stormforge-reach-main-2-route-a
@@ -196,6 +203,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-route-b
@@ -207,6 +215,7 @@ MonoBehaviour:
       relay without drawing power away from the commons. Investigate the route's
       evidence here before returning to resolve the shared mechanism.
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-choice-stormforge-reach-main-2-route-b
@@ -221,6 +230,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 590
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-main-4
@@ -231,6 +241,7 @@ MonoBehaviour:
     Prompt: The old central coil has a gap. Fit the grounding braid or spare return
       coil from your chosen district, then send power to both neighborhoods.
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-3
@@ -260,6 +271,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 830
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-main-5
@@ -275,6 +287,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-promise
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-4
@@ -311,6 +324,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 1010
+    RewardCrystals: 0
     Rewards:
     - ItemId: prism-electric
       Count: 2
@@ -323,144 +337,138 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: trail-path-brook-wild-meadow-1
     Title: Shelter before wild meadow
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-camp-wild-canopy
     MapId: stormforge-reach
     NodeId: trail-path-bridge-wild-canopy-1
     Title: Shelter before wild canopy
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-camp-wild-ruins
     MapId: stormforge-reach
     NodeId: trail-lorekeeper-wild-ruins-4
     Title: Shelter before wild ruins
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-camp-sentinel
     MapId: stormforge-reach
     NodeId: trail-path-rise-sentinel-1
     Title: Shelter before sentinel
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-camp-guardian
     MapId: stormforge-reach
     NodeId: trail-shrine-guardian-1
     Title: Shelter before guardian
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-camp-sparring
     MapId: stormforge-reach
     NodeId: adv-camp-sparring
     Title: Shelter before sparring
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-power-theft-evidence
@@ -471,6 +479,7 @@ MonoBehaviour:
     Prompt: A workshop meter records a surge while the commons lamp records a loss
       at exactly the same relay position. A fused return wire bridges both readings.
     QuestId: stormforge-reach-power-theft
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -485,6 +494,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-power-theft-mechanism
@@ -499,6 +509,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: stormforge-reach-power-theft
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-power-theft-evidence
@@ -535,6 +546,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-power-theft-resolution
@@ -554,6 +566,7 @@ MonoBehaviour:
       both crews to repair the return together and leave the meters visible for future
       checks.'
     QuestId: stormforge-reach-power-theft
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-power-theft-mechanism
@@ -578,6 +591,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 85
     RewardExperience: 520
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -591,6 +605,7 @@ MonoBehaviour:
       strip distinguishes voluntary messages from factory instructions by a small
       open circle.
     QuestId: stormforge-reach-automaton-name
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -605,6 +620,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-automaton-name-mechanism
@@ -619,6 +635,7 @@ MonoBehaviour:
       arrangement is safe to reset. Review the recorded clues or use the hint, then
       try again.'
     QuestId: stormforge-reach-automaton-name
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-automaton-name-evidence
@@ -655,6 +672,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-automaton-name-resolution
@@ -673,6 +691,7 @@ MonoBehaviour:
       Let it choose a new
       workshop name while archiving the greeting with the worker''s family.'
     QuestId: stormforge-reach-automaton-name
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-automaton-name-mechanism
@@ -697,6 +716,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 85
     RewardExperience: 520
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -709,6 +729,7 @@ MonoBehaviour:
     Prompt: An observatory chart shows its telescope cable bypassing a grounding
       ring. The stars remain visible through a detached manual eyepiece.
     QuestId: stormforge-reach-storm-observatory
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -723,6 +744,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-storm-observatory-mechanism
@@ -737,6 +759,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-storm-observatory
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-storm-observatory-evidence
@@ -773,6 +796,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-storm-observatory-resolution
@@ -791,6 +815,7 @@ MonoBehaviour:
       Move the eyepiece
       to the commons and keep the tower for safe instrument maintenance.'
     QuestId: stormforge-reach-storm-observatory
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-storm-observatory-mechanism
@@ -815,6 +840,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 85
     RewardExperience: 520
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -827,6 +853,7 @@ MonoBehaviour:
     Prompt: A tram service diagram labels a square as a service latch and a triangle
       as the brake release. The square matches a door beneath the station.
     QuestId: stormforge-reach-underforge
+    Objective: 
     Kind: 0
     RequiredFlags: []
     Choices:
@@ -841,6 +868,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-underforge-mechanism
@@ -855,6 +883,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-underforge
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-underforge-evidence
@@ -891,6 +920,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 410
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-underforge-resolution
@@ -909,6 +939,7 @@ MonoBehaviour:
       Restore the underforge as
       a quiet repair shelter and publish its safe entrance diagram.'
     QuestId: stormforge-reach-underforge
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-underforge-mechanism
@@ -933,6 +964,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 85
     RewardExperience: 520
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -946,6 +978,7 @@ MonoBehaviour:
       of The Current We Share. Trace the promise your journey restored, or inspect
       the keeper's surviving records if this road predates your new journal.
     QuestId: stormforge-reach-legendary-investigation
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-concord-epilogue
@@ -982,6 +1015,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 610
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: stormforge-reach-legendary-invitation
@@ -997,6 +1031,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-legendary-investigation
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1036,6 +1071,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 700
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: stormforge-reach-legendary-resolution
@@ -1047,6 +1083,7 @@ MonoBehaviour:
       taught the realm; its existing species identity and every previously trained
       companion remain intact.
     QuestId: stormforge-reach-legendary-investigation
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-concord-epilogue
@@ -1063,6 +1100,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 180
     RewardExperience: 840
+    RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1071,125 +1109,120 @@ MonoBehaviour:
     MapId: stormforge-reach
     NodeId: adv-champion-camp
     Title: Champion's Rest
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-champion-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: stormforge-reach-elite-camp
     MapId: stormforge-reach
     NodeId: adv-elite-camp
     Title: Hidden Trial Shelter
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-elite-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: stormforge-reach-legendary-camp
     MapId: stormforge-reach
     NodeId: adv-legendary-camp
     Title: Guardian Investigation Camp
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-05-camp
     MapId: stormforge-reach
     NodeId: adv-concord-tower-05-camp
     Title: Tower 5 Rest Landing
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-05-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-15-camp
     MapId: stormforge-reach
     NodeId: adv-concord-tower-15-camp
     Title: Tower 15 Rest Landing
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-concord-epilogue
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-tower-15-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 1
   - Id: stormforge-reach-act-commons-return-witness
@@ -1201,6 +1234,7 @@ MonoBehaviour:
       brightens. Two meter books agree on the amount supplied, while scorch marks
       join their separate return terminals.
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-1
@@ -1217,6 +1251,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-record
@@ -1228,6 +1263,7 @@ MonoBehaviour:
       district before their supply branches meet. A shared fuse may protect the junction,
       but it cannot replace the missing return wire.
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-witness
@@ -1244,6 +1280,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-approach
@@ -1260,6 +1297,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-record
@@ -1283,6 +1321,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-mechanism
@@ -1298,6 +1337,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-approach
@@ -1336,6 +1376,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-dispute
@@ -1351,6 +1392,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-mechanism
@@ -1391,6 +1433,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-action
@@ -1408,6 +1451,7 @@ MonoBehaviour:
       chosen investigation route; an unrelated title or a stronger companion cannot
       replace that evidence.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-dispute
@@ -1436,6 +1480,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-balance
@@ -1451,6 +1496,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded clues
       or use the hint, then try again.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-action
@@ -1489,6 +1535,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-extension-1
@@ -1501,6 +1548,7 @@ MonoBehaviour:
       both shapes alike. This independent margin changes how the act's first conclusion
       must be preserved; inspect it before the final hearing.
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-balance
@@ -1518,6 +1566,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-extension-2
@@ -1534,6 +1583,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-extension-1
@@ -1571,6 +1621,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-extension-3
@@ -1584,6 +1635,7 @@ MonoBehaviour:
       keepers should present this new inspection; preserve its specific result for
       the next mechanism.
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-extension-2
@@ -1607,6 +1659,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 330
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-extension-4
@@ -1621,6 +1674,7 @@ MonoBehaviour:
       A wrong arrangement
       is safe to reset. Review the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-extension-3
@@ -1659,6 +1713,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-conclusion
@@ -1672,6 +1727,7 @@ MonoBehaviour:
       and ongoing protection are all recorded; choose who will carry that work after
       your party leaves.
     QuestId: stormforge-reach-act-commons-return
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-extension-4
@@ -1696,56 +1752,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 118
     RewardExperience: 640
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-trial-a-camp
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-trial-a-camp
     Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-act-commons-return-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-commons-return-trial-b-camp
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-commons-return-trial-b-camp
     Title: 'Act I: The Commons'' Missing Return: Trial Shelter'
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-commons-return-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-act-commons-return-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-witness
@@ -1757,6 +1812,7 @@ MonoBehaviour:
       Both requests bear a priority stamp, but only the tram's request is tied to
       an occupied carriage without a safe foot exit.
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-2
@@ -1774,6 +1830,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-record
@@ -1785,6 +1842,7 @@ MonoBehaviour:
       scheduling. Its switch plan requires the empty bypass to be confirmed before
       power moves, and a visible brake mark must remain beside every occupied carriage.
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-witness
@@ -1802,6 +1860,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-approach
@@ -1818,6 +1877,7 @@ MonoBehaviour:
       what happened. Choose whom to work beside first; their evidence determines
       the assistance you can later use.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-record
@@ -1842,6 +1902,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-mechanism
@@ -1857,6 +1918,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review
       the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-approach
@@ -1895,6 +1957,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-dispute
@@ -1910,6 +1973,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-mechanism
@@ -1950,6 +2014,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-action
@@ -1967,6 +2032,7 @@ MonoBehaviour:
       on your chosen investigation route; an unrelated title or a stronger companion
       cannot replace that evidence.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-dispute
@@ -1995,6 +2061,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-balance
@@ -2010,6 +2077,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-action
@@ -2048,6 +2116,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-extension-1
@@ -2060,6 +2129,7 @@ MonoBehaviour:
       This independent margin changes how the act's first conclusion must be preserved;
       inspect it before the final hearing.
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-balance
@@ -2077,6 +2147,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-extension-2
@@ -2093,6 +2164,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-extension-1
@@ -2130,6 +2202,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-extension-3
@@ -2142,6 +2215,7 @@ MonoBehaviour:
       whether the affected witnesses or paired independent keepers should present
       this new inspection; preserve its specific result for the next mechanism.
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-extension-2
@@ -2165,6 +2239,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 330
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-extension-4
@@ -2180,6 +2255,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-extension-3
@@ -2218,6 +2294,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-conclusion
@@ -2231,6 +2308,7 @@ MonoBehaviour:
       protection are all recorded; choose who will carry that work after your party
       leaves.
     QuestId: stormforge-reach-act-tram-priority
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-extension-4
@@ -2255,56 +2333,55 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 118
     RewardExperience: 640
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-trial-a-camp
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-trial-a-camp
     Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-act-tram-priority-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-tram-priority-trial-b-camp
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-tram-priority-trial-b-camp
     Title: 'Act II: The Workers'' Stalled Tram: Trial Shelter'
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-tram-priority-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-act-tram-priority-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-witness
@@ -2316,6 +2393,7 @@ MonoBehaviour:
       command. The workshop's incident book records the same warning in a worker's
       handwriting before that worker disappeared from the payroll.
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-main-3
@@ -2333,6 +2411,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 300
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-record
@@ -2344,6 +2423,7 @@ MonoBehaviour:
       retained messages with an open circle. The key also requires a copied witness
       record before a repair may erase a damaged strip.
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-witness
@@ -2360,6 +2440,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-approach
@@ -2376,6 +2457,7 @@ MonoBehaviour:
       can establish what happened. Choose whom to work beside first; their evidence
       determines the assistance you can later use.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-record
@@ -2400,6 +2482,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-mechanism
@@ -2415,6 +2498,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the
       recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-approach
@@ -2453,6 +2537,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 420
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-dispute
@@ -2468,6 +2553,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset.
       Review the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
@@ -2508,6 +2594,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 460
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-action
@@ -2525,6 +2612,7 @@ MonoBehaviour:
       established on your chosen investigation route; an unrelated title or a stronger
       companion cannot replace that evidence.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 5
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-dispute
@@ -2553,6 +2641,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 500
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-balance
@@ -2568,6 +2657,7 @@ MonoBehaviour:
       A wrong arrangement is safe to reset. Review the recorded
       clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-action
@@ -2606,6 +2696,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 540
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-extension-1
@@ -2618,6 +2709,7 @@ MonoBehaviour:
       than an owner's certification. This independent margin changes how the act's
       first conclusion must be preserved; inspect it before the final hearing.
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 0
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-balance
@@ -2635,6 +2727,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 280
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-extension-2
@@ -2651,6 +2744,7 @@ MonoBehaviour:
       A wrong arrangement is safe to
       reset. Review the recorded clues or use the hint, then try again.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-extension-1
@@ -2688,6 +2782,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 340
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-extension-3
@@ -2701,6 +2796,7 @@ MonoBehaviour:
       keepers should present this new inspection; preserve its specific result for
       the next mechanism.
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-extension-2
@@ -2725,6 +2821,7 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 0
     RewardExperience: 330
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-extension-4
@@ -2740,6 +2837,7 @@ MonoBehaviour:
       wrong arrangement is safe to reset. Review the recorded clues or use the hint,
       then try again.'
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-extension-3
@@ -2778,6 +2876,7 @@ MonoBehaviour:
       Correct: 0
     RewardCoins: 0
     RewardExperience: 380
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-conclusion
@@ -2790,6 +2889,7 @@ MonoBehaviour:
       testimony archive. The mechanism, witness, contradiction and ongoing protection
       are all recorded; choose who will carry that work after your party leaves.
     QuestId: stormforge-reach-act-machine-testimony
+    Objective: 
     Kind: 2
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-extension-4
@@ -2814,63 +2914,63 @@ MonoBehaviour:
       Correct: 1
     RewardCoins: 118
     RewardExperience: 640
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-trial-a-camp
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-trial-a-camp
     Title: 'Act III: The Witness in the Workshop: Trial Shelter'
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-act-machine-testimony-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   - Id: stormforge-reach-act-machine-testimony-trial-b-camp
     MapId: stormforge-reach
     NodeId: adv-stormforge-reach-act-machine-testimony-trial-b-camp
     Title: 'Act III: The Witness in the Workshop: Trial Shelter'
-    Speaker: Petra, Relay Historian
-    Prompt: A sheltered camp is open beside the next challenge. Rest freely to restore
-      every owned companion's HP and actual configured skill uses. You may return
-      whenever you need; no clock, currency or purchase controls this shelter.
+    Speaker: A Lantern Road Tender
+    Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
+    Objective: 
     Kind: 4
     RequiredFlags:
     - adventure-complete-stormforge-reach-act-machine-testimony-balance
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
-      Response: Every owned companion can recover here. Continue when you choose;
-        the road asks for no waiting.
+      Response: All rested! Ready to go, {player}?
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-stormforge-reach-act-machine-testimony-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
     RewardExperience: 0
+    RewardCrystals: 0
     Rewards: []
     Postgame: 0
   Quests:
   - Id: stormforge-reach-promise
     MapId: stormforge-reach
     Title: The Current We Share
-    Summary: Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.
+    Summary: Every realm keeps a promise that was nearly forgotten. Here is what
+      you have uncovered so far.
     ActivityIds:
     - stormforge-reach-main-1
     - stormforge-reach-act-commons-return-witness
