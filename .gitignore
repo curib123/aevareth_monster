@@ -115,3 +115,6 @@ __pycache__/
 
 # Local GPT/AI planning documents; persistent project documentation stays tracked.
 /docs/gpt-plans/
+
+# Offline audio production masters, stems and downloaded instrument banks
+/AudioProduction/
