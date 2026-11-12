@@ -37,7 +37,8 @@ namespace Aevareth.Tests.PlayMode
                     {
                         released=true;
                         Assert.That(source.pitch,Is.EqualTo(chargePitch),"Release must not retune the charge voice.");
-                        Assert.That(flight.pitch,Is.Not.EqualTo(chargePitch));
+                        // Each cue plays at its authored pitch so its baked beats stay on their frames.
+                        Assert.That(flight.pitch,Is.EqualTo(BattleSoundMix.AuthoredPitch));
                     }
                     // A slow frame can cross release and contact together. Inspect the independent
                     // release voice on that sample too, before ending this phase check.
