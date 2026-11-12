@@ -11,9 +11,16 @@ namespace Aevareth.Adventure
         public const string CaptureSigil = "capture-sigil"; // Preserved legacy inventory key; exchanged atomically.
         public static string Prism(MapElement element)
         { if(!Elements.IsValid(element))throw new ArgumentOutOfRangeException(nameof(element));return "prism-"+(element==MapElement.Grass?"land":element.ToString().ToLowerInvariant()); }
-        /// <summary>A Crystal-priced Prism, mechanically identical at capture time — same Effect/IsPrism/PrismElement, same PrismChance formula.</summary>
-        public static string GreaterPrism(MapElement element)
-        { if(!Elements.IsValid(element))throw new ArgumentOutOfRangeException(nameof(element));return "greater-prism-"+(element==MapElement.Grass?"land":element.ToString().ToLowerInvariant()); }
+        /// <summary>
+        /// Greater Prisms were removed from the game. They captured exactly like the ordinary Prism, so a saved one becomes the
+        /// ordinary Prism of the same element when the save loads. Returns null for every other id.
+        /// </summary>
+        public static string ReplacementForRetired(string id)
+        {
+            if(string.IsNullOrEmpty(id)||!id.StartsWith("greater-prism-",StringComparison.Ordinal))return null;
+            foreach(var element in Elements.All) if(id=="greater-"+Prism(element)) return Prism(element);
+            return null;
+        }
         public const string EmpowerTonic = "empower-tonic";
         public const string WeakeningVial = "weakening-vial";
         public const string GreaterVitalDraught = "greater-vital-draught";
@@ -49,7 +56,7 @@ namespace Aevareth.Adventure
         public bool IsValid => !string.IsNullOrWhiteSpace(Id) && !string.IsNullOrWhiteSpace(DisplayName) && Price > 0 &&
             Percent > 0 && Percent <= 100 && Enum.IsDefined(typeof(ItemEffect), Effect) &&
             (!IsPrism || Effect==ItemEffect.Capture && Elements.IsValid(PrismElement) &&
-                (Id==ItemIds.Prism(PrismElement) || Id==ItemIds.GreaterPrism(PrismElement))) &&
+                Id==ItemIds.Prism(PrismElement)) &&
             (Effect != ItemEffect.Empower || Percent == 30) && (Effect != ItemEffect.Weaken || Percent == 25) &&
             ((Effect != ItemEffect.Empower && Effect != ItemEffect.Weaken) || DurationTurns > 0 && DurationTurns <= 5) &&
             // Revival and skill renewal take no duration; purifying always removes every harmful effect.

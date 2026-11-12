@@ -55,7 +55,8 @@ namespace Aevareth.Tests.EditMode
             {
                 var group = prefab.transform.Find("Elemental Presentation/" + depths[depth] + " Parallax");
                 Assert.That(group, Is.Not.Null, depths[depth]);
-                var tiles = group.GetComponentsInChildren<SpriteRenderer>(true);
+                // A "Bottom Blend" child is a companion of its tile (it finishes the tile's bottom edge), not a fourth tile.
+                var tiles = group.GetComponentsInChildren<SpriteRenderer>(true).Where(renderer => renderer.name != PlatformerParallax.BottomBlendName).ToArray();
                 Assert.That(tiles.Length, Is.EqualTo(3));Assert.That(artwork.Add(tiles[0].sprite), Is.True);
                 foreach (var tile in tiles)
                 {
@@ -86,7 +87,7 @@ namespace Aevareth.Tests.EditMode
                     foreach (string depth in new[] { "Far", "Middle", "Foreground" })
                     {
                         var tiles = course.transform.Find("Elemental Presentation/" + depth + " Parallax").GetComponentsInChildren<SpriteRenderer>(true)
-                            .OrderBy(renderer => renderer.bounds.center.x).ToArray();
+                            .Where(renderer => renderer.name != PlatformerParallax.BottomBlendName).OrderBy(renderer => renderer.bounds.center.x).ToArray();
                         float halfWidth = camera.orthographicSize * camera.aspect;
                         Assert.That(tiles[0].bounds.min.x, Is.LessThanOrEqualTo(position.x - halfWidth), id + "/" + depth);
                         Assert.That(tiles[2].bounds.max.x, Is.GreaterThanOrEqualTo(position.x + halfWidth), id + "/" + depth);

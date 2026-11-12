@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismwyr
   DisplayName: Prismwyr
-  FamilyDescription: "Prismwyrs curl up in places filled with light, watching colors shimmer across their scales as the day passes."
+  FamilyDescription: Prismwyrs curl up in places filled with light, watching colors
+    shimmer across their scales as the day passes.
   Element: 6
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,9 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   Back: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   EvolutionFront:
@@ -40,12 +44,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: fc7585e3ad8169f47a0ade7b462a831b, type: 3}
   - {fileID: 9207541054723020084, guid: 99f9987e887d68843825105c32409425, type: 3}
   - {fileID: -2690792559708188323, guid: 3ad3e25e914cb314489404a183270d97, type: 3}
-  MaxHp: 90
-  Attack: 11
-  Defence: 13
-  CritPercent: 4
-  Passive: 5
-  Rarity: 2
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 5
+  Rarity: 2
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

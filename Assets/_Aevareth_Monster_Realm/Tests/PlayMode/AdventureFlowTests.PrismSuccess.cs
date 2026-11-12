@@ -32,6 +32,21 @@ namespace Aevareth.Tests.PlayMode
 #endif
         }
 
+        /// <summary>Opt-in evidence (AEVARETH_SKILL_RUNTIME_CAPTURE_DIR, graphics): renders the live Battle camera, including UI, particles and the Prism.</summary>
+        private static void CapturePrismFrame(string name)
+        {
+            string directory=Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
+            if(string.IsNullOrWhiteSpace(directory)||SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
+            directory=Path.GetFullPath(directory);
+            if(directory.StartsWith(Path.GetFullPath(Application.dataPath),StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Evidence must stay outside Assets.");
+            Directory.CreateDirectory(directory);
+            var camera=CurrentBattleScreen().GetComponent<Canvas>().rootCanvas.worldCamera;
+            var target=new RenderTexture(540,960,24);var image=new Texture2D(540,960,TextureFormat.RGBA32,false);
+            var original=camera.targetTexture;var active=RenderTexture.active;
+            try{target.Create();CaptureBattleParticles(camera,target,image);File.WriteAllBytes(Path.Combine(directory,name+".png"),image.EncodeToPNG());}
+            finally{camera.targetTexture=original;RenderTexture.active=active;UnityEngine.Object.Destroy(image);target.Release();UnityEngine.Object.Destroy(target);}
+        }
+
         private IEnumerator OpenAndSelectPrism(ItemDefinition prism)
         {
             yield return Click(FindButton("BattleItemsButton"));
@@ -126,9 +141,24 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindImage("Battle Item Effect").sprite,Is.SameAs(prism.Icon),
                 "The thrown sprite must be the selected element, even when it differs from the monster.");
             Assert.That(FindText("BattleMessage").text,Is.Not.EqualTo(state.LastMessage));
-            yield return new WaitForSecondsRealtime(2f);
+            var motes=NativeField<PrismMotes>(CurrentBattleScreen(),"_captureMotes");
+            Assert.That(motes,Is.Not.Null,"The saved Battle scene binds the capture motes.");
+            // Poll every frame through the throw, opening, absorption and landing; frames are captured at four marks.
+            float began=Time.realtimeSinceStartup;int peakMotes=0,mark=0;
+            var marks=new[]{.3f,.65f,1.0f,1.9f};var markNames=new[]{"failure-1-throw","failure-2-open","failure-3-absorb","failure-4-land"};
+            // Evidence captures cost whole frames, so follow the animation (the monster being absorbed) rather than the wall clock.
+            while(Time.realtimeSinceStartup-began<4f&&(mark<marks.Length||FindImage("Enemy Front Art").color.a>=.1f))
+            {
+                peakMotes=Mathf.Max(peakMotes,motes.LiveCount);
+                if(mark<marks.Length&&Time.realtimeSinceStartup-began>=marks[mark])CapturePrismFrame(markNames[mark++]);
+                yield return null;
+            }
+            Assert.That(peakMotes,Is.GreaterThan(0),"The Prism opening and the absorption emit elemental energy motes.");
+            Assert.That(peakMotes,Is.LessThanOrEqualTo(64),"Motes stay inside the authored particle budget.");
             Assert.That(FindImage("Enemy Front Art").color.a,Is.LessThan(.1f));
             Assert.That(FindImage("Battle Item Effect").gameObject.activeInHierarchy,Is.True);
+            yield return new WaitForSecondsRealtime(3.1f);CapturePrismFrame("failure-5-shake");
+            yield return new WaitForSecondsRealtime(.9f);CapturePrismFrame("failure-6-release");
             yield return WaitForBattleAction();
             Assert.That(FindImage("Enemy Front Art").color.a,Is.EqualTo(1f).Within(.01f));
             Assert.That(FindImage("Battle Item Effect").gameObject.activeInHierarchy,Is.False);

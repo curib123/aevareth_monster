@@ -1,0 +1,763 @@
+fileFormatVersion: 2
+guid: a8387c12eaf1af743b7e8ef6098ce04a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4424814936176199778
+    second: nightraven-volley-atlas_0
+  - first:
+      213: 2974832349938737392
+    second: nightraven-volley-atlas_1
+  - first:
+      213: 7952252040192263267
+    second: nightraven-volley-atlas_2
+  - first:
+      213: -3328060751426789680
+    second: nightraven-volley-atlas_3
+  - first:
+      213: -6030938178368155134
+    second: nightraven-volley-atlas_4
+  - first:
+      213: -5172168830035139835
+    second: nightraven-volley-atlas_5
+  - first:
+      213: 6668899452265850781
+    second: nightraven-volley-atlas_6
+  - first:
+      213: -1666597019026974666
+    second: nightraven-volley-atlas_7
+  - first:
+      213: 1626055253450598968
+    second: nightraven-volley-atlas_8
+  - first:
+      213: 2479968550656119735
+    second: nightraven-volley-atlas_9
+  - first:
+      213: 7188230712071987867
+    second: nightraven-volley-atlas_10
+  - first:
+      213: 71817517162640973
+    second: nightraven-volley-atlas_11
+  - first:
+      213: -4652768964407815138
+    second: nightraven-volley-atlas_12
+  - first:
+      213: 5633977425582759991
+    second: nightraven-volley-atlas_13
+  - first:
+      213: 4605156517773186217
+    second: nightraven-volley-atlas_14
+  - first:
+      213: 202659854145210987
+    second: nightraven-volley-atlas_15
+  - first:
+      213: 4441584633315926396
+    second: nightraven-volley-atlas_16
+  - first:
+      213: 191740188938558954
+    second: nightraven-volley-atlas_17
+  - first:
+      213: -8727428857769703501
+    second: nightraven-volley-atlas_18
+  - first:
+      213: -7984058505897224466
+    second: nightraven-volley-atlas_19
+  - first:
+      213: -6795920414912342416
+    second: nightraven-volley-atlas_20
+  - first:
+      213: -7861398932085371874
+    second: nightraven-volley-atlas_21
+  - first:
+      213: -5690356040899253556
+    second: nightraven-volley-atlas_22
+  - first:
+      213: 2609567403384989710
+    second: nightraven-volley-atlas_23
+  - first:
+      213: 1891190876318032783
+    second: nightraven-volley-atlas_24
+  - first:
+      213: -1260996304181545970
+    second: nightraven-volley-atlas_25
+  - first:
+      213: 2021747418725324320
+    second: nightraven-volley-atlas_26
+  - first:
+      213: -5097057961001195313
+    second: nightraven-volley-atlas_27
+  - first:
+      213: -3774029963579912669
+    second: nightraven-volley-atlas_28
+  - first:
+      213: -7863265190949392813
+    second: nightraven-volley-atlas_29
+  - first:
+      213: -1095861205575035009
+    second: nightraven-volley-atlas_30
+  - first:
+      213: -6450284699529425041
+    second: nightraven-volley-atlas_31
+  - first:
+      213: -6293643814549276278
+    second: nightraven-volley-atlas_32
+  - first:
+      213: -4944327340936954935
+    second: nightraven-volley-atlas_33
+  - first:
+      213: -2552603089123474752
+    second: nightraven-volley-atlas_34
+  - first:
+      213: 1070677829389738756
+    second: nightraven-volley-atlas_35
+  - first:
+      213: 276561752361529275
+    second: nightraven-volley-atlas_36
+  - first:
+      213: 4360479626967725824
+    second: nightraven-volley-atlas_37
+  - first:
+      213: 6074943914219119039
+    second: nightraven-volley-atlas_38
+  - first:
+      213: 3393675868393491915
+    second: nightraven-volley-atlas_39
+  - first:
+      213: -716517947978706259
+    second: nightraven-volley-atlas_40
+  - first:
+      213: 756247304888903002
+    second: nightraven-volley-atlas_41
+  - first:
+      213: -6681606834432670400
+    second: nightraven-volley-atlas_42
+  - first:
+      213: 223172565551407610
+    second: nightraven-volley-atlas_43
+  - first:
+      213: -7478773847205197537
+    second: nightraven-volley-atlas_44
+  - first:
+      213: 4793995172092451411
+    second: nightraven-volley-atlas_45
+  - first:
+      213: -3796200324924559522
+    second: nightraven-volley-atlas_46
+  - first:
+      213: -1501846274058432110
+    second: nightraven-volley-atlas_47
+  - first:
+      213: -8209190158395432091
+    second: nightraven-volley-atlas_48
+  - first:
+      213: -1235679039726474129
+    second: nightraven-volley-atlas_49
+  - first:
+      213: 5736279360097466275
+    second: nightraven-volley-atlas_50
+  - first:
+      213: -2712369993888024940
+    second: nightraven-volley-atlas_51
+  - first:
+      213: -6490068409609877093
+    second: nightraven-volley-atlas_52
+  - first:
+      213: 434523310826976468
+    second: nightraven-volley-atlas_53
+  - first:
+      213: 3398935747383086224
+    second: nightraven-volley-atlas_54
+  - first:
+      213: 3232193536365373834
+    second: nightraven-volley-atlas_55
+  - first:
+      213: -4690887935077390184
+    second: nightraven-volley-atlas_56
+  - first:
+      213: -7407134977223380869
+    second: nightraven-volley-atlas_57
+  - first:
+      213: 6823601128738683568
+    second: nightraven-volley-atlas_58
+  - first:
+      213: -6655818999460803063
+    second: nightraven-volley-atlas_59
+  - first:
+      213: 8018475589735850288
+    second: nightraven-volley-atlas_60
+  - first:
+      213: -5433941353041904579
+    second: nightraven-volley-atlas_61
+  - first:
+      213: 2271541242787244690
+    second: nightraven-volley-atlas_62
+  - first:
+      213: 6693995475388954627
+    second: nightraven-volley-atlas_63
+  - first:
+      213: -5813107349523669087
+    second: nightraven-volley-atlas_64
+  - first:
+      213: -5461896375183303939
+    second: nightraven-volley-atlas_65
+  - first:
+      213: -5789992222863984078
+    second: nightraven-volley-atlas_66
+  - first:
+      213: 7464306889834905179
+    second: nightraven-volley-atlas_67
+  - first:
+      213: -7771655622515133220
+    second: nightraven-volley-atlas_68
+  - first:
+      213: 7744620850213497320
+    second: nightraven-volley-atlas_69
+  - first:
+      213: 1982180615258362415
+    second: nightraven-volley-atlas_70
+  - first:
+      213: 5705394280658376897
+    second: nightraven-volley-atlas_71
+  - first:
+      213: -1933272530181025790
+    second: nightraven-volley-atlas_72
+  - first:
+      213: 30676629287303351
+    second: nightraven-volley-atlas_73
+  - first:
+      213: -7750612783986339297
+    second: nightraven-volley-atlas_74
+  - first:
+      213: -5112324029829659503
+    second: nightraven-volley-atlas_75
+  - first:
+      213: 6432716548561285457
+    second: nightraven-volley-atlas_76
+  - first:
+      213: -981380435078986001
+    second: nightraven-volley-atlas_77
+  - first:
+      213: 1542678617268112
+    second: nightraven-volley-atlas_78
+  - first:
+      213: -5554927020777955383
+    second: nightraven-volley-atlas_79
+  - first:
+      213: 8374840430392651682
+    second: nightraven-volley-atlas_80
+  - first:
+      213: 1388640496441626019
+    second: nightraven-volley-atlas_81
+  - first:
+      213: 2266777337916075493
+    second: nightraven-volley-atlas_82
+  - first:
+      213: 6783082005717813042
+    second: nightraven-volley-atlas_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nightraven-volley-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4a71c2b36003fe468a0f6542bc3a3ec
+      internalID: 1662791065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3c93edb757c0543aad6547854e9adf
+      internalID: -1079653879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fd2dbfb1d98b5d4f94f9d45ab136749
+      internalID: -891509392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d61aae725dbc2409364a79f29c3152
+      internalID: 813874634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e1d3d6446f663d48a73500bef15b205
+      internalID: -2087464164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3183b0027a938a24d805133a42213236
+      internalID: -1228295971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b229df3bff17c94ba445b58858fb4ab
+      internalID: 1385305100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c248f77fadd8a942a3214d32a03ac90
+      internalID: 1896118470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45df1c2deb7ef1848895cd270cd8b676
+      internalID: 1307818546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15b83ee519fbcdf47ac7b9ca14870b73
+      internalID: 209048638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2458f9e3327a2044ca0df5efa3052c09
+      internalID: -1084248881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 748711c631420be42a5693b4df8d8b4d
+      internalID: 2088917183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f807f6cbdef1ae244a1715a1c29c639c
+      internalID: 112066150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18dad86cd1ccbfa4bb6bf0fe147977a8
+      internalID: 736622510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b939a12c881a5e443bb96e39526d6254
+      internalID: 1721260253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightraven-volley-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1dafa8fddb6309439e59f91b56f0f5b
+      internalID: -1908858297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 74dfb1a083f34da4da0391f3558d924a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nightraven-volley-00: 1662791065
+      nightraven-volley-01: -1079653879
+      nightraven-volley-02: -891509392
+      nightraven-volley-03: 813874634
+      nightraven-volley-04: -2087464164
+      nightraven-volley-05: -1228295971
+      nightraven-volley-06: 1385305100
+      nightraven-volley-07: 1896118470
+      nightraven-volley-08: 1307818546
+      nightraven-volley-09: 209048638
+      nightraven-volley-10: -1084248881
+      nightraven-volley-11: 2088917183
+      nightraven-volley-12: 112066150
+      nightraven-volley-13: 736622510
+      nightraven-volley-14: 1721260253
+      nightraven-volley-15: -1908858297
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

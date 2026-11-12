@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltalet
   DisplayName: Voltalet
-  FamilyDescription: "Voltalets watch over the highlands from lofty perches, their bright feathers catching the light before a storm."
+  FamilyDescription: Voltalets watch over the highlands from lofty perches, their
+    bright feathers catching the light before a storm.
   Element: 4
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,9 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: -2690792559708188323, guid: f7e629dabcf2ed045b8bd250caf5909a, type: 3}
   Back: {fileID: -2690792559708188323, guid: f7e629dabcf2ed045b8bd250caf5909a, type: 3}
   EvolutionFront:
@@ -40,12 +44,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: da296323a1d801e4a8bd96fbfab998ab, type: 3}
   - {fileID: 8982777049824272652, guid: 620a9b7ca8b072c4ab48eda8014e178b, type: 3}
   - {fileID: -2690792559708188323, guid: c4ec0865f425e6e48a89f3d385883254, type: 3}
-  MaxHp: 90
-  Attack: 11
-  Defence: 13
-  CritPercent: 4
-  Passive: 3
-  Rarity: 2
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 90
+  Attack: 11
+  Defence: 13
+  CritPercent: 4
+  Passive: 3
+  Rarity: 2
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

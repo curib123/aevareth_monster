@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mirecoil
   DisplayName: Mirecoil
-  FamilyDescription: "Mirecoils move patiently through marsh reeds, their winding trails disappearing into the mist above the water."
+  FamilyDescription: Mirecoils move patiently through marsh reeds, their winding
+    trails disappearing into the mist above the water.
   Element: 8
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,9 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   Back: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   EvolutionFront:
@@ -40,12 +44,6 @@ MonoBehaviour:
   - {fileID: 9207541054723020084, guid: e82b1c41416ba0343834e78602d1bce3, type: 3}
   - {fileID: -2690792559708188323, guid: 24c5906bd013f254780db6f7b049f70b, type: 3}
   - {fileID: -2690792559708188323, guid: 6161a436c658dd94b843a473dd41eafe, type: 3}
-  MaxHp: 72
-  Attack: 14
-  Defence: 7
-  CritPercent: 7
-  Passive: 4
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 14
+  Defence: 7
+  CritPercent: 7
+  Passive: 4
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

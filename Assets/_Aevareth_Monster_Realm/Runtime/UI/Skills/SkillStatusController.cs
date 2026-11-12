@@ -10,6 +10,33 @@ namespace Aevareth.UI
     {
         private const int SlotsPerFighter = 7;
         [SerializeField] private RectTransform _statusRoot;
+        [Tooltip("Multiplier for the buff, debuff and shield sprites. Effects are kept inside the screen's width.")]
+        [SerializeField, Range(1f, 4f)] private float _effectScale = 3f;
+        [Tooltip("HUD panels that effects must not cover, such as the two health panels. Effects shrink to fit beneath them.")]
+        [SerializeField] private RectTransform[] _keepClear = System.Array.Empty<RectTransform>();
+        private readonly Vector3[] _corners = new Vector3[4];
+        private const float EdgeMargin = 10f, KeepClearMargin = 6f;
+
+        /// <summary>The lowest local-space bottom edge of a keep-clear panel that sits above this view's monster, or infinity.</summary>
+        private float KeepClearTop(SkillStatusPresentation view, float visibleTop)
+        {
+            float top = float.PositiveInfinity, reach = _effectScale * 180f;
+            for (int i = 0; i < _keepClear.Length; i++)
+            {
+                var area = _keepClear[i];
+                if (area == null || !area.gameObject.activeInHierarchy) continue;
+                area.GetWorldCorners(_corners);
+                float left = float.PositiveInfinity, right = float.NegativeInfinity, bottom = float.PositiveInfinity;
+                for (int c = 0; c < 4; c++)
+                {
+                    Vector3 local = view.rectTransform.InverseTransformPoint(_corners[c]);
+                    left = Mathf.Min(left, local.x); right = Mathf.Max(right, local.x); bottom = Mathf.Min(bottom, local.y);
+                }
+                if (bottom <= visibleTop || right < -reach || left > reach) continue; // below the monster, or beside the effect
+                top = Mathf.Min(top, bottom - KeepClearMargin);
+            }
+            return top;
+        }
         private readonly SkillStatusPresentation[] _views = new SkillStatusPresentation[14];
         private readonly BattleSkill[] _sources = new BattleSkill[14];
         private readonly SkillStatusPresentation[] _templates = new SkillStatusPresentation[14];
@@ -29,7 +56,7 @@ namespace Aevareth.UI
         /// counters still come from the authoritative hit-based battle state.
         /// No more counter text is drawn beside the monster VFX.
         /// </summary>
-        public string HudSummary(bool enemy)
+        public string HudSummary(bool enemy, bool richText = false)
         {
             int start = enemy ? SlotsPerFighter : 0;
             string first = null, second = null;
@@ -40,15 +67,21 @@ namespace Aevareth.UI
                 if (view == null || !view.gameObject.activeSelf || !view.HasStatus) continue;
                 string label = view.CounterText;
                 if (string.IsNullOrWhiteSpace(label)) continue;
+                if (richText) label = "<color=" + (view.IsBeneficial ? HelpfulColor : HarmfulColor) + ">" + label + "</color>";
                 if (first == null) first = label;
                 else if (second == null) second = label;
                 else overflow++;
             }
+            // One short line per effect, so each reads at a glance: "YOU  Attack Up · 3 hits left".
             // Do not create a temporary List<string> each time the HUD refreshes.
             if (first == null) return string.Empty;
-            if (second == null) return first;
-            return overflow > 0 ? first + "  ·  " + second + "  ·  +" + overflow : first + "  ·  " + second;
+            string tag = enemy ? "FOE  " : "YOU  ";
+            if (second == null) return tag + first;
+            string more = overflow > 0 ? "  +" + overflow + " more" : string.Empty;
+            return tag + first + "\n" + tag + second + more;
         }
+
+        private const string HelpfulColor = "#A4EDA0", HarmfulColor = "#FF9C8C";
 
         public int PooledCount
         {
@@ -109,18 +142,13 @@ namespace Aevareth.UI
             bool receiver = skill.Kind == SkillKind.Debuff ? !enemyCaster : enemyCaster;
             int slot = skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
             int start = receiver ? SlotsPerFighter : 0;
-            if (skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield)
+            // Shield, buff and debuff each own one slot per monster. Discard the previous animation of the
+            // SAME category at the confirmed cast marker, before the new effect is revealed.
+            for (int sibling = 0; sibling < SlotsPerFighter; sibling++)
             {
-                // Combat uses one shared buff-or-shield slot per monster. Discard
-                // any previous protective animation at the confirmed cast marker,
-                // before the new effect is revealed (not after the next turn).
-                // Indices 0..3 are Shield, Empower, Guard and Focus.
-                for (int previous = 0; previous <= (int)StatusKind.Focus; previous++)
-                {
-                    if (previous == slot) continue;
-                    Hide(start + previous);
-                    _sources[start + previous] = null;
-                }
+                if (sibling == slot || Category(sibling) != Category(slot)) continue;
+                Hide(start + sibling);
+                _sources[start + sibling] = null;
             }
             _sources[start + slot] = skill;
         }
@@ -129,12 +157,12 @@ namespace Aevareth.UI
         {
             int start = enemy ? SlotsPerFighter : 0;
             int count = 0;
-            int activeSupportSlot = -1;
+            int activeShield = -1, activeBuff = -1, activeDebuff = -1;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
             {
                 if (Turns(battle, enemy, slot, playerPhase) <= 0) continue;
                 count++;
-                if (slot <= (int)StatusKind.Focus) activeSupportSlot = slot;
+                if (slot == 0) activeShield = slot; else if (slot <= (int)StatusKind.Focus) activeBuff = slot; else activeDebuff = slot;
             }
             int badge = 0;
             for (int slot = 0; slot < SlotsPerFighter; slot++)
@@ -143,12 +171,12 @@ namespace Aevareth.UI
                 int index = start + slot, turns = Turns(battle, enemy, slot, playerPhase);
                 if (turns <= 0 || art == null)
                 {
-                    // An expired support may play its normal exit. A REPLACED
-                    // support disappears immediately instead of overlapping the
-                    // new buff/shield (including replacements caused by items).
-                    bool replacedSupport = activeSupportSlot >= 0 &&
-                        slot <= (int)StatusKind.Focus && slot != activeSupportSlot;
-                    Hide(index, !replacedSupport);
+                    // An expired effect may play its normal exit. A REPLACED effect (another
+                    // status of the same category is now active) disappears immediately
+                    // instead of overlapping its replacement, including item replacements.
+                    int replacement = slot == 0 ? activeShield : slot <= (int)StatusKind.Focus ? activeBuff : activeDebuff;
+                    bool replaced = replacement >= 0 && slot != replacement;
+                    Hide(index, !replaced);
                     if (turns <= 0) _sources[index] = null;
                     continue;
                 }
@@ -184,6 +212,37 @@ namespace Aevareth.UI
             }
         }
 
+        /// <summary>
+        /// A new buff or debuff replaces the previous effect of its own category on the receiving monster (a shield
+        /// replaces only a shield, which keeps its single slot). Fade that effect out quietly just before the
+        /// activation marker so it is gone, rather than cut, when the new effect is revealed.
+        /// Idempotent per effect; reduced motion keeps the immediate removal.
+        /// </summary>
+        public void BeginReplacementFade(BattleSkill skill, bool enemyCaster, float seconds, bool reducedMotion)
+        {
+            if (reducedMotion || !SkillStatusPresentation.Supports(skill)) return;
+            bool receiver = skill.Kind == SkillKind.Debuff ? !enemyCaster : enemyCaster;
+            int start = receiver ? SlotsPerFighter : 0, slot = SlotOf(skill);
+            for (int previous = 0; previous < SlotsPerFighter; previous++)
+            {
+                if (previous == slot || Category(previous) != Category(slot)) continue;
+                var view = _views[start + previous];
+                if (view != null && view.gameObject.activeSelf) view.BeginReplaceFade(seconds);
+            }
+        }
+
+        private static int SlotOf(BattleSkill skill) => skill.Kind == SkillKind.Shield ? 0 : (int)skill.Status;
+
+        /// <summary>0 = shield, 1 = buff (Empower, Guard, Focus), 2 = debuff (Weaken, Poison, Sunder).</summary>
+        private static int Category(int slot) => slot == 0 ? 0 : slot <= (int)StatusKind.Focus ? 1 : 2;
+
+        /// <summary>Restores any effect that began a replacement fade when the replacing cast does not resolve.</summary>
+        public void CancelReplacementFade()
+        {
+            for (int i = 0; i < _views.Length; i++)
+                if (_views[i] != null && _views[i].IsReplacing) _views[i].CancelReplaceFade();
+        }
+
         /// <summary>Reveal only this confirmed activation at its marker; other effects await their own presentation.</summary>
         public void PresentActivation(BattleState battle,BattleSkill skill,bool enemyCaster)
         {
@@ -217,12 +276,19 @@ namespace Aevareth.UI
             if(view.Artwork!=null)
             {
                 view.Artwork.FollowMonsterHead=true;
-                view.Artwork.Fit(height,art==_enemy,visibleTop);
+                // The effect's left and right limits are the status root's edges, in the view's own space.
+                float minX=float.NegativeInfinity,maxX=float.PositiveInfinity;
+                if(view.rectTransform.parent is RectTransform parent && parent.rect.width>0f)
+                {
+                    float viewX=parent.InverseTransformPoint(view.rectTransform.position).x;
+                    minX=parent.rect.xMin+EdgeMargin-viewX; maxX=parent.rect.xMax-EdgeMargin-viewX;
+                }
+                view.Artwork.Fit(height,art==_enemy,visibleTop,_effectScale,minX,maxX,KeepClearTop(view,visibleTop));
             }
             if(view.Aura!=null)
             {
                 view.Aura.FollowMonsterHead=true;
-                view.Aura.Fit(height,art==_enemy,visibleTop);
+                view.Aura.Fit(height,art==_enemy,visibleTop,_effectScale);
             }
         }
 
@@ -276,6 +342,8 @@ namespace Aevareth.UI
                 view.rectTransform.position = art.rectTransform.position;
                 FitArtwork(view,art);
                 view.Sample(time, reducedMotion, reducedFlash);
+                // A fully faded, replaced effect is removed; the activation marker still performs its own cleanup.
+                if (view.ReplaceFadeFinished) Hide(i);
             }
         }
 

@@ -293,3 +293,13 @@ Editor remains open, and temporary closure for the clean scoped batch run is
 awaiting user confirmation. No new player build or device verification is
 claimed. Raw source, reference and idle-Editor evidence is local under
 `Logs/PlatformerOnly/`; the temporary inspection tool was removed after use.
+
+## Shared header, 2026-11-11
+
+The Home header is the one app-header design. `CelestialHeader.ReferencePlacement` (flush with the top edge,
+941 x 152 in the 941 x 1672 reference frame) and `CelestialHeader.SharedWalletBand` (the Coin and Crystal wallets
+fill .22 to .83 of the header height) are used by Home, its Codex and, since this change, the Atlas and its Codex.
+The Atlas header is no longer inset by 24 units; its map area starts directly below it. Screens that have no
+Home quick-action stack keep the Inventory bag in the header, as they need the control. Re-apply the Atlas with
+`Tools/Aevareth/Project/Align Atlas Header With Home` (idempotent). `SharedHeaderTests` checks every header's
+wallet band and layout placement in the Home and World Map scenes.

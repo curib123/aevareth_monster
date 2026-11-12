@@ -110,7 +110,24 @@ namespace Aevareth.UI
             if (_irisGraphic != null) _irisGraphic.gameObject.SetActive(false);
             if (_irisFade != null) _irisFade.alpha = 1f;
             if (_irisLoadingGroup != null) _irisLoadingGroup.alpha = 1f;
-            if (_irisBackdrop != null) _irisBackdrop.SetActive(true);
+            if (_irisBackdrop != null)
+            {
+                _irisBackdrop.SetActive(true);
+                var fade = _irisBackdrop.GetComponent<CanvasGroup>();
+                if (fade != null) fade.alpha = 1f;
+            }
+        }
+
+        // While the closed iris waits, the changing world scene fades in and out with the loading panel. The backdrop stands
+        // above the iris in the prefab, so it stays hidden whenever the iris is open and the real scene must show through.
+        private void SyncIrisBackdrop()
+        {
+            if (_irisBackdrop == null || _irisLoadingGroup == null) return;
+            bool show = _irisLoadingGroup.alpha > 0f;
+            if (_irisBackdrop.activeSelf != show) _irisBackdrop.SetActive(show);
+            if (!show) return;
+            var fade = _irisBackdrop.GetComponent<CanvasGroup>();
+            if (fade != null) fade.alpha = _irisLoadingGroup.alpha;
         }
 
         private void PrepareIris(MapElement element)
@@ -169,6 +186,7 @@ namespace Aevareth.UI
                 float panelTarget = !ready && _irisElapsed >= _irisLoadingDelaySeconds ? 1f : 0f;
                 _irisLoadingGroup.alpha = Mathf.MoveTowards(_irisLoadingGroup.alpha, panelTarget,
                     delta / Mathf.Max(.05f, _irisLoadingFadeSeconds));
+                SyncIrisBackdrop();
                 if (!ready || _irisLoadingGroup.alpha > 0f) return;
                 _irisElapsed = 0f;
                 _irisPhase = IrisPhase.Opening;

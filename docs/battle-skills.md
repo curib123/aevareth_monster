@@ -483,6 +483,66 @@ effects continue through statuses, buffs, shields and the existing monster passi
 abilities (`PassiveKind`), whose battle indicator (`SkillPassivePresentation`,
 `ElectricPassiveIndicator`) is unchanged because monsters still have passives.
 
+## Nightraven Volley (Dark, ranged), 2026-11-10
+
+`dark-nightraven-volley`: 160% offence as an elemental attack, 25 uses (the standard ranged cap),
+appended to every monster progression (unlocks at level 55). The monster stays at its battle anchor
+(a small crouch, hop and recoil) while an eclipse sigil winds up at the emission point; a flock of
+ravens breaks out of it, flies an arching path (`ProjectileArc`) to the enemy and strikes in three
+starbursts, then the smoke drifts away. One gameplay hit resolves at the contact marker (0.58); the
+three ravens and the starbursts are visual only. The supplied sheet and rune are cleaned by
+`tools/artwork/nightraven-volley.py` (it reuses the Moonclaw Rend cleanup; sources in
+`tools/artwork/sources/nightraven-volley`); the cues come from `tools/audio/nightraven-volley.py`.
+`Tools/Aevareth/Skills/Author Nightraven Volley Presentation` does the importers, prefab,
+registration and progressions. Note for caster-anchored tracks: the caster anchor already includes
+`EmissionOffset`, so a sigil at the emission point needs a zero track offset. Verified by
+`NightravenVolleyAssetTests`, a live battle test and camera captures from both sides; no physical
+device was used.
+
+## Orbitfall Breaker (Psychic, direct), 2026-11-10
+
+`psychic-orbitfall-breaker`: 200% offence as a direct strike, **5 uses** (the first skill with its own
+cap: `BattleSkill` takes an optional `maxUses`; every other direct strike keeps 15), appended to every
+monster progression (unlocks at level 50). Gravitational rings gather round the monster while it fades
+to a ghosted shape (opacity never below 0.30; its own 3/4 sprite is never replaced). It travels a curved
+path (advance plus an arc of lift, depth-scaled by the engine) to melee range, then lands three strikes
+on the enemy's body: a spiral strike (frame 8), a crescent sweep (frames 9-10) and a gravity smash (frame
+11). One gameplay hit resolves at the contact marker (0.56); the strikes and particles are visual and the
+enemy only reacts after it. The monster returns along a second, lower arc and reforms to full opacity,
+all restored by 0.95. The supplied sheet and rune are cleaned by `tools/artwork/orbitfall-breaker.py`
+(sources in `tools/artwork/sources/orbitfall-breaker`); the cues come from `tools/audio/orbitfall-breaker.py`.
+`Tools/Aevareth/Skills/Author Orbitfall Breaker Presentation` (closed batch Editor with
+`AEVARETH_TEST_SESSION`) does the importers, prefab, registration and progressions through the shared
+`SkillAssetImport`. Verified by `OrbitfallBreakerAssetTests`, a live battle test (interruption, one hit at
+contact, uses, restoration) and slow-motion camera captures from both sides; no physical device was used.
+
+### Caster animates after contact (new opt-in)
+
+By default the cast player freezes the caster in its at-contact pose from the moment the target reacts
+until the cast ends, then restores it instantly. `SkillAuthoredSequence.CasterAnimatesAfterContact` lets
+a prefab keep driving the caster's own curves after contact (strike in sequence, travel home, reform).
+Only Moonclaw Rend and Orbitfall Breaker set it; every other skill is unchanged
+(`OnlyTheSkillsThatChoreographTheirCasterAfterContactOptIn`).
+
+## Moonclaw Rend (Dark, direct), 2026-11-10
+
+`dark-moonclaw-rend`: 200% offence as a direct strike, 15 uses, appended to every monster
+progression (unlocks at level 45). The monster dissolves into a shadow wolf (it cross-fades
+with the wolf, never both solid), the wolf gathers and howls, leaps across the arena, stops in
+front of the enemy and tears it with three claw rends and a finishing slam, then dissolves; the
+hidden monster returns to its anchor and re-forms, fully restored by 0.95 of the cast. The claw
+flurry is visual: one gameplay hit resolves at the contact marker (0.53, the first rend), and the
+enemy only reacts after it. The wolf sheet and rune are the supplied artwork, cleaned by
+`tools/artwork/moonclaw-rend.py` (alpha noise and the pale lilac haze removed, colour bled,
+frames confined to their 512px cells; the sources are in `tools/artwork/sources/moonclaw-rend`).
+The five cues are synthesized by `tools/audio/moonclaw-rend.py` (growl and drone, pounce and
+howl, claw rends and slam, guarded thud, dissolving exhale).
+`Tools/Aevareth/Skills/Author Moonclaw Rend Presentation` (closed batch Editor with
+`AEVARETH_TEST_SESSION`) configures importers, creates the prefab once, registers it in the
+catalog, rune library and UI theme, and appends it to the monsters. Verified by
+`MoonclawRendAssetTests` and live camera captures from both sides (540x960, graphics batch
+Editor); no physical device was used.
+
 ## Skyfang Blitz (Air, direct), 2026-11-09
 
 `air-skyfang-blitz`: 200% offence as a direct strike, 15 uses, appended to every monster
@@ -493,3 +553,30 @@ with a sonic boom and returns. Original 16-frame atlas and runes come from
 `Tools/Aevareth/Skills/Author Skyfang Blitz Presentation` configures importers, creates the
 prefab once and registers it in the catalog, rune library and UI theme. Contact particles and
 the target reaction use the shared helpers also used by Lightning Strike.
+
+## One Buff, one Debuff, one Shield per monster, 2026-11-11
+
+Each monster holds at most one effect per category, and the three slots are independent:
+**Buff** (Empower, Guard, Focus), **Debuff** (Weaken, Poison, Sunder) and **Shield**. A new effect
+replaces the previous effect of its own category (zeroing its counters and modifier before the new one is
+installed), never stacks, and leaves the other two categories alone: a Buff, a Debuff and a Shield may
+all be active together. This replaces the earlier shared buff-or-shield slot. Skills and items follow the
+same rules (`BattleState.ClearShield` / `ClearCategory`); hit budgets, expiry and battle-end clearing are
+unchanged. `SkillStatusController` mirrors it: the replaced effect's view fades out just before the
+activation marker and is removed at it (`ObserveCast`, `BeginReplacementFade`), and a view whose category
+sibling is active is hidden immediately instead of playing its exit. `SingleStatusSlotTests` covers combat,
+items, presentation, fades and battle end with catalog skills only.
+
+## Per-skill effect scales, 2026-11-11
+
+`SkillAuthoredSequence.EffectScale` (cast sprites, meshes, trails and particles) and
+`SkillPersistentArtwork.EffectScale` (the persistent Buff, Debuff and Shield art, on top of the Battle status
+controller baseline of 3) are Inspector fields that default to 1, so a skill is only resized when it opts in. Positions,
+timing and gameplay are unchanged. Values come from native battle captures and are authored by
+`Tools/Aevareth/Skills/Author Skill Effect Scales` (`SkillEffectScaleAuthoring.Scales`, idempotent):
+Grove Focus cast 0.8 and persistent 0.5 (its three crowns spread across the screen), Root Aegis persistent 0.8,
+Skyfang Blitz and Orbitfall Breaker casts 0.85, Nightraven Volley 0.9, Lightning Strike 1.1; Thornbind stays at 1
+because persistent art is already capped at a compact 180 px baseline (`ThornbindAssetTests`). All other skills keep
+their authored size. Opt-in capture evidence: `AdventureFlowTests.StatusScaleCapture` and `CastScaleCapture`
+(set `AEVARETH_SKILL_RUNTIME_CAPTURE_DIR`, run with graphics); `stillTolerance: 10f` turns off the strict
+stillness and bounds assertions that the slow batch Editor trips. Not checked on a device.

@@ -13,6 +13,27 @@ namespace Aevareth.UI
         [SerializeField] private Text _gildedQuestTitle,_gildedQuestGoal;
         [SerializeField] private Image _gildedConditionBackground;
         [SerializeField] private Sprite[] _gildedElements;
+        [Header("Element scenery")]
+        [Tooltip("Home terrace variants indexed by MapElement. Each keeps the base terrace's size, glyph circle and parchment, so only the scenery changes. Missing or null entries keep the authored terrace.")]
+        [SerializeField] private Sprite[] _elementTerraces = System.Array.Empty<Sprite>();
+        private Sprite _baseTerrace;
+
+        /// <summary>Presentation only: shows the active companion's element scenery behind the unchanged Home layout.</summary>
+        private void RefreshElementTerrace(MonsterDefinition monster)
+        {
+            var image = _background != null ? _background.GetComponent<Image>() : null;
+            if (image == null) return;
+            if (_baseTerrace == null) _baseTerrace = image.sprite;
+            int element = monster != null ? (int)monster.Element : -1;
+            Sprite variant = element >= 0 && _elementTerraces != null && element < _elementTerraces.Length ? _elementTerraces[element] : null;
+            Sprite target = variant != null ? variant : _baseTerrace;
+            if (target == null || image.sprite == target) return;
+            Sprite previous = image.sprite;
+            image.sprite = target;
+            // The variants share the base terrace's aspect, so the existing placement already fits; only re-place on a mismatch.
+            if (previous == null || !Mathf.Approximately(previous.rect.width * target.rect.height, target.rect.width * previous.rect.height))
+                ApplyLayout();
+        }
         private void ApplyGildedLayout()
         {
             // Shared reference placements adapt inside the existing safe-area root.

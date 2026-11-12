@@ -1,0 +1,700 @@
+fileFormatVersion: 2
+guid: 965a74bc7b0ae774ca22b7405841a521
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6242780889042155952
+    second: moonclaw-rend-atlas_0
+  - first:
+      213: -2605820002794316138
+    second: moonclaw-rend-atlas_1
+  - first:
+      213: 6140716896228742643
+    second: moonclaw-rend-atlas_2
+  - first:
+      213: -4816141952548811961
+    second: moonclaw-rend-atlas_3
+  - first:
+      213: 4249279618648100021
+    second: moonclaw-rend-atlas_4
+  - first:
+      213: -6538978614985533895
+    second: moonclaw-rend-atlas_5
+  - first:
+      213: 3790848088515546165
+    second: moonclaw-rend-atlas_6
+  - first:
+      213: -1760229615439005483
+    second: moonclaw-rend-atlas_7
+  - first:
+      213: 1276634812280185141
+    second: moonclaw-rend-atlas_8
+  - first:
+      213: -4086959140392832846
+    second: moonclaw-rend-atlas_9
+  - first:
+      213: 9214871237282416392
+    second: moonclaw-rend-atlas_10
+  - first:
+      213: -6032207250508085391
+    second: moonclaw-rend-atlas_11
+  - first:
+      213: 2242169177915998165
+    second: moonclaw-rend-atlas_12
+  - first:
+      213: -2226145811264543891
+    second: moonclaw-rend-atlas_13
+  - first:
+      213: 8011432121470731816
+    second: moonclaw-rend-atlas_14
+  - first:
+      213: 3570917404453136691
+    second: moonclaw-rend-atlas_15
+  - first:
+      213: 6370742494505081664
+    second: moonclaw-rend-atlas_16
+  - first:
+      213: -2878146759491669954
+    second: moonclaw-rend-atlas_17
+  - first:
+      213: 2485395992377245271
+    second: moonclaw-rend-atlas_18
+  - first:
+      213: 4637280829038371564
+    second: moonclaw-rend-atlas_19
+  - first:
+      213: -113240638004574364
+    second: moonclaw-rend-atlas_20
+  - first:
+      213: 7666477453480808958
+    second: moonclaw-rend-atlas_21
+  - first:
+      213: 6864492295673210739
+    second: moonclaw-rend-atlas_22
+  - first:
+      213: 8950142828381638109
+    second: moonclaw-rend-atlas_23
+  - first:
+      213: -6944965313382954939
+    second: moonclaw-rend-atlas_24
+  - first:
+      213: -7770176068119073057
+    second: moonclaw-rend-atlas_25
+  - first:
+      213: -7549461282029755340
+    second: moonclaw-rend-atlas_26
+  - first:
+      213: 5932694613980422741
+    second: moonclaw-rend-atlas_27
+  - first:
+      213: 3825517363999585438
+    second: moonclaw-rend-atlas_28
+  - first:
+      213: 2830130319785157522
+    second: moonclaw-rend-atlas_29
+  - first:
+      213: -770194729576779597
+    second: moonclaw-rend-atlas_30
+  - first:
+      213: -5211290479593087665
+    second: moonclaw-rend-atlas_31
+  - first:
+      213: 593067826808258002
+    second: moonclaw-rend-atlas_32
+  - first:
+      213: 5621710994178387805
+    second: moonclaw-rend-atlas_33
+  - first:
+      213: -2574937005204359856
+    second: moonclaw-rend-atlas_34
+  - first:
+      213: 4205307345346851774
+    second: moonclaw-rend-atlas_35
+  - first:
+      213: -3479236771588598263
+    second: moonclaw-rend-atlas_36
+  - first:
+      213: 2892559713245113659
+    second: moonclaw-rend-atlas_37
+  - first:
+      213: -2280457955194227205
+    second: moonclaw-rend-atlas_38
+  - first:
+      213: 4613833660891505506
+    second: moonclaw-rend-atlas_39
+  - first:
+      213: 7111750706950830621
+    second: moonclaw-rend-atlas_40
+  - first:
+      213: 9099857979188903245
+    second: moonclaw-rend-atlas_41
+  - first:
+      213: -6680832348881533247
+    second: moonclaw-rend-atlas_42
+  - first:
+      213: -9127869005910041541
+    second: moonclaw-rend-atlas_43
+  - first:
+      213: 1113644464481986318
+    second: moonclaw-rend-atlas_44
+  - first:
+      213: -5053420586743442398
+    second: moonclaw-rend-atlas_45
+  - first:
+      213: 7782466850292087931
+    second: moonclaw-rend-atlas_46
+  - first:
+      213: 5737395089570911788
+    second: moonclaw-rend-atlas_47
+  - first:
+      213: 8398552081347426736
+    second: moonclaw-rend-atlas_48
+  - first:
+      213: 8921812439789492917
+    second: moonclaw-rend-atlas_49
+  - first:
+      213: -695239777533651616
+    second: moonclaw-rend-atlas_50
+  - first:
+      213: 9116053704072333148
+    second: moonclaw-rend-atlas_51
+  - first:
+      213: 4828918121694428788
+    second: moonclaw-rend-atlas_52
+  - first:
+      213: -687478675368301858
+    second: moonclaw-rend-atlas_53
+  - first:
+      213: -2708337131145574471
+    second: moonclaw-rend-atlas_54
+  - first:
+      213: 2063208904784369652
+    second: moonclaw-rend-atlas_55
+  - first:
+      213: -3880139654254247944
+    second: moonclaw-rend-atlas_56
+  - first:
+      213: 5824486349593629289
+    second: moonclaw-rend-atlas_57
+  - first:
+      213: -8052667420721046092
+    second: moonclaw-rend-atlas_58
+  - first:
+      213: -830447624483740207
+    second: moonclaw-rend-atlas_59
+  - first:
+      213: 9143070640074762538
+    second: moonclaw-rend-atlas_60
+  - first:
+      213: 4976517127843458365
+    second: moonclaw-rend-atlas_61
+  - first:
+      213: 3845095951883038761
+    second: moonclaw-rend-atlas_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moonclaw-rend-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d2a90923583543428b8fba8241a8865
+      internalID: 1303279086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef67bce2ea6c83b4faef5f2ee1725629
+      internalID: 810599365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ca17e2f733a1341a527a9040abdcec
+      internalID: 513875917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94aa6c390e398af409f41614f3bc08ae
+      internalID: -1343510670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf3d657afafaf46468e4327537a6372b
+      internalID: -2126124627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bd4604acd289e244a16d117bc8fae4f
+      internalID: 449734905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4089e9b3a9e160489f602af68fd29da
+      internalID: -1193521262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5499048aebb9f58428cacdb013d3d71a
+      internalID: 1537338444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffae8250c999f7241bce7f2d5e3f2130
+      internalID: 1797389839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 214299a681dc16048894b66d55d830e0
+      internalID: -701707889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a00d8418c6fc6d44e88d53dbdc66d37b
+      internalID: -1607756171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8c93e1d96682b6468f0828069b13d6c
+      internalID: -448218210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8ed41413a12f2d4997559b7bc5d8692
+      internalID: 1535869475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b965a6c44a1005548bf996d10aab605a
+      internalID: -402307333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cc5c0b610ecf164a80e780ad925b51a
+      internalID: -614406110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moonclaw-rend-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda3b0dfc3750a94481c707863129822
+      internalID: 1240479346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ae840ac26e9c2964d83e347034c591af
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moonclaw-rend-00: 1303279086
+      moonclaw-rend-01: 810599365
+      moonclaw-rend-02: 513875917
+      moonclaw-rend-03: -1343510670
+      moonclaw-rend-04: -2126124627
+      moonclaw-rend-05: 449734905
+      moonclaw-rend-06: -1193521262
+      moonclaw-rend-07: 1537338444
+      moonclaw-rend-08: 1797389839
+      moonclaw-rend-09: -701707889
+      moonclaw-rend-10: -1607756171
+      moonclaw-rend-11: -448218210
+      moonclaw-rend-12: 1535869475
+      moonclaw-rend-13: -402307333
+      moonclaw-rend-14: -614406110
+      moonclaw-rend-15: 1240479346
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

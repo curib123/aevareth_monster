@@ -63,7 +63,7 @@ namespace Aevareth.Tests.EditMode
             _catalog.FindItem(ItemIds.VitalDraught).Price=71;
             var fields=new UnityEditor.SerializedObject(_catalog);fields.FindProperty("_items").arraySize=3;fields.ApplyModifiedPropertiesWithoutUndo();
             var defaults=CommerceCatalog.CreateDefaults();
-            try{_catalog.AddMissingDefaults(defaults);_catalog.AddMissingDefaults(defaults);Assert.That(_catalog.Items.Count,Is.EqualTo(23));Assert.That(_catalog.FindItem(ItemIds.VitalDraught).Price,Is.EqualTo(71));Assert.That(_catalog.IsValid,Is.True);}
+            try{_catalog.AddMissingDefaults(defaults);_catalog.AddMissingDefaults(defaults);Assert.That(_catalog.Items.Count,Is.EqualTo(24));Assert.That(_catalog.FindItem(ItemIds.VitalDraught).Price,Is.EqualTo(71));Assert.That(_catalog.IsValid,Is.True);}
             finally{Object.DestroyImmediate(defaults);}
         }
         [TestCase("greater-vital-draught",ItemEffect.Heal,50,0)]

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glimbug
   DisplayName: Glimbug
-  FamilyDescription: "Glimbugs drift through the evening air like tiny lanterns, gathering wherever the light begins to fade."
+  FamilyDescription: Glimbugs drift through the evening air like tiny lanterns, gathering
+    wherever the light begins to fade.
   Element: 6
   SkillProgression:
   - grass-leaf-dart
@@ -26,6 +27,9 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
   Back: {fileID: -2690792559708188323, guid: b2dac1ad06dcee54e87dde792dbc9954, type: 3}
   EvolutionFront:
@@ -40,12 +44,6 @@ MonoBehaviour:
   - {fileID: 4333283870218021683, guid: 2259815bb339a2e4f8330ff4c178f35b, type: 3}
   - {fileID: -2690792559708188323, guid: 7489a08913e576745a37a4ebd5d2a864, type: 3}
   - {fileID: -2690792559708188323, guid: f9199bd3e48787b4fb6d84a9982997ce, type: 3}
-  MaxHp: 78
-  Attack: 13
-  Defence: 9
-  CritPercent: 6
-  Passive: 3
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 3
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

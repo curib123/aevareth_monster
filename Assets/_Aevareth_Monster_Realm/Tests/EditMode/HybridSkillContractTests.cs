@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             var source = AssetDatabase.LoadAssetAtPath<TextAsset>(
                 "Assets/_Aevareth_Monster_Realm/Tests/Fixtures/skill-hybrid-identity.json");
             var entries = JsonUtility.FromJson<Baseline>(source.text).skills;
-            Assert.That(entries, Has.Length.EqualTo(121));
+            Assert.That(entries, Has.Length.EqualTo(124));
             foreach (var entry in entries)
             {
                 var skill = BattleSkills.Find(entry.id);

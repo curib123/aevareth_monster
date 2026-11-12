@@ -181,6 +181,33 @@
       "maxUses": 15
     },
     {
+      "id": "dark-moonclaw-rend",
+      "name": "Moonclaw Rend",
+      "type": "Attack",
+      "iconGuid": "e811869940589b6499722f53df489d6b",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 15
+    },
+    {
+      "id": "psychic-orbitfall-breaker",
+      "name": "Orbitfall Breaker",
+      "type": "Attack",
+      "iconGuid": "bb721969337add74c8a065a18642ddb7",
+      "iconFileId": 21300000,
+      "originalEffect": "200% offence as a direct strike.",
+      "maxUses": 5
+    },
+    {
+      "id": "dark-nightraven-volley",
+      "name": "Nightraven Volley",
+      "type": "Attack",
+      "iconGuid": "50037398a1fc21c43832f27476e7328d",
+      "iconFileId": 21300000,
+      "originalEffect": "160% offence as an elemental attack.",
+      "maxUses": 25
+    },
+    {
       "id": "water-leeching-current",
       "name": "Leeching Current",
       "type": "Attack",

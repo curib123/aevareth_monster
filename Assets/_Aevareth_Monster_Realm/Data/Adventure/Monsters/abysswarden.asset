@@ -27,6 +27,9 @@ MonoBehaviour:
   - grass-root-aegis
   - grass-thornbind
   - grass-seed-lance
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
   Back: {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
   EvolutionFront:
@@ -41,18 +44,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 808629ed7f296e54d936078170cfd5fa, type: 3}
   - {fileID: 21300000, guid: ba974ed76b58d154da8b36759cbd274e, type: 3}
   - {fileID: 21300000, guid: 1d5ce81b305bdea4a9a943742a5625a8, type: 3}
-  MaxHp: 72
-  Attack: 12
-  Defence: 6
-  CritPercent: 5
-  Passive: 2
-  Rarity: 2
-  Type: 3
-  AcquisitionMethods: 8
-  ShopPriceOverride: 0
-  EncounterLevelOverride: 0
-  AcquiredLevelOverride: 1
-  LockedEvolutionStage: 5
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -84,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

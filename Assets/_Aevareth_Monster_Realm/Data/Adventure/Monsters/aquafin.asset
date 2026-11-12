@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aquafin
   DisplayName: Aquafin
-  FamilyDescription: "Aquafins play in clear shallows and follow the turning tide, their bright fins glimmering beneath the water."
+  FamilyDescription: Aquafins play in clear shallows and follow the turning tide,
+    their bright fins glimmering beneath the water.
   Element: 1
   SkillProgression:
   - electric-lightning-strike
@@ -26,6 +27,9 @@ MonoBehaviour:
   - grass-root-aegis
   - grass-thornbind
   - grass-seed-lance
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   Back: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   EvolutionFront:
@@ -40,12 +44,6 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 8db37ee0d42fcd8439efffda03d2d11b, type: 3}
   - {fileID: -2690792559708188323, guid: d7920d56f6604da4aa91416bccf53f7a, type: 3}
   - {fileID: -2690792559708188323, guid: 4b949898dac89754c99d7cd274744a30, type: 3}
-  MaxHp: 72
-  Attack: 12
-  Defence: 6
-  CritPercent: 5
-  Passive: 2
-  Rarity: 0
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  LockedEvolutionStage: 0

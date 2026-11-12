@@ -27,6 +27,9 @@ MonoBehaviour:
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
+  - dark-moonclaw-rend
+  - psychic-orbitfall-breaker
+  - dark-nightraven-volley
   Front: {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
   Back: {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
   EvolutionFront:
@@ -41,18 +44,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d081b5f6454b62341bb2790674c90a32, type: 3}
   - {fileID: 21300000, guid: a40584d972cb22243988d1e26c8ec9bd, type: 3}
   - {fileID: 21300000, guid: 2750c1c139e4c94448cef104980dec06, type: 3}
-  MaxHp: 66
-  Attack: 15
-  Defence: 5
-  CritPercent: 8
-  Passive: 1
-  Rarity: 2
-  Type: 3
-  AcquisitionMethods: 8
-  ShopPriceOverride: 0
-  EncounterLevelOverride: 0
-  AcquiredLevelOverride: 1
-  LockedEvolutionStage: 5
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -84,3 +75,16 @@ MonoBehaviour:
     HoverHeight: 0
     ShadowScale: {x: 0.65, y: 0.13}
     ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 1
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  LockedEvolutionStage: 5

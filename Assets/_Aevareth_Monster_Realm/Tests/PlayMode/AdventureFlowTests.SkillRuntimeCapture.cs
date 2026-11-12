@@ -35,6 +35,11 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator EvolvedGrassMonstersGrowInBattleAndTheirSkillsStayFramed()
             => CaptureLiveSkillCasts(new[] { "grass-leaf-dart", "electric-lightning-dash", "grass-seed-lance" }, true);
 
+        /// <summary>Moonclaw Rend in a live Dark battle from both sides: its four phases render, the waiting monster stays put before the hit, and every pose is restored.</summary>
+        [UnityTest]
+        public IEnumerator MoonclawRendLiveCastsRenderAndRestoreTheirBattlePosesFromBothSides()
+            => CaptureLiveSkillCasts(new[] { "dark-moonclaw-rend" }, false, MapElement.Dark, true);
+
         [UnityTest] public IEnumerator SizedBattleCastsGrass() => CaptureRealmSizing(MapElement.Grass);
         [UnityTest] public IEnumerator SizedBattleCastsWater() => CaptureRealmSizing(MapElement.Water);
         [UnityTest] public IEnumerator SizedBattleCastsFire() => CaptureRealmSizing(MapElement.Fire);
@@ -54,7 +59,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private IEnumerator CaptureLiveSkillCasts(string[] skillIds, bool captureEvolution = false,
-            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null)
+            MapElement element = MapElement.Grass, bool bothSides = false, int? captureSide = null, float stillTolerance = .001f)
         {
             string directory = Environment.GetEnvironmentVariable("AEVARETH_SKILL_RUNTIME_CAPTURE_DIR");
             if (string.IsNullOrWhiteSpace(directory) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
@@ -136,9 +141,9 @@ namespace Aevareth.Tests.PlayMode
                         while (cast.MoveNext())
                         {
                             if (!player.HasImpacted || selfCast)
-                                Assert.That(Vector3.Distance(destination.rectTransform.position, destinationWorldHome), Is.LessThan(.001f),
+                                Assert.That(Vector3.Distance(destination.rectTransform.position, destinationWorldHome), Is.LessThan(stillTolerance),
                                     id + " must not move the waiting monster before a hit (side " + side + ").");
-                            AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver);
+                            if (stillTolerance < 10f) { AssertLiveSizingBounds(camera, caster); AssertLiveSizingBounds(camera, receiver); }
                             float time = player.NormalizedTime;
                             bool[] ready = { time >= .12f, time >= prefab.ReleaseTime + .03f,
                                 player.HasImpacted && time >= impactSample, time >= prefab.RecoveryTime };

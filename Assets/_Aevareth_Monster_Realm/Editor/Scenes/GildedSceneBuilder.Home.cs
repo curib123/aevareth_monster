@@ -43,7 +43,7 @@ namespace Aevareth.Editor
             Hide(Read<RectTransform>(hub,"_titleButton"));
 
             var collection=Read<RectTransform>(hub,"_collection");
-            var restHeading=collection.Find("Rest Collection Heading").GetComponent<Text>();restHeading.text="Collection";GildedArtBuilder.Format(restHeading,38,true);
+            var restHeading=collection.Find("Rest Collection Heading").GetComponent<Text>();restHeading.text="Party Companion";GildedArtBuilder.Format(restHeading,38,true);
             Hide(collection,"Automatic Rest Caption");
             var gallery=collection.GetComponent<MonsterRestCollection>();var template=Read<MonsterRestCard>(gallery,"_template");
             var restPanel=template.GetComponent<MonsterCardPanel>();StyleCard(restPanel,true);
