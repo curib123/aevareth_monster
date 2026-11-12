@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -6,8 +9,28 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class SuppliedOstTests
     {
-        // No supplied music recording remains: Home, every field and every battle cue play the generated
-        // loops pinned by CalmHarpMusicTests, ElementalWorldMusicTests and BattleMusicTests.
+        // Home and every elemental field left this set when they were replaced by the calm harp loops
+        // and the elemental world loops (see CalmHarpMusicTests and ElementalWorldMusicTests); the
+        // ordinary wild-battle recording is the one supplied recording still in the game.
+        [Test] public void TheSuppliedWildBattleRecordingKeepsItsExactPayloadAndCorrectGameSlot()
+        {
+            var expected=new Dictionary<string,string>
+            {
+                {"bgm_battle_wild","6b1741bc84c3e567b49e8abfcb8fe7ad2856ed787f70568f9e83ef35625fc925"},
+            };
+            using(var catalog=GameMusicCatalog.Load())
+            using(var sha=SHA256.Create())
+                foreach(var pair in expected)
+                {
+                    var cue=catalog.Find(pair.Key);Assert.That(cue,Is.Not.Null);
+                    string path="Assets/_Aevareth_Monster_Realm/Resources/"+cue.resource+".ogg";
+                    string actual=System.BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-","").ToLowerInvariant();
+                    Assert.That(actual,Is.EqualTo(pair.Value),pair.Key+" must use the supplied recording, not a replacement composition.");
+                    Assert.That(cue.gain,Is.InRange(.3f,1f),"Level matching attenuates the louder reference tracks.");
+                    Assert.That(cue.bpm,Is.GreaterThan(0));Assert.That(cue.beatUnit==4||cue.beatUnit==8,Is.True);
+                }
+        }
+
         [Test] public void LegacyFeedbackIsCalibratedWithoutChangingUserVolumeAndFastClicksDoNotChopTheVoice()
         {
             bool hadMute=PlayerPrefs.HasKey(AevarethUiPreferences.MutedKey),hadUi=PlayerPrefs.HasKey(AevarethUiPreferences.UiVolumeKey);
