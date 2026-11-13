@@ -200,6 +200,7 @@ namespace Aevareth.Editor
                         SweepPlaces(result, RigFor(map), session, monsters, pair.Key);
                     }
                 }
+                if (string.IsNullOrEmpty(onlyWorld)) CheckMigratedSaves(result, RigFor, maps, catalog, commerce, monsters, scratch);
             }
             finally
             {
@@ -461,6 +462,44 @@ namespace Aevareth.Editor
                         break;
                     }
                 }
+            }
+        }
+
+
+        // ---- Saves from before the Falling Star: earlier worlds beaten, the current world part-walked ---------------------------------
+
+        /// <summary>
+        /// A player updating from the earlier story: some worlds already beaten, the current one with a scatter of road places already
+        /// walked. The beaten worlds count as finished, the current one starts its story fresh, and every course must still agree.
+        /// </summary>
+        private static void CheckMigratedSaves(Result result, Func<MapDefinition, Rig> rigFor, MapDefinition[] maps, RealmAdventureCatalog catalog,
+            CommerceCatalog commerce, MonsterDefinition[] monsters, string scratch)
+        {
+            foreach (int k in new[] { 0, 1, 5, 9 })
+            {
+                var map = maps[k];
+                var completed = new List<string>();
+                for (int i = 0; i < k; i++) completed.Add(maps[i].Id + "/guardian");
+                int index = 0;
+                var walked = new List<string>();
+                foreach (var node in map.Nodes)
+                    if (node != null && node.Trigger == NodeTrigger.None && index++ % 3 == 0) { completed.Add(map.Id + "/" + node.Id); walked.Add(node.Id); }
+                string path = Path.Combine(scratch, "migrated-" + map.Id + ".json");
+                string last = walked.Count > 0 ? walked[walked.Count - 1] : "arrival";
+                File.WriteAllText(path, "{\"version\":14,\"currentMapId\":\"" + map.Id + "\",\"completedNodes\":[" + string.Join(",", completed.Select(c => "\"" + c + "\"")) +
+                    "],\"storyFlags\":[\"adventure-system-initialized\",\"adventure-expanded-journey\"],\"currentNodes\":[{\"mapId\":\"" + map.Id + "\",\"nodeId\":\"" + last + "\",\"facing\":0}]}");
+                var session = new WorldSession(path);
+                if (!session.TryInitializeAdventure(catalog, commerce, Starter, monsters)) { result.Add(map.Id, "migrated", "an earlier save could not start the new story: " + session.LastError); continue; }
+                result.Count("migrated");
+                for (int i = 0; i < k; i++)
+                    if (!session.IsAdventureComplete(FallingStarStory.BeatId(maps[i].Id, FallingStarStory.BeatsPerWorld)))
+                        result.Add(map.Id, "migrated", "the beaten world " + maps[i].Id + " is not counted as finished");
+                session.SelectMap(map);
+                CheckState(result, rigFor(map), session, "migrated save, " + k + " worlds beaten, at " + last);
+                var objective = ExplorationGuidance.Destination(session, map) ?? ExplorationGuidance.NextStep(session, map);
+                if (objective == null) result.Add(map.Id, "migrated", "an earlier save has no objective in " + map.Id);
+                else if (objective.Id != FallingStarStory.Find(map.Id).Beats[0].NodeId)
+                    result.Add(map.Id, "migrated", "an earlier save in " + map.Id + " starts at '" + objective.Id + "' instead of the first step");
             }
         }
 
