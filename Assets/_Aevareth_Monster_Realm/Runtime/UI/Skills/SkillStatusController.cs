@@ -186,6 +186,17 @@ namespace Aevareth.UI
                 }
                 _fighterItemSources.TryGetValue(FighterKey(battle, enemy), out string itemStyle);
                 BattleSkill source = itemStyle == null ? _sources[index] : null;
+                if (itemStyle == null && source == null && slot == (int)StatusKind.Poison && _catalog != null)
+                {
+                    // Older checkpoints keep Poison counters without cast history; only an unambiguous source is safe.
+                    foreach (var candidate in BattleSkills.All)
+                    {
+                        if (candidate.Kind != SkillKind.Debuff || candidate.Status != StatusKind.Poison) continue;
+                        if (source != null) { source = null; break; }
+                        source = candidate;
+                    }
+                    _sources[index] = source;
+                }
                 var prefab = source != null && _catalog != null ? _catalog.Find(source.Id) : null;
                 var template = prefab != null ? prefab.GetComponentInChildren<SkillStatusPresentation>(true) : null;
                 // A new source can have a different authored hierarchy. Instantiate that template,

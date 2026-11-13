@@ -1094,6 +1094,88 @@
      "beats": []
     }
    ]
+  },
+  {
+   "skill": "poison-venomglass-dart",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-charge.wav",
+     "beats": [
+      {
+       "name": "glass facet 1",
+       "normalized": 0.02,
+       "seconds": 0.042
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-release.wav",
+     "beats": [
+      {
+       "name": "thorn release",
+       "normalized": 0.3,
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-impact.wav",
+     "beats": [
+      {
+       "name": "venomglass puncture",
+       "normalized": 0.6,
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-block.wav",
+     "beats": [
+      {
+       "name": "guarded ricochet",
+       "normalized": 0.6,
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-recovery.wav",
+     "beats": [
+      {
+       "name": "venom dispersal",
+       "normalized": 0.82,
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-status-hit.wav",
+     "beats": [
+      {
+       "name": "poison pulse",
+       "normalized": -1.0,
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomglass-dart-status-exit.wav",
+     "beats": [
+      {
+       "name": "venom dispersal",
+       "normalized": -1.0,
+       "seconds": 0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -13,6 +13,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator MoonclawRendInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-moonclaw-rend", 15, true);
         [UnityTest] public IEnumerator OrbitfallBreakerInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("psychic-orbitfall-breaker", 5, true);
         [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 25, false);
+        [UnityTest] public IEnumerator VenomglassDartInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venomglass-dart", 10, false);
 
         // The monster's idle breathing moves its scale by about one percent; anything more is a leftover cast offset.
         private static void AssertIdlePose(RectTransform caster, Vector3 scale, Quaternion rotation)
@@ -26,7 +27,7 @@ namespace Aevareth.Tests.PlayMode
         /// hit (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
         /// position, scale, rotation and opacity are exactly restored afterwards.
         /// </summary>
-        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels)
+        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false)
         {
             yield return OpenAuthoredSkillBattle("bramblekin", id, 60);
             var screen = CurrentBattleScreen(); var battle = screen.State;
@@ -34,6 +35,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.Skills[slot].MaxUses, Is.EqualTo(maximumUses));
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(maximumUses), "A fresh battle starts with every use.");
             var player = SceneComponent<BattleCinematicPlayer>();
+            player.ReducedMotion = reducedMotion;
             float contact = player.Catalog.Find(id).ContactTime;
             var arena = NativeField<RectTransform>(player, "_arena");
             var casterImage = FindImage("Player Back Art"); var caster = casterImage.rectTransform;
@@ -63,6 +65,13 @@ namespace Aevareth.Tests.PlayMode
             while (player.IsPlaying && Time.realtimeSinceStartupAsDouble < deadline)
             {
                 float t = player.NormalizedTime;
+                if (reducedMotion)
+                {
+                    Assert.That(arena.anchoredPosition, Is.EqualTo(cameraOrigin));
+                    Assert.That(arena.localScale, Is.EqualTo(cameraScale));
+                    Assert.That(caster.anchoredPosition, Is.EqualTo(origin));
+                    Assert.That(target.anchoredPosition, Is.EqualTo(targetOrigin));
+                }
                 if (battle.TurnNumber == turn && t < contact)
                 {
                     Assert.That(battle.EnemyHp, Is.EqualTo(hp), "No damage before the contact marker, t=" + t);

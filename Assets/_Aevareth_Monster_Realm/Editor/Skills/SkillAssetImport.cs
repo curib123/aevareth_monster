@@ -30,8 +30,11 @@ namespace Aevareth.Editor
                 settings.loadType = AudioClipLoadType.DecompressOnLoad;
                 settings.compressionFormat = AudioCompressionFormat.PCM;
                 settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+                settings.preloadAudioData = false;
                 importer.defaultSampleSettings = settings;
-                importer.forceToMono = true;
+                importer.forceToMono = false; // Masters are already mono; match SkillCueImportAuthoring without normalization.
+                importer.loadInBackground = false;
+                importer.ClearSampleSettingOverride("Android");
                 importer.SaveAndReimport();
             }
         }

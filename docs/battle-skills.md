@@ -650,3 +650,70 @@ re-timed against the saved animations. See `docs/anime-skill-sfx.md` for the met
 audit, validation and what was not verified. The audio notes in the older sections above describe the
 previous cues. Skill cues now play at their authored pitch (`BattleSoundMix`), and damaging hits
 briefly duck the battle music.
+
+## Venomglass Dart (Poison, Debuff), 2026-11-14
+
+`poison-venomglass-dart` is the thirteenth production skill: 75% offence on one
+confirmed hit, then Poison for three later incoming hits, ten uses. Each Poison
+charge deals the existing 5% maximum-HP damage; the application hit never spends
+the new budget. An intact shield that fully absorbs the dart blocks Poison.
+Recasting refreshes it; a successful replacement effect, cleansing or battle end
+clears it through the existing single-effect owner. Combat and save formats are
+unchanged. It is appended to the current shared pool on all 80 monster
+definitions, unlocking at level 60; existing progression order and starters stay.
+
+The monster stays anchored while a venom bead crystallizes into a faceted glass
+thorn. Its short helical flight ends at the target's contact marker; glass shards
+and liquid droplets scatter and dissolve. The original 16-frame atlas also owns
+a compact looping trio of venom drops above the affected monster. The HUD shows
+the authoritative remaining-hit count. Cast duration is 2.1 seconds; normalized
+release, contact and recovery markers are 0.30, 0.60 and 0.82. A restrained contact
+accent uses the shared reduced-motion, reduced-flash and cancellation behavior.
+
+`Tools/Aevareth/Skills/Author Venomglass Dart Presentation`
+(`VenomglassDartAuthoring.Author`) is a narrow, explicit operation requiring a
+closed batch Editor and `AEVARETH_TEST_SESSION`. It imports and registers the
+new assets without rebuilding an existing prefab. Artwork sources and the
+built-in image-generation prompts are retained under
+`tools/artwork/sources/venomglass-dart`; `tools/artwork/venomglass-dart.py` prepares
+the transparent atlas and two rune sizes using the established production pass.
+`tools/audio/venomglass-dart.py` composes seven original 48-kHz mono cues against
+the saved prefab: charge, release, impact, block, recovery, Poison hit and exit.
+The shared renderer and timing fixture include the new skill.
+
+Older checkpoints retain Poison counters without the casting history. The status
+presenter can recover its original template when there is exactly one production
+Poison skill and no remembered skill or item source. Ambiguous sources keep the
+generic fallback; other status categories are unchanged. A real snapshot
+roundtrip with a fresh status controller verifies the original droplets, cues,
+remaining charges, next damage tick and replacement cleanup.
+
+Validation in closed, scoped Unity 6000.5.6f1 batch sessions: 58 focused EditMode
+checks and four new graphics-enabled PlayMode checks pass. They cover combat,
+shield blocking, saving, status lifecycle, registration, learnsets, saved
+bindings, audio, interruption, exact contact, one use, pose/camera restoration
+and this skill's reduced-motion/reduced-flash playback. All 12 offline audio
+tests pass; all seven new cues reproduce byte-for-byte. Rerunning the explicit
+authoring operation adds zero progressions and leaves the checked saved assets
+byte-identical. Existing scene/prefab/metadata files remain unchanged, and each
+of the 80 monster changes is a single appended skill ID.
+
+Four cast phases from each side, five evolution-framing views and the persistent
+Poison indicator were captured and representative images inspected at 360x640
+and 540x960. These are native camera renders, not device evidence. Android
+packaging, physical-device performance and subjective audio audition were not
+verified. Raw XML, hashes, sound measurements and images are under
+`Logs/VenomglassDart/`.
+
+The whole-project suite is not certified. The expanded EditMode run was stopped
+after over ten minutes without a final result. Five Water-related cases in
+`BattleSkillTests` fail identically with the original pre-change catalog:
+`AvailabilityDamageAndIntentQueriesDoNotMutateState`,
+`LevelFifteenBattleStartsWithFourUnlockedMovesAndFullEnergyForBothCombatants`,
+and the Water/Fire, Water/Grass and Water/Water cases of
+`SkillsUseTheTenElementEffectivenessTable`. The broader PlayMode selection also
+reported four failures in existing tests: the two `AuthoredSkillCinematicTests` strict
+world-corner stillness checks, `FirstCastPreloadsOnlyItsOwnImportedCuesBeforeTheClockStarts`
+and `SkillParticleImpactTests.EightParticleImpactsStayOnTheBattleClockAndClearOnPoolDisable`
+(which still references retired `grass-vine-lash`). Those test files were not
+modified by this skill addition.

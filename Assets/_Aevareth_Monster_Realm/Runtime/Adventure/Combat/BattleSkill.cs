@@ -144,7 +144,9 @@ namespace Aevareth.Adventure
                 // the shield breaker (Shatter); both keep one gameplay hit, their uses and their presentation.
                 new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,180,SkillKind.Direct,behavior:SkillBehavior.Drain),
                 new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,behavior:SkillBehavior.Shatter,maxUses:5),
-                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,160)
+                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,160),
+                new BattleSkill("poison-venomglass-dart","Venomglass Dart",MapElement.Poison,0,75,
+                    SkillKind.Debuff,StatusKind.Poison,3,60)
             };
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);

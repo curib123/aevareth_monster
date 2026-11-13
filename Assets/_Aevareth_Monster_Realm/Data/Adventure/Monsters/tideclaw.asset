@@ -30,6 +30,7 @@ MonoBehaviour:
   - dark-moonclaw-rend
   - psychic-orbitfall-breaker
   - dark-nightraven-volley
+  - poison-venomglass-dart
   Front: {fileID: -2690792559708188323, guid: 5aa38412ad0a84b47bc61d36c644e2a0, type: 3}
   Back: {fileID: -2690792559708188323, guid: 5aa38412ad0a84b47bc61d36c644e2a0, type: 3}
   EvolutionFront:

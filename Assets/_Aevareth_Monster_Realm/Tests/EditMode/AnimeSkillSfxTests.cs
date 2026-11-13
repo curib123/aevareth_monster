@@ -117,7 +117,7 @@ namespace Aevareth.Tests.EditMode
         public void EveryLiveCueIs48kMonoPcmDecompressedOnLoadAndLoadedPerCast()
         {
             var cues = SkillCueImportAuthoring.LiveCues();
-            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 6), "Five cast cues per skill and three persistent statuses.");
+            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8), "Five cast cues per skill and four persistent statuses.");
             foreach (var clip in cues)
             {
                 string path = AssetDatabase.GetAssetPath(clip);

@@ -25,7 +25,7 @@ from anime_sfx.unity_yaml import ROOT  # noqa: E402
 
 SKILLS = ['grass-leaf-dart', 'electric-lightning-dash', 'grass-grove-focus', 'grass-root-aegis', 'grass-thornbind',
           'grass-seed-lance', 'water-pressure-needle', 'electric-lightning-strike', 'air-skyfang-blitz',
-          'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley']
+          'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley', 'poison-venomglass-dart']
 FIXTURE = os.path.join(ROOT, 'Tests', 'Fixtures', 'skill-sfx-sync.json')
 
 
