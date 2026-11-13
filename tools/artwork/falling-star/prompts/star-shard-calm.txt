@@ -1,0 +1,5 @@
+﻿Use your built-in image generation tool to EDIT the attached image (it is the edit target, reference image 1) and save the result as a PNG.
+Keep the exact same object, shape, facets, camera angle, size, position and canvas dimensions. Change ONLY the material and colors as described below.
+Output rules: genuinely transparent background (real alpha channel); no ground, no cast shadow, no glow halo outside the object, no backdrop, no text. Keep the same empty margin around the object. Do not create any other files.
+Change: the dark crystal shard becomes calm and healed: a serene luminous crystal in warm pale gold and soft white with gentle rose-gold light in its facets and a soft inner glow. Remove all dark indigo, black and magenta colors and all dark cracks. Keep the small floating splinters, now bright gold-white too. Friendly, hopeful mood.
+Save the final image as C:\aev-art-work\out\star-shard-calm.png (copy it from wherever the image tool saved it). Reply with only the final path and size.

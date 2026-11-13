@@ -1,0 +1,6 @@
+﻿Use your built-in image generation tool to create ONE raster image asset for a 2D anime-fantasy monster-collection mobile game, then save it as a PNG.
+Style: painterly anime-fantasy game prop in the same family as reference image 1 (rich saturated colors, crisp clean silhouette, soft rim light, fine hand-painted detail). It will sit on a side-scrolling game road, in front of a painted background, so it must read clearly on any background.
+Output rules: genuinely transparent background (real alpha channel); no ground plane, no cast shadow, no glow halo outside the object, no backdrop, no checkerboard, no text or letters; keep a small empty margin (at least 4 percent) around the object so nothing is clipped. Do not create any other files.
+Asset: an ice cocoon that traps a traveler.
+Subject: a translucent pale-blue ice crystal cocoon shaped like an upright oval block, sized to fully cover one standing chibi-proportioned character, canvas 768x1024. Ice facets, frost sparkles, a faint cyan glow, thick bright rim edges. The inside area must be mostly clear glassy ice at roughly 50 percent opacity so a character placed behind it stays visible, nothing inside it. Flat base.
+Save the final image as C:\aev-art-work\out\ice-cocoon.png (copy it from wherever the image tool saved it). Reply with only the final path and size.

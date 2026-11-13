@@ -1,0 +1,12 @@
+Use your built-in image generation tool to create ONE raster image asset for a 2D anime-fantasy monster-collection mobile game, then save it as a PNG.
+
+Asset: a small floating "quest marker" icon, a bold question mark, used in the game world above a character to say "talk to me next".
+Reference image 1 (attached, wayfarer-medallion.png) is the game's existing UI medallion: an aged muted-bronze double ring around a warm cream parchment disc. Match that material language exactly: muted bronze metal rim, warm cream parchment face, subtle aged texture.
+
+Design:
+- A single round medallion icon: the bronze double rim and cream parchment disc from the reference, with a bold, friendly, slightly embossed question mark "?" in deep warm brown-bronze in the middle of the parchment.
+- Painterly anime-fantasy finish, clean readable silhouette at small size (it will be shown about 1/4 inch wide on a phone), soft inner shading only, NO text other than the "?" glyph.
+- Centered, square canvas 1024x1024, the medallion fills about 88 percent of the width.
+- Genuinely transparent background (real alpha channel). No drop shadow, no glow halo, no backdrop, no checkerboard, no border outside the medallion.
+
+Save the final image as C:\aev-art-work\out\quest-marker.png (copy it from wherever the image tool saved it). Do not create any other files. Reply with only the final file path and the image size.
