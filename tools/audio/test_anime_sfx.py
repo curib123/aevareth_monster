@@ -91,6 +91,40 @@ class Catalog(unittest.TestCase):
 
 
 class Render(unittest.TestCase):
+    def test_crisp_charges_avoid_sustained_pitched_whines(self):
+        # A narrow carrier dominating several frames reads as a whistle/beep instead of gathering energy.
+        for skill_id in runner.SKILLS:
+            with self.subTest(skill=skill_id):
+                designed = runner.load(skill_id).score()
+                x = designed.cues['charge'].master()
+                size = 4096
+                prominence = []
+                for start in range(0, len(x) - size, size // 2):
+                    power = np.abs(np.fft.rfft(x[start:start + size] * np.hanning(size))) ** 2
+                    band = power[int(650 * size / dsp.SR):int(6500 * size / dsp.SR)]
+                    prominence.append(np.convolve(band, np.ones(3), 'same').max() / (band.sum() + 1e-12))
+                self.assertLess(float(np.median(prominence)), .12, skill_id + ' has a sustained narrow pitched carrier')
+
+    def test_crisp_impacts_decay_after_the_last_authored_strike(self):
+        for skill_id in runner.SKILLS:
+            with self.subTest(skill=skill_id):
+                designed = runner.load(skill_id).score()
+                cue = designed.cues['impact']
+                x = cue.master()
+                last = max(b['seconds'] for b in cue.beats if b['verify'])
+                after = x[dsp.samples(last + .36):]
+                self.assertLess(float(np.sum(after ** 2) / (np.sum(x ** 2) + 1e-12)), .03,
+                                skill_id + ' leaves too much impact wash behind the animation')
+
+    def test_crisp_attacks_keep_audible_body_under_the_transient(self):
+        for skill_id in runner.SKILLS:
+            designed = runner.load(skill_id).score()
+            if not designed.attacking:
+                continue
+            with self.subTest(skill=skill_id):
+                self.assertGreater(dsp.momentary_lufs(designed.cues['impact'].master(), .15), -19.5,
+                                   skill_id + ' is a thin click instead of a satisfying hit')
+
     def test_rendering_is_deterministic_and_matches_the_shipped_clips(self):
         with tempfile.TemporaryDirectory() as folder:
             report = runner.render('grass-thornbind', folder)

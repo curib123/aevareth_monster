@@ -41,7 +41,7 @@ namespace Aevareth.Tests.PlayMode
         {
             _muted = AevarethUiPreferences.Muted; _volume = AevarethUiPreferences.WorldSfxVolume;
             AevarethUiPreferences.Muted = false; AevarethUiPreferences.WorldSfxVolume = 1f;
-            _root = new GameObject("Skill sfx playback", typeof(RectTransform), typeof(Canvas));
+            _root = new GameObject("Skill sfx playback", typeof(RectTransform), typeof(Canvas), typeof(AudioListener));
             ((RectTransform)_root.transform).sizeDelta = new Vector2(1080, 1920);
             _arena = Rect("Arena", _root.transform); _arena.sizeDelta = new Vector2(1080, 1920);
             _caster = Rect("Caster", _arena).gameObject.AddComponent<Image>();

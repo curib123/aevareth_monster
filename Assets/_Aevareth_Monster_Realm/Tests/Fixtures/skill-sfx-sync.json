@@ -309,6 +309,11 @@
        "name": "bark plate 8",
        "normalized": 0.652,
        "seconds": 0.46
+      },
+      {
+       "name": "release",
+       "normalized": 0.468,
+       "seconds": 0
       }
      ]
     },
@@ -1033,7 +1038,13 @@
     {
      "phase": "release",
      "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightraven-volley-release.wav",
-     "beats": []
+     "beats": [
+      {
+       "name": "release",
+       "normalized": 0.3,
+       "seconds": 0
+      }
+     ]
     },
     {
      "phase": "impact",
