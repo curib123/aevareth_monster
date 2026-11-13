@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,13 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sora, Bell Keeper
     Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: The wind is kind today, {player}! Thank you for helping us.
+    Dialogue: Welcome back, {player}! Thank you again for helping Zephyr Heights.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 17
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -117,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -156,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -197,8 +195,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -236,8 +233,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -270,14 +266,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Wind Organ
+    Title: Sora's Windy Thanks
     Position: {x: 0.45386526, y: 0.5106687}
     FieldPosition: {x: 0.45386526, y: 0.5106687}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -300,14 +295,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sora, Bell Keeper
     Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: A bridge holds because every rope helps another. Our monsters are like
-      that too, {player}.
+    Dialogue: Welcome back, {player}! Thank you again for helping Zephyr Heights.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 17
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: zephyr-heights-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -319,8 +314,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -361,8 +355,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -400,8 +393,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -412,7 +404,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/sentinel
     QuestId: zephyr-heights-sigil
-    RequiredStoryFlag: zephyr-heights-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: zephyr-heights-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -431,7 +423,8 @@ MonoBehaviour:
     WildPool: []
     Level: 41
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-5
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -443,8 +436,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -456,7 +448,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: zephyr-heights/shrine
     QuestId: zephyr-heights-sigil
-    RequiredStoryFlag: zephyr-heights-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: zephyr-heights-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -469,7 +461,8 @@ MonoBehaviour:
     WildPool: []
     Level: 17
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -507,61 +500,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Cloudcrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: A free wind can keep a promise too. Let your bond ring across the sky!
+    Dialogue: The wind is gone... I am lost! Help me!
     TrainerMonster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 42
-    AdventureId: 
+    AdventureId: zephyr-heights-star-6
     AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-main-1
-    - adventure-complete-zephyr-heights-act-anchor-rights-witness
-    - adventure-complete-zephyr-heights-act-anchor-rights-record
-    - adventure-complete-zephyr-heights-act-anchor-rights-approach
-    - adventure-complete-zephyr-heights-act-anchor-rights-mechanism
-    - adventure-complete-zephyr-heights-act-anchor-rights-dispute
-    - adventure-complete-zephyr-heights-act-anchor-rights-action
-    - adventure-complete-zephyr-heights-act-anchor-rights-balance
-    - adventure-complete-zephyr-heights-act-anchor-rights-extension-1
-    - adventure-complete-zephyr-heights-act-anchor-rights-extension-2
-    - adventure-complete-zephyr-heights-act-anchor-rights-extension-3
-    - adventure-complete-zephyr-heights-act-anchor-rights-conclusion
-    - adventure-complete-zephyr-heights-main-2
-    - adventure-complete-zephyr-heights-act-weather-record-witness
-    - adventure-complete-zephyr-heights-act-weather-record-record
-    - adventure-complete-zephyr-heights-act-weather-record-approach
-    - adventure-complete-zephyr-heights-act-weather-record-mechanism
-    - adventure-complete-zephyr-heights-act-weather-record-dispute
-    - adventure-complete-zephyr-heights-act-weather-record-action
-    - adventure-complete-zephyr-heights-act-weather-record-balance
-    - adventure-complete-zephyr-heights-act-weather-record-extension-1
-    - adventure-complete-zephyr-heights-act-weather-record-extension-2
-    - adventure-complete-zephyr-heights-act-weather-record-extension-3
-    - adventure-complete-zephyr-heights-act-weather-record-conclusion
-    - adventure-complete-zephyr-heights-main-3
-    - adventure-complete-zephyr-heights-act-garden-access-witness
-    - adventure-complete-zephyr-heights-act-garden-access-record
-    - adventure-complete-zephyr-heights-act-garden-access-approach
-    - adventure-complete-zephyr-heights-act-garden-access-mechanism
-    - adventure-complete-zephyr-heights-act-garden-access-dispute
-    - adventure-complete-zephyr-heights-act-garden-access-action
-    - adventure-complete-zephyr-heights-act-garden-access-balance
-    - adventure-complete-zephyr-heights-act-garden-access-extension-1
-    - adventure-complete-zephyr-heights-act-garden-access-extension-2
-    - adventure-complete-zephyr-heights-act-garden-access-extension-3
-    - adventure-complete-zephyr-heights-act-garden-access-conclusion
-    - adventure-complete-zephyr-heights-main-4
-    - adventure-complete-zephyr-heights-main-5
+    - adventure-complete-zephyr-heights-star-5
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'The Wind Organ''s Promise: The Evidence'
+    Title: Sora's Silent Bells
     Position: {x: 0.6048672, y: 0.16045626}
     FieldPosition: {x: 0.6048672, y: 0.16045626}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -587,7 +543,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: zephyr-heights-main-1
+    AdventureId: zephyr-heights-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1291,8 +1247,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1653,8 +1608,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2164,8 +2118,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2188,7 +2141,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2678,11 +2632,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-conclusion
-    Title: 'Act I: The Pilgrims'' Anchor Court: The Lasting Resolution'
+    Title: The Silent Wind Organ
     Position: {x: 0.41368786, y: 0.31677118}
     FieldPosition: {x: 0.41368786, y: 0.31677118}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2707,9 +2661,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: zephyr-heights-act-anchor-rights-conclusion
+    AdventureId: zephyr-heights-star-2
     AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-act-anchor-rights-extension-3
+    - adventure-complete-zephyr-heights-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2832,11 +2786,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-zephyr-heights-act-anchor-rights-trial-b
-    Title: 'Act I: The Pilgrims'' Anchor Court: The Neighbor''s Changed Pattern'
+    Title: Pella's Stuck Cart
     Position: {x: 0.45865816, y: 0.30876142}
     FieldPosition: {x: 0.45865816, y: 0.30876142}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2867,9 +2821,9 @@ MonoBehaviour:
       Level: 22
     WildPool: []
     Level: 35
-    AdventureId: 
+    AdventureId: zephyr-heights-star-4
     AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-act-anchor-rights-balance
+    - adventure-complete-zephyr-heights-star-3
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3325,11 +3279,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-zephyr-heights-act-weather-record-trial-a
-    Title: 'Act II: The Bellwright''s False Calm: The Mechanism Keeper''s Trial'
+    Title: Taren's Sky Duel
     Position: {x: 0.5544457, y: 0.37471685}
     FieldPosition: {x: 0.5544457, y: 0.37471685}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3349,7 +3303,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Taren, Sky Racer
     Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-    Dialogue: The wind is picking up. Do your best!
+    Dialogue: I can't race without wind! Duel me. I need to move!
     TrainerMonster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
@@ -3360,9 +3314,9 @@ MonoBehaviour:
       Level: 23
     WildPool: []
     Level: 36
-    AdventureId: 
+    AdventureId: zephyr-heights-star-3
     AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-act-weather-record-mechanism
+    - adventure-complete-zephyr-heights-star-2
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3636,11 +3590,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-zephyr-heights-act-garden-access-action
-    Title: 'Act III: The Monastery''s Lower Door: Act on the Finding'
+    Title: The Dark Fragment
     Position: {x: 0.47120142, y: 0.36203375}
     FieldPosition: {x: 0.47120142, y: 0.36203375}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3665,9 +3619,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: zephyr-heights-act-garden-access-action
+    AdventureId: zephyr-heights-star-5
     AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-act-garden-access-dispute
+    - adventure-complete-zephyr-heights-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

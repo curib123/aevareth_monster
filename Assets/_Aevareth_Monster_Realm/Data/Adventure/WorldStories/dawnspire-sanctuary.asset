@@ -15,58 +15,18 @@ MonoBehaviour:
   WorldId: dawnspire-sanctuary
   Chapters:
   - MapId: dawnspire-sanctuary
-    Title: The Fading Sanctuary
+    Title: The Broken Sanctuary
     Index: 6
     MinHours: 7
     MaxHours: 9
     MainActivityIds:
-    - dawnspire-sanctuary-main-1
-    - dawnspire-sanctuary-act-founders-gate-witness
-    - dawnspire-sanctuary-act-founders-gate-record
-    - dawnspire-sanctuary-act-founders-gate-approach
-    - dawnspire-sanctuary-act-founders-gate-mechanism
-    - dawnspire-sanctuary-act-founders-gate-dispute
-    - dawnspire-sanctuary-act-founders-gate-action
-    - dawnspire-sanctuary-act-founders-gate-balance
-    - dawnspire-sanctuary-act-founders-gate-extension-1
-    - dawnspire-sanctuary-act-founders-gate-extension-2
-    - dawnspire-sanctuary-act-founders-gate-extension-3
-    - dawnspire-sanctuary-act-founders-gate-extension-4
-    - dawnspire-sanctuary-act-founders-gate-extension-5
-    - dawnspire-sanctuary-act-founders-gate-extension-6
-    - dawnspire-sanctuary-act-founders-gate-conclusion
-    - dawnspire-sanctuary-main-2
-    - dawnspire-sanctuary-act-public-water-witness
-    - dawnspire-sanctuary-act-public-water-record
-    - dawnspire-sanctuary-act-public-water-approach
-    - dawnspire-sanctuary-act-public-water-mechanism
-    - dawnspire-sanctuary-act-public-water-dispute
-    - dawnspire-sanctuary-act-public-water-action
-    - dawnspire-sanctuary-act-public-water-balance
-    - dawnspire-sanctuary-act-public-water-extension-1
-    - dawnspire-sanctuary-act-public-water-extension-2
-    - dawnspire-sanctuary-act-public-water-extension-3
-    - dawnspire-sanctuary-act-public-water-extension-4
-    - dawnspire-sanctuary-act-public-water-extension-5
-    - dawnspire-sanctuary-act-public-water-extension-6
-    - dawnspire-sanctuary-act-public-water-conclusion
-    - dawnspire-sanctuary-main-3
-    - dawnspire-sanctuary-act-open-council-witness
-    - dawnspire-sanctuary-act-open-council-record
-    - dawnspire-sanctuary-act-open-council-approach
-    - dawnspire-sanctuary-act-open-council-mechanism
-    - dawnspire-sanctuary-act-open-council-dispute
-    - dawnspire-sanctuary-act-open-council-action
-    - dawnspire-sanctuary-act-open-council-balance
-    - dawnspire-sanctuary-act-open-council-extension-1
-    - dawnspire-sanctuary-act-open-council-extension-2
-    - dawnspire-sanctuary-act-open-council-extension-3
-    - dawnspire-sanctuary-act-open-council-extension-4
-    - dawnspire-sanctuary-act-open-council-extension-5
-    - dawnspire-sanctuary-act-open-council-extension-6
-    - dawnspire-sanctuary-act-open-council-conclusion
-    - dawnspire-sanctuary-main-4
-    - dawnspire-sanctuary-main-5
+    - dawnspire-sanctuary-star-1
+    - dawnspire-sanctuary-star-2
+    - dawnspire-sanctuary-star-3
+    - dawnspire-sanctuary-star-4
+    - dawnspire-sanctuary-star-5
+    - dawnspire-sanctuary-star-6
+    - dawnspire-sanctuary-star-7
   Activities:
   - Id: dawnspire-sanctuary-main-1
     MapId: dawnspire-sanctuary
@@ -3020,6 +2980,191 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: dawnspire-sanctuary-star-1
+    MapId: dawnspire-sanctuary
+    NodeId: trail-keeper-path-brook-1
+    Title: Avel's Closed Garden
+    Speaker: Avel, Garden Keeper
+    Prompt: Welcome to Dawnspire Sanctuary! I'm Avel. Our great sun tower is fading.
+      It looks sad and dim from here. Part of the garden is too dark to walk. Please
+      check the tower.
+    QuestId: dawnspire-sanctuary-star
+    Objective: Meet Avel at Sunpetal Gate
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: The tower is just ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-1-continue
+      Correct: 1
+    RewardCoins: 90
+    RewardExperience: 360
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-star-2
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-extension-1
+    Title: The Dim Sun Tower
+    Speaker: Avel, Garden Keeper
+    Prompt: This tower lights the whole garden. Its glass is cloudy and gray. Let's
+      polish it and wake its light!
+    QuestId: dawnspire-sanctuary-star
+    Objective: Relight the dim sun tower
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Shine! It glows warm gold again, a little! Ciela guards the gate.
+        She might know why. Ask her!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-2-continue
+      Correct: 1
+    RewardCoins: 110
+    RewardExperience: 400
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-star-3
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-public-water-trial-a
+    Title: Ciela's Dawn Duel
+    Speaker: Ciela, Dawn Duelist
+    Prompt: The light in my eyes hurts! Duel me and clear my head!
+    QuestId: dawnspire-sanctuary-star
+    Objective: Clear Ciela's head with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-3-victory
+      Correct: 1
+    RewardCoins: 110
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-star-4
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-b
+    Title: Oriel's Lost Path
+    Speaker: Oriel, Garden Neighbor
+    Prompt: I can't find my way home! It's too dark! Follow me, Oriel! Thank you!
+      I saw a black star piece fall near the council hall. Take this potion for your
+      trip!
+    QuestId: dawnspire-sanctuary-star
+    Objective: Help Oriel, who is lost in the dark
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Good luck, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-4-continue
+      Correct: 1
+    RewardCoins: 100
+    RewardExperience: 380
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-star-5
+    MapId: dawnspire-sanctuary
+    NodeId: adv-dawnspire-sanctuary-act-open-council-balance
+    Title: The Dark Fragment
+    Speaker: Avel, Garden Keeper
+    Prompt: The crystal swallowed the light around it! A piece of the fallen star!
+      It steals sunshine. No wonder the tower faded. The Dawnspire Guardian holds
+      the last light.
+    QuestId: dawnspire-sanctuary-star
+    Objective: Find the fragment by the council hall
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Please help it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-5-continue
+      Correct: 1
+    RewardCoins: 120
+    RewardExperience: 420
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-star-6
+    MapId: dawnspire-sanctuary
+    NodeId: guardian
+    Title: Dawnspire Guardian
+    Speaker: Dawnspire Guardian
+    Prompt: The light is fading... Please help me!
+    QuestId: dawnspire-sanctuary-star
+    Objective: Calm the Dawnspire Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-star-7
+    MapId: dawnspire-sanctuary
+    NodeId: lorekeeper
+    Title: Avel's Golden Thanks
+    Speaker: Avel, Garden Keeper
+    Prompt: The sanctuary shines again! The sun tower is golden! Travelers can walk
+      safely again. Thank you, {player}! Nyra in Umbral Hollow says the lights are
+      lost! Please help!
+    QuestId: dawnspire-sanctuary-star
+    Objective: Return to Avel in the garden
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Nyra. Walk in the light, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-dawnspire-sanctuary-star-7-continue
+      Correct: 1
+    RewardCoins: 140
+    RewardExperience: 500
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-light
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: dawnspire-sanctuary-promise
     MapId: dawnspire-sanctuary
@@ -3074,8 +3219,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-open-council-conclusion
     - dawnspire-sanctuary-main-4
     - dawnspire-sanctuary-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-travelers-petition
     MapId: dawnspire-sanctuary
     Title: The Petition at the Gate
@@ -3166,8 +3311,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-founders-gate-extension-5
     - dawnspire-sanctuary-act-founders-gate-extension-6
     - dawnspire-sanctuary-act-founders-gate-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-act-public-water
     MapId: dawnspire-sanctuary
     Title: 'Act II: The Aqueduct''s Hidden Branch'
@@ -3192,8 +3337,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-public-water-extension-5
     - dawnspire-sanctuary-act-public-water-extension-6
     - dawnspire-sanctuary-act-public-water-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: dawnspire-sanctuary-act-open-council
     MapId: dawnspire-sanctuary
     Title: 'Act III: The Hearing Beneath the Mural'
@@ -3218,6 +3363,21 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-open-council-extension-5
     - dawnspire-sanctuary-act-open-council-extension-6
     - dawnspire-sanctuary-act-open-council-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: dawnspire-sanctuary-star
+    MapId: dawnspire-sanctuary
+    Title: The Broken Sanctuary
+    Summary: The sanctuary's great light tower is fading and part of the garden is
+      dark. A dark fragment steals its sunshine.
+    ActivityIds:
+    - dawnspire-sanctuary-star-1
+    - dawnspire-sanctuary-star-2
+    - dawnspire-sanctuary-star-3
+    - dawnspire-sanctuary-star-4
+    - dawnspire-sanctuary-star-5
+    - dawnspire-sanctuary-star-6
+    - dawnspire-sanctuary-star-7
     Optional: 0
     Retired: 0
   Challenges:

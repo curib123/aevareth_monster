@@ -15,49 +15,18 @@ MonoBehaviour:
   WorldId: zephyr-heights
   Chapters:
   - MapId: zephyr-heights
-    Title: The Broken Sky Bridges
+    Title: The Missing Wind
     Index: 3
     MinHours: 5.5
     MaxHours: 7.5
     MainActivityIds:
-    - zephyr-heights-main-1
-    - zephyr-heights-act-anchor-rights-witness
-    - zephyr-heights-act-anchor-rights-record
-    - zephyr-heights-act-anchor-rights-approach
-    - zephyr-heights-act-anchor-rights-mechanism
-    - zephyr-heights-act-anchor-rights-dispute
-    - zephyr-heights-act-anchor-rights-action
-    - zephyr-heights-act-anchor-rights-balance
-    - zephyr-heights-act-anchor-rights-extension-1
-    - zephyr-heights-act-anchor-rights-extension-2
-    - zephyr-heights-act-anchor-rights-extension-3
-    - zephyr-heights-act-anchor-rights-conclusion
-    - zephyr-heights-main-2
-    - zephyr-heights-act-weather-record-witness
-    - zephyr-heights-act-weather-record-record
-    - zephyr-heights-act-weather-record-approach
-    - zephyr-heights-act-weather-record-mechanism
-    - zephyr-heights-act-weather-record-dispute
-    - zephyr-heights-act-weather-record-action
-    - zephyr-heights-act-weather-record-balance
-    - zephyr-heights-act-weather-record-extension-1
-    - zephyr-heights-act-weather-record-extension-2
-    - zephyr-heights-act-weather-record-extension-3
-    - zephyr-heights-act-weather-record-conclusion
-    - zephyr-heights-main-3
-    - zephyr-heights-act-garden-access-witness
-    - zephyr-heights-act-garden-access-record
-    - zephyr-heights-act-garden-access-approach
-    - zephyr-heights-act-garden-access-mechanism
-    - zephyr-heights-act-garden-access-dispute
-    - zephyr-heights-act-garden-access-action
-    - zephyr-heights-act-garden-access-balance
-    - zephyr-heights-act-garden-access-extension-1
-    - zephyr-heights-act-garden-access-extension-2
-    - zephyr-heights-act-garden-access-extension-3
-    - zephyr-heights-act-garden-access-conclusion
-    - zephyr-heights-main-4
-    - zephyr-heights-main-5
+    - zephyr-heights-star-1
+    - zephyr-heights-star-2
+    - zephyr-heights-star-3
+    - zephyr-heights-star-4
+    - zephyr-heights-star-5
+    - zephyr-heights-star-6
+    - zephyr-heights-star-7
   Activities:
   - Id: zephyr-heights-main-1
     MapId: zephyr-heights
@@ -2516,6 +2485,191 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: zephyr-heights-star-1
+    MapId: zephyr-heights
+    NodeId: trail-keeper-path-brook-1
+    Title: Sora's Silent Bells
+    Speaker: Sora, Bell Keeper
+    Prompt: Oh, hello! I'm Sora, keeper of the bells. Listen... no wind. The bells
+      can't ring! The wind just stopped? That's odd. Since a dark star fell, travelers
+      are stuck all over the sky!
+    QuestId: zephyr-heights-star
+    Objective: Meet Sora at Cloudstep Dock
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Please check the Wind Organ ahead for me.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-1-continue
+      Correct: 1
+    RewardCoins: 60
+    RewardExperience: 240
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-star-2
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-conclusion
+    Title: The Silent Wind Organ
+    Speaker: Sora, Bell Keeper
+    Prompt: This is the Wind Organ. It makes our wind. Its pipes are cold and gray!
+      A dark cloud clogs them. Let's blow it out together!
+    QuestId: zephyr-heights-star
+    Objective: Wake the silent Wind Organ
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Hoo-hoo-HOO! The pipes hum and a breeze comes back! Taren is stuck
+        on the racing deck. Can you cheer her up?
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-2-continue
+      Correct: 1
+    RewardCoins: 80
+    RewardExperience: 280
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-star-3
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-weather-record-trial-a
+    Title: Taren's Sky Duel
+    Speaker: Taren, Sky Racer
+    Prompt: I can't race without wind! Duel me. I need to move!
+    QuestId: zephyr-heights-star
+    Objective: Cheer up Taren with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-3-victory
+      Correct: 1
+    RewardCoins: 80
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-star-4
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-anchor-rights-trial-b
+    Title: Pella's Stuck Cart
+    Speaker: Pella, Sky Gardener
+    Prompt: Oh, thank goodness! My sail cart is stuck. Don't worry, we'll push it
+      free! You're strong! The wind is coming back. The dark wind started near the
+      Belfry. Here, take this potion.
+    QuestId: zephyr-heights-star
+    Objective: Help stranded Pella near the gardens
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Fly safe, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-4-continue
+      Correct: 1
+    RewardCoins: 70
+    RewardExperience: 260
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-star-5
+    MapId: zephyr-heights
+    NodeId: adv-zephyr-heights-act-garden-access-action
+    Title: The Dark Fragment
+    Speaker: Sora, Bell Keeper
+    Prompt: That black crystal is spinning like a top! A piece of the fallen star.
+      It scatters the wind! So that's why everything is calm. The Cloudcrown Guardian
+      is guarding it.
+    QuestId: zephyr-heights-star
+    Objective: Find the fragment above the garden
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Please help our Guardian.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-5-continue
+      Correct: 1
+    RewardCoins: 90
+    RewardExperience: 300
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-star-6
+    MapId: zephyr-heights
+    NodeId: guardian
+    Title: Cloudcrown Guardian
+    Speaker: Cloudcrown Guardian
+    Prompt: The wind is gone... I am lost! Help me!
+    QuestId: zephyr-heights-star
+    Objective: Calm the Cloudcrown Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-star-7
+    MapId: zephyr-heights
+    NodeId: lorekeeper
+    Title: Sora's Windy Thanks
+    Speaker: Sora, Bell Keeper
+    Prompt: The wind is back! Hear all the bells? They sound beautiful! Travelers
+      can fly safely again. Thank you, {player}! Iona in Stormforge Reach has lost
+      all their light. Please hurry!
+    QuestId: zephyr-heights-star
+    Objective: Return to Sora and hear the bells
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Iona. Catch a good wind, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-zephyr-heights-star-7-continue
+      Correct: 1
+    RewardCoins: 110
+    RewardExperience: 380
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-air
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: zephyr-heights-promise
     MapId: zephyr-heights
@@ -2561,8 +2715,8 @@ MonoBehaviour:
     - zephyr-heights-act-garden-access-conclusion
     - zephyr-heights-main-4
     - zephyr-heights-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: zephyr-heights-courier-testimony
     MapId: zephyr-heights
     Title: Letters Across the Cloud Sea
@@ -2638,8 +2792,8 @@ MonoBehaviour:
     - zephyr-heights-act-anchor-rights-extension-2
     - zephyr-heights-act-anchor-rights-extension-3
     - zephyr-heights-act-anchor-rights-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: zephyr-heights-act-weather-record
     MapId: zephyr-heights
     Title: 'Act II: The Bellwright''s False Calm'
@@ -2661,8 +2815,8 @@ MonoBehaviour:
     - zephyr-heights-act-weather-record-extension-2
     - zephyr-heights-act-weather-record-extension-3
     - zephyr-heights-act-weather-record-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: zephyr-heights-act-garden-access
     MapId: zephyr-heights
     Title: 'Act III: The Monastery''s Lower Door'
@@ -2684,6 +2838,21 @@ MonoBehaviour:
     - zephyr-heights-act-garden-access-extension-2
     - zephyr-heights-act-garden-access-extension-3
     - zephyr-heights-act-garden-access-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: zephyr-heights-star
+    MapId: zephyr-heights
+    Title: The Missing Wind
+    Summary: The wind has stopped and travelers are stranded. A dark fragment scatters
+      the breeze.
+    ActivityIds:
+    - zephyr-heights-star-1
+    - zephyr-heights-star-2
+    - zephyr-heights-star-3
+    - zephyr-heights-star-4
+    - zephyr-heights-star-5
+    - zephyr-heights-star-6
+    - zephyr-heights-star-7
     Optional: 0
     Retired: 0
   Challenges:

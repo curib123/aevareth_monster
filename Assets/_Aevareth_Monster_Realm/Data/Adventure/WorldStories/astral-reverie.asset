@@ -15,67 +15,18 @@ MonoBehaviour:
   WorldId: astral-reverie
   Chapters:
   - MapId: astral-reverie
-    Title: The Broken Concord
+    Title: The Final Star
     Index: 9
     MinHours: 9
     MaxHours: 12
     MainActivityIds:
-    - astral-reverie-main-1
-    - astral-reverie-act-vow-provenance-witness
-    - astral-reverie-act-vow-provenance-record
-    - astral-reverie-act-vow-provenance-approach
-    - astral-reverie-act-vow-provenance-mechanism
-    - astral-reverie-act-vow-provenance-dispute
-    - astral-reverie-act-vow-provenance-action
-    - astral-reverie-act-vow-provenance-balance
-    - astral-reverie-act-vow-provenance-extension-1
-    - astral-reverie-act-vow-provenance-extension-2
-    - astral-reverie-act-vow-provenance-extension-3
-    - astral-reverie-act-vow-provenance-extension-4
-    - astral-reverie-act-vow-provenance-extension-5
-    - astral-reverie-act-vow-provenance-extension-6
-    - astral-reverie-act-vow-provenance-extension-7
-    - astral-reverie-act-vow-provenance-extension-8
-    - astral-reverie-act-vow-provenance-extension-9
-    - astral-reverie-act-vow-provenance-conclusion
-    - astral-reverie-main-2
-    - astral-reverie-act-memory-refuge-witness
-    - astral-reverie-act-memory-refuge-record
-    - astral-reverie-act-memory-refuge-approach
-    - astral-reverie-act-memory-refuge-mechanism
-    - astral-reverie-act-memory-refuge-dispute
-    - astral-reverie-act-memory-refuge-action
-    - astral-reverie-act-memory-refuge-balance
-    - astral-reverie-act-memory-refuge-extension-1
-    - astral-reverie-act-memory-refuge-extension-2
-    - astral-reverie-act-memory-refuge-extension-3
-    - astral-reverie-act-memory-refuge-extension-4
-    - astral-reverie-act-memory-refuge-extension-5
-    - astral-reverie-act-memory-refuge-extension-6
-    - astral-reverie-act-memory-refuge-extension-7
-    - astral-reverie-act-memory-refuge-extension-8
-    - astral-reverie-act-memory-refuge-extension-9
-    - astral-reverie-act-memory-refuge-conclusion
-    - astral-reverie-main-3
-    - astral-reverie-act-assembly-neighbor-witness
-    - astral-reverie-act-assembly-neighbor-record
-    - astral-reverie-act-assembly-neighbor-approach
-    - astral-reverie-act-assembly-neighbor-mechanism
-    - astral-reverie-act-assembly-neighbor-dispute
-    - astral-reverie-act-assembly-neighbor-action
-    - astral-reverie-act-assembly-neighbor-balance
-    - astral-reverie-act-assembly-neighbor-extension-1
-    - astral-reverie-act-assembly-neighbor-extension-2
-    - astral-reverie-act-assembly-neighbor-extension-3
-    - astral-reverie-act-assembly-neighbor-extension-4
-    - astral-reverie-act-assembly-neighbor-extension-5
-    - astral-reverie-act-assembly-neighbor-extension-6
-    - astral-reverie-act-assembly-neighbor-extension-7
-    - astral-reverie-act-assembly-neighbor-extension-8
-    - astral-reverie-act-assembly-neighbor-extension-9
-    - astral-reverie-act-assembly-neighbor-conclusion
-    - astral-reverie-main-4
-    - astral-reverie-main-5
+    - astral-reverie-star-1
+    - astral-reverie-star-2
+    - astral-reverie-star-3
+    - astral-reverie-star-4
+    - astral-reverie-star-5
+    - astral-reverie-star-6
+    - astral-reverie-star-7
   Activities:
   - Id: astral-reverie-main-1
     MapId: astral-reverie
@@ -3632,6 +3583,192 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: astral-reverie-star-1
+    MapId: astral-reverie
+    NodeId: trail-keeper-path-brook-1
+    Title: Selene's Dream Observatory
+    Speaker: Selene, Dream Keeper
+    Prompt: I'm Selene, keeper of the dream stars. You came so far! Lira wrote to
+      me about you. The dark star's last piece is here? Yes. Its core is close. First,
+      let's see how the sky is doing.
+    QuestId: astral-reverie-star
+    Objective: Meet Selene at the starlit arrival
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: The star chart is just ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-1-continue
+      Correct: 1
+    RewardCoins: 120
+    RewardExperience: 480
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-2
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-conclusion
+    Title: The Fading Constellation
+    Speaker: Selene, Dream Keeper
+    Prompt: This old star chart holds the sky together. The stars are going out,
+      one by one! Let's light them again with our hope!
+    QuestId: astral-reverie-star
+    Objective: Relight the fading constellation
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Twinkle! The stars glow bright again! Lyren, the star duelist, went
+        to look. She seems dazed. Please check!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-2-continue
+      Correct: 1
+    RewardCoins: 140
+    RewardExperience: 520
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-3
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-memory-refuge-trial-a
+    Title: Lyren's Star Duel
+    Speaker: Lyren, Star Duelist
+    Prompt: The dark star is whispering to me! Duel me and silence it!
+    QuestId: astral-reverie-star
+    Objective: Wake Lyren with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-3-victory
+      Correct: 1
+    RewardCoins: 140
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-4
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-vow-provenance-trial-b
+    Title: Aster's Memory
+    Speaker: Aster, Memory Witness
+    Prompt: You're the traveler who helped everyone! Do you know where the dark star's
+      core is? At the end of the star bridge, past the Orrery. Take this potion.
+      You'll need it!
+    QuestId: astral-reverie-star
+    Objective: Ask Aster where the star core is
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Good luck, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-4-continue
+      Correct: 1
+    RewardCoins: 130
+    RewardExperience: 500
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: astral-reverie-star-5
+    MapId: astral-reverie
+    NodeId: adv-astral-reverie-act-assembly-neighbor-extension-5
+    Title: The Star Core
+    Speaker: Selene, Dream Keeper
+    Prompt: The dark star's core! It's huge! It's cracked, and it leaks dark light
+      into every world. We have to stop it together. The Reveriecrown Guardian guards
+      it. Please be brave!
+    QuestId: astral-reverie-star
+    Objective: Find the star core on the bridge
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: The Guardian waits at the Crown.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-5-continue
+      Correct: 1
+    RewardCoins: 150
+    RewardExperience: 540
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-6
+    MapId: astral-reverie
+    NodeId: guardian
+    Title: Reveriecrown Guardian
+    Speaker: Reveriecrown Guardian
+    Prompt: The core is breaking my dreams... Please save us!
+    QuestId: astral-reverie-star
+    Objective: Calm the Reveriecrown Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-star-7
+    MapId: astral-reverie
+    NodeId: lorekeeper
+    Title: The Final Celebration
+    Speaker: Selene, Dream Keeper
+    Prompt: You did it, {player}! The star core is calm! You did it! The worlds are
+      safe! We did it together! Look! Every keeper came to thank you. Our adventure
+      was amazing! And there's more to discover!
+    QuestId: astral-reverie-star
+    Objective: Return to Selene and meet your friends
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Thank you, all my friends. The stars are shining again!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-astral-reverie-star-7-continue
+      - falling-star-restored
+      Correct: 1
+    RewardCoins: 170
+    RewardExperience: 620
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-psychic
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: astral-reverie-promise
     MapId: astral-reverie
@@ -3695,8 +3832,8 @@ MonoBehaviour:
     - astral-reverie-act-assembly-neighbor-conclusion
     - astral-reverie-main-4
     - astral-reverie-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: astral-reverie-keepers-history
     MapId: astral-reverie
     Title: The Vows and Their Witnesses
@@ -3815,8 +3952,8 @@ MonoBehaviour:
     - astral-reverie-act-vow-provenance-extension-8
     - astral-reverie-act-vow-provenance-extension-9
     - astral-reverie-act-vow-provenance-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: astral-reverie-act-memory-refuge
     MapId: astral-reverie
     Title: 'Act II: The Companion''s Unchosen Room'
@@ -3844,8 +3981,8 @@ MonoBehaviour:
     - astral-reverie-act-memory-refuge-extension-8
     - astral-reverie-act-memory-refuge-extension-9
     - astral-reverie-act-memory-refuge-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: astral-reverie-act-assembly-neighbor
     MapId: astral-reverie
     Title: 'Act III: The Assembly''s Open Seat'
@@ -3873,6 +4010,21 @@ MonoBehaviour:
     - astral-reverie-act-assembly-neighbor-extension-8
     - astral-reverie-act-assembly-neighbor-extension-9
     - astral-reverie-act-assembly-neighbor-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: astral-reverie-star
+    MapId: astral-reverie
+    Title: The Final Star
+    Summary: The last piece of the fallen star, its core, is cracked and hurting
+      every world. Friends from all the worlds gather to help.
+    ActivityIds:
+    - astral-reverie-star-1
+    - astral-reverie-star-2
+    - astral-reverie-star-3
+    - astral-reverie-star-4
+    - astral-reverie-star-5
+    - astral-reverie-star-6
+    - astral-reverie-star-7
     Optional: 0
     Retired: 0
   Challenges:

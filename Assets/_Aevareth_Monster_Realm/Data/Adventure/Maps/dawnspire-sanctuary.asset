@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,13 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Avel, Garden Keeper
     Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Welcome to the sanctuary, {player}! Everyone is welcome here.
+    Dialogue: Welcome back, {player}! Thank you again for helping Dawnspire Sanctuary.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 45
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -117,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -156,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -199,8 +197,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -236,8 +233,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -272,14 +268,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Sanctuary's First Vow
+    Title: Avel's Golden Thanks
     Position: {x: 0.6494652, y: 0.49496016}
     FieldPosition: {x: 0.6494652, y: 0.49496016}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -300,14 +295,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Avel, Garden Keeper
     Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Light reaches farther when no wall claims it. These gardens were made
-      as a refuge, never a prize.
+    Dialogue: Welcome back, {player}! Thank you again for helping Dawnspire Sanctuary.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 45
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: dawnspire-sanctuary-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -319,8 +314,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -363,8 +357,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -400,8 +393,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -414,7 +406,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/sentinel
     QuestId: dawnspire-sanctuary-sigil
-    RequiredStoryFlag: dawnspire-sanctuary-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: dawnspire-sanctuary-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -435,7 +427,8 @@ MonoBehaviour:
     WildPool: []
     Level: 71
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-5
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -447,8 +440,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -460,7 +452,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: dawnspire-sanctuary/shrine
     QuestId: dawnspire-sanctuary-sigil
-    RequiredStoryFlag: dawnspire-sanctuary-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: dawnspire-sanctuary-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -473,7 +465,8 @@ MonoBehaviour:
     WildPool: []
     Level: 45
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -511,70 +504,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Dawnspire Guardian
     Portrait: {fileID: 0}
-    Dialogue: Let the dawn find every creature. Show me your bond!
+    Dialogue: The light is fading... Please help me!
     TrainerMonster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 72
-    AdventureId: 
+    AdventureId: dawnspire-sanctuary-star-6
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-main-1
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-witness
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-record
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-approach
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-dispute
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-action
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-1
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-2
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-3
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-4
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-5
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-extension-6
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-conclusion
-    - adventure-complete-dawnspire-sanctuary-main-2
-    - adventure-complete-dawnspire-sanctuary-act-public-water-witness
-    - adventure-complete-dawnspire-sanctuary-act-public-water-record
-    - adventure-complete-dawnspire-sanctuary-act-public-water-approach
-    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
-    - adventure-complete-dawnspire-sanctuary-act-public-water-dispute
-    - adventure-complete-dawnspire-sanctuary-act-public-water-action
-    - adventure-complete-dawnspire-sanctuary-act-public-water-balance
-    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-1
-    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-2
-    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-3
-    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-4
-    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-5
-    - adventure-complete-dawnspire-sanctuary-act-public-water-extension-6
-    - adventure-complete-dawnspire-sanctuary-act-public-water-conclusion
-    - adventure-complete-dawnspire-sanctuary-main-3
-    - adventure-complete-dawnspire-sanctuary-act-open-council-witness
-    - adventure-complete-dawnspire-sanctuary-act-open-council-record
-    - adventure-complete-dawnspire-sanctuary-act-open-council-approach
-    - adventure-complete-dawnspire-sanctuary-act-open-council-mechanism
-    - adventure-complete-dawnspire-sanctuary-act-open-council-dispute
-    - adventure-complete-dawnspire-sanctuary-act-open-council-action
-    - adventure-complete-dawnspire-sanctuary-act-open-council-balance
-    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-1
-    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-2
-    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-3
-    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-4
-    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-5
-    - adventure-complete-dawnspire-sanctuary-act-open-council-extension-6
-    - adventure-complete-dawnspire-sanctuary-act-open-council-conclusion
-    - adventure-complete-dawnspire-sanctuary-main-4
-    - adventure-complete-dawnspire-sanctuary-main-5
+    - adventure-complete-dawnspire-sanctuary-star-5
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'The Garden Without Walls: The Evidence'
+    Title: Avel's Closed Garden
     Position: {x: 0.23262855, y: 0.198833}
     FieldPosition: {x: 0.23262855, y: 0.198833}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -600,7 +547,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-main-1
+    AdventureId: dawnspire-sanctuary-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1304,8 +1251,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1666,8 +1612,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2179,8 +2124,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2203,7 +2147,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2580,11 +2525,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-dawnspire-sanctuary-act-founders-gate-extension-1
-    Title: 'Act I: The Founders'' Unbarred Gate: The Overlooked Margin'
+    Title: The Dim Sun Tower
     Position: {x: 0.07539474, y: 0.124232665}
     FieldPosition: {x: 0.07539474, y: 0.124232665}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2610,10 +2555,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-act-founders-gate-extension-1
+    AdventureId: dawnspire-sanctuary-star-2
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-trial-b
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2960,11 +2904,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-b
-    Title: 'Act I: The Founders'' Unbarred Gate: The Neighbor''s Changed Pattern'
+    Title: Oriel's Lost Path
     Position: {x: 0.3384245, y: 0.28220162}
     FieldPosition: {x: 0.3384245, y: 0.28220162}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2997,9 +2941,9 @@ MonoBehaviour:
       Level: 39
     WildPool: []
     Level: 65
-    AdventureId: 
+    AdventureId: dawnspire-sanctuary-star-4
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-balance
+    - adventure-complete-dawnspire-sanctuary-star-3
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3566,11 +3510,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-dawnspire-sanctuary-act-public-water-trial-a
-    Title: 'Act II: The Aqueduct''s Hidden Branch: The Mechanism Keeper''s Trial'
+    Title: Ciela's Dawn Duel
     Position: {x: 0.48382008, y: 0.3358448}
     FieldPosition: {x: 0.48382008, y: 0.3358448}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3590,7 +3534,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Ciela, Dawn Duelist
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-    Dialogue: Water and light! Ready for a battle?
+    Dialogue: The light in my eyes hurts! Duel me and clear my head!
     TrainerMonster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
@@ -3603,9 +3547,9 @@ MonoBehaviour:
       Level: 39
     WildPool: []
     Level: 66
-    AdventureId: 
+    AdventureId: dawnspire-sanctuary-star-3
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-public-water-mechanism
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3918,11 +3862,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-dawnspire-sanctuary-act-open-council-balance
-    Title: 'Act III: The Hearing Beneath the Mural: Protect the Next Traveler'
+    Title: The Dark Fragment
     Position: {x: 0.20490007, y: 0.17753202}
     FieldPosition: {x: 0.20490007, y: 0.17753202}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3948,9 +3892,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-act-open-council-balance
+    AdventureId: dawnspire-sanctuary-star-5
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-open-council-action
+    - adventure-complete-dawnspire-sanctuary-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

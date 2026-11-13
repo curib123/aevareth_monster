@@ -15,46 +15,18 @@ MonoBehaviour:
   WorldId: emberfall-peaks
   Chapters:
   - MapId: emberfall-peaks
-    Title: The Dying Flame
+    Title: The Fading Flame
     Index: 2
     MinHours: 5
     MaxHours: 7
     MainActivityIds:
-    - emberfall-peaks-main-1
-    - emberfall-peaks-act-mine-breath-witness
-    - emberfall-peaks-act-mine-breath-record
-    - emberfall-peaks-act-mine-breath-approach
-    - emberfall-peaks-act-mine-breath-mechanism
-    - emberfall-peaks-act-mine-breath-dispute
-    - emberfall-peaks-act-mine-breath-action
-    - emberfall-peaks-act-mine-breath-balance
-    - emberfall-peaks-act-mine-breath-extension-1
-    - emberfall-peaks-act-mine-breath-extension-2
-    - emberfall-peaks-act-mine-breath-conclusion
-    - emberfall-peaks-main-2
-    - emberfall-peaks-act-nursery-cradle-witness
-    - emberfall-peaks-act-nursery-cradle-record
-    - emberfall-peaks-act-nursery-cradle-approach
-    - emberfall-peaks-act-nursery-cradle-mechanism
-    - emberfall-peaks-act-nursery-cradle-dispute
-    - emberfall-peaks-act-nursery-cradle-action
-    - emberfall-peaks-act-nursery-cradle-balance
-    - emberfall-peaks-act-nursery-cradle-extension-1
-    - emberfall-peaks-act-nursery-cradle-extension-2
-    - emberfall-peaks-act-nursery-cradle-conclusion
-    - emberfall-peaks-main-3
-    - emberfall-peaks-act-public-flue-witness
-    - emberfall-peaks-act-public-flue-record
-    - emberfall-peaks-act-public-flue-approach
-    - emberfall-peaks-act-public-flue-mechanism
-    - emberfall-peaks-act-public-flue-dispute
-    - emberfall-peaks-act-public-flue-action
-    - emberfall-peaks-act-public-flue-balance
-    - emberfall-peaks-act-public-flue-extension-1
-    - emberfall-peaks-act-public-flue-extension-2
-    - emberfall-peaks-act-public-flue-conclusion
-    - emberfall-peaks-main-4
-    - emberfall-peaks-main-5
+    - emberfall-peaks-star-1
+    - emberfall-peaks-star-2
+    - emberfall-peaks-star-3
+    - emberfall-peaks-star-4
+    - emberfall-peaks-star-5
+    - emberfall-peaks-star-6
+    - emberfall-peaks-star-7
   Activities:
   - Id: emberfall-peaks-main-1
     MapId: emberfall-peaks
@@ -2295,6 +2267,190 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: emberfall-peaks-star-1
+    MapId: emberfall-peaks
+    NodeId: trail-keeper-path-brook-1
+    Title: Kael's Cold Hearth
+    Speaker: Kael, Hearth Keeper
+    Prompt: Hey, traveler! I'm Kael. The great flame of our mountain is almost out!
+      Without it, everyone gets cold. Yes! Go see the old hearth. I'll catch up.
+    QuestId: emberfall-peaks-star
+    Objective: Meet Kael at Basalt Landing
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Thanks! Stay warm out there.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-1-continue
+      Correct: 1
+    RewardCoins: 50
+    RewardExperience: 200
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: emberfall-peaks-star-2
+    MapId: emberfall-peaks
+    NodeId: adv-emberfall-peaks-act-mine-breath-conclusion
+    Title: The Fading Hearth
+    Speaker: Kael, Hearth Keeper
+    Prompt: Look at the hearth. Only a tiny ember is left. It's so dim, and the stones
+      are gray. Something dark is eating the fire. Let's feed it warm coal!
+    QuestId: emberfall-peaks-star
+    Objective: Feed the fading hearth
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Whoosh! The flame jumps up, a little stronger! Rhea saw the dark
+        thing. But she's acting strange. Please check on her!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-2-continue
+      Correct: 1
+    RewardCoins: 70
+    RewardExperience: 240
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: emberfall-peaks-star-3
+    MapId: emberfall-peaks
+    NodeId: adv-emberfall-peaks-act-nursery-cradle-trial-a
+    Title: Rhea's Fiery Duel
+    Speaker: Rhea, Cinder Duelist
+    Prompt: The dark light is in my head! Fight me and wake me up!
+    QuestId: emberfall-peaks-star
+    Objective: Wake Rhea with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-3-victory
+      Correct: 1
+    RewardCoins: 70
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: emberfall-peaks-star-4
+    MapId: emberfall-peaks
+    NodeId: adv-emberfall-peaks-act-mine-breath-trial-b
+    Title: Anya's Clue
+    Speaker: Anya, Hearth Neighbor
+    Prompt: Rhea looks like herself again. Thank you! Do you know where the dark
+      light fell? Yes! Past the tall chimney, near the old kiln. Take this potion.
+      The way is hot!
+    QuestId: emberfall-peaks-star
+    Objective: Ask Anya where the dark light fell
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Be careful, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-4-continue
+      Correct: 1
+    RewardCoins: 60
+    RewardExperience: 220
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: emberfall-peaks-star-5
+    MapId: emberfall-peaks
+    NodeId: adv-emberfall-peaks-act-public-flue-extension-1
+    Title: The Dark Fragment
+    Speaker: Kael, Hearth Keeper
+    Prompt: There! A black crystal sucks up all the heat! That's a piece of the fallen
+      star! It eats fire. The mountain's own flame must be stuck inside the Guardian.
+      The Caldera Guardian is guarding the last warmth.
+    QuestId: emberfall-peaks-star
+    Objective: Find the fragment near the old kiln
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Please help it. The Guardian waits at the Crown.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-5-continue
+      Correct: 1
+    RewardCoins: 80
+    RewardExperience: 260
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: emberfall-peaks-star-6
+    MapId: emberfall-peaks
+    NodeId: guardian
+    Title: Caldera Crown Guardian
+    Speaker: Caldera Crown Guardian
+    Prompt: The cold light burns me... Help me!
+    QuestId: emberfall-peaks-star
+    Objective: Calm the Caldera Crown Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: emberfall-peaks-star-7
+    MapId: emberfall-peaks
+    NodeId: lorekeeper
+    Title: Kael's Warm Thanks
+    Speaker: Kael, Hearth Keeper
+    Prompt: '{player}! The flame is roaring again! It''s so warm and bright! The
+      whole mountain is cheering. Hear that crackle? Sora in Zephyr Heights says
+      the wind has stopped. Please help them next!'
+    QuestId: emberfall-peaks-star
+    Objective: Return to Kael by the hearth
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this letter to Sora. Stay warm, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-emberfall-peaks-star-7-continue
+      Correct: 1
+    RewardCoins: 100
+    RewardExperience: 340
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-fire
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: emberfall-peaks-promise
     MapId: emberfall-peaks
@@ -2337,8 +2493,8 @@ MonoBehaviour:
     - emberfall-peaks-act-public-flue-conclusion
     - emberfall-peaks-main-4
     - emberfall-peaks-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: emberfall-peaks-kiln-crew
     MapId: emberfall-peaks
     Title: Footprints in the Warm Ash
@@ -2403,8 +2559,8 @@ MonoBehaviour:
     - emberfall-peaks-act-mine-breath-extension-1
     - emberfall-peaks-act-mine-breath-extension-2
     - emberfall-peaks-act-mine-breath-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: emberfall-peaks-act-nursery-cradle
     MapId: emberfall-peaks
     Title: 'Act II: The Ashflower Cradle'
@@ -2424,8 +2580,8 @@ MonoBehaviour:
     - emberfall-peaks-act-nursery-cradle-extension-1
     - emberfall-peaks-act-nursery-cradle-extension-2
     - emberfall-peaks-act-nursery-cradle-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: emberfall-peaks-act-public-flue
     MapId: emberfall-peaks
     Title: 'Act III: The Caldera''s Public Flue'
@@ -2445,6 +2601,21 @@ MonoBehaviour:
     - emberfall-peaks-act-public-flue-extension-1
     - emberfall-peaks-act-public-flue-extension-2
     - emberfall-peaks-act-public-flue-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: emberfall-peaks-star
+    MapId: emberfall-peaks
+    Title: The Fading Flame
+    Summary: The mountain's great flame is almost out. A dark fragment is eating
+      its fire.
+    ActivityIds:
+    - emberfall-peaks-star-1
+    - emberfall-peaks-star-2
+    - emberfall-peaks-star-3
+    - emberfall-peaks-star-4
+    - emberfall-peaks-star-5
+    - emberfall-peaks-star-6
+    - emberfall-peaks-star-7
     Optional: 0
     Retired: 0
   Challenges:

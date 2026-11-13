@@ -72,14 +72,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: keeper
-    Title: Lira's Fading Lantern
+    Title: Lira's Plea
     Position: {x: 0.48884165, y: 0.17165072}
     FieldPosition: {x: 0.48884165, y: 0.17165072}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -94,49 +93,30 @@ MonoBehaviour:
     QuestId: verdant-reach-awakening
     RequiredStoryFlag: 
     GrantedStoryFlag: verdant-reach-welcomed
-    StoryPhases:
-    - Id: failing-heart
-      RequiredStoryFlags: []
-      GrantedStoryFlag: lanterns-heart-failing
-      Dialogue: Hi, {player}! I'm Lira, the Grove Keeper. The forest lanterns are
-        fading, and the little monsters are scared. Will you help me? Follow the
-        lantern path to begin!
-    - Id: open-the-root
-      RequiredStoryFlags:
-      - lanterns-echo-pearl
-      GrantedStoryFlag: lanterns-hidden-root-open
-      Dialogue: You found the Echo Pearl! Listen to its song. It can wake the hidden
-        root under the Hollow Heart. Go meet the Root Warden. Be brave, {player}!
-    - Id: lanterns-home
-      RequiredStoryFlags:
-      - lanterns-beacon-restored
-      GrantedStoryFlag: lanterns-homecoming
-      Dialogue: The lanterns are singing again! You gave every scared monster a home.
-        Go home and rest. You made so many friends!
+    StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Lira, Grove Keeper
     Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
-    Dialogue: Welcome back, {player}! The forest feels brighter with you here.
+    Dialogue: Welcome back, {player}! Thank you again for helping Verdant Reach.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 5
-    AdventureId: 
+    AdventureId: verdant-reach-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: wild-meadow
-    Title: Emerald Falls
+    Title: The Restless Monster
     Position: {x: 0.5069075, y: 0.33492824}
     FieldPosition: {x: 0.5069075, y: 0.33492824}
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-brook-1
     - trail-wild-meadow-path-bridge-1
@@ -164,8 +144,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     Level: 5
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: verdant-reach-star-3
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -177,8 +158,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - keeper
     - crossroads
@@ -215,8 +195,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     - path-bridge
@@ -253,8 +232,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-lorekeeper-1
     - trail-wild-ruins-path-rise-1
@@ -296,8 +274,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-path-rise-1
     - trail-sentinel-shrine-1
@@ -310,7 +287,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/sentinel
     QuestId: verdant-reach-awakening
-    RequiredStoryFlag: verdant-reach-welcomed
+    RequiredStoryFlag: 
     GrantedStoryFlag: verdant-reach-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -328,7 +305,8 @@ MonoBehaviour:
     WildPool: []
     Level: 10
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-5
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -340,8 +318,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -354,7 +331,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/shrine
     QuestId: verdant-reach-awakening
-    RequiredStoryFlag: verdant-reach-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: verdant-reach-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -367,13 +344,14 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Crown Sanctuary
+    Title: The Crown Guardian
     Position: {x: 0.19447397, y: 0.8863636}
     FieldPosition: {x: 0.19447397, y: 0.8863636}
     Trigger: 4
@@ -405,42 +383,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: The Crown Guardian
     Portrait: {fileID: 0}
-    Dialogue: You made it, {player}! Show me how strong your bond is!
+    Dialogue: The dark light hurts... I can't think! Please help me!
     TrainerMonster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 12
-    AdventureId: 
+    AdventureId: verdant-reach-star-6
     AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-main-1
-    - adventure-complete-verdant-reach-act-ranger-network-witness
-    - adventure-complete-verdant-reach-act-ranger-network-record
-    - adventure-complete-verdant-reach-act-ranger-network-approach
-    - adventure-complete-verdant-reach-act-ranger-network-mechanism
-    - adventure-complete-verdant-reach-act-ranger-network-dispute
-    - adventure-complete-verdant-reach-act-ranger-network-action
-    - adventure-complete-verdant-reach-act-ranger-network-balance
-    - adventure-complete-verdant-reach-act-ranger-network-conclusion
-    - adventure-complete-verdant-reach-main-2
-    - adventure-complete-verdant-reach-act-willow-refuge-witness
-    - adventure-complete-verdant-reach-act-willow-refuge-record
-    - adventure-complete-verdant-reach-act-willow-refuge-approach
-    - adventure-complete-verdant-reach-act-willow-refuge-mechanism
-    - adventure-complete-verdant-reach-act-willow-refuge-dispute
-    - adventure-complete-verdant-reach-act-willow-refuge-action
-    - adventure-complete-verdant-reach-act-willow-refuge-balance
-    - adventure-complete-verdant-reach-act-willow-refuge-conclusion
-    - adventure-complete-verdant-reach-main-3
-    - adventure-complete-verdant-reach-act-hollow-witness-witness
-    - adventure-complete-verdant-reach-act-hollow-witness-record
-    - adventure-complete-verdant-reach-act-hollow-witness-approach
-    - adventure-complete-verdant-reach-act-hollow-witness-mechanism
-    - adventure-complete-verdant-reach-act-hollow-witness-dispute
-    - adventure-complete-verdant-reach-act-hollow-witness-action
-    - adventure-complete-verdant-reach-act-hollow-witness-balance
-    - adventure-complete-verdant-reach-act-hollow-witness-conclusion
-    - adventure-complete-verdant-reach-main-4
-    - adventure-complete-verdant-reach-main-5
+    - adventure-complete-verdant-reach-star-5
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -452,8 +402,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-wild-meadow-path-brook-1
@@ -491,8 +440,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - sparring
@@ -529,8 +477,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -562,14 +509,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: Grovekeeper's Promise
+    Title: Lira's Thanks
     Position: {x: 0.522848, y: 0.5771531}
     FieldPosition: {x: 0.522848, y: 0.5771531}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-lorekeeper-4
     - trail-wild-canopy-lorekeeper-4
@@ -591,14 +537,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lira, Grove Keeper
     Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
-    Dialogue: Long ago, the guardian promised to protect every creature here. The
-      Shrine Sentinel still keeps that promise. Take it with you, {player}!
+    Dialogue: Welcome back, {player}! Thank you again for helping Verdant Reach.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 5
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: verdant-reach-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -610,8 +556,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-sentinel-path-rise-1
@@ -647,8 +592,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     - lorekeeper
@@ -854,7 +798,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: verdant-reach/root-warden
     QuestId: lanterns-beneath-the-tide
-    RequiredStoryFlag: lanterns-hidden-root-open
+    RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
     TargetWorldId: 
@@ -876,7 +820,8 @@ MonoBehaviour:
     WildPool: []
     Level: 18
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-7
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
@@ -899,7 +844,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 11400000, guid: cec6a609843e21048972e3dd776fc440, type: 2}
     EventId: verdant-reach/hidden-root
     QuestId: lanterns-beneath-the-tide
-    RequiredStoryFlag: lanterns-hidden-root-open
+    RequiredStoryFlag: 
     GrantedStoryFlag: lanterns-root-spark
     StoryPhases: []
     TargetWorldId: 
@@ -913,7 +858,8 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -925,8 +871,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -949,7 +894,8 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -992,11 +938,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-2
-    Title: 'The Refuge Beneath the Roots: The First Road'
+    Title: The Blocked Spring
     Position: {x: 0.5048526, y: 0.22280194}
     FieldPosition: {x: 0.5048526, y: 0.22280194}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -1025,8 +971,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: verdant-reach-main-2
-    AdventureRequiredFlags: []
+    AdventureId: verdant-reach-star-2
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2276,11 +2223,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-verdant-reach-act-ranger-network-trial-b
-    Title: 'Act I: The Rangers'' Broken Circle: The Neighbor''s Changed Pattern'
+    Title: Neri's Clue
     Position: {x: 0.50448126, y: 0.27033982}
     FieldPosition: {x: 0.50448126, y: 0.27033982}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2305,9 +2252,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 4
-    AdventureId: 
+    AdventureId: verdant-reach-star-4
     AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-act-ranger-network-balance
+    - adventure-complete-verdant-reach-star-3
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -2953,11 +2900,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-verdant-reach-act-hollow-witness-action
-    Title: 'Act III: The Hollow Heart''s Witness: Act on the Finding'
+    Title: The Dark Fragment
     Position: {x: 0.3092424, y: 0.42822963}
     FieldPosition: {x: 0.3092424, y: 0.42822963}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2982,9 +2929,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: verdant-reach-act-hollow-witness-action
+    AdventureId: verdant-reach-star-5
     AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-act-hollow-witness-dispute
+    - adventure-complete-verdant-reach-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3998,9 +3945,7 @@ MonoBehaviour:
     Level: 1
     AdventureId: concord-epilogue
     AdventureRequiredFlags:
-    - lanterns-beacon-restored
-    - lanterns-homecoming
-    - concord-homecoming
+    - falling-star-restored
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,13 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Iona, Circuit Keeper
     Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Stay charged, {player}! The city is brighter with you here.
+    Dialogue: Welcome back, {player}! Thank you again for helping Stormforge Reach.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 25
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -117,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -156,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -197,8 +195,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -236,8 +233,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -270,14 +266,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The First Smiths' Circuit
+    Title: Iona's Bright Thanks
     Position: {x: 0.72632337, y: 0.53745687}
     FieldPosition: {x: 0.72632337, y: 0.53745687}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -300,14 +295,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Iona, Circuit Keeper
     Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: Power that is hoarded turns into a storm. The first smiths built this
-      circuit to share light, {player}.
+    Dialogue: Welcome back, {player}! Thank you again for helping Stormforge Reach.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 25
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: stormforge-reach-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -319,8 +314,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -361,8 +355,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -400,8 +393,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -412,7 +404,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/sentinel
     QuestId: stormforge-reach-sigil
-    RequiredStoryFlag: stormforge-reach-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: stormforge-reach-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -431,7 +423,8 @@ MonoBehaviour:
     WildPool: []
     Level: 51
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-5
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -443,8 +436,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -456,7 +448,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: stormforge-reach/shrine
     QuestId: stormforge-reach-sigil
-    RequiredStoryFlag: stormforge-reach-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: stormforge-reach-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -469,7 +461,8 @@ MonoBehaviour:
     WildPool: []
     Level: 25
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -507,64 +500,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Stormspire Guardian
     Portrait: {fileID: 0}
-    Dialogue: Hold steady in the thunder. Show me your bond, {player}!
+    Dialogue: My sparks have all gone dark. Help me!
     TrainerMonster: {fileID: 11400000, guid: 73386271939023443b824ca472ea4ab9, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 52
-    AdventureId: 
+    AdventureId: stormforge-reach-star-6
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-main-1
-    - adventure-complete-stormforge-reach-act-commons-return-witness
-    - adventure-complete-stormforge-reach-act-commons-return-record
-    - adventure-complete-stormforge-reach-act-commons-return-approach
-    - adventure-complete-stormforge-reach-act-commons-return-mechanism
-    - adventure-complete-stormforge-reach-act-commons-return-dispute
-    - adventure-complete-stormforge-reach-act-commons-return-action
-    - adventure-complete-stormforge-reach-act-commons-return-balance
-    - adventure-complete-stormforge-reach-act-commons-return-extension-1
-    - adventure-complete-stormforge-reach-act-commons-return-extension-2
-    - adventure-complete-stormforge-reach-act-commons-return-extension-3
-    - adventure-complete-stormforge-reach-act-commons-return-extension-4
-    - adventure-complete-stormforge-reach-act-commons-return-conclusion
-    - adventure-complete-stormforge-reach-main-2
-    - adventure-complete-stormforge-reach-act-tram-priority-witness
-    - adventure-complete-stormforge-reach-act-tram-priority-record
-    - adventure-complete-stormforge-reach-act-tram-priority-approach
-    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
-    - adventure-complete-stormforge-reach-act-tram-priority-dispute
-    - adventure-complete-stormforge-reach-act-tram-priority-action
-    - adventure-complete-stormforge-reach-act-tram-priority-balance
-    - adventure-complete-stormforge-reach-act-tram-priority-extension-1
-    - adventure-complete-stormforge-reach-act-tram-priority-extension-2
-    - adventure-complete-stormforge-reach-act-tram-priority-extension-3
-    - adventure-complete-stormforge-reach-act-tram-priority-extension-4
-    - adventure-complete-stormforge-reach-act-tram-priority-conclusion
-    - adventure-complete-stormforge-reach-main-3
-    - adventure-complete-stormforge-reach-act-machine-testimony-witness
-    - adventure-complete-stormforge-reach-act-machine-testimony-record
-    - adventure-complete-stormforge-reach-act-machine-testimony-approach
-    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
-    - adventure-complete-stormforge-reach-act-machine-testimony-dispute
-    - adventure-complete-stormforge-reach-act-machine-testimony-action
-    - adventure-complete-stormforge-reach-act-machine-testimony-balance
-    - adventure-complete-stormforge-reach-act-machine-testimony-extension-1
-    - adventure-complete-stormforge-reach-act-machine-testimony-extension-2
-    - adventure-complete-stormforge-reach-act-machine-testimony-extension-3
-    - adventure-complete-stormforge-reach-act-machine-testimony-extension-4
-    - adventure-complete-stormforge-reach-act-machine-testimony-conclusion
-    - adventure-complete-stormforge-reach-main-4
-    - adventure-complete-stormforge-reach-main-5
+    - adventure-complete-stormforge-reach-star-5
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'The Current We Share: The Evidence'
+    Title: Iona's Dark Station
     Position: {x: 0.45372188, y: 0.11964576}
     FieldPosition: {x: 0.45372188, y: 0.11964576}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -590,7 +543,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-main-1
+    AdventureId: stormforge-reach-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1294,8 +1247,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1656,8 +1608,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2167,8 +2118,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2191,7 +2141,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2718,11 +2669,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-conclusion
-    Title: 'Act I: The Commons'' Missing Return: The Lasting Resolution'
+    Title: The Dark Relay
     Position: {x: 0.4250264, y: 0.23158307}
     FieldPosition: {x: 0.4250264, y: 0.23158307}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2747,9 +2698,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-act-commons-return-conclusion
+    AdventureId: stormforge-reach-star-2
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-act-commons-return-extension-4
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2872,11 +2823,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-stormforge-reach-act-commons-return-trial-b
-    Title: 'Act I: The Commons'' Missing Return: The Neighbor''s Changed Pattern'
+    Title: Tessa's Tram
     Position: {x: 0.48280847, y: 0.29546285}
     FieldPosition: {x: 0.48280847, y: 0.29546285}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2907,9 +2858,9 @@ MonoBehaviour:
       Level: 29
     WildPool: []
     Level: 45
-    AdventureId: 
+    AdventureId: stormforge-reach-star-4
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-act-commons-return-balance
+    - adventure-complete-stormforge-reach-star-3
     Strategy: 1
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3402,11 +3353,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-stormforge-reach-act-tram-priority-trial-a
-    Title: 'Act II: The Workers'' Stalled Tram: The Mechanism Keeper''s Trial'
+    Title: Voss's Spark Duel
     Position: {x: 0.53156996, y: 0.3132116}
     FieldPosition: {x: 0.53156996, y: 0.3132116}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3426,7 +3377,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Voss, Relay Striker
     Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-    Dialogue: The tram is waiting. Show me your speed!
+    Dialogue: Too much dark power in my gloves! Duel me before I zap something!
     TrainerMonster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
@@ -3437,9 +3388,9 @@ MonoBehaviour:
       Level: 29
     WildPool: []
     Level: 46
-    AdventureId: 
+    AdventureId: stormforge-reach-star-3
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-act-tram-priority-mechanism
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3674,11 +3625,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-stormforge-reach-act-machine-testimony-dispute
-    Title: 'Act III: The Witness in the Workshop: Test the Contradiction'
+    Title: The Dark Fragment
     Position: {x: 0.5383917, y: 0.36920926}
     FieldPosition: {x: 0.5383917, y: 0.36920926}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3704,10 +3655,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-act-machine-testimony-dispute
+    AdventureId: stormforge-reach-star-5
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-act-machine-testimony-mechanism
-    - adventure-complete-stormforge-reach-act-machine-testimony-trial-a
+    - adventure-complete-stormforge-reach-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

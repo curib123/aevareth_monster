@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,13 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Eira, Aurora Keeper
     Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: Welcome back, {player}! The aurora is brighter with you here.
+    Dialogue: Welcome back, {player}! Thank you again for helping Frostveil Expanse.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 34
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -117,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -156,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -199,8 +197,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -236,8 +233,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -272,14 +268,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Glacier's Memory
+    Title: Eira's Warm Thanks
     Position: {x: 0.6265692, y: 0.5430142}
     FieldPosition: {x: 0.6265692, y: 0.5430142}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -300,14 +295,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Eira, Aurora Keeper
     Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: A winter shelter is never full while someone waits outside. Our ancestors
-      carved that promise in the glacier.
+    Dialogue: Welcome back, {player}! Thank you again for helping Frostveil Expanse.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 34
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: frostveil-expanse-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -319,8 +314,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -363,8 +357,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -400,8 +393,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -414,7 +406,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/sentinel
     QuestId: frostveil-expanse-sigil
-    RequiredStoryFlag: frostveil-expanse-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: frostveil-expanse-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -436,7 +428,8 @@ MonoBehaviour:
     WildPool: []
     Level: 61
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-5
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -448,8 +441,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -461,7 +453,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: frostveil-expanse/shrine
     QuestId: frostveil-expanse-sigil
-    RequiredStoryFlag: frostveil-expanse-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: frostveil-expanse-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -474,7 +466,8 @@ MonoBehaviour:
     WildPool: []
     Level: 34
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -512,67 +505,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Glaciercrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Stay strong without closing your heart. One lantern can light another.
+    Dialogue: So cold... I can't feel the aurora. Help me!
     TrainerMonster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 62
-    AdventureId: 
+    AdventureId: frostveil-expanse-star-6
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-main-1
-    - adventure-complete-frostveil-expanse-act-shelter-line-witness
-    - adventure-complete-frostveil-expanse-act-shelter-line-record
-    - adventure-complete-frostveil-expanse-act-shelter-line-approach
-    - adventure-complete-frostveil-expanse-act-shelter-line-mechanism
-    - adventure-complete-frostveil-expanse-act-shelter-line-dispute
-    - adventure-complete-frostveil-expanse-act-shelter-line-action
-    - adventure-complete-frostveil-expanse-act-shelter-line-balance
-    - adventure-complete-frostveil-expanse-act-shelter-line-extension-1
-    - adventure-complete-frostveil-expanse-act-shelter-line-extension-2
-    - adventure-complete-frostveil-expanse-act-shelter-line-extension-3
-    - adventure-complete-frostveil-expanse-act-shelter-line-extension-4
-    - adventure-complete-frostveil-expanse-act-shelter-line-extension-5
-    - adventure-complete-frostveil-expanse-act-shelter-line-conclusion
-    - adventure-complete-frostveil-expanse-main-2
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-witness
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-record
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-approach
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-dispute
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-action
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-balance
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-1
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-2
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-3
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-4
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-extension-5
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-conclusion
-    - adventure-complete-frostveil-expanse-main-3
-    - adventure-complete-frostveil-expanse-act-glacier-exit-witness
-    - adventure-complete-frostveil-expanse-act-glacier-exit-record
-    - adventure-complete-frostveil-expanse-act-glacier-exit-approach
-    - adventure-complete-frostveil-expanse-act-glacier-exit-mechanism
-    - adventure-complete-frostveil-expanse-act-glacier-exit-dispute
-    - adventure-complete-frostveil-expanse-act-glacier-exit-action
-    - adventure-complete-frostveil-expanse-act-glacier-exit-balance
-    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-1
-    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-2
-    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-3
-    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-4
-    - adventure-complete-frostveil-expanse-act-glacier-exit-extension-5
-    - adventure-complete-frostveil-expanse-act-glacier-exit-conclusion
-    - adventure-complete-frostveil-expanse-main-4
-    - adventure-complete-frostveil-expanse-main-5
+    - adventure-complete-frostveil-expanse-star-5
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'Shelters of the Long Aurora: The Evidence'
+    Title: Eira's Aurora Shelter
     Position: {x: 0.38122004, y: 0.24672727}
     FieldPosition: {x: 0.38122004, y: 0.24672727}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -598,7 +548,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-main-1
+    AdventureId: frostveil-expanse-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1302,8 +1252,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1664,8 +1613,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2175,8 +2123,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2199,7 +2146,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2652,11 +2600,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-frostveil-expanse-act-shelter-line-extension-3
-    Title: 'Act I: The Shelter with No Space: Who Can Verify the Correction?'
+    Title: The Frozen Path
     Position: {x: 0.3825792, y: 0.2349904}
     FieldPosition: {x: 0.3825792, y: 0.2349904}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2681,9 +2629,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-act-shelter-line-extension-3
+    AdventureId: frostveil-expanse-star-2
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-act-shelter-line-extension-2
+    - adventure-complete-frostveil-expanse-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2917,11 +2865,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-frostveil-expanse-act-shelter-line-trial-b
-    Title: 'Act I: The Shelter with No Space: The Neighbor''s Changed Pattern'
+    Title: The Lost Traveler
     Position: {x: 0.44660935, y: 0.4618898}
     FieldPosition: {x: 0.44660935, y: 0.4618898}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2952,9 +2900,9 @@ MonoBehaviour:
       Level: 35
     WildPool: []
     Level: 55
-    AdventureId: 
+    AdventureId: frostveil-expanse-star-4
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-act-shelter-line-balance
+    - adventure-complete-frostveil-expanse-star-3
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3484,11 +3432,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-frostveil-expanse-act-fjord-crossing-trial-a
-    Title: 'Act II: The Fjord''s Quiet Weight: The Mechanism Keeper''s Trial'
+    Title: Bjorn's Snowy Duel
     Position: {x: 0.646487, y: 0.41303912}
     FieldPosition: {x: 0.646487, y: 0.41303912}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3508,7 +3456,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Bjorn, Snow Ranger
     Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-    Dialogue: The ice is slippery. Stay sharp!
+    Dialogue: I can't think clearly! The cold is inside my head. Duel me!
     TrainerMonster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
@@ -3519,9 +3467,9 @@ MonoBehaviour:
       Level: 36
     WildPool: []
     Level: 56
-    AdventureId: 
+    AdventureId: frostveil-expanse-star-3
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-act-fjord-crossing-mechanism
+    - adventure-complete-frostveil-expanse-star-2
     Strategy: 1
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3795,11 +3743,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-frostveil-expanse-act-glacier-exit-action
-    Title: 'Act III: The Glacier''s Returning Light: Act on the Finding'
+    Title: The Dark Fragment
     Position: {x: 0.4146235, y: 0.25365195}
     FieldPosition: {x: 0.4146235, y: 0.25365195}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3824,9 +3772,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-act-glacier-exit-action
+    AdventureId: frostveil-expanse-star-5
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-act-glacier-exit-dispute
+    - adventure-complete-frostveil-expanse-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

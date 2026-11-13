@@ -15,43 +15,18 @@ MonoBehaviour:
   WorldId: tideglass-coast
   Chapters:
   - MapId: tideglass-coast
-    Title: The Lost Beacon
+    Title: The Silent Coast
     Index: 1
     MinHours: 4.5
     MaxHours: 6
     MainActivityIds:
-    - tideglass-coast-main-1
-    - tideglass-coast-act-harbor-ledger-witness
-    - tideglass-coast-act-harbor-ledger-record
-    - tideglass-coast-act-harbor-ledger-approach
-    - tideglass-coast-act-harbor-ledger-mechanism
-    - tideglass-coast-act-harbor-ledger-dispute
-    - tideglass-coast-act-harbor-ledger-action
-    - tideglass-coast-act-harbor-ledger-balance
-    - tideglass-coast-act-harbor-ledger-extension-1
-    - tideglass-coast-act-harbor-ledger-conclusion
-    - tideglass-coast-main-2
-    - tideglass-coast-act-reef-air-witness
-    - tideglass-coast-act-reef-air-record
-    - tideglass-coast-act-reef-air-approach
-    - tideglass-coast-act-reef-air-mechanism
-    - tideglass-coast-act-reef-air-dispute
-    - tideglass-coast-act-reef-air-action
-    - tideglass-coast-act-reef-air-balance
-    - tideglass-coast-act-reef-air-extension-1
-    - tideglass-coast-act-reef-air-conclusion
-    - tideglass-coast-main-3
-    - tideglass-coast-act-wreck-voices-witness
-    - tideglass-coast-act-wreck-voices-record
-    - tideglass-coast-act-wreck-voices-approach
-    - tideglass-coast-act-wreck-voices-mechanism
-    - tideglass-coast-act-wreck-voices-dispute
-    - tideglass-coast-act-wreck-voices-action
-    - tideglass-coast-act-wreck-voices-balance
-    - tideglass-coast-act-wreck-voices-extension-1
-    - tideglass-coast-act-wreck-voices-conclusion
-    - tideglass-coast-main-4
-    - tideglass-coast-main-5
+    - tideglass-coast-star-1
+    - tideglass-coast-star-2
+    - tideglass-coast-star-3
+    - tideglass-coast-star-4
+    - tideglass-coast-star-5
+    - tideglass-coast-star-6
+    - tideglass-coast-star-7
   Activities:
   - Id: tideglass-coast-main-1
     MapId: tideglass-coast
@@ -2175,6 +2150,192 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: tideglass-coast-star-1
+    MapId: tideglass-coast
+    NodeId: trail-keeper-path-brook-1
+    Title: Mira's Dark Harbor
+    Speaker: Mira, Tide Keeper
+    Prompt: Welcome to Tideglass Harbor! I'm Mira. Our lighthouse beacon went dark
+      last night. Ships are lost in the fog! That sounds scary. Let's find out why!
+      The lighthouse is a short walk east. I'll meet you there.
+    QuestId: tideglass-coast-star
+    Objective: Meet Mira at the harbor
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Good luck! Mind the slippery rocks.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-1-continue
+      Correct: 1
+    RewardCoins: 40
+    RewardExperience: 160
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-star-2
+    MapId: tideglass-coast
+    NodeId: adv-tideglass-coast-act-harbor-ledger-dispute
+    Title: The Dark Lighthouse
+    Speaker: Mira, Tide Keeper
+    Prompt: See? The lamp is cold and dark. There's a black crack in the glass. The
+      beacon pearl is missing! Something took it. Let's wake the lamp a little.
+    QuestId: tideglass-coast-star
+    Objective: Check the dark lighthouse
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: It glows a bit! Captain Neris saw the thief. But she's acting dazed.
+        Can you help her?
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-2-continue
+      Correct: 1
+    RewardCoins: 60
+    RewardExperience: 200
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-star-3
+    MapId: tideglass-coast
+    NodeId: adv-tideglass-coast-act-reef-air-trial-a
+    Title: Captain Neris
+    Speaker: Captain Neris
+    Prompt: A dark light is spinning my head! Duel me, sailor, and snap me out of
+      it!
+    QuestId: tideglass-coast-star
+    Objective: Wake Captain Neris with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-3-victory
+      Correct: 1
+    RewardCoins: 60
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-star-4
+    MapId: tideglass-coast
+    NodeId: adv-tideglass-coast-act-harbor-ledger-trial-b
+    Title: Neri's Clue
+    Speaker: Neri, Harbor Neighbor
+    Prompt: The Captain looks like herself again. Thank you! Do you know where the
+      beacon pearl went? A crab dragged it to the old wreck, far east. Here, take
+      this potion. The sea is cranky today.
+    QuestId: tideglass-coast-star
+    Objective: Ask Neri where the pearl went
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Be careful out there, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-4-continue
+      Correct: 1
+    RewardCoins: 50
+    RewardExperience: 180
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: tideglass-coast-star-5
+    MapId: tideglass-coast
+    NodeId: adv-tideglass-coast-act-wreck-voices-balance
+    Title: The Dark Fragment
+    Speaker: Mira, Tide Keeper
+    Prompt: I found the beacon pearl! Oh no. A dark fragment is stuck inside it!
+      It cracked the pearl. It must be a piece of the fallen star! The Crown Guardian
+      of the coast is trapped in the same dark light.
+    QuestId: tideglass-coast-star
+    Objective: Find the beacon pearl at the wreck
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Please help it. The Guardian waits at the Tidekeeper's Crown.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-5-continue
+      Correct: 1
+    RewardCoins: 70
+    RewardExperience: 220
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-star-6
+    MapId: tideglass-coast
+    NodeId: guardian
+    Title: Tidekeeper's Crown
+    Speaker: The Crown Guardian
+    Prompt: The sea has gone quiet... I am so tired. Help me!
+    QuestId: tideglass-coast-star
+    Objective: Calm the Crown Guardian of the coast
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-star-7
+    MapId: tideglass-coast
+    NodeId: lorekeeper
+    Title: Mira's Bright Thanks
+    Speaker: Mira, Tide Keeper
+    Prompt: You did it, {player}! Listen. The sea is singing again! The lighthouse
+      is shining! Ships can find their way home. Thank you! Kael in Emberfall Peaks
+      says a great flame is going out. Please help!
+    QuestId: tideglass-coast-star
+    Objective: Return to Mira and see the beacon
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Kael. Sail safe, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-tideglass-coast-star-7-continue
+      Correct: 1
+    RewardCoins: 90
+    RewardExperience: 300
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-water
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: tideglass-coast-promise
     MapId: tideglass-coast
@@ -2214,8 +2375,8 @@ MonoBehaviour:
     - tideglass-coast-act-wreck-voices-conclusion
     - tideglass-coast-main-4
     - tideglass-coast-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: tideglass-coast-diver-salvage
     MapId: tideglass-coast
     Title: The Diver's Unclaimed Bell
@@ -2278,8 +2439,8 @@ MonoBehaviour:
     - tideglass-coast-act-harbor-ledger-balance
     - tideglass-coast-act-harbor-ledger-extension-1
     - tideglass-coast-act-harbor-ledger-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: tideglass-coast-act-reef-air
     MapId: tideglass-coast
     Title: 'Act II: The Reef''s Breathing Stair'
@@ -2299,8 +2460,8 @@ MonoBehaviour:
     - tideglass-coast-act-reef-air-balance
     - tideglass-coast-act-reef-air-extension-1
     - tideglass-coast-act-reef-air-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: tideglass-coast-act-wreck-voices
     MapId: tideglass-coast
     Title: 'Act III: The Wreck''s Unheard Crew'
@@ -2319,6 +2480,21 @@ MonoBehaviour:
     - tideglass-coast-act-wreck-voices-balance
     - tideglass-coast-act-wreck-voices-extension-1
     - tideglass-coast-act-wreck-voices-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: tideglass-coast-star
+    MapId: tideglass-coast
+    Title: The Silent Coast
+    Summary: The coast's lighthouse went dark and its beacon pearl is gone. A dark
+      fragment is the cause.
+    ActivityIds:
+    - tideglass-coast-star-1
+    - tideglass-coast-star-2
+    - tideglass-coast-star-3
+    - tideglass-coast-star-4
+    - tideglass-coast-star-5
+    - tideglass-coast-star-6
+    - tideglass-coast-star-7
     Optional: 0
     Retired: 0
   Challenges:

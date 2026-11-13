@@ -15,64 +15,18 @@ MonoBehaviour:
   WorldId: venomfen-marsh
   Chapters:
   - MapId: venomfen-marsh
-    Title: The Poisoned Spring
+    Title: The Dirty Spring
     Index: 8
     MinHours: 8
     MaxHours: 11
     MainActivityIds:
-    - venomfen-marsh-main-1
-    - venomfen-marsh-act-clinic-samples-witness
-    - venomfen-marsh-act-clinic-samples-record
-    - venomfen-marsh-act-clinic-samples-approach
-    - venomfen-marsh-act-clinic-samples-mechanism
-    - venomfen-marsh-act-clinic-samples-dispute
-    - venomfen-marsh-act-clinic-samples-action
-    - venomfen-marsh-act-clinic-samples-balance
-    - venomfen-marsh-act-clinic-samples-extension-1
-    - venomfen-marsh-act-clinic-samples-extension-2
-    - venomfen-marsh-act-clinic-samples-extension-3
-    - venomfen-marsh-act-clinic-samples-extension-4
-    - venomfen-marsh-act-clinic-samples-extension-5
-    - venomfen-marsh-act-clinic-samples-extension-6
-    - venomfen-marsh-act-clinic-samples-extension-7
-    - venomfen-marsh-act-clinic-samples-extension-8
-    - venomfen-marsh-act-clinic-samples-conclusion
-    - venomfen-marsh-main-2
-    - venomfen-marsh-act-research-drain-witness
-    - venomfen-marsh-act-research-drain-record
-    - venomfen-marsh-act-research-drain-approach
-    - venomfen-marsh-act-research-drain-mechanism
-    - venomfen-marsh-act-research-drain-dispute
-    - venomfen-marsh-act-research-drain-action
-    - venomfen-marsh-act-research-drain-balance
-    - venomfen-marsh-act-research-drain-extension-1
-    - venomfen-marsh-act-research-drain-extension-2
-    - venomfen-marsh-act-research-drain-extension-3
-    - venomfen-marsh-act-research-drain-extension-4
-    - venomfen-marsh-act-research-drain-extension-5
-    - venomfen-marsh-act-research-drain-extension-6
-    - venomfen-marsh-act-research-drain-extension-7
-    - venomfen-marsh-act-research-drain-extension-8
-    - venomfen-marsh-act-research-drain-conclusion
-    - venomfen-marsh-main-3
-    - venomfen-marsh-act-spore-foundation-witness
-    - venomfen-marsh-act-spore-foundation-record
-    - venomfen-marsh-act-spore-foundation-approach
-    - venomfen-marsh-act-spore-foundation-mechanism
-    - venomfen-marsh-act-spore-foundation-dispute
-    - venomfen-marsh-act-spore-foundation-action
-    - venomfen-marsh-act-spore-foundation-balance
-    - venomfen-marsh-act-spore-foundation-extension-1
-    - venomfen-marsh-act-spore-foundation-extension-2
-    - venomfen-marsh-act-spore-foundation-extension-3
-    - venomfen-marsh-act-spore-foundation-extension-4
-    - venomfen-marsh-act-spore-foundation-extension-5
-    - venomfen-marsh-act-spore-foundation-extension-6
-    - venomfen-marsh-act-spore-foundation-extension-7
-    - venomfen-marsh-act-spore-foundation-extension-8
-    - venomfen-marsh-act-spore-foundation-conclusion
-    - venomfen-marsh-main-4
-    - venomfen-marsh-main-5
+    - venomfen-marsh-star-1
+    - venomfen-marsh-star-2
+    - venomfen-marsh-star-3
+    - venomfen-marsh-star-4
+    - venomfen-marsh-star-5
+    - venomfen-marsh-star-6
+    - venomfen-marsh-star-7
   Activities:
   - Id: venomfen-marsh-main-1
     MapId: venomfen-marsh
@@ -3379,6 +3333,191 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: venomfen-marsh-star-1
+    MapId: venomfen-marsh
+    NodeId: trail-keeper-path-brook-1
+    Title: Tavi's Quiet Apothecary
+    Speaker: Tavi, Fen Apothecary
+    Prompt: Hi, I'm Tavi, the fen apothecary. Our spring turned dirty and purple.
+      Nobody can drink it! Yuck! Where does it come from? Let's follow the dirty
+      water and find out.
+    QuestId: venomfen-marsh-star
+    Objective: Meet Tavi at Reedhaven Dock
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: The spring is just ahead.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-1-continue
+      Correct: 1
+    RewardCoins: 110
+    RewardExperience: 440
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-star-2
+    MapId: venomfen-marsh
+    NodeId: adv-venomfen-marsh-act-clinic-samples-extension-6
+    Title: The Dirty Spring
+    Speaker: Tavi, Fen Apothecary
+    Prompt: Look at this pool. All gunky and purple. It's bubbling and it smells
+      awful. Let's scoop out the muck and use my clean reeds.
+    QuestId: venomfen-marsh-star
+    Objective: Clean the dirty spring pool
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Splash! The water turns clear and sparkly! But more dirty water is
+        coming. Vela tracked it. Ask her!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-2-continue
+      Correct: 1
+    RewardCoins: 130
+    RewardExperience: 480
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-star-3
+    MapId: venomfen-marsh
+    NodeId: adv-venomfen-marsh-act-research-drain-trial-a
+    Title: Vela's Muddy Duel
+    Speaker: Vela, Mire Tracker
+    Prompt: The sludge made my monsters wild! Duel me to calm us down.
+    QuestId: venomfen-marsh-star
+    Objective: Calm Vela with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-3-victory
+      Correct: 1
+    RewardCoins: 130
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-star-4
+    MapId: venomfen-marsh
+    NodeId: adv-venomfen-marsh-act-clinic-samples-trial-b
+    Title: Fern's Clinic
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Everyone got sick from the water! Don't worry, the spring is clean now.
+      That's a relief! The dirty water comes from a black crystal. It's in the old
+      drain! Take this potion.
+    QuestId: venomfen-marsh-star
+    Objective: Check on Fern at the little clinic
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Thank you, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-4-continue
+      Correct: 1
+    RewardCoins: 120
+    RewardExperience: 460
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: venomfen-marsh-star-5
+    MapId: venomfen-marsh
+    NodeId: adv-venomfen-marsh-act-spore-foundation-action
+    Title: The Dark Fragment
+    Speaker: Tavi, Fen Apothecary
+    Prompt: A black crystal is leaking dirty water! A piece of the fallen star! It
+      poisons the water. That's what made the spring dirty. The Sporecrown Guardian
+      is stuck beside it.
+    QuestId: venomfen-marsh-star
+    Objective: Find the black crystal in the old drain
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Let's help it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-5-continue
+      Correct: 1
+    RewardCoins: 140
+    RewardExperience: 500
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-star-6
+    MapId: venomfen-marsh
+    NodeId: guardian
+    Title: Sporecrown Guardian
+    Speaker: Sporecrown Guardian
+    Prompt: The dirty water is in my roots... Help me!
+    QuestId: venomfen-marsh-star
+    Objective: Calm the Sporecrown Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-star-7
+    MapId: venomfen-marsh
+    NodeId: lorekeeper
+    Title: Tavi's Clear Thanks
+    Speaker: Tavi, Fen Apothecary
+    Prompt: The whole fen is clean again! The water is shining! Everyone can drink
+      safely. Thank you, {player}! Selene in Astral Reverie is waiting. The last
+      star piece is there.
+    QuestId: venomfen-marsh-star
+    Objective: Return to Tavi at the spring
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Selene. Drink plenty of water, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-venomfen-marsh-star-7-continue
+      Correct: 1
+    RewardCoins: 160
+    RewardExperience: 580
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-poison
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: venomfen-marsh-promise
     MapId: venomfen-marsh
@@ -3439,8 +3578,8 @@ MonoBehaviour:
     - venomfen-marsh-act-spore-foundation-conclusion
     - venomfen-marsh-main-4
     - venomfen-marsh-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-apothecary-case
     MapId: venomfen-marsh
     Title: The Accused Apothecary
@@ -3545,8 +3684,8 @@ MonoBehaviour:
     - venomfen-marsh-act-clinic-samples-extension-7
     - venomfen-marsh-act-clinic-samples-extension-8
     - venomfen-marsh-act-clinic-samples-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-act-research-drain
     MapId: venomfen-marsh
     Title: 'Act II: The Research Channel''s Return'
@@ -3573,8 +3712,8 @@ MonoBehaviour:
     - venomfen-marsh-act-research-drain-extension-7
     - venomfen-marsh-act-research-drain-extension-8
     - venomfen-marsh-act-research-drain-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: venomfen-marsh-act-spore-foundation
     MapId: venomfen-marsh
     Title: 'Act III: The Village That Bends'
@@ -3601,6 +3740,21 @@ MonoBehaviour:
     - venomfen-marsh-act-spore-foundation-extension-7
     - venomfen-marsh-act-spore-foundation-extension-8
     - venomfen-marsh-act-spore-foundation-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: venomfen-marsh-star
+    MapId: venomfen-marsh
+    Title: The Dirty Spring
+    Summary: The fen's spring is polluted. A dark fragment in the old drain is the
+      source.
+    ActivityIds:
+    - venomfen-marsh-star-1
+    - venomfen-marsh-star-2
+    - venomfen-marsh-star-3
+    - venomfen-marsh-star-4
+    - venomfen-marsh-star-5
+    - venomfen-marsh-star-6
+    - venomfen-marsh-star-7
     Optional: 0
     Retired: 0
   Challenges:

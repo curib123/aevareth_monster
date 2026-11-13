@@ -15,61 +15,18 @@ MonoBehaviour:
   WorldId: umbral-hollow
   Chapters:
   - MapId: umbral-hollow
-    Title: The Forgotten Voices
+    Title: The Lost Lights
     Index: 7
     MinHours: 7.5
     MaxHours: 10
     MainActivityIds:
-    - umbral-hollow-main-1
-    - umbral-hollow-act-civilian-names-witness
-    - umbral-hollow-act-civilian-names-record
-    - umbral-hollow-act-civilian-names-approach
-    - umbral-hollow-act-civilian-names-mechanism
-    - umbral-hollow-act-civilian-names-dispute
-    - umbral-hollow-act-civilian-names-action
-    - umbral-hollow-act-civilian-names-balance
-    - umbral-hollow-act-civilian-names-extension-1
-    - umbral-hollow-act-civilian-names-extension-2
-    - umbral-hollow-act-civilian-names-extension-3
-    - umbral-hollow-act-civilian-names-extension-4
-    - umbral-hollow-act-civilian-names-extension-5
-    - umbral-hollow-act-civilian-names-extension-6
-    - umbral-hollow-act-civilian-names-extension-7
-    - umbral-hollow-act-civilian-names-conclusion
-    - umbral-hollow-main-2
-    - umbral-hollow-act-answering-choir-witness
-    - umbral-hollow-act-answering-choir-record
-    - umbral-hollow-act-answering-choir-approach
-    - umbral-hollow-act-answering-choir-mechanism
-    - umbral-hollow-act-answering-choir-dispute
-    - umbral-hollow-act-answering-choir-action
-    - umbral-hollow-act-answering-choir-balance
-    - umbral-hollow-act-answering-choir-extension-1
-    - umbral-hollow-act-answering-choir-extension-2
-    - umbral-hollow-act-answering-choir-extension-3
-    - umbral-hollow-act-answering-choir-extension-4
-    - umbral-hollow-act-answering-choir-extension-5
-    - umbral-hollow-act-answering-choir-extension-6
-    - umbral-hollow-act-answering-choir-extension-7
-    - umbral-hollow-act-answering-choir-conclusion
-    - umbral-hollow-main-3
-    - umbral-hollow-act-refuge-exit-witness
-    - umbral-hollow-act-refuge-exit-record
-    - umbral-hollow-act-refuge-exit-approach
-    - umbral-hollow-act-refuge-exit-mechanism
-    - umbral-hollow-act-refuge-exit-dispute
-    - umbral-hollow-act-refuge-exit-action
-    - umbral-hollow-act-refuge-exit-balance
-    - umbral-hollow-act-refuge-exit-extension-1
-    - umbral-hollow-act-refuge-exit-extension-2
-    - umbral-hollow-act-refuge-exit-extension-3
-    - umbral-hollow-act-refuge-exit-extension-4
-    - umbral-hollow-act-refuge-exit-extension-5
-    - umbral-hollow-act-refuge-exit-extension-6
-    - umbral-hollow-act-refuge-exit-extension-7
-    - umbral-hollow-act-refuge-exit-conclusion
-    - umbral-hollow-main-4
-    - umbral-hollow-main-5
+    - umbral-hollow-star-1
+    - umbral-hollow-star-2
+    - umbral-hollow-star-3
+    - umbral-hollow-star-4
+    - umbral-hollow-star-5
+    - umbral-hollow-star-6
+    - umbral-hollow-star-7
   Activities:
   - Id: umbral-hollow-main-1
     MapId: umbral-hollow
@@ -3233,6 +3190,191 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: umbral-hollow-star-1
+    MapId: umbral-hollow
+    NodeId: trail-keeper-path-brook-1
+    Title: Nyra's Nameless Vigil
+    Speaker: Nyra, Vigil Keeper
+    Prompt: Hello. I'm Nyra, keeper of the vigil. Our lanterns are missing! Now the
+      paths are scary. I can't see much at all. Please help me light the lanterns
+      ahead.
+    QuestId: umbral-hollow-star
+    Objective: Meet Nyra at the crypt gate
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Stay close to the glow.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-1-continue
+      Correct: 1
+    RewardCoins: 100
+    RewardExperience: 400
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-star-2
+    MapId: umbral-hollow
+    NodeId: adv-umbral-hollow-act-civilian-names-conclusion
+    Title: The Dark Lanterns
+    Speaker: Nyra, Vigil Keeper
+    Prompt: Here are our old lanterns. All dark. They look empty and sad. Let's light
+      them with my tiny spark.
+    QuestId: umbral-hollow-star
+    Objective: Relight the lanterns along the path
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Pop! One by one, the lanterns glow warm and bright! Corvin watches
+        the crypt gate, but he's upset. Could you talk with him?
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-2-continue
+      Correct: 1
+    RewardCoins: 120
+    RewardExperience: 440
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-star-3
+    MapId: umbral-hollow
+    NodeId: adv-umbral-hollow-act-answering-choir-trial-a
+    Title: Corvin's Shadow Duel
+    Speaker: Corvin, Night Duelist
+    Prompt: The dark makes me jumpy! Duel me to calm my nerves.
+    QuestId: umbral-hollow-star
+    Objective: Calm Corvin with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-3-victory
+      Correct: 1
+    RewardCoins: 120
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-star-4
+    MapId: umbral-hollow
+    NodeId: adv-umbral-hollow-act-civilian-names-trial-b
+    Title: Lumi in the Dark
+    Speaker: Lumi, Vigil Neighbor
+    Prompt: It's so dark! I lost my lantern. Here, we'll find your way. You're so
+      kind! I saw a black star piece fall in the old crypt. Take this potion, brave
+      one.
+    QuestId: umbral-hollow-star
+    Objective: Help Lumi, who is scared of the dark
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Be careful, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-4-continue
+      Correct: 1
+    RewardCoins: 110
+    RewardExperience: 420
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: umbral-hollow-star-5
+    MapId: umbral-hollow
+    NodeId: adv-umbral-hollow-act-refuge-exit-extension-7
+    Title: The Dark Fragment
+    Speaker: Nyra, Vigil Keeper
+    Prompt: A black crystal. It swallows all the light! A piece of the fallen star!
+      It stole our lights. So that's where the lanterns went. The Hollowcrown Guardian
+      watches over it.
+    QuestId: umbral-hollow-star
+    Objective: Find the fragment in the old crypt
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Please help it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-5-continue
+      Correct: 1
+    RewardCoins: 130
+    RewardExperience: 460
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-star-6
+    MapId: umbral-hollow
+    NodeId: guardian
+    Title: Hollowcrown Guardian
+    Speaker: Hollowcrown Guardian
+    Prompt: The dark is so heavy... Please help me!
+    QuestId: umbral-hollow-star
+    Objective: Calm the Hollowcrown Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-star-7
+    MapId: umbral-hollow
+    NodeId: lorekeeper
+    Title: Nyra's Bright Thanks
+    Speaker: Nyra, Vigil Keeper
+    Prompt: Look at the Hollow! Every lantern is lit! Everything feels warm and safe!
+      The paths are bright again. Thank you, {player}! Tavi in Venomfen Marsh says
+      a spring turned dirty. Please help them!
+    QuestId: umbral-hollow-star
+    Objective: Return to Nyra by the lanterns
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Tavi. Keep your lantern lit, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-umbral-hollow-star-7-continue
+      Correct: 1
+    RewardCoins: 150
+    RewardExperience: 540
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-dark
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: umbral-hollow-promise
     MapId: umbral-hollow
@@ -3290,8 +3432,8 @@ MonoBehaviour:
     - umbral-hollow-act-refuge-exit-conclusion
     - umbral-hollow-main-4
     - umbral-hollow-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: umbral-hollow-watchkeepers-name
     MapId: umbral-hollow
     Title: The Watchkeeper Without a Name
@@ -3393,8 +3535,8 @@ MonoBehaviour:
     - umbral-hollow-act-civilian-names-extension-6
     - umbral-hollow-act-civilian-names-extension-7
     - umbral-hollow-act-civilian-names-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: umbral-hollow-act-answering-choir
     MapId: umbral-hollow
     Title: 'Act II: The Choir''s Unfinished Measure'
@@ -3419,8 +3561,8 @@ MonoBehaviour:
     - umbral-hollow-act-answering-choir-extension-6
     - umbral-hollow-act-answering-choir-extension-7
     - umbral-hollow-act-answering-choir-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: umbral-hollow-act-refuge-exit
     MapId: umbral-hollow
     Title: 'Act III: The Door Behind the Crown'
@@ -3445,6 +3587,21 @@ MonoBehaviour:
     - umbral-hollow-act-refuge-exit-extension-6
     - umbral-hollow-act-refuge-exit-extension-7
     - umbral-hollow-act-refuge-exit-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: umbral-hollow-star
+    MapId: umbral-hollow
+    Title: The Lost Lights
+    Summary: The hollow's lanterns have vanished and the paths are dark. A dark fragment
+      swallowed their light.
+    ActivityIds:
+    - umbral-hollow-star-1
+    - umbral-hollow-star-2
+    - umbral-hollow-star-3
+    - umbral-hollow-star-4
+    - umbral-hollow-star-5
+    - umbral-hollow-star-6
+    - umbral-hollow-star-7
     Optional: 0
     Retired: 0
   Challenges:

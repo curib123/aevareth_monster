@@ -15,55 +15,18 @@ MonoBehaviour:
   WorldId: frostveil-expanse
   Chapters:
   - MapId: frostveil-expanse
-    Title: The Frozen Promise
+    Title: The Lost Traveler
     Index: 5
     MinHours: 6.5
     MaxHours: 8.5
     MainActivityIds:
-    - frostveil-expanse-main-1
-    - frostveil-expanse-act-shelter-line-witness
-    - frostveil-expanse-act-shelter-line-record
-    - frostveil-expanse-act-shelter-line-approach
-    - frostveil-expanse-act-shelter-line-mechanism
-    - frostveil-expanse-act-shelter-line-dispute
-    - frostveil-expanse-act-shelter-line-action
-    - frostveil-expanse-act-shelter-line-balance
-    - frostveil-expanse-act-shelter-line-extension-1
-    - frostveil-expanse-act-shelter-line-extension-2
-    - frostveil-expanse-act-shelter-line-extension-3
-    - frostveil-expanse-act-shelter-line-extension-4
-    - frostveil-expanse-act-shelter-line-extension-5
-    - frostveil-expanse-act-shelter-line-conclusion
-    - frostveil-expanse-main-2
-    - frostveil-expanse-act-fjord-crossing-witness
-    - frostveil-expanse-act-fjord-crossing-record
-    - frostveil-expanse-act-fjord-crossing-approach
-    - frostveil-expanse-act-fjord-crossing-mechanism
-    - frostveil-expanse-act-fjord-crossing-dispute
-    - frostveil-expanse-act-fjord-crossing-action
-    - frostveil-expanse-act-fjord-crossing-balance
-    - frostveil-expanse-act-fjord-crossing-extension-1
-    - frostveil-expanse-act-fjord-crossing-extension-2
-    - frostveil-expanse-act-fjord-crossing-extension-3
-    - frostveil-expanse-act-fjord-crossing-extension-4
-    - frostveil-expanse-act-fjord-crossing-extension-5
-    - frostveil-expanse-act-fjord-crossing-conclusion
-    - frostveil-expanse-main-3
-    - frostveil-expanse-act-glacier-exit-witness
-    - frostveil-expanse-act-glacier-exit-record
-    - frostveil-expanse-act-glacier-exit-approach
-    - frostveil-expanse-act-glacier-exit-mechanism
-    - frostveil-expanse-act-glacier-exit-dispute
-    - frostveil-expanse-act-glacier-exit-action
-    - frostveil-expanse-act-glacier-exit-balance
-    - frostveil-expanse-act-glacier-exit-extension-1
-    - frostveil-expanse-act-glacier-exit-extension-2
-    - frostveil-expanse-act-glacier-exit-extension-3
-    - frostveil-expanse-act-glacier-exit-extension-4
-    - frostveil-expanse-act-glacier-exit-extension-5
-    - frostveil-expanse-act-glacier-exit-conclusion
-    - frostveil-expanse-main-4
-    - frostveil-expanse-main-5
+    - frostveil-expanse-star-1
+    - frostveil-expanse-star-2
+    - frostveil-expanse-star-3
+    - frostveil-expanse-star-4
+    - frostveil-expanse-star-5
+    - frostveil-expanse-star-6
+    - frostveil-expanse-star-7
   Activities:
   - Id: frostveil-expanse-main-1
     MapId: frostveil-expanse
@@ -2872,6 +2835,190 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: frostveil-expanse-star-1
+    MapId: frostveil-expanse
+    NodeId: trail-keeper-path-brook-1
+    Title: Eira's Aurora Shelter
+    Speaker: Eira, Aurora Keeper
+    Prompt: Oh! A visitor! I'm Eira. A traveler never came back from the ice. Someone
+      is lost in the snow? Yes. And strange ice has blocked the path. Please look!
+    QuestId: frostveil-expanse-star
+    Objective: Meet Eira at Fjordhaven Landing
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: The icy path is ahead. Be careful!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-1-continue
+      Correct: 1
+    RewardCoins: 80
+    RewardExperience: 320
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: frostveil-expanse-star-2
+    MapId: frostveil-expanse
+    NodeId: adv-frostveil-expanse-act-shelter-line-extension-3
+    Title: The Frozen Path
+    Speaker: Eira, Aurora Keeper
+    Prompt: See that ice wall? It grew overnight. It's so thick and cold! Let's crack
+      it with warm lantern light!
+    QuestId: frostveil-expanse-star
+    Objective: Break the ice blocking the path
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-frostveil-expanse-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Crack! The ice breaks and the path opens! Bjorn went ahead, but he's
+        acting odd. Please check on him!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-2-continue
+      Correct: 1
+    RewardCoins: 100
+    RewardExperience: 360
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: frostveil-expanse-star-3
+    MapId: frostveil-expanse
+    NodeId: adv-frostveil-expanse-act-fjord-crossing-trial-a
+    Title: Bjorn's Snowy Duel
+    Speaker: Bjorn, Snow Ranger
+    Prompt: I can't think clearly! The cold is inside my head. Duel me!
+    QuestId: frostveil-expanse-star
+    Objective: Calm Bjorn with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-frostveil-expanse-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-3-victory
+      Correct: 1
+    RewardCoins: 100
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: frostveil-expanse-star-4
+    MapId: frostveil-expanse
+    NodeId: adv-frostveil-expanse-act-shelter-line-trial-b
+    Title: The Lost Traveler
+    Speaker: Nessa, Fjord Neighbor
+    Prompt: Look! Someone is trapped in the ice! Mmm! Help! I can't move! Hold on,
+      Nessa! We'll melt it! Phew! I was so cold. Thank you!
+    QuestId: frostveil-expanse-star
+    Objective: Free the lost traveler Nessa
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-frostveil-expanse-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: A black crystal made this ice, far east near the glacier. Take this
+        potion!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-4-continue
+      Correct: 1
+    RewardCoins: 90
+    RewardExperience: 340
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: frostveil-expanse-star-5
+    MapId: frostveil-expanse
+    NodeId: adv-frostveil-expanse-act-glacier-exit-action
+    Title: The Dark Fragment
+    Speaker: Eira, Aurora Keeper
+    Prompt: The ice crystal is black inside! A piece of the fallen star. It makes
+      ice spread! Everything near it is frozen. The Glaciercrown Guardian is guarding
+      it.
+    QuestId: frostveil-expanse-star
+    Objective: Find the fragment near the glacier
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-frostveil-expanse-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Let's help it.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-5-continue
+      Correct: 1
+    RewardCoins: 110
+    RewardExperience: 380
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: frostveil-expanse-star-6
+    MapId: frostveil-expanse
+    NodeId: guardian
+    Title: Glaciercrown Guardian
+    Speaker: Glaciercrown Guardian
+    Prompt: So cold... I can't feel the aurora. Help me!
+    QuestId: frostveil-expanse-star
+    Objective: Calm the Glaciercrown Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-frostveil-expanse-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: frostveil-expanse-star-7
+    MapId: frostveil-expanse
+    NodeId: lorekeeper
+    Title: Eira's Warm Thanks
+    Speaker: Eira, Aurora Keeper
+    Prompt: The ice is melting and the aurora is back! Everyone looks so happy. Nessa
+      is warm and safe. Thank you, {player}! Avel in Dawnspire Sanctuary says a big
+      sanctuary is fading. Please hurry!
+    QuestId: frostveil-expanse-star
+    Objective: Return to Eira under the aurora
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-frostveil-expanse-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Avel. Stay cozy, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-frostveil-expanse-star-7-continue
+      Correct: 1
+    RewardCoins: 130
+    RewardExperience: 460
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-ice
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: frostveil-expanse-promise
     MapId: frostveil-expanse
@@ -2923,8 +3070,8 @@ MonoBehaviour:
     - frostveil-expanse-act-glacier-exit-conclusion
     - frostveil-expanse-main-4
     - frostveil-expanse-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-lost-expedition
     MapId: frostveil-expanse
     Title: The Last Expedition Note
@@ -3014,8 +3161,8 @@ MonoBehaviour:
     - frostveil-expanse-act-shelter-line-extension-4
     - frostveil-expanse-act-shelter-line-extension-5
     - frostveil-expanse-act-shelter-line-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-act-fjord-crossing
     MapId: frostveil-expanse
     Title: 'Act II: The Fjord''s Quiet Weight'
@@ -3039,8 +3186,8 @@ MonoBehaviour:
     - frostveil-expanse-act-fjord-crossing-extension-4
     - frostveil-expanse-act-fjord-crossing-extension-5
     - frostveil-expanse-act-fjord-crossing-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: frostveil-expanse-act-glacier-exit
     MapId: frostveil-expanse
     Title: 'Act III: The Glacier''s Returning Light'
@@ -3064,6 +3211,20 @@ MonoBehaviour:
     - frostveil-expanse-act-glacier-exit-extension-4
     - frostveil-expanse-act-glacier-exit-extension-5
     - frostveil-expanse-act-glacier-exit-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: frostveil-expanse-star
+    MapId: frostveil-expanse
+    Title: The Lost Traveler
+    Summary: A traveler is trapped in spreading ice. A dark crystal is the cause.
+    ActivityIds:
+    - frostveil-expanse-star-1
+    - frostveil-expanse-star-2
+    - frostveil-expanse-star-3
+    - frostveil-expanse-star-4
+    - frostveil-expanse-star-5
+    - frostveil-expanse-star-6
+    - frostveil-expanse-star-7
     Optional: 0
     Retired: 0
   Challenges:

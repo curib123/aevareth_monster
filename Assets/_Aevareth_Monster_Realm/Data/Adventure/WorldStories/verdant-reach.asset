@@ -15,40 +15,18 @@ MonoBehaviour:
   WorldId: verdant-reach
   Chapters:
   - MapId: verdant-reach
-    Title: The Fading Forest
+    Title: The Forest Needs Help
     Index: 0
     MinHours: 4
     MaxHours: 5
     MainActivityIds:
-    - verdant-reach-main-1
-    - verdant-reach-act-ranger-network-witness
-    - verdant-reach-act-ranger-network-record
-    - verdant-reach-act-ranger-network-approach
-    - verdant-reach-act-ranger-network-mechanism
-    - verdant-reach-act-ranger-network-dispute
-    - verdant-reach-act-ranger-network-action
-    - verdant-reach-act-ranger-network-balance
-    - verdant-reach-act-ranger-network-conclusion
-    - verdant-reach-main-2
-    - verdant-reach-act-willow-refuge-witness
-    - verdant-reach-act-willow-refuge-record
-    - verdant-reach-act-willow-refuge-approach
-    - verdant-reach-act-willow-refuge-mechanism
-    - verdant-reach-act-willow-refuge-dispute
-    - verdant-reach-act-willow-refuge-action
-    - verdant-reach-act-willow-refuge-balance
-    - verdant-reach-act-willow-refuge-conclusion
-    - verdant-reach-main-3
-    - verdant-reach-act-hollow-witness-witness
-    - verdant-reach-act-hollow-witness-record
-    - verdant-reach-act-hollow-witness-approach
-    - verdant-reach-act-hollow-witness-mechanism
-    - verdant-reach-act-hollow-witness-dispute
-    - verdant-reach-act-hollow-witness-action
-    - verdant-reach-act-hollow-witness-balance
-    - verdant-reach-act-hollow-witness-conclusion
-    - verdant-reach-main-4
-    - verdant-reach-main-5
+    - verdant-reach-star-1
+    - verdant-reach-star-2
+    - verdant-reach-star-3
+    - verdant-reach-star-4
+    - verdant-reach-star-5
+    - verdant-reach-star-6
+    - verdant-reach-star-7
   Activities:
   - Id: verdant-reach-main-1
     MapId: verdant-reach
@@ -939,33 +917,29 @@ MonoBehaviour:
   - Id: concord-epilogue
     MapId: verdant-reach
     NodeId: adv-concord-epilogue
-    Title: The Concord Comes Home
+    Title: The Star Comes Home
     Speaker: Lira and the Ten Keepers
-    Prompt: Ten guardians have answered, the forest and sea remember their song,
-      and your companions have returned from the last star road. The keepers ask
-      what the new concord should remember first. Your answer becomes the first entry
-      in a new expedition journal; the champions, hidden guardian investigations
-      and Tower remain voluntary journeys.
+    Prompt: The dark star is calm, and every piece is safe! Lira and the keepers
+      are waiting at Home to celebrate with your monsters. What should we remember
+      first? The champions, hidden guardians and the Battle Tower are open now.
     QuestId: concord-homecoming
     Objective: 
     Kind: 7
     RequiredFlags:
-    - lanterns-beacon-restored
-    - lanterns-homecoming
-    - concord-homecoming
+    - falling-star-restored
     Choices:
     - Id: companions
-      Caption: Remember the companions we sheltered
-      Response: The keepers name the creatures whose lives changed. The concord leaves
-        a place for every companion and opens its new expedition board.
+      Caption: Remember our monster friends
+      Response: The keepers cheer for every monster who helped. There is a place
+        for each one, and a new board of challenges opens.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-epilogue-companions
       Correct: 1
     - Id: neighbors
-      Caption: Remember how neighbors answered
-      Response: Each keeper thanks another realm. Their shared journal opens the
-        champions' accord, guardian investigations and the Concord Tower.
+      Caption: Remember our new friends
+      Response: Each keeper thanks another world. Their shared journal opens the
+        champions, hidden guardians and the Battle Tower.
       RequiredFlags: []
       GrantedFlags:
       - adventure-choice-concord-epilogue-neighbors
@@ -2038,6 +2012,191 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: verdant-reach-star-1
+    MapId: verdant-reach
+    NodeId: keeper
+    Title: Lira's Plea
+    Speaker: Lira, Grove Keeper
+    Prompt: Hey! Can you help me? What's wrong? A dark star fell last night. Now
+      strange vines block our forest spring! I'll take a look!
+    QuestId: verdant-reach-star
+    Objective: Meet Lira at the village edge
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Thank you! Follow the path. I'll run ahead and wait at the spring!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-1-continue
+      Correct: 1
+    RewardCoins: 30
+    RewardExperience: 120
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: verdant-reach-star-2
+    MapId: verdant-reach
+    NodeId: trail-keeper-path-brook-2
+    Title: The Blocked Spring
+    Speaker: Lira, Grove Keeper
+    Prompt: I got here first! Look at those dark vines. They're choking the spring.
+      Let's pull! Pull... pull... Ew, they feel icy cold!
+    QuestId: verdant-reach-star
+    Objective: Clear the dark vines at the spring
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: They're gone! The water is flowing again! But the monsters still
+        look upset. Can you calm the wild one at Emerald Falls?
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-2-continue
+      Correct: 1
+    RewardCoins: 50
+    RewardExperience: 160
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: verdant-reach-star-3
+    MapId: verdant-reach
+    NodeId: wild-meadow
+    Title: The Restless Monster
+    Speaker: Lira, Grove Keeper
+    Prompt: Calm the restless monster at Emerald Falls.
+    QuestId: verdant-reach-star
+    Objective: Calm the restless monster at Emerald Falls
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-3-victory
+      Correct: 1
+    RewardCoins: 50
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: verdant-reach-star-4
+    MapId: verdant-reach
+    NodeId: adv-verdant-reach-act-ranger-network-trial-b
+    Title: Neri's Clue
+    Speaker: Neri, Local Villager
+    Prompt: Hi, {player}! Did you see a black spark fly by? Yes! It popped out of
+      that monster. I saw where it landed. Near the Ancient Grove! Be careful. Dark
+      things make monsters grumpy.
+    QuestId: verdant-reach-star
+    Objective: Ask Neri about the black spark
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Here, take this potion for the road. Good luck!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-4-continue
+      Correct: 1
+    RewardCoins: 40
+    RewardExperience: 140
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: verdant-reach-star-5
+    MapId: verdant-reach
+    NodeId: adv-verdant-reach-act-hollow-witness-action
+    Title: The Dark Fragment
+    Speaker: Lira, Grove Keeper
+    Prompt: Over here, {player}! Do you see it? A black crystal, stuck in the roots!
+      It's a piece of the fallen star. It makes the forest sad. The Crown Guardian
+      is hurting too. Let's help!
+    QuestId: verdant-reach-star
+    Objective: Find the dark fragment in the grove
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Be brave! The Guardian waits by the shrine.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-5-continue
+      Correct: 1
+    RewardCoins: 60
+    RewardExperience: 180
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: verdant-reach-star-6
+    MapId: verdant-reach
+    NodeId: guardian
+    Title: The Crown Guardian
+    Speaker: The Crown Guardian
+    Prompt: The dark light hurts... I can't think! Please help me!
+    QuestId: verdant-reach-star
+    Objective: Calm the Crown Guardian at the shrine
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: verdant-reach-star-7
+    MapId: verdant-reach
+    NodeId: lorekeeper
+    Title: Lira's Thanks
+    Speaker: Lira, Grove Keeper
+    Prompt: '{player}! Look around! The forest is waking up! The vines are gone and
+      the flowers are back! You and your monsters were so brave. More star pieces
+      fell far away. My friend Mira needs help at Tideglass Coast. Then let''s go
+      find them!'
+    QuestId: verdant-reach-star
+    Objective: Return to Lira and share the news
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this letter to Mira. See you soon, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-verdant-reach-star-7-continue
+      Correct: 1
+    RewardCoins: 80
+    RewardExperience: 260
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-land
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: verdant-reach-promise
     MapId: verdant-reach
@@ -2074,8 +2233,8 @@ MonoBehaviour:
     - verdant-reach-act-hollow-witness-conclusion
     - verdant-reach-main-4
     - verdant-reach-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: verdant-reach-lost-cartographer
     MapId: verdant-reach
     Title: The Map Beneath the Moss
@@ -2128,8 +2287,8 @@ MonoBehaviour:
     - verdant-reach-act-ranger-network-action
     - verdant-reach-act-ranger-network-balance
     - verdant-reach-act-ranger-network-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: verdant-reach-act-willow-refuge
     MapId: verdant-reach
     Title: 'Act II: The Willow Refuge Hearing'
@@ -2147,8 +2306,8 @@ MonoBehaviour:
     - verdant-reach-act-willow-refuge-action
     - verdant-reach-act-willow-refuge-balance
     - verdant-reach-act-willow-refuge-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: verdant-reach-act-hollow-witness
     MapId: verdant-reach
     Title: 'Act III: The Hollow Heart''s Witness'
@@ -2167,6 +2326,21 @@ MonoBehaviour:
     - verdant-reach-act-hollow-witness-action
     - verdant-reach-act-hollow-witness-balance
     - verdant-reach-act-hollow-witness-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: verdant-reach-star
+    MapId: verdant-reach
+    Title: The Forest Needs Help
+    Summary: A dark star fell, and its pieces scattered. In Verdant Reach, strange
+      vines choke the forest spring.
+    ActivityIds:
+    - verdant-reach-star-1
+    - verdant-reach-star-2
+    - verdant-reach-star-3
+    - verdant-reach-star-4
+    - verdant-reach-star-5
+    - verdant-reach-star-6
+    - verdant-reach-star-7
     Optional: 0
     Retired: 0
   Challenges:

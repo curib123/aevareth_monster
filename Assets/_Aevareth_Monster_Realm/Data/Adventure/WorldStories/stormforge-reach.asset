@@ -15,52 +15,18 @@ MonoBehaviour:
   WorldId: stormforge-reach
   Chapters:
   - MapId: stormforge-reach
-    Title: The Silent Storm
+    Title: The Dark Station
     Index: 4
     MinHours: 6
     MaxHours: 8
     MainActivityIds:
-    - stormforge-reach-main-1
-    - stormforge-reach-act-commons-return-witness
-    - stormforge-reach-act-commons-return-record
-    - stormforge-reach-act-commons-return-approach
-    - stormforge-reach-act-commons-return-mechanism
-    - stormforge-reach-act-commons-return-dispute
-    - stormforge-reach-act-commons-return-action
-    - stormforge-reach-act-commons-return-balance
-    - stormforge-reach-act-commons-return-extension-1
-    - stormforge-reach-act-commons-return-extension-2
-    - stormforge-reach-act-commons-return-extension-3
-    - stormforge-reach-act-commons-return-extension-4
-    - stormforge-reach-act-commons-return-conclusion
-    - stormforge-reach-main-2
-    - stormforge-reach-act-tram-priority-witness
-    - stormforge-reach-act-tram-priority-record
-    - stormforge-reach-act-tram-priority-approach
-    - stormforge-reach-act-tram-priority-mechanism
-    - stormforge-reach-act-tram-priority-dispute
-    - stormforge-reach-act-tram-priority-action
-    - stormforge-reach-act-tram-priority-balance
-    - stormforge-reach-act-tram-priority-extension-1
-    - stormforge-reach-act-tram-priority-extension-2
-    - stormforge-reach-act-tram-priority-extension-3
-    - stormforge-reach-act-tram-priority-extension-4
-    - stormforge-reach-act-tram-priority-conclusion
-    - stormforge-reach-main-3
-    - stormforge-reach-act-machine-testimony-witness
-    - stormforge-reach-act-machine-testimony-record
-    - stormforge-reach-act-machine-testimony-approach
-    - stormforge-reach-act-machine-testimony-mechanism
-    - stormforge-reach-act-machine-testimony-dispute
-    - stormforge-reach-act-machine-testimony-action
-    - stormforge-reach-act-machine-testimony-balance
-    - stormforge-reach-act-machine-testimony-extension-1
-    - stormforge-reach-act-machine-testimony-extension-2
-    - stormforge-reach-act-machine-testimony-extension-3
-    - stormforge-reach-act-machine-testimony-extension-4
-    - stormforge-reach-act-machine-testimony-conclusion
-    - stormforge-reach-main-4
-    - stormforge-reach-main-5
+    - stormforge-reach-star-1
+    - stormforge-reach-star-2
+    - stormforge-reach-star-3
+    - stormforge-reach-star-4
+    - stormforge-reach-star-5
+    - stormforge-reach-star-6
+    - stormforge-reach-star-7
   Activities:
   - Id: stormforge-reach-main-1
     MapId: stormforge-reach
@@ -2657,6 +2623,190 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
+  - Id: stormforge-reach-star-1
+    MapId: stormforge-reach
+    NodeId: trail-keeper-path-brook-1
+    Title: Iona's Dark Station
+    Speaker: Iona, Circuit Keeper
+    Prompt: Hi! I'm Iona. Welcome to Coppergate Station. Everything stopped. Lights,
+      trams, all of it! A whole station in the dark... Please help me check the main
+      relay.
+    QuestId: stormforge-reach-star
+    Objective: Meet Iona at Coppergate Station
+    Kind: 0
+    RequiredFlags: []
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: It's just up the track. Follow me!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-1-continue
+      Correct: 1
+    RewardCoins: 70
+    RewardExperience: 280
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-star-2
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-conclusion
+    Title: The Dark Relay
+    Speaker: Iona, Circuit Keeper
+    Prompt: This is our main relay. Its crystal is gray. There's no light at all.
+      It needs a jump start. Pull the big lever with me!
+    QuestId: stormforge-reach-star
+    Objective: Switch the dark relay back on
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: ZAP! Sparks fly and the crystal glows! Voss tried to fix the next
+        machine, but she's acting wild. Can you calm her?
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-2-continue
+      Correct: 1
+    RewardCoins: 90
+    RewardExperience: 320
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-star-3
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-tram-priority-trial-a
+    Title: Voss's Spark Duel
+    Speaker: Voss, Relay Striker
+    Prompt: Too much dark power in my gloves! Duel me before I zap something!
+    QuestId: stormforge-reach-star
+    Objective: Calm Voss with a friendly duel
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-3-victory
+      Correct: 1
+    RewardCoins: 90
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-star-4
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-commons-return-trial-b
+    Title: Tessa's Tram
+    Speaker: Tessa, Tram Neighbor
+    Prompt: The tram has been stuck for hours! Hold on, the relay is on now! It moves!
+      You saved us. Something black fell near the big dynamo. Take this.
+    QuestId: stormforge-reach-star
+    Objective: Check on Tessa and her stalled tram
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-3
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Thanks, {player}!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-4-continue
+      Correct: 1
+    RewardCoins: 80
+    RewardExperience: 300
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: vital-draught
+      Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-star-5
+    MapId: stormforge-reach
+    NodeId: adv-stormforge-reach-act-machine-testimony-dispute
+    Title: The Dark Fragment
+    Speaker: Iona, Circuit Keeper
+    Prompt: A black crystal! It's eating the lightning. A piece of the fallen star!
+      It steals electricity. That's why the lights keep dying. The Stormspire Guardian
+      is stuck with it.
+    QuestId: stormforge-reach-star
+    Objective: Find the fragment by the dynamo
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-4
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Let's free it. The Guardian waits at the spire.
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-5-continue
+      Correct: 1
+    RewardCoins: 100
+    RewardExperience: 340
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-star-6
+    MapId: stormforge-reach
+    NodeId: guardian
+    Title: Stormspire Guardian
+    Speaker: Stormspire Guardian
+    Prompt: My sparks have all gone dark. Help me!
+    QuestId: stormforge-reach-star
+    Objective: Calm the Stormspire Guardian
+    Kind: 6
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-5
+    Choices:
+    - Id: victory
+      Caption: Win the battle
+      Response: 
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-6-victory
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-star-7
+    MapId: stormforge-reach
+    NodeId: lorekeeper
+    Title: Iona's Bright Thanks
+    Speaker: Iona, Circuit Keeper
+    Prompt: Look at Coppergate! Every light is on! The trams are running again! It's
+      the brightest night ever. Thank you, {player}! Eira in Frostveil Expanse says
+      a traveler is stuck in the ice. Hurry!
+    QuestId: stormforge-reach-star
+    Objective: Return to Iona at the relay
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-6
+    Choices:
+    - Id: continue
+      Caption: Continue
+      Response: Take this note to Eira. Stay charged, friend!
+      RequiredFlags: []
+      GrantedFlags:
+      - adventure-choice-stormforge-reach-star-7-continue
+      Correct: 1
+    RewardCoins: 120
+    RewardExperience: 420
+    RewardCrystals: 0
+    Rewards:
+    - ItemId: prism-electric
+      Count: 2
+    - ItemId: empower-elixir
+      Count: 1
+    - ItemId: weakening-flask
+      Count: 1
+    Postgame: 0
   Quests:
   - Id: stormforge-reach-promise
     MapId: stormforge-reach
@@ -2705,8 +2855,8 @@ MonoBehaviour:
     - stormforge-reach-act-machine-testimony-conclusion
     - stormforge-reach-main-4
     - stormforge-reach-main-5
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: stormforge-reach-power-theft
     MapId: stormforge-reach
     Title: The Missing Light
@@ -2785,8 +2935,8 @@ MonoBehaviour:
     - stormforge-reach-act-commons-return-extension-3
     - stormforge-reach-act-commons-return-extension-4
     - stormforge-reach-act-commons-return-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: stormforge-reach-act-tram-priority
     MapId: stormforge-reach
     Title: 'Act II: The Workers'' Stalled Tram'
@@ -2809,8 +2959,8 @@ MonoBehaviour:
     - stormforge-reach-act-tram-priority-extension-3
     - stormforge-reach-act-tram-priority-extension-4
     - stormforge-reach-act-tram-priority-conclusion
-    Optional: 0
-    Retired: 0
+    Optional: 1
+    Retired: 1
   - Id: stormforge-reach-act-machine-testimony
     MapId: stormforge-reach
     Title: 'Act III: The Witness in the Workshop'
@@ -2833,6 +2983,21 @@ MonoBehaviour:
     - stormforge-reach-act-machine-testimony-extension-3
     - stormforge-reach-act-machine-testimony-extension-4
     - stormforge-reach-act-machine-testimony-conclusion
+    Optional: 1
+    Retired: 1
+  - Id: stormforge-reach-star
+    MapId: stormforge-reach
+    Title: The Dark Station
+    Summary: Every light and machine at the station has stopped. A dark fragment
+      is stealing the lightning.
+    ActivityIds:
+    - stormforge-reach-star-1
+    - stormforge-reach-star-2
+    - stormforge-reach-star-3
+    - stormforge-reach-star-4
+    - stormforge-reach-star-5
+    - stormforge-reach-star-6
+    - stormforge-reach-star-7
     Optional: 0
     Retired: 0
   Challenges:

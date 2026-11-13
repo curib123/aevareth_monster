@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,13 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nyra, Vigil Keeper
     Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Welcome to the hollow, {player}. We keep a lantern lit for you.
+    Dialogue: Welcome back, {player}! Thank you again for helping Umbral Hollow.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 57
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -117,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -156,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -199,8 +197,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -236,8 +233,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -272,14 +268,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Forgotten Names
+    Title: Nyra's Bright Thanks
     Position: {x: 0.47581643, y: 0.52045715}
     FieldPosition: {x: 0.47581643, y: 0.52045715}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -302,14 +297,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Nyra, Vigil Keeper
     Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: Darkness does not mean being alone. The first watch kept a place for
-      everyone the daylight forgot.
+    Dialogue: Welcome back, {player}! Thank you again for helping Umbral Hollow.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 57
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: umbral-hollow-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -321,8 +316,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -363,8 +357,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -402,8 +395,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -416,7 +408,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/sentinel
     QuestId: umbral-hollow-sigil
-    RequiredStoryFlag: umbral-hollow-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: umbral-hollow-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -437,7 +429,8 @@ MonoBehaviour:
     WildPool: []
     Level: 81
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-5
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -449,8 +442,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -462,7 +454,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: umbral-hollow/shrine
     QuestId: umbral-hollow-sigil
-    RequiredStoryFlag: umbral-hollow-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: umbral-hollow-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -475,7 +467,8 @@ MonoBehaviour:
     WildPool: []
     Level: 57
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -513,73 +506,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Hollowcrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Stand with what others fear. A true bond can light the deepest hollow.
+    Dialogue: The dark is so heavy... Please help me!
     TrainerMonster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 82
-    AdventureId: 
+    AdventureId: umbral-hollow-star-6
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-main-1
-    - adventure-complete-umbral-hollow-act-civilian-names-witness
-    - adventure-complete-umbral-hollow-act-civilian-names-record
-    - adventure-complete-umbral-hollow-act-civilian-names-approach
-    - adventure-complete-umbral-hollow-act-civilian-names-mechanism
-    - adventure-complete-umbral-hollow-act-civilian-names-dispute
-    - adventure-complete-umbral-hollow-act-civilian-names-action
-    - adventure-complete-umbral-hollow-act-civilian-names-balance
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-1
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-2
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-3
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-4
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-5
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-6
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-7
-    - adventure-complete-umbral-hollow-act-civilian-names-conclusion
-    - adventure-complete-umbral-hollow-main-2
-    - adventure-complete-umbral-hollow-act-answering-choir-witness
-    - adventure-complete-umbral-hollow-act-answering-choir-record
-    - adventure-complete-umbral-hollow-act-answering-choir-approach
-    - adventure-complete-umbral-hollow-act-answering-choir-mechanism
-    - adventure-complete-umbral-hollow-act-answering-choir-dispute
-    - adventure-complete-umbral-hollow-act-answering-choir-action
-    - adventure-complete-umbral-hollow-act-answering-choir-balance
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-1
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-2
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-3
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-4
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-5
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-6
-    - adventure-complete-umbral-hollow-act-answering-choir-extension-7
-    - adventure-complete-umbral-hollow-act-answering-choir-conclusion
-    - adventure-complete-umbral-hollow-main-3
-    - adventure-complete-umbral-hollow-act-refuge-exit-witness
-    - adventure-complete-umbral-hollow-act-refuge-exit-record
-    - adventure-complete-umbral-hollow-act-refuge-exit-approach
-    - adventure-complete-umbral-hollow-act-refuge-exit-mechanism
-    - adventure-complete-umbral-hollow-act-refuge-exit-dispute
-    - adventure-complete-umbral-hollow-act-refuge-exit-action
-    - adventure-complete-umbral-hollow-act-refuge-exit-balance
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-1
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-2
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-3
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-4
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-5
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-6
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-7
-    - adventure-complete-umbral-hollow-act-refuge-exit-conclusion
-    - adventure-complete-umbral-hollow-main-4
-    - adventure-complete-umbral-hollow-main-5
+    - adventure-complete-umbral-hollow-star-5
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'Names for the Patient Watch: The Evidence'
+    Title: Nyra's Nameless Vigil
     Position: {x: 0.33556616, y: 0.10831515}
     FieldPosition: {x: 0.33556616, y: 0.10831515}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -605,7 +549,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-main-1
+    AdventureId: umbral-hollow-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1309,8 +1253,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1671,8 +1614,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2184,8 +2126,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2208,7 +2149,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2846,11 +2788,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-umbral-hollow-act-civilian-names-conclusion
-    Title: 'Act I: The Civilian Register: The Lasting Resolution'
+    Title: The Dark Lanterns
     Position: {x: 0.3478718, y: 0.29803383}
     FieldPosition: {x: 0.3478718, y: 0.29803383}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2875,9 +2817,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-act-civilian-names-conclusion
+    AdventureId: umbral-hollow-star-2
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-act-civilian-names-extension-7
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3002,11 +2944,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-umbral-hollow-act-civilian-names-trial-b
-    Title: 'Act I: The Civilian Register: The Neighbor''s Changed Pattern'
+    Title: Lumi in the Dark
     Position: {x: 0.42290276, y: 0.075415485}
     FieldPosition: {x: 0.42290276, y: 0.075415485}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3039,9 +2981,9 @@ MonoBehaviour:
       Level: 45
     WildPool: []
     Level: 75
-    AdventureId: 
+    AdventureId: umbral-hollow-star-4
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-act-civilian-names-balance
+    - adventure-complete-umbral-hollow-star-3
     Strategy: 4
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3645,11 +3587,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-umbral-hollow-act-answering-choir-trial-a
-    Title: 'Act II: The Choir''s Unfinished Measure: The Mechanism Keeper''s Trial'
+    Title: Corvin's Shadow Duel
     Position: {x: 0.3204688, y: 0.11647205}
     FieldPosition: {x: 0.3204688, y: 0.11647205}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3669,7 +3611,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Corvin, Night Duelist
     Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-    Dialogue: The echoes are listening. Ready?
+    Dialogue: The dark makes me jumpy! Duel me to calm my nerves.
     TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
@@ -3682,9 +3624,9 @@ MonoBehaviour:
       Level: 45
     WildPool: []
     Level: 76
-    AdventureId: 
+    AdventureId: umbral-hollow-star-3
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-act-answering-choir-mechanism
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -4259,11 +4201,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-umbral-hollow-act-refuge-exit-extension-7
-    Title: 'Act III: The Door Behind the Crown: Preserve an Honest Disagreement'
+    Title: The Dark Fragment
     Position: {x: 0.36611667, y: 0.6074757}
     FieldPosition: {x: 0.36611667, y: 0.6074757}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -4288,9 +4230,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-act-refuge-exit-extension-7
+    AdventureId: umbral-hollow-star-5
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-act-refuge-exit-extension-6
+    - adventure-complete-umbral-hollow-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

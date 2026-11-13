@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,14 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tavi, Fen Apothecary
     Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Welcome to the fen, {player}! Watch your step and drink only clean
-      water.
+    Dialogue: Welcome back, {player}! Thank you again for helping Venomfen Marsh.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 70
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -118,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -157,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -200,8 +197,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -237,8 +233,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -273,14 +268,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Apothecaries' Balance
+    Title: Tavi's Clear Thanks
     Position: {x: 0.52265954, y: 0.5464426}
     FieldPosition: {x: 0.52265954, y: 0.5464426}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -303,14 +297,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Tavi, Fen Apothecary
     Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: Every bitter leaf can shelter life when we understand it. The old sporekeepers
-      kept this balance, {player}.
+    Dialogue: Welcome back, {player}! Thank you again for helping Venomfen Marsh.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 70
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: venomfen-marsh-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -322,8 +316,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -364,8 +357,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -403,8 +395,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -417,7 +408,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/sentinel
     QuestId: venomfen-marsh-sigil
-    RequiredStoryFlag: venomfen-marsh-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: venomfen-marsh-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -438,7 +429,8 @@ MonoBehaviour:
     WildPool: []
     Level: 91
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-5
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -450,8 +442,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -463,7 +454,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: venomfen-marsh/shrine
     QuestId: venomfen-marsh-sigil
-    RequiredStoryFlag: venomfen-marsh-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: venomfen-marsh-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -476,7 +467,8 @@ MonoBehaviour:
     WildPool: []
     Level: 70
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -514,77 +506,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Sporecrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Know the life you protect. Show me that patience can turn venom into
-      medicine.
+    Dialogue: The dirty water is in my roots... Help me!
     TrainerMonster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 92
-    AdventureId: 
+    AdventureId: venomfen-marsh-star-6
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-main-1
-    - adventure-complete-venomfen-marsh-act-clinic-samples-witness
-    - adventure-complete-venomfen-marsh-act-clinic-samples-record
-    - adventure-complete-venomfen-marsh-act-clinic-samples-approach
-    - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
-    - adventure-complete-venomfen-marsh-act-clinic-samples-dispute
-    - adventure-complete-venomfen-marsh-act-clinic-samples-action
-    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-1
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-2
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-3
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-4
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-5
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-6
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-7
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-8
-    - adventure-complete-venomfen-marsh-act-clinic-samples-conclusion
-    - adventure-complete-venomfen-marsh-main-2
-    - adventure-complete-venomfen-marsh-act-research-drain-witness
-    - adventure-complete-venomfen-marsh-act-research-drain-record
-    - adventure-complete-venomfen-marsh-act-research-drain-approach
-    - adventure-complete-venomfen-marsh-act-research-drain-mechanism
-    - adventure-complete-venomfen-marsh-act-research-drain-dispute
-    - adventure-complete-venomfen-marsh-act-research-drain-action
-    - adventure-complete-venomfen-marsh-act-research-drain-balance
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-1
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-2
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-3
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-4
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-5
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-6
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-7
-    - adventure-complete-venomfen-marsh-act-research-drain-extension-8
-    - adventure-complete-venomfen-marsh-act-research-drain-conclusion
-    - adventure-complete-venomfen-marsh-main-3
-    - adventure-complete-venomfen-marsh-act-spore-foundation-witness
-    - adventure-complete-venomfen-marsh-act-spore-foundation-record
-    - adventure-complete-venomfen-marsh-act-spore-foundation-approach
-    - adventure-complete-venomfen-marsh-act-spore-foundation-mechanism
-    - adventure-complete-venomfen-marsh-act-spore-foundation-dispute
-    - adventure-complete-venomfen-marsh-act-spore-foundation-action
-    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-1
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-2
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-3
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-4
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-5
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-6
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-7
-    - adventure-complete-venomfen-marsh-act-spore-foundation-extension-8
-    - adventure-complete-venomfen-marsh-act-spore-foundation-conclusion
-    - adventure-complete-venomfen-marsh-main-4
-    - adventure-complete-venomfen-marsh-main-5
+    - adventure-complete-venomfen-marsh-star-5
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'Medicine in the Living Fen: The Evidence'
+    Title: Tavi's Quiet Apothecary
     Position: {x: 0.419872, y: 0.21004257}
     FieldPosition: {x: 0.419872, y: 0.21004257}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -610,7 +549,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-main-1
+    AdventureId: venomfen-marsh-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1314,8 +1253,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1676,8 +1614,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2189,8 +2126,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2213,7 +2149,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2777,11 +2714,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-clinic-samples-extension-6
-    Title: 'Independent Inspection: clinic samples'
+    Title: The Dirty Spring
     Position: {x: 0.44503003, y: 0.20302112}
     FieldPosition: {x: 0.44503003, y: 0.20302112}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2806,9 +2743,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-act-clinic-samples-extension-6
+    AdventureId: venomfen-marsh-star-2
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-clinic-samples-extension-5
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3044,11 +2981,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-clinic-samples-trial-b
-    Title: 'Act I: The Clinic''s Broken Chain: The Neighbor''s Changed Pattern'
+    Title: Fern's Clinic
     Position: {x: 0.4991398, y: 0.31269804}
     FieldPosition: {x: 0.4991398, y: 0.31269804}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3081,9 +3018,9 @@ MonoBehaviour:
       Level: 51
     WildPool: []
     Level: 85
-    AdventureId: 
+    AdventureId: venomfen-marsh-star-4
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    - adventure-complete-venomfen-marsh-star-3
     Strategy: 0
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3724,11 +3661,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-research-drain-trial-a
-    Title: 'Act II: The Research Channel''s Return: The Mechanism Keeper''s Trial'
+    Title: Vela's Muddy Duel
     Position: {x: 0.6939623, y: 0.35424936}
     FieldPosition: {x: 0.6939623, y: 0.35424936}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3748,7 +3685,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Vela, Mire Tracker
     Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-    Dialogue: The drain is waiting. Show me your skills!
+    Dialogue: The sludge made my monsters wild! Duel me to calm us down.
     TrainerMonster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
@@ -3761,9 +3698,9 @@ MonoBehaviour:
       Level: 51
     WildPool: []
     Level: 86
-    AdventureId: 
+    AdventureId: venomfen-marsh-star-3
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-research-drain-mechanism
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 4
     DifficultyTier: 3
     CaptureResistance: 1
@@ -4039,11 +3976,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-spore-foundation-action
-    Title: 'Act III: The Village That Bends: Act on the Finding'
+    Title: The Dark Fragment
     Position: {x: 0.5335186, y: 0.42381102}
     FieldPosition: {x: 0.5335186, y: 0.42381102}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -4068,9 +4005,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-act-spore-foundation-action
+    AdventureId: venomfen-marsh-star-5
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-spore-foundation-dispute
+    - adventure-complete-venomfen-marsh-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

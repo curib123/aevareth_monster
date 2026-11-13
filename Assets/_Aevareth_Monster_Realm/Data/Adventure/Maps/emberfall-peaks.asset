@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -94,29 +93,19 @@ MonoBehaviour:
     QuestId: emberfall-peaks-sigil
     RequiredStoryFlag: 
     GrantedStoryFlag: emberfall-peaks-welcomed
-    StoryPhases:
-    - Id: restored-road
-      RequiredStoryFlags:
-      - lanterns-beacon-restored
-      GrantedStoryFlag: emberfall-peaks-welcomed
-      Dialogue: Hi, {player}! I'm Kael. The sacred flame that warms our villages
-        is fading. Please help us find out why. Start at the mine refuge!
-    - Id: older-road
-      RequiredStoryFlags: []
-      GrantedStoryFlag: emberfall-peaks-welcomed
-      Dialogue: Welcome back, {player}! The sacred flame is still weak. Let's help
-        the villages stay warm together.
+    StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
     Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Stay warm, {player}! The flame is glad you are here.
+    Dialogue: Welcome back, {player}! Thank you again for helping Emberfall Peaks.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 10
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -128,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -167,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -208,8 +195,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -245,8 +231,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -281,14 +266,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Hearthkeepers' Vow
+    Title: Kael's Warm Thanks
     Position: {x: 0.16632165, y: 0.53274155}
     FieldPosition: {x: 0.16632165, y: 0.53274155}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -309,14 +293,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Kael, Hearth Keeper
     Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Fire is a shelter first, not a weapon. Long ago we shared its warmth
-      with everyone. Remember that, {player}.
+    Dialogue: Welcome back, {player}! Thank you again for helping Emberfall Peaks.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 10
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: emberfall-peaks-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -328,8 +312,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -370,8 +353,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -409,8 +391,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -421,7 +402,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/sentinel
     QuestId: emberfall-peaks-sigil
-    RequiredStoryFlag: emberfall-peaks-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: emberfall-peaks-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -441,7 +422,8 @@ MonoBehaviour:
     WildPool: []
     Level: 31
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-5
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -453,8 +435,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -466,7 +447,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: emberfall-peaks/shrine
     QuestId: emberfall-peaks-sigil
-    RequiredStoryFlag: emberfall-peaks-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: emberfall-peaks-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -479,7 +460,8 @@ MonoBehaviour:
     WildPool: []
     Level: 10
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -517,58 +499,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Caldera Crown Guardian
     Portrait: {fileID: 0}
-    Dialogue: Let your strength protect the small. Show me your bond, {player}!
+    Dialogue: The cold light burns me... Help me!
     TrainerMonster: {fileID: 11400000, guid: 1100f592eb7a1eb43b6c86173a4b9b27, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 32
-    AdventureId: 
+    AdventureId: emberfall-peaks-star-6
     AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-main-1
-    - adventure-complete-emberfall-peaks-act-mine-breath-witness
-    - adventure-complete-emberfall-peaks-act-mine-breath-record
-    - adventure-complete-emberfall-peaks-act-mine-breath-approach
-    - adventure-complete-emberfall-peaks-act-mine-breath-mechanism
-    - adventure-complete-emberfall-peaks-act-mine-breath-dispute
-    - adventure-complete-emberfall-peaks-act-mine-breath-action
-    - adventure-complete-emberfall-peaks-act-mine-breath-balance
-    - adventure-complete-emberfall-peaks-act-mine-breath-extension-1
-    - adventure-complete-emberfall-peaks-act-mine-breath-extension-2
-    - adventure-complete-emberfall-peaks-act-mine-breath-conclusion
-    - adventure-complete-emberfall-peaks-main-2
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-witness
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-record
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-approach
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-dispute
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-action
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-balance
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-1
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-extension-2
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-conclusion
-    - adventure-complete-emberfall-peaks-main-3
-    - adventure-complete-emberfall-peaks-act-public-flue-witness
-    - adventure-complete-emberfall-peaks-act-public-flue-record
-    - adventure-complete-emberfall-peaks-act-public-flue-approach
-    - adventure-complete-emberfall-peaks-act-public-flue-mechanism
-    - adventure-complete-emberfall-peaks-act-public-flue-dispute
-    - adventure-complete-emberfall-peaks-act-public-flue-action
-    - adventure-complete-emberfall-peaks-act-public-flue-balance
-    - adventure-complete-emberfall-peaks-act-public-flue-extension-1
-    - adventure-complete-emberfall-peaks-act-public-flue-extension-2
-    - adventure-complete-emberfall-peaks-act-public-flue-conclusion
-    - adventure-complete-emberfall-peaks-main-4
-    - adventure-complete-emberfall-peaks-main-5
+    - adventure-complete-emberfall-peaks-star-5
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'A Hearth for Every Refuge: The Evidence'
+    Title: Kael's Cold Hearth
     Position: {x: 0.49587402, y: 0.17756993}
     FieldPosition: {x: 0.49587402, y: 0.17756993}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -594,7 +542,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-main-1
+    AdventureId: emberfall-peaks-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1298,8 +1246,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1660,8 +1607,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2171,8 +2117,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2195,7 +2140,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2648,11 +2594,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-conclusion
-    Title: 'Act I: The Mine That Must Breathe: The Lasting Resolution'
+    Title: The Fading Hearth
     Position: {x: 0.3250814, y: 0.3437327}
     FieldPosition: {x: 0.3250814, y: 0.3437327}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2677,9 +2623,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-act-mine-breath-conclusion
+    AdventureId: emberfall-peaks-star-2
     AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-act-mine-breath-extension-2
+    - adventure-complete-emberfall-peaks-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2800,11 +2746,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-emberfall-peaks-act-mine-breath-trial-b
-    Title: 'Act I: The Mine That Must Breathe: The Neighbor''s Changed Pattern'
+    Title: Anya's Clue
     Position: {x: 0.38668427, y: 0.37944457}
     FieldPosition: {x: 0.38668427, y: 0.37944457}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2835,9 +2781,9 @@ MonoBehaviour:
       Level: 16
     WildPool: []
     Level: 25
-    AdventureId: 
+    AdventureId: emberfall-peaks-star-4
     AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-act-mine-breath-balance
+    - adventure-complete-emberfall-peaks-star-3
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3256,11 +3202,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-emberfall-peaks-act-nursery-cradle-trial-a
-    Title: 'Act II: The Ashflower Cradle: The Mechanism Keeper''s Trial'
+    Title: Rhea's Fiery Duel
     Position: {x: 0.37711716, y: 0.37397766}
     FieldPosition: {x: 0.37711716, y: 0.37397766}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3280,7 +3226,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Rhea, Cinder Duelist
     Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-    Dialogue: Careful, hot coals ahead! Show me your skills!
+    Dialogue: The dark light is in my head! Fight me and wake me up!
     TrainerMonster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
@@ -3291,9 +3237,9 @@ MonoBehaviour:
       Level: 16
     WildPool: []
     Level: 26
-    AdventureId: 
+    AdventureId: emberfall-peaks-star-3
     AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-act-nursery-cradle-mechanism
+    - adventure-complete-emberfall-peaks-star-2
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3642,11 +3588,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-emberfall-peaks-act-public-flue-extension-1
-    Title: 'Act III: The Caldera''s Public Flue: The Overlooked Margin'
+    Title: The Dark Fragment
     Position: {x: 0.17736062, y: 0.5035593}
     FieldPosition: {x: 0.17736062, y: 0.5035593}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3672,10 +3618,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-act-public-flue-extension-1
+    AdventureId: emberfall-peaks-star-5
     AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-act-public-flue-balance
-    - adventure-complete-emberfall-peaks-act-public-flue-trial-b
+    - adventure-complete-emberfall-peaks-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

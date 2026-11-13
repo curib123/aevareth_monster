@@ -2190,6 +2190,134 @@ MonoBehaviour:
       Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
       Text: Their stories show what the Concord changed.
+  - Key: activity/astral-reverie-star-1/prompt
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'I''m Selene, keeper of the dream stars. '
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You came so far! Lira wrote to me about you. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The dark star''s last piece is here? '
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Yes. Its core is close. First, let's see how the sky is doing.
+  - Key: activity/astral-reverie-star-1/response/continue
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The star chart is just ahead.
+  - Key: activity/astral-reverie-star-2/prompt
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'This old star chart holds the sky together. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The stars are going out, one by one! '
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's light them again with our hope!
+  - Key: activity/astral-reverie-star-2/response/continue
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Twinkle! The stars glow bright again! '
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Lyren, the star duelist, went to look. She seems dazed. Please check!
+  - Key: activity/astral-reverie-star-4/prompt
+    Lines:
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You''re the traveler who helped everyone! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Do you know where the dark star''s core is? '
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'At the end of the star bridge, past the Orrery. '
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this potion. You'll need it!
+  - Key: activity/astral-reverie-star-4/response/continue
+    Lines:
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Good luck, {player}!
+  - Key: activity/astral-reverie-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The dark star''s core! It''s huge! '
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s cracked, and it leaks dark light into every world. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'We have to stop it together. '
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Reveriecrown Guardian guards it. Please be brave!
+  - Key: activity/astral-reverie-star-5/response/continue
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Guardian waits at the Crown.
+  - Key: activity/astral-reverie-star-7/prompt
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You did it, {player}! The star core is calm! '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You did it! The worlds are safe! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'We did it together! '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Look! Every keeper came to thank you. '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Our adventure was amazing! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: And there's more to discover!
+  - Key: activity/astral-reverie-star-7/response/continue
+    Lines:
+    - Speaker: Selene, Dream Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you, all my friends. The stars are shining again!
   - Key: activity/astral-reverie-star-cartographer-evidence/prompt
     Lines:
     - Speaker: Selene, Dream Keeper
@@ -2357,25 +2485,30 @@ MonoBehaviour:
     - Speaker: Lira and the Ten Keepers
       Portrait: {fileID: 0}
       Expression: 
-      Text: Ten guardians have answered, the forest and sea remember their song,
-        and your companions have returned from the last star road. The keepers ask
-        what the new concord should remember first. Your answer becomes the first
-        entry in a new expedition journal; the champions, hidden guardian investigations
-        and Tower remain voluntary journeys.
+      Text: 'The dark star is calm, and every piece is safe! '
+    - Speaker: Lira and the Ten Keepers
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Lira and the keepers are waiting at Home to celebrate with your monsters. '
+    - Speaker: Lira and the Ten Keepers
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: What should we remember first? The champions, hidden guardians and the
+        Battle Tower are open now.
   - Key: activity/concord-epilogue/response/companions
     Lines:
     - Speaker: Lira and the Ten Keepers
       Portrait: {fileID: 0}
       Expression: 
-      Text: The keepers name the creatures whose lives changed. The concord leaves
-        a place for every companion and opens its new expedition board.
+      Text: The keepers cheer for every monster who helped. There is a place for
+        each one, and a new board of challenges opens.
   - Key: activity/concord-epilogue/response/neighbors
     Lines:
     - Speaker: Lira and the Ten Keepers
       Portrait: {fileID: 0}
       Expression: 
-      Text: Each keeper thanks another realm. Their shared journal opens the champions'
-        accord, guardian investigations and the Concord Tower.
+      Text: Each keeper thanks another world. Their shared journal opens the champions,
+        hidden guardians and the Battle Tower.
   - Key: activity/concord-superboss-camp/prompt
     Lines:
     - Speaker: A Lantern Road Tender
@@ -4485,6 +4618,126 @@ MonoBehaviour:
       Expression: 
       Text: Preserve the original in a joint Light-Dark archive and invite both keepers
         to add testimony.
+  - Key: activity/dawnspire-sanctuary-star-1/prompt
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Welcome to Dawnspire Sanctuary! I''m Avel. '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Our great sun tower is fading. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It looks sad and dim from here. '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Part of the garden is too dark to walk. Please check the tower.
+  - Key: activity/dawnspire-sanctuary-star-1/response/continue
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The tower is just ahead.
+  - Key: activity/dawnspire-sanctuary-star-2/prompt
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'This tower lights the whole garden. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Its glass is cloudy and gray. '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's polish it and wake its light!
+  - Key: activity/dawnspire-sanctuary-star-2/response/continue
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Shine! It glows warm gold again, a little! '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Ciela guards the gate. She might know why. Ask her!
+  - Key: activity/dawnspire-sanctuary-star-4/prompt
+    Lines:
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'I can''t find my way home! It''s too dark! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Follow me, Oriel! '
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Thank you! I saw a black star piece fall near the council hall. '
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this potion for your trip!
+  - Key: activity/dawnspire-sanctuary-star-4/response/continue
+    Lines:
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Good luck, {player}!
+  - Key: activity/dawnspire-sanctuary-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The crystal swallowed the light around it! '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A piece of the fallen star! It steals sunshine. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'No wonder the tower faded. '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Dawnspire Guardian holds the last light.
+  - Key: activity/dawnspire-sanctuary-star-5/response/continue
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help it.
+  - Key: activity/dawnspire-sanctuary-star-7/prompt
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The sanctuary shines again! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The sun tower is golden! '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Travelers can walk safely again. Thank you, {player}! '
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Nyra in Umbral Hollow says the lights are lost! Please help!
+  - Key: activity/dawnspire-sanctuary-star-7/response/continue
+    Lines:
+    - Speaker: Avel, Garden Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Nyra. Walk in the light, friend!
   - Key: activity/dawnspire-sanctuary-travelers-petition-evidence/prompt
     Lines:
     - Speaker: Avel, Garden Keeper
@@ -6010,6 +6263,126 @@ MonoBehaviour:
       Expression: 
       Text: Give each hearth its own safe outlet while keeping a shared emergency
         flue.
+  - Key: activity/emberfall-peaks-star-1/prompt
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hey, traveler! I''m Kael. '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The great flame of our mountain is almost out! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Without it, everyone gets cold. '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Yes! Go see the old hearth. I'll catch up.
+  - Key: activity/emberfall-peaks-star-1/response/continue
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thanks! Stay warm out there.
+  - Key: activity/emberfall-peaks-star-2/prompt
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Look at the hearth. Only a tiny ember is left. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s so dim, and the stones are gray. '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Something dark is eating the fire. Let's feed it warm coal!
+  - Key: activity/emberfall-peaks-star-2/response/continue
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Whoosh! The flame jumps up, a little stronger! '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Rhea saw the dark thing. But she's acting strange. Please check on her!
+  - Key: activity/emberfall-peaks-star-4/prompt
+    Lines:
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Rhea looks like herself again. Thank you! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Do you know where the dark light fell? '
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Yes! Past the tall chimney, near the old kiln. '
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this potion. The way is hot!
+  - Key: activity/emberfall-peaks-star-4/response/continue
+    Lines:
+    - Speaker: Anya, Hearth Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Be careful, {player}!
+  - Key: activity/emberfall-peaks-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'There! A black crystal sucks up all the heat! '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'That''s a piece of the fallen star! It eats fire. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The mountain''s own flame must be stuck inside the Guardian. '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Caldera Guardian is guarding the last warmth.
+  - Key: activity/emberfall-peaks-star-5/response/continue
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help it. The Guardian waits at the Crown.
+  - Key: activity/emberfall-peaks-star-7/prompt
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: '{player}! The flame is roaring again! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s so warm and bright! '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The whole mountain is cheering. Hear that crackle? '
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Sora in Zephyr Heights says the wind has stopped. Please help them next!
+  - Key: activity/emberfall-peaks-star-7/response/continue
+    Lines:
+    - Speaker: Kael, Hearth Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this letter to Sora. Stay warm, friend!
   - Key: activity/frostveil-expanse-act-fjord-crossing-action/prompt
     Lines:
     - Speaker: Eira, Aurora Keeper
@@ -7845,6 +8218,126 @@ MonoBehaviour:
       Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
       Text: Their lantern lights the missing shelter.
+  - Key: activity/frostveil-expanse-star-1/prompt
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Oh! A visitor! I''m Eira. '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A traveler never came back from the ice. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Someone is lost in the snow? '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Yes. And strange ice has blocked the path. Please look!
+  - Key: activity/frostveil-expanse-star-1/response/continue
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The icy path is ahead. Be careful!
+  - Key: activity/frostveil-expanse-star-2/prompt
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'See that ice wall? It grew overnight. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s so thick and cold! '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's crack it with warm lantern light!
+  - Key: activity/frostveil-expanse-star-2/response/continue
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Crack! The ice breaks and the path opens! '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Bjorn went ahead, but he's acting odd. Please check on him!
+  - Key: activity/frostveil-expanse-star-4/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Look! Someone is trapped in the ice! '
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Mmm! Help! I can''t move! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hold on, Nessa! We''ll melt it! '
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Phew! I was so cold. Thank you!
+  - Key: activity/frostveil-expanse-star-4/response/continue
+    Lines:
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: A black crystal made this ice, far east near the glacier. Take this potion!
+  - Key: activity/frostveil-expanse-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The ice crystal is black inside! '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A piece of the fallen star. It makes ice spread! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Everything near it is frozen. '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Glaciercrown Guardian is guarding it.
+  - Key: activity/frostveil-expanse-star-5/response/continue
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's help it.
+  - Key: activity/frostveil-expanse-star-7/prompt
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The ice is melting and the aurora is back! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Everyone looks so happy. '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Nessa is warm and safe. Thank you, {player}! '
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Avel in Dawnspire Sanctuary says a big sanctuary is fading. Please hurry!
+  - Key: activity/frostveil-expanse-star-7/response/continue
+    Lines:
+    - Speaker: Eira, Aurora Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Avel. Stay cozy, friend!
   - Key: activity/stormforge-reach-act-commons-return-action/prompt
     Lines:
     - Speaker: Iona, Circuit Keeper
@@ -9383,6 +9876,127 @@ MonoBehaviour:
       Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
       Expression: 
       Text: Their coil finished the job without dimming the commons.
+  - Key: activity/stormforge-reach-star-1/prompt
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hi! I''m Iona. Welcome to Coppergate Station. '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Everything stopped. Lights, trams, all of it! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A whole station in the dark... '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help me check the main relay.
+  - Key: activity/stormforge-reach-star-1/response/continue
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: It's just up the track. Follow me!
+  - Key: activity/stormforge-reach-star-2/prompt
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'This is our main relay. Its crystal is gray. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'There''s no light at all. '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: It needs a jump start. Pull the big lever with me!
+  - Key: activity/stormforge-reach-star-2/response/continue
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'ZAP! Sparks fly and the crystal glows! '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Voss tried to fix the next machine, but she's acting wild. Can you calm
+        her?
+  - Key: activity/stormforge-reach-star-4/prompt
+    Lines:
+    - Speaker: Tessa, Tram Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The tram has been stuck for hours! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hold on, the relay is on now! '
+    - Speaker: Tessa, Tram Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It moves! You saved us. '
+    - Speaker: Tessa, Tram Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Something black fell near the big dynamo. Take this.
+  - Key: activity/stormforge-reach-star-4/response/continue
+    Lines:
+    - Speaker: Tessa, Tram Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thanks, {player}!
+  - Key: activity/stormforge-reach-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A black crystal! It''s eating the lightning. '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A piece of the fallen star! It steals electricity. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'That''s why the lights keep dying. '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Stormspire Guardian is stuck with it.
+  - Key: activity/stormforge-reach-star-5/response/continue
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's free it. The Guardian waits at the spire.
+  - Key: activity/stormforge-reach-star-7/prompt
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Look at Coppergate! Every light is on! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The trams are running again! '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s the brightest night ever. Thank you, {player}! '
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Eira in Frostveil Expanse says a traveler is stuck in the ice. Hurry!
+  - Key: activity/stormforge-reach-star-7/response/continue
+    Lines:
+    - Speaker: Iona, Circuit Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Eira. Stay charged, friend!
   - Key: activity/stormforge-reach-storm-observatory-evidence/prompt
     Lines:
     - Speaker: Iona, Circuit Keeper
@@ -10904,6 +11518,124 @@ MonoBehaviour:
       Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The shortcut drained the pearl chamber without a splash.
+  - Key: activity/tideglass-coast-star-1/prompt
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Welcome to Tideglass Harbor! I''m Mira. '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Our lighthouse beacon went dark last night. Ships are lost in the fog! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'That sounds scary. Let''s find out why! '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The lighthouse is a short walk east. I'll meet you there.
+  - Key: activity/tideglass-coast-star-1/response/continue
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Good luck! Mind the slippery rocks.
+  - Key: activity/tideglass-coast-star-2/prompt
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'See? The lamp is cold and dark. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'There''s a black crack in the glass. '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The beacon pearl is missing! Something took it. Let's wake the lamp a
+        little.
+  - Key: activity/tideglass-coast-star-2/response/continue
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: It glows a bit! Captain Neris saw the thief. But she's acting dazed.
+        Can you help her?
+  - Key: activity/tideglass-coast-star-4/prompt
+    Lines:
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The Captain looks like herself again. Thank you! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Do you know where the beacon pearl went? '
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A crab dragged it to the old wreck, far east. '
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Here, take this potion. The sea is cranky today.
+  - Key: activity/tideglass-coast-star-4/response/continue
+    Lines:
+    - Speaker: Neri, Harbor Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Be careful out there, {player}!
+  - Key: activity/tideglass-coast-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'I found the beacon pearl! '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Oh no. A dark fragment is stuck inside it! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It cracked the pearl. It must be a piece of the fallen star! '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Crown Guardian of the coast is trapped in the same dark light.
+  - Key: activity/tideglass-coast-star-5/response/continue
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help it. The Guardian waits at the Tidekeeper's Crown.
+  - Key: activity/tideglass-coast-star-7/prompt
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You did it, {player}! Listen. The sea is singing again! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The lighthouse is shining! '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Ships can find their way home. Thank you! '
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Kael in Emberfall Peaks says a great flame is going out. Please help!
+  - Key: activity/tideglass-coast-star-7/response/continue
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Kael. Sail safe, friend!
   - Key: activity/umbral-hollow-act-answering-choir-action/prompt
     Lines:
     - Speaker: Nyra, Vigil Keeper
@@ -12828,6 +13560,126 @@ MonoBehaviour:
       Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
       Text: Their list brings back the names the register hid.
+  - Key: activity/umbral-hollow-star-1/prompt
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hello. I''m Nyra, keeper of the vigil. '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Our lanterns are missing! Now the paths are scary. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'I can''t see much at all. '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help me light the lanterns ahead.
+  - Key: activity/umbral-hollow-star-1/response/continue
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Stay close to the glow.
+  - Key: activity/umbral-hollow-star-2/prompt
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Here are our old lanterns. All dark. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'They look empty and sad. '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's light them with my tiny spark.
+  - Key: activity/umbral-hollow-star-2/response/continue
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Pop! One by one, the lanterns glow warm and bright! '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Corvin watches the crypt gate, but he's upset. Could you talk with him?
+  - Key: activity/umbral-hollow-star-4/prompt
+    Lines:
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s so dark! I lost my lantern. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Here, we''ll find your way. '
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You''re so kind! I saw a black star piece fall in the old crypt. '
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this potion, brave one.
+  - Key: activity/umbral-hollow-star-4/response/continue
+    Lines:
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Be careful, {player}!
+  - Key: activity/umbral-hollow-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A black crystal. It swallows all the light! '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A piece of the fallen star! It stole our lights. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'So that''s where the lanterns went. '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Hollowcrown Guardian watches over it.
+  - Key: activity/umbral-hollow-star-5/response/continue
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help it.
+  - Key: activity/umbral-hollow-star-7/prompt
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Look at the Hollow! Every lantern is lit! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Everything feels warm and safe! '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The paths are bright again. Thank you, {player}! '
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Tavi in Venomfen Marsh says a spring turned dirty. Please help them!
+  - Key: activity/umbral-hollow-star-7/response/continue
+    Lines:
+    - Speaker: Nyra, Vigil Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Tavi. Keep your lantern lit, friend!
   - Key: activity/umbral-hollow-village-fear-evidence/prompt
     Lines:
     - Speaker: Nyra, Vigil Keeper
@@ -15180,6 +16032,126 @@ MonoBehaviour:
       Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
       Text: Their map showed that farms are part of the fix.
+  - Key: activity/venomfen-marsh-star-1/prompt
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hi, I''m Tavi, the fen apothecary. '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Our spring turned dirty and purple. Nobody can drink it! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Yuck! Where does it come from? '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's follow the dirty water and find out.
+  - Key: activity/venomfen-marsh-star-1/response/continue
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The spring is just ahead.
+  - Key: activity/venomfen-marsh-star-2/prompt
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Look at this pool. All gunky and purple. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s bubbling and it smells awful. '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's scoop out the muck and use my clean reeds.
+  - Key: activity/venomfen-marsh-star-2/response/continue
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Splash! The water turns clear and sparkly! '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: But more dirty water is coming. Vela tracked it. Ask her!
+  - Key: activity/venomfen-marsh-star-4/prompt
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Everyone got sick from the water! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Don''t worry, the spring is clean now. '
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'That''s a relief! The dirty water comes from a black crystal. '
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: It's in the old drain! Take this potion.
+  - Key: activity/venomfen-marsh-star-4/response/continue
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you, {player}!
+  - Key: activity/venomfen-marsh-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A black crystal is leaking dirty water! '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A piece of the fallen star! It poisons the water. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'That''s what made the spring dirty. '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Sporecrown Guardian is stuck beside it.
+  - Key: activity/venomfen-marsh-star-5/response/continue
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Let's help it.
+  - Key: activity/venomfen-marsh-star-7/prompt
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The whole fen is clean again! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The water is shining! '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Everyone can drink safely. Thank you, {player}! '
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Selene in Astral Reverie is waiting. The last star piece is there.
+  - Key: activity/venomfen-marsh-star-7/response/continue
+    Lines:
+    - Speaker: Tavi, Fen Apothecary
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Selene. Drink plenty of water, friend!
   - Key: activity/verdant-reach-act-hollow-witness-action/prompt
     Lines:
     - Speaker: Lira, Grove Keeper
@@ -16420,6 +17392,132 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: They lent us a winch to lift the last gate.
+  - Key: activity/verdant-reach-star-1/prompt
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hey! Can you help me? '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'What''s wrong? '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A dark star fell last night. Now strange vines block our forest spring! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: I'll take a look!
+  - Key: activity/verdant-reach-star-1/response/continue
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Follow the path. I'll run ahead and wait at the spring!
+  - Key: activity/verdant-reach-star-2/prompt
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'I got here first! Look at those dark vines. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'They''re choking the spring. Let''s pull! '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Pull... pull... Ew, they feel icy cold!
+  - Key: activity/verdant-reach-star-2/response/continue
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'They''re gone! The water is flowing again! '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: But the monsters still look upset. Can you calm the wild one at Emerald
+        Falls?
+  - Key: activity/verdant-reach-star-4/prompt
+    Lines:
+    - Speaker: Neri, Local Villager
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hi, {player}! Did you see a black spark fly by? '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Yes! It popped out of that monster. '
+    - Speaker: Neri, Local Villager
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'I saw where it landed. Near the Ancient Grove! '
+    - Speaker: Neri, Local Villager
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Be careful. Dark things make monsters grumpy.
+  - Key: activity/verdant-reach-star-4/response/continue
+    Lines:
+    - Speaker: Neri, Local Villager
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Here, take this potion for the road. Good luck!
+  - Key: activity/verdant-reach-star-5/prompt
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Over here, {player}! Do you see it? '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A black crystal, stuck in the roots! '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'It''s a piece of the fallen star. It makes the forest sad. '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Crown Guardian is hurting too. Let's help!
+  - Key: activity/verdant-reach-star-5/response/continue
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Be brave! The Guardian waits by the shrine.
+  - Key: activity/verdant-reach-star-7/prompt
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: '{player}! Look around! The forest is waking up! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The vines are gone and the flowers are back! '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You and your monsters were so brave. '
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'More star pieces fell far away. My friend Mira needs help at Tideglass
+        Coast. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Then let's go find them!
+  - Key: activity/verdant-reach-star-7/response/continue
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this letter to Mira. See you soon, friend!
   - Key: activity/zephyr-heights-act-anchor-rights-action/prompt
     Lines:
     - Speaker: Sora, Bell Keeper
@@ -17934,6 +19032,126 @@ MonoBehaviour:
       Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
       Text: Their brace helps the last pipe sing.
+  - Key: activity/zephyr-heights-star-1/prompt
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Oh, hello! I''m Sora, keeper of the bells. '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Listen... no wind. The bells can''t ring! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The wind just stopped? That''s odd. '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Since a dark star fell, travelers are stuck all over the sky!
+  - Key: activity/zephyr-heights-star-1/response/continue
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please check the Wind Organ ahead for me.
+  - Key: activity/zephyr-heights-star-2/prompt
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'This is the Wind Organ. It makes our wind. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Its pipes are cold and gray! '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: A dark cloud clogs them. Let's blow it out together!
+  - Key: activity/zephyr-heights-star-2/response/continue
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Hoo-hoo-HOO! The pipes hum and a breeze comes back! '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Taren is stuck on the racing deck. Can you cheer her up?
+  - Key: activity/zephyr-heights-star-4/prompt
+    Lines:
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Oh, thank goodness! My sail cart is stuck. '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Don''t worry, we''ll push it free! '
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'You''re strong! The wind is coming back. '
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The dark wind started near the Belfry. Here, take this potion.
+  - Key: activity/zephyr-heights-star-4/response/continue
+    Lines:
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Fly safe, {player}!
+  - Key: activity/zephyr-heights-star-5/prompt
+    Lines:
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'That black crystal is spinning like a top! '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'A piece of the fallen star. It scatters the wind! '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'So that''s why everything is calm. '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The Cloudcrown Guardian is guarding it.
+  - Key: activity/zephyr-heights-star-5/response/continue
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Please help our Guardian.
+  - Key: activity/zephyr-heights-star-7/prompt
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'The wind is back! Hear all the bells? '
+    - Speaker: '{player}'
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'They sound beautiful! '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: 'Travelers can fly safely again. Thank you, {player}! '
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Iona in Stormforge Reach has lost all their light. Please hurry!
+  - Key: activity/zephyr-heights-star-7/response/continue
+    Lines:
+    - Speaker: Sora, Bell Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Take this note to Iona. Catch a good wind, friend!
   - Key: activity/zephyr-heights-wind-sails-evidence/prompt
     Lines:
     - Speaker: Sora, Bell Keeper
@@ -18033,7 +19251,7 @@ MonoBehaviour:
     - Speaker: Lyren, Star Duelist
       Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
-      Text: The memories are watching. Ready?
+      Text: The dark star is whispering to me! Duel me and silence it!
   - Key: node/astral-reverie/adv-astral-reverie-act-memory-refuge-trial-b/base
     Lines:
     - Speaker: Aster, Memory Witness
@@ -18111,25 +19329,19 @@ MonoBehaviour:
     - Speaker: Reveriecrown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: You carried every realm's hope. Complete the Concord, {player}, and let
-        every road lead home.
+      Text: The core is breaking my dreams... Please save us!
   - Key: node/astral-reverie/keeper/base
     Lines:
     - Speaker: Selene, Dream Keeper
       Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
-      Text: Welcome to Astral Reverie, {player}! Friends from every realm are with
-        us tonight.
+      Text: Welcome back, {player}! Thank you again for helping Astral Reverie.
   - Key: node/astral-reverie/lorekeeper/base
     Lines:
     - Speaker: Selene, Dream Keeper
       Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
       Expression: 
-      Text: 'A dream becomes real through the lives it changes. '
-    - Speaker: Selene, Dream Keeper
-      Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
-      Expression: 
-      Text: Every realm has answered you, {player}.
+      Text: Welcome back, {player}! Thank you again for helping Astral Reverie.
   - Key: node/astral-reverie/return-passage/base
     Lines:
     - Speaker: 
@@ -18220,7 +19432,7 @@ MonoBehaviour:
     - Speaker: Ciela, Dawn Duelist
       Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
-      Text: Water and light! Ready for a battle?
+      Text: The light in my eyes hurts! Duel me and clear my head!
   - Key: node/dawnspire-sanctuary/adv-dawnspire-sanctuary-act-public-water-trial-b/base
     Lines:
     - Speaker: Oriel, Garden Neighbor
@@ -18250,23 +19462,19 @@ MonoBehaviour:
     - Speaker: Dawnspire Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: Let the dawn find every creature. Show me your bond!
+      Text: The light is fading... Please help me!
   - Key: node/dawnspire-sanctuary/keeper/base
     Lines:
     - Speaker: Avel, Garden Keeper
       Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
-      Text: Welcome to the sanctuary, {player}! Everyone is welcome here.
+      Text: Welcome back, {player}! Thank you again for helping Dawnspire Sanctuary.
   - Key: node/dawnspire-sanctuary/lorekeeper/base
     Lines:
     - Speaker: Avel, Garden Keeper
       Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
       Expression: 
-      Text: 'Light reaches farther when no wall claims it. '
-    - Speaker: Avel, Garden Keeper
-      Portrait: {fileID: -900849747, guid: f11d141c7d183d145aae67898b789f96, type: 3}
-      Expression: 
-      Text: These gardens were made as a refuge, never a prize.
+      Text: Welcome back, {player}! Thank you again for helping Dawnspire Sanctuary.
   - Key: node/dawnspire-sanctuary/return-passage/base
     Lines:
     - Speaker: 
@@ -18354,7 +19562,7 @@ MonoBehaviour:
     - Speaker: Rhea, Cinder Duelist
       Portrait: {fileID: -359261787, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
-      Text: Careful, hot coals ahead! Show me your skills!
+      Text: The dark light is in my head! Fight me and wake me up!
   - Key: node/emberfall-peaks/adv-emberfall-peaks-act-nursery-cradle-trial-b/base
     Lines:
     - Speaker: Anya, Hearth Neighbor
@@ -18387,13 +19595,13 @@ MonoBehaviour:
     - Speaker: Caldera Crown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: Let your strength protect the small. Show me your bond, {player}!
+      Text: The cold light burns me... Help me!
   - Key: node/emberfall-peaks/keeper/base
     Lines:
     - Speaker: Kael, Hearth Keeper
       Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
-      Text: Stay warm, {player}! The flame is glad you are here.
+      Text: Welcome back, {player}! Thank you again for helping Emberfall Peaks.
   - Key: node/emberfall-peaks/keeper/older-road
     Lines:
     - Speaker: Kael, Hearth Keeper
@@ -18420,11 +19628,7 @@ MonoBehaviour:
     - Speaker: Kael, Hearth Keeper
       Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
       Expression: 
-      Text: 'Fire is a shelter first, not a weapon. '
-    - Speaker: Kael, Hearth Keeper
-      Portrait: {fileID: 116519839, guid: 6b51cf9188ceaaf49bd0dcfdadb1021d, type: 3}
-      Expression: 
-      Text: Long ago we shared its warmth with everyone. Remember that, {player}.
+      Text: Welcome back, {player}! Thank you again for helping Emberfall Peaks.
   - Key: node/emberfall-peaks/return-passage/base
     Lines:
     - Speaker: 
@@ -18498,7 +19702,7 @@ MonoBehaviour:
     - Speaker: Bjorn, Snow Ranger
       Portrait: {fileID: 1701315375, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
-      Text: The ice is slippery. Stay sharp!
+      Text: I can't think clearly! The cold is inside my head. Duel me!
   - Key: node/frostveil-expanse/adv-frostveil-expanse-act-fjord-crossing-trial-b/base
     Lines:
     - Speaker: Nessa, Fjord Neighbor
@@ -18543,23 +19747,19 @@ MonoBehaviour:
     - Speaker: Glaciercrown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: Stay strong without closing your heart. One lantern can light another.
+      Text: So cold... I can't feel the aurora. Help me!
   - Key: node/frostveil-expanse/keeper/base
     Lines:
     - Speaker: Eira, Aurora Keeper
       Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
-      Text: Welcome back, {player}! The aurora is brighter with you here.
+      Text: Welcome back, {player}! Thank you again for helping Frostveil Expanse.
   - Key: node/frostveil-expanse/lorekeeper/base
     Lines:
     - Speaker: Eira, Aurora Keeper
       Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
       Expression: 
-      Text: 'A winter shelter is never full while someone waits outside. '
-    - Speaker: Eira, Aurora Keeper
-      Portrait: {fileID: -1483951070, guid: ff025c508b33e9f43b9ba36ad0ba44d9, type: 3}
-      Expression: 
-      Text: Our ancestors carved that promise in the glacier.
+      Text: Welcome back, {player}! Thank you again for helping Frostveil Expanse.
   - Key: node/frostveil-expanse/return-passage/base
     Lines:
     - Speaker: 
@@ -18669,7 +19869,7 @@ MonoBehaviour:
     - Speaker: Voss, Relay Striker
       Portrait: {fileID: 888004140, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
       Expression: 
-      Text: The tram is waiting. Show me your speed!
+      Text: Too much dark power in my gloves! Duel me before I zap something!
   - Key: node/stormforge-reach/adv-stormforge-reach-act-tram-priority-trial-b/base
     Lines:
     - Speaker: Tessa, Tram Neighbor
@@ -18681,23 +19881,19 @@ MonoBehaviour:
     - Speaker: Stormspire Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: Hold steady in the thunder. Show me your bond, {player}!
+      Text: My sparks have all gone dark. Help me!
   - Key: node/stormforge-reach/keeper/base
     Lines:
     - Speaker: Iona, Circuit Keeper
       Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
       Expression: 
-      Text: Stay charged, {player}! The city is brighter with you here.
+      Text: Welcome back, {player}! Thank you again for helping Stormforge Reach.
   - Key: node/stormforge-reach/lorekeeper/base
     Lines:
     - Speaker: Iona, Circuit Keeper
       Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
       Expression: 
-      Text: 'Power that is hoarded turns into a storm. '
-    - Speaker: Iona, Circuit Keeper
-      Portrait: {fileID: 1646375139, guid: 5ca3908008e2923419f603a75e07693c, type: 3}
-      Expression: 
-      Text: The first smiths built this circuit to share light, {player}.
+      Text: Welcome back, {player}! Thank you again for helping Stormforge Reach.
   - Key: node/stormforge-reach/return-passage/base
     Lines:
     - Speaker: 
@@ -18794,7 +19990,8 @@ MonoBehaviour:
     - Speaker: Captain Neris
       Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
-      Text: The reef is watching. Do your best!
+      Text: A dark light is spinning my head! Duel me, sailor, and snap me out of
+        it!
   - Key: node/tideglass-coast/adv-tideglass-coast-act-reef-air-trial-b/base
     Lines:
     - Speaker: Neri, Harbor Neighbor
@@ -18832,13 +20029,13 @@ MonoBehaviour:
     - Speaker: The Crown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: You came a long way, {player}. Show me your bond!
+      Text: The sea has gone quiet... I am so tired. Help me!
   - Key: node/tideglass-coast/keeper/base
     Lines:
     - Speaker: Mira, Tide Keeper
       Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
-      Text: Welcome to Tideglass Coast, {player}! The sea feels calmer with you here.
+      Text: Welcome back, {player}! Thank you again for helping Tideglass Coast.
   - Key: node/tideglass-coast/keeper/restore-the-beacon
     Lines:
     - Speaker: Mira, Tide Keeper
@@ -18864,11 +20061,7 @@ MonoBehaviour:
     - Speaker: Mira, Tide Keeper
       Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
-      Text: 'Long ago, a guardian promised to keep every sea creature safe. '
-    - Speaker: Mira, Tide Keeper
-      Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
-      Expression: 
-      Text: Selen the Reef Sentinel still guards that promise.
+      Text: Welcome back, {player}! Thank you again for helping Tideglass Coast.
   - Key: node/tideglass-coast/rival/base
     Lines:
     - Speaker: Finn, Surf Trainer
@@ -18967,7 +20160,7 @@ MonoBehaviour:
     - Speaker: Corvin, Night Duelist
       Portrait: {fileID: 1272112042, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
-      Text: The echoes are listening. Ready?
+      Text: The dark makes me jumpy! Duel me to calm my nerves.
   - Key: node/umbral-hollow/adv-umbral-hollow-act-answering-choir-trial-b/base
     Lines:
     - Speaker: Lumi, Vigil Neighbor
@@ -19003,23 +20196,19 @@ MonoBehaviour:
     - Speaker: Hollowcrown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: Stand with what others fear. A true bond can light the deepest hollow.
+      Text: The dark is so heavy... Please help me!
   - Key: node/umbral-hollow/keeper/base
     Lines:
     - Speaker: Nyra, Vigil Keeper
       Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
-      Text: Welcome to the hollow, {player}. We keep a lantern lit for you.
+      Text: Welcome back, {player}! Thank you again for helping Umbral Hollow.
   - Key: node/umbral-hollow/lorekeeper/base
     Lines:
     - Speaker: Nyra, Vigil Keeper
       Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
       Expression: 
-      Text: 'Darkness does not mean being alone. '
-    - Speaker: Nyra, Vigil Keeper
-      Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
-      Expression: 
-      Text: The first watch kept a place for everyone the daylight forgot.
+      Text: Welcome back, {player}! Thank you again for helping Umbral Hollow.
   - Key: node/umbral-hollow/return-passage/base
     Lines:
     - Speaker: 
@@ -19116,7 +20305,7 @@ MonoBehaviour:
     - Speaker: Vela, Mire Tracker
       Portrait: {fileID: 297620432, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
-      Text: The drain is waiting. Show me your skills!
+      Text: The sludge made my monsters wild! Duel me to calm us down.
   - Key: node/venomfen-marsh/adv-venomfen-marsh-act-research-drain-trial-b/base
     Lines:
     - Speaker: Fern, Clinic Neighbor
@@ -19140,24 +20329,19 @@ MonoBehaviour:
     - Speaker: Sporecrown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: Know the life you protect. Show me that patience can turn venom into
-        medicine.
+      Text: The dirty water is in my roots... Help me!
   - Key: node/venomfen-marsh/keeper/base
     Lines:
     - Speaker: Tavi, Fen Apothecary
       Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
-      Text: Welcome to the fen, {player}! Watch your step and drink only clean water.
+      Text: Welcome back, {player}! Thank you again for helping Venomfen Marsh.
   - Key: node/venomfen-marsh/lorekeeper/base
     Lines:
     - Speaker: Tavi, Fen Apothecary
       Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
       Expression: 
-      Text: 'Every bitter leaf can shelter life when we understand it. '
-    - Speaker: Tavi, Fen Apothecary
-      Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
-      Expression: 
-      Text: The old sporekeepers kept this balance, {player}.
+      Text: Welcome back, {player}! Thank you again for helping Venomfen Marsh.
   - Key: node/venomfen-marsh/return-passage/base
     Lines:
     - Speaker: 
@@ -19278,7 +20462,7 @@ MonoBehaviour:
     - Speaker: The Crown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: You made it, {player}! Show me how strong your bond is!
+      Text: The dark light hurts... I can't think! Please help me!
   - Key: node/verdant-reach/hidden-root/base
     Lines:
     - Speaker: Lira, Grove Keeper
@@ -19294,7 +20478,7 @@ MonoBehaviour:
     - Speaker: Lira, Grove Keeper
       Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
       Expression: 
-      Text: Welcome back, {player}! The forest feels brighter with you here.
+      Text: Welcome back, {player}! Thank you again for helping Verdant Reach.
   - Key: node/verdant-reach/keeper/failing-heart
     Lines:
     - Speaker: Lira, Grove Keeper
@@ -19342,11 +20526,7 @@ MonoBehaviour:
     - Speaker: Lira, Grove Keeper
       Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
       Expression: 
-      Text: 'Long ago, the guardian promised to protect every creature here. '
-    - Speaker: Lira, Grove Keeper
-      Portrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
-      Expression: 
-      Text: The Shrine Sentinel still keeps that promise. Take it with you, {player}!
+      Text: Welcome back, {player}! Thank you again for helping Verdant Reach.
   - Key: node/verdant-reach/rival/base
     Lines:
     - Speaker: Finn, Trail Trainer
@@ -19470,7 +20650,7 @@ MonoBehaviour:
     - Speaker: Taren, Sky Racer
       Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
-      Text: The wind is picking up. Do your best!
+      Text: I can't race without wind! Duel me. I need to move!
   - Key: node/zephyr-heights/adv-zephyr-heights-act-weather-record-trial-b/base
     Lines:
     - Speaker: Pella, Sky Gardener
@@ -19482,23 +20662,19 @@ MonoBehaviour:
     - Speaker: Cloudcrown Guardian
       Portrait: {fileID: 0}
       Expression: 
-      Text: A free wind can keep a promise too. Let your bond ring across the sky!
+      Text: The wind is gone... I am lost! Help me!
   - Key: node/zephyr-heights/keeper/base
     Lines:
     - Speaker: Sora, Bell Keeper
       Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
-      Text: The wind is kind today, {player}! Thank you for helping us.
+      Text: Welcome back, {player}! Thank you again for helping Zephyr Heights.
   - Key: node/zephyr-heights/lorekeeper/base
     Lines:
     - Speaker: Sora, Bell Keeper
       Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
       Expression: 
-      Text: 'A bridge holds because every rope helps another. '
-    - Speaker: Sora, Bell Keeper
-      Portrait: {fileID: 1612876242, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
-      Expression: 
-      Text: Our monsters are like that too, {player}.
+      Text: Welcome back, {player}! Thank you again for helping Zephyr Heights.
   - Key: node/zephyr-heights/return-passage/base
     Lines:
     - Speaker: 

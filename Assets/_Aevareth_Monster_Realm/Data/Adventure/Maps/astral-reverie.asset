@@ -79,8 +79,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     - trail-keeper-path-brook-1
@@ -99,14 +98,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Selene, Dream Keeper
     Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: Welcome to Astral Reverie, {player}! Friends from every realm are with
-      us tonight.
+    Dialogue: Welcome back, {player}! Thank you again for helping Astral Reverie.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 84
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -118,8 +117,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - keeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     - trail-path-brook-wild-meadow-1
@@ -157,8 +155,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-brook
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-brook-wild-meadow-1
     - trail-wild-meadow-path-bridge-1
@@ -200,8 +197,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
@@ -239,8 +235,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-bridge
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
@@ -275,14 +270,13 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: lorekeeper
-    Title: The Concord's Missing Memory
+    Title: The Final Celebration
     Position: {x: 0.5356294, y: 0.53721356}
     FieldPosition: {x: 0.5356294, y: 0.53721356}
     Trigger: 1
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-canopy
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-canopy-lorekeeper-4
     - trail-lorekeeper-wild-ruins-1
@@ -303,14 +297,14 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Selene, Dream Keeper
     Portrait: {fileID: 344219286, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: A dream becomes real through the lives it changes. Every realm has
-      answered you, {player}.
+    Dialogue: Welcome back, {player}! Thank you again for helping Astral Reverie.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 84
-    AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureId: astral-reverie-star-7
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-6
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -322,8 +316,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-wild-ruins-4
     - trail-wild-ruins-path-rise-1
@@ -366,8 +359,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
@@ -405,8 +397,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - path-rise
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
@@ -419,7 +410,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/sentinel
     QuestId: astral-reverie-sigil
-    RequiredStoryFlag: astral-reverie-oath
+    RequiredStoryFlag: 
     GrantedStoryFlag: astral-reverie-sentinel
     StoryPhases: []
     TargetWorldId: 
@@ -441,7 +432,8 @@ MonoBehaviour:
     WildPool: []
     Level: 98
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-5
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -453,8 +445,7 @@ MonoBehaviour:
     Trigger: 0
     IsStory: 1
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - sentinel
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-sentinel-shrine-2
     - trail-shrine-guardian-1
@@ -466,7 +457,7 @@ MonoBehaviour:
     RandomTreasureRewards: {fileID: 0}
     EventId: astral-reverie/shrine
     QuestId: astral-reverie-sigil
-    RequiredStoryFlag: astral-reverie-sentinel
+    RequiredStoryFlag: 
     GrantedStoryFlag: astral-reverie-shrine
     StoryPhases: []
     TargetWorldId: 
@@ -479,7 +470,8 @@ MonoBehaviour:
     WildPool: []
     Level: 84
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-5
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -518,80 +510,24 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Reveriecrown Guardian
     Portrait: {fileID: 0}
-    Dialogue: You carried every realm's hope. Complete the Concord, {player}, and
-      let every road lead home.
+    Dialogue: The core is breaking my dreams... Please save us!
     TrainerMonster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 99
-    AdventureId: 
+    AdventureId: astral-reverie-star-6
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-main-1
-    - adventure-complete-astral-reverie-act-vow-provenance-witness
-    - adventure-complete-astral-reverie-act-vow-provenance-record
-    - adventure-complete-astral-reverie-act-vow-provenance-approach
-    - adventure-complete-astral-reverie-act-vow-provenance-mechanism
-    - adventure-complete-astral-reverie-act-vow-provenance-dispute
-    - adventure-complete-astral-reverie-act-vow-provenance-action
-    - adventure-complete-astral-reverie-act-vow-provenance-balance
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-1
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-2
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-3
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-4
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-5
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-6
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-7
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-8
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-9
-    - adventure-complete-astral-reverie-act-vow-provenance-conclusion
-    - adventure-complete-astral-reverie-main-2
-    - adventure-complete-astral-reverie-act-memory-refuge-witness
-    - adventure-complete-astral-reverie-act-memory-refuge-record
-    - adventure-complete-astral-reverie-act-memory-refuge-approach
-    - adventure-complete-astral-reverie-act-memory-refuge-mechanism
-    - adventure-complete-astral-reverie-act-memory-refuge-dispute
-    - adventure-complete-astral-reverie-act-memory-refuge-action
-    - adventure-complete-astral-reverie-act-memory-refuge-balance
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-1
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-2
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-3
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-4
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-5
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-6
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-7
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-8
-    - adventure-complete-astral-reverie-act-memory-refuge-extension-9
-    - adventure-complete-astral-reverie-act-memory-refuge-conclusion
-    - adventure-complete-astral-reverie-main-3
-    - adventure-complete-astral-reverie-act-assembly-neighbor-witness
-    - adventure-complete-astral-reverie-act-assembly-neighbor-record
-    - adventure-complete-astral-reverie-act-assembly-neighbor-approach
-    - adventure-complete-astral-reverie-act-assembly-neighbor-mechanism
-    - adventure-complete-astral-reverie-act-assembly-neighbor-dispute
-    - adventure-complete-astral-reverie-act-assembly-neighbor-action
-    - adventure-complete-astral-reverie-act-assembly-neighbor-balance
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-1
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-2
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-3
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-4
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-5
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-6
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-7
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-8
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-9
-    - adventure-complete-astral-reverie-act-assembly-neighbor-conclusion
-    - adventure-complete-astral-reverie-main-4
-    - adventure-complete-astral-reverie-main-5
+    - adventure-complete-astral-reverie-star-5
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1
     Legendary: 0
   - Id: trail-keeper-path-brook-1
-    Title: 'The Memory That Holds the Concord: The Evidence'
+    Title: Selene's Dream Observatory
     Position: {x: 0.43304947, y: 0.19768621}
     FieldPosition: {x: 0.43304947, y: 0.19768621}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -617,7 +553,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: astral-reverie-main-1
+    AdventureId: astral-reverie-star-1
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1321,8 +1257,7 @@ MonoBehaviour:
     Trigger: 1
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
@@ -1683,8 +1618,7 @@ MonoBehaviour:
     Trigger: 2
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - lorekeeper
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - trail-lorekeeper-sparring-4
     - trail-sparring-wild-ruins-1
@@ -2196,8 +2130,7 @@ MonoBehaviour:
     Trigger: 6
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - guardian
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
@@ -2221,7 +2154,8 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-7
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2933,11 +2867,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-astral-reverie-act-vow-provenance-conclusion
-    Title: 'Act I: The Observatory''s Perfect Account: The Lasting Resolution'
+    Title: The Fading Constellation
     Position: {x: 0.40948972, y: 0.30001807}
     FieldPosition: {x: 0.40948972, y: 0.30001807}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -2962,9 +2896,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: astral-reverie-act-vow-provenance-conclusion
+    AdventureId: astral-reverie-star-2
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-act-vow-provenance-extension-9
+    - adventure-complete-astral-reverie-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3089,11 +3023,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-astral-reverie-act-vow-provenance-trial-b
-    Title: 'Act I: The Observatory''s Perfect Account: The Neighbor''s Changed Pattern'
+    Title: Aster's Memory
     Position: {x: 0.41981888, y: 0.24634334}
     FieldPosition: {x: 0.41981888, y: 0.24634334}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3126,9 +3060,9 @@ MonoBehaviour:
       Level: 56
     WildPool: []
     Level: 94
-    AdventureId: 
+    AdventureId: astral-reverie-star-4
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-act-vow-provenance-balance
+    - adventure-complete-astral-reverie-star-3
     Strategy: 1
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3806,11 +3740,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-astral-reverie-act-memory-refuge-trial-a
-    Title: 'Act II: The Companion''s Unchosen Room: The Mechanism Keeper''s Trial'
+    Title: Lyren's Star Duel
     Position: {x: 0.59245485, y: 0.3289713}
     FieldPosition: {x: 0.59245485, y: 0.3289713}
     Trigger: 2
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -3830,7 +3764,7 @@ MonoBehaviour:
     TargetNodeId: 
     Speaker: Lyren, Star Duelist
     Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
-    Dialogue: The memories are watching. Ready?
+    Dialogue: The dark star is whispering to me! Duel me and silence it!
     TrainerMonster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
     TrainerTeam:
     - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
@@ -3843,9 +3777,9 @@ MonoBehaviour:
       Level: 57
     WildPool: []
     Level: 95
-    AdventureId: 
+    AdventureId: astral-reverie-star-3
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-act-memory-refuge-mechanism
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 3
     CaptureResistance: 1
@@ -4346,11 +4280,11 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-astral-reverie-act-assembly-neighbor-extension-5
-    Title: 'Act III: The Assembly''s Open Seat: Care During the Repair'
+    Title: The Star Core
     Position: {x: 0.27658427, y: 0.59795827}
     FieldPosition: {x: 0.27658427, y: 0.59795827}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
@@ -4375,9 +4309,9 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: astral-reverie-act-assembly-neighbor-extension-5
+    AdventureId: astral-reverie-star-5
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-act-assembly-neighbor-extension-4
+    - adventure-complete-astral-reverie-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
