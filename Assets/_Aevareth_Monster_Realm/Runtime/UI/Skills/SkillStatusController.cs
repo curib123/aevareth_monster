@@ -41,6 +41,7 @@ namespace Aevareth.UI
         private readonly BattleSkill[] _sources = new BattleSkill[14];
         private readonly SkillStatusPresentation[] _templates = new SkillStatusPresentation[14];
         private readonly System.Collections.Generic.Dictionary<int,BattleSkill[]> _fighterSources = new System.Collections.Generic.Dictionary<int,BattleSkill[]>();
+        private readonly System.Collections.Generic.Dictionary<int,string> _fighterItemSources = new System.Collections.Generic.Dictionary<int,string>();
         private BattleSkillPresentationCatalog _catalog;
         private Image _player, _enemy;
         private BattleStageLayout _layout;
@@ -105,6 +106,7 @@ namespace Aevareth.UI
                 Clear(); _battle = battle; _observedTurn = -1;
                 _observedPlayer = _observedEnemy = -1;
                 _fighterSources.Clear();
+                _fighterItemSources.Clear();
                 for (int i = 0; i < _sources.Length; i++) _sources[i] = null;
             }
             if (battle == null || battle.IsOver || !isActiveAndEnabled) { Clear(); return; }
@@ -152,6 +154,8 @@ namespace Aevareth.UI
                 _sources[start + sibling] = null;
             }
             _sources[start + slot] = skill;
+            if (Turns(battle, receiver, slot, playerPhase) > 0)
+                _fighterItemSources.Remove(FighterKey(battle, receiver));
         }
 
         private void SynchronizeFighter(BattleState battle, bool enemy, Image art, int onlySlot = -1, bool playerPhase = false)
@@ -180,7 +184,8 @@ namespace Aevareth.UI
                     if (turns <= 0) _sources[index] = null;
                     continue;
                 }
-                BattleSkill source = _sources[index];
+                _fighterItemSources.TryGetValue(FighterKey(battle, enemy), out string itemStyle);
+                BattleSkill source = itemStyle == null ? _sources[index] : null;
                 var prefab = source != null && _catalog != null ? _catalog.Find(source.Id) : null;
                 var template = prefab != null ? prefab.GetComponentInChildren<SkillStatusPresentation>(true) : null;
                 // A new source can have a different authored hierarchy. Instantiate that template,
@@ -188,7 +193,8 @@ namespace Aevareth.UI
                 if(_views[index]!=null && _templates[index]!=template)
                 {
                     _views[index].ClearStatus(); _views[index].gameObject.SetActive(false);
-                    Destroy(_views[index].gameObject); _views[index]=null;
+                    if (Application.isPlaying) Destroy(_views[index].gameObject); else DestroyImmediate(_views[index].gameObject);
+                    _views[index]=null;
                 }
                 if (_views[index] == null)
                 {
@@ -209,7 +215,47 @@ namespace Aevareth.UI
                 float radius = Mathf.Clamp(art.rectTransform.rect.width * .3f, 90, enemy ? 140 : 180);
                 int shield=playerPhase?battle.StatusAfterPlayerAction(enemy).Shield:enemy?battle.EnemyShield:battle.PlayerShield;
                 view.SetStatus(turns, slot == 0 ? shield : 0, badge++, count, radius, Hits(battle, enemy, slot, playerPhase) > 0);
+                view.BindEnergy(art, itemStyle ?? (source != null ? source.Id : "status-" + (slot == 0 ? "Shield" : ((StatusKind)slot).ToString())));
             }
+        }
+
+        private static int FighterKey(BattleState battle, bool enemy) => (enemy ? battle.ActiveEnemyIndex : battle.ActivePlayerIndex) * 2 + (enemy ? 1 : 0);
+
+        public void BeginItemReplacementFade(ItemDefinition item, int targetIndex, float seconds, bool reducedMotion)
+        {
+            if (reducedMotion || _battle == null || item == null ||
+                (item.Effect != ItemEffect.Empower && item.Effect != ItemEffect.Weaken && item.Effect != ItemEffect.Shield)) return;
+            bool enemy = item.Effect == ItemEffect.Weaken;
+            if (!enemy && targetIndex != _battle.ActivePlayerIndex) return;
+            int start = enemy ? SlotsPerFighter : 0;
+            for (int i = start; i < start + SlotsPerFighter; i++)
+                if (_views[i] != null) _views[i].BeginReplaceFade(seconds);
+        }
+
+        /// <summary>Remember accepted presentation identity even if the screen is interrupted before activation.</summary>
+        public void RememberItemSource(BattleState battle, ItemDefinition item, int targetIndex)
+        {
+            if (battle == null || battle != _battle || item == null || item.Effect == ItemEffect.Capture) return;
+            bool enemy = item.Effect == ItemEffect.Weaken;
+            int key = enemy ? FighterKey(battle, true) : targetIndex * 2;
+            bool support = item.Effect == ItemEffect.Empower || item.Effect == ItemEffect.Weaken || item.Effect == ItemEffect.Shield;
+            if (support)
+            {
+                _fighterItemSources[key] = item.Id;
+                if (_fighterSources.TryGetValue(key, out var remembered)) System.Array.Clear(remembered, 0, remembered.Length);
+            }
+            if (!enemy && targetIndex != battle.ActivePlayerIndex) return;
+            if (support) System.Array.Clear(_sources, enemy ? SlotsPerFighter : 0, SlotsPerFighter);
+        }
+
+        /// <summary>Items reveal the saved player-action snapshot at activation, before the enemy response.</summary>
+        public void PresentItemActivation(BattleState battle, ItemDefinition item, int targetIndex)
+        {
+            if (battle == null || battle != _battle || item == null || item.Effect == ItemEffect.Capture) return;
+            RememberItemSource(battle, item, targetIndex);
+            bool enemy = item.Effect == ItemEffect.Weaken;
+            if (!enemy && targetIndex != battle.ActivePlayerIndex) return;
+            SynchronizeFighter(battle, enemy, enemy ? _enemy : _player, -1, true);
         }
 
         /// <summary>
@@ -251,6 +297,7 @@ namespace Aevareth.UI
             for(int i=0,first=receiver?SlotsPerFighter:0;i<SlotsPerFighter;i++)
                 if(_views[first+i]!=null && _views[first+i].IsReplacing && Turns(battle,receiver,i,!enemyCaster)>0)_views[first+i].CancelReplaceFade();
             SynchronizeFighter(battle,receiver,receiver?_enemy:_player,skill.Kind==SkillKind.Shield?0:(int)skill.Status,!enemyCaster);
+            Find(receiver, skill.Kind == SkillKind.Shield ? StatusKind.None : skill.Status)?.Energy?.Restart();
             int start=receiver?SlotsPerFighter:0,count=0,badge=0;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)count++;
             for(int i=start;i<start+SlotsPerFighter;i++)if(_views[i]!=null && _views[i].HasStatus && _views[i].gameObject.activeSelf)_views[i].SetBadgeLayout(badge++,count);

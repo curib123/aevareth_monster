@@ -13,7 +13,7 @@ void MonsterEnergy_float(UnityTexture2D Sprite, float2 UV, float4 Primary, float
     Alpha = 0;
     if (Mode < .5)
     {
-        float2 texel = Sprite.texelSize.xy * 2.5;
+        float2 texel = max(Sprite.texelSize.xy * 2.5, fwidth(UV) * 1.75);
         float2 lo = Frame.xy + Sprite.texelSize.xy * .5;
         float2 hi = Frame.zw - Sprite.texelSize.xy * .5;
         float a = SAMPLE_TEXTURE2D(Sprite.tex, Sprite.samplerstate, UV).a;

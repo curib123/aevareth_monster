@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
@@ -49,6 +50,67 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ActiveSupportTemplatesAndFallbackOwnReusableEnergyBindings()
+        {
+            var paths = BattleSkills.All.Where(SkillStatusPresentation.Supports).Select(s => Root + "Prefabs/Skills/" + s.Id + ".prefab")
+                .Append(Root + "Resources/Aevareth/UI/SkillStatusFallback.prefab");
+            foreach (string path in paths)
+            {
+                var status = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentInChildren<SkillStatusPresentation>(true);
+                Assert.That(status, Is.Not.Null, path);
+                Assert.That(status.GetComponentInChildren<MonsterEnergyVfx>(true), Is.Not.Null, path);
+            }
+        }
+
+        [Test]
+        public void ItemMarkerReplacesSkillEnergyUsesPlayerSnapshotThenExpiresWithCombat()
+        {
+            var root = new GameObject("Status energy fixture", typeof(RectTransform), typeof(Canvas), typeof(SkillStatusController));
+            var player = ScriptableObject.CreateInstance<MonsterDefinition>(); player.Id = "player"; player.Passive = PassiveKind.None;
+            var enemy = ScriptableObject.CreateInstance<MonsterDefinition>(); enemy.Id = "enemy"; enemy.Passive = PassiveKind.None;
+            try
+            {
+                Image Art(string name)
+                {
+                    var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(BattleMonsterVisual));
+                    go.transform.SetParent(root.transform, false);
+                    var image = go.GetComponent<Image>(); image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/VFX/Cinematic/Textures/Circle.png");
+                    image.rectTransform.sizeDelta = new Vector2(200, 300);
+                    var sprite = new GameObject("Canonical", typeof(SpriteRenderer)); sprite.transform.SetParent(go.transform, false);
+                    go.GetComponent<BattleMonsterVisual>().ConfigureRenderer(sprite.GetComponent<SpriteRenderer>()); return image;
+                }
+                var view = root.GetComponent<SkillStatusController>();
+                view.Configure(AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(Root + "Data/Adventure/Skills/ElementalSkillPresentations.asset"), Art("Player"), Art("Enemy"));
+                var skills = new[] { "grass-grove-focus", "grass-root-aegis", "grass-thornbind", "grass-leaf-dart" }.Select(BattleSkills.Find).ToArray();
+                player.SkillProgression = skills.Select(s => s.Id).ToArray(); player.Attack = 20;
+                enemy.SkillProgression = new[] { "grass-leaf-dart" }; enemy.Attack = 1;
+                var battle = new BattleState(player, enemy, false, 0, 100, 100, null, new MonsterStats(100000, 20, 10, 0), skills,
+                    enemyStats: new MonsterStats(100000, 1, 100, 0), enemyEquipment: new[] { BattleSkills.Find("grass-leaf-dart") });
+                view.Synchronize(battle); Assert.That(battle.TryUseSkill(0), Is.True);
+                view.PresentActivation(battle, skills[0], false);
+                var buff = view.Find(false, StatusKind.Empower);
+                Assert.That(buff.Energy.StyleId, Is.EqualTo(skills[0].Id));
+                var item = CommerceCatalog.Load().FindItem(ItemIds.AegisTonic);
+                var use = typeof(BattleState).GetMethod("TryUseItem", BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(ItemDefinition), typeof(int) }, null);
+                Assert.That((bool)use.Invoke(battle, new object[] { item, 0 }), Is.True);
+                Assert.That(view.Find(false, StatusKind.Empower), Is.SameAs(buff), "Atomic state must not reveal the item before its activation.");
+                view.PresentItemActivation(battle, item, 0);
+                Assert.That(view.Find(false, StatusKind.Empower), Is.Null);
+                var shield = view.Find(false, StatusKind.None);
+                Assert.That(shield.Energy.StyleId, Is.EqualTo(item.Id));
+                Assert.That(shield.RemainingTurns, Is.EqualTo(battle.StatusAfterPlayerAction(false).ShieldTurns));
+                view.Synchronize(battle);
+                Assert.That(view.Find(false, StatusKind.None).Energy.StyleId, Is.EqualTo(item.Id));
+                Assert.That(view.Find(false, StatusKind.None).RemainingTurns, Is.EqualTo(battle.PlayerShieldTurns));
+                view.Sample(10000, false, false); Assert.That(view.ActiveCount, Is.EqualTo(1));
+                for (int i = 0; i < 3; i++) { battle.Attack(false); view.Synchronize(battle); }
+                Assert.That(view.Find(false, StatusKind.None), Is.Null);
+                view.Clear(); Assert.That(root.GetComponentsInChildren<MonsterEnergyVfx>(true).All(v => !v.Rim.enabled && v.Particles.particleCount == 0), Is.True);
+            }
+            finally { Object.DestroyImmediate(root); Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
+        }
+
+        [Test]
         public void RigFollowsFacingScaleAndOpacityWithoutChangingSourceAndTemporaryEffectsEnd()
         {
             var holder = new GameObject("Energy test", typeof(RectTransform), typeof(Canvas));
@@ -74,6 +136,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(Vector3.Distance(rig.transform.lossyScale, source.transform.lossyScale), Is.LessThan(.001f));
                 Assert.That(source.sharedMaterial, Is.SameAs(originalMaterial));
                 Assert.That(source.sprite, Is.SameAs(image.sprite));
+                rig.SampleAge(rig.Duration - .2f, false, false);
+                Assert.That(rig.Particles.particleCount, Is.GreaterThan(0), "Existing motes must fade naturally through the tail.");
+                var particleProperties = new MaterialPropertyBlock();
+                rig.Particles.GetComponent<ParticleSystemRenderer>().GetPropertyBlock(particleProperties);
+                Assert.That(particleProperties.GetFloat("_Opacity"), Is.EqualTo(rig.Opacity).Within(.001f));
                 rig.SampleAge(rig.Duration + .1f, false, false);
                 Assert.That(rig.Finished, Is.True); Assert.That(rig.Rim.enabled || rig.Aura.enabled, Is.False);
                 Assert.That(rig.Particles.particleCount, Is.Zero);

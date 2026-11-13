@@ -159,6 +159,7 @@ namespace Aevareth.UI
             if (_skillEffect != null) _skillEffect.ResetEffect();
             if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
             if (_statusPresentation != null) _statusPresentation.Clear();
+            _playerItemEnergy?.Stop(); _enemyItemEnergy?.Stop();
             if (_evolutionCelebration != null) _evolutionCelebration.SetActive(false);
             if (_evolutionAfterArt != null)
             {

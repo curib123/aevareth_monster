@@ -3,6 +3,7 @@ Shader "Aevareth/Skill Impact Particles"
     Properties
     {
         _Shape ("Shape: soft / ring / shard / flare", Float) = 0
+        _Opacity ("Presentation fade", Range(0,1)) = 1
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Destination blend", Float) = 10
     }
     SubShader
@@ -20,6 +21,7 @@ Shader "Aevareth/Skill Impact Particles"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float _Shape;
+                float _Opacity;
             CBUFFER_END
             struct Input { float4 position : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
             struct Output { float4 position : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
@@ -40,7 +42,7 @@ Shader "Aevareth/Skill Impact Particles"
                 else if (_Shape >= 2.5)
                     mask = saturate(pow(saturate(1 - abs(p.x)), 14) * (1 - abs(p.y)) +
                         pow(saturate(1 - abs(p.y)), 14) * (1 - abs(p.x)) + mask);
-                return half4(i.color.rgb, i.color.a * mask);
+                return half4(i.color.rgb, i.color.a * mask * _Opacity);
             }
             ENDHLSL
         }

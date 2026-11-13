@@ -21,7 +21,7 @@ namespace Aevareth.UI
         private bool _persistent, _activated;
         private static readonly int Primary = Shader.PropertyToID("_EnergyPrimary"), Secondary = Shader.PropertyToID("_EnergySecondary"),
             Data = Shader.PropertyToID("_EnergyData"), Frame = Shader.PropertyToID("_EnergyFrame"),
-            Motion = Shader.PropertyToID("_EnergyMotion"), Mode = Shader.PropertyToID("_EnergyMode");
+            Motion = Shader.PropertyToID("_EnergyMotion"), Mode = Shader.PropertyToID("_EnergyMode"), ParticleOpacity = Shader.PropertyToID("_Opacity");
 
         public string StyleId => _style != null ? _style.Id : string.Empty;
         public float Duration => _style != null ? _style.Duration : 0;
@@ -67,6 +67,7 @@ namespace Aevareth.UI
 
         public void SampleAge(float age, bool reducedMotion, bool reducedFlash)
         {
+            if (_visual != null) _visual.Synchronize();
             var source = _visual != null ? _visual.Renderer : null;
             if (_style == null || source == null || source.sprite == null || _target == null) { Hide(); return; }
             float buildup = Mathf.SmoothStep(0, 1, age / _style.Buildup);
@@ -93,8 +94,8 @@ namespace Aevareth.UI
             if (source.flipY) center.y = -center.y;
             Vector2 body = Vector2.Scale(visible.size, spriteSize);
             Aura.transform.localPosition = center;
-            Aura.transform.localScale = new Vector3(body.x * 1.22f / Aura.sprite.bounds.size.x,
-                body.y * 1.14f / Aura.sprite.bounds.size.y, 1);
+            Aura.transform.localScale = new Vector3(body.x * 1.48f / Aura.sprite.bounds.size.x,
+                body.y * 1.38f / Aura.sprite.bounds.size.y, 1);
             Particles.transform.localPosition = center;
             Particles.transform.localScale = new Vector3(body.x, body.y, Mathf.Max(body.x, body.y));
             var particleRenderer = Particles.GetComponent<ParticleSystemRenderer>();
@@ -110,11 +111,15 @@ namespace Aevareth.UI
             _properties.SetFloat(Mode, 0); Rim.SetPropertyBlock(_properties);
             _properties.SetFloat(Mode, 1); Aura.SetPropertyBlock(_properties);
             Rim.enabled = _style.Rim > 0; Aura.enabled = _style.Aura > 0;
-            if (reducedMotion || reducedFlash || _exitAt >= 0 || _fade < .99f || (!_persistent && age > _style.Buildup + _style.Hold))
+            _properties.Clear(); _properties.SetFloat(ParticleOpacity, Opacity);
+            particleRenderer.SetPropertyBlock(_properties);
+            if (reducedMotion || reducedFlash)
                 Particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             else
             {
-                if (!_activated && age >= _style.Buildup) { Particles.Emit(_style.ActivationParticles); _activated = true; }
+                bool emit = _exitAt < 0 && _fade >= .99f && (_persistent || age <= _style.Buildup + _style.Hold);
+                var emission = Particles.emission; emission.rateOverTime = emit && _persistent ? _style.AmbientRate : 0;
+                if (emit && !_activated && age >= _style.Buildup) { Particles.Emit(_style.ActivationParticles); _activated = true; }
                 // Manual bounded simulation keeps pooled auras independent of combat clocks and stalled frames.
                 float step = _lastAge < 0 ? .001f : Mathf.Clamp(age - _lastAge, 0, .1f);
                 Particles.Simulate(step, true, false, false);

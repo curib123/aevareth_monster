@@ -60,6 +60,20 @@ namespace Aevareth.Editor
             if (PrefabStageUtility.GetCurrentPrefabStage() != null) throw new InvalidOperationException("Close Prefab Mode first.");
         }
 
+        [MenuItem("Tools/Aevareth/Skills/Tune Initial Monster Energy Contrast")]
+        public static void TuneInitialContrast()
+        {
+            RequireCleanBatch();
+            var catalog = AssetDatabase.LoadAssetAtPath<MonsterEnergyCatalog>(CatalogPath);
+            if (catalog == null) throw new InvalidOperationException("Author the foundation first.");
+            foreach (var style in catalog.Styles)
+            {
+                if (!Mathf.Approximately(style.Rim, .65f) || !Mathf.Approximately(style.Aura, .45f)) continue;
+                style.Rim = .85f; style.Aura = .7f;
+            }
+            EditorUtility.SetDirty(catalog); AssetDatabase.SaveAssets();
+        }
+
         private static MonsterEnergyCatalog EnsureCatalog()
         {
             var existing = AssetDatabase.LoadAssetAtPath<MonsterEnergyCatalog>(CatalogPath);
@@ -123,6 +137,7 @@ namespace Aevareth.Editor
                 material.SetFloat("_Shape", shape); material.SetFloat("_DstBlend", 10); AssetDatabase.CreateAsset(material, path);
             }
             return new MonsterEnergyCatalog.Style { Id = id, Pattern = pattern, Primary = primary, Secondary = secondary,
+                Rim = .85f, Aura = .7f,
                 Buildup = buildup, Speed = speed, ActivationParticles = particles, AmbientRate = ambient, ParticleMaterial = material,
                 ParticleRise = pattern == MonsterEnergyPattern.Thorns ? -.24f : pattern == MonsterEnergyPattern.Revival ? .6f : .3f,
                 ParticleStretch = pattern == MonsterEnergyPattern.Thorns ? new Vector2(.55f, 1.7f) :

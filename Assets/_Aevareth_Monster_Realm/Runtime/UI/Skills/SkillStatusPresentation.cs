@@ -15,6 +15,10 @@ namespace Aevareth.UI
         [SerializeField] private Text _counter;
         [SerializeField] private SkillPersistentArtwork _artwork;
         [SerializeField] private SkillAuraPresentation _aura;
+        [SerializeField] private MonsterEnergyVfx _energy;
+        public MonsterEnergyVfx Energy => _energy;
+        public void ConfigureEnergy(MonsterEnergyVfx energy) => _energy = energy;
+        public void BindEnergy(Image target, string styleId) => _energy?.Bind(target, styleId, true);
         public SkillAuraPresentation Aura => _aura;
         public void ConfigureAura(SkillAuraPresentation aura) => _aura = aura;
         private int _turns, _shieldHp;
@@ -46,13 +50,13 @@ namespace Aevareth.UI
         public const string FallbackResource = "Aevareth/UI/SkillStatusFallback";
         public static SkillStatusPresentation Create(Transform parent, BattleSkill source, Color accent)
         {
-            if(Application.isPlaying)
+            var prefab=Resources.Load<SkillStatusPresentation>(FallbackResource);
+            if(prefab!=null)
             {
-                var prefab=Resources.Load<SkillStatusPresentation>(FallbackResource);
-                if(prefab==null)return null;
                 var instance=Instantiate(prefab,parent,false);
                 instance.ConfigureDesign(source,accent,instance._counter);return instance;
             }
+            if (Application.isPlaying) return null;
 #if UNITY_EDITOR
             var root = new GameObject("Persistent Skill Status", typeof(RectTransform), typeof(CanvasRenderer), typeof(SkillStatusPresentation));
             root.layer = parent.gameObject.layer; root.transform.SetParent(parent, false);
@@ -143,6 +147,7 @@ namespace Aevareth.UI
         /// <summary>Animate an already visible hit-limited marker without reading a future combat snapshot.</summary>
         public void ReactToHit()
         {
+            if (HasStatus && gameObject.activeSelf) _energy?.React();
             if (_hitBased && _turns > 0 && gameObject.activeSelf)
             {
                 _lastHitTime = Time.unscaledTime;
@@ -169,6 +174,7 @@ namespace Aevareth.UI
             _replaceFadeAt = float.NegativeInfinity;
             if (_artwork != null) _artwork.SetFade(1f);
             if (_aura != null) _aura.SetFade(1f);
+            if (_energy != null) _energy.SetFade(1f);
         }
 
         public void Sample(float time, bool reducedMotion, bool reducedFlash)
@@ -176,6 +182,11 @@ namespace Aevareth.UI
             float fade = IsReplacing ? 1f - Mathf.Clamp01((Time.unscaledTime - _replaceFadeAt) / _replaceFadeSeconds) : 1f;
             if(_artwork!=null){_artwork.SetFade(fade);_artwork.Sample(time,reducedMotion,reducedFlash);}
             if (_aura != null) { _aura.SetFade(fade); _aura.Sample(time,reducedMotion,reducedFlash); }
+            if (_energy != null)
+            {
+                _energy.SetFade(fade); _energy.Sample(time, reducedMotion, reducedFlash);
+                if (!HasStatus && _energy.Finished && _artwork == null && _aura == null) gameObject.SetActive(false);
+            }
             if (_phase == 0f && _quiet == reducedFlash) return;
             _phase = 0f; _quiet = reducedFlash; SetVerticesDirty();
         }
@@ -185,6 +196,7 @@ namespace Aevareth.UI
             _replaceFadeAt = float.NegativeInfinity;
             if(_artwork!=null)_artwork.Stop();
             if (_aura != null) _aura.Stop();
+            if (_energy != null) _energy.Stop();
             _turns = _shieldHp = 0; _phase = 0; _hitBased = false; _lastHitTime = float.NegativeInfinity;
             if (_counter != null) _counter.text = string.Empty;
             SetVerticesDirty();
@@ -192,18 +204,24 @@ namespace Aevareth.UI
 
         public bool EndStatus()
         {
+            bool energyExit = _energy != null && _energy.BeginExit();
             if (_aura != null)
             {
                 _turns = _shieldHp = 0;
                 if (_counter != null) _counter.text = string.Empty;
                 SetVerticesDirty(); return _aura.BeginExit();
             }
-            if(_artwork==null)return false;
+            if(_artwork==null)
+            {
+                _turns = _shieldHp = 0;
+                if (_counter != null) _counter.text = string.Empty;
+                return energyExit;
+            }
             if(_artwork.IsExiting)return true;
             _turns=_shieldHp=0;
             if(_counter!=null)_counter.text=string.Empty;
             SetVerticesDirty();
-            return _artwork.BeginExit();
+            return _artwork.BeginExit() || energyExit;
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)

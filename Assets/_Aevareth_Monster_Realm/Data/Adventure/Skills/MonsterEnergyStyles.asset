@@ -20,8 +20,8 @@ MonoBehaviour:
     Buildup: 0.28
     Hold: 0.32
     Fade: 0.38
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.9
     Phase: 0
     ActivationParticles: 10
@@ -36,8 +36,8 @@ MonoBehaviour:
     Buildup: 0.2
     Hold: 0.32
     Fade: 0.38
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.65
     Phase: 0
     ActivationParticles: 8
@@ -52,8 +52,8 @@ MonoBehaviour:
     Buildup: 0.32
     Hold: 0.32
     Fade: 0.38
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.6
     Phase: 0
     ActivationParticles: 12
@@ -68,8 +68,8 @@ MonoBehaviour:
     Buildup: 0.21000001
     Hold: 0.235
     Fade: 0.41
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.875
     Phase: 0
     ActivationParticles: 9
@@ -84,8 +84,8 @@ MonoBehaviour:
     Buildup: 0.216
     Hold: 0.242
     Fade: 0.416
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.89000005
     Phase: 0.73
     ActivationParticles: 9
@@ -100,8 +100,8 @@ MonoBehaviour:
     Buildup: 0.21000001
     Hold: 0.235
     Fade: 0.41
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.875
     Phase: 1.46
     ActivationParticles: 9
@@ -116,8 +116,8 @@ MonoBehaviour:
     Buildup: 0.24000001
     Hold: 0.27
     Fade: 0.44
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.95000005
     Phase: 2.19
     ActivationParticles: 11
@@ -132,8 +132,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 2.92
     ActivationParticles: 14
@@ -148,8 +148,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 3.65
     ActivationParticles: 14
@@ -164,8 +164,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 4.38
     ActivationParticles: 14
@@ -180,8 +180,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 5.11
     ActivationParticles: 14
@@ -196,8 +196,8 @@ MonoBehaviour:
     Buildup: 0.24000001
     Hold: 0.27
     Fade: 0.44
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.95000005
     Phase: 5.84
     ActivationParticles: 11
@@ -212,8 +212,8 @@ MonoBehaviour:
     Buildup: 0.24000001
     Hold: 0.27
     Fade: 0.44
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.95000005
     Phase: 0.28999996
     ActivationParticles: 11
@@ -228,8 +228,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 1.02
     ActivationParticles: 14
@@ -244,8 +244,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 1.75
     ActivationParticles: 14
@@ -260,8 +260,8 @@ MonoBehaviour:
     Buildup: 0.216
     Hold: 0.242
     Fade: 0.416
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.89000005
     Phase: 2.48
     ActivationParticles: 9
@@ -276,8 +276,8 @@ MonoBehaviour:
     Buildup: 0.3
     Hold: 0.34
     Fade: 0.5
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 1.1
     Phase: 3.21
     ActivationParticles: 14
@@ -292,8 +292,8 @@ MonoBehaviour:
     Buildup: 0.216
     Hold: 0.242
     Fade: 0.416
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.89000005
     Phase: 2.48
     ActivationParticles: 9
@@ -308,8 +308,8 @@ MonoBehaviour:
     Buildup: 0.216
     Hold: 0.242
     Fade: 0.416
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.89000005
     Phase: 0.73
     ActivationParticles: 9
@@ -324,8 +324,8 @@ MonoBehaviour:
     Buildup: 0.216
     Hold: 0.242
     Fade: 0.416
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.89000005
     Phase: 2.48
     ActivationParticles: 9
@@ -340,8 +340,8 @@ MonoBehaviour:
     Buildup: 0.24000001
     Hold: 0.27
     Fade: 0.44
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.95000005
     Phase: 0.28999996
     ActivationParticles: 11
@@ -356,8 +356,8 @@ MonoBehaviour:
     Buildup: 0.21000001
     Hold: 0.235
     Fade: 0.41
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.875
     Phase: 1.46
     ActivationParticles: 9
@@ -372,8 +372,8 @@ MonoBehaviour:
     Buildup: 0.21000001
     Hold: 0.235
     Fade: 0.41
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.875
     Phase: 1.46
     ActivationParticles: 9
@@ -388,8 +388,8 @@ MonoBehaviour:
     Buildup: 0.21000001
     Hold: 0.235
     Fade: 0.41
-    Rim: 0.65
-    Aura: 0.45
+    Rim: 0.85
+    Aura: 0.7
     Speed: 0.875
     Phase: 1.46
     ActivationParticles: 9

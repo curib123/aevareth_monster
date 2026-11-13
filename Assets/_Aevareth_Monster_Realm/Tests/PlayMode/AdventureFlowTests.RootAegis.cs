@@ -79,7 +79,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator RootAegisCanBreakFromShieldHpBeforeItsThreeHitCap()
         {
-            yield return OpenAuthoredSkillBattle("barkskip","grass-root-aegis",10,0,false,null,"wild-ruins");
+            yield return OpenAuthoredSkillBattle("barkskip","grass-root-aegis",15,0,false,null,"wild-ruins");
             var screen=CurrentBattleScreen(); var battle=screen.State; var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-root-aegis");
             yield return Click(FindButton("BattleMoveButton"+slot)); yield return WaitForBattleAction();
