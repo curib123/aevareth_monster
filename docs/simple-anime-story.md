@@ -1,3 +1,7 @@
+> **Superseded for the main story (2026-11-13).** The ten worlds now tell [Aevareth: The Falling Star](falling-star-story.md): seven steps
+> each, with every event in the walking course. The 29 to 56 stops described below remain in the catalog as retired, optional content so
+> that every earlier id, flag and saved choice stays valid. The arrow and portrait-framing sections still apply.
+
 # Simple anime story, guidance arrow and portrait framing
 
 This records the 2026-11-12 pass that simplified the main story of all ten worlds, gave every world the same direction

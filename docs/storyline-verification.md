@@ -1,3 +1,6 @@
+> **Historical (2026-11-13).** These counts describe the earlier main story (425 main activities). It is retired but kept in the catalog.
+> The current story is [Aevareth: The Falling Star](falling-star-story.md): 70 main steps, seven per world.
+
 # Existing storyline verification
 
 Verified on 2026-10-29 in Unity 6000.5.6f1, using the disposable `C:/AevarethCleanupValidation-20261029` project with company `CodexValidation` and product `AevarethExplorationValidated`. The player's saves and main project scenes were not used for tests.

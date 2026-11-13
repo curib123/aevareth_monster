@@ -325,3 +325,11 @@ monster sockets, clears their captions, and frames large encounters at their
 actual checkpoints across portrait ratios. The camera and distant scenery
 adjustments preserve terrain, interaction triggers, saved checkpoints and the
 platformer motor. The sizing guide records its separate native validation.
+
+## Falling Star story props (2026-11-13)
+
+Each course now also holds a `Falling Star Story` container beside the existing scenery: a question-mark marker and
+`PlatformerStoryProp`s. Props read saved story steps and show authored stages (art, solid colliders, tints); a blocked path in
+Verdant Reach (dark vines) and Frostveil Expanse (ice wall) is a real collider, taller than the route planner's platform limit. Story
+points no longer move the player: a place that story state keeps closed is inert and silent. See
+[falling-star-story.md](falling-star-story.md).
