@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Aevareth.UI
@@ -40,6 +41,8 @@ namespace Aevareth.UI
         [SerializeField] private ParticleSystem _burst;
         [SerializeField] private string _cue = "sfx_world_puzzle_success";
         [SerializeField, Min(.1f)] private float _transitionSeconds = 1.25f;
+        [Tooltip("A solid stage blocks a player coming from the left. A player already standing beyond it (an earlier save) is let back through, and it closes again once they are this far to its left.")]
+        [SerializeField, Min(0f)] private float _gateReopenDistance = 2.5f;
 
         private WorldMapScreen _owner;
         private int _shown = -1;
@@ -47,6 +50,8 @@ namespace Aevareth.UI
         private float _time = -1f;
         private Color[][] _fromTints;
         private bool _bound;
+        private PlatformerStoryPresentation _presentation;
+        private readonly HashSet<Collider2D> _passed = new HashSet<Collider2D>();
 
         public string WorldId => _worldId;
         public string MarkerLocationId => _markerLocationId;
@@ -100,7 +105,41 @@ namespace Aevareth.UI
                 return;
             }
             Refresh(false);
+            UpdateGates();
         }
+
+        /// <summary>
+        /// A barrier that really blocks the road must never trap a player who is already on its far side (a save made before the story
+        /// changed): while they stand beyond it the barrier lets them walk back, and it closes behind them once they are clear on the near side.
+        /// </summary>
+        private void UpdateGates()
+        {
+            if (_shown < 0 || _stages == null || _shown >= _stages.Length) return;
+            var solids = _stages[_shown].Solid;
+            if (solids == null || solids.Length == 0) return;
+            if (_presentation == null) _presentation = GetComponentInParent<PlatformerStoryPresentation>();
+            Transform body = _presentation != null ? _presentation.Player : null;
+            if (body == null) return;
+            Vector2 player = body.position;
+            foreach (var solid in solids)
+            {
+                if (!(solid is BoxCollider2D box)) continue;
+                float center = box.transform.TransformPoint(box.offset).x;
+                float half = box.size.x * Mathf.Abs(box.transform.lossyScale.x) * .5f;
+                if (_passed.Contains(solid))
+                {
+                    if (player.x < center - half - _gateReopenDistance) { _passed.Remove(solid); solid.enabled = true; }
+                }
+                else if (solid.enabled && player.x > center + half + .15f)
+                {
+                    _passed.Add(solid);
+                    solid.enabled = false;
+                }
+            }
+        }
+
+        /// <summary>True while a solid stage lets the player through because they are on its far side. For tests and diagnostics.</summary>
+        public bool IsLettingPlayerThrough => _passed.Count > 0;
 
         /// <summary>Shown stage equals the saved stage and nothing is animating. The course view clears session changes once all props settle.</summary>
         public bool IsSettled => _bound && _time < 0f && (StageCount == 0 || _shown == SavedStage());
@@ -125,6 +164,7 @@ namespace Aevareth.UI
         {
             _shown = stage;
             _time = -1f;
+            _passed.Clear();
             for (int i = 0; i < _stages.Length; i++)
             {
                 bool on = i == stage;
@@ -137,6 +177,7 @@ namespace Aevareth.UI
 
         private void Begin(int stage)
         {
+            _passed.Clear();
             _from = _shown;
             _to = stage;
             _time = 0f;

@@ -26,6 +26,9 @@ namespace Aevareth.UI
         private WorldProgress _progress;
         private bool[] _available;
 
+        /// <summary>The course's player, used to pick the nearest copy of a character and to let a player through a story barrier.</summary>
+        internal Transform Player => _player;
+
         public void BindOwner(WorldMapScreen owner)
         {
             _owner = owner;
@@ -91,8 +94,10 @@ namespace Aevareth.UI
                         visible |= otherVisible;
                         needed |= otherNeeded;
                     }
-                    // A finished step can leave its character standing in the world, quiet and without a trigger.
-                    bool stays = found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId);
+                    // A finished step can leave its character standing in the world, quiet and without a trigger. A wild creature is never
+                    // one of them: once it was fought it is gone until its habitat is visited again.
+                    bool stays = found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId) &&
+                        !_owner.IsPlatformerCreatureLocation(actor.WorldId, actor.LocationId);
                     _available[i] = found && visible || stays;
                     if (actor.Trigger != null && found) actor.Trigger.enabled = needed && !stays || needed && visible;
                 }
