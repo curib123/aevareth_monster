@@ -1,0 +1,697 @@
+fileFormatVersion: 2
+guid: c161b7b006fc0b1459cc3ee62eb167ca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8694929713280236663
+    second: venom-rupture-atlas_0
+  - first:
+      213: -6164013252450523839
+    second: venom-rupture-atlas_1
+  - first:
+      213: 9058561571662404526
+    second: venom-rupture-atlas_2
+  - first:
+      213: -6801660159867053551
+    second: venom-rupture-atlas_3
+  - first:
+      213: -3729192869359541861
+    second: venom-rupture-atlas_4
+  - first:
+      213: 1274028227261451637
+    second: venom-rupture-atlas_5
+  - first:
+      213: -7575651912239728296
+    second: venom-rupture-atlas_6
+  - first:
+      213: 4091149408319707956
+    second: venom-rupture-atlas_7
+  - first:
+      213: -5453063118367019963
+    second: venom-rupture-atlas_8
+  - first:
+      213: -9169177119341169711
+    second: venom-rupture-atlas_9
+  - first:
+      213: 1431764786485890009
+    second: venom-rupture-atlas_10
+  - first:
+      213: 4557756509481703941
+    second: venom-rupture-atlas_11
+  - first:
+      213: -2137910404009795538
+    second: venom-rupture-atlas_12
+  - first:
+      213: -5318034616936719671
+    second: venom-rupture-atlas_13
+  - first:
+      213: 4412236042402123217
+    second: venom-rupture-atlas_14
+  - first:
+      213: -5027492807161305748
+    second: venom-rupture-atlas_15
+  - first:
+      213: -7597255700223157106
+    second: venom-rupture-atlas_16
+  - first:
+      213: 8428675523008946019
+    second: venom-rupture-atlas_17
+  - first:
+      213: -3442027508527273951
+    second: venom-rupture-atlas_18
+  - first:
+      213: 1787876707950182259
+    second: venom-rupture-atlas_19
+  - first:
+      213: 7502143204992383217
+    second: venom-rupture-atlas_20
+  - first:
+      213: -8177516099647109639
+    second: venom-rupture-atlas_21
+  - first:
+      213: -2544307885285506902
+    second: venom-rupture-atlas_22
+  - first:
+      213: -5179568120852871938
+    second: venom-rupture-atlas_23
+  - first:
+      213: -8321596852265471137
+    second: venom-rupture-atlas_24
+  - first:
+      213: 1034222338158829341
+    second: venom-rupture-atlas_25
+  - first:
+      213: -5453050070895689552
+    second: venom-rupture-atlas_26
+  - first:
+      213: -6140511386602452784
+    second: venom-rupture-atlas_27
+  - first:
+      213: 316684494256396625
+    second: venom-rupture-atlas_28
+  - first:
+      213: -5752877348624417011
+    second: venom-rupture-atlas_29
+  - first:
+      213: 8932135807781389571
+    second: venom-rupture-atlas_30
+  - first:
+      213: -2650222067807818367
+    second: venom-rupture-atlas_31
+  - first:
+      213: 2809934998905802269
+    second: venom-rupture-atlas_32
+  - first:
+      213: -6067768806414672437
+    second: venom-rupture-atlas_33
+  - first:
+      213: 5510858232917155105
+    second: venom-rupture-atlas_34
+  - first:
+      213: 8960179152282842170
+    second: venom-rupture-atlas_35
+  - first:
+      213: 1020483287691103808
+    second: venom-rupture-atlas_36
+  - first:
+      213: 4080646096762860028
+    second: venom-rupture-atlas_37
+  - first:
+      213: 2804840902961606216
+    second: venom-rupture-atlas_38
+  - first:
+      213: -2265490973228383509
+    second: venom-rupture-atlas_39
+  - first:
+      213: 7935076155524942449
+    second: venom-rupture-atlas_40
+  - first:
+      213: -2423611369763852261
+    second: venom-rupture-atlas_41
+  - first:
+      213: 3622984029426474969
+    second: venom-rupture-atlas_42
+  - first:
+      213: 3016674028587578794
+    second: venom-rupture-atlas_43
+  - first:
+      213: 5645620235052482437
+    second: venom-rupture-atlas_44
+  - first:
+      213: -9058111150155453957
+    second: venom-rupture-atlas_45
+  - first:
+      213: -5319039235807129674
+    second: venom-rupture-atlas_46
+  - first:
+      213: 2929031379918753342
+    second: venom-rupture-atlas_47
+  - first:
+      213: -309043265821813878
+    second: venom-rupture-atlas_48
+  - first:
+      213: -9056043605131650004
+    second: venom-rupture-atlas_49
+  - first:
+      213: -3858966170584003680
+    second: venom-rupture-atlas_50
+  - first:
+      213: -3680718993623434460
+    second: venom-rupture-atlas_51
+  - first:
+      213: -6921768626436419608
+    second: venom-rupture-atlas_52
+  - first:
+      213: -1947748896277563953
+    second: venom-rupture-atlas_53
+  - first:
+      213: 1476623321643261431
+    second: venom-rupture-atlas_54
+  - first:
+      213: -2276423958786697246
+    second: venom-rupture-atlas_55
+  - first:
+      213: -8314513118247634432
+    second: venom-rupture-atlas_56
+  - first:
+      213: 8491721321930303068
+    second: venom-rupture-atlas_57
+  - first:
+      213: 3050859028840756144
+    second: venom-rupture-atlas_58
+  - first:
+      213: -5330917831796263860
+    second: venom-rupture-atlas_59
+  - first:
+      213: -6959788052367804736
+    second: venom-rupture-atlas_60
+  - first:
+      213: 4510893233469077782
+    second: venom-rupture-atlas_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: venom-rupture-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55a8d4d4cb0e39f49aec41c05d790887
+      internalID: 2041986037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88771ce5e092e824480753c497cff46d
+      internalID: 294708571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd77d2dff2199064cba4668c32623a61
+      internalID: 1590681747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf6de2764651e574996b7b5423388765
+      internalID: 220392444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ff6dcb73745474c8cc768a06d7feb3
+      internalID: -105824247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c4acc12af807444c87db552b26a4a92
+      internalID: -1917778747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 785f264cb6b685449864c84df4afb894
+      internalID: -1640776342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23b9507196341b641abc8da41082a014
+      internalID: 586744175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ee542baae5c50841863685f524028ee
+      internalID: 543650078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8fa3dbfe9d28734589e18e3d835e109
+      internalID: -138884869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f375232a0f88b7f4b8da4f4545aa77f5
+      internalID: -52719832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8240fd274387ef14aa36f02d83e6db2e
+      internalID: -2116492458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdd2104b16d869249913f4237b5b781d
+      internalID: -666254272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8ca1df36ef90d542abdc4299f1c2139
+      internalID: -334881890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963d10f22935c5b4fa9093914f822e4e
+      internalID: 653628624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venom-rupture-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77a66335794d94349a433db018d4da6d
+      internalID: -681636096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c62c4f56ea32ad24d8785b746a1fb519
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      venom-rupture-00: 2041986037
+      venom-rupture-01: 294708571
+      venom-rupture-02: 1590681747
+      venom-rupture-03: 220392444
+      venom-rupture-04: -105824247
+      venom-rupture-05: -1917778747
+      venom-rupture-06: -1640776342
+      venom-rupture-07: 586744175
+      venom-rupture-08: 543650078
+      venom-rupture-09: -138884869
+      venom-rupture-10: -52719832
+      venom-rupture-11: -2116492458
+      venom-rupture-12: -666254272
+      venom-rupture-13: -334881890
+      venom-rupture-14: 653628624
+      venom-rupture-15: -681636096
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
