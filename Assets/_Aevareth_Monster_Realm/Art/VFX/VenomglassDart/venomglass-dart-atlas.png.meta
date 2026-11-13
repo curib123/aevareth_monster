@@ -1,0 +1,742 @@
+fileFormatVersion: 2
+guid: 9ea20bb8e8b2ed343b4d111fbaef85bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6379811837312382080
+    second: venomglass-dart-atlas_0
+  - first:
+      213: 5872025018199794719
+    second: venomglass-dart-atlas_1
+  - first:
+      213: -1872411735743001166
+    second: venomglass-dart-atlas_2
+  - first:
+      213: -3780863413686256466
+    second: venomglass-dart-atlas_3
+  - first:
+      213: 2746426440914150635
+    second: venomglass-dart-atlas_4
+  - first:
+      213: 1487239296808900241
+    second: venomglass-dart-atlas_5
+  - first:
+      213: -555550947621730276
+    second: venomglass-dart-atlas_6
+  - first:
+      213: 3747999107742610915
+    second: venomglass-dart-atlas_7
+  - first:
+      213: 2570841022769197709
+    second: venomglass-dart-atlas_8
+  - first:
+      213: 1885144930548396463
+    second: venomglass-dart-atlas_9
+  - first:
+      213: -2955672876800324096
+    second: venomglass-dart-atlas_10
+  - first:
+      213: 7578180592663057649
+    second: venomglass-dart-atlas_11
+  - first:
+      213: -4729619138909097599
+    second: venomglass-dart-atlas_12
+  - first:
+      213: -1814645655221795942
+    second: venomglass-dart-atlas_13
+  - first:
+      213: 3474219737019393170
+    second: venomglass-dart-atlas_14
+  - first:
+      213: -2972308619511742582
+    second: venomglass-dart-atlas_15
+  - first:
+      213: -161561076101675641
+    second: venomglass-dart-atlas_16
+  - first:
+      213: 8860655746292100184
+    second: venomglass-dart-atlas_17
+  - first:
+      213: 4767717496518581488
+    second: venomglass-dart-atlas_18
+  - first:
+      213: 2542885883863737461
+    second: venomglass-dart-atlas_19
+  - first:
+      213: -3594681215953019556
+    second: venomglass-dart-atlas_20
+  - first:
+      213: 1036593007281790576
+    second: venomglass-dart-atlas_21
+  - first:
+      213: 609063488890263844
+    second: venomglass-dart-atlas_22
+  - first:
+      213: 5358653538706120322
+    second: venomglass-dart-atlas_23
+  - first:
+      213: 1455508752620523922
+    second: venomglass-dart-atlas_24
+  - first:
+      213: 7469320274905825355
+    second: venomglass-dart-atlas_25
+  - first:
+      213: 5931997309385892324
+    second: venomglass-dart-atlas_26
+  - first:
+      213: 3132762742810697801
+    second: venomglass-dart-atlas_27
+  - first:
+      213: 7487854661211063114
+    second: venomglass-dart-atlas_28
+  - first:
+      213: 1137387184891191648
+    second: venomglass-dart-atlas_29
+  - first:
+      213: 5475952870153260936
+    second: venomglass-dart-atlas_30
+  - first:
+      213: 3172988765358402267
+    second: venomglass-dart-atlas_31
+  - first:
+      213: 6845234050308328278
+    second: venomglass-dart-atlas_32
+  - first:
+      213: -866032843509732725
+    second: venomglass-dart-atlas_33
+  - first:
+      213: -1721476574971017383
+    second: venomglass-dart-atlas_34
+  - first:
+      213: 700428509816818087
+    second: venomglass-dart-atlas_35
+  - first:
+      213: 5466705932428752068
+    second: venomglass-dart-atlas_36
+  - first:
+      213: 4140353576459466515
+    second: venomglass-dart-atlas_37
+  - first:
+      213: -4657615329896799068
+    second: venomglass-dart-atlas_38
+  - first:
+      213: -4337604423568317546
+    second: venomglass-dart-atlas_39
+  - first:
+      213: 4906405861840849481
+    second: venomglass-dart-atlas_40
+  - first:
+      213: -7247716458570752439
+    second: venomglass-dart-atlas_41
+  - first:
+      213: -8987574331321473685
+    second: venomglass-dart-atlas_42
+  - first:
+      213: -4224431356030043139
+    second: venomglass-dart-atlas_43
+  - first:
+      213: 5119557403297187138
+    second: venomglass-dart-atlas_44
+  - first:
+      213: -3658096209109853818
+    second: venomglass-dart-atlas_45
+  - first:
+      213: 1077078162247434428
+    second: venomglass-dart-atlas_46
+  - first:
+      213: -6930814231666913593
+    second: venomglass-dart-atlas_47
+  - first:
+      213: -1447494065623656095
+    second: venomglass-dart-atlas_48
+  - first:
+      213: -7228208626967581551
+    second: venomglass-dart-atlas_49
+  - first:
+      213: 781557865211790903
+    second: venomglass-dart-atlas_50
+  - first:
+      213: 3044539813156636340
+    second: venomglass-dart-atlas_51
+  - first:
+      213: 2203320412386353351
+    second: venomglass-dart-atlas_52
+  - first:
+      213: -3185365908982156950
+    second: venomglass-dart-atlas_53
+  - first:
+      213: 8547365069381383591
+    second: venomglass-dart-atlas_54
+  - first:
+      213: 1443385592648701171
+    second: venomglass-dart-atlas_55
+  - first:
+      213: -3431470168983309573
+    second: venomglass-dart-atlas_56
+  - first:
+      213: 8465942029731399931
+    second: venomglass-dart-atlas_57
+  - first:
+      213: -5935138120864241423
+    second: venomglass-dart-atlas_58
+  - first:
+      213: 2956394424888283955
+    second: venomglass-dart-atlas_59
+  - first:
+      213: -5286550325612402007
+    second: venomglass-dart-atlas_60
+  - first:
+      213: 8454942933075647777
+    second: venomglass-dart-atlas_61
+  - first:
+      213: -5860984441198114236
+    second: venomglass-dart-atlas_62
+  - first:
+      213: -7799639029266290469
+    second: venomglass-dart-atlas_63
+  - first:
+      213: 6392207957829689724
+    second: venomglass-dart-atlas_64
+  - first:
+      213: 7280374702762791834
+    second: venomglass-dart-atlas_65
+  - first:
+      213: -4622573945434987905
+    second: venomglass-dart-atlas_66
+  - first:
+      213: 4901173337873126926
+    second: venomglass-dart-atlas_67
+  - first:
+      213: -1029576583797485098
+    second: venomglass-dart-atlas_68
+  - first:
+      213: 327385494061431445
+    second: venomglass-dart-atlas_69
+  - first:
+      213: -5027757036205239765
+    second: venomglass-dart-atlas_70
+  - first:
+      213: 5491737933133401677
+    second: venomglass-dart-atlas_71
+  - first:
+      213: -6527945015212216619
+    second: venomglass-dart-atlas_72
+  - first:
+      213: -4537913157740048552
+    second: venomglass-dart-atlas_73
+  - first:
+      213: -3740981604877849212
+    second: venomglass-dart-atlas_74
+  - first:
+      213: 195724273952737265
+    second: venomglass-dart-atlas_75
+  - first:
+      213: -2600783452648624810
+    second: venomglass-dart-atlas_76
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: venomglass-dart-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f84090cec4d4154d9a892bc181a9828
+      internalID: -2142501582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a12a42beae0e97e4186db8992ff16b80
+      internalID: 671654519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 288a518846f7e2944bb35ded5f9ad300
+      internalID: -571557153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c29fe9a3f62b3949aada0ca88b157ce
+      internalID: -1437927103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6b7b15d2a4d21e4aa6994d19123d1fb
+      internalID: 1720640485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d1424c5bdd471243af257c2b3bded25
+      internalID: 1516836712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 277af4741df27394697018ab94e475f3
+      internalID: -600978052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa89e6f4f47db02409ff0dc79b1ac429
+      internalID: 1816555388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39c0f6410053ba64296584ad14988c32
+      internalID: 214765828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f6cd8a8b2a648c4789c3125a959f83b
+      internalID: 80082402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1753b2a8d7e7afd41b271020a4dd67a8
+      internalID: -1003845129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5343554b84b4b34abef6540cb68120b
+      internalID: 2129787290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02e940313120beb47b767d400287ce31
+      internalID: 101262976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d97168f4b126b534db8aa39b192f98c3
+      internalID: -2027892854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec162e081390afc489449fd6514ed8df
+      internalID: 539115058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomglass-dart-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfe53e5908287c64b87b3a0c1c03539e
+      internalID: 1534742425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 589e5adc0d3b9204a9e8621ea7ce3269
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      venomglass-dart-00: -2142501582
+      venomglass-dart-01: 671654519
+      venomglass-dart-02: -571557153
+      venomglass-dart-03: -1437927103
+      venomglass-dart-04: 1720640485
+      venomglass-dart-05: 1516836712
+      venomglass-dart-06: -600978052
+      venomglass-dart-07: 1816555388
+      venomglass-dart-08: 214765828
+      venomglass-dart-09: 80082402
+      venomglass-dart-10: -1003845129
+      venomglass-dart-11: 2129787290
+      venomglass-dart-12: 101262976
+      venomglass-dart-13: -2027892854
+      venomglass-dart-14: 539115058
+      venomglass-dart-15: 1534742425
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
