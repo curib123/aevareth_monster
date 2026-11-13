@@ -17,6 +17,7 @@ MonoBehaviour:
     DisplayName: Vital Draught
     Description: Restore 25% maximum HP to a living monster.
     Price: 20
+    PriceCurrency: 0
     Effect: 0
     Percent: 25
     DurationTurns: 0
@@ -27,6 +28,7 @@ MonoBehaviour:
     DisplayName: Empower Tonic
     Description: Increase a companion's offence by 30% for 3 turns in battle.
     Price: 30
+    PriceCurrency: 0
     Effect: 2
     Percent: 30
     DurationTurns: 3
@@ -37,6 +39,7 @@ MonoBehaviour:
     DisplayName: Weakening Vial
     Description: Reduce an enemy's offence by 25% for 3 turns in battle.
     Price: 30
+    PriceCurrency: 0
     Effect: 3
     Percent: 25
     DurationTurns: 3
@@ -48,6 +51,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Land monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -59,6 +63,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Water monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -70,6 +75,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Fire monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -81,6 +87,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Air monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -92,6 +99,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Electric monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -103,6 +111,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Ice monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -114,6 +123,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Light monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -125,6 +135,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Dark monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -136,6 +147,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Poison monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -147,6 +159,7 @@ MonoBehaviour:
     Description: Attempt to capture a wild monster, with a higher chance against
       Psychic monsters.
     Price: 30
+    PriceCurrency: 0
     Effect: 1
     Percent: 1
     DurationTurns: 0
@@ -157,6 +170,7 @@ MonoBehaviour:
     DisplayName: Greater Vital Draught
     Description: Restore 50% maximum HP to a living monster.
     Price: 45
+    PriceCurrency: 0
     Effect: 0
     Percent: 50
     DurationTurns: 0
@@ -167,6 +181,7 @@ MonoBehaviour:
     DisplayName: Empower Elixir
     Description: Increase a companion's offence by 30% for 5 turns in battle.
     Price: 55
+    PriceCurrency: 0
     Effect: 2
     Percent: 30
     DurationTurns: 5
@@ -177,6 +192,7 @@ MonoBehaviour:
     DisplayName: Weakening Flask
     Description: Reduce an enemy's offence by 25% for 5 turns in battle.
     Price: 55
+    PriceCurrency: 0
     Effect: 3
     Percent: 25
     DurationTurns: 5
@@ -187,6 +203,7 @@ MonoBehaviour:
     DisplayName: Revival Potion
     Description: Revive a fainted monster with 100% of its maximum HP.
     Price: 110
+    PriceCurrency: 0
     Effect: 4
     Percent: 100
     DurationTurns: 0
@@ -197,6 +214,7 @@ MonoBehaviour:
     DisplayName: Skill Renewal Elixir
     Description: Fully restore the uses of every skill a living monster knows.
     Price: 60
+    PriceCurrency: 0
     Effect: 5
     Percent: 100
     DurationTurns: 0
@@ -207,6 +225,7 @@ MonoBehaviour:
     DisplayName: Revival Draught
     Description: Revive a fainted monster with 50% of its maximum HP.
     Price: 60
+    PriceCurrency: 0
     Effect: 4
     Percent: 50
     DurationTurns: 0
@@ -217,6 +236,7 @@ MonoBehaviour:
     DisplayName: Skill Renewal Tonic
     Description: Restore half of the uses of every skill a living monster knows.
     Price: 30
+    PriceCurrency: 0
     Effect: 5
     Percent: 50
     DurationTurns: 0
@@ -227,6 +247,7 @@ MonoBehaviour:
     DisplayName: Supreme Vital Draught
     Description: Restore 100% maximum HP to a living monster.
     Price: 90
+    PriceCurrency: 0
     Effect: 0
     Percent: 100
     DurationTurns: 0
@@ -237,6 +258,7 @@ MonoBehaviour:
     DisplayName: Purifying Draught
     Description: Remove Poison, Weaken and Sunder from a companion in battle.
     Price: 25
+    PriceCurrency: 0
     Effect: 6
     Percent: 100
     DurationTurns: 0
@@ -247,6 +269,7 @@ MonoBehaviour:
     DisplayName: Aegis Tonic
     Description: Shield a companion for 30% of its maximum HP for 3 turns in battle.
     Price: 35
+    PriceCurrency: 0
     Effect: 7
     Percent: 30
     DurationTurns: 3
@@ -255,13 +278,14 @@ MonoBehaviour:
     PrismElement: 0
   - Id: aegis-elixir
     DisplayName: Aegis Elixir
-    Description: Shield a companion for 30% of its maximum HP for 5 turns in battle. A rare Crystal offering.
+    Description: Shield a companion for 30% of its maximum HP for 5 turns in battle.
+      A rare Crystal offering.
     Price: 8
     PriceCurrency: 1
     Effect: 7
     Percent: 30
     DurationTurns: 5
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: 0fd0ab3fb8eab5349b79d2f4455c5912, type: 3}
     IsPrism: 0
     PrismElement: 0
   _monsterPrice: 250

@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Aevareth.Editor
 {
     /// <summary>
-    /// Explicit, additive authoring of the seven new consumables (Revival Potion/Draught, Skill Renewal Elixir/Tonic, Supreme Vital
-    /// Draught, Purifying Draught, Aegis Tonic): imports their icons with exactly the
+    /// Explicit, additive authoring of the new consumables (Revival Potion/Draught, Skill Renewal Elixir/Tonic, Supreme Vital
+    /// Draught, Purifying Draught, Aegis Tonic and Aegis Elixir): imports their icons with exactly the
     /// importer settings of the existing item art, then adds the two missing items to the saved commerce catalog. Existing
     /// items, their icons, GUIDs and prices are never changed. Never runs on import, startup or Play Mode entry.
     /// </summary>
@@ -24,7 +24,9 @@ namespace Aevareth.Editor
             (ItemIds.SkillRenewalTonic, ItemArtRoot + "empower-tonic.png"),
             (ItemIds.SupremeVitalDraught, ItemArtRoot + "greater-vital-draught.png"),
             (ItemIds.PurifyingDraught, ItemArtRoot + "weakening-vial.png"),
-            (ItemIds.AegisTonic, ItemArtRoot + "weakening-flask.png")
+            (ItemIds.AegisTonic, ItemArtRoot + "weakening-flask.png"),
+            // The rare Crystal elixir shares the elixir bottle of the Skill Renewal Elixir, in the Aegis Tonic's amber with a shield emblem.
+            (ItemIds.AegisElixir, ItemArtRoot + "skill-renewal-elixir.png")
         };
 
         [MenuItem("Tools/Aevareth/Commerce/Author New Consumable Items")]
@@ -55,7 +57,7 @@ namespace Aevareth.Editor
                 AssetDatabase.SaveAssets();
             }
             finally { UnityEngine.Object.DestroyImmediate(defaults); }
-            Debug.Log("Authored the seven new consumables in the commerce catalog.");
+            Debug.Log("Authored the new consumables and their icons in the commerce catalog.");
         }
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.ConsumableItemAuthoring.AuthorBatch</summary>
@@ -82,7 +84,10 @@ namespace Aevareth.Editor
             target.wrapMode = template.wrapMode;
             target.npotScale = template.npotScale;
             target.spritePixelsPerUnit = template.spritePixelsPerUnit;
-            // Per-platform entries on the existing icons are not overridden (they never take effect), so none are written.
+            // The existing icons carry an Android override (small ASTC icons for the shop and bag). The new icon mirrors it so it costs
+            // the same memory on device; the other platforms keep the default import, as on the existing icons.
+            var android = template.GetPlatformTextureSettings("Android");
+            if (android != null && android.overridden) target.SetPlatformTextureSettings(android);
             target.SaveAndReimport();
         }
     }

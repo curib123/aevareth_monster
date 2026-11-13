@@ -1,0 +1,10 @@
+Use your built-in image generation tool to EDIT the first attached image (reference image 1, the edit target) and save the result as a PNG.
+Keep the exact same ornate tall faceted potion bottle: its silhouette, proportions, gold filigree frame, curved side flourishes, base, camera angle, canvas size (square) and the same empty margin around it.
+Reference image 2 is ONLY a palette and motif reference for a sibling item (an amber-orange tonic with a crescent moon): take its warm amber-orange liquid colors; do NOT copy its bottle shape.
+Change these things only:
+- The green glass, liquid, gems and leaves become glowing amber-orange and molten gold, in the same warm family as reference image 2 (keep the sparkles and bubbles).
+- The star-shaped sun emblem in the middle of the bottle becomes a sturdy golden shield emblem (a heater shield with a ridged gold rim and a bright orange gem in its center) sitting in the same place and at a similar size.
+- The leaf-shaped crystal stopper becomes an amber crystal of the same shape; the small side leaves become amber-orange flame-like leaves. Keep the gold frame gold.
+The finished item should read as a precious protective elixir: a shield, warm and radiant, friendly and fantasy game-icon style, matching the other potion icons.
+Output rules: genuinely transparent background (real alpha channel); no ground, no cast shadow, no glow halo outside the object, no backdrop, no text. Do not create any other files.
+Save the final image as C:\aev-art-work\out\aegis-elixir.png (copy it from wherever the image tool saved it). Reply with only the final path and size.

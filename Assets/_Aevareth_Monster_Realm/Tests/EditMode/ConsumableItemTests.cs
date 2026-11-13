@@ -10,14 +10,14 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>The Revival Potion/Draught, Skill Renewal Elixir/Tonic, Supreme Vital Draught, Purifying Draught and Aegis Tonic.</summary>
+    /// <summary>The Revival Potion/Draught, Skill Renewal Elixir/Tonic, Supreme Vital Draught, Purifying Draught, Aegis Tonic and Aegis Elixir.</summary>
     public sealed class ConsumableItemTests
     {
         private const string ItemArt = "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/";
         private static readonly string[] NewIds =
         {
             ItemIds.RevivalPotion, ItemIds.RevivalDraught, ItemIds.SkillRenewalElixir, ItemIds.SkillRenewalTonic,
-            ItemIds.SupremeVitalDraught, ItemIds.PurifyingDraught, ItemIds.AegisTonic
+            ItemIds.SupremeVitalDraught, ItemIds.PurifyingDraught, ItemIds.AegisTonic, ItemIds.AegisElixir
         };
 
         private MonsterDefinition _lead, _reserve, _enemy;
@@ -84,7 +84,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void DefaultsDefineTheSevenNewItemsAsValidDistinctProducts()
         {
             Assert.That(_catalog.IsValid, Is.True);
-            Assert.That(_catalog.Items.Count, Is.EqualTo(23));
+            Assert.That(_catalog.Items.Count, Is.EqualTo(24), "Ten Prisms and fourteen consumables, including the Crystal-priced Aegis Elixir.");
             foreach (string id in NewIds) Assert.That(Item(id)?.IsValid, Is.True, id);
             Assert.That(Item(ItemIds.RevivalPotion).Effect, Is.EqualTo(ItemEffect.Revive));
             Assert.That(Item(ItemIds.RevivalPotion).Percent, Is.EqualTo(100), "The Revival Potion returns a monster at 100% HP.");
@@ -95,6 +95,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Item(ItemIds.SupremeVitalDraught).Percent, Is.EqualTo(100));
             Assert.That(Item(ItemIds.PurifyingDraught).Effect, Is.EqualTo(ItemEffect.Cleanse));
             Assert.That(Item(ItemIds.AegisTonic).Effect, Is.EqualTo(ItemEffect.Shield));
+            Assert.That(Item(ItemIds.AegisElixir).Effect, Is.EqualTo(ItemEffect.Shield));
+            Assert.That(Item(ItemIds.AegisElixir).DurationTurns, Is.GreaterThan(Item(ItemIds.AegisTonic).DurationTurns), "The Elixir shields for longer.");
         }
 
         [Test] public void StrongerTiersCostMoreThanTheirLesserVersions()
@@ -123,7 +125,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.IsValid, Is.True);
             var icons = new System.Collections.Generic.HashSet<Sprite>();
             foreach (var item in saved.Items.Where(item => !item.IsPrism)) { Assert.That(item.Icon, Is.Not.Null, item.Id); icons.Add(item.Icon); }
-            Assert.That(icons.Count, Is.EqualTo(13), "Every consumable has its own icon.");
+            Assert.That(icons.Count, Is.EqualTo(14), "Every consumable has its own icon.");
             foreach (string id in NewIds)
             {
                 var item = saved.FindItem(id);
