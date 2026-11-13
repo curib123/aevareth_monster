@@ -1,0 +1,399 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3108f8cc3d84ae245918a9ca4be41750, type: 3}
+  m_Name: MonsterEnergyStyles
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterEnergyCatalog
+  Styles:
+  - Id: grass-grove-focus
+    Pattern: 0
+    Primary: {r: 0.3, g: 0.95, b: 0.48, a: 1}
+    Secondary: {r: 1, g: 0.93, b: 0.45, a: 1}
+    Buildup: 0.28
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.9
+    Phase: 0
+    ActivationParticles: 10
+    AmbientRate: 4
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: grass-thornbind
+    Pattern: 1
+    Primary: {r: 0.64, g: 0.34, b: 0.83, a: 1}
+    Secondary: {r: 0.68, g: 0.95, b: 0.24, a: 1}
+    Buildup: 0.2
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.65
+    Phase: 0
+    ActivationParticles: 8
+    AmbientRate: 3
+    ParticleRise: -0.24
+    ParticleStretch: {x: 0.55, y: 1.7}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: grass-root-aegis
+    Pattern: 2
+    Primary: {r: 0.76, g: 0.59, b: 0.23, a: 1}
+    Secondary: {r: 0.53, g: 1, b: 0.63, a: 1}
+    Buildup: 0.32
+    Hold: 0.32
+    Fade: 0.38
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.6
+    Phase: 0
+    ActivationParticles: 12
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: vital-draught
+    Pattern: 0
+    Primary: {r: 0.28105, g: 1, b: 0.65045, a: 1}
+    Secondary: {r: 0.94, g: 1, b: 0.66, a: 1}
+    Buildup: 0.21000001
+    Hold: 0.235
+    Fade: 0.41
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.875
+    Phase: 0
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: empower-tonic
+    Pattern: 6
+    Primary: {r: 1, g: 0.42484, b: 0.12864, a: 1}
+    Secondary: {r: 1, g: 0.86, b: 0.28, a: 1}
+    Buildup: 0.216
+    Hold: 0.242
+    Fade: 0.416
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.89000005
+    Phase: 0.73
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: weakening-vial
+    Pattern: 1
+    Primary: {r: 0.73035, g: 0.32134998, b: 0.8092, a: 1}
+    Secondary: {r: 0.95, g: 0.35, b: 0.58, a: 1}
+    Buildup: 0.21000001
+    Hold: 0.235
+    Fade: 0.41
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.875
+    Phase: 1.46
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: -0.24
+    ParticleStretch: {x: 0.55, y: 1.7}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: greater-vital-draught
+    Pattern: 0
+    Primary: {r: 0.3121, g: 1, b: 0.6509, a: 1}
+    Secondary: {r: 0.94, g: 1, b: 0.66, a: 1}
+    Buildup: 0.24000001
+    Hold: 0.27
+    Fade: 0.44
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.95000005
+    Phase: 2.19
+    ActivationParticles: 11
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: empower-elixir
+    Pattern: 6
+    Primary: {r: 1, g: 0.4828, b: 0.1488, a: 1}
+    Secondary: {r: 1, g: 0.86, b: 0.28, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 2.92
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: weakening-flask
+    Pattern: 1
+    Primary: {r: 0.76140004, g: 0.3254, b: 0.7768, a: 1}
+    Secondary: {r: 0.95, g: 0.35, b: 0.58, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 3.65
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: -0.24
+    ParticleStretch: {x: 0.55, y: 1.7}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: revival-potion
+    Pattern: 5
+    Primary: {r: 1, g: 0.77500004, b: 0.39360002, a: 1}
+    Secondary: {r: 1, g: 0.98, b: 0.82, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 4.38
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: 0.6
+    ParticleStretch: {x: 0.6, y: 2.2}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: skill-renewal-elixir
+    Pattern: 3
+    Primary: {r: 0.39720002, g: 0.652, b: 1, a: 1}
+    Secondary: {r: 0.84, g: 0.57, b: 1, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 5.11
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: revival-draught
+    Pattern: 5
+    Primary: {r: 1, g: 0.7525, b: 0.3468, a: 1}
+    Secondary: {r: 1, g: 0.98, b: 0.82, a: 1}
+    Buildup: 0.24000001
+    Hold: 0.27
+    Fade: 0.44
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.95000005
+    Phase: 5.84
+    ActivationParticles: 11
+    AmbientRate: 3
+    ParticleRise: 0.6
+    ParticleStretch: {x: 0.6, y: 2.2}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: skill-renewal-tonic
+    Pattern: 3
+    Primary: {r: 0.3486, g: 0.661, b: 1, a: 1}
+    Secondary: {r: 0.84, g: 0.57, b: 1, a: 1}
+    Buildup: 0.24000001
+    Hold: 0.27
+    Fade: 0.44
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.95000005
+    Phase: 0.28999996
+    ActivationParticles: 11
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: supreme-vital-draught
+    Pattern: 0
+    Primary: {r: 0.37420002, g: 1, b: 0.6518, a: 1}
+    Secondary: {r: 0.94, g: 1, b: 0.66, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 1.02
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: purifying-draught
+    Pattern: 4
+    Primary: {r: 0.6228, g: 0.9964, b: 0.9074, a: 1}
+    Secondary: {r: 1, g: 0.98, b: 0.85, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 1.75
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: aegis-tonic
+    Pattern: 2
+    Primary: {r: 0.2651, g: 0.7508, b: 1, a: 1}
+    Secondary: {r: 0.88, g: 0.94, b: 1, a: 1}
+    Buildup: 0.216
+    Hold: 0.242
+    Fade: 0.416
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.89000005
+    Phase: 2.48
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: aegis-elixir
+    Pattern: 2
+    Primary: {r: 0.347, g: 0.776, b: 1, a: 1}
+    Secondary: {r: 0.88, g: 0.94, b: 1, a: 1}
+    Buildup: 0.3
+    Hold: 0.34
+    Fade: 0.5
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 1.1
+    Phase: 3.21
+    ActivationParticles: 14
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: status-Shield
+    Pattern: 2
+    Primary: {r: 0.2651, g: 0.7508, b: 1, a: 1}
+    Secondary: {r: 0.88, g: 0.94, b: 1, a: 1}
+    Buildup: 0.216
+    Hold: 0.242
+    Fade: 0.416
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.89000005
+    Phase: 2.48
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: status-Empower
+    Pattern: 6
+    Primary: {r: 1, g: 0.42484, b: 0.12864, a: 1}
+    Secondary: {r: 1, g: 0.86, b: 0.28, a: 1}
+    Buildup: 0.216
+    Hold: 0.242
+    Fade: 0.416
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.89000005
+    Phase: 0.73
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
+  - Id: status-Guard
+    Pattern: 2
+    Primary: {r: 0.2651, g: 0.7508, b: 1, a: 1}
+    Secondary: {r: 0.88, g: 0.94, b: 1, a: 1}
+    Buildup: 0.216
+    Hold: 0.242
+    Fade: 0.416
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.89000005
+    Phase: 2.48
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: status-Focus
+    Pattern: 3
+    Primary: {r: 0.3486, g: 0.661, b: 1, a: 1}
+    Secondary: {r: 0.84, g: 0.57, b: 1, a: 1}
+    Buildup: 0.24000001
+    Hold: 0.27
+    Fade: 0.44
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.95000005
+    Phase: 0.28999996
+    ActivationParticles: 11
+    AmbientRate: 3
+    ParticleRise: 0.3
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 5bdb0efcd63cbb544b8b54b705f5515a, type: 2}
+  - Id: status-Weaken
+    Pattern: 1
+    Primary: {r: 0.73035, g: 0.32134998, b: 0.8092, a: 1}
+    Secondary: {r: 0.95, g: 0.35, b: 0.58, a: 1}
+    Buildup: 0.21000001
+    Hold: 0.235
+    Fade: 0.41
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.875
+    Phase: 1.46
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: -0.24
+    ParticleStretch: {x: 0.55, y: 1.7}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: status-Poison
+    Pattern: 1
+    Primary: {r: 0.73035, g: 0.32134998, b: 0.8092, a: 1}
+    Secondary: {r: 0.95, g: 0.35, b: 0.58, a: 1}
+    Buildup: 0.21000001
+    Hold: 0.235
+    Fade: 0.41
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.875
+    Phase: 1.46
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: -0.24
+    ParticleStretch: {x: 0.55, y: 1.7}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: status-Sunder
+    Pattern: 1
+    Primary: {r: 0.73035, g: 0.32134998, b: 0.8092, a: 1}
+    Secondary: {r: 0.95, g: 0.35, b: 0.58, a: 1}
+    Buildup: 0.21000001
+    Hold: 0.235
+    Fade: 0.41
+    Rim: 0.65
+    Aura: 0.45
+    Speed: 0.875
+    Phase: 1.46
+    ActivationParticles: 9
+    AmbientRate: 3
+    ParticleRise: -0.24
+    ParticleStretch: {x: 0.55, y: 1.7}
+    ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}

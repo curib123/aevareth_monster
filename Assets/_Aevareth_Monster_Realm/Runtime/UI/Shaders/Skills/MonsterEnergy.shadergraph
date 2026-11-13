@@ -1,0 +1,1289 @@
+{
+  "m_SGVersion": 3,
+  "m_Type": "UnityEditor.ShaderGraph.GraphData",
+  "m_ObjectId": "d228c1bb0acd4ec399f474f2d268dabf",
+  "m_Properties": [
+    {
+      "m_Id": "ffaca363822144d68abec13275f6a0ac"
+    },
+    {
+      "m_Id": "125de106e0f94a3487a6ec72d38ce8fb"
+    },
+    {
+      "m_Id": "5e6f5eb3b51c488bbb3c1c8c11509568"
+    },
+    {
+      "m_Id": "dc80eb8bdc2d4babbef421dda83c9a6a"
+    },
+    {
+      "m_Id": "dcd5a5c9ea0043d6a7c37c63386bf4a3"
+    },
+    {
+      "m_Id": "b68faf42dbea4e24a5fc37ee3c418d36"
+    },
+    {
+      "m_Id": "8b71b84818a4477092ba69c0ecc56816"
+    }
+  ],
+  "m_Keywords": [],
+  "m_Dropdowns": [],
+  "m_CategoryData": [],
+  "m_Nodes": [
+    {
+      "m_Id": "2437c384dfcf4078bc8e52d64b24b85b"
+    },
+    {
+      "m_Id": "5f7070eb8178476f97e9c191a1450c7d"
+    },
+    {
+      "m_Id": "752c0892ece04dc6b7b396f1a9d7da24"
+    },
+    {
+      "m_Id": "77af563f0a4d457cb67a3b35c0df011f"
+    },
+    {
+      "m_Id": "e7e5b11e946b41368b9cb2e61846b08e"
+    },
+    {
+      "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+    },
+    {
+      "m_Id": "48eb1f5ab6014290b99786e840aafb1b"
+    },
+    {
+      "m_Id": "ba48d12ad07b450298c71c285424d294"
+    },
+    {
+      "m_Id": "ee9d64b94ed34023b6297e4110da28f9"
+    },
+    {
+      "m_Id": "1b3b5a2c3b0f4916ab299e7a676fa1cd"
+    },
+    {
+      "m_Id": "61ce6cf8880848a7861a9729158a7c24"
+    },
+    {
+      "m_Id": "2126014c382548409549d4c8ec799cea"
+    },
+    {
+      "m_Id": "99ecc2c80fea4ce49d2583b882602850"
+    }
+  ],
+  "m_GroupDatas": [],
+  "m_StickyNoteDatas": [],
+  "m_Edges": [
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "48eb1f5ab6014290b99786e840aafb1b"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 2
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "ba48d12ad07b450298c71c285424d294"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 3
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "ee9d64b94ed34023b6297e4110da28f9"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 4
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "1b3b5a2c3b0f4916ab299e7a676fa1cd"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 5
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "61ce6cf8880848a7861a9729158a7c24"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 6
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "2126014c382548409549d4c8ec799cea"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 7
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "99ecc2c80fea4ce49d2583b882602850"
+        },
+        "m_SlotId": 0
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 0
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 8
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "752c0892ece04dc6b7b396f1a9d7da24"
+        },
+        "m_SlotId": 0
+      }
+    },
+    {
+      "m_OutputSlot": {
+        "m_Node": {
+          "m_Id": "57ea16b6f90d4a5c9b383cf1893c0739"
+        },
+        "m_SlotId": 9
+      },
+      "m_InputSlot": {
+        "m_Node": {
+          "m_Id": "2437c384dfcf4078bc8e52d64b24b85b"
+        },
+        "m_SlotId": 0
+      }
+    }
+  ],
+  "m_VertexContext": {
+    "m_Position": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "m_Blocks": [
+      {
+        "m_Id": "77af563f0a4d457cb67a3b35c0df011f"
+      },
+      {
+        "m_Id": "5f7070eb8178476f97e9c191a1450c7d"
+      },
+      {
+        "m_Id": "e7e5b11e946b41368b9cb2e61846b08e"
+      }
+    ]
+  },
+  "m_FragmentContext": {
+    "m_Position": {
+      "x": 0.0,
+      "y": 200.0
+    },
+    "m_Blocks": [
+      {
+        "m_Id": "752c0892ece04dc6b7b396f1a9d7da24"
+      },
+      {
+        "m_Id": "2437c384dfcf4078bc8e52d64b24b85b"
+      }
+    ]
+  },
+  "m_PreviewData": {
+    "serializedMesh": {
+      "m_SerializedMesh": "{\"mesh\":{\"instanceID\":0}}",
+      "m_Guid": ""
+    },
+    "preventRotation": false
+  },
+  "m_Path": "Aevareth",
+  "m_GraphPrecision": 1,
+  "m_PreviewMode": 2,
+  "m_OutputNode": {
+    "m_Id": ""
+  },
+  "m_SubDatas": [],
+  "m_ActiveTargets": [
+    {
+      "m_Id": "39cfbff5ca6d485499ef8b56f8230b43"
+    }
+  ]
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+  "m_ObjectId": "2437c384dfcf4078bc8e52d64b24b85b",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Name": "SurfaceDescription.Alpha",
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.0,
+      "height": 0.0
+    }
+  },
+  "m_Slots": [
+    {
+      "m_Id": "bbb1c044a33d4918b56879c3b6d3831c"
+    }
+  ],
+  "synonyms": [],
+  "m_Precision": 0,
+  "m_PreviewExpanded": true,
+  "m_DismissedVersion": 0,
+  "m_PreviewMode": 0,
+  "m_CustomColors": {
+    "m_SerializableColors": []
+  },
+  "m_SerializedDescriptor": "SurfaceDescription.Alpha"
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+  "m_ObjectId": "5f7070eb8178476f97e9c191a1450c7d",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Name": "VertexDescription.Normal",
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.0,
+      "height": 0.0
+    }
+  },
+  "m_Slots": [
+    {
+      "m_Id": "dd0b2dfa1c164a359308cbffa5287a1a"
+    }
+  ],
+  "synonyms": [],
+  "m_Precision": 0,
+  "m_PreviewExpanded": true,
+  "m_DismissedVersion": 0,
+  "m_PreviewMode": 0,
+  "m_CustomColors": {
+    "m_SerializableColors": []
+  },
+  "m_SerializedDescriptor": "VertexDescription.Normal"
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+  "m_ObjectId": "752c0892ece04dc6b7b396f1a9d7da24",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Name": "SurfaceDescription.BaseColor",
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.0,
+      "height": 0.0
+    }
+  },
+  "m_Slots": [
+    {
+      "m_Id": "32de0c46b9f047c0b077ff28a2c5393d"
+    }
+  ],
+  "synonyms": [],
+  "m_Precision": 0,
+  "m_PreviewExpanded": true,
+  "m_DismissedVersion": 0,
+  "m_PreviewMode": 0,
+  "m_CustomColors": {
+    "m_SerializableColors": []
+  },
+  "m_SerializedDescriptor": "SurfaceDescription.BaseColor"
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+  "m_ObjectId": "77af563f0a4d457cb67a3b35c0df011f",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Name": "VertexDescription.Position",
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.0,
+      "height": 0.0
+    }
+  },
+  "m_Slots": [
+    {
+      "m_Id": "ca96ed0d05434f75a033bf8bb9820623"
+    }
+  ],
+  "synonyms": [],
+  "m_Precision": 0,
+  "m_PreviewExpanded": true,
+  "m_DismissedVersion": 0,
+  "m_PreviewMode": 0,
+  "m_CustomColors": {
+    "m_SerializableColors": []
+  },
+  "m_SerializedDescriptor": "VertexDescription.Position"
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+  "m_ObjectId": "e7e5b11e946b41368b9cb2e61846b08e",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Name": "VertexDescription.Tangent",
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.0,
+      "height": 0.0
+    }
+  },
+  "m_Slots": [
+    {
+      "m_Id": "4cd62d0215084c0e905b9bc801e5655a"
+    }
+  ],
+  "synonyms": [],
+  "m_Precision": 0,
+  "m_PreviewExpanded": true,
+  "m_DismissedVersion": 0,
+  "m_PreviewMode": 0,
+  "m_CustomColors": {
+    "m_SerializableColors": []
+  },
+  "m_SerializedDescriptor": "VertexDescription.Tangent"
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+  "m_ObjectId": "bbb1c044a33d4918b56879c3b6d3831c",
+  "m_Id": 0,
+  "m_DisplayName": "Alpha",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Alpha",
+  "m_StageCapability": 2,
+  "m_Value": 1.0,
+  "m_DefaultValue": 1.0,
+  "m_Labels": []
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.NormalMaterialSlot",
+  "m_ObjectId": "dd0b2dfa1c164a359308cbffa5287a1a",
+  "m_Id": 0,
+  "m_DisplayName": "Normal",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Normal",
+  "m_StageCapability": 1,
+  "m_Value": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "m_DefaultValue": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "m_Labels": [],
+  "m_Space": 0
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.ColorRGBMaterialSlot",
+  "m_ObjectId": "32de0c46b9f047c0b077ff28a2c5393d",
+  "m_Id": 0,
+  "m_DisplayName": "Base Color",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "BaseColor",
+  "m_StageCapability": 2,
+  "m_Value": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+  },
+  "m_DefaultValue": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+  },
+  "m_Labels": [],
+  "m_ColorMode": 0,
+  "m_DefaultColor": {
+    "r": 0.5,
+    "g": 0.5,
+    "b": 0.5,
+    "a": 1.0
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PositionMaterialSlot",
+  "m_ObjectId": "ca96ed0d05434f75a033bf8bb9820623",
+  "m_Id": 0,
+  "m_DisplayName": "Position",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Position",
+  "m_StageCapability": 1,
+  "m_Value": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "m_DefaultValue": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "m_Labels": [],
+  "m_Space": 0
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.TangentMaterialSlot",
+  "m_ObjectId": "4cd62d0215084c0e905b9bc801e5655a",
+  "m_Id": 0,
+  "m_DisplayName": "Tangent",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Tangent",
+  "m_StageCapability": 1,
+  "m_Value": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "m_DefaultValue": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "m_Labels": [],
+  "m_Space": 0
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalTarget",
+  "m_ObjectId": "39cfbff5ca6d485499ef8b56f8230b43",
+  "m_Datas": [],
+  "m_ActiveSubTarget": {
+    "m_Id": "b827ceb5e93341c39103692f7d98a6d6"
+  },
+  "m_AllowMaterialOverride": false,
+  "m_SurfaceType": 0,
+  "m_ZTestMode": 4,
+  "m_ZWriteControl": 0,
+  "m_AlphaMode": 0,
+  "m_RenderFace": 2,
+  "m_AlphaClip": false,
+  "m_CastShadows": true,
+  "m_ReceiveShadows": true,
+  "m_DisableTint": true,
+  "m_AdditionalMotionVectorMode": 0,
+  "m_AlembicMotionVectors": false,
+  "m_SupportsLODCrossFade": false,
+  "m_CustomEditorGUI": "",
+  "m_SupportVFX": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalSpriteUnlitSubTarget",
+  "m_ObjectId": "b827ceb5e93341c39103692f7d98a6d6"
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Texture2DShaderProperty",
+  "m_ObjectId": "ffaca363822144d68abec13275f6a0ac",
+  "m_Guid": {
+    "m_GuidSerialized": "4747fe67-4822-4c0c-893c-67cf72333a1f"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Sprite Texture",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_Sprite_Texture",
+  "m_OverrideReferenceName": "_MainTex",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": true,
+  "m_customAttributes": [],
+  "m_Value": {
+    "m_SerializedTexture": "",
+    "m_Guid": ""
+  },
+  "isMainTexture": true,
+  "useTilingAndOffset": true,
+  "useTexelSize": true,
+  "m_Modifiable": true,
+  "m_DefaultType": 0
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.CustomFunctionNode",
+  "m_ObjectId": "57ea16b6f90d4a5c9b383cf1893c0739",
+  "m_Name": "Monster Energy / rim and aura",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "04ff1bb24f0243d3b56a77ace4848c01"
+    },
+    {
+      "m_Id": "f466097fd8fe455bb9854ef468d4bd07"
+    },
+    {
+      "m_Id": "f1fac82d5cc04e729f3920f016ec2e3c"
+    },
+    {
+      "m_Id": "68ae9b549fcf4b919cd0dcdcf1477082"
+    },
+    {
+      "m_Id": "a2f695460fcf49fd8cbfffb2a1109310"
+    },
+    {
+      "m_Id": "3dec35cd8b1648718ca6b58a11a7e565"
+    },
+    {
+      "m_Id": "6f18debdeb614241b283006464a16b99"
+    },
+    {
+      "m_Id": "1aeb3420290f43cd8b28845c66d2a0f5"
+    },
+    {
+      "m_Id": "4db30a873db14e0c9b96e3f80745aa4c"
+    },
+    {
+      "m_Id": "9427ea5f015740eba64d8e1690705868"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": 0,
+      "y": 0,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_SourceType": 0,
+  "m_FunctionName": "MonsterEnergy",
+  "m_FunctionSource": "6fe1b66e9592de14a9557d2085f48f8b",
+  "m_FunctionSourceUsePragmas": true
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Texture2DInputMaterialSlot",
+  "m_ObjectId": "04ff1bb24f0243d3b56a77ace4848c01",
+  "m_Id": 0,
+  "m_DisplayName": "Sprite",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Sprite",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.UVMaterialSlot",
+  "m_ObjectId": "f466097fd8fe455bb9854ef468d4bd07",
+  "m_Id": 1,
+  "m_DisplayName": "UV",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "UV",
+  "m_StageCapability": 3,
+  "m_BareResource": false,
+  "m_Channel": 0
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+  "m_ObjectId": "125de106e0f94a3487a6ec72d38ce8fb",
+  "m_Guid": {
+    "m_GuidSerialized": "c38525ad-77f3-442c-84a7-4fcc3824c0e1"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Primary",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_EnergyPrimary",
+  "m_OverrideReferenceName": "_EnergyPrimary",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": false,
+  "m_customAttributes": [],
+  "m_Value": {
+    "x": 1,
+    "y": 1,
+    "z": 1,
+    "w": 1
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "48eb1f5ab6014290b99786e840aafb1b",
+  "m_Name": "Primary",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "3b96e95ef65e48c687a1fd776cafda61"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -350,
+      "y": 100,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "125de106e0f94a3487a6ec72d38ce8fb"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "3b96e95ef65e48c687a1fd776cafda61",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "f1fac82d5cc04e729f3920f016ec2e3c",
+  "m_Id": 2,
+  "m_DisplayName": "Primary",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Primary",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+  "m_ObjectId": "5e6f5eb3b51c488bbb3c1c8c11509568",
+  "m_Guid": {
+    "m_GuidSerialized": "b72d4c9a-6d17-476c-90dd-67884bac386a"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Secondary",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_EnergySecondary",
+  "m_OverrideReferenceName": "_EnergySecondary",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": false,
+  "m_customAttributes": [],
+  "m_Value": {
+    "x": 1,
+    "y": 1,
+    "z": 1,
+    "w": 1
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "ba48d12ad07b450298c71c285424d294",
+  "m_Name": "Secondary",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "5f9f90959f7b43abae7415190835129a"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -350,
+      "y": 210,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "5e6f5eb3b51c488bbb3c1c8c11509568"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "5f9f90959f7b43abae7415190835129a",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "68ae9b549fcf4b919cd0dcdcf1477082",
+  "m_Id": 3,
+  "m_DisplayName": "Secondary",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Secondary",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+  "m_ObjectId": "dc80eb8bdc2d4babbef421dda83c9a6a",
+  "m_Guid": {
+    "m_GuidSerialized": "95162889-85ab-49af-82a4-b2e18bf09547"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Data",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_EnergyData",
+  "m_OverrideReferenceName": "_EnergyData",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": false,
+  "m_customAttributes": [],
+  "m_Value": {
+    "x": 1,
+    "y": 1,
+    "z": 1,
+    "w": 1
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "ee9d64b94ed34023b6297e4110da28f9",
+  "m_Name": "Data",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "bb3d3b810edd4649ad09a771b2297617"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -350,
+      "y": 320,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "dc80eb8bdc2d4babbef421dda83c9a6a"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "bb3d3b810edd4649ad09a771b2297617",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "a2f695460fcf49fd8cbfffb2a1109310",
+  "m_Id": 4,
+  "m_DisplayName": "Data",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Data",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+  "m_ObjectId": "dcd5a5c9ea0043d6a7c37c63386bf4a3",
+  "m_Guid": {
+    "m_GuidSerialized": "c6517809-7ba4-41aa-b59b-2087cd3e68dc"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Motion",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_EnergyMotion",
+  "m_OverrideReferenceName": "_EnergyMotion",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": false,
+  "m_customAttributes": [],
+  "m_Value": {
+    "x": 1,
+    "y": 1,
+    "z": 1,
+    "w": 1
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "1b3b5a2c3b0f4916ab299e7a676fa1cd",
+  "m_Name": "Motion",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "d7a4aceb17fb4a718bb43ad9a4291ec8"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -350,
+      "y": 430,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "dcd5a5c9ea0043d6a7c37c63386bf4a3"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "d7a4aceb17fb4a718bb43ad9a4291ec8",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "3dec35cd8b1648718ca6b58a11a7e565",
+  "m_Id": 5,
+  "m_DisplayName": "Motion",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Motion",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+  "m_ObjectId": "b68faf42dbea4e24a5fc37ee3c418d36",
+  "m_Guid": {
+    "m_GuidSerialized": "2a6759ff-9761-45e0-b31d-d7099e1d4c3a"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Frame",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_EnergyFrame",
+  "m_OverrideReferenceName": "_EnergyFrame",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": false,
+  "m_customAttributes": [],
+  "m_Value": {
+    "x": 1,
+    "y": 1,
+    "z": 1,
+    "w": 1
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "61ce6cf8880848a7861a9729158a7c24",
+  "m_Name": "Frame",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "15b0f4b462d14ac682c0735ee1a94acd"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -350,
+      "y": 540,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "b68faf42dbea4e24a5fc37ee3c418d36"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "15b0f4b462d14ac682c0735ee1a94acd",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+  "m_ObjectId": "6f18debdeb614241b283006464a16b99",
+  "m_Id": 6,
+  "m_DisplayName": "Frame",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Frame",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 1,
+  "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+  "m_ObjectId": "8b71b84818a4477092ba69c0ecc56816",
+  "m_Guid": {
+    "m_GuidSerialized": "7a98d51d-bfd0-413c-9b49-145985bdfd82"
+  },
+  "promotedFromAssetID": "",
+  "promotedFromCategoryName": "",
+  "promotedOrdering": -1,
+  "m_Name": "Mode",
+  "m_DefaultRefNameVersion": 1,
+  "m_RefNameGeneratedByDisplayName": "Sprite Texture",
+  "m_DefaultReferenceName": "_EnergyMode",
+  "m_OverrideReferenceName": "_EnergyMode",
+  "m_GeneratePropertyBlock": true,
+  "m_UseCustomSlotLabel": false,
+  "m_CustomSlotLabel": "",
+  "m_DismissedVersion": 0,
+  "m_Precision": 0,
+  "overrideHLSLDeclaration": false,
+  "hlslDeclarationOverride": 0,
+  "m_Hidden": false,
+  "m_PerRendererData": false,
+  "m_customAttributes": [],
+  "m_Value": 0
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "2126014c382548409549d4c8ec799cea",
+  "m_Name": "Mode",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "8e1ebe314a5f4cc5973862672bff2006"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -350,
+      "y": 650,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "8b71b84818a4477092ba69c0ecc56816"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+  "m_ObjectId": "8e1ebe314a5f4cc5973862672bff2006",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+  "m_ObjectId": "1aeb3420290f43cd8b28845c66d2a0f5",
+  "m_Id": 7,
+  "m_DisplayName": "Mode",
+  "m_SlotType": 0,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Mode",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+  "m_ObjectId": "99ecc2c80fea4ce49d2583b882602850",
+  "m_Name": "Sprite Texture",
+  "m_Group": {
+    "m_Id": ""
+  },
+  "m_Slots": [
+    {
+      "m_Id": "4c36fa6585b84117bae1e5102648b14c"
+    }
+  ],
+  "m_Precision": 1,
+  "m_PreviewExpanded": true,
+  "m_DrawState": {
+    "m_Expanded": true,
+    "m_Position": {
+      "serializedVersion": "2",
+      "x": -600,
+      "y": -100,
+      "width": 220,
+      "height": 160
+    }
+  },
+  "m_Property": {
+    "m_Id": "ffaca363822144d68abec13275f6a0ac"
+  }
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
+  "m_ObjectId": "4c36fa6585b84117bae1e5102648b14c",
+  "m_Id": 0,
+  "m_DisplayName": "Out",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Out",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+  "m_ObjectId": "4db30a873db14e0c9b96e3f80745aa4c",
+  "m_Id": 8,
+  "m_DisplayName": "Color",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Color",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
+
+{
+  "m_SGVersion": 0,
+  "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+  "m_ObjectId": "9427ea5f015740eba64d8e1690705868",
+  "m_Id": 9,
+  "m_DisplayName": "Alpha",
+  "m_SlotType": 1,
+  "m_Hidden": false,
+  "m_ShaderOutputName": "Alpha",
+  "m_StageCapability": 3,
+  "m_BareResource": false
+}
