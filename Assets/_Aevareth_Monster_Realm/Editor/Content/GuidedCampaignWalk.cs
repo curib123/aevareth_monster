@@ -53,6 +53,7 @@ namespace Aevareth.Editor
             public MapDefinition[] Maps;
             public MonsterDefinition[] Monsters;
             public int Reloads;
+            public string CheckpointPath;
         }
 
         public static List<Stop> Walk(string preferredRoute) => Play(preferredRoute, null).Stops;
@@ -62,9 +63,15 @@ namespace Aevareth.Editor
         /// path every committed stop is reloaded from disk (and an interrupted walk is resumed) before the journey carries on from the
         /// reloaded save. Throws if the journey stalls, loops or ends before the Falling Star is restored.
         /// </summary>
-        public static Journey Play(string preferredRoute, string checkpointPath)
+        public static Journey Play(string preferredRoute, string checkpointPath) => Play(preferredRoute, checkpointPath, null);
+
+        /// <summary>
+        /// The same journey, reporting each committed state to <paramref name="observe"/> (session, map, the stop's node, "start" for the
+        /// first stop of a world and "after" once the stop's event is saved). The observer must not change progress that the walk still needs.
+        /// </summary>
+        public static Journey Play(string preferredRoute, string checkpointPath, Action<WorldSession, MapDefinition, MapNodeDefinition, string> observe)
         {
-            var journey = new Journey { Catalog = RealmAdventureCatalog.Load() };
+            var journey = new Journey { Catalog = RealmAdventureCatalog.Load(), CheckpointPath = checkpointPath };
             var commerce = CommerceCatalog.Load();
             var catalog = journey.Catalog;
             var maps = journey.Maps = RealmAdventureContent.WorldIds.Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset")).ToArray();
@@ -75,6 +82,7 @@ namespace Aevareth.Editor
             if (!world.TryInitializeAdventure(catalog, commerce, Starter, monsters)) throw new InvalidOperationException(world.LastError);
             world.SelectMap(maps[0]);
             var visits = new Dictionary<string, int>();
+            string lastMap = null;
             for (int step = 0; step < 1500 && !PostgameRules.MainAdventureComplete(world.Progress); step++)
             {
                 var map = maps.Single(m => m.Id == world.Progress.CurrentMapId);
@@ -85,6 +93,7 @@ namespace Aevareth.Editor
                 visits.TryGetValue(loopKey, out int seen);
                 if ((visits[loopKey] = seen + 1) >= 3) throw new InvalidOperationException("The guided journey is looping at " + loopKey + ": " + world.GetQuestObjective());
                 var from = world.GetCurrentNode(map);
+                if (observe != null && lastMap != map.Id) { observe(world, map, next, "start"); lastMap = map.Id; }
                 var activity = world.GetAdventureActivity(map, next);
                 stops.Add(new Stop
                 {
@@ -114,6 +123,7 @@ namespace Aevareth.Editor
                 else Dispatch(world, catalog, monsters, map, next, preferredRoute);
                 stops[stops.Count - 1].Event = world.Progress.StoryFlags.Count + world.Progress.CompletedNodes.Count > before;
                 if (checkpointPath != null) world = Reload(world, checkpointPath, catalog, commerce, monsters, maps, journey);
+                if (observe != null && stops[stops.Count - 1].Event) observe(world, map, next, "after");
             }
             if (!PostgameRules.MainAdventureComplete(world.Progress))
                 throw new InvalidOperationException("The guided journey ended before the Falling Star was restored: " + world.GetQuestObjective());

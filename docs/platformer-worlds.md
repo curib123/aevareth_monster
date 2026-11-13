@@ -333,3 +333,9 @@ Each course now also holds a `Falling Star Story` container beside the existing 
 Verdant Reach (dark vines) and Frostveil Expanse (ice wall) is a real collider, taller than the route planner's platform limit. Story
 points no longer move the player: a place that story state keeps closed is inert and silent. See
 [falling-star-story.md](falling-star-story.md).
+
+## Exploration audit (2026-11-13)
+
+A passage stays drawn after it is used, a fought creature never stays standing, plain waypoints and finished conversations save
+quietly (no notice dialogue), a Guardian speaks its authored words before the battle prompt, and a solid story barrier lets a player
+on its far side walk back through. See [exploration-audit.md](exploration-audit.md).

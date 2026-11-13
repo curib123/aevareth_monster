@@ -245,15 +245,25 @@ namespace Aevareth.UI
             var activity = _session.GetAdventureActivity(_currentMap, node);
             bool camp = activity?.Kind == AdventureKind.Camp;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
+            // A passage is a standing place, like a chest or a camp: it stays drawn after it was used, because walking into it still
+            // opens the way on and the guide keeps leading the player to it.
+            bool passage = node.Trigger == NodeTrigger.Portal;
             bool available = _session.Progress.HasCompleted(worldId, node.Id) || _session.IsUnlocked(_currentMap, node);
             bool unfinished = ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node);
-            visible = available && (treasure || camp || (node.Trigger == NodeTrigger.Wild
+            visible = available && (treasure || camp || passage || (node.Trigger == NodeTrigger.Wild
                 ? _session.HasNodeEvent(_currentMap, node)
                 : unfinished));
             triggerNeeded = camp || node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Portal ||
                 !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
             return true;
         }
+
+        /// <summary>
+        /// True when the location is a wild creature's habitat. A creature that was fought is gone until its habitat is revisited, so
+        /// the presentation never keeps one standing after a story step the way it keeps a friendly character.
+        /// </summary>
+        public bool IsPlatformerCreatureLocation(string worldId, string locationId) =>
+            _currentMap != null && _currentMap.Id == worldId && FindNode(locationId)?.Trigger == NodeTrigger.Wild;
 
         public bool TryGetPlatformerLocation(out string worldId, out string locationId)
         {

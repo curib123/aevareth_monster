@@ -8139,6 +8139,7 @@ MonoBehaviour:
   _burst: {fileID: 1850208575}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &274831133
 GameObject:
   m_ObjectHideFlags: 0
@@ -25892,7 +25893,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -31274,7 +31275,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -36947,6 +36948,7 @@ MonoBehaviour:
   _burst: {fileID: 1380619145}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &1070238571
 GameObject:
   m_ObjectHideFlags: 0
@@ -38362,7 +38364,7 @@ MonoBehaviour:
     LocationId: wild-meadow
     AlternativeLocationId: 
     Identity: 
-    StaysAfterStepId: verdant-reach-star-3
+    StaysAfterStepId: 
   - Visual: {fileID: 1950403816}
     Trigger: {fileID: 1950403815}
     WorldId: verdant-reach
@@ -42648,7 +42650,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -47307,6 +47309,7 @@ MonoBehaviour:
   _burst: {fileID: 973003496}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &1469658924
 GameObject:
   m_ObjectHideFlags: 0
@@ -49597,6 +49600,7 @@ MonoBehaviour:
   _burst: {fileID: 934835332}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &1612469306
 GameObject:
   m_ObjectHideFlags: 0
@@ -55433,7 +55437,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -60291,6 +60295,10 @@ PrefabInstance:
       propertyPath: _chest
       value: 
       objectReference: {fileID: 574426174}
+    - target: {fileID: 6640599316622845382, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6855078745214436734, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _legendaryReveal
       value: 
@@ -60391,7 +60399,10 @@ PrefabInstance:
       propertyPath: _marker
       value: 
       objectReference: {fileID: 1623086357}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4229502563455593554, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+    - {fileID: 5034642886887409647, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+    - {fileID: 3177009558141402021, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8052187674323552288, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}

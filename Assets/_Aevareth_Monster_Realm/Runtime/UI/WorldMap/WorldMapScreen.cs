@@ -537,9 +537,8 @@ namespace Aevareth.UI
                         break;
                     case NodeVisitResult.Empty:
                         RefreshPresentation();
-                        if (node.Trigger != NodeTrigger.Treasure || !string.IsNullOrEmpty(_session.LastError))
-                            ShowFeedback(!string.IsNullOrEmpty(_session.LastError)
-                                ? _session.LastError : node.Title + " explored. Your progress is saved.");
+                        // A plain waypoint saves quietly and walking goes on. Only a real problem is worth a notice.
+                        if (!string.IsNullOrEmpty(_session.LastError)) ShowFeedback(_session.LastError);
                         break;
                     case NodeVisitResult.Dialogue:
                         AevarethUiRuntime.PlayCue("sfx_world_npc_dialogue_open");
@@ -578,12 +577,11 @@ namespace Aevareth.UI
                 _storyDialogue.ShowError(_session.LastError);
                 return false;
             }
-            string title = _pendingNode.Title;
             AevarethUiRuntime.PlayCue("sfx_world_dialogue_advance");
             CloseModal();
             RefreshPresentation();
             RestoreMapFocus();
-            ShowFeedback(title + " completed. Your progress is saved.");
+            // The conversation ending is its own feedback; no second "saved" notice follows it.
             return true;
         }
 
@@ -741,13 +739,39 @@ namespace Aevareth.UI
             if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
             if (_storyDialogue.IsOpen) return;
             _battleRecoveryRequired = false;
-            _storyDialogue.Open(new[] { new DialogueLine {
+            var card = new DialogueLine {
                 Speaker = boss ? encounter.Node.Title : "A trainer awaits",
                 Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
                 Text = encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
-                    (boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() } },
-                () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
+                    (boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() };
+            // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
+            var conversation = new List<DialogueLine>();
+            if (boss) conversation.AddRange(GuardianWords(encounter));
+            conversation.Add(card);
+            string guardianPlayer = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
+            if (string.IsNullOrWhiteSpace(guardianPlayer)) guardianPlayer = "Traveler";
+            _storyDialogue.Open(conversation.ToArray(), () => FinishEncounterDialogue(encounter), guardianPlayer,
+                cancelled: () => CancelEncounterDialogue(encounter));
             _session.RecordEncounterSeen();
+        }
+
+        /// <summary>
+        /// The Guardian's own authored words for the story step that is active at its place (a plea for help, a warning). They are shown
+        /// with the Guardian's own picture unless the conversation names a portrait, and only while that step is unfinished, so a repeat
+        /// fight for the Guardian's reward goes straight to the battle prompt.
+        /// </summary>
+        private DialogueLine[] GuardianWords(EncounterContext encounter)
+        {
+            var node = encounter.Node;
+            if (string.IsNullOrWhiteSpace(node.Dialogue) || string.IsNullOrWhiteSpace(node.Speaker) ||
+                _session.GetAdventureActivity(encounter.Map, node) == null) return Array.Empty<DialogueLine>();
+            var front = encounter.Enemy.GetFrontForLevel(encounter.Level);
+            var authored = _storyDialogue.Resolve("node/" + encounter.Map.Id + "/" + node.Id + "/base", node.Speaker, node.Portrait, node.Dialogue);
+            var words = new DialogueLine[authored.Length];
+            for (int i = 0; i < authored.Length; i++)
+                words[i] = new DialogueLine { Speaker = authored[i].Speaker, Expression = authored[i].Expression, Text = authored[i].Text,
+                    Portrait = authored[i].Portrait != null ? authored[i].Portrait : front };
+            return words;
         }
 
         private bool FinishEncounterDialogue(EncounterContext encounter)
