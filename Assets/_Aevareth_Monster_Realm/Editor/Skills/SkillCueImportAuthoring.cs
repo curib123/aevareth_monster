@@ -31,6 +31,7 @@ namespace Aevareth.Editor
                 var prefab = catalog.Find(skill.Id) ?? throw new InvalidOperationException("No presentation for " + skill.Id);
                 for (int phase = 0; phase < 4; phase++) clips.Add(prefab.Cue(phase));
                 clips.Add(prefab.RecoveryCue);
+                if (prefab.ComboImpactCue != null) clips.Add(prefab.ComboImpactCue);
                 foreach (var art in prefab.GetComponentsInChildren<SkillPersistentArtwork>(true))
                 {
                     clips.Add(art.HitCue);

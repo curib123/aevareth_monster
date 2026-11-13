@@ -1176,6 +1176,92 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "poison-venom-rupture",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venom-rupture-charge.wav",
+     "beats": [
+      {
+       "name": "toxin spine locks 1",
+       "normalized": 0.03,
+       "seconds": 0.072
+      },
+      {
+       "name": "toxin spine locks 4",
+       "normalized": 0.2025,
+       "seconds": 0.486
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venom-rupture-release.wav",
+     "beats": [
+      {
+       "name": "venom shoulder launch",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venom-rupture-impact.wav",
+     "beats": [
+      {
+       "name": "spine puncture and rupture",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "liquid and spine scatter",
+       "normalized": 0.68,
+       "seconds": 0.353
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venom-rupture-block.wav",
+     "beats": [
+      {
+       "name": "shield catches the spines",
+       "normalized": 0.56,
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venom-rupture-recovery.wav",
+     "beats": [
+      {
+       "name": "spent spines dissolve",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "combo-impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venom-rupture-combo-impact.wav",
+     "beats": [
+      {
+       "name": "spine puncture and rupture",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "liquid and spine scatter",
+       "normalized": 0.68,
+       "seconds": 0.353
+      }
+     ]
+    }
+   ]
   }
  ]
 }

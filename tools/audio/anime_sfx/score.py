@@ -1,4 +1,4 @@
-"""Score a skill's five cast cues (and persistent-status cues) against its saved animation.
+"""Score a skill's five cast cues, optional combo impact and status cues against its saved animation.
 
 How a cast plays (Runtime/UI/Skills/BattleCinematicPlayer.cs):
 
@@ -8,6 +8,7 @@ How a cast plays (Runtime/UI/Skills/BattleCinematicPlayer.cs):
   presentation clock then holds for ImpactHoldSeconds (0.065 s; 0.10 s on a critical
   hit, none with reduced motion or for support skills), so every later visual beat
   happens that much later in real time;
+* an optional combo-impact replaces impact on the same voice and clock;
 * recovery starts at the recovery marker (voice 0, replacing the faded charge);
 * when the cast ends every voice is stopped.
 
@@ -29,6 +30,7 @@ from .dsp import SR
 from .unity_yaml import REPO, ROOT, SkillTimeline
 
 PHASES = ('charge', 'release', 'impact', 'block', 'recovery')
+OPTIONAL = ('combo-impact',)
 STATUS = ('status-hit', 'status-exit')
 IMPACT_HOLD = 0.065          # BattleCinematicPlayer.ImpactHoldSeconds
 CRITICAL_HOLD = 0.10         # BattleCinematicPlayer.CriticalImpactHoldSeconds
@@ -41,7 +43,8 @@ CEILING = 10 ** (CEILING_DB / 20)
 # in the game (impact loudest, release and block lower, charge and recovery quieter), so
 # comparable skills land at comparable loudness. Cue.trim scales a hit to its visible size.
 TARGETS = {'charge': (0.4, -21.5), 'release': (0.25, -17.5), 'impact': (0.15, -14.5), 'block': (0.15, -18.0),
-           'recovery': (0.4, -20.5), 'status-hit': (0.15, -19.0), 'status-exit': (0.4, -22.5)}
+           'recovery': (0.4, -20.5), 'status-hit': (0.15, -19.0), 'status-exit': (0.4, -22.5),
+           'combo-impact': (0.15, -14.5)}
 
 
 def _guid_paths():
@@ -72,10 +75,12 @@ class SkillScore:
         paths = _guid_paths()
         guids = list(tl.cue_guids) + [tl.recovery_guid]
         self.paths = {phase: paths.get(guid) for phase, guid in zip(PHASES, guids)}
+        if tl.combo_impact_guid:
+            self.paths['combo-impact'] = paths.get(tl.combo_impact_guid)
         for phase, guid in zip(STATUS, self._status_guids()):
             if guid:
                 self.paths[phase] = paths.get(guid)
-        missing = [p for p in PHASES if not self.paths.get(p)]
+        missing = [p for p, path in self.paths.items() if not path]
         if missing:
             raise RuntimeError(skill_id + ' has no saved clip for ' + ', '.join(missing))
 
@@ -94,7 +99,7 @@ class SkillScore:
     # --- clock -----------------------------------------------------------
     def trigger(self, phase):
         tl = self.tl
-        return {'charge': 0.0, 'release': tl.release, 'impact': tl.contact, 'block': tl.contact,
+        return {'charge': 0.0, 'release': tl.release, 'impact': tl.contact, 'combo-impact': tl.contact, 'block': tl.contact,
                 'recovery': tl.recovery}[phase]
 
     def window(self, phase):
@@ -105,7 +110,7 @@ class SkillScore:
             return tl.release * d
         if phase == 'release':
             return (tl.contact - tl.release) * d
-        if phase in ('impact', 'block'):
+        if phase in ('impact', 'combo-impact', 'block'):
             return (1 - tl.contact) * d
         if phase == 'recovery':
             return (1 - tl.recovery) * d
@@ -115,7 +120,7 @@ class SkillScore:
         """Real seconds from `phase`'s trigger to the frame at `normalized` cast time."""
         start = self.trigger(phase)
         seconds = (normalized - start) * self.tl.duration
-        if phase in ('impact', 'block') and normalized > start + 1e-6:
+        if phase in ('impact', 'combo-impact', 'block') and normalized > start + 1e-6:
             seconds += self.hold
         return seconds
 
@@ -124,7 +129,7 @@ class SkillScore:
         if phase in STATUS:
             return -1.0          # Status cues follow combat events, not the cast clock.
         start = self.trigger(phase)
-        if phase in ('impact', 'block') and seconds > 1e-6:
+        if phase in ('impact', 'combo-impact', 'block') and seconds > 1e-6:
             seconds = max(0.0, seconds - self.hold)
         return start + seconds / self.tl.duration
 
@@ -143,10 +148,10 @@ class SkillScore:
                   'markers': {'preparation': self.tl.preparation, 'release': self.tl.release,
                               'contact': self.tl.contact, 'recovery': self.tl.recovery},
                   'hold': self.hold, 'cues': {}}
-        for phase in PHASES + STATUS:
+        for phase in PHASES + OPTIONAL + STATUS:
             cue = self.cues.get(phase)
             if cue is None:
-                if phase in PHASES or self.has_status:
+                if phase in self.paths or phase in STATUS and self.has_status:
                     raise RuntimeError(self.skill_id + ' did not score ' + phase)
                 continue
             data = cue.master()

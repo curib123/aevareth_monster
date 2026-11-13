@@ -30,7 +30,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(skill.EnergyCost, Is.Zero);
             Assert.That(skill.Status, Is.EqualTo(StatusKind.None), "The three strikes are visual; one hit resolves.");
             Assert.That(skill.Behavior, Is.EqualTo(SkillBehavior.Shatter), "Its five uses buy a distinct role: breaking shields.");
-            foreach (var other in BattleSkills.All.Where(s => s.Id != skill.Id && s.Kind == SkillKind.Direct))
+            // Venom Rupture keeps the twelve uses of the prototype it was promoted from (see VenomRuptureTests).
+            foreach (var other in BattleSkills.All.Where(s => s.Id != skill.Id && s.Id != VenomRuptureAuthoring.Id && s.Kind == SkillKind.Direct))
                 Assert.That(other.MaxUses, Is.EqualTo(15), other.Id + " keeps the standard direct cap.");
         }
 

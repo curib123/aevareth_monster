@@ -14,6 +14,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator OrbitfallBreakerInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("psychic-orbitfall-breaker", 5, true);
         [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 25, false);
         [UnityTest] public IEnumerator VenomglassDartInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venomglass-dart", 10, false);
+        [UnityTest] public IEnumerator VenomRuptureInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venom-rupture", 12, true, level: 70);
 
         // The monster's idle breathing moves its scale by about one percent; anything more is a leftover cast offset.
         private static void AssertIdlePose(RectTransform caster, Vector3 scale, Quaternion rotation)
@@ -27,9 +28,9 @@ namespace Aevareth.Tests.PlayMode
         /// hit (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
         /// position, scale, rotation and opacity are exactly restored afterwards.
         /// </summary>
-        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false)
+        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 60)
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", id, 60);
+            yield return OpenAuthoredSkillBattle("bramblekin", id, level);
             var screen = CurrentBattleScreen(); var battle = screen.State;
             int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);
             Assert.That(battle.Skills[slot].MaxUses, Is.EqualTo(maximumUses));

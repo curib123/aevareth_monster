@@ -53,7 +53,9 @@ namespace Aevareth.Tests.EditMode
         {
             var wave = _catalog.Where(p => p.Record.wave == 1).ToArray();
             Assert.That(wave.Select(p => p.Record.element), Is.EquivalentTo(ElementNames));
-            Assert.That(wave.All(p => p.Readiness == SkillReadiness.ReadyForVisualProduction), Is.True);
+            // A promoted record keeps its id and lab milestone and is marked Tested; see VenomRuptureTests.
+            var promoted = new[] { "proto-poison-venom-rupture" };
+            Assert.That(wave.All(p => p.Readiness == (promoted.Contains(p.Record.id) ? SkillReadiness.Tested : SkillReadiness.ReadyForVisualProduction)), Is.True);
             Assert.That(_catalog.Where(p => p.Record.wave != 1).All(p => p.Readiness == SkillReadiness.LogicOnly), Is.True,
                 "Later definitions stay logic-only until their own mechanics are reviewed and visuals planned.");
             var tested = typeof(ModularCombatEffectTests).GetMethods().SelectMany(m => m.GetCustomAttributes(typeof(TestAttribute), false).Length > 0 ? new[] { m } : Array.Empty<MethodInfo>()).Count();

@@ -31,6 +31,7 @@ MonoBehaviour:
   - psychic-orbitfall-breaker
   - dark-nightraven-volley
   - poison-venomglass-dart
+  - poison-venom-rupture
   Front: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
   Back: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
   EvolutionFront:

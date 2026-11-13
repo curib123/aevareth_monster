@@ -202,6 +202,8 @@ class SkillTimeline:
         self.cue_guids = [ref.get('guid') if isinstance(ref, dict) else None for ref in presentation.get('_cues') or []]
         recovery = presentation.get('_recoveryCue') or {}
         self.recovery_guid = recovery.get('guid') if isinstance(recovery, dict) else None
+        combo = presentation.get('_comboImpactCue') or {}
+        self.combo_impact_guid = combo.get('guid') if isinstance(combo, dict) else None
         sequences = [body for _, _, body in docs.values() if isinstance(body, dict) and 'CasterAnimatesAfterContact' in body]
         self.sequence = sequences[0] if sequences else {}
         seq = self.sequence

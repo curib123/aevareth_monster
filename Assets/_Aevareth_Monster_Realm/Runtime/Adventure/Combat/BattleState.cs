@@ -457,6 +457,17 @@ namespace Aevareth.Adventure
 
         private static int Damage(Fighter caster, Fighter target, BattleSkill skill, bool critical, int powerOverride = -1, int extraPiercePercent = 0)
         {
+            if (powerOverride < 0 && skill?.Effects != null)
+            {
+                long totalPower = EffectPower(target, skill, out _, out _), totalDamage = 0;
+                int hits = skill.Effects.Hits;
+                for (int hit = 0; hit < hits; hit++)
+                {
+                    int share = (int)Math.Min(int.MaxValue, totalPower / hits + (hit == 0 ? totalPower % hits : 0));
+                    totalDamage += Damage(caster, target, skill, critical, share, skill.Effects.PiercePercent);
+                }
+                return Saturate(totalDamage);
+            }
             int power = powerOverride >= 0 ? powerOverride : skill != null ? Math.Max(0, skill.PowerPercent) : 100;
             int effectiveness = skill != null ? caster.Rules.Effectiveness(skill.Element, target.Element) : 100;
             long raw = (long)Offence(caster) * power;

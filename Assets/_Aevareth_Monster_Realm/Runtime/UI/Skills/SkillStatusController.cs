@@ -301,7 +301,13 @@ namespace Aevareth.UI
         /// <summary>Reveal only this confirmed activation at its marker; other effects await their own presentation.</summary>
         public void PresentActivation(BattleState battle,BattleSkill skill,bool enemyCaster)
         {
-            if(battle==null || !SkillStatusPresentation.Supports(skill) || _battle!=battle)return;
+            if(battle==null || skill==null || _battle!=battle)return;
+            if (!SkillStatusPresentation.Supports(skill))
+            {
+                if (skill.Effects?.ConsumesPoison == true)
+                    SynchronizeFighter(battle, !enemyCaster, enemyCaster ? _player : _enemy, (int)StatusKind.Poison, !enemyCaster);
+                return;
+            }
             ObserveCast(skill,enemyCaster,battle,!enemyCaster);
             bool receiver=skill.Kind==SkillKind.Debuff?!enemyCaster:enemyCaster;
             // An effect that is still active after this cast (the cast was blocked) stops any replacement fade.

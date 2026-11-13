@@ -717,3 +717,70 @@ world-corner stillness checks, `FirstCastPreloadsOnlyItsOwnImportedCuesBeforeThe
 and `SkillParticleImpactTests.EightParticleImpactsStayOnTheBattleClockAndClearOnPoolDisable`
 (which still references retired `grass-vine-lash`). Those test files were not
 modified by this skill addition.
+
+## Venom Rupture (Poison, Direct), 2026-11-14
+
+`poison-venom-rupture` is the fourteenth production skill and the first promoted from the
+prototype lab (`proto-poison-venom-rupture`, kept and marked `Tested`; its lab milestone of
+level 30 is unchanged). It is a Direct Poison finisher: 130% offence, twelve uses, one
+gameplay hit. It consumes up to three Poison charges for +12% power each and adds +30%
+power when the target is at or below 35% HP; combined bonuses are capped at +60%. Consumed
+Poison ends at the contact marker and never produces an extra tick. A shield that absorbs
+the lunge blocks the hit and the combo cue, but the charges are still spent, exactly as in
+the lab. The card preview and opponent planning use the same non-mutating power calculation
+as the resolver (`BattleState.EffectPower`), so the previewed damage equals the confirmed
+non-critical hit. Combat rules and save formats are unchanged. It is appended to the shared
+pool on all 80 monster definitions at level 65, after Venomglass Dart; no existing unlock
+or starter moves.
+
+The real monster stays visible: it crouches while violet toxin spines gather, shoulder-rushes
+along its authored depth to the target's visible body, and returns smoothly to its exact
+anchor, scale, rotation and opacity by 0.96. Cast duration is 2.4 seconds; normalized
+preparation, release, contact and recovery markers are 0.08, 0.26, 0.56 and 0.82. The
+camera zooms at most 1.045 with a short bounded shake at contact. One target reaction plays
+at contact and toxic spine fragments scatter from the contact point; reduced motion and
+reduced flash restore every pose. The original 16-frame atlas is gathering spines (0-3),
+shoulder rush (4-7), puncture and rupture (8-9), venom spray (10-11) and spent spines
+dissolving (12-15).
+
+Sound has the five existing phases plus an optional sixth cue, the combo impact. At contact
+the cinematic player plays it instead of the normal impact only when the confirmed result
+reports Poison consumption and the hit was not blocked. It uses the existing impact voice,
+mixer level, window and preloading, so no AudioSource is added. See `docs/anime-skill-sfx.md`.
+
+`BattleState.PublishTransaction` now also carries the modular-effect results (`LastPlayerHits`,
+`LastEnemyHits`, `LastPlayerCombo`, `LastEnemyCombo`, reflect, burn and disrupt amounts) from
+the transactional copy into the live battle. Before this, only direct resolver calls saw them,
+so a promoted effect skill's combo could never reach the screen. The regression fails without
+the fix and passes with it.
+
+`Tools/Aevareth/Skills/Author Venom Rupture Presentation` (`VenomRuptureAuthoring.Author`) is
+a narrow explicit operation requiring a closed batch Editor and `AEVARETH_TEST_SESSION`. It
+creates the prefab only when absent, imports and registers the new assets, and appends the ID
+to each monster once. Artwork sources and prompts are retained under
+`tools/artwork/sources/venom-rupture`; `tools/artwork/venom-rupture.py` prepares the atlas and
+rune, and `tools/audio/venom-rupture.py` composes the six original cues against the saved
+prefab.
+
+Validation, in closed scoped Unity 6000.5.6f1 batch sessions with `--burst-disable-compilation`:
+
+- EditMode: 1,083 tests across every class that reads the skill catalog, learnsets, presentations,
+  prototypes or sound fixtures. The non-passing set is the same 183 tests (176 failed, 7 inconclusive)
+  that fail on clean HEAD (compared by name; the existing Water `BattleSkillTests` and `HybridSkillContractTests`
+  cases are among them), with no new failure; the 19 new tests pass. Two existing fixtures were
+  updated deliberately: the standard Direct use cap now excepts Venom Rupture's twelve uses, and
+  the wave-one readiness check accepts the one promoted record.
+- Graphics PlayMode, 52 selected tests: all five new Venom Rupture tests pass (interruption then
+  one hit at contact, reduced motion and flash, live casts from both sides, plain Rupture with the
+  normal cue, and Venomglass Dart then Rupture with the combo cue and Poison ended at contact), as
+  do the neighbouring skills' live tests, `SkillComboSfxPlaybackTests` and `SkillSfxPlaybackTests`.
+  The seven failures (`AuthoredSkillCinematicTests` x3, `BattleCinematicPlayerTests` x3,
+  `SkillParticleImpactTests` x1) fail identically on clean HEAD.
+- 15 offline audio tests pass and the six cues re-render byte-for-byte. Re-running the explicit
+  authoring operation adds zero progressions and leaves 171 checked saved files byte-identical;
+  each of the 80 monster changes is one appended ID and no scene or existing prefab changed.
+- Four cast phases per side were captured at 360x640 and inspected.
+
+Not verified: Android packaging, physical-device performance and speaker playback, subjective
+audio audition, and the full PlayMode suite. These are native camera renders and signal checks,
+not device evidence.

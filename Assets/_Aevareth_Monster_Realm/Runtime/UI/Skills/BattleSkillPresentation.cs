@@ -23,6 +23,7 @@ namespace Aevareth.UI
         [SerializeField] private Sprite _artwork;
         [SerializeField] private AudioClip[] _cues = new AudioClip[4];
         [SerializeField] private AudioClip _recoveryCue;
+        [SerializeField] private AudioClip _comboImpactCue;
         [SerializeField] private SkillVfxLayer _nativeVfx;
         [SerializeField] private SkillCinematicCutIn _cinematicCutIn;
         [SerializeField] private Image _impactFrameImage;
@@ -54,6 +55,8 @@ namespace Aevareth.UI
         public void ConfigureNative(SkillVfxLayer layer) => _nativeVfx=layer;
         public void BeginCast(int serial,bool critical) { _cinematicCritical = critical; if(_nativeVfx!=null)_nativeVfx.Begin(serial,critical); }
         public AudioClip RecoveryCue => _recoveryCue;
+        public AudioClip ComboImpactCue => _comboImpactCue;
+        public void ConfigureComboImpactCue(AudioClip clip) => _comboImpactCue = clip;
 
         [SerializeField] private SkillBehavior _behavior;
         [SerializeField] private ArenaAnticipationGraphic _anticipation;

@@ -6,7 +6,9 @@ results; particles never deal damage.
 
 ## Production safety
 
-* Every production skill has `Effects == null` and resolves through the unchanged standard path.
+* Every production skill except Venom Rupture (the first promoted prototype, 2026-11-14) has `Effects == null` and
+  resolves through the unchanged standard path. Venom Rupture's effects are the single hit, the +30% finisher below 35% HP
+  and Poison consumption; it installs no condition and no reflecting shield.
 * Elemental conditions and reflecting shields exist only when a skill with effects installs them, so every condition,
   reflection and Burn hook is inert in production battles. Production battles are therefore resolved exactly as before.
 * Prototype skills are never registered in `BattleSkills`, never appear in a learnset, never reach a save, and can only be
@@ -88,8 +90,9 @@ five-phase SFX timing specification and a developer placeholder. `SkillPrototype
 | Readiness | Meaning | Count |
 | --- | --- | ---: |
 | `LogicOnly` | Rules defined and validated generically | 90 |
-| `ReadyForVisualProduction` | Wave one: mechanics covered by dedicated lab tests; specs ready for art, animation and audio | 10 |
-| `VisualsIntegrated`, `Tested`, `ProductionReady` | Not yet reached by any prototype | 0 |
+| `ReadyForVisualProduction` | Wave one: mechanics covered by dedicated lab tests; specs ready for art, animation and audio | 9 |
+| `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 1 (Venom Rupture) |
+| `VisualsIntegrated`, `ProductionReady` | Not yet reached by any prototype | 0 |
 
 Wave one (one per element): Bramblequake Stomp, Emberwake Gale, Tidecall Arc, Cinder Brand, Rimeshard Volley, Brine Veil,
 Hexfang Bite, Dawnward Purge, Venom Rupture and Psyshard Sigil.
@@ -100,10 +103,13 @@ Hexfang Bite, Dawnward Purge, Venom Rupture and Psyshard Sigil.
 2. Author its prefab with the existing explicit skill tools and register its presentation.
 3. Add its definition to `BattleSkills` with a production id and its `SkillEffects`, add HUD feedback for any condition it
    uses, and append it to the intended monster progressions.
-4. Run its gameplay, presentation, save and device checks, then remove or mark the prototype record as promoted.
+4. Run its gameplay, presentation, save and device checks, then mark the prototype record `Tested` and name the production
+   id in its `placeholder` text. Keep the record and its `proto-` id; the lab milestone does not move the production unlock.
+   Venom Rupture (`poison-venom-rupture`, Direct, unlock level 65, see `docs/battle-skills.md`) was promoted this way.
 
 ## Verification
 
 `ModularCombatEffectTests` (every combo, multi-hit counting, the shared Debuff slot, reflection, determinism, bounds, older
 checkpoints) and `SkillPrototypeCatalogTests` (shape, isolation, and a bounded, valid lab turn for all 100 definitions).
-These are EditMode rule tests: no prototype has art, animation, audio, HUD feedback or a device test yet.
+These are EditMode rule tests: apart from the promoted Venom Rupture, no prototype has art, animation, audio, HUD feedback
+or a device test yet.

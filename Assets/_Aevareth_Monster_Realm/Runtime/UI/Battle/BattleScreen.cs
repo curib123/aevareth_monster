@@ -410,7 +410,8 @@ namespace Aevareth.UI
                     skillIndex, transaction, expectedTurn);
                 if (accepted && _battle.IsOver) ResolveResult();
                 if (accepted && _skillPanel != null) _skillPanel.Refresh();
-                return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical);
+                return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical,
+                    _battle.LastPlayerCombo);
             });
             float feedbackStart = -1;
             try
@@ -529,7 +530,8 @@ namespace Aevareth.UI
                 int oldPlayer = enemyCaster ? _battle.PlayerHpAfterPlayerAction : _battle.PlayerHp;
                 int oldEnemy = enemyCaster ? _battle.EnemyHpAfterPlayerAction : _battle.EnemyHp;
                 float feedbackStart = -1;
-                var cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout, enemyCaster, damage, critical);
+                var cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout, enemyCaster, damage, critical,
+                    combo: enemyCaster ? _battle.LastEnemyCombo : _battle.LastPlayerCombo);
                 try
                 {
                     while (cast.MoveNext())

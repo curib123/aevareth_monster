@@ -39,7 +39,7 @@ namespace Aevareth.Adventure
         public int UnlockLevel { get; }
         public string Description { get; }
         public SkillBehavior Behavior { get; }
-        /// <summary>Optional modular effects resolved by the battle engine. Null for every production skill today.</summary>
+        /// <summary>Optional modular effects resolved by the battle engine; null keeps the standard path.</summary>
         public SkillEffects Effects { get; }
         public SkillRole Role => (SkillRole)Kind;
         public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
@@ -146,7 +146,10 @@ namespace Aevareth.Adventure
                 new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,behavior:SkillBehavior.Shatter,maxUses:5),
                 new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,160),
                 new BattleSkill("poison-venomglass-dart","Venomglass Dart",MapElement.Poison,0,75,
-                    SkillKind.Debuff,StatusKind.Poison,3,60)
+                    SkillKind.Debuff,StatusKind.Poison,3,60),
+                new BattleSkill("poison-venom-rupture","Venom Rupture",MapElement.Poison,0,130,
+                    SkillKind.Direct,unlockLevel:65,maxUses:12,
+                    effects:new SkillEffects(finisherThresholdPercent:35,finisherBonusPercent:30,consumesPoison:true))
             };
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);

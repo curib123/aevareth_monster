@@ -52,11 +52,19 @@ namespace Aevareth.Tests.EditMode
                 case "charge": return prefab.Cue(0);
                 case "release": return prefab.Cue(1);
                 case "impact": return prefab.Cue(2);
+                case "combo-impact": return prefab.ComboImpactCue;
                 case "block": return prefab.Cue(3);
                 case "recovery": return prefab.RecoveryCue;
             }
             var art = prefab.GetComponentsInChildren<SkillPersistentArtwork>(true).Single();
             return phase == "status-hit" ? art.HitCue : art.ExitCue;
+        }
+
+        private static List<string> CastPhases(BattleSkillPresentation prefab)
+        {
+            var phases = new List<string> { "charge", "release", "impact", "block", "recovery" };
+            if (prefab.ComboImpactCue != null) phases.Add("combo-impact");
+            return phases;
         }
 
         /// <summary>Seconds between a phase's trigger and the end of its phase (no hold assumed).</summary>
@@ -67,7 +75,7 @@ namespace Aevareth.Tests.EditMode
             {
                 case "charge": return p.ReleaseTime * d;
                 case "release": return (p.ContactTime - p.ReleaseTime) * d;
-                case "impact": case "block": return (1 - p.ContactTime) * d;
+                case "impact": case "combo-impact": case "block": return (1 - p.ContactTime) * d;
                 case "recovery": return (1 - p.RecoveryTime) * d;
             }
             return 2f;   // Status cues are one-shots, not cut by the cast.
@@ -78,7 +86,7 @@ namespace Aevareth.Tests.EditMode
             float trigger = phase == "charge" ? 0 : phase == "release" ? p.ReleaseTime :
                 phase == "recovery" ? p.RecoveryTime : p.ContactTime;
             float seconds = (normalized - trigger) * p.Duration;
-            if ((phase == "impact" || phase == "block") && normalized > trigger + 1e-5f) seconds += hold;
+            if ((phase == "impact" || phase == "combo-impact" || phase == "block") && normalized > trigger + 1e-5f) seconds += hold;
             return seconds;
         }
 
@@ -117,7 +125,10 @@ namespace Aevareth.Tests.EditMode
         public void EveryLiveCueIs48kMonoPcmDecompressedOnLoadAndLoadedPerCast()
         {
             var cues = SkillCueImportAuthoring.LiveCues();
-            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8), "Five cast cues per skill and four persistent statuses.");
+            var catalog = Catalog();
+            int optional = BattleSkills.All.Count(skill => catalog.Find(skill.Id).ComboImpactCue != null);
+            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8 + optional),
+                "Five cast cues per skill, four persistent statuses and each authored optional combo impact.");
             foreach (var clip in cues)
             {
                 string path = AssetDatabase.GetAssetPath(clip);
@@ -135,7 +146,7 @@ namespace Aevareth.Tests.EditMode
             foreach (var skill in BattleSkills.All)
             {
                 var prefab = catalog.Find(skill.Id);
-                foreach (string phase in new[] { "charge", "release", "impact", "block", "recovery" })
+                foreach (string phase in CastPhases(prefab))
                 {
                     var clip = CueFor(prefab, phase);
                     Assert.That(clip.length, Is.LessThanOrEqualTo(Window(prefab, phase) + 0.001f), skill.Id + " " + phase);
@@ -151,7 +162,7 @@ namespace Aevareth.Tests.EditMode
             foreach (var skill in BattleSkills.All)
             {
                 var prefab = catalog.Find(skill.Id);
-                var phases = new List<string> { "charge", "release", "impact", "block", "recovery" };
+                var phases = CastPhases(prefab);
                 if (prefab.GetComponentsInChildren<SkillPersistentArtwork>(true).Any()) phases.AddRange(new[] { "status-hit", "status-exit" });
                 foreach (string phase in phases)
                 {
@@ -190,6 +201,8 @@ namespace Aevareth.Tests.EditMode
             {
                 var skill = BattleSkills.Find(entry.skill);
                 var prefab = catalog.Find(entry.skill);
+                Assert.That(entry.cues.Count(c => c.phase == "combo-impact"),
+                    Is.EqualTo(prefab.ComboImpactCue != null ? 1 : 0), entry.skill + " optional combo cue sync coverage.");
                 float hold = Attacking(skill) ? BattleCinematicPlayer.ImpactHoldSeconds : 0f;
                 foreach (var cue in entry.cues)
                 {
@@ -210,6 +223,10 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(entry.cues.Where(c => c.phase == "impact").SelectMany(c => c.beats)
                     .Any(b => Math.Abs(b.normalized - prefab.ContactTime) < 1e-4f), Is.True, entry.skill + " impact must hit on the contact frame.");
+                if (prefab.ComboImpactCue != null)
+                    Assert.That(entry.cues.Single(c => c.phase == "combo-impact").beats
+                        .Any(b => Math.Abs(b.normalized - prefab.ContactTime) < 1e-4f), Is.True,
+                        entry.skill + " combo impact must share the existing contact frame.");
             }
             Assert.That(beats, Is.GreaterThan(100));
         }

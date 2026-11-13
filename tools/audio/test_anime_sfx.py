@@ -5,11 +5,14 @@ These are signal, timing and determinism checks, not a listening or phone-speake
 """
 import hashlib
 import importlib.util
+import json
 import os
+from pathlib import Path
 import re
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -79,10 +82,62 @@ class Timeline(unittest.TestCase):
     def test_support_skills_have_no_hold(self):
         self.assertEqual(score.SkillScore('grass-grove-focus').hold, 0.0)
 
+    def test_optional_combo_impact_shares_the_contact_clock_and_mastering(self):
+        skill_id = 'dark-moonclaw-rend'
+        original = score.SkillScore(skill_id)
+        self.assertNotIn('combo-impact', original.paths, 'Older skills keep their five cast cues.')
+        with open(os.path.join(ROOT, 'Prefabs', 'Skills', skill_id + '.prefab'), encoding='utf8') as handle:
+            prefab = handle.read()
+        reference = '{fileID: 8300000, guid: ' + original.tl.cue_guids[2] + ', type: 3}'
+        prefab = re.sub(r'(^  _recoveryCue:.*$)', r'\1\n  _comboImpactCue: ' + reference, prefab, flags=re.MULTILINE)
+        with tempfile.TemporaryDirectory() as folder:
+            with open(os.path.join(folder, skill_id + '.prefab'), 'w', encoding='utf8') as handle:
+                handle.write(prefab)
+            with patch('anime_sfx.unity_yaml.PREFABS', folder):
+                designed = score.SkillScore(skill_id)
+        self.assertIn('combo-impact', designed.paths, 'The optional saved combo cue must join the score.')
+        self.assertEqual(designed.paths['combo-impact'], designed.paths['impact'])
+        self.assertEqual(designed.trigger('combo-impact'), designed.trigger('impact'))
+        self.assertEqual(designed.window('combo-impact'), designed.window('impact'))
+        for normalized in (designed.tl.contact, .645):
+            seconds = designed.offset('combo-impact', normalized)
+            self.assertEqual(seconds, designed.offset('impact', normalized))
+            self.assertAlmostEqual(designed.normalized('combo-impact', seconds), normalized)
+        for phase in score.PHASES:
+            cue = designed.cue(phase)
+            cue.add(dsp.noise(cue.n, 17) * dsp.expdecay(cue.n, .02))
+            cue.beat('contact', 0)
+        with self.assertRaisesRegex(RuntimeError, 'did not score combo-impact'):
+            designed.finish(write=False)
+        combo = designed.cue('combo-impact')
+        combo.add(designed.cues['impact'].x.copy())
+        combo.beat('contact', 0)
+        self.assertTrue(np.array_equal(combo.master(), designed.cues['impact'].master()))
+        report = designed.finish(write=False)
+        self.assertEqual(report['cues']['combo-impact']['window'], report['cues']['impact']['window'])
+        self.assertIn('combo-impact', [cue['phase'] for cue in runner.fixture([report])['skills'][0]['cues']])
+
 
 class Catalog(unittest.TestCase):
+    def test_rendering_one_skill_preserves_the_other_sync_fixture_entries(self):
+        retained = {'skill': 'grass-thornbind', 'cues': [{'phase': 'impact', 'path': 'kept.wav',
+                     'beats': [{'name': 'unchanged', 'seconds': .12, 'normalized': .5}]}]}
+        report = {'skill': 'dark-moonclaw-rend', 'cues': {'combo-impact': {
+            'path': 'combo.wav', 'beats': [{'name': 'pressure pop', 'normalized': .53, 'seconds': 0, 'verify': True}]}}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'sync.json')
+            with open(path, 'w', encoding='utf8') as handle:
+                json.dump({'skills': [retained]}, handle)
+            self.assertTrue(callable(getattr(runner, 'update_fixture', None)),
+                            'A single-skill render must refresh its timing fixture without re-rendering older WAVs.')
+            runner.update_fixture([report], path)
+            with open(path, encoding='utf8') as handle:
+                result = json.load(handle)
+        self.assertEqual(result['skills'][0], retained)
+        self.assertEqual(result['skills'][1], runner.fixture([report])['skills'][0])
+
     def test_the_runner_scores_exactly_the_production_catalog(self):
-        source = open(os.path.join(ROOT, 'Runtime', 'Adventure', 'Combat', 'BattleSkill.cs'), encoding='utf8').read()
+        source = Path(ROOT, 'Runtime', 'Adventure', 'Combat', 'BattleSkill.cs').read_text(encoding='utf8')
         active = source[source.index('var active = new[]'):source.index('All=Array.AsReadOnly(active)')]
         ids = re.findall(r'new BattleSkill\("([a-z-]+)"', active)
         self.assertEqual(sorted(ids), sorted(runner.SKILLS))
@@ -91,6 +146,19 @@ class Catalog(unittest.TestCase):
 
 
 class Render(unittest.TestCase):
+    def test_venom_rupture_combo_is_a_short_contact_layer_over_the_normal_impact(self):
+        path = os.path.join(HERE, 'venom-rupture.py')
+        self.assertTrue(os.path.exists(path), 'Venom Rupture needs its original six-cue arrangement.')
+        designed = runner.load('poison-venom-rupture').score()
+        normal, combo = designed.cues['impact'], designed.cues['combo-impact']
+        self.assertEqual(combo.n, normal.n)
+        self.assertEqual(combo.beats, normal.beats)
+        difference = combo.x - normal.x
+        self.assertGreater(float(np.sum(difference ** 2)), 1e-6)
+        self.assertLess(float(np.sum(difference[dsp.samples(.22):] ** 2) / np.sum(difference ** 2)), .001,
+                        'The confirmed combo adds one short pressure pop at the existing contact.')
+        self.assertEqual(runner.check(designed.finish(write=False)), [])
+
     def test_crisp_charges_avoid_sustained_pitched_whines(self):
         # A narrow carrier dominating several frames reads as a whistle/beep instead of gathering energy.
         for skill_id in runner.SKILLS:
@@ -132,7 +200,7 @@ class Render(unittest.TestCase):
             for phase, cue in report['cues'].items():
                 rendered = os.path.join(folder, 'grass-thornbind', os.path.basename(cue['path']))
                 shipped = os.path.join(REPO, cue['path'])
-                digest = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+                digest = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
                 self.assertEqual(digest(rendered), digest(shipped), phase + ' differs from the shipped clip')
 
 

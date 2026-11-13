@@ -49,10 +49,20 @@ namespace Aevareth.Tests.EditMode
             return battle.LastPlayerDamage;
         }
 
-        [Test] public void ProductionSkillsCarryNoModularEffects()
+        [Test] public void OnlyTheFinishedVenomRuptureUsesProductionModularEffects()
         {
-            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.Empty,
-                "Production skills resolve through the unchanged standard path until their presentation exists.");
+            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.EqualTo(new[] { "poison-venom-rupture" }),
+                "Unpromoted prototypes remain isolated; every existing production skill retains its standard path.");
+        }
+
+        [Test] public void MultiHitPreviewAppliesDefencePerHitAndDoesNotInstallTheCondition()
+        {
+            var battle = Lab(new[] { P("Rimeshard Volley") });
+            int hp = battle.EnemyHp, preview = battle.PreviewSkillDamage(0);
+            Assert.That(battle.EnemyHp, Is.EqualTo(hp));
+            Assert.That(battle.EnemyCondition, Is.EqualTo(ElementalCondition.None));
+            Assert.That(battle.GetSkillUses(0), Is.EqualTo(P("Rimeshard Volley").MaxUses));
+            Assert.That(preview, Is.EqualTo(Use(battle, 0)));
         }
 
         [Test] public void WaterSoakedAmplifiesElectricAndTidecallArcConsumesIt()

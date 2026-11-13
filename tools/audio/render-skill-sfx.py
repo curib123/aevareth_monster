@@ -1,6 +1,6 @@
 """Render the anime-style skill score for every production skill (or the ones named).
 
-    python tools/audio/render-skill-sfx.py                  # all twelve skills, written in place
+    python tools/audio/render-skill-sfx.py                  # all production skills, written in place
     python tools/audio/render-skill-sfx.py moonclaw-rend    # one skill
     python tools/audio/render-skill-sfx.py --preview DIR    # write WAVs + spectrograms to DIR only
     python tools/audio/render-skill-sfx.py --report FILE    # also save the full measurement report
@@ -25,7 +25,8 @@ from anime_sfx.unity_yaml import ROOT  # noqa: E402
 
 SKILLS = ['grass-leaf-dart', 'electric-lightning-dash', 'grass-grove-focus', 'grass-root-aegis', 'grass-thornbind',
           'grass-seed-lance', 'water-pressure-needle', 'electric-lightning-strike', 'air-skyfang-blitz',
-          'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley', 'poison-venomglass-dart']
+          'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley', 'poison-venomglass-dart',
+          'poison-venom-rupture']
 FIXTURE = os.path.join(ROOT, 'Tests', 'Fixtures', 'skill-sfx-sync.json')
 
 
@@ -90,6 +91,19 @@ def fixture(reports):
             'impactHoldSeconds': score.IMPACT_HOLD, 'skills': skills}
 
 
+def update_fixture(reports, path=FIXTURE):
+    result = fixture(reports)
+    entries = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf8') as handle:
+            entries = {entry['skill']: entry for entry in json.load(handle)['skills']}
+    entries.update({entry['skill']: entry for entry in result['skills']})
+    result['skills'] = [entries[skill_id] for skill_id in SKILLS if skill_id in entries]
+    with open(path, 'w', encoding='utf8', newline='\n') as handle:
+        json.dump(result, handle, indent=1)
+        handle.write('\n')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('skills', nargs='*')
@@ -113,10 +127,8 @@ def main():
     if args.report:
         with open(args.report, 'w', encoding='utf8') as handle:
             json.dump(reports, handle, indent=1)
-    if not args.preview and set(wanted) == set(SKILLS):
-        with open(FIXTURE, 'w', encoding='utf8', newline='\n') as handle:
-            json.dump(fixture(reports), handle, indent=1)
-            handle.write('\n')
+    if not args.preview:
+        update_fixture(reports)
     if failures:
         print('\n'.join(['SYNC/QUALITY PROBLEMS:'] + failures))
         sys.exit(1)

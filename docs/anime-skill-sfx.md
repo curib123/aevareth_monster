@@ -40,8 +40,9 @@ preload. No runtime synthesis, recordings or packages were added.
 ## Rendering and checking
 
 1. Edit a canonical arrangement or its shared material palette.
-2. Run `python tools/audio/render-skill-sfx.py`. It overwrites the existing
-   GUID-resolved WAVs and refreshes `Tests/Fixtures/skill-sfx-sync.json`.
+2. Run `python tools/audio/render-skill-sfx.py` (or `python tools/audio/<skill>.py` for one
+   skill). It overwrites the existing GUID-resolved WAVs and merges the rendered skills into
+   `Tests/Fixtures/skill-sfx-sync.json`; entries for skills that were not rendered stay untouched.
 3. Run `python -m unittest tools.audio.test_anime_sfx` for DSP, catalog coverage,
    deterministic rendering, charge tone prominence, impact body and tail decay.
 4. In separate closed batch Editors with a fresh `AEVARETH_TEST_SESSION`, run
@@ -58,3 +59,17 @@ audio scene owns an AudioListener.
 These are signal and integration checks. Perceived quality on headphones and
 Android speakers, device performance and Android build behavior require a
 listening/device test; automated checks do not establish those results.
+
+## Optional combo impact
+
+A skill whose confirmed result can differ may author a sixth cue, `_comboImpactCue` on its
+presentation prefab (`BattleSkillPresentation.ConfigureComboImpactCue`). At the contact marker
+the player plays it in place of the normal impact when the battle result reports a combo
+(`ImpactResult.Combo`, from `BattleState.LastPlayerCombo` or `LastEnemyCombo`) and the hit was
+not blocked; a blocked hit always uses the block cue. It uses the existing impact voice, mixer
+level, contact trigger, hold and window, so no AudioSource is added and a cancelled cast silences
+it like any other cue. Older skills have no combo cue and keep their normal impact. The score
+tool treats `combo-impact` as an optional phase with the impact's clock and loudness target, and
+requires it to carry the impact's contact beat. Venom Rupture is the first user: its combo cue is
+the normal impact plus one short pressure pop just after the puncture, mastered about 1 LU above
+the normal impact so a confirmed Poison finisher is never the quieter hit.

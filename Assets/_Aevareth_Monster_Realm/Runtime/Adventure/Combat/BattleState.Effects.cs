@@ -85,24 +85,11 @@ namespace Aevareth.Adventure
             float chance = Math.Min(.75f, CriticalChanceAgainst(caster, target) + effects.CriticalBonusPoints / 100f);
             bool critical = chance > 0f && _random.NextDouble() < chance;
             if (skill.Behavior == SkillBehavior.Shatter || effects.BreakShield) ClearShield(target);
-            int bonus = 0;
-            bool combo = false;
-            if (effects.Exploits != ElementalCondition.None && target.Condition == effects.Exploits)
-            {
-                bonus += effects.ExploitBonusPercent;
-                combo = true;
-            }
-            if (effects.FinisherBonusPercent > 0 && (long)target.Hp * 100L <= (long)target.Stats.MaxHp * effects.FinisherThresholdPercent)
-                bonus += effects.FinisherBonusPercent;
-            int charges = effects.ConsumesPoison ? PoisonCharges(target) : 0;
+            long power = EffectPower(target, skill, out bool combo, out int charges);
             if (charges > 0)
             {
-                bonus += charges * SkillEffects.PoisonChargeBonusPercent;
                 target.StatusTurns[(int)StatusKind.Poison] = target.StatusHits[(int)StatusKind.Poison] = 0;
-                combo = true;
             }
-            bonus = Math.Min(SkillEffects.MaxBonusPercent, bonus);
-            long power = (long)Math.Max(0, skill.PowerPercent) * (100 + bonus) / 100L;
             int hits = effects.Hits, landed = 0, damage = 0, absorbed = 0, reflected = 0;
             for (int hit = 0; hit < hits && target.Hp > 0 && caster.Hp > 0; hit++)
             {
@@ -152,6 +139,24 @@ namespace Aevareth.Adventure
             int effectiveness = caster.Rules.Effectiveness(skill.Element, target.Element);
             LastMessage += effectiveness > 100 ? " Super effective!" : effectiveness < 100 ? " Resisted." : " Normal effectiveness.";
             return Blocked(damage, absorbed);
+        }
+
+        // Share the non-mutating power calculation with previews and opponent planning.
+        private static long EffectPower(Fighter target, BattleSkill skill, out bool combo, out int charges)
+        {
+            var effects = skill.Effects;
+            int bonus = 0;
+            combo = effects.Exploits != ElementalCondition.None && target.Condition == effects.Exploits;
+            if (combo) bonus += effects.ExploitBonusPercent;
+            if (effects.FinisherBonusPercent > 0 && (long)target.Hp * 100L <= (long)target.Stats.MaxHp * effects.FinisherThresholdPercent)
+                bonus += effects.FinisherBonusPercent;
+            charges = effects.ConsumesPoison ? PoisonCharges(target) : 0;
+            if (charges > 0)
+            {
+                bonus += charges * SkillEffects.PoisonChargeBonusPercent;
+                combo = true;
+            }
+            return (long)Math.Max(0, skill.PowerPercent) * (100 + Math.Min(SkillEffects.MaxBonusPercent, bonus)) / 100L;
         }
 
         /// <summary>A condition is a debuff: it replaces the target's current effect of any kind; re-applying refreshes, never stacks.</summary>

@@ -12,10 +12,10 @@ namespace Aevareth.UI
     {
         public readonly struct ImpactResult
         {
-            public readonly bool Accepted, Critical;
+            public readonly bool Accepted, Critical, Combo;
             public readonly int Damage;
-            public ImpactResult(bool accepted, int damage, bool critical)
-            { Accepted = accepted; Damage = damage; Critical = critical; }
+            public ImpactResult(bool accepted, int damage, bool critical, bool combo = false)
+            { Accepted = accepted; Damage = damage; Critical = critical; Combo = combo; }
         }
         private static string MutedPreference => AevarethUiPreferences.MutedKey;
         private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
@@ -105,7 +105,7 @@ namespace Aevareth.UI
 
         public IEnumerator PlaySkill(BattleSkill skill, Image caster, Image target,
             BattleStageLayout layout, bool enemyCaster, int damage, bool critical,
-            System.Func<ImpactResult> resolveAtImpact = null)
+            System.Func<ImpactResult> resolveAtImpact = null, bool combo = false)
         {
             ResetPresentation();
             if (!isActiveAndEnabled || skill == null || caster == null || target == null ||
@@ -224,6 +224,7 @@ namespace Aevareth.UI
                             if (!result.Accepted || generation != _generation || !isActiveAndEnabled) yield break;
                             damage = result.Damage;
                             critical = result.Critical;
+                            combo = result.Combo;
                             blocked = attacking && damage <= 0;
                         }
                         HasImpacted = true;
@@ -231,7 +232,9 @@ namespace Aevareth.UI
                         elapsed = duration * contactTime;
                         time = contactTime;
                         impactHold = !_reducedMotion && attacking ? critical ? CriticalImpactHoldSeconds : ImpactHoldSeconds : 0f;
-                        PlayCue(_active.Cue(blocked ? 3 : 2), skill, blocked ? 3 : 2, critical);
+                        AudioClip impactCue = blocked ? _active.Cue(3) :
+                            combo && _active.ComboImpactCue != null ? _active.ComboImpactCue : _active.Cue(2);
+                        PlayCue(impactCue, skill, blocked ? 3 : 2, critical);
                         // A damaging hit briefly ducks the battle music under its impact cue.
                         if (attacking && !blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .45f : .55f);
                         ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
@@ -711,6 +714,8 @@ namespace Aevareth.UI
                 AudioClip clip = i == 4 ? presentation.RecoveryCue : presentation.Cue(i);
                 if (clip != null && clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
             }
+            AudioClip combo = presentation.ComboImpactCue;
+            if (combo != null && combo.loadState == AudioDataLoadState.Unloaded) combo.LoadAudioData();
         }
 
         private static bool CueAudioIsLoading(BattleSkillPresentation presentation)
@@ -720,7 +725,7 @@ namespace Aevareth.UI
                 AudioClip clip = i == 4 ? presentation.RecoveryCue : presentation.Cue(i);
                 if (clip != null && clip.loadState == AudioDataLoadState.Loading) return true;
             }
-            return false;
+            return presentation.ComboImpactCue != null && presentation.ComboImpactCue.loadState == AudioDataLoadState.Loading;
         }
 
         private void EnsureVoices()
