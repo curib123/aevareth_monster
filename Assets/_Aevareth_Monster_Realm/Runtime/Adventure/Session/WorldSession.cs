@@ -706,6 +706,8 @@ namespace Aevareth.Adventure
             if (!HasNodeEvent(map, node))
             {
                 LastError = _loadError ?? string.Empty;
+                // A road landing of a retired main act is plain road: passing it still counts, quietly, for the original road order.
+                if (node.Trigger == NodeTrigger.None && IsRetiredAdventureNode(map, node) && !Progress.HasCompleted(map.Id, node.Id)) CompleteNode(map, node);
                 return NodeVisitResult.Empty;
             }
             // Earlier completed locations can replay after new stops are inserted into their route.
@@ -824,6 +826,7 @@ namespace Aevareth.Adventure
                 updated.GrantStoryFlag(LegendaryDiscoveredFlag(hiddenLegendary.Id));
                 if (victory) updated.GrantStoryFlag(captured ? LegendaryCapturedFlag(hiddenLegendary.Id) : LegendaryDefeatedFlag(hiddenLegendary.Id));
             }
+            string completedBeat = null;
             if (victory)
             {
                 if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
@@ -831,22 +834,13 @@ namespace Aevareth.Adventure
                 if(!firstVictory)updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer,Encounter.Node.Trigger==NodeTrigger.Boss));
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
                 updated.Complete(Encounter.Map, Encounter.Node);
+                // A battle step of the main story finishes with this same save, before the world is judged complete.
+                completedBeat = GrantChallengeBeat(updated, Encounter.Map, Encounter.Node);
                 if(firstVictory && Encounter.Node.Trigger==NodeTrigger.Boss)
                 {
                     updated.GrantStoryFlag(WorldUnlockEarnedFlag(Encounter.Map.Id,Encounter.Node.Id));
                     SnapshotWorldUnlockHistory(Progress,updated,Encounter.Map.Id,Encounter.Node.Id);
-                    string worldClaim="world-complete:"+Encounter.Map.Id;
-                    if(!updated.HasCommerceClaim(worldClaim))
-                    {
-                        // IsWorldCompleted reads the session's current Progress; briefly point it at the
-                        // in-progress update so this first-time check sees the node just completed above.
-                        var previousProgress=Progress;Progress=updated;bool worldDone=IsWorldCompleted(Encounter.Map);Progress=previousProgress;
-                        if(worldDone)
-                        {
-                            updated.AddCrystals(GameBalance.Current.WorldCompletionCrystalReward);
-                            updated.ClaimCommerce(worldClaim);
-                        }
-                    }
+                    ClaimWorldCompletion(updated,Encounter.Map);
                 }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
                 if (!string.IsNullOrEmpty(Encounter.CompanionId))
@@ -926,6 +920,7 @@ namespace Aevareth.Adventure
                 return false;
 
             Progress = updated;
+            if (completedBeat != null) _pendingStoryChanges.Add(completedBeat);
             LastBattleProgression = progression.AsReadOnly();
             Encounter = null;
             return true;

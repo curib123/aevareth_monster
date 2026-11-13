@@ -28,7 +28,7 @@ namespace Aevareth.Tests.EditMode
 
         private static HashSet<string> ExistingCast()
         {
-            var cast = new HashSet<string>(StringComparer.Ordinal) { SimpleStoryAuthoring.CampSpeaker };
+            var cast = new HashSet<string>(StringComparer.Ordinal) { SimpleStoryAuthoring.CampSpeaker, FallingStarStory.HeroSpeaker };
             foreach (string guid in AssetDatabase.FindAssets("t:MapDefinition", new[] { Root.TrimEnd('/') + "/Data/Adventure/Maps" }))
                 foreach (var node in AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)).Nodes)
                     if (node != null && !string.IsNullOrWhiteSpace(node.Speaker)) cast.Add(node.Speaker);
@@ -70,6 +70,8 @@ namespace Aevareth.Tests.EditMode
                 int objectiveWords = Words(activity.Objective ?? string.Empty);
                 Assert.That(objectiveWords, Is.InRange(3, 10), id + " objective: '" + activity.Objective + "'");
                 Assert.That(cast, Does.Contain(activity.Speaker), id + " speaker " + activity.Speaker);
+                // A battle step is spoken by the trainer's own intro on its map node, not by an activity conversation.
+                if (activity.Kind == AdventureKind.Challenge) { Assert.That(activity.Prompt, Is.Not.Empty, id); continue; }
                 var prompt = conversations["activity/" + id + "/prompt"].Lines;
                 Assert.That(string.Concat(prompt.Select(l => l.Text)), Is.EqualTo(activity.Prompt), id);
                 AssertShort(id + " prompt", prompt);
@@ -83,7 +85,9 @@ namespace Aevareth.Tests.EditMode
 
             void AssertShort(string label, DialogueLine[] lines)
             {
-                Assert.That(lines.Length, Is.InRange(1, 3), label + " should be 1 to 3 short turns.");
+                // Ordinary steps take up to four short turns; the emotional homecoming of each world (and the finale) up to six.
+                int limit = label.Contains("-star-7") ? 6 : 4;
+                Assert.That(lines.Length, Is.InRange(1, limit), label + " should be 1 to " + limit + " short turns.");
                 Assert.That(Words(string.Concat(lines.Select(l => l.Text))), Is.LessThanOrEqualTo(55), label + " is too long.");
                 foreach (var line in lines)
                 {

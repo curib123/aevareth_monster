@@ -93,6 +93,10 @@ namespace Aevareth.Editor
             if(EditorUtility.IsPersistent(map))ValidateEnvironment();
             int world=Array.IndexOf(RealmAdventureContent.WorldIds,map.Id);
             if(world<0)throw new ArgumentException("Only the ten canonical worlds may be extended.");
+            // The Falling Star owns each world's main road. This earlier builder would rebind the retired main acts, restore the lantern
+            // gates and wire the guardian to steps that no longer exist, so it refuses rather than undo the saved story.
+            if(catalog.FindActivity(FallingStarStory.BeatId(map.Id,1))!=null)
+                throw new InvalidOperationException(map.Id+": the Falling Star story owns the main road. Use Tools/Aevareth/Story/Apply Falling Star Story And Courses instead of the earlier realm builder.");
             RealmChapter chapter=catalog.Chapters.Single(c=>c.MapId==map.Id);
             map.AdventureChapter=chapter.Title;map.EstimatedMinHours=chapter.MinHours;map.EstimatedMaxHours=chapter.MaxHours;
             var nodes=map.Nodes.ToList();var routes=map.FieldRoutes.ToList();
@@ -302,7 +306,8 @@ namespace Aevareth.Editor
                 foreach(string flag in activity.RequiredFlags.Concat(activity.Choices.SelectMany(c=>c.RequiredFlags)))
                     if(!grantable.Contains(flag))throw new InvalidOperationException("Unproducible activity prerequisite: "+activity.Id+" -> "+flag);
                 MapDefinition map=maps.Single(m=>m.Id==activity.MapId);
-                if(map.Nodes.Count(n=>n.Id==activity.NodeId&&n.AdventureId==activity.Id)!=1)throw new InvalidOperationException("Every activity must own an actual map interaction: "+activity.Id);
+                // A retired activity keeps its saved id, flags and choices; its old place may now hold a Falling Star step or plain road.
+                if(!catalog.IsRetired(activity)&&map.Nodes.Count(n=>n.Id==activity.NodeId&&n.AdventureId==activity.Id)!=1)throw new InvalidOperationException("Every activity must own an actual map interaction: "+activity.Id);
             }
             foreach(RealmQuest quest in catalog.Quests)
                 if(quest.ActivityIds.Length==0||quest.ActivityIds.Any(id=>catalog.FindActivity(id)==null))throw new InvalidOperationException("Quest activity references must resolve: "+quest.Id);

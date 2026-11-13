@@ -23,6 +23,7 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerQuestGuide _questGuide;
         private bool _paused;
         private float _previousTimeScale;
+        private PlatformerStoryProp[] _props = Array.Empty<PlatformerStoryProp>();
 
         public Camera CourseCamera => _camera != null ? _camera.GetComponent<Camera>() : null;
         public bool IsPauseOpen => _paused;
@@ -47,6 +48,9 @@ namespace Aevareth.UI
             if (_controls != null) _controls.BindOwner(owner);
             if (_objectivePanel != null) _objectivePanel.Bind(owner);
             if (_questGuide != null) _questGuide.Bind(owner, this);
+            _props = GetComponentsInChildren<PlatformerStoryProp>(true);
+            foreach (var prop in _props)
+                if (prop != null) prop.BindOwner(owner);
             if (_storyPoints == null) return;
             foreach (var point in _storyPoints)
                 if (point != null) point.BindOwner(owner);
@@ -68,6 +72,17 @@ namespace Aevareth.UI
         {
             if (_paused && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 ClosePause();
+            ClearShownStoryChanges();
+        }
+
+        // A change finished in this session is shown once. When no dialogue is open and every prop has reached its saved look,
+        // the session forgets it, so a later visit never replays it.
+        private void ClearShownStoryChanges()
+        {
+            if (_owner == null || !_owner.HasAnyPendingStoryChange || _owner.IsModalOpen) return;
+            foreach (var prop in _props)
+                if (prop != null && prop.isActiveAndEnabled && !prop.IsSettled) return;
+            _owner.ClearPendingStoryChanges();
         }
 
         private void OpenPause()

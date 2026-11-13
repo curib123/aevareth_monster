@@ -107,7 +107,7 @@ namespace Aevareth.Editor
             return sb.ToString();
         }
 
-        private static Dictionary<string, Sprite> NodePortraits()
+        internal static Dictionary<string, Sprite> NodePortraits()
         {
             var result = new Dictionary<string, Sprite>(StringComparer.Ordinal);
             foreach (string guid in AssetDatabase.FindAssets("t:MapDefinition", new[] { MapFolder.TrimEnd('/') }))
@@ -246,7 +246,7 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void SetConversation(Dictionary<string, StoryConversation> conversations, Dictionary<string, DialogueCharacter> characters,
+        internal static void SetConversation(Dictionary<string, StoryConversation> conversations, Dictionary<string, DialogueCharacter> characters,
             Dictionary<string, Sprite> portraits, string key, List<SimpleStoryScript.Turn> turns)
         {
             var lines = new DialogueLine[turns.Count];
@@ -254,7 +254,8 @@ namespace Aevareth.Editor
             for (int i = 0; i < turns.Count; i++)
             {
                 string speaker = turns[i].Speaker;
-                if (!string.IsNullOrWhiteSpace(speaker) && !characters.ContainsKey(speaker))
+                // The hero speaks as {player} and has no portrait entry.
+                if (!string.IsNullOrWhiteSpace(speaker) && speaker != FallingStarStory.HeroSpeaker && !characters.ContainsKey(speaker))
                 {
                     portraits.TryGetValue(speaker, out var portrait);
                     characters[speaker] = new DialogueCharacter { Name = speaker, Portrait = portrait };

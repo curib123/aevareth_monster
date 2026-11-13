@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using System.Collections.Generic;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
 using NUnit.Framework;
@@ -49,7 +50,27 @@ namespace Aevareth.Tests.EditMode
             rejected=Assert.Throws<TargetInvocationException>(()=>method.Invoke(null,new object[]{"C:/Users/studi/aevareth-sigil-validation","CodexValidation","AevarethExplorationValidated","C:/Users/studi/aevareth-sigil-validation/Assets/audit"}));
             Assert.That(rejected.InnerException,Is.TypeOf<InvalidOperationException>());
         }
-        [Test] public void CanonicalCampaignAccountsForAllSixtyTrialsAndFiftyOneOriginalVictoriesOnce()
+        [Test] public void MandatoryFallingStarFightsAndStepsProjectThePartyLevelAtEachGuardian()
+        {
+            // Reported for the record, not a pass mark: only the story's mandatory steps earn experience here. Optional wild battles,
+            // trainers and the earned catch-up (in the second row) are what the player adds on top.
+            var catalog=RealmAdventureCatalog.Load();
+            var maps=RealmAdventureContent.WorldIds.Select(id=>UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/"+id+".asset")).ToArray();
+            var method=AuditType().GetMethod("CampaignAudit",BindingFlags.Public|BindingFlags.Static);Assert.That(method,Is.Not.Null);
+            object curve=method.Invoke(null,new object[]{catalog,maps,"report",1,true});
+            var worlds=(System.Collections.IEnumerable)curve.GetType().GetField("Worlds").GetValue(curve);
+            var lines=new List<string>();
+            foreach(object world in worlds)
+            {
+                var type=world.GetType();
+                lines.Add(type.GetField("World").GetValue(world)+": guardian level "+type.GetField("GuardianLevel").GetValue(world)+
+                    ", active level before guardian "+type.GetField("ActiveBeforeGuardian").GetValue(world)+
+                    ", quest xp "+type.GetField("QuestExperience").GetValue(world)+", battle xp "+type.GetField("BattleExperience").GetValue(world));
+            }
+            TestContext.WriteLine("FALLING_STAR_LEVEL_REPORT"+System.Environment.NewLine+string.Join(System.Environment.NewLine,lines));
+            Assert.That(lines.Count,Is.EqualTo(10));
+        }
+        [Test] public void CanonicalCampaignAccountsForEveryMandatoryFallingStarFightOnce()
         {
             var catalog=RealmAdventureContent.CreateDefaults();var maps=new List<MapDefinition>();
             try
@@ -57,15 +78,16 @@ namespace Aevareth.Tests.EditMode
                 foreach(string id in RealmAdventureContent.WorldIds)
                 {
                     var map=ScriptableObject.CreateInstance<MapDefinition>();map.Id=id;var nodes=new List<MapNodeDefinition>();
-                    foreach(string battle in new[]{"wild-meadow","wild-canopy","wild-ruins","sentinel","guardian"})nodes.Add(new MapNodeDefinition{Id=battle,Level=1,Trigger=battle=="guardian"?NodeTrigger.Boss:battle=="sentinel"?NodeTrigger.Trainer:NodeTrigger.Wild});
-                    if(id=="verdant-reach")nodes.Add(new MapNodeDefinition{Id="root-warden",Level=1,Trigger=NodeTrigger.Trainer});
-                    foreach(var act in RealmAdventureContent.MainActs(catalog,id))foreach(string trial in new[]{"a","b"})
-                    {string key=act.Id+"-trial-"+trial;nodes.Add(new MapNodeDefinition{Id="adv-"+key,Level=1,Trigger=NodeTrigger.Trainer,GrantedStoryFlag=AdventureFlags.Done(key),AdventureRequiredFlags=new[]{AdventureFlags.Done(act.Id+(trial=="a"?"-mechanism":"-balance"))}});}
+                    // One node per fought step (a friendly duel and the Guardian), as the story names them.
+                    foreach(var beat in FallingStarStory.Find(id).Beats.Where(b=>b.Kind==StoryBeatKind.Battle))
+                        nodes.Add(new MapNodeDefinition{Id=beat.NodeId,Level=1,Trigger=beat.NodeId=="guardian"?NodeTrigger.Boss:NodeTrigger.Trainer});
                     map.Nodes=nodes.ToArray();maps.Add(map);
                 }
                 var method=AuditType().GetMethod("CampaignAudit",BindingFlags.Public|BindingFlags.Static);Assert.That(method,Is.Not.Null);
                 object curve=method.Invoke(null,new object[]{catalog,maps.ToArray(),"test-canonical",1,true});
-                Assert.That(Field<int>(curve,"OriginalVictories"),Is.EqualTo(51));Assert.That(Field<int>(curve,"TrialVictories"),Is.EqualTo(60));Assert.That(Field<int>(curve,"Activities"),Is.GreaterThan(50));
+                Assert.That(Field<int>(curve,"OriginalVictories"),Is.EqualTo(20),"Two fought steps in each of ten worlds.");
+                Assert.That(Field<int>(curve,"TrialVictories"),Is.EqualTo(0),"The earlier mandatory trials are retired.");
+                Assert.That(Field<int>(curve,"Activities"),Is.GreaterThan(40));
             }
             finally{foreach(var map in maps)Object.DestroyImmediate(map);Object.DestroyImmediate(catalog);}
         }

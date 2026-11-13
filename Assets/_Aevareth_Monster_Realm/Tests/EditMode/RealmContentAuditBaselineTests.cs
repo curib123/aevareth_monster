@@ -12,16 +12,14 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class RealmContentAuditBaselineTests
     {
-        [Test,Timeout(120000)] public void RepeatedAuthoringAuditStillReportsTheCanonical541NodesAnd556Edges()
+        [Test,Timeout(120000)] public void SavedMapsStillReportTheCanonical541NodesAnd556Edges()
         {
             var catalog=RealmAdventureContent.CreateDefaults();
             var maps=RealmAdventureContent.WorldIds.Select(id=>UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/"+id+".asset"))).ToArray();
             try
             {
-                foreach(var map in maps)RealmContentBuilder.Configure(map,catalog);
-                var counts=maps.ToDictionary(m=>m.Id,m=>new[]{m.Nodes.Length,m.FieldRoutes.Length,m.Routes.Length});
-                foreach(var map in maps)RealmContentBuilder.Configure(map,catalog);
-                foreach(var map in maps)Assert.That(new[]{map.Nodes.Length,map.FieldRoutes.Length,map.Routes.Length},Is.EqualTo(counts[map.Id]),map.Id);
+                // The saved maps are already expanded; the audit reads them as they are. The earlier builder refuses to run again
+                // now that the Falling Star owns the main road, so the audit's original-node and original-edge counts are checked directly.
                 var originalType=typeof(RealmContentBuilder).GetNestedType("Original",BindingFlags.NonPublic);
                 Assert.That(originalType,Is.Not.Null);
                 var dictionary=(IDictionary)Activator.CreateInstance(typeof(System.Collections.Generic.Dictionary<,>).MakeGenericType(typeof(string),originalType));

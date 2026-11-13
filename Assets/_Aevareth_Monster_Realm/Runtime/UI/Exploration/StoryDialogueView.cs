@@ -125,7 +125,7 @@ namespace Aevareth.UI
         private void ShowLine()
         {
             var line = _lines[_line];
-            _speaker.text = string.IsNullOrWhiteSpace(line.Speaker) ? "Aevareth" : line.Speaker;
+            _speaker.text = string.IsNullOrWhiteSpace(line.Speaker) ? "Aevareth" : line.Speaker.Replace("{player}", _player ?? "Traveler");
             _portrait.sprite = _catalog.PortraitFor(line); _portrait.enabled = _portrait.sprite != null;
             LayoutPortrait();
             _body.text = (line.Text ?? string.Empty).Replace("{player}", _player ?? "Traveler").Replace("{starter}", _starter ?? "your first monster");

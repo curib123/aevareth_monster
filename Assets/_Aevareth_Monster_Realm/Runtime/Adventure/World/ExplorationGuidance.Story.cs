@@ -84,7 +84,7 @@ namespace Aevareth.Adventure
                         if (!_session.Progress.HasCompleted(_map.Id, id)) return ResolveNode(Find(id));
                     if (!ResolveFlags(new[] { node.RequiredStoryFlag }, true, out var prerequisite)) return null;
                     if (prerequisite != null) return prerequisite;
-                    if (!(node.Id == "guardian" && PostgameRules.IsLegacy(_session.Progress)))
+                    if (!PostgameRules.IsLegacy(_session.Progress))
                     {
                         if (!ResolveFlags(node.AdventureRequiredFlags, false, out prerequisite)) return null;
                         if (prerequisite != null) return prerequisite;

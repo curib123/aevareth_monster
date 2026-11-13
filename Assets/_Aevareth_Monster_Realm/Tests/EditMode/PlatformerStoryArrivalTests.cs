@@ -37,16 +37,55 @@ namespace Aevareth.Tests.EditMode
             if (_scene.IsValid() && _scene.isLoaded) EditorSceneManager.ClosePreviewScene(_scene);
         }
 
-        [Test]
-        public void ArrivalAtTheKeeperUsesTheExistingDialogueAndProgressOwner()
+        private MonsterDefinition[] Monsters() =>
+            AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
+                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+
+        private void StartAdventure()
         {
-            Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-            Assert.That(_screen.TryEnterPlatformerLocation("keeper"), Is.True);
-            Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo("keeper"));
-            Assert.That(_session.IsTravelling, Is.False);
-            Assert.That(_screen.PendingNode.Id, Is.EqualTo("keeper"));
-            Assert.That(_screen.GetComponentInChildren<StoryDialogueView>(true).IsOpen, Is.True);
-            Assert.That(_screen.TryEnterPlatformerLocation("arrival"), Is.False, "An open dialogue blocks another encounter.");
+            Assert.That(_session.TryInitializeAdventure(RealmAdventureCatalog.Load(), CommerceCatalog.Load(), "leafkit", Monsters()), Is.True, _session.LastError);
+            _session.SelectMap(_map);
+        }
+
+        /// <summary>Runs the body with an in-memory app root that owns the session, like the running game.</summary>
+        private void WithAppRoot(System.Action body)
+        {
+            var existing = AppRoot.Instance;
+            var appObject = new GameObject("In-memory app root");
+            appObject.SetActive(false);
+            var app = appObject.AddComponent<AppRoot>();
+            typeof(AppRoot).GetField("_world", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(app, _session);
+            var instanceSetter = typeof(AppRoot).GetProperty("Instance").GetSetMethod(true);
+            instanceSetter.Invoke(null, new object[] { app });
+            try { body(); }
+            finally
+            {
+                instanceSetter.Invoke(null, new object[] { existing });
+                Object.DestroyImmediate(appObject);
+            }
+        }
+
+        private AdventureActivityView OpenActivityView() =>
+            (AdventureActivityView)typeof(RealmAdventureHost).GetField("_activity", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetValue(_screen.GetComponent<RealmAdventureHost>());
+
+        [Test]
+        public void ArrivalAtTheFirstStepUsesTheExistingDialogueAndProgressOwner()
+        {
+            StartAdventure();
+            WithAppRoot(() =>
+            {
+                var first = FallingStarStory.Find("verdant-reach").Beats[0];
+                Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
+                Assert.That(_screen.TryEnterPlatformerLocation(first.NodeId), Is.True);
+                Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo(first.NodeId));
+                Assert.That(_session.IsTravelling, Is.False);
+                var activity = OpenActivityView();
+                Assert.That(activity.IsOpen, Is.True);
+                Assert.That(activity.ActivityId, Is.EqualTo(first.Id));
+                Assert.That(_screen.TryEnterPlatformerLocation("arrival"), Is.False, "An open dialogue blocks another encounter.");
+                activity.Close();
+            });
         }
 
         [Test]
@@ -62,129 +101,82 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EvidenceLocationOpensTheAuthoredAdventureDialogue()
+        public void ASecondStepStaysInertUntilTheFirstIsDoneThenOpensItsOwnDialogue()
         {
-            var existing = AppRoot.Instance;
-            var appObject = new GameObject("In-memory app root");
-            appObject.SetActive(false);
-            var app = appObject.AddComponent<AppRoot>();
-            typeof(AppRoot).GetField("_world", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(app, _session);
-            var instanceSetter = typeof(AppRoot).GetProperty("Instance").GetSetMethod(true);
-            instanceSetter.Invoke(null, new object[] { app });
-            try
+            StartAdventure();
+            WithAppRoot(() =>
             {
+                var beats = FallingStarStory.Find("verdant-reach").Beats;
+                var catalog = RealmAdventureCatalog.Load();
                 Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-                Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
-                Assert.That(_session.ArriveAtNode(), Is.True);
-                Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(n => n.Id == "keeper")), Is.True);
-                Assert.That(_screen.TryEnterPlatformerLocation("trail-keeper-path-brook-1"), Is.True);
-                var host = _screen.GetComponent<RealmAdventureHost>();
-                Assert.That(host, Is.Not.Null);
-                var activity = (AdventureActivityView)typeof(RealmAdventureHost).GetField("_activity", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(host);
-                Assert.That(activity.IsOpen, Is.True);
-                Assert.That(activity.ActivityId, Is.EqualTo("verdant-reach-main-1"));
-                Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo("trail-keeper-path-brook-1"));
+                Assert.That(_screen.TryEnterPlatformerLocation(beats[1].NodeId), Is.False, "A later step is inert, never a wall: nothing opens.");
+                Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo("arrival"), "A closed step never moves the player.");
+                Assert.That(_screen.TryEnterPlatformerLocation(beats[0].NodeId), Is.True);
+                var activity = OpenActivityView();
+                Assert.That(activity.IsOpen && activity.ActivityId == beats[0].Id, Is.True);
                 activity.Close();
-            }
-            finally
-            {
-                instanceSetter.Invoke(null, new object[] { existing });
-                Object.DestroyImmediate(appObject);
-            }
+                Assert.That(_session.TryResolveAdventureActivity(catalog, beats[0].Id, FallingStarStory.ContinueChoice, "leafkit", Monsters(),
+                    System.Guid.NewGuid().ToString("N")), Is.True, _session.LastError);
+                // The second step is now open: reachable, bound to its own activity and waiting for its dialogue.
+                var second = _map.Nodes.Single(n => n.Id == beats[1].NodeId);
+                Assert.That(_session.CanReachPlatformerLocation(_map, second, out string reason), Is.True, reason);
+                Assert.That(_session.GetAdventureActivity(_map, second)?.Id, Is.EqualTo(beats[1].Id));
+                Assert.That(ExplorationGuidance.HasUnfinishedInteraction(_session, _map, second), Is.True);
+                Assert.That(ExplorationGuidance.Destination(_session, _map)?.Id, Is.EqualTo(beats[1].NodeId), "The arrow now points at the second step.");
+            });
         }
 
-        [TestCase("route-a")]
-        [TestCase("route-b")]
-        public void AuthoredInvestigationsSupportBothOriginalFirstRoadChoices(string routeChoice)
+        [Test]
+        public void TheSevenStepsReachEveryCoursePointInOrderIncludingTheWalkBackLeft()
         {
             const string root = "Assets/_Aevareth_Monster_Realm";
             var catalog = RealmAdventureCatalog.Load();
-            var commerce = CommerceCatalog.Load();
-            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { root + "/Data/Adventure/Monsters" })
-                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
-            Assert.That(_session.TryInitializeAdventure(catalog, commerce, "leafkit", monsters), Is.True, _session.LastError);
+            var monsters = Monsters();
+            StartAdventure();
             Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-            Assert.That(_session.TryBeginTravel(_map, "keeper"), Is.True);
-            Assert.That(_session.ArriveAtNode(), Is.True);
-            Assert.That(_session.CompleteNode(_map, _map.Nodes.Single(n => n.Id == "keeper")), Is.True);
             var course = AssetDatabase.LoadAssetAtPath<GameObject>(root + "/Prefabs/VerdantCourse.prefab");
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            var chapter = catalog.Chapters.Single(c => c.MapId == _map.Id);
-            float previousX = float.NegativeInfinity;
-            void TravelStop(string stop, NodeVisitResult? expected)
+            float previousX = float.NaN;
+            int walkedBackLeft = 0;
+            foreach (var beat in FallingStarStory.Find("verdant-reach").Beats)
             {
-                var waypoint = points.Single(p => p.Matches(_map.Id, stop));
-                Assert.That(waypoint.transform.localPosition.x, Is.GreaterThan(previousX), stop);
-                previousX = waypoint.transform.localPosition.x;
-                Assert.That(_session.TryBeginPlatformerTravel(_map, stop), Is.True, stop + ": " + _session.LastError);
-                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                var node = _map.Nodes.Single(n => n.Id == stop);
-                if (!expected.HasValue) { Assert.That(_session.GetAdventureActivity(_map, node), Is.Not.Null); return; }
-                Assert.That(_session.VisitNode(_map, stop, 19), Is.EqualTo(expected.Value), stop + ": " + _session.LastError);
-                if (expected == NodeVisitResult.Dialogue) Assert.That(_session.CompleteNode(_map, node), Is.True, _session.LastError);
-                if (expected == NodeVisitResult.Battle)
+                var point = points.Single(p => p.Matches(_map.Id, beat.NodeId));
+                float x = point.transform.localPosition.x;
+                if (!float.IsNaN(previousX) && x < previousX) walkedBackLeft++;
+                previousX = x;
+                if (beat.NodeId == "guardian")
                 {
+                    // The quiet shrine just before the Guardian is walked through first, exactly as the arrow leads there.
+                    Assert.That(ExplorationGuidance.Destination(_session, _map)?.Id, Is.EqualTo("shrine"));
+                    Assert.That(_session.TryBeginPlatformerTravel(_map, "shrine"), Is.True, _session.LastError);
+                    Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+                    Assert.That(_session.VisitNode(_map, "shrine", 19), Is.EqualTo(NodeVisitResult.Empty));
+                    Assert.That(_session.Progress.HasCompleted(_map.Id, "shrine"), Is.True);
+                }
+                Assert.That(_session.TryBeginPlatformerTravel(_map, beat.NodeId), Is.True, beat.Id + ": " + _session.LastError);
+                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+                var node = _map.Nodes.Single(n => n.Id == beat.NodeId);
+                var activity = _session.GetAdventureActivity(_map, node);
+                Assert.That(activity, Is.Not.Null, beat.Id);
+                Assert.That(activity.Id, Is.EqualTo(beat.Id));
+                if (beat.Kind == StoryBeatKind.Battle)
+                {
+                    var visit = _session.VisitNode(_map, beat.NodeId, 19);
+                    Assert.That(visit, Is.EqualTo(NodeVisitResult.Battle), beat.Id);
                     Assert.That(_session.TryBindEncounterCompanion("leafkit", "leafkit", monsters), Is.True, _session.LastError);
                     Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
                 }
+                else
+                    Assert.That(_session.TryResolveAdventureActivity(catalog, beat.Id, FallingStarStory.ContinueChoice, "leafkit", monsters,
+                        System.Guid.NewGuid().ToString("N")), Is.True, beat.Id + ": " + _session.LastError);
+                Assert.That(_session.IsAdventureComplete(beat.Id), Is.True, beat.Id);
             }
-            foreach (var id in chapter.MainActivityIds)
-            {
-                var activity = catalog.FindActivity(id);
-                if (id == "verdant-reach-main-3")
-                {
-                    TravelStop("path-brook", NodeVisitResult.Empty);
-                    TravelStop("trail-wild-meadow-path-brook-1", null);
-                    TravelStop("wild-meadow", NodeVisitResult.Battle);
-                }
-                if (id == "verdant-reach-main-4")
-                {
-                    TravelStop("path-bridge", NodeVisitResult.Empty);
-                    TravelStop("trail-path-bridge-wild-canopy-1", null);
-                    TravelStop("wild-canopy", NodeVisitResult.Battle);
-                }
-                if (id == "verdant-reach-main-5")
-                {
-                    TravelStop("lorekeeper", NodeVisitResult.Dialogue);
-                    TravelStop("trail-wild-ruins-lorekeeper-1", null);
-                    TravelStop("wild-ruins", NodeVisitResult.Battle);
-                }
-                var point = points.Single(p => p.Matches(_map.Id, activity.NodeId));
-                Assert.That(point.transform.localPosition.x, Is.GreaterThan(previousX), id);
-                previousX = point.transform.localPosition.x;
-                Assert.That(_session.TryBeginPlatformerTravel(_map, activity.NodeId), Is.True, _session.LastError);
-                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                Assert.That(_session.GetAdventureActivity(_map, _map.Nodes.Single(n => n.Id == activity.NodeId)), Is.Not.Null);
-                var choice = activity.Choices.FirstOrDefault(c => c.Id == routeChoice && c.Correct && c.RequiredFlags.All(_session.Progress.HasStoryFlag)) ??
-                    activity.Choices.First(c => c.Correct && c.RequiredFlags.All(_session.Progress.HasStoryFlag));
-                Assert.That(_session.TryResolveAdventureActivity(catalog, activity.Id, choice.Id, "leafkit", monsters, System.Guid.NewGuid().ToString("N")), Is.True, id + ": " + _session.LastError);
-                Assert.That(_session.IsAdventureComplete(id), Is.True);
-                if (id == "verdant-reach-main-2")
-                {
-                    string witnessStop = "adv-" + routeChoice;
-                    TravelStop(witnessStop, null);
-                    var witness = _session.GetAdventureActivity(_map, _map.Nodes.Single(n => n.Id == witnessStop));
-                    Assert.That(_session.TryResolveAdventureActivity(catalog, witness.Id, "witness", "leafkit", monsters,
-                        System.Guid.NewGuid().ToString("N")), Is.True, _session.LastError);
-                }
-                string trial = id.EndsWith("-mechanism") ? "a" : id.EndsWith("-balance") ? "b" : null;
-                if (trial != null)
-                {
-                    string section = id.Contains("-ranger-network-") ? "ranger-network" : id.Contains("-willow-refuge-") ? "willow-refuge" : "hollow-witness";
-                    string trialId = "adv-verdant-reach-act-" + section + "-trial-" + trial;
-                    TravelStop(trialId + "-camp", null);
-                    TravelStop(trialId, NodeVisitResult.Battle);
-                }
-            }
-            Assert.That(_session.Progress.HasStoryFlag("adventure-choice-verdant-reach-main-2-" + routeChoice), Is.True);
-            TravelStop("path-rise", NodeVisitResult.Empty);
-            TravelStop("trail-sentinel-path-rise-1", null);
-            TravelStop("sentinel", NodeVisitResult.Battle);
-            TravelStop("shrine", NodeVisitResult.Empty);
-            TravelStop("trail-shrine-guardian-1", null);
-            TravelStop("guardian", NodeVisitResult.Battle);
+            Assert.That(walkedBackLeft, Is.GreaterThanOrEqualTo(1), "The story sends the player back left at least once.");
             Assert.That(_session.Progress.HasCompleted(_map.Id, "guardian"), Is.True);
-            TravelStop("world-passage", NodeVisitResult.Portal);
+            Assert.That(_session.IsWorldCompleted(_map), Is.True);
+            Assert.That(_session.TryBeginPlatformerTravel(_map, "world-passage"), Is.True, _session.LastError);
+            Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
+            Assert.That(_session.VisitNode(_map, "world-passage", 19), Is.EqualTo(NodeVisitResult.Portal));
             Assert.That(_map.Nodes.Single(n => n.Id == "world-passage").TargetWorldId, Is.EqualTo("tideglass-coast"));
         }
 

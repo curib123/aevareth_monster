@@ -154,7 +154,8 @@ namespace Aevareth.UI
 
         private void SuspendPlatformerCourse()
         {
-            _resumeCourse = IsPlatformerOpen;
+            // Only a course that really has a camera can be resumed; a bare owner (a test double, a closing scene) just closes.
+            _resumeCourse = IsPlatformerOpen && _activeCourse != null && _activeCourse.CourseCamera != null;
             if (_resumeCourse) _resumeCourseCamera = _activeCourse.CourseCamera.transform.position;
             ClosePlatformerCourse();
         }
@@ -200,17 +201,29 @@ namespace Aevareth.UI
 
         public WorldProgress PlatformerProgress => _session?.Progress;
 
-        /// <summary>Read-only next reachable story step; keeps existing quest and unlock authority.</summary>
+        /// <summary>
+        /// Read-only location of the active story objective; keeps existing quest and unlock authority. The arrow and the quest marker
+        /// both read it, so they can never disagree. It is the actual event location, wherever the player stands: the course routes
+        /// the player there itself, and walking elsewhere never changes it.
+        /// </summary>
         public bool TryGetPlatformerGuideLocation(out string worldId, out string locationId)
         {
             worldId = _currentMap != null ? _currentMap.Id : null;
             locationId = null;
             if (_session == null || _currentMap == null) return false;
-            var next = ExplorationGuidance.NextStep(_session, _currentMap);
-            if (next == null || string.IsNullOrEmpty(next.Id)) return false;
-            locationId = next.Id;
+            var target = ExplorationGuidance.Destination(_session, _currentMap) ?? ExplorationGuidance.NextStep(_session, _currentMap);
+            if (target == null || string.IsNullOrEmpty(target.Id)) return false;
+            locationId = target.Id;
             return true;
         }
+
+        /// <summary>Whether a main-story step finished in this session still has its visible change to show.</summary>
+        public bool HasPendingStoryChange(string beatId) => _session != null && _session.HasPendingStoryChange(beatId);
+        public bool HasAnyPendingStoryChange => _session != null && _session.HasAnyPendingStoryChange;
+        /// <summary>Marks every session change as shown. Only the course view calls this, once all its props have settled.</summary>
+        public void ClearPendingStoryChanges() => _session?.ClearPendingStoryChanges();
+        /// <summary>True once the saved story has finished the step, whether just now or in an earlier session.</summary>
+        public bool IsStoryStepComplete(string beatId) => _session != null && _session.IsAdventureComplete(beatId);
 
         public bool HasCommittedPlatformerLegendaryEncounter(string worldId, string locationId)
         {
@@ -311,9 +324,16 @@ namespace Aevareth.UI
         public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId) =>
             TryEnterPlatformerLocation(locationId, alternativeLocationId, out _);
 
-        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId, out bool interaction)
+        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId, out bool interaction) =>
+            TryEnterPlatformerLocation(locationId, alternativeLocationId, out interaction, out _);
+
+        /// <summary>
+        /// A location that story state keeps closed (a later step, an earlier unfinished one, a locked world) is simply inert:
+        /// <paramref name="closed"/> is set, nothing opens, nothing is said and the player is never moved. Exploring stays free.
+        /// </summary>
+        public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId, out bool interaction, out bool closed)
         {
-            interaction = false;
+            interaction = closed = false;
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
@@ -324,9 +344,9 @@ namespace Aevareth.UI
                 if (alternative != null && (previous == alternative ||
                     !_session.CanReachPlatformerLocation(_currentMap, node, out _)) &&
                     _session.CanReachPlatformerLocation(_currentMap, alternative, out _)) node = alternative;
-                if (!_session.CanReachPlatformerLocation(_currentMap, node, out string reason))
+                if (!_session.CanReachPlatformerLocation(_currentMap, node, out _))
                 {
-                    ShowFeedback(reason);
+                    closed = true;
                     return false;
                 }
                 bool arrived = previous != node;

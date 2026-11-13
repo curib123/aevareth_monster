@@ -98,22 +98,22 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ACompletedLegacyReturnPassageCannotAnnounceTheFinaleWithoutItsHomecomingFlag()
+        public void ACompletedLegacyReturnPassageCannotAnnounceTheFinaleWithoutTheRestoredStarFlag()
         {
             string folder = Path.Combine(Path.GetTempPath(), "aevareth-finale-audit-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             string path = Path.Combine(folder, "world.json");
             try
             {
+                // Every Guardian beaten and the last passage walked, but the one final-story flag is missing.
                 string nodes = string.Join(",", PostgameRules.WorldIds.Select(id => "\"" + id + "/guardian\"")
                     .Concat(new[] { "\"astral-reverie/world-passage\"" }));
-                string flags = string.Join(",", PostgameRules.FinalStoryFlags.Where(f => f != "concord-homecoming").Select(f => "\"" + f + "\""));
-                File.WriteAllText(path, "{\"version\":13,\"completedNodes\":[" + nodes + "],\"storyFlags\":[" + flags + "]}");
+                File.WriteAllText(path, "{\"version\":13,\"completedNodes\":[" + nodes + "],\"storyFlags\":[]}");
                 var session = new WorldSession(path);
                 string saved = File.ReadAllText(path);
                 Assert.That(PostgameRules.MainAdventureComplete(session.Progress), Is.False);
-                Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Concord Homecoming").And.Not.Contain("story complete"));
-                Assert.That(File.ReadAllText(path), Is.EqualTo(saved));
+                Assert.That(CampaignJournal.Objective(session.Progress), Does.Not.Contain("story complete"));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(saved), "Reading the journal must not save.");
             }
             finally { File.Delete(path); Directory.Delete(folder); }
         }

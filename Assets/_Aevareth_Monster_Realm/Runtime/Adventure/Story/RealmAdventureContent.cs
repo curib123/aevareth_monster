@@ -268,10 +268,10 @@ namespace Aevareth.Adventure
                 foreach(Branch branch in Branches.Where(item=>item.World==world)) AddBranch(branch,activities,quests);
                 AddPostgame(world,activities,quests,challenges);
             }
-            activities.Add(Activity("concord-epilogue",WorldIds[0],"adv-concord-epilogue","The Concord Comes Home","Lira and the Ten Keepers",
-                "Ten guardians have answered, the forest and sea remember their song, and your companions have returned from the last star road. The keepers ask what the new concord should remember first. Your answer becomes the first entry in a new expedition journal; the champions, hidden guardian investigations and Tower remain voluntary journeys.",
-                "concord-homecoming",AdventureKind.Epilogue,new[]{Answer("companions","Remember the companions we sheltered","The keepers name the creatures whose lives changed. The concord leaves a place for every companion and opens its new expedition board."),Answer("neighbors","Remember how neighbors answered","Each keeper thanks another realm. Their shared journal opens the champions' accord, guardian investigations and the Concord Tower.")},
-                new[]{"lanterns-beacon-restored","lanterns-homecoming","concord-homecoming"},experience:0));
+            activities.Add(Activity("concord-epilogue",WorldIds[0],"adv-concord-epilogue",FallingStarStory.EpilogueTitle,"Lira and the Ten Keepers",
+                FallingStarStory.EpiloguePrompt.Replace("\n"," "),
+                "concord-homecoming",AdventureKind.Epilogue,FallingStarStory.EpilogueChoices.Select(c=>Answer(c.id,c.caption,c.response)).ToArray(),
+                new[]{FallingStarStory.RestoredFlag},experience:0));
             for(int floor=1;floor<=20;floor++)
             {
                 int world=(floor-1)%10;string id="concord-tower-"+floor.ToString("00");
@@ -294,6 +294,8 @@ namespace Aevareth.Adventure
                     activity.Rewards=new[]{new ItemGrant{ItemId=ItemIds.VitalDraught,Count=1}};
             }
             AddMainActs(activities,quests,chapters);
+            // The Falling Star is each world's only main story; the earlier main quests stay in the catalog, retired and optional.
+            FallingStarStory.Apply(activities,quests,chapters);
             foreach(string map in WorldIds)
             {
                 var finale=activities.First(activity=>activity.Id==map+"-main-5");

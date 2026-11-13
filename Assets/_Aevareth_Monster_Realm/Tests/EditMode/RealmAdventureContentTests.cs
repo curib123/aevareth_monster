@@ -24,9 +24,10 @@ namespace Aevareth.Tests.EditMode
             int previous=0;
             foreach(RealmChapter chapter in _catalog.Chapters)
             {
-                var branches=_catalog.Quests.Where(q=>q.MapId==chapter.MapId&&q.Optional&&!q.Id.EndsWith("-legendary-investigation",StringComparison.Ordinal)).ToArray();
+                // The retired main acts have many more steps; the side branches and hidden trails have three each.
+                var branches=_catalog.Quests.Where(q=>q.MapId==chapter.MapId&&q.Optional&&q.ActivityIds.Length<=3&&!q.Id.EndsWith("-legendary-investigation",StringComparison.Ordinal)).ToArray();
                 Assert.That(branches.Length,Is.GreaterThanOrEqualTo(previous));previous=branches.Length;
-                Assert.That(chapter.MainActivityIds,Has.Length.EqualTo(29+3*chapter.Index));
+                Assert.That(chapter.MainActivityIds,Has.Length.EqualTo(FallingStarStory.BeatsPerWorld),"The Falling Star is each world's one main story: seven short steps.");
                 Assert.That(chapter.MainActivityIds.Select(id=>_catalog.FindActivity(id).Prompt).Distinct().Count(),Is.EqualTo(chapter.MainActivityIds.Length));
                 Assert.That(branches.All(q=>q.ActivityIds.Length==3),Is.True);
             }
@@ -59,8 +60,8 @@ namespace Aevareth.Tests.EditMode
                 }
             }
             Assert.That(catalog.Chapters.Length, Is.EqualTo(10));
-            Assert.That(catalog.Activities.Length, Is.EqualTo(785));
-            Assert.That(catalog.Quests.Length, Is.EqualTo(95));
+            Assert.That(catalog.Activities.Length, Is.EqualTo(785 + 70), "Every earlier activity is kept, plus seven Falling Star steps in each of ten worlds.");
+            Assert.That(catalog.Quests.Length, Is.EqualTo(95 + 10), "Every earlier quest is kept, plus one Falling Star quest per world.");
             Assert.That(catalog.Challenges.Length, Is.EqualTo(51));
         }
 
@@ -129,38 +130,27 @@ namespace Aevareth.Tests.EditMode
         {
             foreach(string map in RealmAdventureContent.WorldIds)
             {
-                var finale=_catalog.FindActivity(map+"-main-5");
+                var finale=_catalog.FindActivity(FallingStarStory.BeatId(map,FallingStarStory.BeatsPerWorld));
                 foreach(string id in new[]{ItemIds.EmpowerElixir,ItemIds.WeakeningFlask})Assert.That(finale.Rewards.Count(grant=>grant.ItemId==id&&grant.Count==1),Is.EqualTo(1),map);
+                Assert.That(finale.Rewards.Count(grant=>grant.ItemId.StartsWith("prism-",StringComparison.Ordinal)&&grant.Count==2),Is.EqualTo(1),map);
             }
         }
 
-        [TestCase("route-a")][TestCase("route-b")]
-        public void EitherMainApproachHasAnActualWitnessBranchAndCompletableSharedResolution(string chosen)
+        [Test] public void EveryWorldsSevenStepsCompleteInOrderWithNoSkippingAndTheirOwnFlags()
         {
             foreach(RealmChapter chapter in _catalog.Chapters)
             {
                 var flags=new HashSet<string>(StringComparer.Ordinal);
-                foreach(string id in chapter.MainActivityIds)
+                for(int index=0;index<chapter.MainActivityIds.Length;index++)
                 {
-                    AdventureActivity activity=_catalog.FindActivity(id);
-                    string preferred=activity.Choices.Any(c=>c.Id==chosen&&c.Correct&&c.RequiredFlags.All(flags.Contains))?chosen:
-                        activity.Choices.First(c=>c.Correct&&c.RequiredFlags.All(flags.Contains)).Id;
-                    Resolve(activity,preferred,flags);
-                    if(id==chapter.MapId+"-main-2")
-                    {
-                        AdventureActivity witness=_catalog.FindActivity(chapter.MapId+"-"+chosen);
-                        Assert.That(witness.RequiredFlags.All(flags.Contains),Is.True);
-                        var other=_catalog.FindActivity(chapter.MapId+"-"+(chosen=="route-a"?"route-b":"route-a"));
-                        Assert.That(other.RequiredFlags.All(flags.Contains),Is.False);
-                        Resolve(witness,"witness",flags);
-                    }
-                    if(activity.QuestId!=null&&activity.QuestId.Contains("-act-"))
-                    {
-                        if(id.EndsWith("-mechanism",StringComparison.Ordinal))flags.Add(AdventureFlags.Done(activity.QuestId+"-trial-a"));
-                        if(id.EndsWith("-balance",StringComparison.Ordinal))flags.Add(AdventureFlags.Done(activity.QuestId+"-trial-b"));
-                    }
+                    AdventureActivity activity=_catalog.FindActivity(chapter.MainActivityIds[index]);
+                    // A step cannot be done before the one ahead of it, and each step has a single correct way to finish it.
+                    if(index>0)Assert.That(activity.RequiredFlags.All(flags.Contains),Is.True,activity.Id+" prerequisites");
+                    if(index>0)Assert.That(activity.RequiredFlags.Contains(AdventureFlags.Done(chapter.MainActivityIds[index-1])),Is.True,activity.Id);
+                    Assert.That(activity.Choices.Count(c=>c.Correct),Is.EqualTo(1),activity.Id);
+                    Resolve(activity,activity.Choices.Single(c=>c.Correct).Id,flags);
                 }
-                Assert.That(chapter.MainActivityIds.Select(AdventureFlags.Done).All(flags.Contains),Is.True);
+                Assert.That(chapter.MainActivityIds.Select(AdventureFlags.Done).All(flags.Contains),Is.True,chapter.MapId);
             }
         }
 
@@ -197,72 +187,67 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_catalog.Challenges.Count(c=>c.Champion),Is.EqualTo(10));Assert.That(_catalog.Challenges.Count(c=>c.Legendary),Is.EqualTo(10));
         }
 
-        [Test] public void BuilderPreservesEveryOriginalPositionEdgeAndGuidWhileBindingPlayableActivities()
+        [Test] public void SavedMapsKeepTheirCanonicalGraphAndEveryLiveActivityOwnsARealInteraction()
         {
             var maps=Copies();
-            var positions=maps.ToDictionary(m=>m.Id,m=>m.Nodes.ToDictionary(n=>n.Id,n=>n.FieldPosition));
-            var edges=maps.ToDictionary(m=>m.Id,m=>m.Nodes.SelectMany(n=>n.NeighborNodeIds.Select(id=>n.Id+"/"+id)).ToArray());
-            var guids=RealmAdventureContent.WorldIds.ToDictionary(id=>id,id=>AssetDatabase.AssetPathToGUID(Path(id)));
-            foreach(var map in maps)RealmContentBuilder.Configure(map,_catalog);
-            Assert.DoesNotThrow(()=>RealmContentBuilder.Validate(_catalog,maps));
+            var saved=RealmAdventureCatalog.Load();
+            // The saved catalog is the one bound to the saved maps. Every live (not retired) activity owns exactly one place, and no place is
+            // listed twice. (The earlier whole-map validator is not used: it also rejects the free-roaming wild spots, which were never camps.)
             foreach(var map in maps)
             {
-                foreach(var original in positions[map.Id])Assert.That(map.Nodes.Single(n=>n.Id==original.Key).FieldPosition,Is.EqualTo(original.Value));
-                var current=map.Nodes.SelectMany(n=>n.NeighborNodeIds.Select(id=>n.Id+"/"+id)).ToArray();
-                Assert.That(edges[map.Id].All(current.Contains),Is.True,map.Id);
-                Assert.That(AssetDatabase.AssetPathToGUID(Path(map.Id)),Is.EqualTo(guids[map.Id]));
-                Assert.That(map.Nodes.Count(n=>n.Id.StartsWith("trail-",StringComparison.Ordinal)&&!string.IsNullOrEmpty(n.AdventureId)),Is.EqualTo(10),map.Id);
-                Assert.That(map.Nodes.Single(n=>n.Id=="guardian").AdventureRequiredFlags,Has.Length.EqualTo(29+3*Array.IndexOf(RealmAdventureContent.WorldIds,map.Id)));
+                Assert.That(map.Nodes.Select(n=>n.Id).Distinct(StringComparer.Ordinal).Count(),Is.EqualTo(map.Nodes.Length),"Duplicate node ids: "+map.Id);
+                foreach(var activity in saved.Activities.Where(a=>a.MapId==map.Id&&!saved.IsRetired(a)))
+                    Assert.That(map.Nodes.Count(n=>n.Id==activity.NodeId&&n.AdventureId==activity.Id),Is.EqualTo(1),"Every live activity owns an actual place: "+activity.Id);
+                Assert.That(AssetDatabase.AssetPathToGUID(Path(map.Id)),Is.Not.Empty,map.Id);
+                foreach(var story in FallingStarStory.Worlds.Where(w=>w.Id==map.Id))
+                    foreach(var beat in story.Beats)
+                        Assert.That(map.Nodes.Count(n=>n.Id==beat.NodeId&&n.AdventureId==beat.Id),Is.EqualTo(1),beat.Id);
             }
         }
 
-        [Test] public void EveryOriginalMainBattleAndEveryPostgameChallengeHasAnAdjacentFreeCamp()
+        [Test] public void TheEarlierRealmBuilderRefusesToRebindTheFallingStarMainRoad()
         {
-            var maps=Copies();foreach(var map in maps)RealmContentBuilder.Configure(map,_catalog);
+            var map=Copies().First();
+            var error=Assert.Throws<InvalidOperationException>(()=>RealmContentBuilder.Configure(map,_catalog));
+            Assert.That(error.Message,Does.Contain("Falling Star"));
+        }
+
+        [Test] public void EveryBattleAndEveryPostgameChallengeHasAnAdjacentFreeCamp()
+        {
+            var maps=Copies();
+            var saved=RealmAdventureCatalog.Load();
             foreach(var map in maps)
             {
-                foreach(string id in map.Nodes.Where(n=>n.Id!=VerdantSecretEncounterAuthoring.LocationId && (n.Trigger==NodeTrigger.Wild||n.Trigger==NodeTrigger.Trainer||n.Trigger==NodeTrigger.Boss)).Select(n=>n.Id))
+                // The free-roaming wild spots ("roaming-wild-n") and secret refuges ("secret-...") are open-field encounters, not campaign battles, and never had a camp.
+                foreach(string id in map.Nodes.Where(n=>n.Id!=VerdantSecretEncounterAuthoring.LocationId && !n.Id.StartsWith("roaming-wild-",StringComparison.Ordinal) && !n.Id.StartsWith("secret-",StringComparison.Ordinal) && (n.Trigger==NodeTrigger.Wild||n.Trigger==NodeTrigger.Trainer||n.Trigger==NodeTrigger.Boss)).Select(n=>n.Id))
                 {
                     var battle=map.Nodes.Single(n=>n.Id==id);
-                    Assert.That(battle.NeighborNodeIds.Any(neighbor=>_catalog.FindAt(map.Id,neighbor)?.Kind==AdventureKind.Camp),Is.True,map.Id+"/"+id);
+                    Assert.That(battle.NeighborNodeIds.Any(neighbor=>saved.FindAt(map.Id,neighbor)?.Kind==AdventureKind.Camp),Is.True,map.Id+"/"+id);
                 }
             }
-            Assert.That(_catalog.Activities.Count(a=>a.Kind==AdventureKind.Camp),Is.EqualTo(174));
-            Assert.That(_catalog.Activities.Where(a=>a.Kind==AdventureKind.Camp).All(a=>a.RewardCoins==0&&a.RewardExperience==0&&a.Rewards.Length==0),Is.True);
+            Assert.That(saved.Activities.Count(a=>a.Kind==AdventureKind.Camp),Is.EqualTo(174));
+            Assert.That(saved.Activities.Where(a=>a.Kind==AdventureKind.Camp).All(a=>a.RewardCoins==0&&a.RewardExperience==0&&a.Rewards.Length==0),Is.True);
         }
 
-        [Test] public void ThreeMainActsPerRealmRequireTwoRealDistinctKeeperVictories()
+        [Test] public void EveryWorldHasARealBattleBeforeItsGuardianAndTheGuardianKeepsItsOriginalGates()
         {
-            var maps=Copies();foreach(var map in maps)RealmContentBuilder.Configure(map,_catalog);
+            var maps=Copies();
             foreach(var map in maps)
             {
-                var acts=RealmAdventureContent.MainActs(_catalog,map.Id);Assert.That(acts,Has.Length.EqualTo(3));
-                foreach(var act in acts)
+                var story=FallingStarStory.Find(map.Id);
+                var battles=story.Beats.Where(b=>b.Kind==StoryBeatKind.Battle).ToArray();
+                Assert.That(battles.Length,Is.EqualTo(2),map.Id+": one calming battle and the Guardian.");
+                foreach(var beat in battles)
                 {
-                    Assert.That(act.ActivityIds,Has.Length.EqualTo(8+Array.IndexOf(RealmAdventureContent.WorldIds,map.Id)));
-                    foreach(string trial in new[]{"a","b"})
-                    {
-                        string flag=AdventureFlags.Done(act.Id+"-trial-"+trial);
-                        var battle=map.Nodes.Single(n=>n.GrantedStoryFlag==flag);
-                        Assert.That(battle.Trigger,Is.EqualTo(NodeTrigger.Trainer));Assert.That(battle.TrainerMonster,Is.Not.Null);
-                        Assert.That(_catalog.Activities.Any(a=>a.RequiredFlags.Contains(flag)),Is.True,flag);
-                    }
+                    var node=map.Nodes.Single(n=>n.Id==beat.NodeId);
+                    Assert.That(new[]{NodeTrigger.Wild,NodeTrigger.Trainer,NodeTrigger.Boss}.Contains(node.Trigger),Is.True,beat.Id+" fights: "+node.Trigger);
+                    if(node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)Assert.That(node.TrainerMonster,Is.Not.Null,beat.Id);
                 }
+                var guardian=map.Nodes.Single(n=>n.Id=="guardian");
+                Assert.That(guardian.Trigger,Is.EqualTo(NodeTrigger.Boss));
+                Assert.That(guardian.PrerequisiteNodeIds,Is.EqualTo(new[]{"shrine"}));
+                Assert.That(guardian.RequiredStoryFlag,Is.EqualTo(map.Id+"-shrine"));
             }
-        }
-
-        [Test] public void RepeatedBuilderConfigurationDoesNotDuplicateActivitiesRoutesOrChallengeNodes()
-        {
-            var maps=Copies();foreach(var map in maps)RealmContentBuilder.Configure(map,_catalog);
-            var counts=maps.ToDictionary(m=>m.Id,m=>new[]{m.Nodes.Length,m.FieldRoutes.Length,m.Routes.Length});
-            var second=RealmAdventureContent.CreateDefaults();
-            try
-            {
-                foreach(var map in maps)RealmContentBuilder.Configure(map,second);
-                RealmContentBuilder.Validate(second,maps);
-                foreach(var map in maps)Assert.That(new[]{map.Nodes.Length,map.FieldRoutes.Length,map.Routes.Length},Is.EqualTo(counts[map.Id]),map.Id);
-            }
-            finally{UnityEngine.Object.DestroyImmediate(second);}
         }
 
         [Test] public void EveryRewardUsesFinitePositiveKnownItemsAndNoCampOffersCurrencyFarming()

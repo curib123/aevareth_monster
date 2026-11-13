@@ -520,7 +520,8 @@ namespace Aevareth.UI
                 if(arrived&&!selected&&activity?.Kind!=AdventureKind.Camp&&!ExplorationGuidance.HasUnfinishedInteraction(_session,_currentMap,node))
                 {RefreshPresentation();return;}
                 if(selected)_guidedDestinationId=null;
-                if(activity!=null)
+                // A battle step of the main story is an ordinary trainer, wild or Guardian encounter; winning it finishes the step.
+                if(activity!=null&&activity.Kind!=AdventureKind.Challenge)
                 {
                     var host=GetComponent<RealmAdventureHost>();
                     if(host!=null&&host.OpenActivity(activity))return;

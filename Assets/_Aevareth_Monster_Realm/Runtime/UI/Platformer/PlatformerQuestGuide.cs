@@ -45,8 +45,13 @@ namespace Aevareth.UI
         [SerializeField] private Color _ahead = new Color(.96f, .90f, .74f, 1f);   // warm cream
         [SerializeField] private Color _behind = new Color(.80f, .58f, .32f, 1f);  // muted bronze
 
+        [Header("Floating question mark over the character or object the objective needs")]
+        [SerializeField] private PlatformerQuestMarker _marker;
+
         private WorldMapScreen _owner;
         private PlatformerAdventureView _course;
+        private PlatformerStoryPresentation _presentation;
+        private PlatformerStoryProp[] _props = Array.Empty<PlatformerStoryProp>();
         private PlatformerStoryPoint[] _points = Array.Empty<PlatformerStoryPoint>();
         private PlatformerStoryPoint _target;
         private PlatformerRoutePlanner.Graph _graph;
@@ -62,6 +67,9 @@ namespace Aevareth.UI
 
         public string GuidedLocationId => _locationId;
         public bool HasTarget => _target != null;
+        public PlatformerQuestMarker Marker => _marker;
+        /// <summary>The location the question mark is over right now, or null while it is hidden.</summary>
+        public string MarkedLocationId => _marker != null && _marker.IsShowing ? _locationId : null;
         /// <summary>The most recent aim shown, for tests and diagnostics.</summary>
         public Aim CurrentAim { get; private set; } = Aim.Arrived;
         /// <summary>The spot the arrow currently aims at (a route stop, or the objective itself).</summary>
@@ -74,6 +82,8 @@ namespace Aevareth.UI
             // Includes scene-only story points and authored prefab points.
             _points = course != null ? course.GetComponentsInChildren<PlatformerStoryPoint>(true) :
                 Array.Empty<PlatformerStoryPoint>();
+            _presentation = course != null ? course.GetComponent<PlatformerStoryPresentation>() : null;
+            _props = course != null ? course.GetComponentsInChildren<PlatformerStoryProp>(true) : Array.Empty<PlatformerStoryProp>();
             // The course's own platforms and ladders. Read once per binding; no objects are created.
             _graph = course != null ? PlatformerRoutePlanner.FromCourse(course.transform) : null;
             _locationId = null;
@@ -176,13 +186,35 @@ namespace Aevareth.UI
             if (_fade != null) _fade.alpha = 0f;
         }
 
+        // The question mark and the arrow read the same objective location, so they can never disagree.
+        private void UpdateMarker(bool visible)
+        {
+            if (_marker == null) return;
+            Bounds bounds = default;
+            bool show = visible && TryGetMarkerBounds(out bounds);
+            _marker.Present(show, bounds);
+        }
+
+        private bool TryGetMarkerBounds(out Bounds bounds)
+        {
+            bounds = default;
+            if (string.IsNullOrEmpty(_locationId)) return false;
+            if (_presentation != null && _presentation.TryGetVisibleBounds(_worldId, _locationId, out bounds)) return true;
+            foreach (var prop in _props)
+                if (prop != null && prop.isActiveAndEnabled && string.Equals(prop.MarkerLocationId, _locationId, StringComparison.Ordinal) &&
+                    prop.TryGetShownBounds(out bounds)) return true;
+            return false;
+        }
+
         private void LateUpdate()
         {
             if (Time.unscaledTime >= _nextRefreshAt) RefreshTarget();
-            bool visible = _target != null && _player != null && _owner != null &&
+            bool onCourse = _target != null && _owner != null &&
                 _course != null && !_course.IsPauseOpen && !_owner.IsModalOpen &&
                 !_owner.IsLoading && !_owner.IsTravelling &&
                 _owner.CurrentMap != null && _owner.CurrentMap.Id == _worldId;
+            bool visible = onCourse && _player != null;
+            UpdateMarker(onCourse);
             if (_fade == null) return;
             _fade.interactable = false;
             _fade.blocksRaycasts = false;

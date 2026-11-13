@@ -124,7 +124,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator LockedEncounterReturnsThePlayerToTheLastCheckpoint()
+        public IEnumerator LockedStoryPointIsInertAndNeverMovesThePlayer()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             map.Id = "test-world";
@@ -191,18 +191,15 @@ namespace Aevareth.Tests.PlayMode
                 Physics2D.SyncTransforms();
                 yield return new WaitForFixedUpdate();
                 yield return new WaitForFixedUpdate();
-                Assert.That(body.position.x, Is.EqualTo(checkpoint.position.x).Within(.1f));
+                // A place that story state keeps closed is inert: the player is never sent back, nothing opens and nothing is saved.
+                Assert.That(body.position.x, Is.GreaterThan(checkpoint.position.x + 1f), "A closed story point must not teleport the player.");
                 Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("entry"));
                 Assert.That(session.Progress.Coins, Is.EqualTo(coins));
                 yield return null;
                 yield return new WaitForFixedUpdate();
-                Assert.That(right.IsPressed, Is.False, "A touch held through the gate must not keep moving the player.");
-                Assert.That(body.linearVelocity.x, Is.EqualTo(0f).Within(.01f));
+                Assert.That(right.IsPressed, Is.True, "Walking through a closed story point must not interrupt the player's own input.");
+                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f), "The player keeps walking through a closed story point.");
                 right.OnPointerUp(pointer);
-                right.OnPointerDown(pointer);
-                yield return null;
-                yield return new WaitForFixedUpdate();
-                Assert.That(body.linearVelocity.x, Is.GreaterThan(0f), "Movement should resume after a fresh press.");
             }
             finally
             {

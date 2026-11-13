@@ -1,0 +1,220 @@
+using System;
+using UnityEngine;
+
+namespace Aevareth.UI
+{
+    /// <summary>
+    /// Shows a saved story change in the playable course: a path blocked by dark vines, a machine that is dark, a polluted spring.
+    /// The stages, their art, colliders and tints are authored in the course prefab. This presenter only reads which main-story
+    /// steps are saved as finished and shows the matching stage; it never grants, saves or decides anything.
+    /// A step finished in this session plays its change once as a short animation (after any dialogue closes). After a restart,
+    /// a battle or a load the course simply appears in its saved state.
+    /// </summary>
+    public sealed class PlatformerStoryProp : MonoBehaviour
+    {
+        [Serializable]
+        public struct Tint
+        {
+            public SpriteRenderer Renderer;
+            public Color Color;
+        }
+
+        /// <summary>One look of the prop. Stage 0 is the story before any step is finished.</summary>
+        [Serializable]
+        public sealed class Stage
+        {
+            [Tooltip("Objects shown in this stage. They fade in and out when the stage changes.")]
+            public GameObject[] Show = Array.Empty<GameObject>();
+            [Tooltip("Colliders that are solid only in this stage (an obstacle that really blocks the path).")]
+            public Collider2D[] Solid = Array.Empty<Collider2D>();
+            [Tooltip("Renderer colors this stage settles on (for example a dim, lifeless landmark and its lit self).")]
+            public Tint[] Tints = Array.Empty<Tint>();
+        }
+
+        [SerializeField] private string _worldId;
+        [Tooltip("Main-story step ids, in story order. Stage N is shown when exactly the first N of them are finished.")]
+        [SerializeField] private string[] _steps = Array.Empty<string>();
+        [SerializeField] private Stage[] _stages = Array.Empty<Stage>();
+        [Tooltip("Where the quest marker goes when this prop is the objective (a map location id). Empty when an NPC carries it.")]
+        [SerializeField] private string _markerLocationId;
+        [SerializeField] private ParticleSystem _burst;
+        [SerializeField] private string _cue = "sfx_world_puzzle_success";
+        [SerializeField, Min(.1f)] private float _transitionSeconds = 1.25f;
+
+        private WorldMapScreen _owner;
+        private int _shown = -1;
+        private int _from, _to;
+        private float _time = -1f;
+        private Color[][] _fromTints;
+        private bool _bound;
+
+        public string WorldId => _worldId;
+        public string MarkerLocationId => _markerLocationId;
+        public int StageCount => _stages != null ? _stages.Length : 0;
+        public int ShownStage => _shown;
+        public bool IsTransitioning => _time >= 0f;
+        public string[] Steps => _steps;
+
+        public void BindOwner(WorldMapScreen owner)
+        {
+            _owner = owner;
+            _shown = -1;
+            _time = -1f;
+            _bound = true;
+            Refresh(true);
+        }
+
+        private void OnEnable()
+        {
+            _shown = -1;
+            _time = -1f;
+            if (_bound) Refresh(true);
+        }
+
+        /// <summary>How many of this prop's steps are finished in the saved story, counted in order.</summary>
+        public int SavedStage()
+        {
+            if (_owner == null || _steps == null) return 0;
+            int stage = 0;
+            for (int i = 0; i < _steps.Length; i++)
+            {
+                if (!_owner.IsStoryStepComplete(_steps[i])) break;
+                stage = i + 1;
+            }
+            return Mathf.Min(stage, Mathf.Max(0, StageCount - 1));
+        }
+
+        /// <summary>True when the stage change should still be shown as an animation: its step finished in this session.</summary>
+        private bool ChangePending(int stage) =>
+            stage > 0 && stage - 1 < _steps.Length && _owner != null && _owner.HasPendingStoryChange(_steps[stage - 1]);
+
+        private void LateUpdate()
+        {
+            if (!_bound || _owner == null || StageCount == 0) return;
+            if (_time >= 0f)
+            {
+                _time += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(_time / _transitionSeconds);
+                ApplyTransition(Mathf.SmoothStep(0f, 1f, t));
+                if (t >= 1f) FinishTransition();
+                return;
+            }
+            Refresh(false);
+        }
+
+        /// <summary>Shown stage equals the saved stage and nothing is animating. The course view clears session changes once all props settle.</summary>
+        public bool IsSettled => _bound && _time < 0f && (StageCount == 0 || _shown == SavedStage());
+
+        private void Refresh(bool initial)
+        {
+            if (_owner == null || StageCount == 0) return;
+            int saved = SavedStage();
+            // A step finished in this session shows its "before" first, then changes in front of the player.
+            if (initial && _shown < 0) Snap(ChangePending(saved) ? saved - 1 : saved);
+            if (saved == _shown) return;
+            if (saved < _shown) { Snap(saved); return; }
+            int next = _shown + 1;
+            // A change from an earlier session is simply shown as saved.
+            if (!ChangePending(next)) { Snap(saved); return; }
+            // Wait for dialogue and menus to close so the change is actually seen.
+            if (_owner.IsModalOpen) return;
+            Begin(next);
+        }
+
+        private void Snap(int stage)
+        {
+            _shown = stage;
+            _time = -1f;
+            for (int i = 0; i < _stages.Length; i++)
+            {
+                bool on = i == stage;
+                var s = _stages[i];
+                foreach (var go in s.Show) if (go != null) { go.SetActive(on); SetAlpha(go, 1f); }
+                foreach (var c in s.Solid) if (c != null) c.enabled = on;
+            }
+            foreach (var tint in _stages[stage].Tints) if (tint.Renderer != null) tint.Renderer.color = tint.Color;
+        }
+
+        private void Begin(int stage)
+        {
+            _from = _shown;
+            _to = stage;
+            _time = 0f;
+            var from = _stages[_from];
+            var to = _stages[_to];
+            foreach (var go in to.Show) if (go != null && !Contains(from.Show, go)) { go.SetActive(true); SetAlpha(go, 0f); }
+            // The new stage's solid colliders switch on at once; the old stage's stay solid until the change is over.
+            foreach (var c in to.Solid) if (c != null) c.enabled = true;
+            _fromTints = new Color[to.Tints.Length][];
+            for (int i = 0; i < to.Tints.Length; i++)
+                _fromTints[i] = new[] { to.Tints[i].Renderer != null ? to.Tints[i].Renderer.color : Color.white };
+            if (_burst != null) _burst.Play();
+            if (!string.IsNullOrEmpty(_cue)) AevarethUiRuntime.PlayCue(_cue);
+        }
+
+        private void ApplyTransition(float t)
+        {
+            var from = _stages[_from];
+            var to = _stages[_to];
+            foreach (var go in from.Show) if (go != null && !Contains(to.Show, go)) SetAlpha(go, 1f - t);
+            foreach (var go in to.Show) if (go != null && !Contains(from.Show, go)) SetAlpha(go, t);
+            for (int i = 0; i < to.Tints.Length; i++)
+                if (to.Tints[i].Renderer != null) to.Tints[i].Renderer.color = Color.Lerp(_fromTints[i][0], to.Tints[i].Color, t);
+        }
+
+        private void FinishTransition()
+        {
+            _shown = _to;
+            _time = -1f;
+            Snap(_to);
+        }
+
+        private static bool Contains(GameObject[] list, GameObject item)
+        {
+            if (list == null) return false;
+            foreach (var go in list) if (go == item) return true;
+            return false;
+        }
+
+        private static void SetAlpha(GameObject go, float alpha)
+        {
+            foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                var c = renderer.color;
+                c.a = alpha;
+                renderer.color = c;
+            }
+        }
+
+        /// <summary>Shows one stage at once, with no story and no animation. For editor previews and tests only.</summary>
+        public void PreviewStage(int stage)
+        {
+            if (_stages == null || stage < 0 || stage >= _stages.Length) return;
+            Snap(stage);
+        }
+
+        /// <summary>World-space bounds of what is currently shown, for the quest marker. False while nothing is visible.</summary>
+        public bool TryGetShownBounds(out Bounds bounds)
+        {
+            bounds = default;
+            if (_shown < 0 || _stages == null || _shown >= _stages.Length) return false;
+            bool any = false;
+            foreach (var go in _stages[_shown].Show)
+            {
+                if (go == null || !go.activeInHierarchy) continue;
+                foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>())
+                {
+                    if (renderer.sprite == null || !renderer.enabled) continue;
+                    if (!any) { bounds = renderer.bounds; any = true; } else bounds.Encapsulate(renderer.bounds);
+                }
+            }
+            return any;
+        }
+
+        private void OnValidate()
+        {
+            if (_stages != null && _steps != null && _stages.Length != _steps.Length + 1 && _stages.Length != 0)
+                Debug.LogWarning("PlatformerStoryProp needs one more stage than steps.", this);
+        }
+    }
+}

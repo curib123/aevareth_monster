@@ -38,17 +38,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_path).Progress.HasStoryFlag(missing),Is.True);
         }
 
-        [Test] public void CompletedKeeperStillOffersItsMissingReadyStoryPhase()
-        {
-            MapDefinition map=Map("tideglass-coast");var keeper=map.Nodes.Single(n=>n.Id=="keeper");
-            var session=Load(map.Id,keeper.Id,new[]{map.Id+"/keeper"},new[]{"lanterns-heart-failing"});
-            Assert.That(session.HasNodeEvent(map,keeper),Is.True);
-            Assert.That(session.GetActiveStoryPhase(map,keeper)?.GrantedStoryFlag,Is.EqualTo("lanterns-sea-beacon"));
-            Assert.That(session.VisitNode(map,keeper.Id,1),Is.EqualTo(NodeVisitResult.Dialogue));
-            Assert.That(session.CompleteNode(map,keeper),Is.True);Assert.That(session.Progress.HasStoryFlag("lanterns-sea-beacon"),Is.True);
-            Assert.That(session.Progress.Coins,Is.EqualTo(321));
-        }
-
         [Test] public void CompletedOrdinaryTreasureDoesNotReopenWithoutAMissingOwnFlag()
         {
             MapDefinition map=Map("verdant-reach");var node=map.Nodes.Single(n=>n.Id=="treasure-hollow");

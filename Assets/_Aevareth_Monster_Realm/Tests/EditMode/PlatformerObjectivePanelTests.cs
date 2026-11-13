@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -31,13 +32,14 @@ namespace Aevareth.Tests.EditMode
 
                 panel.Bind(owner);
                 Assert.That(worldName.text, Is.EqualTo("Verdant Reach"));
-                Assert.That(objective.text, Is.EqualTo("meet Lira at the forest lantern."));
+                Assert.That(objective.text, Is.EqualTo("Meet Lira at the village edge."));
 
-                typeof(WorldProgress).GetMethod("GrantStoryFlag", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(session.Progress, new object[] { "lanterns-heart-failing" });
+                var grant = typeof(WorldProgress).GetMethod("GrantStoryFlag", BindingFlags.Instance | BindingFlags.NonPublic);
+                foreach (var beat in FallingStarStory.Find("verdant-reach").Beats.Take(5))
+                    grant.Invoke(session.Progress, new object[] { AdventureFlags.Done(beat.Id) });
                 panel.Refresh();
                 Assert.That(objective.text, Does.Contain("Crown Guardian"));
-                Assert.That(objective.text, Does.Not.Contain("The forest's trust"));
+                Assert.That(objective.text, Does.Not.Contain("Lira"));
             }
             finally
             {

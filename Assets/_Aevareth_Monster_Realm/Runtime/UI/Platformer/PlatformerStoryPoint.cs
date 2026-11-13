@@ -17,6 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
         [SerializeField] private bool _onlyWhenAvailable;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
+        [SerializeField, Min(0.1f)] private float _closedRetrySeconds = .5f;
         private bool _handled;
         private float _retryAt;
 
@@ -78,7 +79,16 @@ namespace Aevareth.UI
             if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return;
             _handled = true;
             bool interaction = _chest != null && !_owner.IsPlatformerTreasureCollected(_worldId, _locationId);
-            bool entered = _chest != null ? _chest.TryOpen() : _owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId, out interaction);
+            bool closed = false;
+            bool entered = _chest != null ? _chest.TryOpen() : _owner.TryEnterPlatformerLocation(_locationId, _alternativeLocationId, out interaction, out closed);
+            if (closed)
+            {
+                // Story state keeps this place closed for now (a later step, or an earlier one still unfinished). It stays
+                // inert and silent: nothing opens, nobody is moved, and it re-checks quietly while the player stands in it.
+                _handled = false;
+                _retryAt = Time.unscaledTime + _closedRetrySeconds;
+                return;
+            }
             if (entered)
             {
                 if (interaction) _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();

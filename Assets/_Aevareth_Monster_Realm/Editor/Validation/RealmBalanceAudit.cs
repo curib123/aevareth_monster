@@ -283,7 +283,8 @@ namespace Aevareth.Editor
                 int level=MonsterGrowth.LevelFromExperience(Xp[Events%Xp.Length]);bool trainer=node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss;
                 if(node.Id=="guardian")World.ActiveBeforeGuardian=level;
                 Award(MonsterGrowth.RewardExperience(node.Level,trainer,node.Trigger==NodeTrigger.Boss,level),false);
-                if(IsMainTrial(node)){World.TrialVictories++;Result.TrialVictories++;}else{World.OriginalVictories++;Result.OriginalVictories++;}
+                // In the Falling Star every mandatory fight is counted once as a campaign victory, even where it stands on a retired act's trial node.
+                if(!Expanded&&IsMainTrial(node)){World.TrialVictories++;Result.TrialVictories++;}else{World.OriginalVictories++;Result.OriginalVictories++;}
                 if(!string.IsNullOrEmpty(node.GrantedStoryFlag))Flags.Add(node.GrantedStoryFlag);
             }
             internal void Require(string flag)
@@ -330,22 +331,29 @@ namespace Aevareth.Editor
                 if(sim.CatchUp&&GameBalance.Current.EarnedCatchUpEnabled){int floor=MonsterGrowth.ExperienceForLevel(GameBalance.Current.CatchUpLevel(world));for(int i=0;i<sim.Xp.Length;i++){int add=Math.Max(0,floor-sim.Xp[i]);sim.Xp[i]+=add;sim.World.CatchUpExperience+=add;}}
                 if(expanded)
                 {
+                    // The Falling Star: seven steps per world. The fought ones (a friendly duel and the Guardian) are battles; the rest are quest steps.
                     foreach(string id in catalog.Chapters.Single(c=>c.MapId==map.Id).MainActivityIds)
                     {
-                        if(id==map.Id+"-main-3")sim.Battle(map,map.Nodes.Single(n=>n.Id=="wild-meadow"));
-                        if(id==map.Id+"-main-4")sim.Battle(map,map.Nodes.Single(n=>n.Id=="wild-canopy"));
-                        if(id==map.Id+"-main-5")sim.Battle(map,map.Nodes.Single(n=>n.Id=="wild-ruins"));
-                        sim.Activity(catalog.FindActivity(id),true);
+                        var step=catalog.FindActivity(id);
+                        if(step.Kind==AdventureKind.Challenge)
+                        {
+                            sim.Battle(map,map.Nodes.Single(n=>n.Id==step.NodeId));
+                            sim.Completed.Add(step.Id);sim.Flags.Add(AdventureFlags.Done(step.Id));sim.World.MainActivities++;
+                        }
+                        else sim.Activity(step,true);
                     }
                 }
-                else foreach(string id in new[]{"wild-meadow","wild-canopy","wild-ruins"})sim.Battle(map,map.Nodes.Single(n=>n.Id==id));
-                sim.Battle(map,map.Nodes.Single(n=>n.Id=="sentinel"));
-                if(world==1){var land=maps[0];sim.Battle(land,land.Nodes.Single(n=>n.Id=="root-warden"));}
-                sim.Battle(map,map.Nodes.Single(n=>n.Id=="guardian"));
+                else
+                {
+                    foreach(string id in new[]{"wild-meadow","wild-canopy","wild-ruins"})sim.Battle(map,map.Nodes.Single(n=>n.Id==id));
+                    sim.Battle(map,map.Nodes.Single(n=>n.Id=="sentinel"));
+                    if(world==1){var land=maps[0];sim.Battle(land,land.Nodes.Single(n=>n.Id=="root-warden"));}
+                    sim.Battle(map,map.Nodes.Single(n=>n.Id=="guardian"));
+                }
                 sim.World.PartyExperience=(int[])sim.Xp.Clone();sim.World.PartyLevels=sim.Xp.Select(MonsterGrowth.LevelFromExperience).ToArray();worlds.Add(sim.World);
                 if(sim.Result.FirstCapWorld<0&&sim.World.PartyLevels.Any(l=>l==100))sim.Result.FirstCapWorld=world;
             }
-            sim.Result.Worlds=worlds.ToArray();if(sim.Result.OriginalVictories!=51||expanded&&sim.Result.TrialVictories!=60)throw new InvalidOperationException("Campaign audit omitted or duplicated mandatory victories.");return sim.Result;
+            sim.Result.Worlds=worlds.ToArray();if(sim.Result.OriginalVictories!=(expanded?20:51)||sim.Result.TrialVictories!=(expanded?0:sim.Result.TrialVictories))throw new InvalidOperationException("Campaign audit omitted or duplicated mandatory victories.");return sim.Result;
         }
     }
 }

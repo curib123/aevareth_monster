@@ -5,7 +5,8 @@ namespace Aevareth.Adventure
     public static class PostgameRules
     {
         public static readonly string[] WorldIds={"verdant-reach","tideglass-coast","emberfall-peaks","zephyr-heights","stormforge-reach","frostveil-expanse","dawnspire-sanctuary","umbral-hollow","venomfen-marsh","astral-reverie"};
-        public static readonly string[] FinalStoryFlags={"lanterns-heart-failing","lanterns-sea-beacon","lanterns-echo-pearl","lanterns-hidden-root-open","lanterns-root-spark","lanterns-beacon-restored","lanterns-homecoming","sanctuary-epilogue","concord-homecoming"};
+        /// <summary>The campaign's closing milestone: the Falling Star restored. Saves of the earlier story receive it through migration.</summary>
+        public static readonly string[] FinalStoryFlags={FallingStarStory.RestoredFlag};
         public static bool MainAdventureComplete(WorldProgress progress)
         {if(progress==null)return false;foreach(string id in WorldIds)if(!progress.HasCompleted(id,"guardian"))return false;return HasFlags(progress,FinalStoryFlags);}
         public static bool HasFlags(WorldProgress progress,string[] flags)

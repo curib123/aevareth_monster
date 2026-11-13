@@ -48,7 +48,8 @@ namespace Aevareth.Adventure
             if (!chapterComplete) return false;
             foreach (var quest in catalog.Quests ?? Array.Empty<RealmQuest>())
             {
-                if (quest == null || quest.MapId != mapId || quest.Optional) continue;
+                // A retired quest was taken out of play (the earlier world story); its saved ids and flags stay valid.
+                if (quest == null || quest.MapId != mapId || quest.Optional || quest.Retired) continue;
                 if (quest.ActivityIds == null || quest.ActivityIds.Length == 0) return false;
                 foreach (string id in quest.ActivityIds)
                     if (!IsAdventureComplete(id)) return false;
@@ -67,6 +68,51 @@ namespace Aevareth.Adventure
         }
         public bool PostgameUnlocked=>MainStoryComplete&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
         public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&Progress.HasStoryFlag(AdventureFlags.Done(id));
+
+        // Main-story steps finished during this app session whose visible change (a cleared obstacle, a lit lamp) has not been
+        // shown yet. Never saved: after a restart the course simply loads in its saved state.
+        private readonly HashSet<string> _pendingStoryChanges=new HashSet<string>(StringComparer.Ordinal);
+        public bool HasPendingStoryChange(string beatId)=>!string.IsNullOrEmpty(beatId)&&_pendingStoryChanges.Contains(beatId);
+        /// <summary>Called by the course once every prop has finished showing its change, so it is never replayed.</summary>
+        public void ClearPendingStoryChanges()=>_pendingStoryChanges.Clear();
+        public bool HasAnyPendingStoryChange=>_pendingStoryChanges.Count>0;
+
+        /// <summary>
+        /// A main-story battle (a Challenge step bound to a trainer, wild or Guardian node) is finished by winning it. The grant joins the
+        /// battle's own atomic save and only counts while that step is the active one, so an early or out-of-order win earns nothing.
+        /// </summary>
+        private string GrantChallengeBeat(WorldProgress updated,MapDefinition map,MapNodeDefinition node)
+        {
+            var catalog=AdventureCatalog;if(catalog==null||updated==null||map==null||node==null)return null;
+            var activity=!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id);
+            if(activity==null||activity.Kind!=AdventureKind.Challenge||activity.MapId!=map.Id||activity.NodeId!=node.Id||catalog.IsRetired(activity))return null;
+            string done=AdventureFlags.Done(activity.Id);
+            if(updated.HasStoryFlag(done)||!PostgameRules.HasFlags(Progress,activity.RequiredFlags)||MainActivityOrderReason(activity).Length>0)return null;
+            updated.AddCoins(Math.Max(0,activity.RewardCoins));
+            updated.AddCrystals(Math.Max(0,activity.RewardCrystals));
+            if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
+                if(grant!=null&&grant.Count>0&&_adventureCommerce?.FindItem(grant.ItemId)!=null)updated.GrantRewardItem(grant.ItemId,grant.Count);
+            foreach(var choice in activity.Choices??Array.Empty<AdventureChoice>())
+                if(choice!=null&&choice.Correct&&choice.GrantedFlags!=null)
+                    foreach(string flag in choice.GrantedFlags)if(!string.IsNullOrWhiteSpace(flag))updated.GrantStoryFlag(flag);
+            updated.GrantStoryFlag(done);
+            return activity.Id;
+        }
+
+        /// <summary>The one-time world crystals, claimed by whichever finishes the world last: its Guardian or its final story step.</summary>
+        private void ClaimWorldCompletion(WorldProgress updated,MapDefinition map)
+        {
+            if(updated==null||map==null)return;
+            string worldClaim="world-complete:"+map.Id;
+            if(updated.HasCommerceClaim(worldClaim))return;
+            // IsWorldCompleted reads the session's current Progress; briefly point it at the in-progress update
+            // so this first-time check sees the milestone just earned.
+            var previousProgress=Progress;Progress=updated;bool worldDone;
+            try{worldDone=IsWorldCompleted(map);}finally{Progress=previousProgress;}
+            if(!worldDone)return;
+            updated.AddCrystals(GameBalance.Current.WorldCompletionCrystalReward);
+            updated.ClaimCommerce(worldClaim);
+        }
         public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;
         private bool AdventureFail(string id,string text){_adventureResponseId=id;_adventureResponse=text;return CommerceFail(text);}
 
@@ -78,9 +124,15 @@ namespace Aevareth.Adventure
             var active=GetActiveMonster(starterId,monsters);if(active==null)return CommerceFail("Your saved first bond needs its original monster definition.");
             if(!TryInitializePrisms(commerce,active.Element))return false;
             const string marker="adventure-system-initialized";
-            if(Progress.HasStoryFlag(marker))return true;
-            var updated=Progress.Copy();updated.GrantStoryFlag(marker);
-            if(!PostgameRules.IsLegacy(updated))updated.GrantStoryFlag(AdventureFlags.Initialized);
+            if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag))return true;
+            var updated=Progress.Copy();
+            if(!updated.HasStoryFlag(marker))
+            {
+                updated.GrantStoryFlag(marker);
+                if(!PostgameRules.IsLegacy(updated))updated.GrantStoryFlag(AdventureFlags.Initialized);
+            }
+            // One-time, flags only: a world the player already beat counts as finished in the new story. No reward is granted again.
+            FallingStarStory.Migrate(updated);
             return CommitCommerce(updated);
         }
         public AdventureActivity GetAdventureActivity(MapDefinition map,MapNodeDefinition node)
@@ -94,7 +146,9 @@ namespace Aevareth.Adventure
         {
             if(activity==null)return "This discovery is unavailable.";
             if(HasPendingBattle||Encounter!=null||IsTravelling)return "Finish your current journey action first.";
-            if(activity.Kind==AdventureKind.Epilogue)return CanBeginEpilogue(AdventureCatalog)?string.Empty:"Unite all ten guardians and finish the Lanterns story before the Home epilogue.";
+            // A battle step is finished by winning its battle, never by choosing a dialogue response.
+            if(activity.Kind==AdventureKind.Challenge)return "Win the battle to finish this step.";
+            if(activity.Kind==AdventureKind.Epilogue)return CanBeginEpilogue(AdventureCatalog)?string.Empty:"Restore the Falling Star in all ten worlds before the Home epilogue.";
             if(activity.Postgame&&!PostgameUnlocked)return "Finish the Concord Home epilogue first.";
             string orderReason = MainActivityOrderReason(activity);
             if (orderReason.Length > 0) return orderReason;
@@ -155,8 +209,11 @@ namespace Aevareth.Adventure
             {var node=AdventureNode(sourceMap,activity.NodeId);if(node!=null)updated.Complete(sourceMap,node);}
             updated.GrantStoryFlag(AdventureFlags.Done(activityId));updated.GrantStoryFlag(AdventureFlags.Choice(activityId,choiceId));
             if(activity.Kind==AdventureKind.Epilogue)updated.GrantStoryFlag(AdventureFlags.EpilogueDone);
+            // A final story step can be what finishes a world whose Guardian is already beaten.
+            if(activity.Kind!=AdventureKind.Camp&&_adventureMaps.TryGetValue(activity.MapId??string.Empty,out var claimMap))ClaimWorldCompletion(updated,claimMap);
             updated.RecordCommerceReceipt(transactionId,operation);
             if(!CommitCommerce(updated))return AdventureFail(activityId,LastError);
+            if(activity.Kind!=AdventureKind.Camp)_pendingStoryChanges.Add(activity.Id);
             _adventureResponse=choice.Response;RecoveryRevision++;return true;
         }
         public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&MainStoryComplete&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;
@@ -201,7 +258,7 @@ namespace Aevareth.Adventure
             updated.RecordCommerceReceipt(transactionId,operation);return CommitCommerce(updated);
         }
         /// <summary>True for a road node whose side quest was retired. It stays walkable and unlocked, but has no event.</summary>
-        private bool IsRetiredAdventureNode(MapDefinition map,MapNodeDefinition node)
+        internal bool IsRetiredAdventureNode(MapDefinition map,MapNodeDefinition node)
         {
             var catalog=AdventureCatalog;if(catalog==null||map==null||node==null)return false;
             var activity=!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id);
@@ -214,17 +271,13 @@ namespace Aevareth.Adventure
                 AdventureCatalog != null && !AdventureCatalog.IsWorldStoryValid(map.Id))
                 return "This realm's story is unavailable. Your progress is preserved.";
             if(IsRetiredAdventureNode(map,node))return string.Empty;
-            if(node.AdventureRequiredFlags!=null&&node.AdventureRequiredFlags.Length>0&&!(node.Id=="guardian"&&PostgameRules.IsLegacy(Progress)))
+            // A save from before the expansion was never required to finish the story, so its road stays open.
+            if(node.AdventureRequiredFlags!=null&&node.AdventureRequiredFlags.Length>0&&!PostgameRules.IsLegacy(Progress))
                 if(!PostgameRules.HasFlags(Progress,node.AdventureRequiredFlags))return "Follow this realm's journal clues and complete the required investigations first.";
             return string.Empty;
         }
-        private string AdventureWorldLockedReason(MapDefinition map)
-        {
-            if(map!=null&&map.Id=="emberfall-peaks"&&Progress.HasStoryFlag(AdventureFlags.Initialized)&&!PostgameRules.IsLegacy(Progress)&&
-                (!Progress.HasStoryFlag("lanterns-beacon-restored")||!Progress.HasStoryFlag("lanterns-homecoming")||!Progress.HasStoryFlag("sanctuary-epilogue")))
-                return "Restore Mira's beacon, share the Lanterns homecoming with Lira, and rest at Home before following the road to Emberfall.";
-            return string.Empty;
-        }
+        // The Lanterns thread no longer gates any world: each world opens when the one before it is finished (guardian and story).
+        private string AdventureWorldLockedReason(MapDefinition map)=>string.Empty;
         private bool ApplyAdventureBattleResult(WorldProgress updated,EncounterContext encounter,BattleState battle,bool victory,bool captured)
         {
             if(!victory||encounter==null)return true;

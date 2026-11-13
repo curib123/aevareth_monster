@@ -44,24 +44,46 @@ namespace Aevareth.Editor
 
         private static string Clean(string value) => (value ?? string.Empty).Replace('\t', ' ').Replace('\n', ' ');
 
-        public static List<Stop> Walk(string preferredRoute)
+        /// <summary>The whole journey: every stop in order, the finished session, and how often the save was reloaded on the way.</summary>
+        public sealed class Journey
         {
-            var stops = new List<Stop>();
-            var catalog = RealmAdventureCatalog.Load();
+            public List<Stop> Stops = new List<Stop>();
+            public WorldSession World;
+            public RealmAdventureCatalog Catalog;
+            public MapDefinition[] Maps;
+            public MonsterDefinition[] Monsters;
+            public int Reloads;
+        }
+
+        public static List<Stop> Walk(string preferredRoute) => Play(preferredRoute, null).Stops;
+
+        /// <summary>
+        /// Plays the guided journey where the arrow and the question mark point, on foot, with supplied battle victories. With a checkpoint
+        /// path every committed stop is reloaded from disk (and an interrupted walk is resumed) before the journey carries on from the
+        /// reloaded save. Throws if the journey stalls, loops or ends before the Falling Star is restored.
+        /// </summary>
+        public static Journey Play(string preferredRoute, string checkpointPath)
+        {
+            var journey = new Journey { Catalog = RealmAdventureCatalog.Load() };
             var commerce = CommerceCatalog.Load();
-            var maps = RealmAdventureContent.WorldIds.Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset")).ToArray();
-            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
+            var catalog = journey.Catalog;
+            var maps = journey.Maps = RealmAdventureContent.WorldIds.Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset")).ToArray();
+            var monsters = journey.Monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
                 .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
-            var world = new WorldSession();
+            var stops = journey.Stops;
+            var world = checkpointPath == null ? new WorldSession() : new WorldSession(checkpointPath);
             if (!world.TryInitializeAdventure(catalog, commerce, Starter, monsters)) throw new InvalidOperationException(world.LastError);
             world.SelectMap(maps[0]);
-            for (int step = 0; step < 6000 && !PostgameRules.MainAdventureComplete(world.Progress); step++)
+            var visits = new Dictionary<string, int>();
+            for (int step = 0; step < 1500 && !PostgameRules.MainAdventureComplete(world.Progress); step++)
             {
                 var map = maps.Single(m => m.Id == world.Progress.CurrentMapId);
-                if (world.Progress.HasStoryFlag("lanterns-homecoming") && !world.Progress.HasStoryFlag("sanctuary-epilogue"))
-                    if (!world.TryRecordHomeRest(Starter, monsters)) throw new InvalidOperationException(world.LastError);
-                var next = ExplorationGuidance.NextStep(world, map);
+                // The walk goes where the arrow and the question mark point: the real location of the active step, reached on foot.
+                var next = ExplorationGuidance.Destination(world, map) ?? ExplorationGuidance.NextStep(world, map);
                 if (next == null) throw new InvalidOperationException("No next step in " + map.Id + ": " + world.GetQuestObjective());
+                string loopKey = map.Id + "/" + next.Id + "/" + world.Progress.StoryFlags.Count + "/" + world.Progress.CompletedNodes.Count;
+                visits.TryGetValue(loopKey, out int seen);
+                if ((visits[loopKey] = seen + 1) >= 3) throw new InvalidOperationException("The guided journey is looping at " + loopKey + ": " + world.GetQuestObjective());
                 var from = world.GetCurrentNode(map);
                 var activity = world.GetAdventureActivity(map, next);
                 stops.Add(new Stop
@@ -72,7 +94,16 @@ namespace Aevareth.Editor
                 });
                 if (next != from)
                 {
-                    if (!world.TryBeginTravel(map, next.Id) || !world.ArriveAtNode()) throw new InvalidOperationException(world.LastError);
+                    if (!world.TryBeginPlatformerTravel(map, next.Id)) throw new InvalidOperationException(map.Id + "/" + next.Id + ": " + world.LastError);
+                    if (checkpointPath != null)
+                    {
+                        // Walking is not saved: a restart in the middle of a walk resumes at the committed origin.
+                        var resumed = new WorldSession(checkpointPath);
+                        if (!resumed.TryInitializeAdventure(catalog, commerce, Starter, monsters)) throw new InvalidOperationException(resumed.LastError);
+                        if (resumed.IsTravelling || resumed.GetCurrentNode(map)?.Id != from?.Id)
+                            throw new InvalidOperationException("An interrupted walk to " + next.Id + " must resume at " + from?.Id + ".");
+                    }
+                    if (!world.ArriveAtNode()) throw new InvalidOperationException(map.Id + "/" + next.Id + ": " + world.LastError);
                 }
                 int before = world.Progress.StoryFlags.Count + world.Progress.CompletedNodes.Count;
                 if (next.Trigger == NodeTrigger.Portal)
@@ -82,15 +113,44 @@ namespace Aevareth.Editor
                 }
                 else Dispatch(world, catalog, monsters, map, next, preferredRoute);
                 stops[stops.Count - 1].Event = world.Progress.StoryFlags.Count + world.Progress.CompletedNodes.Count > before;
+                if (checkpointPath != null) world = Reload(world, checkpointPath, catalog, commerce, monsters, maps, journey);
             }
-            return stops;
+            if (!PostgameRules.MainAdventureComplete(world.Progress))
+                throw new InvalidOperationException("The guided journey ended before the Falling Star was restored: " + world.GetQuestObjective());
+            journey.World = world;
+            return journey;
+        }
+
+        private static WorldSession Reload(WorldSession previous, string path, RealmAdventureCatalog catalog, CommerceCatalog commerce,
+            MonsterDefinition[] monsters, MapDefinition[] maps, Journey journey)
+        {
+            var before = previous.Progress;
+            var map = maps.Single(m => m.Id == before.CurrentMapId);
+            string objective = previous.GetQuestObjective();
+            string next = (ExplorationGuidance.Destination(previous, map) ?? ExplorationGuidance.NextStep(previous, map))?.Id;
+            string committed = File.ReadAllText(path);
+            var loaded = new WorldSession(path);
+            if (!loaded.TryInitializeAdventure(catalog, commerce, Starter, monsters)) throw new InvalidOperationException(loaded.LastError);
+            var after = loaded.Progress;
+            if (after.CurrentMapId != before.CurrentMapId || after.Coins != before.Coins ||
+                !new HashSet<string>(before.StoryFlags).SetEquals(after.StoryFlags) || !new HashSet<string>(before.CompletedNodes).SetEquals(after.CompletedNodes))
+                throw new InvalidOperationException("A reloaded save differs from the committed one at " + before.CurrentMapId + ".");
+            if (loaded.GetQuestObjective() != objective)
+                throw new InvalidOperationException("A reloaded save changed the objective: '" + objective + "' became '" + loaded.GetQuestObjective() + "'.");
+            string reloadedNext = (ExplorationGuidance.Destination(loaded, map) ?? ExplorationGuidance.NextStep(loaded, map))?.Id;
+            if (reloadedNext != next)
+                throw new InvalidOperationException("A reloaded save changed the arrow's target from " + next + " to " + reloadedNext + ".");
+            if (File.ReadAllText(path) != committed) throw new InvalidOperationException("Loading and reading guidance must not write the save.");
+            journey.Reloads++;
+            return loaded;
         }
 
         private static void Dispatch(WorldSession world, RealmAdventureCatalog catalog, MonsterDefinition[] monsters, MapDefinition map,
             MapNodeDefinition node, string preferredRoute)
         {
             var activity = world.GetAdventureActivity(map, node);
-            if (activity != null)
+            // A battle step is finished by fighting it, exactly as the world map dispatches it.
+            if (activity != null && activity.Kind != AdventureKind.Challenge)
             {
                 if (world.AdventureActivityError(activity).Length != 0) return;
                 var choice = activity.Choices.FirstOrDefault(c => c.Id == preferredRoute && c.Correct && c.RequiredFlags.All(world.Progress.HasStoryFlag)) ??

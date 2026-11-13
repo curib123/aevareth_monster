@@ -418,51 +418,6 @@ namespace Aevareth.Tests.EditMode
             return path;
         }
 
-        [Test]
-        public void LegacyLanternQuestReturnsAcrossBothWorldsAndOnlyOpensTheRootAfterRecoveringThePearl()
-        {
-            MapDefinition forest = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/verdant-reach.asset");
-            MapDefinition coast = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/tideglass-coast.asset");
-            var session = LegacyRouteSession();
-            MapNodeDefinition lira = forest.Nodes.Single(node => node.Id == "keeper");
-            MapNodeDefinition mira = coast.Nodes.Single(node => node.Id == "keeper");
-            MapNodeDefinition hidden = forest.Nodes.Single(node => node.Id == "hidden-root");
-            Assert.That(session.CompleteNode(forest, hidden), Is.False);
-            string[] main = { "arrival", "keeper", "path-brook", "wild-meadow", "path-bridge", "wild-canopy", "lorekeeper", "wild-ruins", "path-rise", "sentinel", "shrine", "guardian" };
-            foreach (string id in main) Assert.That(session.CompleteNode(forest, forest.Nodes.Single(node => node.Id == id)), Is.True, session.LastError);
-            Assert.That(session.Progress.HasStoryFlag("lanterns-heart-failing"), Is.True);
-            Assert.That(session.HasNodeEvent(forest, lira), Is.False, "Lira waits for new information after giving her first quest.");
-            Assert.That(session.IsWorldUnlocked(coast), Is.True);
-            foreach (string id in main.TakeWhile(id => id != "path-rise"))
-                Assert.That(session.CompleteNode(coast, coast.Nodes.Single(node => node.Id == id)), Is.True, session.LastError);
-            Assert.That(session.Progress.HasStoryFlag("lanterns-sea-beacon"), Is.True);
-            Assert.That(session.HasNodeEvent(coast, mira), Is.False);
-            Assert.That(session.CompleteNode(coast, coast.Nodes.Single(node => node.Id == "echo-pearl")), Is.True);
-            Assert.That(session.Progress.HasStoryFlag("lanterns-echo-pearl"), Is.True);
-            Assert.That(session.HasNodeEvent(forest, lira), Is.True);
-            Assert.That(session.GetNodeDialogue(forest, lira), Does.Contain("root"));
-            Assert.That(session.CompleteNode(forest, lira), Is.True);
-            Assert.That(session.Progress.HasStoryFlag("lanterns-hidden-root-open"), Is.True);
-            Assert.That(session.CompleteNode(forest, forest.Nodes.Single(node => node.Id == "heart-tree")), Is.True);
-            Assert.That(session.CompleteNode(forest, forest.Nodes.Single(node => node.Id == "root-warden")), Is.True);
-            Assert.That(session.CompleteNode(forest, hidden), Is.True);
-            Assert.That(session.Progress.HasStoryFlag("lanterns-root-spark"), Is.True);
-            Assert.That(session.HasNodeEvent(coast, mira), Is.True);
-            Assert.That(session.CompleteNode(coast, mira), Is.True);
-            Assert.That(session.Progress.HasStoryFlag("lanterns-beacon-restored"), Is.True);
-            Assert.That(session.HasNodeEvent(coast, mira), Is.False);
-            Assert.That(session.HasNodeEvent(forest, lira), Is.True, "The restored beacon unlocks Lira's optional homecoming phase.");
-            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Lira"));
-            Assert.That(session.CompleteNode(forest, lira), Is.True);
-            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Home"));
-            MonsterDefinition companion = forest.EncounterPool[0];
-            Assert.That(session.TryAssignFarm(0,companion.Id,companion.Id,new[]{companion}), Is.True);
-            Assert.That(session.TryRestFarm(companion.Id,new[]{companion}), Is.True);
-            Assert.That(CampaignJournal.Objective(session.Progress), Does.Contain("Tideglass Coast"));
-            Assert.That(CampaignJournal.Objective(session.Progress), Does.Not.Contain("story complete"),
-                "The original homecoming opens the wider concord campaign.");
-        }
-
         [TestCase("verdant-reach")]
         [TestCase("tideglass-coast")]
         [TestCase("emberfall-peaks")]

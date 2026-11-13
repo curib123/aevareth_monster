@@ -130,6 +130,8 @@ namespace Aevareth.Tests.EditMode
                 foreach (var node in map.Nodes.Where(n => n != null && points.Any(p => p.Matches(map.Id, n.Id))))
                 {
                     var activity = !string.IsNullOrEmpty(node.AdventureId) ? adventure.FindActivity(node.AdventureId) : adventure.FindAt(map.Id, node.Id);
+                    // A battle step is fought, not spoken at its place: its guardian or monster has no keeper avatar there.
+                    if (activity != null && activity.Kind == AdventureKind.Challenge) continue;
                     string speaker = activity != null ? activity.Speaker : node.Speaker;
                     string identity = speaker == "Lira" || speaker == "Lira, Grove Keeper" ? "lira" :
                         speaker == "A Lantern Road Tender" ? "shelter-tender" : speaker == "The Practical Keeper" ? "practical-keeper" :
@@ -154,16 +156,19 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(lines, Is.Not.Empty, key);
                     foreach (var line in lines)
                     {
+                        // The hero answers in their own voice; every other line is the location's keeper, with the keeper's portrait.
+                        if (line.Speaker == FallingStarStory.HeroSpeaker) continue;
                         Assert.That(line.Speaker, Is.EqualTo(speaker), key);
                         Assert.That(dialogue.PortraitFor(line), Is.SameAs(portrait), key);
                     }
                     if (activity != null)
                         foreach (var choice in activity.Choices ?? System.Array.Empty<AdventureChoice>())
                             foreach (var line in dialogue.Resolve("activity/" + activity.Id + "/response/" + choice.Id, speaker, node.Portrait, choice.Response))
-                                Assert.That(dialogue.PortraitFor(line), Is.SameAs(portrait), activity.Id + "/" + choice.Id);
+                                if (line.Speaker != FallingStarStory.HeroSpeaker)
+                                    Assert.That(dialogue.PortraitFor(line), Is.SameAs(portrait), activity.Id + "/" + choice.Id);
                     checkedLocations++;
                 }
-                Assert.That(checkedLocations, Is.GreaterThan(35), "The complete course should have a paired avatar and portrait at each human dialogue.");
+                Assert.That(checkedLocations, Is.GreaterThanOrEqualTo(4), "Lira's steps in the Falling Star each need a paired avatar and portrait.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

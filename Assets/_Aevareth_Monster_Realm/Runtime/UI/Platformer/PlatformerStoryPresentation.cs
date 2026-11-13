@@ -16,6 +16,8 @@ namespace Aevareth.UI
             public string LocationId;
             public string AlternativeLocationId;
             public string Identity;
+            [Tooltip("Optional main-story step id. Once it is finished the character stays in the world (idle, no trigger) instead of leaving.")]
+            public string StaysAfterStepId;
         }
 
         [SerializeField] private WorldMapScreen _owner;
@@ -28,6 +30,38 @@ namespace Aevareth.UI
         {
             _owner = owner;
             _progress = null;
+        }
+
+        /// <summary>World bounds of the visible character (sprites only, not labels) shown for a location. False while none is shown.</summary>
+        public bool TryGetVisibleBounds(string worldId, string locationId, out Bounds bounds)
+        {
+            bounds = default;
+            if (_actors == null || string.IsNullOrEmpty(locationId)) return false;
+            foreach (var actor in _actors)
+            {
+                if (actor.Visual == null || !actor.Visual.activeInHierarchy ||
+                    !string.Equals(actor.WorldId, worldId, StringComparison.Ordinal)) continue;
+                bool match = string.Equals(actor.LocationId, locationId, StringComparison.Ordinal) ||
+                    !string.IsNullOrEmpty(actor.AlternativeLocationId) &&
+                    string.Equals(actor.AlternativeLocationId, locationId, StringComparison.Ordinal);
+                if (!match) continue;
+                bool any = false;
+                foreach (var renderer in actor.Visual.GetComponentsInChildren<SpriteRenderer>())
+                {
+                    if (renderer.sprite == null || !renderer.enabled) continue;
+                    if (!any) { bounds = renderer.bounds; any = true; } else bounds.Encapsulate(renderer.bounds);
+                }
+                if (!any) continue;
+                // The title label floats above the head. The marker goes above the label, never over its words.
+                float top = bounds.max.y;
+                foreach (var label in actor.Visual.GetComponentsInChildren<Renderer>())
+                    if (!(label is SpriteRenderer) && label.enabled && label.gameObject.name.StartsWith("Location Label", StringComparison.Ordinal))
+                        // A text mesh has no size until it has been drawn once; until then assume a two-line label.
+                        top = Mathf.Max(top, label.bounds.size.y > .01f ? label.bounds.max.y : label.transform.position.y + .55f);
+                bounds.max = new Vector3(bounds.max.x, top, bounds.max.z);
+                return true;
+            }
+            return false;
         }
 
         private void OnEnable()
@@ -57,8 +91,10 @@ namespace Aevareth.UI
                         visible |= otherVisible;
                         needed |= otherNeeded;
                     }
-                    _available[i] = found && visible;
-                    if (actor.Trigger != null && found) actor.Trigger.enabled = needed;
+                    // A finished step can leave its character standing in the world, quiet and without a trigger.
+                    bool stays = found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId);
+                    _available[i] = found && visible || stays;
+                    if (actor.Trigger != null && found) actor.Trigger.enabled = needed && !stays || needed && visible;
                 }
             }
 
