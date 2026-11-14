@@ -43,8 +43,9 @@ namespace Aevareth.Adventure
             hp=0;if(string.IsNullOrEmpty(id))return false;
             if(Encounter!=null&&ReferenceEquals(Encounter,_activeBattleEncounter)&&_activeBattle!=null)
             {
-                for(int i=0;i<_activeBattle.PlayerPartyCount;i++)
-                {var member=_activeBattle.GetPartyMember(i);if(member.Id==id){hp=member.Hp;return true;}}
+                var secured=_activeBattle.PendingHitOutcome??_activeBattle;
+                for(int i=0;i<secured.PlayerPartyCount;i++)
+                {var member=secured.GetPartyMember(i);if(member.Id==id){hp=member.Hp;return true;}}
             }
             var saved=Progress.PendingItemBattle;
             if(saved==null||saved.state==null)return false;

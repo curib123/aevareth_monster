@@ -391,6 +391,20 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.TurnNumber, Is.EqualTo(turn));
         }
 
+        [Test] public void RecoveryDuringHitPlaybackKeepsTheSecuredPartyHealth()
+        {
+            var battle = CinematicFixture(out var session);
+            typeof(BattleState).GetProperty("EnemyIntentSkill", BindingFlags.Instance | BindingFlags.Public).SetValue(battle, null);
+            Assert.That(session.TryUpdateRecovery("m0", _monsters), Is.True);
+            Assert.That(DeferredSkill(session, battle, "recovery-cinematic", battle.TurnNumber), Is.True);
+            int securedHp = session.Progress.GetMonsterHp(_monsters[0]);
+            Assert.That(battle.PlayerHp, Is.GreaterThan(securedHp), "The reply is secured but has not appeared yet.");
+            string secured = File.ReadAllText(_path);
+            Assert.That(session.TryUpdateRecovery(), Is.True);
+            Assert.That(session.Progress.GetMonsterHp(_monsters[0]), Is.EqualTo(securedHp));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(secured), "Recovery cannot save intermediate fighter HP.");
+        }
+
         [Test] public void InventoryUseRevivesAFaintedMonsterAndRefusesAHealthyOne()
         {
             var session = Load(new[] { "m1" }, ",\"monsterHealth\":[{\"monsterId\":\"m1\",\"hp\":0}]");
