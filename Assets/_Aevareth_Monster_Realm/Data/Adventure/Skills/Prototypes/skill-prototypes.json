@@ -1021,7 +1021,7 @@
    "name": "Riptide Lance",
    "element": "Water",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 115,
    "uses": 20,
@@ -1050,7 +1050,7 @@
    "disrupt": 0,
    "combos": "Cuts through high-defence opponents.",
    "counterplay": "Shields still absorb it.",
-   "animation": "A spiralling spear of water forms from a twisting current and drills into the target. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
+   "animation": "Sequence (~2.1 s). Anticipation: a small whirlpool spins beside the caster while it squashes down. Release: it stretches up and the current winds into a spear of water. Flight: the spear drills in a tight spiral with a droplet corkscrew trailing it. Contact: it bores into the target's contact area. Signature: the screw-like spiral flight. Finish: the corkscrew bursts into droplets that rain down. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: splash, pressure gush and drip.",
    "placeholder": "Developer placeholder only: the shared Water ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
