@@ -1684,7 +1684,7 @@
    "name": "Toxin Gland Surge",
    "element": "Poison",
    "category": "Buff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1713,7 +1713,7 @@
    "disrupt": 0,
    "combos": "Uses the single Buff slot: Empower.",
    "counterplay": "Debuffs and shield breakers answer the buffed attacker.",
-   "animation": "Glands along the caster swell and glow until they pulse in time. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
+   "animation": "Sequence (~1.8 s). Anticipation: the caster tenses and its flanks twitch. Forming: glands along its sides swell like bubbles one by one and begin to pulse in time. Activation: a bright green throb ripples from gland to gland. Persist: a slow pulsing glow marks the glands and dims as the Buff's remaining attacks are spent. Signature: swelling glands. Finish: the glands shrink with a soft sizzle. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (gathering), release at activation (0.30 s), impact as the Buff settles (0.55 s), block unused, recovery as the glow eases (0.80 s). Material: hiss, bubble and wet pop.",
    "placeholder": "Developer placeholder only: the shared Poison ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
