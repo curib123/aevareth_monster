@@ -68,6 +68,7 @@ namespace Aevareth.UI
 
         public string SelectedId => _selectedId;
         public string RecommendedId => _recommendedId;
+        public static int StartingLevel => GameBalance.Current != null ? GameBalance.Current.StarterLevel : 1;
         public int SelectedIndex => Array.IndexOf(_choiceIds, _selectedId);
         public bool IsLoading => _isLoading;
 
@@ -315,14 +316,16 @@ namespace Aevareth.UI
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
         }
 
-        /// <summary>Level-1 stats, the four opening moves with their learn levels, and the first-world matchup.</summary>
+        /// <summary>Stats at the starting level, the four opening moves with their learn levels, and the first-world matchup.</summary>
         private void RefreshInsight(int index)
         {
             for (int i = 0; i < _recommendedBadges.Length && i < _choiceIds.Length; i++)
                 if (_recommendedBadges[i] != null) _recommendedBadges[i].SetActive(_choiceIds[i] == _recommendedId);
             MonsterDefinition monster = index >= 0 && index < _choiceMonsters.Length ? _choiceMonsters[index] : null;
             if (monster == null) return;
-            MonsterStats stats = MonsterStats.For(monster, 1);
+            // The first bond begins at GameBalance.StarterLevel (WorldSession.EnsureStarterLevel), so show those stats.
+            int level = StartingLevel;
+            MonsterStats stats = MonsterStats.For(monster, level);
             string[] values = { stats.MaxHp.ToString(CultureInfo.InvariantCulture), stats.Offence.ToString(CultureInfo.InvariantCulture),
                 stats.Defence.ToString(CultureInfo.InvariantCulture), (stats.CriticalChance * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%" };
             for (int i = 0; i < _statValues.Length && i < values.Length; i++)
@@ -346,8 +349,8 @@ namespace Aevareth.UI
             {
                 BattleSkill own = null;
                 foreach (BattleSkill skill in moves) if (skill.Element == monster.Element) { own = skill; break; }
-                _elementSkill.text = own != null ? "First " + Elements.DisplayName(monster.Element) + " skill: " + own.DisplayName +
-                    " at Lv " + SkillLearning.UnlockLevel(monster, own) : "No " + Elements.DisplayName(monster.Element) + " skill yet";
+                _elementSkill.text = "Starts at Lv " + level + " · " + (own != null ? "First " + Elements.DisplayName(monster.Element) + " skill: " +
+                    own.DisplayName + " at Lv " + SkillLearning.UnlockLevel(monster, own) : "No " + Elements.DisplayName(monster.Element) + " skill yet");
             }
             if (_insightAdvice != null)
             {

@@ -78,12 +78,12 @@ is not a human or device playtest.
 
 ## Starter selection: stats, opening moves and recommendation (2026-11-14)
 
-The starter selection screen now shows, for the focused companion, its level-1 stats (HP, offence, defence, critical), its
+The starter selection screen now shows, for the focused companion, its stats at the starting level (`GameBalance.StarterLevel`, currently 3: HP, offence, defence, critical), its
 four opening moves with their runes and learn levels, its first own-element skill, and how Verdant Reach's creatures match
 up against it. All values come from the live game data (`MonsterStats.For`, `SkillLearning`, the element effectiveness
 table), so they stay correct when monsters, skills or learnsets change.
 
-**Leafkit is recommended.** The three starters share the same level-1 stats, and Verdant Reach's native creatures are Land:
+**Leafkit is recommended.** The three starters share the same stats, and Verdant Reach's native creatures are Land:
 Land attacks deal extra damage to Water and Fire but normal damage to Land, and Leafkit also learns five Land skills first.
 Leafkit is the first card, carries a "Recommended" tab, and is the default choice for a new journey; a saved or drafted
 choice still wins. `ChoiceSelectionScreen._recommendedId` holds the choice in the Inspector.

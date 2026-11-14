@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     screen.PreviewChoice(choice);
                     var monster = (MonsterDefinition)fields.FindProperty("_choiceMonsters").GetArrayElementAtIndex(choice).objectReferenceValue;
-                    var level1 = MonsterStats.For(monster, 1);
+                    var level1 = MonsterStats.For(monster, ChoiceSelectionScreen.StartingLevel);
                     Assert.That(stats.Select(t => t.text), Is.EqualTo(new[] { level1.MaxHp.ToString(), level1.Offence.ToString(),
                         level1.Defence.ToString(), (level1.CriticalChance * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" }), monster.Id);
                     var opening = SkillLearning.Progression(monster).Take(4).ToArray();
@@ -56,6 +56,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(icons.All(icon => icon.enabled && icon.sprite != null), Is.True, monster.Id + " shows every opening rune.");
                     var own = SkillLearning.Progression(monster).First(skill => skill.Element == monster.Element);
                     StringAssert.Contains(own.DisplayName, elementSkill.text, monster.Id);
+                    StringAssert.StartsWith("Starts at Lv " + GameBalance.Current.StarterLevel, elementSkill.text, "Stats are shown at the starting level.");
                     Assert.That(badges.Select(badge => badge.activeSelf), Is.EqualTo(new[] { true, false, false }), "Only the recommended card is badged.");
                     bool recommended = ids[choice] == screen.RecommendedId;
                     Assert.That(advice.text.Contains("Recommended"), Is.EqualTo(recommended), monster.Id);

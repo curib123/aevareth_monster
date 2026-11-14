@@ -189,7 +189,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'First Land skill: Leaf Dart at Lv 1'
+  m_Text: "Starts at Lv 3 \xB7 First Land skill: Leaf Dart at Lv 1"
 --- !u!222 &32895882
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10594,7 +10594,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 72
+  m_Text: 78
 --- !u!222 &1457013845
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11026,7 +11026,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 12
+  m_Text: 13
 --- !u!222 &1575510348
 CanvasRenderer:
   m_ObjectHideFlags: 0
