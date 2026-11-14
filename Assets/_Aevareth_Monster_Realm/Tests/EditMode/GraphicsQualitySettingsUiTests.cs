@@ -23,6 +23,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.AreEqual(5, buttons.arraySize);
                 for (int i = 0; i < 5; i++) Assert.IsNotNull(buttons.GetArrayElementAtIndex(i).objectReferenceValue, "button " + i);
                 Assert.IsNotNull(so.FindProperty("_graphicsLabel").objectReferenceValue);
+                var markers = so.FindProperty("_graphicsMarkers");
+                Assert.AreEqual(4, markers.arraySize, "One authored selection marker per mode.");
+                for (int i = 0; i < 4; i++)
+                {
+                    var marker = (GameObject)markers.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.IsNotNull(marker, "marker " + i);
+                    Assert.That(marker.transform.parent, Is.SameAs(((Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).transform));
+                    Assert.That(marker.GetComponent<Image>().raycastTarget, Is.False);
+                }
                 var names = Enumerable.Range(0, 4).Select(i => buttons.GetArrayElementAtIndex(i).objectReferenceValue.name).ToArray();
                 CollectionAssert.AreEqual(new[] { "Graphics Auto", "Graphics Smooth", "Graphics Medium", "Graphics High" }, names);
                 var face = settings.transform.Find("Settings Controls/Shared Settings Panel") ?? settings.GetComponentsInChildren<RectTransform>(true).First(r => r.name == "Shared Settings Panel");

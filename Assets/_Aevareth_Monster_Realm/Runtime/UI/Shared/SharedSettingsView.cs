@@ -17,6 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private SaveDataSection _saveData;
         [SerializeField] private Button[] _graphicsButtons;   // Auto, Smooth, Medium, High, FPS limit
         [SerializeField] private Text _graphicsLabel;
+        [SerializeField] private GameObject[] _graphicsMarkers;   // Auto, Smooth, Medium, High: shown under the chosen mode
         private Action _close,_title,_replayTutorial;
         private bool _help,_bound;
         public bool IsHelpOpen => _help;
@@ -65,16 +66,13 @@ namespace Aevareth.UI
         {
             if(_graphicsButtons==null||_graphicsButtons.Length<5)return;
             var mode=AevarethUiPreferences.GraphicsMode;
-            for(int i=0;i<4;i++)
-            {
-                var image=_graphicsButtons[i].GetComponent<Image>();
-                if(image!=null)image.color=i==(int)mode?CommerceUi.Gold:CommerceUi.Ink;
-                var caption=_graphicsButtons[i].GetComponentInChildren<Text>(true);
-                if(caption!=null)caption.color=i==(int)mode?CommerceUi.Ink:new Color(.96f,.89f,.68f);
-            }
+            // Authored parchment buttons keep their own styling; only the authored selection marker changes.
+            if(_graphicsMarkers!=null)
+                for(int i=0;i<_graphicsMarkers.Length;i++)
+                    if(_graphicsMarkers[i]!=null&&_graphicsMarkers[i].activeSelf!=(i==(int)mode))_graphicsMarkers[i].SetActive(i==(int)mode);
             int fps=AevarethUiPreferences.FpsLimit;
             var fpsCaption=_graphicsButtons[4].GetComponentInChildren<Text>(true);
-            if(fpsCaption!=null)fpsCaption.text=fps==0?"FPS Auto":"FPS "+fps;
+            if(fpsCaption!=null)fpsCaption.text=fps==0?"FPS\nAuto":"FPS\n"+fps;
             if(_graphicsLabel!=null)_graphicsLabel.text="Graphics - "+(mode==GraphicsQualityMode.Auto?"Auto ("+GraphicsQualityService.Tier+")":mode.ToString());
         }
         private void RefreshPreferences()
@@ -174,6 +172,26 @@ namespace Aevareth.UI
             _graphicsButtons=new Button[5];
             for(int i=0;i<5;i++)
                 _graphicsButtons[i]=CommerceUi.Button("Graphics "+captions[i].Split(' ')[0],block.transform,captions[i],theme,.02f+i*.195f,.06f,.195f+i*.195f,.5f,null,false,i==4?20:24);
+            return true;
+        }
+        /// <summary>
+        /// Additive, idempotent: a gold selection marker under each mode button and a two-line FPS caption. Runtime only
+        /// toggles the marker, so the authored parchment buttons keep their styling.
+        /// </summary>
+        public bool AuthorGraphicsQualityMarkers(CommerceUiTheme theme)
+        {
+            if(_graphicsButtons==null||_graphicsButtons.Length<5)return false;
+            if(_graphicsMarkers!=null&&_graphicsMarkers.Length==4&&System.Array.TrueForAll(_graphicsMarkers,m=>m!=null))return false;
+            _graphicsMarkers=new GameObject[4];
+            for(int i=0;i<4;i++)
+            {
+                var marker=CommerceUi.Rect("Selected Marker",_graphicsButtons[i].transform,.18f,.05f,.82f,.15f);
+                var bar=marker.gameObject.AddComponent<Image>();bar.color=CommerceUi.Gold;bar.raycastTarget=false;
+                marker.gameObject.SetActive(i==0);
+                _graphicsMarkers[i]=marker.gameObject;
+            }
+            var fps=_graphicsButtons[4].GetComponentInChildren<Text>(true);
+            if(fps!=null){fps.text="FPS\nAuto";fps.fontSize=24;fps.resizeTextMaxSize=24;fps.resizeTextMinSize=18;fps.lineSpacing=.9f;}
             return true;
         }
         private void BuildAuthoredPage()

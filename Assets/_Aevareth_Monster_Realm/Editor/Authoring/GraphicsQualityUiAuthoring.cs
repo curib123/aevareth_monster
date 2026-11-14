@@ -20,7 +20,9 @@ namespace Aevareth.Editor
             {
                 var settings = root.GetComponentInChildren<SharedSettingsView>(true);
                 if (settings == null) throw new InvalidOperationException("The shared settings view is missing.");
-                if (!settings.AuthorGraphicsQuality(theme)) { Debug.Log("Graphics Quality is already authored."); return; }
+                bool block = settings.AuthorGraphicsQuality(theme);
+                bool markers = settings.AuthorGraphicsQualityMarkers(theme);
+                if (!block && !markers) { Debug.Log("Graphics Quality is already authored."); return; }
                 EditorUtility.SetDirty(settings);
                 if (PrefabUtility.SaveAsPrefabAsset(root, CommerceShellBuilder.PrefabPath) == null)
                     throw new InvalidOperationException("The commerce shell could not be saved.");
