@@ -2557,7 +2557,7 @@
    "name": "Echo Palm Series",
    "element": "Psychic",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 170,
    "uses": 12,
@@ -2590,7 +2590,7 @@
    "animation": "Sequence (~2.2 s). Anticipation: the caster's image echoes twice and its palm begins to glow. Travel: it glides footless toward the target on a trail of afterimages. Contact: a palm strike lands, then its echo lands a beat later with a ringing force wave. Signature: the delayed echo strike. Finish: the force rings fade as the caster glides back to its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. Multi-Hit: 2 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: soft chimes, palm thuds and ringing echoes.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to psychic-echo-palm-series through the existing production pipeline, with the retained original sixteen-frame atlas and rune, five composed cues, saved prefab and native test evidence in docs/battle-skills.md."
   },
   {
    "id": "proto-air-gale-talon-volley",

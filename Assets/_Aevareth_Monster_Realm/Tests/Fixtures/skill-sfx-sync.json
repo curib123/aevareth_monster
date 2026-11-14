@@ -4107,6 +4107,76 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "psychic-echo-palm-series",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-echo-palm-series-charge.wav",
+     "beats": [
+      {
+       "name": "Echo images appear begins",
+       "normalized": 0.03,
+       "seconds": 0.066
+      },
+      {
+       "name": "Echo images appear peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4455
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-echo-palm-series-release.wav",
+     "beats": [
+      {
+       "name": "Footless glide",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-echo-palm-series-impact.wav",
+     "beats": [
+      {
+       "name": "Palm and echo palm",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Palm and echo palm hit 2",
+       "normalized": 0.595,
+       "seconds": 0.142
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-echo-palm-series-block.wav",
+     "beats": [
+      {
+       "name": "shield catches echo palm series",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-echo-palm-series-recovery.wav",
+     "beats": [
+      {
+       "name": "Force rings fade",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

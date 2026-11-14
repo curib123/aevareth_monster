@@ -50,6 +50,7 @@ namespace Aevareth.Adventure
             "dark-nightclaw-triple",
             "light-prism-lance-salvo",
             "poison-venomthorn-spray",
+            "psychic-echo-palm-series",
         };
     }
 }

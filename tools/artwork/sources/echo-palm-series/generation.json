@@ -1,0 +1,15 @@
+{
+  "skill": "Echo Palm Series",
+  "production_id": "psychic-echo-palm-series",
+  "provenance": "Prepared source artwork inherited when continuing the checkout on 2026-11-15; original PNG bytes retained.",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": {
+    "atlas-source.png": "a525b44fd7563cfa93770fabd10425baafbf23cd0a3f45f975782ec1abfd0a87",
+    "rune-source.png": "5da6f90df169426b042d7299d044995842e0ff82c1b4e712a47109d2c11103d9"
+  },
+  "preparation": "python tools/artwork/pipeline-skill.py psychic-echo-palm-series"
+}
