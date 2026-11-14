@@ -24,6 +24,7 @@ MonoBehaviour:
   - grass-leaf-dart
   - water-tidal-hammerfin
   - water-riptide-lance
+  - water-tidebloom-surge
   - electric-lightning-dash
   - grass-grove-focus
   - grass-root-aegis
@@ -38,7 +39,6 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - air-swiftwing-rush
-  - psychic-foresight-palm
   Front: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
   Back: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
   EvolutionFront:

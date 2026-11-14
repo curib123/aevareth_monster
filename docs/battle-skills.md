@@ -1157,3 +1157,13 @@ dust. Only the opposing monster takes damage. By the elemental learnsets the eig
 opening moves.
 Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/whiteout-basin` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Tidebloom Surge (Water, Ranged Area), 2026-11-14
+
+`water-tidebloom-surge` is the forty-second production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the sixth Area delivery: 125% offence, 12 uses, 1 gameplay hit, and the
+caster recovers 20% of the damage dealt. The caster squashes low as water wells up; a ring of tide rolls toward the target,
+rising as it goes, curls up around it and blooms shut in one soaking burst (one gameplay hit), then spray rains down and the
+pool shrinks away. Only the opposing monster takes damage. By the elemental learnsets the eight Water monsters learn it right
+after their opening moves.
+Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/tidebloom-surge` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

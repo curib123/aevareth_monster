@@ -273,6 +273,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: e2175df2233dff14f86c24de5f0e6dbc, type: 3}
   - Id: rune_ice-whiteout-basin
     Sprite: {fileID: 21300000, guid: b97a08de99df38545a5e8ffb60430ec4, type: 3}
+  - Id: rune_water-tidebloom-surge
+    Sprite: {fileID: 21300000, guid: 779cb4bbfe872054d907a38bed8e3be3, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

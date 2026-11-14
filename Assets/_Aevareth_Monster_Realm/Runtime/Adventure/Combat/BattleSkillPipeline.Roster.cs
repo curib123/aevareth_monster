@@ -36,6 +36,7 @@ namespace Aevareth.Adventure
             "electric-stormveil-surge",
             "fire-cinderstorm-nova",
             "ice-whiteout-basin",
+            "water-tidebloom-surge",
         };
     }
 }

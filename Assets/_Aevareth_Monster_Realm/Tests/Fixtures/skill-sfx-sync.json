@@ -3097,6 +3097,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "water-tidebloom-surge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-tidebloom-surge-charge.wav",
+     "beats": [
+      {
+       "name": "Water wells up begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Water wells up peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-tidebloom-surge-release.wav",
+     "beats": [
+      {
+       "name": "Tide ring rolls out",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-tidebloom-surge-impact.wav",
+     "beats": [
+      {
+       "name": "Bloom closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-tidebloom-surge-block.wav",
+     "beats": [
+      {
+       "name": "shield catches tidebloom surge",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-tidebloom-surge-recovery.wav",
+     "beats": [
+      {
+       "name": "Spray rains down",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

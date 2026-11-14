@@ -1,0 +1,763 @@
+fileFormatVersion: 2
+guid: be2527497232f3649b13d522c6e69fd5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6612167823677727539
+    second: tidebloom-surge-atlas_0
+  - first:
+      213: 1310353653004195200
+    second: tidebloom-surge-atlas_1
+  - first:
+      213: -8469851208164181085
+    second: tidebloom-surge-atlas_2
+  - first:
+      213: 5093428157340221769
+    second: tidebloom-surge-atlas_3
+  - first:
+      213: -2665006821252762346
+    second: tidebloom-surge-atlas_4
+  - first:
+      213: 7317803657974902899
+    second: tidebloom-surge-atlas_5
+  - first:
+      213: -5357319278109887785
+    second: tidebloom-surge-atlas_6
+  - first:
+      213: -8299294608699677766
+    second: tidebloom-surge-atlas_7
+  - first:
+      213: 4739143184851131771
+    second: tidebloom-surge-atlas_8
+  - first:
+      213: -8837028321196460679
+    second: tidebloom-surge-atlas_9
+  - first:
+      213: -1874806085736772721
+    second: tidebloom-surge-atlas_10
+  - first:
+      213: -276995638575133819
+    second: tidebloom-surge-atlas_11
+  - first:
+      213: -8457616833166822283
+    second: tidebloom-surge-atlas_12
+  - first:
+      213: 2029291630703120450
+    second: tidebloom-surge-atlas_13
+  - first:
+      213: -6511021832062544516
+    second: tidebloom-surge-atlas_14
+  - first:
+      213: -5686696210018446430
+    second: tidebloom-surge-atlas_15
+  - first:
+      213: -6807436887701481872
+    second: tidebloom-surge-atlas_16
+  - first:
+      213: 8162479606255518511
+    second: tidebloom-surge-atlas_17
+  - first:
+      213: -818579149352308592
+    second: tidebloom-surge-atlas_18
+  - first:
+      213: 7810088500108496227
+    second: tidebloom-surge-atlas_19
+  - first:
+      213: -1363384454871998248
+    second: tidebloom-surge-atlas_20
+  - first:
+      213: -10020304790733273
+    second: tidebloom-surge-atlas_21
+  - first:
+      213: -3299678007411844405
+    second: tidebloom-surge-atlas_22
+  - first:
+      213: -3690468408052323523
+    second: tidebloom-surge-atlas_23
+  - first:
+      213: -8252776212940956676
+    second: tidebloom-surge-atlas_24
+  - first:
+      213: 435556041147027970
+    second: tidebloom-surge-atlas_25
+  - first:
+      213: 2628942924490120512
+    second: tidebloom-surge-atlas_26
+  - first:
+      213: -7741618384952221820
+    second: tidebloom-surge-atlas_27
+  - first:
+      213: -2148577688972848527
+    second: tidebloom-surge-atlas_28
+  - first:
+      213: 6696482084691006932
+    second: tidebloom-surge-atlas_29
+  - first:
+      213: -7081281050347111765
+    second: tidebloom-surge-atlas_30
+  - first:
+      213: 7466368318204945977
+    second: tidebloom-surge-atlas_31
+  - first:
+      213: -4746304428281757148
+    second: tidebloom-surge-atlas_32
+  - first:
+      213: 2886833955983152083
+    second: tidebloom-surge-atlas_33
+  - first:
+      213: -8946477320105376533
+    second: tidebloom-surge-atlas_34
+  - first:
+      213: -4588034119314351551
+    second: tidebloom-surge-atlas_35
+  - first:
+      213: 6222828423361762702
+    second: tidebloom-surge-atlas_36
+  - first:
+      213: -8947665096882509287
+    second: tidebloom-surge-atlas_37
+  - first:
+      213: -8790581436017765754
+    second: tidebloom-surge-atlas_38
+  - first:
+      213: 4986973560018505535
+    second: tidebloom-surge-atlas_39
+  - first:
+      213: -3927265615984103706
+    second: tidebloom-surge-atlas_40
+  - first:
+      213: 6185937654464632764
+    second: tidebloom-surge-atlas_41
+  - first:
+      213: 4907141012183928427
+    second: tidebloom-surge-atlas_42
+  - first:
+      213: 8761585991112207326
+    second: tidebloom-surge-atlas_43
+  - first:
+      213: -6475794271140636592
+    second: tidebloom-surge-atlas_44
+  - first:
+      213: 6965746319139935991
+    second: tidebloom-surge-atlas_45
+  - first:
+      213: -4489181198310968357
+    second: tidebloom-surge-atlas_46
+  - first:
+      213: 2191661627578629815
+    second: tidebloom-surge-atlas_47
+  - first:
+      213: 8703308977247226007
+    second: tidebloom-surge-atlas_48
+  - first:
+      213: -252573663517521092
+    second: tidebloom-surge-atlas_49
+  - first:
+      213: 6600894574277501935
+    second: tidebloom-surge-atlas_50
+  - first:
+      213: -8465571197942286656
+    second: tidebloom-surge-atlas_51
+  - first:
+      213: 886857780461414114
+    second: tidebloom-surge-atlas_52
+  - first:
+      213: 5075356090345091001
+    second: tidebloom-surge-atlas_53
+  - first:
+      213: -3669261578849289247
+    second: tidebloom-surge-atlas_54
+  - first:
+      213: 4245922228635404171
+    second: tidebloom-surge-atlas_55
+  - first:
+      213: 5425898478509399314
+    second: tidebloom-surge-atlas_56
+  - first:
+      213: -8985392739433899970
+    second: tidebloom-surge-atlas_57
+  - first:
+      213: 9062778632351193063
+    second: tidebloom-surge-atlas_58
+  - first:
+      213: 7048145369053802845
+    second: tidebloom-surge-atlas_59
+  - first:
+      213: 6714795918547477493
+    second: tidebloom-surge-atlas_60
+  - first:
+      213: -2234346790740841449
+    second: tidebloom-surge-atlas_61
+  - first:
+      213: -1045267616256107834
+    second: tidebloom-surge-atlas_62
+  - first:
+      213: -1418792682745736449
+    second: tidebloom-surge-atlas_63
+  - first:
+      213: -8850470285168674516
+    second: tidebloom-surge-atlas_64
+  - first:
+      213: 5918042595952689039
+    second: tidebloom-surge-atlas_65
+  - first:
+      213: 561624452256883524
+    second: tidebloom-surge-atlas_66
+  - first:
+      213: 553842589528584656
+    second: tidebloom-surge-atlas_67
+  - first:
+      213: -8181949757752098167
+    second: tidebloom-surge-atlas_68
+  - first:
+      213: 7841615472779578111
+    second: tidebloom-surge-atlas_69
+  - first:
+      213: 7222314181205500203
+    second: tidebloom-surge-atlas_70
+  - first:
+      213: 5973726295592572533
+    second: tidebloom-surge-atlas_71
+  - first:
+      213: -1678628591241088903
+    second: tidebloom-surge-atlas_72
+  - first:
+      213: 4403121048369973166
+    second: tidebloom-surge-atlas_73
+  - first:
+      213: 976530017946732134
+    second: tidebloom-surge-atlas_74
+  - first:
+      213: -4504519069403727349
+    second: tidebloom-surge-atlas_75
+  - first:
+      213: 7092579213520257195
+    second: tidebloom-surge-atlas_76
+  - first:
+      213: 2622873114569753064
+    second: tidebloom-surge-atlas_77
+  - first:
+      213: 4692501118079466385
+    second: tidebloom-surge-atlas_78
+  - first:
+      213: 2642641103505032835
+    second: tidebloom-surge-atlas_79
+  - first:
+      213: -4803606664394607869
+    second: tidebloom-surge-atlas_80
+  - first:
+      213: 8385441690161888637
+    second: tidebloom-surge-atlas_81
+  - first:
+      213: -7258635276930334772
+    second: tidebloom-surge-atlas_82
+  - first:
+      213: -4849213388033318078
+    second: tidebloom-surge-atlas_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tidebloom-surge-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b51af51ecaa7114995fb6281f7aa4fc
+      internalID: 1256355407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a826abfb146a1449bfebb182f54b14c
+      internalID: -1460404992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43923de1b9dece943bbe7494ff072fa3
+      internalID: 1720437503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c77f15ad9915964eab2a8898d72b542
+      internalID: -799309822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13ca8fda3fa69884d91d1a6967cdd731
+      internalID: 501127641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 882ec25b661edb4498c8298dfb64e1ea
+      internalID: -1295877236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d5c2272d3bfd64a9ad017891f14639
+      internalID: 869886521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50bb149d73d6ad44a9ec16d415cbe146
+      internalID: -1526782011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1497a682449693540b2735ff2d995f6b
+      internalID: -1376868781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a78ea3999a8dc3042ac4ac403dc841b6
+      internalID: 52143498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89880f36836b3dd49894e3fd20ab6ff3
+      internalID: 256432631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9086f73c0757e394f97be8f84c4fbdc7
+      internalID: 2067278210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 671711cc63bbd934a80d6c10d65e7988
+      internalID: 53630039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5981bc1c99442dd4780fdae2bc666233
+      internalID: -1346019352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b8f92ce93976ee4e9da193d1bd19650
+      internalID: 1923780179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidebloom-surge-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2fd3554ead4db449bcbbf5e7ecad3a2
+      internalID: 573291383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7f268f4318e3ea64bbcab0af665093e2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tidebloom-surge-00: 1256355407
+      tidebloom-surge-01: -1460404992
+      tidebloom-surge-02: 1720437503
+      tidebloom-surge-03: -799309822
+      tidebloom-surge-04: 501127641
+      tidebloom-surge-05: -1295877236
+      tidebloom-surge-06: 869886521
+      tidebloom-surge-07: -1526782011
+      tidebloom-surge-08: -1376868781
+      tidebloom-surge-09: 52143498
+      tidebloom-surge-10: 256432631
+      tidebloom-surge-11: 2067278210
+      tidebloom-surge-12: 53630039
+      tidebloom-surge-13: -1346019352
+      tidebloom-surge-14: 1923780179
+      tidebloom-surge-15: 573291383
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
