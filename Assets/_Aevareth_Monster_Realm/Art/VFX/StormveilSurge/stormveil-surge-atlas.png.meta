@@ -1,0 +1,673 @@
+fileFormatVersion: 2
+guid: 195e07b53528a184e9278f7850b662e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2065751295676533397
+    second: stormveil-surge-atlas_0
+  - first:
+      213: 8868883385691148675
+    second: stormveil-surge-atlas_1
+  - first:
+      213: -5606290240700125572
+    second: stormveil-surge-atlas_2
+  - first:
+      213: -6482972942739651094
+    second: stormveil-surge-atlas_3
+  - first:
+      213: -6100301199682294659
+    second: stormveil-surge-atlas_4
+  - first:
+      213: -1016819496350180732
+    second: stormveil-surge-atlas_5
+  - first:
+      213: 5171930704330161940
+    second: stormveil-surge-atlas_6
+  - first:
+      213: -3661291736066932010
+    second: stormveil-surge-atlas_7
+  - first:
+      213: -6858912939663017399
+    second: stormveil-surge-atlas_8
+  - first:
+      213: -6090575996931527262
+    second: stormveil-surge-atlas_9
+  - first:
+      213: 8265063077149724851
+    second: stormveil-surge-atlas_10
+  - first:
+      213: 6081370840460619430
+    second: stormveil-surge-atlas_11
+  - first:
+      213: 3709355871880697811
+    second: stormveil-surge-atlas_12
+  - first:
+      213: 3141581491942070214
+    second: stormveil-surge-atlas_13
+  - first:
+      213: 6546340225497421018
+    second: stormveil-surge-atlas_14
+  - first:
+      213: 4512300048518976832
+    second: stormveil-surge-atlas_15
+  - first:
+      213: 7968880878103956426
+    second: stormveil-surge-atlas_16
+  - first:
+      213: 3246488458816325577
+    second: stormveil-surge-atlas_17
+  - first:
+      213: 5012067647852738511
+    second: stormveil-surge-atlas_18
+  - first:
+      213: 4887502880886777278
+    second: stormveil-surge-atlas_19
+  - first:
+      213: 215410890983030685
+    second: stormveil-surge-atlas_20
+  - first:
+      213: -1345016598873611001
+    second: stormveil-surge-atlas_21
+  - first:
+      213: -5256333171709632576
+    second: stormveil-surge-atlas_22
+  - first:
+      213: -6843368297567788549
+    second: stormveil-surge-atlas_23
+  - first:
+      213: 4690926963173717685
+    second: stormveil-surge-atlas_24
+  - first:
+      213: -623516699505747524
+    second: stormveil-surge-atlas_25
+  - first:
+      213: 445549979662642338
+    second: stormveil-surge-atlas_26
+  - first:
+      213: -8265201421248963651
+    second: stormveil-surge-atlas_27
+  - first:
+      213: -3892110638231847462
+    second: stormveil-surge-atlas_28
+  - first:
+      213: 6787513789812093572
+    second: stormveil-surge-atlas_29
+  - first:
+      213: 5938798859944120239
+    second: stormveil-surge-atlas_30
+  - first:
+      213: 5356013312654050884
+    second: stormveil-surge-atlas_31
+  - first:
+      213: -9161282088041421256
+    second: stormveil-surge-atlas_32
+  - first:
+      213: 9154407166455503459
+    second: stormveil-surge-atlas_33
+  - first:
+      213: -1879238436073331329
+    second: stormveil-surge-atlas_34
+  - first:
+      213: 6244557540302952028
+    second: stormveil-surge-atlas_35
+  - first:
+      213: 7613538818948810788
+    second: stormveil-surge-atlas_36
+  - first:
+      213: 4395359408947478264
+    second: stormveil-surge-atlas_37
+  - first:
+      213: 8894664687167763736
+    second: stormveil-surge-atlas_38
+  - first:
+      213: 820169804316609735
+    second: stormveil-surge-atlas_39
+  - first:
+      213: -4552023428121686337
+    second: stormveil-surge-atlas_40
+  - first:
+      213: -8118264136371146601
+    second: stormveil-surge-atlas_41
+  - first:
+      213: -6274176500817022969
+    second: stormveil-surge-atlas_42
+  - first:
+      213: 3573629852838634956
+    second: stormveil-surge-atlas_43
+  - first:
+      213: -1136155637433152396
+    second: stormveil-surge-atlas_44
+  - first:
+      213: 4837095482967294825
+    second: stormveil-surge-atlas_45
+  - first:
+      213: 8931561834660522303
+    second: stormveil-surge-atlas_46
+  - first:
+      213: 1817499890536889900
+    second: stormveil-surge-atlas_47
+  - first:
+      213: -7719550755724141560
+    second: stormveil-surge-atlas_48
+  - first:
+      213: -7895885344361904449
+    second: stormveil-surge-atlas_49
+  - first:
+      213: -3706249188971462912
+    second: stormveil-surge-atlas_50
+  - first:
+      213: -4977111499341142779
+    second: stormveil-surge-atlas_51
+  - first:
+      213: 8977481445378117366
+    second: stormveil-surge-atlas_52
+  - first:
+      213: 2507144456879385892
+    second: stormveil-surge-atlas_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stormveil-surge-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7ee60418c48e584b90e6386aef441e5
+      internalID: -361201692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8ee9523fcd11d4695b246d342b98cf
+      internalID: 785985326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6236a5bd904f2a140b938b6551a6366a
+      internalID: 685623194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc10c33d8d776fa4fb03e986c97805f8
+      internalID: 379137478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7af97221d0cbd0444aa6875ede518712
+      internalID: -1427144705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc8a789024fa87a49ae5654617059c1c
+      internalID: -1468684443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c425c92f99f2ac04ab61bc66edb0c922
+      internalID: 2004189473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 037ea03e08f5b404b9ec1e5f117df9d5
+      internalID: -1406114242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0493c8b05d4b62341a48cc24b09c0752
+      internalID: 484905723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f639bba65e52f445a8ed929958ab80e
+      internalID: -1139953901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea5c208081430414d8d53bf6f83f8831
+      internalID: -1112706384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7cbd76512c7fe4484febe37ede5203
+      internalID: -696681062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77d43c0312a02834186752506f669b40
+      internalID: 1670877361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 713b10ede17214e409b3ec0eb1dfc4ff
+      internalID: -1233901514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afdb2d962e001ac4fa97ded47c67fec9
+      internalID: -1776618508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stormveil-surge-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92d8d7f765ae86946a0a72636449aad7
+      internalID: 515270411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e40831ca1af86534991648666faf1a83
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      stormveil-surge-00: -361201692
+      stormveil-surge-01: 785985326
+      stormveil-surge-02: 685623194
+      stormveil-surge-03: 379137478
+      stormveil-surge-04: -1427144705
+      stormveil-surge-05: -1468684443
+      stormveil-surge-06: 2004189473
+      stormveil-surge-07: -1406114242
+      stormveil-surge-08: 484905723
+      stormveil-surge-09: -1139953901
+      stormveil-surge-10: -1112706384
+      stormveil-surge-11: -696681062
+      stormveil-surge-12: 1670877361
+      stormveil-surge-13: -1233901514
+      stormveil-surge-14: -1776618508
+      stormveil-surge-15: 515270411
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

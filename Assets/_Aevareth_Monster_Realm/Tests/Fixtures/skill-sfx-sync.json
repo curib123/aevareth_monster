@@ -2902,6 +2902,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "electric-stormveil-surge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-stormveil-surge-charge.wav",
+     "beats": [
+      {
+       "name": "Static veil rises begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Static veil rises peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-stormveil-surge-release.wav",
+     "beats": [
+      {
+       "name": "Current sheet advances",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-stormveil-surge-impact.wav",
+     "beats": [
+      {
+       "name": "Veil falls on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-stormveil-surge-block.wav",
+     "beats": [
+      {
+       "name": "shield catches stormveil surge",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-stormveil-surge-recovery.wav",
+     "beats": [
+      {
+       "name": "Static drains away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

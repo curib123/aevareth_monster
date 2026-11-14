@@ -1126,3 +1126,14 @@ then unspins into drifting wisps. Only the opposing monster takes damage. By the
 it right after their opening moves. Readability note: the pale cyan ribbons are soft against bright meadow arenas.
 Cast duration is 2.2 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/skyspiral-cyclone` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Stormveil Surge (Electric, Ranged Area), 2026-11-14
+
+`electric-stormveil-surge` is the thirty-ninth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the third Area delivery: 120% offence, 12 uses, 1 gameplay hit, and
+30% of the hit passes through a shield. The caster leans back as static lifts into a rippling veil overhead; the veil stretches
+into a level sheet of current that advances toward the target, drops over it as a hanging curtain of lightning and strikes with
+every thread at once (one gameplay hit), then fizzles into static droplets. Only the opposing monster takes damage. By the
+elemental learnsets the eight Electric monsters learn it right after their opening moves.
+Readability note: the yellow curtain reads softly against sunlit meadow arenas.
+Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/stormveil-surge` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

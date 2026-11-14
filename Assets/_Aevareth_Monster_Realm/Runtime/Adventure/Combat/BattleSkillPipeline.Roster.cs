@@ -33,6 +33,7 @@ namespace Aevareth.Adventure
             "poison-nettle-lash",
             "grass-quakeroot-ring",
             "air-skyspiral-cyclone",
+            "electric-stormveil-surge",
         };
     }
 }

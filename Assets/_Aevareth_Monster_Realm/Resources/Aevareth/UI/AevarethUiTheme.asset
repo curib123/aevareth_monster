@@ -267,6 +267,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: bfadefc737d5f254daea03c7f6ce7ca5, type: 3}
   - Id: rune_air-skyspiral-cyclone
     Sprite: {fileID: 21300000, guid: 3d6f326ebf128f64a8f780e0adeae743, type: 3}
+  - Id: rune_electric-stormveil-surge
+    Sprite: {fileID: 21300000, guid: 19eb421947884ae4ea3f4848a0676b8c, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
