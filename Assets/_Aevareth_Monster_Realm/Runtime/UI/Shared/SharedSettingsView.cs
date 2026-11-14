@@ -15,6 +15,8 @@ namespace Aevareth.UI
         [SerializeField] private Button _closeSettings,_closeHelp,_helpButton,_backButton,_titleButton;
         [SerializeField] private Button _replayTutorialButton;
         [SerializeField] private SaveDataSection _saveData;
+        [SerializeField] private Button[] _graphicsButtons;   // Auto, Smooth, Medium, High, FPS limit
+        [SerializeField] private Text _graphicsLabel;
         private Action _close,_title,_replayTutorial;
         private bool _help,_bound;
         public bool IsHelpOpen => _help;
@@ -34,6 +36,7 @@ namespace Aevareth.UI
                 _volumes[2].onValueChanged.AddListener(v=>{AevarethUiPreferences.WorldSfxVolume=v;RefreshPreferences();});
                 foreach(var slider in _volumes){var feedback=slider.GetComponent<SharedSettingsVolumeFeedback>();slider.onValueChanged.AddListener(_=>feedback.MarkChanged());}
                 foreach(var toggle in _toggles)toggle.onValueChanged.AddListener(v=>AevarethUiRuntime.PlayCue(v?"sfx_ui_toggle_on":"sfx_ui_toggle_off"));
+                BindGraphics();
                 _bound=true;
             }
             RefreshPreferences();Build();_saveData?.Refresh();
@@ -44,8 +47,39 @@ namespace Aevareth.UI
             _settingsPage.SetActive(!_help);_helpPage.SetActive(_help);
             CommerceUi.Navigate(transform);CommerceUi.Focus(_help?_closeHelp:_closeSettings);
         }
+        private void BindGraphics()
+        {
+            if(_graphicsButtons==null||_graphicsButtons.Length<5)return;
+            for(int i=0;i<4;i++){var mode=(GraphicsQualityMode)i;_graphicsButtons[i].onClick.AddListener(()=>{AevarethUiPreferences.GraphicsMode=mode;RefreshPreferences();});}
+            _graphicsButtons[4].onClick.AddListener(()=>{AevarethUiPreferences.FpsLimit=NextFpsLimit(AevarethUiPreferences.FpsLimit);RefreshPreferences();});
+        }
+        /// <summary>Automatic, 30, 60, then higher rates only when the display reports them.</summary>
+        public static int NextFpsLimit(int current)
+        {
+            int display=Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+            int[] steps=display>=120?new[]{0,30,60,90,120}:display>=90?new[]{0,30,60,90}:new[]{0,30,60};
+            for(int i=0;i<steps.Length;i++)if(steps[i]==current)return steps[(i+1)%steps.Length];
+            return 0;
+        }
+        private void RefreshGraphics()
+        {
+            if(_graphicsButtons==null||_graphicsButtons.Length<5)return;
+            var mode=AevarethUiPreferences.GraphicsMode;
+            for(int i=0;i<4;i++)
+            {
+                var image=_graphicsButtons[i].GetComponent<Image>();
+                if(image!=null)image.color=i==(int)mode?CommerceUi.Gold:CommerceUi.Ink;
+                var caption=_graphicsButtons[i].GetComponentInChildren<Text>(true);
+                if(caption!=null)caption.color=i==(int)mode?CommerceUi.Ink:new Color(.96f,.89f,.68f);
+            }
+            int fps=AevarethUiPreferences.FpsLimit;
+            var fpsCaption=_graphicsButtons[4].GetComponentInChildren<Text>(true);
+            if(fpsCaption!=null)fpsCaption.text=fps==0?"FPS Auto":"FPS "+fps;
+            if(_graphicsLabel!=null)_graphicsLabel.text="Graphics - "+(mode==GraphicsQualityMode.Auto?"Auto ("+GraphicsQualityService.Tier+")":mode.ToString());
+        }
         private void RefreshPreferences()
         {
+            RefreshGraphics();
             bool[] values={AevarethUiPreferences.Muted,AevarethUiPreferences.ReducedMotion,AevarethUiPreferences.ReducedFlash};
             for(int i=0;i<_toggles.Length;i++)
             {
@@ -120,6 +154,26 @@ namespace Aevareth.UI
                 if(label.name=="Label"&&label.transform.parent.name!="Primary Action")label.color=CommerceUi.Ink;
             panel.gameObject.AddComponent<SaveDataSection>().Author(export,import,status,feedback,dialog);
             _saveData=panel.GetComponent<SaveDataSection>();
+            return true;
+        }
+        /// <summary>Additive, idempotent: adds the Graphics Quality block and makes room for it above Save Data.</summary>
+        public bool AuthorGraphicsQuality(CommerceUiTheme theme)
+        {
+            if(_graphicsButtons!=null&&_graphicsButtons.Length>=5||_settingsPage==null)return false;
+            var face=_settingsPage.transform.Find("Shared Settings Panel") as RectTransform;
+            if(face==null)throw new InvalidOperationException("The saved settings panel is missing.");
+            Place(face,"Mute all sound",.05f,.819f,.95f,.885f);
+            Place(face,"Music Volume Row",.05f,.747f,.95f,.813f);
+            Place(face,"UI Volume Row",.05f,.675f,.95f,.741f);
+            Place(face,"World SFX Volume Row",.05f,.603f,.95f,.669f);
+            Place(face,"Reduce motion",.05f,.531f,.95f,.597f);
+            Place(face,"Reduce flashes",.05f,.459f,.95f,.525f);
+            var block=CommerceUi.Surface("Graphics Quality",face,theme,.05f,.322f,.95f,.452f);
+            _graphicsLabel=CommerceUi.Text("Graphics Quality Label",block.transform,"Graphics - Auto",theme,.06f,.52f,.94f,.97f,34,true);
+            string[] captions={"Auto","Smooth","Medium","High","FPS Auto"};
+            _graphicsButtons=new Button[5];
+            for(int i=0;i<5;i++)
+                _graphicsButtons[i]=CommerceUi.Button("Graphics "+captions[i].Split(' ')[0],block.transform,captions[i],theme,.02f+i*.195f,.06f,.195f+i*.195f,.5f,null,false,i==4?20:24);
             return true;
         }
         private void BuildAuthoredPage()
