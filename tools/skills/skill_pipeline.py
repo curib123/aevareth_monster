@@ -253,7 +253,8 @@ def main(argv):
     stale = []
     for path, text in outputs.items():
         current = open(path, encoding='utf-8', newline='').read() if os.path.exists(path) else None
-        if current == text:
+        # Git may check files out with CRLF; only content differences make a generated file stale.
+        if current is not None and current.replace('\r\n', '\n') == text.replace('\r\n', '\n'):
             continue
         stale.append(os.path.relpath(path, REPO))
         if '--check' not in argv:
