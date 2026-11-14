@@ -631,7 +631,7 @@
    "name": "Flarecaster Salvo",
    "element": "Fire",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 120,
    "uses": 20,
@@ -660,7 +660,7 @@
    "disrupt": 0,
    "combos": "Multi-hit: each hit checks shields separately; the cast is still one qualifying hit.",
    "counterplay": "A large shield absorbs several small hits.",
-   "animation": "Three fireballs rise in a staggered arc above the caster and drop onto the target one after another. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
+   "animation": "Sequence (~2.4 s). Anticipation: heat shimmer gathers above the caster. Release: the caster rocks back and three fireballs rise in a staggered fountain arc, one per recoil. Flight: they hang briefly at the apex, then drop in descending arcs. Contact: three fireballs land one after another, one per confirmed gameplay hit, each with an ember splash. Signature: the rise, hang and drop. Finish: loose embers float upward like heat. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: roar, ember crackle and pop.",
    "placeholder": "Developer placeholder only: the shared Fire ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
