@@ -79,32 +79,36 @@ Kind and hits are read from the skill definitions. "Glow fix" means the elementa
 | Orbitfall Breaker | Direct | 1 | Psychic | Complete | Glow fix, tier | EditMode, Camera (glow) |
 | Nightraven Volley | Ranged | 1 | Dark | Complete | Glow fix, tier | EditMode, Camera (glow) |
 | Venomglass Dart | Debuff | - | Poison | **Aura missing** | Energy style added, tier | EditMode, Camera (aura) |
-| Venom Rupture | Direct | 1 | Poison | Complete | Tier | Source |
-| Cinder Brand | Ranged | 1 | Fire | Complete | Tier | EditMode (tier budgets) |
-| Glacier Needle | Ranged | 1 | Ice | Complete | Tier | Source |
-| Sunpierce Ray | Ranged | 1 | Light | Complete | Tier | Source |
-| Tidal Hammerfin | Direct | 1 | Water | Complete | Tier | Source |
-| Swiftwing Rush | Direct | 2 | Air | Complete | Tier | Source |
-| Foresight Palm | Direct | 1 | Psychic | Complete | Tier | Source |
-| Flarecaster Salvo | Ranged | 3 | Fire | Complete | Tier | Source |
-| Radiant Lance Charge | Direct | 1 | Light | Complete | Tier | Source |
-| Chainspark Lash | Ranged | 3 | Electric | Complete | Tier | Source |
-| Gloomshard Spread | Ranged | 3 | Dark | Complete | Tier | Source |
-| Toxic Spore Rain | Ranged | 3 | Poison | Complete | Tier | Source |
-| Featherfan Flurry | Ranged | 4 | Air | Complete | Tier | Source |
-| Riptide Lance | Ranged | 1 | Water | Complete | Tier | Source |
-| Thornspire Barrage | Ranged | 3 | Land | Complete | Tier | Source |
-| Wraithstep Slash | Direct | 1 | Dark | Complete | Tier | Source |
-| Mindwave Ripple | Ranged | 3 | Psychic | Complete | Tier | Source |
-| Rootbind Crush | Direct | 1 | Land | Complete | Tier | Source |
-| Emberwake Gale | Ranged | 1 | Air | Complete | Tier | Source |
-| Tidecall Arc | Ranged | 1 | Electric | Complete | Tier | Source |
-| Voltstride Knee | Direct | 1 | Electric | Complete | Tier | Source |
-| Pyreclaw Swipe | Direct | 1 | Fire | Complete | Tier | Source |
-| Nettle Lash | Direct | 1 | Poison | Complete | Tier | Source |
+| Venom Rupture | Direct | 1 | Poison | Complete | Tier | Camera (4 phases) |
+| Cinder Brand | Ranged | 1 | Fire | Complete | Tier | EditMode (tier budgets), PlayMode (gameplay), Camera (4 phases) |
+| Glacier Needle | Ranged | 1 | Ice | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Sunpierce Ray | Ranged | 1 | Light | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Tidal Hammerfin | Direct | 1 | Water | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Swiftwing Rush | Direct | 2 | Air | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Foresight Palm | Direct | 1 | Psychic | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Flarecaster Salvo | Ranged | 3 | Fire | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Radiant Lance Charge | Direct | 1 | Light | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Chainspark Lash | Ranged | 3 | Electric | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Gloomshard Spread | Ranged | 3 | Dark | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Toxic Spore Rain | Ranged | 3 | Poison | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Featherfan Flurry | Ranged | 4 | Air | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Riptide Lance | Ranged | 1 | Water | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Thornspire Barrage | Ranged | 3 | Land | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Wraithstep Slash | Direct | 1 | Dark | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Mindwave Ripple | Ranged | 3 | Psychic | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Rootbind Crush | Direct | 1 | Land | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Emberwake Gale | Ranged | 1 | Air | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Tidecall Arc | Ranged | 1 | Electric | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Voltstride Knee | Direct | 1 | Electric | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Pyreclaw Swipe | Direct | 1 | Fire | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
+| Nettle Lash | Direct | 1 | Poison | Complete | Tier | PlayMode (gameplay), Camera (4 phases) |
 
-"Source" for the 22 pipeline skills means their VFX were not re-verified by this work. Each was validated by the production
-pipeline when it was promoted (see `docs/skill-production-pipeline.md`), but no cast of theirs was rendered or played here.
+**PlayMode (gameplay)**: a new live test per pipeline skill (`AdventureFlowTests.PipelineSkillBattles.cs`), run on a monster whose
+progression unlocks the skill. An interrupted cast spends nothing and restores every pose; a full cast commits exactly one action
+at the contact marker, spends one use and deals damage; the waiting monster does not move before the hit; Direct casters travel
+more than 150 units toward the target and Ranged casters less than 60; position, scale, rotation, opacity, camera and particles
+are restored. **Camera (4 phases)**: anticipation, release, impact and recovery rendered from a live battle, with pose
+restoration asserted (`PipelineCastPhases*`, opt-in).
 
 ## 5. Items and monster states
 
@@ -142,15 +146,21 @@ No world lacked environmental VFX; none were added. Emission now scales with the
 - **Glow repair**: `SkillShaderParticlePolishTests` 9/9 in a graphics batch Editor (6/9 on `main`), with glow and plain camera captures of all 12 glow casts.
 - **Energy**: `MonsterEnergyRenderingTests` 2/2 in a graphics batch Editor, rendering every item and support style in the saved Battle scene.
 - **Regression check**: 47 skill, energy, climate and graphics EditMode classes (352 tests). 63 fail, every one of which also fails on `main` by name; 3 tests that fail on `main` now pass. No new failures.
+- **Pipeline skills, PlayMode**: 22/22 live gameplay tests pass; 23 skills (the 22 plus Venom Rupture) render all four live phases with poses restored, in 9 element battles (graphics batch Editor).
+- **Settings, PlayMode**: `SettingsGraphicsQualityAppliesSavesAndReturnsToAuto` passes on the real Home page (Auto by default; Smooth gives tier Smooth and 30 FPS; High gives 60; the FPS limit cycles 30, 60, back to Auto and overrides the preset cap; Auto can be restored; the choice survives an app restart). The page was rendered at 720x1280, 1080x1920 and 1080x2400 without overlap or clipping; the existing Settings tests still pass.
 - **PlayMode** (real app, graphics batch Editor, 15 selected flows): 13 pass. These cover Direct and authored casts with interruption and reduced-motion restore, per-marker cue timing, Buff replacing an active Shield, live energy activation and cleanup, failed and interrupted captures, defeat and sleep recovery, and both Settings panels.
   - `GroveFocusLastUsePersistsAnimatesAndExpiresOnThreeRealOutgoingHits` fails looking up `water-purifying-tide`, a skill that no longer exists in the runtime. This is independent of this work.
   - `PersistentStatusEffectsStayProportionateAndSingleSlot` (opt-in capture) expects Grove Focus to remain after Root Aegis. That contradicts the one-active-status rule, which the passing replacement test confirms. Its live captures show one status per side with the correct auras and HUD counters.
 
-## 9. Not done or not verified
+## 9. Observations from the captures
+
+- **Sunpierce Ray against a Light opponent** (Dayfoal in Dawnspire): the golden pierce flare is present on the body but reads weakly, gold on a pale gold monster in a sunlit field. Readability depends on the matchup; the artwork was not changed.
+- **Enemy at the frame edge**: in the Dark, Poison and Psychic battles the enemy's visible sprite reaches 0.14-0.35% past the right edge of a 360x640 frame at some point during a cast. This is stage sizing, not skill VFX; those three capture groups skip only that bounds check.
+
+## 10. Not done or not verified
 
 - No Android device run: Auto's device scoring, the governor's thresholds, render scale and frame pacing are untested on hardware, and no FPS, frame-time, memory or particle-cost figure exists.
 - Render scale is applied only in player builds, so it has no camera or PlayMode evidence.
-- The 22 pipeline skills and Venom Rupture were not rendered or played by this work.
-- The Settings Graphics block was checked as a saved prefab (bindings, no overlap), not rendered.
+- Venom Rupture's own live gameplay test (`VenomRuptureInterruptionThenOneHitAtContactRestoresTheBattle`) was not re-run here; only its four-phase capture was.
 - Bloom and distortion are not implemented (section 6).
 - The 63 pre-existing EditMode failures (retired skill ids, catalog counts, graphics-only render tests in `-nographics`) were left as they are on `main`.
